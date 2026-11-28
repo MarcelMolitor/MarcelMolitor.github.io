@@ -12,6 +12,7 @@
   <link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/epub-leser/english.html">
   <link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/epub-leser/english.html">
   <meta name="theme-color" content="#101a2b">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="de_DE">
@@ -54,14 +55,17 @@
     footer{margin-top:32px;padding:26px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}footer .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}footer a{margin-right:14px}
     @media(max-width:760px){.shell{width:min(100% - 28px,600px)}header{height:auto;min-height:68px}.nav{gap:10px;flex-wrap:wrap;justify-content:flex-end}.nav a:first-child{display:none}.hero{margin-top:18px;border-radius:22px}.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.section{padding:26px 0}h1{font-size:clamp(2.6rem,13vw,4.2rem)}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+      .skip-link{position:absolute;left:16px;top:8px;z-index:10;padding:12px 18px;background:#fff;color:#17243a;border:2px solid #3458d4;border-radius:8px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}
+    @media(max-width:360px){.hero{padding:20px} .actions .btn{width:100%;text-align:center;overflow-wrap:anywhere} .nav{gap:8px} header{flex-wrap:wrap;padding-block:10px}}
   </style>
 <link rel="icon" type="image/svg+xml" href="/molitor-logo.svg?v=1"></head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="shell">
     <a class="brand" href="/" aria-label="MOLITOR home"><img src="/molitor-logo.svg" width="36" height="36" alt="">Marcel Molitor</a>
     <nav class="nav" aria-label="Main navigation"><a href="/global/en.html">Free tools</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a class="lang" href="/epub-leser/" lang="de">Deutsch</a></nav>
   </header>
-  <main class="shell">
+  <main class="shell" id="main-content" tabindex="-1">
     <section class="hero">
       <div class="eyebrow">Free web app · Independent software from Germany</div>
       <h1>Free EPUB reader online.<br><span>Your books. Your space.</span></h1>
