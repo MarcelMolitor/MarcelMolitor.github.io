@@ -393,7 +393,7 @@
     if(file.size > 100 * 1024 * 1024){homeMessage(uiText('Bitte wähle eine EPUB-Datei bis 100 MiB.','Please choose an EPUB up to 100 MiB.'),true);return;}
     if (!file.size) { homeMessage(uiText('Die Datei ist leer. Bitte lade das Buch erneut herunter.','This file is empty. Please download the book again.'), true); return; }
     var name = file.name || 'buch.epub';
-    if (!/\.epub$/i.test(name) && file.type && file.type !== 'application/epub+zip' && file.type !== 'application/zip') {
+    if (!/\.epub$/i.test(name) && file.type !== 'application/epub+zip') {
       homeMessage(uiText('Bitte wähle eine EPUB-Datei mit der Endung .epub.','Please choose a file ending in .epub.'), true);
       return;
     }
@@ -449,7 +449,7 @@
       var limit = 100 * 1024 * 1024;
       function tooLarge() { var e = new Error('EPUB_SIZE_LIMIT'); e.sizeLimit = true; return e; }
       if (Number(res.headers.get('content-length')) > limit) { if(res.body) res.body.cancel().catch(function(){}); throw tooLarge(); }
-      if (!res.body || !res.body.getReader) return res.arrayBuffer();
+      if (!res.body || !res.body.getReader) return res.arrayBuffer().then(function(buf){ if(buf.byteLength > limit) throw tooLarge(); return buf; });
       var stream = res.body.getReader(), chunks = [], total = 0;
       function read() {
         if (request !== openRequest || reader.hidden) { stream.cancel().catch(function(){}); return Promise.resolve(null); }
