@@ -79,6 +79,7 @@
   var home = $('home'), reader = $('reader');
   var dropzone = $('dropzone'), fileInput = $('file-input'), homeMsg = $('home-msg');
   var dropOverlay = $('drop-overlay');
+  if (dropOverlay && dropOverlay.firstElementChild) dropOverlay.firstElementChild.textContent = uiText('EPUB loslassen zum Öffnen','Drop EPUB to open');
   var recentSection = $('recent-section'), recentList = $('recent-list'), recentClear = $('recent-clear');
   var libraryList = $('library-list');
   var rTitle = $('r-book-title'), rChapter = $('r-chapter');
@@ -983,7 +984,7 @@
   function updateBookmarkButton(st) {
     var on = markIndexAtLocation(st) >= 0;
     btnBookmark.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btnBookmark.setAttribute('aria-label', on ? 'Lesezeichen entfernen' : 'Lesezeichen setzen');
+    btnBookmark.setAttribute('aria-label', on ? uiText('Lesezeichen entfernen','Remove bookmark') : uiText('Lesezeichen setzen','Add bookmark'));
   }
   function currentExcerpt(st) {
     try {
@@ -1240,8 +1241,8 @@
   });
   function onFsChange() {
     var on = !!fsElement();
-    btnFullscreen.setAttribute('aria-label', on ? 'Vollbild beenden' : 'Vollbild');
-    btnFullscreen.title = on ? 'Vollbild beenden' : 'Vollbild';
+    btnFullscreen.setAttribute('aria-label', on ? uiText('Vollbild beenden','Exit fullscreen') : uiText('Vollbild','Enter fullscreen'));
+    btnFullscreen.title = on ? uiText('Vollbild beenden','Exit fullscreen') : uiText('Vollbild','Enter fullscreen');
     btnFullscreen.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
   document.addEventListener('fullscreenchange', onFsChange);
