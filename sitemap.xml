@@ -2,7 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://marcelmolitor.github.io/</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/"/></url>
   <url><loc>https://marcelmolitor.github.io/de.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/"/></url>
-  <url><loc>https://marcelmolitor.github.io/ueber-mich/</loc></url>
+  <url><loc>https://marcelmolitor.github.io/ueber-mich/</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ueber-mich/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ueber-mich/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ueber-mich/en.html</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ueber-mich/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ueber-mich/en.html"/></url>
   <url><loc>https://marcelmolitor.github.io/ecs-food-atlas/</loc></url>
   <url><loc>https://marcelmolitor.github.io/ecs-wissensatlas/</loc></url>
   <url><loc>https://marcelmolitor.github.io/cannabis-sorten/</loc></url>
