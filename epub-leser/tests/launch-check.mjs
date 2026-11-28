@@ -20,4 +20,8 @@ for (const id of ['file-input','dropzone','reader','viewer','reader-language','r
 const version = html.match(/src="(app\.js\?v=[^"]+)"/)?.[1];
 assert.ok(version && sw.includes(version),'Service worker and HTML script versions differ');
 assert.ok(english.includes('#reader-launch-demo'),'English sample link missing');
+for (const id of ['reader-footer-home','reader-footer-books','reader-footer-developer','reader-developer-credit','molitor-related-tools']) assert.ok(ids.includes(id),'Missing '+id);
+for (const match of markup.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(match[1]),'Missing local anchor '+match[1]);
+const related=markup.match(/<aside id="molitor-related-tools"[\s\S]*?<\/aside>/)?.[0] || '';
+for (const path of ['/fotolimit/browser.html','/qr-bruecke/browser.html','/displayfit/browser.html','/sprachwerk-uebersetzer/','/tetherlume/web/']) assert.ok(related.includes(path),'Missing related app '+path);
 console.log('Reader static launch checks passed. Browser behavior requires separate testing.');
