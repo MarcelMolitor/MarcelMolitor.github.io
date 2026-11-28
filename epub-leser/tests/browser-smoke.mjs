@@ -57,6 +57,24 @@ try {
     await page.locator('#viewer iframe').first().waitFor({state:'attached'});
     await page.locator('#btn-close').click();
     await page.locator('#home').waitFor({state:'visible'});
+    // After an online visit, verify the cached shell and saved book work offline.
+    await page.evaluate(async()=>{ await navigator.serviceWorker.ready; });
+    await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:20000});
+    const context=page.context();
+    await context.setOffline(true);
+    try {
+      await page.reload({waitUntil:'load',timeout:30000});
+      assert.equal(await page.locator('html').getAttribute('lang'),'en');
+      const offlineBook=page.locator('#recent-list .book-card').filter({hasText:'Beyond the Blue Horizon'});
+      await offlineBook.waitFor({state:'visible',timeout:20000});
+      await offlineBook.locator('button.open').click();
+      await page.locator('#reader').waitFor({state:'visible',timeout:30000});
+      await page.locator('#r-loading').waitFor({state:'hidden',timeout:30000});
+      assert.match(await page.locator('#r-book-title').innerText(),/Beyond the Blue Horizon/i);
+      await page.locator('#viewer iframe').first().waitFor({state:'attached'});
+      await page.locator('#btn-close').click();
+      await page.locator('#home').waitFor({state:'visible'});
+    } finally { await context.setOffline(false); }
     // Invalid EPUB must be rejected without leaving the reader stuck.
     await page.locator('#file-input').setInputFiles({name:'invalid.epub',mimeType:'application/epub+zip',buffer:Buffer.from('not an EPUB')});
     await page.locator('#home-msg').filter({hasText:/could not read|valid EPUB|damaged/i}).waitFor({state:'visible',timeout:15000});
