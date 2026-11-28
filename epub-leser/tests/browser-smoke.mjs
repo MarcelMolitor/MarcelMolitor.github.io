@@ -1,11 +1,13 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
 const browser = await chromium.launch({headless:true});
 try {
   for (const viewport of [{width:1280,height:800},{width:390,height:844}]) {
     const page = await browser.newPage({viewport});
     const errors=[];
     page.on('pageerror', e=>errors.push(e.message));
+    try {
     await page.goto('http://127.0.0.1:8765/epub-leser/?lang=en',{waitUntil:'load',timeout:60000});
     await page.locator('#reader-sample').waitFor({state:'visible'});
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
@@ -60,7 +62,13 @@ try {
     await page.locator('#home-msg').filter({hasText:/could not read|valid EPUB|damaged/i}).waitFor({state:'visible',timeout:15000});
     await page.locator('#home').waitFor({state:'visible'});
     assert.deepEqual(errors,[],'Unhandled page errors at '+viewport.width+'px');
-    await page.close();
+    } catch (error) {
+      const folder='epub-leser/test-results';
+      await mkdir(folder,{recursive:true});
+      await page.screenshot({path:folder+'/failure-'+viewport.width+'.png',fullPage:true,timeout:10000}).catch(()=>{});
+      await writeFile(folder+'/failure-'+viewport.width+'.txt',String(error.stack||error)+'\nPage errors:\n'+errors.join('\n')+'\nURL: '+page.url());
+      throw error;
+    } finally { await page.close(); }
   }
   console.log('Desktop and mobile viewport reader smoke tests passed.');
 } finally { await browser.close(); }
