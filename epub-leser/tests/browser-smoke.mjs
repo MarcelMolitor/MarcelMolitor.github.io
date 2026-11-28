@@ -9,6 +9,17 @@ try {
     await page.goto('http://127.0.0.1:8765/epub-leser/?lang=en',{waitUntil:'load',timeout:60000});
     await page.locator('#reader-sample').waitFor({state:'visible'});
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    // Verify that related apps and developer navigation preserve the selected locale.
+    for (const lang of ['en','de','en']) {
+      await page.locator('#reader-language').selectOption(lang);
+      await page.waitForFunction(lang=>document.documentElement.lang===lang,lang);
+      const expected=lang==='en'?'/ueber-mich/en.html':'/ueber-mich/';
+      await page.waitForFunction(expected=>document.getElementById('reader-footer-developer').getAttribute('href')===expected,expected);
+      for(const path of ['/fotolimit/browser.html','/qr-bruecke/browser.html','/displayfit/browser.html','/sprachwerk-uebersetzer/']){
+        const href=await page.locator('#molitor-related-tools a[href^="'+path+'"]').getAttribute('href');
+        assert.equal(new URL(href,'http://127.0.0.1:8765').searchParams.get('lang'),lang,'Incorrect related app locale: '+path);
+      }
+    }
     await page.locator('#reader-sample-choice').selectOption('0');
     await page.locator('#reader-sample').click();
     await page.locator('#reader').waitFor({state:'visible',timeout:30000});
