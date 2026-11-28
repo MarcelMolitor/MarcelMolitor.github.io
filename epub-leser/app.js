@@ -313,6 +313,7 @@
   }
 
   function openFromRecent(m) {
+    cancelRemoteDownload();
     var request = ++openRequest;
     homeMessage('');
     showReader();
@@ -392,6 +393,7 @@
       homeMessage(uiText('Bitte wähle eine EPUB-Datei mit der Endung .epub.','Please choose a file ending in .epub.'), true);
       return;
     }
+    cancelRemoteDownload();
     var request = ++openRequest;
     showReader();
     setLoading(true, uiText("Datei wird gelesen …","Reading file …"));
@@ -419,6 +421,8 @@
     } catch (e) { return null; }
   }
 
+  var remoteDownload = null;
+  function cancelRemoteDownload() { if (remoteDownload) { remoteDownload.abort(); remoteDownload = null; } }
   function openFromUrl(raw, opts) {
     opts = opts || {};
     homeMessage('');
@@ -427,10 +431,16 @@
       homeMessage(uiText("Dieses Buch kann nicht geöffnet werden: Aus Sicherheitsgründen lädt der Leser nur Bücher von dieser Website.","For security, the reader only loads remote books hosted on this website."), true);
       return;
     }
+    cancelRemoteDownload();
     var request = ++openRequest;
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    remoteDownload = controller;
+    var timedOut = false;
+    var deadline = setTimeout(function () { timedOut = true; if (controller) controller.abort(); if (request === openRequest && !reader.hidden) failOpen(uiText('Der Download hat zu lange gedauert. Bitte versuche es erneut.','The download timed out. Please try again.')); }, 90000);
+    function finishDownload() { clearTimeout(deadline); if (remoteDownload === controller) remoteDownload = null; }
     showReader();
     setLoading(true, uiText("Buch wird geladen …","Loading book …"));
-    fetch(u.href, { credentials: 'same-origin', redirect: 'error' }).then(function (res) {
+    fetch(u.href, { credentials: 'same-origin', redirect: 'error', signal: controller ? controller.signal : undefined }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       var limit = 100 * 1024 * 1024;
       function tooLarge() { var e = new Error('EPUB_SIZE_LIMIT'); e.sizeLimit = true; return e; }
@@ -449,12 +459,16 @@
       }
       return read();
     }).then(function (buf) {
+      finishDownload();
       if (request !== openRequest || reader.hidden || !buf) return;
       var path = u.pathname;
       var libEntry = LIBRARY.some(function (b) { return LIB_BASE + b.file === path; });
       return openBook(buf, { name: decodeURIComponent(path.split('/').pop() || 'buch.epub'), libUrl: libEntry ? path : null, storeRecent: !libEntry });
     }).catch(function (e) {
+      finishDownload();
+      if (timedOut) return;
       if (request !== openRequest || reader.hidden || (e && e.handled)) return;
+      if (e && e.message === 'HTTP 404') { failOpen(uiText('Das Buch wurde nicht gefunden.','This book could not be found.')); return; }
       if (e && e.sizeLimit) { failOpen(uiText('Bitte wähle eine EPUB-Datei bis 100 MiB.','Please choose an EPUB up to 100 MiB.')); return; }
       failOpen(uiText("Das Buch konnte nicht geladen werden. Bitte prüfe deine Internetverbindung und versuche es erneut.","Could not load the book. Check your internet connection and try again."));
     });
@@ -1250,6 +1264,7 @@
   }
   function closeBook(opts) {
     openRequest++;
+    cancelRemoteDownload();
     opts = opts || {};
     destroySession();
     if (fsElement()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { /* egal */ } }
