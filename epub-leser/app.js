@@ -402,11 +402,15 @@
     var request = ++openRequest;
     showReader();
     setLoading(true, uiText("Datei wird gelesen …","Reading file …"));
-    var p = file.arrayBuffer ? file.arrayBuffer() : new Promise(function (res, rej) {
-      var fr = new FileReader();
-      fr.onload = function () { res(fr.result); };
-      fr.onerror = function () { rej(fr.error); };
-      fr.readAsArrayBuffer(file);
+    var p = Promise.resolve().then(function () {
+      if (typeof file.arrayBuffer === 'function') return file.arrayBuffer();
+      return new Promise(function (res, rej) {
+        var fr = new FileReader();
+        fr.onload = function () { res(fr.result); };
+        fr.onerror = function () { rej(fr.error || new Error('File read failed')); };
+        fr.onabort = function () { rej(new Error('File read aborted')); };
+        fr.readAsArrayBuffer(file);
+      });
     });
     p.then(function (buf) {
       if (request !== openRequest || reader.hidden) return;
