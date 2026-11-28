@@ -1,44 +1,63 @@
-# ◈ MOLITOR · Projekte von Marcel Molitor
+<p align="center"><img src="https://marcelmolitor.github.io/molitor-logo.svg" width="72" alt="MOLITOR"></p>
 
-> 🇩🇪 German Engineering · Digital Freedom
+# MOLITOR — Independent Software & Research
 
-Kostenlose Tools und Atlanten – im Browser und für Windows, ohne Abo.
-**[Zur Projektübersicht](https://marcelmolitor.github.io/de.html)** · [English](https://marcelmolitor.github.io/)
+Independent software, scientific knowledge resources and practical digital tools developed by Marcel Molitor in Germany.
 
-## Im Browser
+**[Explore the portfolio (English)](https://marcelmolitor.github.io/)** · **[Deutsch](https://marcelmolitor.github.io/de.html)** · [Downloads](https://marcelmolitor.github.io/downloads/)
 
-- **[Tetherlume Web](https://marcelmolitor.github.io/tetherlume/web/)** (Early Access) – Android-Handy per USB live im Browser: Live-Video bis 60 FPS, Maus & Tastatur, Dateien und APKs per Drag & Drop, ohne Installation. [Demo ansehen](https://marcelmolitor.github.io/tetherlume/web/#demo)
+## Featured software
 
-  | Plattform | Download |
-  |---|---|
-  | 🌐 Web | [Im Browser starten](https://marcelmolitor.github.io/tetherlume/web/) |
-  | 📲 Android | Android-App mit „Bildschirm im WLAN teilen“: [Test-APK](https://github.com/MarcelMolitor/MarcelMolitor.github.io/releases/download/tetherlume-android-latest/Tetherlume.apk) |
-  | 🖥 Windows | [Windows-Setup](https://github.com/MarcelMolitor/MarcelMolitor.github.io/releases/download/tetherlume-windows-latest/Tetherlume-Setup.exe) · [Windows-Version](https://marcelmolitor.github.io/android-desk/) |
+| Project | Description | Try it |
+| --- | --- | --- |
+| EPUB Reader | Browser-based EPUB reading with bookmarks, notes, themes and reading statistics. | [Open reader](https://marcelmolitor.github.io/epub-leser/?lang=en) |
+| Tetherlume | Early-access Android screen sharing over local Wi-Fi, with optional USB control. | [Open web app](https://marcelmolitor.github.io/tetherlume/web/) |
+| Sprachwerk | Browser translation prototype with an online translation service, offline vocabulary demo and personal glossary. | [Open translator](https://marcelmolitor.github.io/sprachwerk-uebersetzer/?lang=en) |
+| MOLITOR Safety | Digital safety tools, fraud prevention and official warning resources for Germany. | [Explore safety tools](https://marcelmolitor.github.io/police-radar/) |
 
-- **[EPUB-Leser](https://marcelmolitor.github.io/epub-leser/)** – EPUB-Bücher im Browser lesen; Bücher bleiben lokal, mit Themes und Lesezeichen.
+## Endocannabinoid research and education
 
-## Windows-Tools
-
-- [Photo Size Limiter](https://marcelmolitor.github.io/fotolimit/) – JPEG-Kopie unter 1 MB für Online-Formulare
-- [QR Link Transfer](https://marcelmolitor.github.io/qr-bruecke/) – Link per QR-Code aufs Handy
-- [Phone Wallpaper Fitter](https://marcelmolitor.github.io/displayfit/) – Handy-Hintergrund in 1080 × 1920
-
-## Atlanten & Forschung
+Independent educational resources, not medical advice. Evidence from human studies, animal research and laboratory experiments should be interpreted separately.
 
 - [Endocannabinoid Food Atlas](https://marcelmolitor.github.io/ecs-food-atlas/)
 - [Endocannabinoid Knowledge Atlas](https://marcelmolitor.github.io/ecs-wissensatlas/)
 - [Endocannabinoid Hypothesis Atlas](https://marcelmolitor.github.io/ecs-hypothesen/)
+- [ECS Research Lab](https://marcelmolitor.github.io/ecs-forschungslabor/)
+- [ECS Reading Series](https://marcelmolitor.github.io/ecs-lesereihe/)
+- [ECS Questionnaire](https://marcelmolitor.github.io/ecs-tonus-check/)
 - [Cannabis Cultivar Atlas](https://marcelmolitor.github.io/cannabis-sorten/)
 - [German Police Crime Statistics Atlas](https://marcelmolitor.github.io/pks-atlas/)
-- [ECS Research Lab](https://marcelmolitor.github.io/ecs-forschungslabor/) · [ECS Reading Series](https://marcelmolitor.github.io/ecs-lesereihe/) · [ECS Questionnaire](https://marcelmolitor.github.io/ecs-tonus-check/)
-- [Text Translator](https://marcelmolitor.github.io/sprachwerk-uebersetzer/)
 
-## Unterstützen
+## More practical tools
 
-Alle Projekte sind kostenlos. Wenn sie dir helfen, kannst du die Weiterentwicklung freiwillig unterstützen – ohne Gegenleistung, kein Abo, keine steuerlich absetzbare Spende.
+- [Photo Size Limiter](https://marcelmolitor.github.io/fotolimit/)
+- [QR Link Transfer](https://marcelmolitor.github.io/qr-bruecke/)
+- [Phone Wallpaper Fitter](https://marcelmolitor.github.io/displayfit/)
 
-[♡ Mit PayPal unterstützen](https://www.paypal.biz/molitormarcel93)
+## Downloads and feedback
+
+- [Available downloads](https://marcelmolitor.github.io/downloads/)
+- [Releases](https://github.com/MarcelMolitor/MarcelMolitor.github.io/releases)
+- [Report an issue or suggest an improvement](https://github.com/MarcelMolitor/MarcelMolitor.github.io/issues)
+- [Security policy](https://github.com/MarcelMolitor/MarcelMolitor.github.io/security/policy)
+
+Please include the affected project, browser or operating system, and steps to reproduce when reporting a bug. Do not include personal or sensitive data.
+
+## About this portfolio
+
+MOLITOR is the project identity of independent developer and author Marcel Molitor. This repository hosts the public portfolio and web applications. Individual projects may have different maturity levels, dependencies and licensing terms.
+
+[German portfolio](https://marcelmolitor.github.io/de.html) · [Legal notice](https://marcelmolitor.github.io/impressum.html) · [Privacy](https://marcelmolitor.github.io/datenschutz.html)
 
 ---
 
-Design: einheitliches MOLITOR-Corporate-Design (`/molitor.css`, Look von „Tetherlume OS“).
+## Deutsch
+
+Kostenlose Software, digitale Werkzeuge und unabhängige Wissensplattformen. Entdecke die [deutsche Projektübersicht](https://marcelmolitor.github.io/de.html) oder die [Downloads](https://marcelmolitor.github.io/downloads/). Fehler und Verbesserungsvorschläge sind willkommen.
+
+### Freiwillige Unterstützung
+
+Wenn dir ein Projekt hilft, kannst du die Weiterentwicklung freiwillig unterstützen. Keine Gegenleistung, kein Abo, keine steuerlich absetzbare Spende.
+
+[Mit PayPal unterstützen](https://www.paypal.biz/molitormarcel93)
+
