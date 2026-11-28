@@ -18,6 +18,7 @@ Read DRM-free EPUB books directly in your browser, with bookmarks, notes, adjust
 
 | Project | Description | Try it |
 | --- | --- | --- |
+| DigitalCare | Local file header checks, SHA-256 duplicate detection and JSON reports (preview). | [Try DigitalCare](https://marcelmolitor.github.io/digitalcare/) |
 | EPUB Reader | Browser-based EPUB reading with bookmarks, notes, themes and reading statistics. | [Open reader](https://marcelmolitor.github.io/epub-leser/?lang=en) |
 | Tetherlume | Early-access Android screen sharing over local Wi-Fi, with optional USB control. | [Open web app](https://marcelmolitor.github.io/tetherlume/web/) |
 | Sprachwerk | Browser translation prototype with an online translation service, offline vocabulary demo and personal glossary. | [Open translator](https://marcelmolitor.github.io/sprachwerk-uebersetzer/?lang=en) |
