@@ -1,11 +1,11 @@
-const CACHE='molitor-reader-shell-v11';
+const CACHE='molitor-reader-shell-v12';
 const ROOT='/epub-leser/';
 const ASSETS=[ROOT,ROOT+'index.html',ROOT+'english.html',ROOT+'style.css',ROOT+'app.js',ROOT+'reader-icon.svg',ROOT+'manifest.webmanifest','/molitor.css','/molitor-identity.css','/molitor-logo.svg','/ecs-lesereihe/english-epub.js'];
 const LIBS=['https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{
   // Install only when the complete version-matched local shell is available.
   // addAll is atomic: a failed required request prevents partial shell activation.
-  await c.addAll([...ASSETS,ROOT+'app.js?v=reader-launch-library-20261128','/molitor-identity.css?v=brand-1','/molitor-logo.svg?v=1','/ecs-lesereihe/english-epub.js?v=1']);
+  await c.addAll([...ASSETS,ROOT+'app.js?v=reader-launch-library-20261129','/molitor-identity.css?v=brand-1','/molitor-logo.svg?v=1','/ecs-lesereihe/english-epub.js?v=1']);
   await Promise.allSettled(LIBS.map(async url=>{
     const response=await fetch(url,{mode:'cors',credentials:'omit',redirect:'error'});
     if(response.ok)await c.put(url,response);
