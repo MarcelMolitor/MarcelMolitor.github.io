@@ -941,6 +941,7 @@
     if (!S || !S.locationsReady) return;
     S.dragging = true;
     progPct.textContent = fmtPct(range.value / 1000);
+    range.setAttribute('aria-valuetext', fmtPct(range.value / 1000) + uiText(' gelesen',' read'));
   });
   range.addEventListener('change', function () {
     if (!S || !S.locationsReady) return;
