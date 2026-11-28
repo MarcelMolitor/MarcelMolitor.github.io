@@ -1016,20 +1016,20 @@
   function renderMarks(st) {
     clear(marksList);
     if (!st.marks.length) {
-      marksList.appendChild(el('li', { class: 'pane-note', text: 'Noch keine Lesezeichen gesetzt.' }));
+      marksList.appendChild(el('li', { class: 'pane-note', text: uiText('Noch keine Lesezeichen gesetzt.','No bookmarks yet.') }));
       return;
     }
     st.marks.forEach(function (m, i) {
-      var meta = [m.chapter || 'Lesezeichen'];
+      var meta = [m.chapter || uiText('Lesezeichen','Bookmark')];
       if (typeof m.pct === 'number') meta.push(fmtPct(m.pct));
-      try { meta.push(new Date(m.time).toLocaleDateString('de-DE')); } catch (e) { /* egal */ }
-      var a = el('a', { href: '#' }, [el('small', { text: meta.join(' · ') }), m.text || 'Gespeicherte Stelle']);
+      try { meta.push(new Date(m.time).toLocaleDateString(englishUI?'en-US':'de-DE')); } catch (e) { /* egal */ }
+      var a = el('a', { href: '#' }, [el('small', { text: meta.join(' · ') }), m.text || uiText('Gespeicherte Stelle','Saved location')]);
       a.addEventListener('click', function (e) {
         e.preventDefault();
         closeDrawer();
         st.rendition.display(m.cfi).catch(function () { toast(uiText("Diese Stelle konnte nicht angezeigt werden.","This location could not be displayed.")); });
       });
-      var rm = el('button', { class: 'remove', type: 'button', 'aria-label': 'Lesezeichen entfernen', title: 'Entfernen', text: '×' });
+      var rm = el('button', { class: 'remove', type: 'button', 'aria-label': uiText('Lesezeichen entfernen','Remove bookmark'), title: uiText('Entfernen','Remove'), text: '×' });
       rm.addEventListener('click', function () {
         st.marks.splice(i, 1);
         lsSet('marks:' + st.key, st.marks);
