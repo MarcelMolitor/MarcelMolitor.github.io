@@ -6,6 +6,14 @@ Independent software, scientific knowledge resources and practical digital tools
 
 **[Explore the portfolio (English)](https://marcelmolitor.github.io/)** · **[Deutsch](https://marcelmolitor.github.io/de.html)** · [Downloads](https://marcelmolitor.github.io/downloads/)
 
+## Featured product — MOLITOR EPUB Reader
+
+[![Open the free EPUB Reader](https://marcelmolitor.github.io/epub-leser/og.png)](https://marcelmolitor.github.io/epub-leser/?lang=en)
+
+Read DRM-free EPUB books directly in your browser, with bookmarks, notes, adjustable typography and reading statistics.
+
+**[Start reading](https://marcelmolitor.github.io/epub-leser/?lang=en)** · [English product page](https://marcelmolitor.github.io/epub-leser/english.html) · [Documentation](epub-leser/README.md)
+
 ## Featured software
 
 | Project | Description | Try it |
@@ -26,13 +34,23 @@ Independent educational resources, not medical advice. Evidence from human studi
 - [ECS Reading Series](https://marcelmolitor.github.io/ecs-lesereihe/)
 - [ECS Questionnaire](https://marcelmolitor.github.io/ecs-tonus-check/)
 - [Cannabis Cultivar Atlas](https://marcelmolitor.github.io/cannabis-sorten/)
+## Civic data and entertainment
+
 - [German Police Crime Statistics Atlas](https://marcelmolitor.github.io/pks-atlas/)
+- [Politik Trumpf — browser card game](https://github.com/MarcelMolitor/politik-trumpf)
 
 ## More practical tools
 
 - [Photo Size Limiter](https://marcelmolitor.github.io/fotolimit/)
 - [QR Link Transfer](https://marcelmolitor.github.io/qr-bruecke/)
 - [Phone Wallpaper Fitter](https://marcelmolitor.github.io/displayfit/)
+
+## Project repositories
+
+- [Sprachwerk](https://github.com/MarcelMolitor/sprachwerk-uebersetzer)
+- [Endocannabinoid Food Atlas](https://github.com/MarcelMolitor/ecs-food-atlas)
+- [Endocannabinoid Knowledge Atlas](https://github.com/MarcelMolitor/ecs-wissensatlas)
+- [Endocannabinoid Tonus Check](https://github.com/MarcelMolitor/ecs-tonus-check)
 
 ## Downloads and feedback
 
