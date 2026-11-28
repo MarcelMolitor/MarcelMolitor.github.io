@@ -210,15 +210,16 @@
       var resume=$('resume-reading');
       if(!resume){resume=el('section',{id:'resume-reading',class:'section'});recentSection.parentNode.insertBefore(resume,recentSection);}
       clear(resume);
-      var latest=all.find(function(m){var p=lsGet('pos:'+m.id,null);return p&&p.cfi&&!(typeof p.pct==='number'&&p.pct>=0.99);})||all[0];
+      var latest=all.find(function(m){var p=lsGet('pos:'+m.id,null);return p&&p.cfi&&!(typeof p.pct==='number'&&p.pct>=0.99);});
       resume.hidden=!latest;
       if(latest){
         resume.style.cssText='padding:20px;border:1px solid #829bd1;border-radius:18px;background:var(--reader-accent,#3458d4);color:white';
         resume.appendChild(el('h2',{text:en?'Continue reading':'Weiterlesen'}));
         var title=el('p',{text:latest.title||latest.name||'EPUB'});title.style.cssText='font-size:1.2rem;font-weight:700;margin:8px 0';resume.appendChild(title);
+        if(latest.author){var author=el('p',{text:latest.author});author.style.cssText='margin:0 0 12px;color:inherit;opacity:.9';resume.appendChild(author);}
         var pos=lsGet('pos:'+latest.id,null);
-        if(pos&&typeof pos.pct==='number'){var p=el('progress',{max:'1',value:String(Math.max(0,Math.min(1,pos.pct))),'aria-label':en?'Reading progress':'Lesefortschritt'});p.style.cssText='width:100%;accent-color:white';resume.appendChild(p);resume.appendChild(el('p',{text:fmtPct(pos.pct)}));}
-        var go=el('button',{class:'btn',type:'button',text:en?'Open book':'Buch öffnen'});go.style.cssText='background:white;color:#17243a';go.onclick=function(){openFromRecent(latest)};resume.appendChild(go);
+        if(pos&&Number.isFinite(pos.pct)){var p=el('progress',{max:'1',value:String(Math.max(0,Math.min(1,pos.pct))),'aria-label':en?'Reading progress':'Lesefortschritt'});p.style.cssText='width:100%;accent-color:white';resume.appendChild(p);resume.appendChild(el('p',{text:fmtPct(pos.pct)}));}
+        var go=el('button',{class:'btn',type:'button',text:en?'Resume book':'Weiterlesen'});go.style.cssText='background:white;color:#17243a';go.onclick=function(){openFromRecent(latest)};resume.appendChild(go);
       }
       var controls = $('shelf-sort');
       if (!controls) {
