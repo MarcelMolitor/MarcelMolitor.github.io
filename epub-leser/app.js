@@ -371,6 +371,7 @@
   function renderLibrary() {
     clear(libraryList);
     var map = lsGet('lib', {});
+    if (!map || typeof map !== 'object' || Array.isArray(map)) map = {};
     LIBRARY.forEach(function (b) {
       var url = LIB_BASE + b.file;
       var key = map[url];
@@ -537,7 +538,7 @@
       st.marks = lsGet('marks:' + st.key, []); if (!Array.isArray(st.marks)) st.marks = [];
 
       if (opts.libUrl) {
-        var map = lsGet('lib', {}); map[opts.libUrl] = st.key; lsSet('lib', map);
+        var map = lsGet('lib', {}); if (!map || typeof map !== 'object' || Array.isArray(map)) map = {}; map[opts.libUrl] = st.key; lsSet('lib', map);
       }
 
       // Rendition aufbauen
@@ -547,14 +548,17 @@
 
       var pos = lsGet('pos:' + st.key, null);
       setLoading(true, uiText("Seite wird aufgebaut …","Rendering page …"));
-      var shown = pos && pos.cfi
-        ? rendition.display(pos.cfi).catch(function () { return rendition.display(); })
+      var canResume = !!(pos && typeof pos.cfi === 'string' && pos.cfi.trim());
+      var resumeFailed = false;
+      var shown = canResume
+        ? Promise.resolve().then(function () { return rendition.display(pos.cfi); }).catch(function (err) { if (my !== session) throw err; resumeFailed = true; return rendition.display(); })
         : rendition.display();
       return withTimeout(shown, 30000, 'Zeitüberschreitung').then(function () {
         if (my !== session) return;
         setLoading(false);
         questReady=true;questActiveAt=Date.now();questTick=Date.now();questAdd('open',1);
-        if (pos && pos.cfi) toast(uiText("Weiter an deiner letzten Leseposition","Resuming your last reading position"));
+        if (canResume && !resumeFailed) toast(uiText("Weiter an deiner letzten Leseposition","Resuming your last reading position"));
+        else if (resumeFailed) toast(uiText('Die gespeicherte Leseposition ist nicht verfügbar. Das Buch beginnt am Anfang.','Saved position unavailable. Opening at the beginning.'));
 
         // Inhaltsverzeichnis
         book.loaded.navigation.then(function (nav) {
@@ -568,7 +572,7 @@
 
         // Zuletzt gelesen speichern
         if (opts.storeRecent && idbOk) {
-          var meta = { id: st.key, title: st.title, author: st.author, name: opts.name || '', size: st.size, time: Date.now(), pct: pos ? pos.pct : 0 };
+          var meta = { id: st.key, title: st.title, author: st.author, name: opts.name || '', size: st.size, time: Date.now(), pct: !resumeFailed && pos && Number.isFinite(pos.pct) ? Math.max(0,Math.min(1,pos.pct)) : 0 };
           getCoverBlob(book).then(function (blob) {
             if (blob) meta.cover = blob;
           }).catch(function () {}).then(function () {
