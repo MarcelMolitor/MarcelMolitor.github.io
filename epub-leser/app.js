@@ -762,11 +762,11 @@
   /* ===================== Navigation ===================== */
   function turnPage(direction) {
     var st = S;
-    if (!st || !st.rendition || st.turnPending) return;
+    if (!st || !st.rendition || st.turnPending || ['next','prev'].indexOf(direction) === -1) return;
     if (st.location && (direction === 'next' ? st.location.atEnd : st.location.atStart)) return;
     st.turnPending = true;
     Promise.resolve().then(function () {
-      if (st === S) return st.rendition[direction]();
+      if (st === S) return withTimeout(st.rendition[direction](), 12000, 'Page turn timed out');
     }).catch(function () {
       if (st === S) toast(uiText('Seite konnte nicht gewechselt werden.','Could not turn the page.'));
     }).then(function () { st.turnPending = false; });
@@ -832,7 +832,7 @@
     // Speichern
     if (st.key) {
       var prev = lsGet('pos:' + st.key, {}) || {};
-      lsSet('pos:' + st.key, { cfi: cfi, pct: pct != null ? pct : prev.pct || 0, time: Date.now() });
+      lsSet('pos:' + st.key, { cfi: cfi, pct: pct != null ? pct : (Number.isFinite(prev.pct) ? Math.max(0,Math.min(1,prev.pct)) : 0), time: Date.now() });
       clearTimeout(st.saveTimer);
       if (idbOk && pct != null) {
         st.saveTimer = setTimeout(function () {
@@ -841,6 +841,17 @@
       }
     }
   }
+
+  function flushReadingProgress() {
+    var st = S;
+    if (!st || !st.key || !idbOk) return;
+    var saved = lsGet('pos:' + st.key, null);
+    if (!saved || !Number.isFinite(saved.pct)) return;
+    clearTimeout(st.saveTimer);
+    idbUpdateMeta(st.key, { pct: Math.max(0,Math.min(1,saved.pct)), time: saved.time || Date.now() }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) flushReadingProgress(); });
+  window.addEventListener('pagehide', flushReadingProgress);
 
   function spineIndexOf(book, href) {
     if (!href) return -1;
