@@ -203,7 +203,7 @@
       coverUrls = [];
       clear(recentList);
       all = (all || []).sort(function (a, b) { return (b.time || 0) - (a.time || 0); });
-      var en = new URLSearchParams(location.search).get('lang') === 'en';
+      var en = englishUI;
       var resume=$('resume-reading');
       if(!resume){resume=el('section',{id:'resume-reading',class:'section'});recentSection.parentNode.insertBefore(resume,recentSection);}
       clear(resume);
@@ -338,7 +338,7 @@
 
   /* ===================== Karten (Bibliothek / Zuletzt) ===================== */
   function bookCard(o) {
-    var en = new URLSearchParams(location.search).get('lang') === 'en';
+    var en = englishUI;
     var cover = el('div', { class: 'cover ' + (o.cover || 'c1'), 'aria-hidden': 'true' });
     if (o.coverImg) cover.appendChild(o.coverImg); else cover.textContent = o.title;
     var meta = el('div', { class: 'book-meta' }, [el('b', { text: o.title })]);
@@ -511,13 +511,13 @@
     }).then(function (md) {
       if (my !== session) return;
       md = md || {};
-      st.title = (md.title || '').trim() || (opts.name || 'Unbenanntes Buch').replace(/\.epub$/i, '');
-      st.author = (md.creator || '').trim();
+      st.title = String(md.title || '').trim() || String(opts.name || uiText('Unbenanntes Buch','Untitled book')).replace(/\.epub$/i, '');
+      st.author = String(md.creator || '').trim();
       st.key = makeKey(st.title, st.size);
       st.rtl = md.direction === 'rtl' || (book.package && book.package.metadata && book.package.metadata.direction === 'rtl');
       rTitle.textContent = st.title;
       document.title = st.title + (englishUI ? ' · EPUB Reader · MOLITOR' : ' · EPUB-Leser · MOLITOR');
-      st.marks = lsGet('marks:' + st.key, []) || [];
+      st.marks = lsGet('marks:' + st.key, []); if (!Array.isArray(st.marks)) st.marks = [];
 
       if (opts.libUrl) {
         var map = lsGet('lib', {}); map[opts.libUrl] = st.key; lsSet('lib', map);
@@ -712,11 +712,11 @@
     try { r.themes.font(FONTS[settings.font]); } catch (e) { /* egal */ }
   }
   function saveSettings() { lsSet('settings', settings); applySettingsToRendition(); }
-  window.molitorReadingPreferences={get:function(){var o={};['fontSize','theme','font','lineHeight','spread','margin'].forEach(function(k){if(settings[k]!==undefined)o[k]=settings[k];});return o;},set:function(o){if(!o||typeof o!=='object')throw Error('Invalid preferences');if(typeof o.fontSize==='number'&&o.fontSize>=50&&o.fontSize<=300)settings.fontSize=o.fontSize;if(['hell','sepia','dunkel'].includes(o.theme))settings.theme=o.theme;if(['serif','sans'].includes(o.font))settings.font=o.font;if([1.4,1.65,1.9].includes(o.lineHeight))settings.lineHeight=o.lineHeight;if(['none','auto'].includes(o.spread))settings.spread=o.spread;if([0,12,24].includes(o.margin))settings.margin=o.margin;lsSet('settings',settings);location.reload();}};
+  window.molitorReadingPreferences={get:function(){var o={};['fontSize','theme','font','lineHeight','spread','margin'].forEach(function(k){if(settings[k]!==undefined)o[k]=settings[k];});return o;},set:function(o){if(!o||typeof o!=='object')throw Error('Invalid preferences');if(typeof o.fontSize==='number'&&Number.isFinite(o.fontSize))settings.fontSize=Math.max(80,Math.min(200,o.fontSize));if(['hell','sepia','dunkel'].includes(o.theme))settings.theme=o.theme;if(['serif','sans'].includes(o.font))settings.font=o.font;if([1.4,1.65,1.9].includes(o.lineHeight))settings.lineHeight=o.lineHeight;if(['none','auto'].includes(o.spread))settings.spread=o.spread;if([0,12,24].includes(o.margin))settings.margin=o.margin;lsSet('settings',settings);location.reload();}};
 
   var readingOptions=document.createElement('div');
   readingOptions.className='set-row';
-  var english=new URLSearchParams(location.search).get('lang')==='en';
+  var english=englishUI;
   readingOptions.innerHTML='<label class="set-label" for="reading-spacing">'+(english?'Line spacing':'Zeilenabstand')+'</label><select id="reading-spacing"><option value="1.4">'+(english?'Compact':'Kompakt')+'</option><option value="1.65">'+(english?'Comfortable':'Komfortabel')+'</option><option value="1.9">'+(english?'Spacious':'Großzügig')+'</option></select><label class="set-label" for="reading-spread">'+(english?'Page layout':'Seitenlayout')+'</label><select id="reading-spread"><option value="auto">'+(english?'Automatic (two pages on wide screens)':'Automatisch (Doppelseite auf breiten Bildschirmen)')+'</option><option value="none">'+(english?'Single page':'Einzelseite')+'</option></select>';
   $('settings').appendChild(readingOptions);
   readingOptions.insertAdjacentHTML('beforeend','<label class="set-label" for="reading-margin">'+(english?'Page margins':'Seitenränder')+'</label><select id="reading-margin"><option value="0">'+(english?'Narrow':'Schmal')+'</option><option value="12">'+(english?'Medium':'Mittel')+'</option><option value="24">'+(english?'Wide':'Breit')+'</option></select>');
