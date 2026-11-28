@@ -58,13 +58,16 @@ try {
     await page.locator('#btn-close').click();
     await page.locator('#home').waitFor({state:'visible'});
     // After an online visit, verify the cached shell and saved book work offline.
-    await page.evaluate(async()=>{ await navigator.serviceWorker.ready; });
+    await page.waitForFunction(async()=>Boolean(await navigator.serviceWorker.getRegistration()),null,{timeout:20000});
+    await page.waitForFunction(async()=>Boolean((await navigator.serviceWorker.getRegistration())?.active),null,{timeout:30000});
     await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:20000});
+    await page.locator('#reader-offline-status').filter({hasText:'Reader files cached for offline use.'}).waitFor({state:'visible',timeout:20000});
     const context=page.context();
     await context.setOffline(true);
     try {
       await page.reload({waitUntil:'load',timeout:30000});
       assert.equal(await page.locator('html').getAttribute('lang'),'en');
+      await page.locator('#reader-offline-status').filter({hasText:'Offline · Reader files available.'}).waitFor({state:'visible',timeout:20000});
       const offlineBook=page.locator('#recent-list .book-card').filter({hasText:'Beyond the Blue Horizon'});
       await offlineBook.waitFor({state:'visible',timeout:20000});
       await offlineBook.locator('button.open').click();
@@ -75,6 +78,7 @@ try {
       await page.locator('#btn-close').click();
       await page.locator('#home').waitFor({state:'visible'});
     } finally { await context.setOffline(false); }
+    await page.locator('#reader-offline-status').filter({hasText:'Reader files cached for offline use.'}).waitFor({state:'visible',timeout:20000});
     // Invalid EPUB must be rejected without leaving the reader stuck.
     await page.locator('#file-input').setInputFiles({name:'invalid.epub',mimeType:'application/epub+zip',buffer:Buffer.from('not an EPUB')});
     await page.locator('#home-msg').filter({hasText:/could not read|valid EPUB|damaged/i}).waitFor({state:'visible',timeout:15000});
