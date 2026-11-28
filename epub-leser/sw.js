@@ -1,9 +1,11 @@
-const CACHE='molitor-reader-shell-v8';
+const CACHE='molitor-reader-shell-v9';
 const ROOT='/epub-leser/';
 const ASSETS=[ROOT,ROOT+'index.html',ROOT+'english.html',ROOT+'style.css',ROOT+'app.js',ROOT+'reader-icon.svg',ROOT+'manifest.webmanifest','/molitor.css','/molitor-identity.css','/molitor-logo.svg','/ecs-lesereihe/english-epub.js'];
 const LIBS=['https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{
   await c.addAll(ASSETS);
+  // Precache the exact asset versions referenced by the launch page.
+  await Promise.allSettled([ROOT+'app.js?v=reader-launch-stability-20261128','/molitor-identity.css?v=brand-1','/molitor-logo.svg?v=1','/ecs-lesereihe/english-epub.js?v=1'].map(url=>c.add(url)));
   await Promise.allSettled(LIBS.map(async url=>{
     const response=await fetch(url,{mode:'cors',credentials:'omit',redirect:'error'});
     if(response.ok)await c.put(url,response);
@@ -27,8 +29,10 @@ self.addEventListener('fetch',e=>{
   const navigation=e.request.mode==='navigate';
   const versionedAsset=[ROOT+'app.js',ROOT+'style.css','/molitor.css','/molitor-identity.css','/molitor-logo.svg','/ecs-lesereihe/english-epub.js'].includes(u.pathname)&&/^\?v=[a-zA-Z0-9._-]+$/.test(u.search);
   if(u.search&&!navigation&&!versionedAsset)return;
-  const key=new URL(u.pathname,self.location.origin).href;
+  // Preserve versioned asset keys to avoid serving incompatible JS/CSS offline.
+  const key=versionedAsset?u.href:new URL(u.pathname,self.location.origin).href;
   e.respondWith(fetch(e.request,{cache:'no-cache'}).then(async response=>{
+    if(navigation&&response.status>=500){const c=await caches.open(CACHE);const saved=await c.match(key);if(saved)return saved;}
     if(response.ok&&!response.redirected){try{const c=await caches.open(CACHE);await c.put(key,response.clone());}catch(err){/* cache failure must not block reading */}}
     return response;
   }).catch(async()=>{const c=await caches.open(CACHE);return await c.match(key)||Response.error();}));
