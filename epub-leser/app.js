@@ -1485,7 +1485,13 @@
   var questKey='quests-v1', quest=lsGet(questKey,null), questActiveAt=0, questTick=Date.now(), questReady=false;
   function questDay(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
   function questNew(){return {enabled:false,xp:0,day:questDay(),counts:{open:0,minutes:0,note:0,highlight:0},claimed:{},seconds:0,days:0};}
-  if(!quest||typeof quest.xp!=='number'||!quest.counts||!quest.claimed)quest=questNew();
+  if(!quest||typeof quest!=='object'||Array.isArray(quest))quest=questNew();
+  quest.xp=Number.isSafeInteger(quest.xp)&&quest.xp>=0?quest.xp:0;
+  quest.seconds=Number.isFinite(quest.seconds)&&quest.seconds>=0?quest.seconds:0;
+  quest.days=Number.isSafeInteger(quest.days)&&quest.days>=0?quest.days:0;
+  quest.enabled=quest.enabled===true;
+  if(!quest.counts||typeof quest.counts!=='object'||Array.isArray(quest.counts))quest.counts={open:0,minutes:0,note:0,highlight:0};
+  if(!quest.claimed||typeof quest.claimed!=='object'||Array.isArray(quest.claimed))quest.claimed={};
   var questDefs=[['open',1,50,'Erstes Kapitel','First chapter','Öffne ein Buch','Open a book'],['minutes',15,100,'Deep Focus','Deep focus','15 Minuten aktive Lesezeit','15 minutes of active reading time'],['highlight',3,75,'Wissensjäger','Knowledge hunter','Speichere drei neue Markierungen','Save three new highlights'],['note',1,50,'Der Gelehrte','The scholar','Speichere eine Notiz','Save a note']];
   function questWeek(){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
   var weeklyDefs=[['minutes',60,200,'Lesereise','Reading journey','60 Minuten aktive Lesezeit','60 minutes of active reading time'],['note',5,125,'Ideensammler','Idea collector','5 gespeicherte Notizen','5 saved notes'],['highlight',10,150,'Textentdecker','Passage explorer','10 neue Markierungen','10 new highlights']];
