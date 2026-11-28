@@ -18,6 +18,22 @@ try {
     await page.locator('#btn-next').click();
     await page.locator('#btn-close').click();
     await page.locator('#home').waitFor({state:'visible'});
+    // Library persistence: wait for asynchronous IndexedDB writes before reloading.
+    await page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.startsWith('epubleser:pos:')),null,{timeout:15000});
+    await page.reload({waitUntil:'load',timeout:60000});
+    const savedBook=page.locator('#recent-list .book-card').filter({hasText:'Beyond the Blue Horizon'});
+    await savedBook.waitFor({state:'visible',timeout:20000});
+    await savedBook.locator('button.open').click();
+    await page.locator('#reader').waitFor({state:'visible',timeout:30000});
+    await page.locator('#r-loading').waitFor({state:'hidden',timeout:60000});
+    assert.match(await page.locator('#r-book-title').innerText(),/Beyond the Blue Horizon/i);
+    await page.locator('#viewer iframe').first().waitFor({state:'attached'});
+    await page.locator('#btn-close').click();
+    await page.locator('#home').waitFor({state:'visible'});
+    // Invalid EPUB must be rejected without leaving the reader stuck.
+    await page.locator('#file-input').setInputFiles({name:'invalid.epub',mimeType:'application/epub+zip',buffer:Buffer.from('not an EPUB')});
+    await page.locator('#home-msg').filter({hasText:/could not read|valid EPUB|damaged/i}).waitFor({state:'visible',timeout:15000});
+    await page.locator('#home').waitFor({state:'visible'});
     assert.deepEqual(errors,[],'Unhandled page errors at '+viewport.width+'px');
     await page.close();
   }
