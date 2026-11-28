@@ -46,6 +46,10 @@ Independent educational resources, not medical advice. Evidence from human studi
 - [QR Link Transfer](https://marcelmolitor.github.io/qr-bruecke/)
 - [Phone Wallpaper Fitter](https://marcelmolitor.github.io/displayfit/)
 
+## Repository structure
+
+[Project directory map and maintenance conventions](PROJECTS.md) · [DigitalCare documentation](digitalcare/README.md) · [Development guidelines](AGENTS.md)
+
 ## Project repositories
 
 - [Sprachwerk](https://github.com/MarcelMolitor/sprachwerk-uebersetzer)
