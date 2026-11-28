@@ -20,6 +20,20 @@ try {
     await page.locator('#home').waitFor({state:'visible'});
     // Library persistence: wait for asynchronous IndexedDB writes before reloading.
     await page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.startsWith('epubleser:pos:')),null,{timeout:15000});
+    await page.waitForFunction(()=>new Promise(resolve=>{
+      const req=indexedDB.open('molitor-epub-leser',1);
+      req.onerror=()=>resolve(false);
+      req.onsuccess=()=>{
+        const db=req.result;
+        if(!db.objectStoreNames.contains('files')){db.close();resolve(false);return;}
+        const tx=db.transaction(['meta','files'],'readonly');
+        const meta=tx.objectStore('meta').getAll();
+        const files=tx.objectStore('files').count();
+        tx.oncomplete=()=>{db.close();resolve(meta.result.some(m=>m.title==='Beyond the Blue Horizon')&&files.result>0);};
+        tx.onerror=()=>{db.close();resolve(false);};
+        tx.onabort=()=>{db.close();resolve(false);};
+      };
+    }),null,{timeout:20000});
     await page.reload({waitUntil:'load',timeout:60000});
     const savedBook=page.locator('#recent-list .book-card').filter({hasText:'Beyond the Blue Horizon'});
     await savedBook.waitFor({state:'visible',timeout:20000});
