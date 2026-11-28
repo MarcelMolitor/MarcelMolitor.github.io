@@ -945,11 +945,20 @@
   });
   range.addEventListener('change', function () {
     if (!S || !S.locationsReady) return;
-    S.dragging = false;
+    var st = S;
+    st.dragging = false;
     var p = Math.max(0, Math.min(1, range.value / 1000));
-    var cfi = null;
-    try { cfi = S.book.locations.cfiFromPercentage(p); } catch (e) { cfi = null; }
-    if (cfi) S.rendition.display(cfi).catch(function () { toast(uiText("Diese Stelle konnte nicht angezeigt werden.","This location could not be displayed.")); });
+    var seek = st.seekRequest = (st.seekRequest || 0) + 1;
+    Promise.resolve().then(function () {
+      if (st !== S || seek !== st.seekRequest) return;
+      var cfi = st.book.locations.cfiFromPercentage(p);
+      if (!cfi) throw new Error('Invalid reading location');
+      return withTimeout(st.rendition.display(cfi), 12000, 'Reading location timed out');
+    }).catch(function () {
+      if (st !== S || seek !== st.seekRequest) return;
+      if (st.location && !st.dragging) onRelocated(st, st.location);
+      toast(uiText("Diese Stelle konnte nicht angezeigt werden.","This location could not be displayed."));
+    });
   });
 
   /* ===================== Lesezeichen ===================== */
