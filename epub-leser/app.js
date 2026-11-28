@@ -196,13 +196,16 @@
     });
   }
   var coverUrls = [];
+  var recentRenderVersion = 0;
   function renderRecent() {
+    var renderVersion = ++recentRenderVersion;
     if (!idbOk) { recentSection.hidden = true; if($('resume-reading'))$('resume-reading').hidden=true; return Promise.resolve(); }
     return idbAllMeta().then(function (all) {
+      if (renderVersion !== recentRenderVersion) return;
       coverUrls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) { /* egal */ } });
       coverUrls = [];
       clear(recentList);
-      all = (all || []).sort(function (a, b) { return (b.time || 0) - (a.time || 0); });
+      all = (Array.isArray(all) ? all : []).filter(function(m){return m && typeof m.id === 'string';}).sort(function (a, b) { return (b.time || 0) - (a.time || 0); });
       var en = englishUI;
       var resume=$('resume-reading');
       if(!resume){resume=el('section',{id:'resume-reading',class:'section'});recentSection.parentNode.insertBefore(resume,recentSection);}
@@ -233,7 +236,7 @@
         filter.addEventListener('click',function(){filter.setAttribute('aria-pressed',String(filter.getAttribute('aria-pressed')!=='true'));renderRecent();});
       }
       var only=filter.getAttribute('aria-pressed')==='true';
-      function progress(m){var p=lsGet('pos:'+m.id,null);return p&&typeof p.pct==='number'?p.pct:Number(m.pct)||0;}
+      function progress(m){var p=lsGet('pos:'+m.id,null),v=p&&Number.isFinite(p.pct)?p.pct:Number(m.pct);return Number.isFinite(v)?Math.max(0,Math.min(1,v)):0;}
       if(controls.value==='title')all.sort(function(a,b){return String(a.title||'').localeCompare(String(b.title||''),en?'en':'de');});
       if(controls.value==='author')all.sort(function(a,b){return String(a.author||'').localeCompare(String(b.author||''),en?'en':'de');});
       if(controls.value==='progress')all.sort(function(a,b){return progress(b)-progress(a);});
@@ -274,13 +277,13 @@
         if(!terms.every(function(term){return normalizeShelf((m.title||'')+' '+(m.author||'')+' '+(m.name||'')).includes(term);}))return;
         shown++;
         var pos = lsGet('pos:' + m.id, null);
-        var pct = pos && typeof pos.pct === 'number' ? pos.pct : m.pct;
+        var pct = progress(m);
         var coverImg = null;
         if (m.cover instanceof Blob) {
           try {
             var u = URL.createObjectURL(m.cover);
             coverUrls.push(u);
-            coverImg = el('img', { src: u, alt: '' });
+            coverImg = el('img', { src: u, alt: '', loading: 'lazy', decoding: 'async' });
           } catch (e) { coverImg = null; }
         }
         var card = bookCard({
@@ -309,7 +312,7 @@
       });
       if(!all.length){var empty=el('li',{class:'shelf-empty'});empty.style.cssText='grid-column:1/-1;padding:24px;border:1px dashed #829bd1;border-radius:14px;text-align:center';empty.appendChild(el('h3',{text:en?'Your library starts here':'Hier beginnt deine Bibliothek'}));empty.appendChild(el('p',{text:en?'Add a DRM-free EPUB to keep your books and reading progress on this device.':'Füge ein DRM-freies EPUB hinzu, um Bücher und Lesefortschritt auf diesem Gerät zu speichern.'}));var add=el('button',{class:'btn',type:'button',text:en?'Add your first book':'Erstes Buch hinzufügen'});add.onclick=function(){$('file-input').click();};empty.appendChild(add);recentList.appendChild(empty);summary.textContent=en?'0 books':'0 Bücher';return;}
       summary.textContent=shown?(en?shown+' of '+all.length+' books':shown+' von '+all.length+' Büchern'):(en?'No matching books. Try changing your filters.':'Keine passenden Bücher. Ändere deine Filter.');
-    }).catch(function () { recentSection.hidden = true; });
+    }).catch(function () { if(renderVersion===recentRenderVersion){recentSection.hidden = true; if($('resume-reading'))$('resume-reading').hidden=true;} });
   }
 
   function openFromRecent(m) {
