@@ -46,5 +46,8 @@ Name: "{group}\Tetherlume"; Filename: "{app}\Android-Desk.exe"
 Name: "{group}\Uninstall Tetherlume"; Filename: "{uninstallexe}"
 
 
+[Registry]
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "TetherlumeDesktop"; Flags: dontcreatekey uninsdeletevalue
+
 [UninstallDelete]
 Type: files; Name: "{app}\PRIVACY.md"

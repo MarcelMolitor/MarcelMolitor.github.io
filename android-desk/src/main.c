@@ -9,6 +9,8 @@
 #include <wchar.h>
 #include <stdio.h>
 
+static const wchar_t *runKey=L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
+static const wchar_t *runName=L"TetherlumeDesktop";
 static const wchar_t *settings = L"Software\\Molitor\\AndroidDesk";
 static HANDLE session;
 static BOOL mirrorArranged;
@@ -66,6 +68,32 @@ static HBRUSH backgroundBrush;
 static HBRUSH headerBrush;
 static HBRUSH statusBrush;
 static const wchar_t *tr(const wchar_t *en,const wchar_t *de) { return german ? de : en; }
+/* Per-user, opt-in Windows sign-in startup; no service or elevation. */
+static BOOL startup_command(wchar_t *out,DWORD count){
+    wchar_t exe[MAX_PATH];
+    DWORD n=GetModuleFileNameW(NULL,exe,MAX_PATH);
+    if(!n || n>=MAX_PATH)return FALSE;
+    return SUCCEEDED(StringCchPrintfW(out,count,L"\"%ls\"",exe)) && wcslen(out)<=260;
+}
+static BOOL startup_enabled(void){
+    wchar_t expected[MAX_PATH+3],actual[MAX_PATH+3]; DWORD bytes=sizeof(actual);
+    return startup_command(expected,MAX_PATH+3) &&
+        RegGetValueW(HKEY_CURRENT_USER,runKey,runName,RRF_RT_REG_SZ,NULL,actual,&bytes)==ERROR_SUCCESS &&
+        _wcsicmp(actual,expected)==0;
+}
+static BOOL set_startup(BOOL enabled){
+    if(enabled){
+        wchar_t cmd[MAX_PATH+3];
+        if(!startup_command(cmd,MAX_PATH+3))return FALSE;
+        return RegSetKeyValueW(HKEY_CURRENT_USER,runKey,runName,REG_SZ,cmd,(DWORD)((wcslen(cmd)+1)*sizeof(wchar_t)))==ERROR_SUCCESS;
+    }
+    HKEY key;
+    LONG result=RegOpenKeyExW(HKEY_CURRENT_USER,runKey,0,KEY_SET_VALUE,&key);
+    if(result==ERROR_FILE_NOT_FOUND)return TRUE;
+    if(result!=ERROR_SUCCESS)return FALSE;
+    result=RegDeleteValueW(key,runName);RegCloseKey(key);
+    return result==ERROR_SUCCESS || result==ERROR_FILE_NOT_FOUND;
+}
 static void localize(HWND w) {
     SetDlgItemTextW(w,107,tr(L"Wi-Fi first. USB optional.",L"WLAN zuerst. USB optional."));
     SetDlgItemTextW(w,108,tr(L"Connect one unlocked Android device with a data cable. Enable USB debugging and approve access on the device.",L"Verbinde ein entsperrtes Android-Gerät per Datenkabel. Aktiviere USB-Debugging und bestätige den Zugriff."));
@@ -107,6 +135,7 @@ static void localize(HWND w) {
     SetDlgItemTextW(w,138,L"−");
     SetDlgItemTextW(w,139,L"+");
     SetDlgItemTextW(w,140,tr(L"Auto-open USB device",L"USB-Gerät automatisch öffnen"));
+    SetDlgItemTextW(w,141,tr(L"Start with Windows",L"Mit Windows starten"));
     CheckRadioButton(w,110,111,german?111:110);
 }
 static void status(HWND w, const wchar_t *s) { SetDlgItemTextW(w,105,s); }
@@ -386,7 +415,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         DWORD language=PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_GERMAN?1:0;
         size=sizeof(value);
         if (RegGetValueW(HKEY_CURRENT_USER,settings,L"GermanUI",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) language=value;
-        german=language!=0; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"KeepControls",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) mirrorControls=value!=0; CheckDlgButton(w,127,mirrorControls?BST_CHECKED:BST_UNCHECKED); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=4) mirrorMode=(int)value; localize(w); SendDlgItemMessageW(w,118,EM_LIMITTEXT,255,0); size=sizeof(value); usbAuto=RegGetValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,140,usbAuto?BST_CHECKED:BST_UNCHECKED); SetTimer(w,3,2000,NULL); refresh(w); return TRUE;
+        german=language!=0; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"KeepControls",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) mirrorControls=value!=0; CheckDlgButton(w,127,mirrorControls?BST_CHECKED:BST_UNCHECKED); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=4) mirrorMode=(int)value; localize(w); SendDlgItemMessageW(w,118,EM_LIMITTEXT,255,0); size=sizeof(value); usbAuto=RegGetValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,140,usbAuto?BST_CHECKED:BST_UNCHECKED); SetTimer(w,3,2000,NULL); CheckDlgButton(w,141,startup_enabled()?BST_CHECKED:BST_UNCHECKED); refresh(w); return TRUE;
     }
     if (msg==WM_CTLCOLORDLG && backgroundBrush) return (INT_PTR)backgroundBrush;
     if (msg==WM_CTLCOLORSTATIC && backgroundBrush && headerBrush && statusBrush) {
@@ -474,6 +503,13 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         case 123: ShellExecuteW(w,L"open",L"https://marcelmolitor.github.io/tetherlume/web/#wifi",NULL,NULL,SW_SHOWNORMAL); return TRUE;
         case 119: open_wifi(w); return TRUE;
         case 120: ShellExecuteW(w,L"open",L"https://github.com/MarcelMolitor/MarcelMolitor.github.io/releases/download/tetherlume-android-latest/Tetherlume.apk",NULL,NULL,SW_SHOWNORMAL); return TRUE;
+        case 141: {
+            BOOL desired=IsDlgButtonChecked(w,141)==BST_CHECKED;
+            BOOL ok=set_startup(desired);
+            CheckDlgButton(w,141,startup_enabled()?BST_CHECKED:BST_UNCHECKED);
+            if(!ok) MessageBoxW(w,tr(L"Windows startup preference could not be saved.",L"Windows-Autostart konnte nicht gespeichert werden."),L"Tetherlume",MB_OK|MB_ICONWARNING);
+            return TRUE;
+        }
         case 140: {
             usbAuto=IsDlgButtonChecked(w,140)==BST_CHECKED;
             DWORD value=usbAuto?1:0; RegSetKeyValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",REG_DWORD,&value,sizeof(value));

@@ -13,12 +13,19 @@ No installation? Try [Tetherlume Web in your browser](https://marcelmolitor.gith
 
 [Instructions](https://marcelmolitor.github.io/android-desk/) · [Anleitung auf Deutsch](https://marcelmolitor.github.io/android-desk/de.html)
 
+## Automatic USB connection / Automatische USB-Verbindung
+
+- Enable **Auto-open USB device** (USB-Gerät automatisch öffnen) in the desktop app. Connect one Android device using a data cable, enable USB debugging and approve the computer on the phone.
+- Optionally enable **Start with Windows** (Mit Windows starten) to open the desktop app at Windows sign-in for your user account. Both settings are off by default. Windows startup settings may override the sign-in entry.
+- Disable either checkbox at any time. Uninstalling removes the sign-in entry. No Windows service or administrator access is required.
+- The auto-open feature does not bypass Android authorization and does not automatically record video. Physical device and reconnect tests are still required.
+
 ## Build
 Use Zig 0.13.0 in the android-desk directory:
 
 ```sh
 zig rc /fo icon.res src/app.rc
-zig cc -target x86_64-windows-gnu -Os -s -municode -Wl,--subsystem,windows src/main.c icon.res -lcomdlg32 -ladvapi32 -lshell32 -luser32 -o MOLITOR-Android-Desk.exe
+zig cc -target x86_64-windows-gnu -Os -s -municode -Wl,--subsystem,windows src/main.c icon.res -lcomdlg32 -ladvapi32 -lshell32 -luser32 -lgdi32 -lwinhttp -o MOLITOR-Android-Desk.exe
 ```
 
 The online setup downloads original scrcpy and verifies its pinned SHA-256 checksum. The launcher prefers its local scrcpy directory, then PATH. Setup 0.3 is a preview pending automated build and installation checks and physical USB/recording tests. Older binaries retain their former name and German interface. Existing URLs and internal IDs are retained for compatibility.
