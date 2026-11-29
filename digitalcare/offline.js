@@ -1,0 +1,2 @@
+'use strict';
+if('serviceWorker' in navigator&&window.isSecureContext){navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(()=>{const el=document.getElementById('offline-status');if(el)el.textContent=document.documentElement.lang==='de'?'Offline-Komponenten vorbereitet.':'Offline components prepared.'}).catch(()=>{const el=document.getElementById('offline-status');if(el)el.textContent=document.documentElement.lang==='de'?'Offline-Modus nicht verfügbar.':'Offline mode unavailable.'})}
