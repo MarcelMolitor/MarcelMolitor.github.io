@@ -24,6 +24,8 @@ No installation? Try [Tetherlume Web in your browser](https://marcelmolitor.gith
 
 Enable **Minimize to notification area** to hide the control center when minimizing. Click the Tetherlume icon to restore the window; right-click for Open or Exit. USB auto-open continues while hidden. Closing the main window still exits normally when no session is active. The option is off by default.
 
+Windows sign-in startup uses a background launch argument: it starts in the notification area when that option is enabled, otherwise minimized on the taskbar. A second manual launch requests restoration of the existing window instead of starting another USB monitor. An existing startup entry is migrated when the app is opened.
+
 ## Build
 Use Zig 0.13.0 in the android-desk directory:
 

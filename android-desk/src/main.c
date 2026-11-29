@@ -64,7 +64,9 @@ static void enable_actions(HWND w,BOOL enabled){
 struct Probe { HWND window; wchar_t host[32]; wchar_t path[96]; };
 static BOOL german;
 static BOOL trayEnabled,trayAdded;
-static UINT taskbarCreated;
+static UINT taskbarCreated,activateMessage;
+static BOOL backgroundStart;
+static const wchar_t *instanceProperty=L"TetherlumeDesktop.MainWindow.1";
 #define WM_TRAY (WM_APP+13)
 #define TRAY_OPEN 201
 #define TRAY_EXIT 202
@@ -99,18 +101,26 @@ static BOOL startup_command(wchar_t *out,DWORD count){
     wchar_t exe[MAX_PATH];
     DWORD n=GetModuleFileNameW(NULL,exe,MAX_PATH);
     if(!n || n>=MAX_PATH)return FALSE;
-    return SUCCEEDED(StringCchPrintfW(out,count,L"\"%ls\"",exe)) && wcslen(out)<=260;
+    return SUCCEEDED(StringCchPrintfW(out,count,L"\"%ls\" --background",exe)) && wcslen(out)<=260;
 }
 static BOOL startup_enabled(void){
-    wchar_t expected[MAX_PATH+3],actual[MAX_PATH+3]; DWORD bytes=sizeof(actual);
-    return startup_command(expected,MAX_PATH+3) &&
-        RegGetValueW(HKEY_CURRENT_USER,runKey,runName,RRF_RT_REG_SZ,NULL,actual,&bytes)==ERROR_SUCCESS &&
-        _wcsicmp(actual,expected)==0;
+    wchar_t expected[MAX_PATH+20],actual[MAX_PATH+20]; DWORD bytes=sizeof(actual);
+    if(!startup_command(expected,ARRAYSIZE(expected)) ||
+        RegGetValueW(HKEY_CURRENT_USER,runKey,runName,RRF_RT_REG_SZ,NULL,actual,&bytes)!=ERROR_SUCCESS)return FALSE;
+    if(_wcsicmp(actual,expected)==0)return TRUE;
+    /* Migrate the previous visible startup command without enabling startup for new users. */
+    wchar_t *suffix=wcsrchr(expected,L' ');
+    if(!suffix)return FALSE;
+    *suffix=0;
+    if(_wcsicmp(actual,expected)!=0)return FALSE;
+    *suffix=L' ';
+    RegSetKeyValueW(HKEY_CURRENT_USER,runKey,runName,REG_SZ,expected,(DWORD)((wcslen(expected)+1)*sizeof(wchar_t)));
+    return TRUE;
 }
 static BOOL set_startup(BOOL enabled){
     if(enabled){
-        wchar_t cmd[MAX_PATH+3];
-        if(!startup_command(cmd,MAX_PATH+3))return FALSE;
+        wchar_t cmd[MAX_PATH+20];
+        if(!startup_command(cmd,ARRAYSIZE(cmd)))return FALSE;
         return RegSetKeyValueW(HKEY_CURRENT_USER,runKey,runName,REG_SZ,cmd,(DWORD)((wcslen(cmd)+1)*sizeof(wchar_t)))==ERROR_SUCCESS;
     }
     HKEY key;
@@ -421,6 +431,7 @@ static BOOL draw_button(DRAWITEMSTRUCT *d) {
 static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     (void)lp;
     if (msg==WM_INITDIALOG) {
+        SetPropW(w,instanceProperty,(HANDLE)(INT_PTR)1);
         HIGHCONTRASTW hc={sizeof(hc)};
         BOOL highContrast=SystemParametersInfoW(SPI_GETHIGHCONTRAST,sizeof(hc),&hc,0)&&(hc.dwFlags&HCF_HIGHCONTRASTON);
         if(!highContrast){
@@ -442,8 +453,15 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         DWORD language=PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_GERMAN?1:0;
         size=sizeof(value);
         if (RegGetValueW(HKEY_CURRENT_USER,settings,L"GermanUI",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) language=value;
-        german=language!=0; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"KeepControls",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) mirrorControls=value!=0; CheckDlgButton(w,127,mirrorControls?BST_CHECKED:BST_UNCHECKED); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=4) mirrorMode=(int)value; localize(w); SendDlgItemMessageW(w,118,EM_LIMITTEXT,255,0); size=sizeof(value); usbAuto=RegGetValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,140,usbAuto?BST_CHECKED:BST_UNCHECKED); SetTimer(w,3,2000,NULL); CheckDlgButton(w,141,startup_enabled()?BST_CHECKED:BST_UNCHECKED); size=sizeof(value); trayEnabled=RegGetValueW(HKEY_CURRENT_USER,settings,L"MinimizeToTray",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,142,trayEnabled?BST_CHECKED:BST_UNCHECKED); taskbarCreated=RegisterWindowMessageW(L"TaskbarCreated"); if(trayEnabled)trayAdded=tray_icon(w,NIM_ADD); refresh(w); return TRUE;
+        german=language!=0; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"KeepControls",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) mirrorControls=value!=0; CheckDlgButton(w,127,mirrorControls?BST_CHECKED:BST_UNCHECKED); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=4) mirrorMode=(int)value; localize(w); SendDlgItemMessageW(w,118,EM_LIMITTEXT,255,0); size=sizeof(value); usbAuto=RegGetValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,140,usbAuto?BST_CHECKED:BST_UNCHECKED); SetTimer(w,3,2000,NULL); CheckDlgButton(w,141,startup_enabled()?BST_CHECKED:BST_UNCHECKED); size=sizeof(value); trayEnabled=RegGetValueW(HKEY_CURRENT_USER,settings,L"MinimizeToTray",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,142,trayEnabled?BST_CHECKED:BST_UNCHECKED); taskbarCreated=RegisterWindowMessageW(L"TaskbarCreated"); if(trayEnabled)trayAdded=tray_icon(w,NIM_ADD); refresh(w); if(backgroundStart)PostMessageW(w,WM_APP+14,0,0); return TRUE;
     }
+    if(msg==WM_APP+14){
+        if(trayEnabled && trayAdded)ShowWindow(w,SW_HIDE);
+        else ShowWindow(w,SW_MINIMIZE);
+        return TRUE;
+    }
+    if(activateMessage && msg==activateMessage){tray_restore(w);return TRUE;}
+    if(msg==WM_DESTROY)RemovePropW(w,instanceProperty);
     if(taskbarCreated && msg==taskbarCreated){
         trayAdded=trayEnabled && tray_icon(w,NIM_ADD);
         if(!trayAdded && !IsWindowVisible(w))tray_restore(w);
@@ -619,7 +637,23 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     }
     return FALSE;
 }
+static BOOL CALLBACK activate_existing(HWND w,LPARAM unused){
+    (void)unused;
+    if(!GetPropW(w,instanceProperty))return TRUE;
+    if(activateMessage)PostMessageW(w,activateMessage,0,0);
+    return FALSE;
+}
 int WINAPI wWinMain(HINSTANCE instance,HINSTANCE prev,PWSTR args,int show) {
-    (void)prev;(void)args;(void)show; SetProcessDPIAware();
-    return DialogBoxParamW(instance,MAKEINTRESOURCEW(100),NULL,dialog,0)==-1?1:0;
+    (void)prev;(void)show; SetProcessDPIAware();
+    backgroundStart=args && wcscmp(args,L"--background")==0;
+    activateMessage=RegisterWindowMessageW(L"TetherlumeDesktop.Activate.1");
+    HANDLE guard=CreateMutexW(NULL,FALSE,L"Local\\TetherlumeDesktop.Instance.1");
+    DWORD error=GetLastError();
+    if(!guard)return 1;
+    if(error==ERROR_ALREADY_EXISTS){
+        if(!backgroundStart)EnumWindows(activate_existing,0);
+        CloseHandle(guard);return 0;
+    }
+    int result=DialogBoxParamW(instance,MAKEINTRESOURCEW(100),NULL,dialog,0)==-1?1:0;
+    CloseHandle(guard);return result;
 }
