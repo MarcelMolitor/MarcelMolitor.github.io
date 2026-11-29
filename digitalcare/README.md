@@ -1,14 +1,22 @@
-# DigitalCare
+# DigitalCare — preview 0.8.3
 
-Local-first personal file health check, preview 0.6.
+Local-first personal file checks and digital preservation by Marcel Molitor.
 
 [English](https://marcelmolitor.github.io/digitalcare/) · [Deutsch](https://marcelmolitor.github.io/digitalcare/?lang=de)
 
-- `index.html`: bilingual interface and limitations.
-- `app.js`: local file reading, selected header checks, SHA-256 fingerprints duplicate grouping, archive comparison, format statistics, care recommendations and demo files.
+## Features
 
-No file upload or file modification. The page restricts network connections through its content security policy. Hashing is limited to 64 MiB per file; a matching header does not prove full integrity. JSON reports contain private filenames and fingerprints.
+- Local file and folder scanning, selected header signatures and SHA-256 fingerprints.
+- Duplicate detection by content and size, scan progress and format statistics.
+- Search, filters, sorting and paginated results.
+- Dated JSON and CSV reports; JSON inventory comparison and separate comparison exports.
+- Filename-independent backup content coverage and conservative preservation advice.
+- Bilingual interface and isolated local demo.
 
-Export dated JSON reports, compare previous inventories and check backup content independently of filenames. Demo reports are marked and cannot be imported as personal baselines. Next: validate real browser behavior and improve format checks. No automatic repair or deletion.
+## Limits and privacy
 
-For local testing, serve the repository through localhost and open `/digitalcare/`. Test a known duplicate, an empty file, a mislabeled file, a large file and report export. Run automated checks from the repository root with `node tests/digitalcare-check.mjs`. The suite includes a simulated DOM and real SHA-256 hashing; real browser testing is not yet confirmed.
+No file upload or file modification. SHA-256 hashing is limited to 64 MiB per file. Header checks do not prove full integrity. Filename extensions do not establish format or long-term readability. A missing match does not establish data loss. CSV formula-like filenames are escaped; JSON retains original names. Keep reports private. Keep independent backups. Demo reports cannot be imported as personal baselines.
+
+## Development
+
+Serve the repository through localhost and open `/digitalcare/`. Run `node tests/digitalcare-check.mjs` from the repository root. GitHub Actions runs checks for relevant changes. The test suite includes simulated DOM scanning and real SHA-256 hashing. Real browser and spreadsheet compatibility tests remain necessary.
