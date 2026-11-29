@@ -32,6 +32,10 @@ USB auto-open now distinguishes an authorized device, no device, authorization p
 
 Choose Performance (1024 px maximum dimension, 60 FPS cap, 4 Mbit/s), Balanced (native size, 60 FPS cap, 12 Mbit/s, default), High quality (native size, 60 FPS cap, 20 Mbit/s), or Economy (800 px maximum dimension, 30 FPS cap, 2 Mbit/s). Settings persist and apply to the next USB session, including recording. Actual resolution, frame rate and latency depend on the Android device and encoder. Wi-Fi sharing is unchanged.
 
+## Optional USB audio
+
+Enable **Forward phone audio** (Handyton übertragen) before opening the device to request scrcpy audio forwarding. This is off by default and persists across launches. Audio forwarding requires Android 11 or later; Android 11 requires the device to be unlocked at startup. Some apps may restrict capture. When recording with audio enabled, the MP4 may also contain forwarded audio. Audio is not guaranteed if the device or encoder does not support capture. Wi-Fi mode is unchanged.
+
 ## Build
 Use Zig 0.13.0 in the android-desk directory:
 
