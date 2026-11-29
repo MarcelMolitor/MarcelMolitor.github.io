@@ -55,3 +55,9 @@ await api.scan([new File(['hello'],'real.txt')]);
 assert.equal(api.getState().isDemo,false);
 assert.equal(api.getState().rows[0].hash,'2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824');
 console.log('Simulated DOM scan, real SHA-256, demo isolation and reset checks passed.');
+
+const headerStart=js.indexOf('const signatures='),headerEnd=js.indexOf('const labels=',headerStart);
+assert.ok(headerStart>=0&&headerEnd>headerStart);
+const checkHeader=new Function(js.slice(headerStart,headerEnd)+';return checkHeader')();
+for(const [name,raw,expected] of [["x.webp","RIFF1234WEBP","match"],["x.wav","RIFF1234WEBP","mismatch"],["x.wav","RF641234WAVE","match"],["x.avi","RIFF1234AVI ","match"],["x.tiff",[77,77,0,42],"match"],["x.7z",[55,122,188,175,39,28],"match"],["x.gz",[31,139,8],"match"],["x.xz",[253,55,122,88,90,0],"match"],["x.odt",[80,75,3,4],"match"],["x.zip",[80,75,5,6],"match"],["x.pdf","bad","mismatch"],["pdf","bad","unknown"],["x.txt","","empty"]]){const bytes=typeof raw==='string'?Array.from(raw,c=>c.charCodeAt(0)):raw;assert.equal(checkHeader(name,bytes,bytes.length),expected,name);}
+console.log('Header signature regression checks passed.');
