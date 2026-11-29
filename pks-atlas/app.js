@@ -166,6 +166,7 @@ for (const [id, event] of [['query','input'], ['order','change']]) {
   el(id).addEventListener(event, () => { limit = 8; render(); });
 }
 el('more').addEventListener('click', () => {limit += 8; render();});
+el('reset-offense-search').addEventListener('click', () => { el('query').value = ''; el('order').value = 'total'; limit = 8; render(); el('query').focus(); });
 summary();
 render();
 
