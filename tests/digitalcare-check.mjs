@@ -96,7 +96,7 @@ new vm.Script(swSource).runInContext(swContext);
 let pending;
 handlers.install({waitUntil:p=>pending=p});await pending;
 assert.ok(cached.includes(scope));
-assert.ok(cached.includes(scope+'app.js?v=0.9'));
+assert.ok(cached.includes(scope+'app.js?v=0.9.1'));
 for(const url of cached)assert.ok(url.startsWith(scope));
 handlers.activate({waitUntil:p=>pending=p});await pending;
 assert.deepEqual(deleted,['molitor-digitalcare-obsolete']);
