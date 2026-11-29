@@ -21,7 +21,7 @@ assert.deepEqual(backupCoverage(source,target,false).map(x=>x.state),['matched',
 assert.equal(backupCoverage([r('x',2,'a')],target)[0].state,'inconclusive');
 assert.equal(backupCoverage([r('x',7,'a')],target)[0].state,'notMatched');
 assert.deepEqual(backupCoverage([],target),[]);
-assert.equal(compareInventories([r('x',1,'a')],[r('x',2,'a')],true)[0].state,'changed');
+assert.equal(compareInventories([r('x',1,'a')],[r('x',2,'a')],true)[0].state,'sizeChanged');
 console.log('DigitalCare syntax, DOM references and eight comparison assertions passed.');
 
 const summaryStart=js.indexOf('function reportSummary('),summaryEnd=js.indexOf('function formatSummary(',summaryStart);
