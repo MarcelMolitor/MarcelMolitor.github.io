@@ -52,3 +52,26 @@ body .molitor-support-banner{border-color:#a68b56;background:#102131}
 body .featured-strains article:hover{box-shadow:0 8px 25px #0006}
 @media(max-width:760px){body main{width:calc(100% - 24px)}body .hero{padding:24px 18px}body main>section:not(.hero){padding:16px}body .hero h1{font-size:clamp(2.6rem,10vw,4.2rem)}body .botanical-data{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){body *{scroll-behavior:auto!important}body .featured-strains article{transition:none!important;transform:none!important}}
+
+/* MOLITOR corporate alignment — preserve the botanical collector-card gold details */
+:root{--molitor-navy:#142c46;--molitor-blue:#1767bd;--molitor-blue-dark:#075db5;--molitor-teal:#31827e;--molitor-paper:#f5f8fc;--molitor-line:#d5e0ed}
+body{background:#0b1628;color:#edf4ff}
+header{background:#10233a;border-color:#315071}
+a{color:#8fc4ff}
+a:hover{color:#c4e0ff}
+nav .brand,nav a{color:#edf4ff}
+body main>section:not(.hero){background:#10243a;border-color:#315071}
+body main>section[aria-labelledby="quality-title"]{background:#10243a!important;border-color:#315071!important}
+body main>section[aria-labelledby="quality-title"] div[style*="padding:16px"]{background:#172d45!important;border-color:#315071}
+body .featured-strains article,body .daily-strain,body .coverage-grid div,body .rating-panel{background:#132a40!important;border-color:#315071!important;color:#edf4ff}
+body form{background:#0b1c30;border-color:#315071}
+body input,body select,body button{background:#172d45;color:#edf4ff;border-color:#55718f}
+body input::placeholder{color:#a8b8c9}
+body button:hover:enabled,body summary:hover{background:#23415f;color:#fff}
+body button:focus-visible,body a:focus-visible,body input:focus-visible,body select:focus-visible{outline:3px solid #65a8ff;outline-offset:3px}
+body #vergleich,body article{background:#12283e;border-color:#315071}
+body footer{border-color:#315071;color:#c3d0de}
+body .molitor-support-banner{border-color:#315071;background:#10243a}
+body .botanical-card h3{color:#f1d89c}
+body .botanical-actions a:first-child{background:#d9ba78;color:#142332}
+body .botanical-actions a{color:#f0d496}
