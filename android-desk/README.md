@@ -20,6 +20,10 @@ No installation? Try [Tetherlume Web in your browser](https://marcelmolitor.gith
 - Disable either checkbox at any time. Uninstalling removes the sign-in entry. No Windows service or administrator access is required.
 - The auto-open feature does not bypass Android authorization and does not automatically record video. Physical device and reconnect tests are still required.
 
+## Notification area / Infobereich
+
+Enable **Minimize to notification area** to hide the control center when minimizing. Click the Tetherlume icon to restore the window; right-click for Open or Exit. USB auto-open continues while hidden. Closing the main window still exits normally when no session is active. The option is off by default.
+
 ## Build
 Use Zig 0.13.0 in the android-desk directory:
 

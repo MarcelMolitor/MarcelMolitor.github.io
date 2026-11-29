@@ -63,11 +63,37 @@ static void enable_actions(HWND w,BOOL enabled){
 #define WM_WIFI_RESULT (WM_APP+12)
 struct Probe { HWND window; wchar_t host[32]; wchar_t path[96]; };
 static BOOL german;
+static BOOL trayEnabled,trayAdded;
+static UINT taskbarCreated;
+#define WM_TRAY (WM_APP+13)
+#define TRAY_OPEN 201
+#define TRAY_EXIT 202
 static HFONT headingFont;
 static HBRUSH backgroundBrush;
 static HBRUSH headerBrush;
 static HBRUSH statusBrush;
 static const wchar_t *tr(const wchar_t *en,const wchar_t *de) { return german ? de : en; }
+/* Keep the dialog alive only when the user explicitly enables tray mode. */
+static BOOL tray_icon(HWND w,DWORD op){
+    NOTIFYICONDATAW n={0};n.cbSize=sizeof(n);n.hWnd=w;n.uID=1;
+    n.uFlags=NIF_MESSAGE|NIF_ICON|NIF_TIP;n.uCallbackMessage=WM_TRAY;
+    n.hIcon=LoadIconW(GetModuleHandleW(NULL),MAKEINTRESOURCEW(1));
+    StringCchCopyW(n.szTip,ARRAYSIZE(n.szTip),L"Tetherlume Desktop");
+    return Shell_NotifyIconW(op,&n);
+}
+static void tray_restore(HWND w){
+    ShowWindow(w,SW_RESTORE);SetForegroundWindow(w);
+}
+static void tray_menu(HWND w){
+    HMENU menu=CreatePopupMenu();if(!menu)return;
+    AppendMenuW(menu,MF_STRING,TRAY_OPEN,tr(L"Open Tetherlume",L"Tetherlume öffnen"));
+    AppendMenuW(menu,MF_STRING,TRAY_EXIT,tr(L"Exit Tetherlume",L"Tetherlume beenden"));
+    POINT p;GetCursorPos(&p);SetForegroundWindow(w);
+    UINT chosen=TrackPopupMenu(menu,TPM_RETURNCMD|TPM_RIGHTBUTTON,p.x,p.y,0,w,NULL);
+    DestroyMenu(menu);PostMessageW(w,WM_NULL,0,0);
+    if(chosen==TRAY_OPEN)tray_restore(w);
+    if(chosen==TRAY_EXIT){tray_restore(w);SendMessageW(w,WM_CLOSE,0,0);}
+}
 /* Per-user, opt-in Windows sign-in startup; no service or elevation. */
 static BOOL startup_command(wchar_t *out,DWORD count){
     wchar_t exe[MAX_PATH];
@@ -136,6 +162,7 @@ static void localize(HWND w) {
     SetDlgItemTextW(w,139,L"+");
     SetDlgItemTextW(w,140,tr(L"Auto-open USB device",L"USB-Gerät automatisch öffnen"));
     SetDlgItemTextW(w,141,tr(L"Start with Windows",L"Mit Windows starten"));
+    SetDlgItemTextW(w,142,tr(L"Minimize to notification area",L"In Infobereich minimieren"));
     CheckRadioButton(w,110,111,german?111:110);
 }
 static void status(HWND w, const wchar_t *s) { SetDlgItemTextW(w,105,s); }
@@ -415,7 +442,21 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         DWORD language=PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_GERMAN?1:0;
         size=sizeof(value);
         if (RegGetValueW(HKEY_CURRENT_USER,settings,L"GermanUI",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) language=value;
-        german=language!=0; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"KeepControls",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) mirrorControls=value!=0; CheckDlgButton(w,127,mirrorControls?BST_CHECKED:BST_UNCHECKED); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=4) mirrorMode=(int)value; localize(w); SendDlgItemMessageW(w,118,EM_LIMITTEXT,255,0); size=sizeof(value); usbAuto=RegGetValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,140,usbAuto?BST_CHECKED:BST_UNCHECKED); SetTimer(w,3,2000,NULL); CheckDlgButton(w,141,startup_enabled()?BST_CHECKED:BST_UNCHECKED); refresh(w); return TRUE;
+        german=language!=0; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"KeepControls",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) mirrorControls=value!=0; CheckDlgButton(w,127,mirrorControls?BST_CHECKED:BST_UNCHECKED); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=4) mirrorMode=(int)value; localize(w); SendDlgItemMessageW(w,118,EM_LIMITTEXT,255,0); size=sizeof(value); usbAuto=RegGetValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,140,usbAuto?BST_CHECKED:BST_UNCHECKED); SetTimer(w,3,2000,NULL); CheckDlgButton(w,141,startup_enabled()?BST_CHECKED:BST_UNCHECKED); size=sizeof(value); trayEnabled=RegGetValueW(HKEY_CURRENT_USER,settings,L"MinimizeToTray",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,142,trayEnabled?BST_CHECKED:BST_UNCHECKED); taskbarCreated=RegisterWindowMessageW(L"TaskbarCreated"); if(trayEnabled)trayAdded=tray_icon(w,NIM_ADD); refresh(w); return TRUE;
+    }
+    if(taskbarCreated && msg==taskbarCreated){
+        trayAdded=trayEnabled && tray_icon(w,NIM_ADD);
+        if(!trayAdded && !IsWindowVisible(w))tray_restore(w);
+        return TRUE;
+    }
+    if(msg==WM_TRAY && wp==1){
+        if(lp==WM_LBUTTONUP || lp==WM_LBUTTONDBLCLK)tray_restore(w);
+        else if(lp==WM_RBUTTONUP || lp==WM_CONTEXTMENU)tray_menu(w);
+        return TRUE;
+    }
+    if(msg==WM_SYSCOMMAND && (wp&0xfff0)==SC_MINIMIZE && trayEnabled){
+        if(!trayAdded)trayAdded=tray_icon(w,NIM_ADD);
+        if(trayAdded){ShowWindow(w,SW_HIDE);return TRUE;}
     }
     if (msg==WM_CTLCOLORDLG && backgroundBrush) return (INT_PTR)backgroundBrush;
     if (msg==WM_CTLCOLORSTATIC && backgroundBrush && headerBrush && statusBrush) {
@@ -503,6 +544,17 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         case 123: ShellExecuteW(w,L"open",L"https://marcelmolitor.github.io/tetherlume/web/#wifi",NULL,NULL,SW_SHOWNORMAL); return TRUE;
         case 119: open_wifi(w); return TRUE;
         case 120: ShellExecuteW(w,L"open",L"https://github.com/MarcelMolitor/MarcelMolitor.github.io/releases/download/tetherlume-android-latest/Tetherlume.apk",NULL,NULL,SW_SHOWNORMAL); return TRUE;
+        case 142: {
+            BOOL desired=IsDlgButtonChecked(w,142)==BST_CHECKED;
+            if(desired && !trayAdded)trayAdded=tray_icon(w,NIM_ADD);
+            trayEnabled=desired && trayAdded;
+            if(!desired && trayAdded){tray_icon(w,NIM_DELETE);trayAdded=FALSE;}
+            DWORD value=trayEnabled?1:0;
+            RegSetKeyValueW(HKEY_CURRENT_USER,settings,L"MinimizeToTray",REG_DWORD,&value,sizeof(value));
+            CheckDlgButton(w,142,trayEnabled?BST_CHECKED:BST_UNCHECKED);
+            if(desired && !trayEnabled)MessageBoxW(w,tr(L"Notification icon unavailable.",L"Infobereichssymbol nicht verfügbar."),L"Tetherlume",MB_OK|MB_ICONWARNING);
+            return TRUE;
+        }
         case 141: {
             BOOL desired=IsDlgButtonChecked(w,141)==BST_CHECKED;
             BOOL ok=set_startup(desired);
@@ -561,6 +613,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         if(actionProcess){status(w,tr(L"Android command still running.",L"Android-Befehl läuft noch."));return TRUE;}
         if(wifiProbe){status(w,tr(L"Connection test is still running.",L"Verbindungstest läuft noch."));return TRUE;}
         if (session) { MessageBoxW(w,tr(L"Close the mirrored device window first to save any active recording.",L"Schließe zuerst das gespiegelte Gerätefenster, damit die Aufnahme gespeichert wird."),L"Tetherlume",MB_OK); return TRUE; }
+        if(trayAdded){tray_icon(w,NIM_DELETE);trayAdded=FALSE;}
         KillTimer(w,3); if(usbCheck){TerminateProcess(usbCheck,1460);CloseHandle(usbCheck);usbCheck=NULL;}
         EndDialog(w,0); return TRUE;
     }
