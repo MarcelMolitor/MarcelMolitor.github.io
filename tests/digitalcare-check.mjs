@@ -61,3 +61,22 @@ assert.ok(headerStart>=0&&headerEnd>headerStart);
 const checkHeader=new Function(js.slice(headerStart,headerEnd)+';return checkHeader')();
 for(const [name,raw,expected] of [["x.webp","RIFF1234WEBP","match"],["x.wav","RIFF1234WEBP","mismatch"],["x.wav","RF641234WAVE","match"],["x.avi","RIFF1234AVI ","match"],["x.tiff",[77,77,0,42],"match"],["x.7z",[55,122,188,175,39,28],"match"],["x.gz",[31,139,8],"match"],["x.xz",[253,55,122,88,90,0],"match"],["x.odt",[80,75,3,4],"match"],["x.zip",[80,75,5,6],"match"],["x.pdf","bad","mismatch"],["pdf","bad","unknown"],["x.txt","","empty"]]){const bytes=typeof raw==='string'?Array.from(raw,c=>c.charCodeAt(0)):raw;assert.equal(checkHeader(name,bytes,bytes.length),expected,name);}
 console.log('Header signature regression checks passed.');
+
+const helpers=new vm.Script(js+'\n;({csvReport,resultPage,validateBaseline,preservationHints,sortResults})').runInContext(context);
+const csv=helpers.csvReport([{name:'=1+1',size:3,status:'match',hash:null},{name:'a,"b".txt',size:0,status:'empty',hash:null}],true,false);
+assert.ok(csv.includes('"\'=1+1"'));
+assert.ok(csv.includes('"a,""b"".txt"'));
+assert.equal(csv.charCodeAt(0),65279);
+assert.ok(csv.includes('"true","false"'));
+const many=Array.from({length:501},(_,i)=>i);
+assert.equal(helpers.resultPage(many,6,100).items[0],500);
+assert.equal(helpers.resultPage(many,99,100).page,6);
+assert.equal(helpers.resultPage([],1,100).first,0);
+const valid={schema:'digitalcare-v1',complete:true,files:[{name:'a',size:1,hash:'A'.repeat(64)}]};
+assert.equal(helpers.validateBaseline(valid).files[0].hash,'a'.repeat(64));
+assert.equal(helpers.validateBaseline({...valid,selectedCount:2}).complete,false);
+assert.throws(()=>helpers.validateBaseline({...valid,demo:true}));
+assert.throws(()=>helpers.validateBaseline({...valid,algorithm:'MD5'}));
+assert.equal(helpers.preservationHints([{ext:'doc',count:3}])[0].count,3);
+assert.equal(helpers.sortResults([{name:'a',size:1},{name:'b',size:2}],'largest',new Map())[0].name,'b');
+console.log('Export and pagination regression checks passed.');
