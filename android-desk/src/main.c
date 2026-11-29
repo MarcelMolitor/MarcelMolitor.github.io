@@ -49,6 +49,10 @@ static void arrange_mirror(HWND launcher) {
 
 static HANDLE wifiProbe;
 static HANDLE actionProcess;
+static BOOL usbAuto,usbAttempted,usbCheckTimedOut;
+static HANDLE usbCheck;
+static ULONGLONG usbCheckStarted;
+static unsigned usbAbsentSamples;
 static ULONGLONG actionStarted;
 static const ULONGLONG actionTimeoutMs=10000;
 static void enable_actions(HWND w,BOOL enabled){
@@ -102,6 +106,7 @@ static void localize(HWND w) {
     SetDlgItemTextW(w,137,tr(L"Recent apps",L"Letzte Apps"));
     SetDlgItemTextW(w,138,L"−");
     SetDlgItemTextW(w,139,L"+");
+    SetDlgItemTextW(w,140,tr(L"Auto-open USB device",L"USB-Gerät automatisch öffnen"));
     CheckRadioButton(w,110,111,german?111:110);
 }
 static void status(HWND w, const wchar_t *s) { SetDlgItemTextW(w,105,s); }
@@ -281,6 +286,50 @@ static void launch(HWND w, BOOL record) {
         tr(L"scrcpy started. Approve USB debugging on your device if prompted.",L"scrcpy gestartet. Bestätige bei Bedarf USB-Debugging auf dem Gerät."));
     SetTimer(w,1,500,NULL);
 }
+/* A short asynchronous ADB probe checks for a usable USB transport.
+   Two negative samples rearm after disconnect; timeouts do not rearm. */
+static void poll_usb(HWND w) {
+    if(usbCheck){
+        DWORD state=WaitForSingleObject(usbCheck,0);
+        if(state==WAIT_TIMEOUT){
+            if(!usbCheckTimedOut && GetTickCount64()-usbCheckStarted>=5000){
+                usbCheckTimedOut=TRUE;
+                TerminateProcess(usbCheck,1460);
+            }
+            return;
+        }
+        DWORD code=1;
+        BOOL valid=state==WAIT_OBJECT_0 && GetExitCodeProcess(usbCheck,&code) && !usbCheckTimedOut;
+        CloseHandle(usbCheck);usbCheck=NULL;
+        if(!usbAuto || session || !valid)return;
+        if(code==0){
+            usbAbsentSamples=0;
+            if(!usbAttempted && !actionProcess && !wifiProbe){
+                usbAttempted=TRUE;
+                launch(w,FALSE);
+            }
+        }else if(usbAbsentSamples<2){
+            if(++usbAbsentSamples==2)usbAttempted=FALSE;
+        }
+        return;
+    }
+    if(!usbAuto || session || actionProcess || wifiProbe)return;
+    wchar_t exe[32768],cmd[32768];
+    if(!executable(exe,32768))return;
+    wchar_t *slash=wcsrchr(exe,L'\\');
+    if(!slash || FAILED(StringCchCopyW(slash+1,32768-(size_t)(slash+1-exe),L"adb.exe")) || GetFileAttributesW(exe)==INVALID_FILE_ATTRIBUTES)return;
+    if(FAILED(StringCchPrintfW(cmd,32768,L"\"%ls\" -d shell true",exe)))return;
+    SECURITY_ATTRIBUTES sa={sizeof(sa),NULL,TRUE};
+    HANDLE log=CreateFileW(L"NUL",GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,&sa,OPEN_EXISTING,0,NULL);
+    HANDLE input=CreateFileW(L"NUL",GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,&sa,OPEN_EXISTING,0,NULL);
+    STARTUPINFOW si={0};si.cb=sizeof(si);si.dwFlags=STARTF_USESTDHANDLES;
+    si.hStdOutput=si.hStdError=log;si.hStdInput=input;
+    PROCESS_INFORMATION pi={0};
+    BOOL ok=log!=INVALID_HANDLE_VALUE && input!=INVALID_HANDLE_VALUE && CreateProcessW(exe,cmd,NULL,NULL,TRUE,CREATE_NO_WINDOW,NULL,NULL,&si,&pi);
+    if(log!=INVALID_HANDLE_VALUE)CloseHandle(log);
+    if(input!=INVALID_HANDLE_VALUE)CloseHandle(input);
+    if(ok){CloseHandle(pi.hThread);usbCheck=pi.hProcess;usbCheckStarted=GetTickCount64();usbCheckTimedOut=FALSE;}
+}
 static void style_buttons(HWND w) {
     const int ids[]={102,103,104,119,120,122,123,124,128,129,135,136,137,138,139};
     for(size_t i=0;i<sizeof(ids)/sizeof(ids[0]);i++){
@@ -337,7 +386,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         DWORD language=PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_GERMAN?1:0;
         size=sizeof(value);
         if (RegGetValueW(HKEY_CURRENT_USER,settings,L"GermanUI",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) language=value;
-        german=language!=0; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"KeepControls",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) mirrorControls=value!=0; CheckDlgButton(w,127,mirrorControls?BST_CHECKED:BST_UNCHECKED); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=4) mirrorMode=(int)value; localize(w); SendDlgItemMessageW(w,118,EM_LIMITTEXT,255,0); refresh(w); return TRUE;
+        german=language!=0; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"KeepControls",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) mirrorControls=value!=0; CheckDlgButton(w,127,mirrorControls?BST_CHECKED:BST_UNCHECKED); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=4) mirrorMode=(int)value; localize(w); SendDlgItemMessageW(w,118,EM_LIMITTEXT,255,0); size=sizeof(value); usbAuto=RegGetValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,140,usbAuto?BST_CHECKED:BST_UNCHECKED); SetTimer(w,3,2000,NULL); refresh(w); return TRUE;
     }
     if (msg==WM_CTLCOLORDLG && backgroundBrush) return (INT_PTR)backgroundBrush;
     if (msg==WM_CTLCOLORSTATIC && backgroundBrush && headerBrush && statusBrush) {
@@ -425,11 +474,18 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         case 123: ShellExecuteW(w,L"open",L"https://marcelmolitor.github.io/tetherlume/web/#wifi",NULL,NULL,SW_SHOWNORMAL); return TRUE;
         case 119: open_wifi(w); return TRUE;
         case 120: ShellExecuteW(w,L"open",L"https://github.com/MarcelMolitor/MarcelMolitor.github.io/releases/download/tetherlume-android-latest/Tetherlume.apk",NULL,NULL,SW_SHOWNORMAL); return TRUE;
-        case 102: case 103: launch(w,LOWORD(wp)==103); return TRUE;
+        case 140: {
+            usbAuto=IsDlgButtonChecked(w,140)==BST_CHECKED;
+            DWORD value=usbAuto?1:0; RegSetKeyValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",REG_DWORD,&value,sizeof(value));
+            usbAttempted=session!=NULL;usbAbsentSamples=0;
+            return TRUE;
+        }
+        case 102: case 103: launch(w,LOWORD(wp)==103); if(session){usbAttempted=TRUE;usbAbsentSamples=0;} return TRUE;
         case 104: ShellExecuteW(w,L"open",tr(L"https://marcelmolitor.github.io/android-desk/?lang=en",L"https://marcelmolitor.github.io/android-desk/de.html?lang=de"),NULL,NULL,SW_SHOWNORMAL); return TRUE;
         case IDCANCEL: SendMessageW(w,WM_CLOSE,0,0); return TRUE;
         }
     }
+    if(msg==WM_TIMER && wp==3){poll_usb(w);return TRUE;}
     if(msg==WM_TIMER && wp==2){
         if(actionProcess && WaitForSingleObject(actionProcess,0)==WAIT_TIMEOUT && GetTickCount64()-actionStarted>=actionTimeoutMs){
             /* Stop only our short-lived ADB client, never the mirror or ADB server. */
@@ -469,6 +525,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         if(actionProcess){status(w,tr(L"Android command still running.",L"Android-Befehl läuft noch."));return TRUE;}
         if(wifiProbe){status(w,tr(L"Connection test is still running.",L"Verbindungstest läuft noch."));return TRUE;}
         if (session) { MessageBoxW(w,tr(L"Close the mirrored device window first to save any active recording.",L"Schließe zuerst das gespiegelte Gerätefenster, damit die Aufnahme gespeichert wird."),L"Tetherlume",MB_OK); return TRUE; }
+        KillTimer(w,3); if(usbCheck){TerminateProcess(usbCheck,1460);CloseHandle(usbCheck);usbCheck=NULL;}
         EndDialog(w,0); return TRUE;
     }
     return FALSE;
