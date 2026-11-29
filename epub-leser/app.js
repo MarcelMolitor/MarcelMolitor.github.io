@@ -548,7 +548,7 @@
       }
 
       // Rendition aufbauen
-      var rendition = book.renderTo('viewer', { width: '100%', height: '100%', flow: 'paginated', spread: settings.spread === 'none' ? 'none' : 'auto' });
+      var rendition = book.renderTo('viewer', { width: '100%', height: '100%', flow: 'paginated', allowScriptedContent: false, spread: settings.spread === 'none' ? 'none' : 'auto' });
       st.rendition = rendition;
       setupRendition(st);
 
@@ -677,7 +677,7 @@
     st.highlights.forEach(function(h){paintHighlight(st,h);});
     r.on('selected',function(cfi,contents){if(S!==st)return;var sel=contents.window.getSelection();if(!sel||!String(sel).trim())return;st.pendingHighlight={cfi:cfi,text:sel?String(sel).slice(0,500):''};if(sel)sel.removeAllRanges();renderHighlights();if(!$('highlight-dialog').open)$('highlight-dialog').showModal();});
     r.on('relocated', function (loc) { if (S === st) { stopSpeech(); onRelocated(st, loc); } });
-    r.on('keyup', onKey);
+    r.on('keydown', onKey);
     r.on('click', function () { closeSettings(); });
     r.on('displayError', function () { toast(uiText("Diese Stelle konnte nicht angezeigt werden.","This location could not be displayed.")); });
 
@@ -697,7 +697,7 @@
         var t = e.changedTouches[0];
         var dx = t.clientX - sx, dy = t.clientY - sy, dt = Date.now() - stime;
         if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4 && dt < 900) {
-          if (dx < 0) goForward(); else goBack();
+          if (dx < 0) goRight(); else goLeft();
           return;
         }
         // Kurzes Tippen an den Seitenrand
@@ -790,7 +790,9 @@
     if (!S || reader.hidden || e.defaultPrevented || e.isComposing || document.querySelector('dialog[open]')) return;
     if (e.key === 'Escape') { if (closeOverlays()) e.preventDefault && e.preventDefault(); return; }
     if (!drawer.hidden || !settingsBox.hidden || isTyping(e.target) || (e.target && e.target.closest && e.target.closest('button,a,[role="button"]'))) return;
-    if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented || e.isComposing) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented || e.isComposing) return;
+    if (e.repeat) return;
+    try { var selection = e.target && e.target.ownerDocument && e.target.ownerDocument.getSelection(); if (selection && !selection.isCollapsed) return; } catch (_) {}
     switch (e.key) {
       case 'ArrowLeft': goLeft(); break;
       case 'ArrowRight': goRight(); break;
