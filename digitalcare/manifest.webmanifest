@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "MOLITOR DigitalCare",
+  "short_name": "DigitalCare",
+  "description": "Local file checks and digital preservation",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#142c46",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
