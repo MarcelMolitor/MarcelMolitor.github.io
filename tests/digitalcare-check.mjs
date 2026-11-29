@@ -63,7 +63,8 @@ const checkHeader=new Function(js.slice(headerStart,headerEnd)+';return checkHea
 for(const [name,raw,expected] of [["x.webp","RIFF1234WEBP","match"],["x.wav","RIFF1234WEBP","mismatch"],["x.wav","RF641234WAVE","match"],["x.avi","RIFF1234AVI ","match"],["x.tiff",[77,77,0,42],"match"],["x.7z",[55,122,188,175,39,28],"match"],["x.gz",[31,139,8],"match"],["x.xz",[253,55,122,88,90,0],"match"],["x.odt",[80,75,3,4],"match"],["x.zip",[80,75,5,6],"match"],["x.pdf","bad","mismatch"],["pdf","bad","unknown"],["x.txt","","empty"]]){const bytes=typeof raw==='string'?Array.from(raw,c=>c.charCodeAt(0)):raw;assert.equal(checkHeader(name,bytes,bytes.length),expected,name);}
 console.log('Header signature regression checks passed.');
 
-const helpers=new vm.Script(js+'\n;({csvReport,resultPage,validateBaseline,preservationHints,sortResults})').runInContext(context);
+const helperContext=vm.createContext({document:{getElementById:id=>elements.get(id)||null,createElement:node,documentElement:{},querySelectorAll:()=>[]},location:{search:''},URLSearchParams,crypto:webcrypto,File,setTimeout,console});
+const helpers=new vm.Script(js+'\n;({csvReport,resultPage,validateBaseline,preservationHints,sortResults})').runInContext(helperContext);
 const csv=helpers.csvReport([{name:'=1+1',size:3,status:'match',hash:null},{name:'a,"b".txt',size:0,status:'empty',hash:null}],true,false);
 assert.ok(csv.includes('"\'=1+1"'));
 assert.ok(csv.includes('"a,""b"".txt"'));
