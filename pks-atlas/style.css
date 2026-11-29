@@ -71,3 +71,18 @@ main > section[hidden]{display:none}
   #opfer table { font-size: .85rem; }
   #opfer th, #opfer td { padding-inline: 2px; }
 }
+
+/* MOLITOR corporate alignment */
+:root{--molitor-navy:#142c46;--molitor-blue:#1767bd;--molitor-blue-dark:#075db5;--molitor-teal:#31827e;--molitor-paper:#f5f8fc;--molitor-line:#d5e0ed}
+body{background:var(--molitor-paper);color:#172b43}
+header{background:#142c46;color:#fff;border-color:#315071}
+.hero{background:linear-gradient(125deg,#142c46,#24558a);color:#fff}
+.hero p,.hero .muted{color:#e1ebf8}
+a{color:#1767bd}
+button,.button,select,input{accent-color:#1767bd}
+button,.button{border-radius:10px}
+button:where(:hover,:focus-visible){border-color:#1767bd}
+.panel,.card,.stat,.chart-card,.method,.section{border-color:#d5e0ed}
+:where(a,button,summary,select,input):focus-visible{outline:3px solid #347ff5;outline-offset:3px}
+.molitor-identity{background:linear-gradient(115deg,#142c46,#203d5d);border-color:#315071}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
