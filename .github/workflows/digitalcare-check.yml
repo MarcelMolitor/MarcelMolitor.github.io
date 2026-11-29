@@ -1,0 +1,22 @@
+name: DigitalCare checks
+on:
+  push:
+    paths:
+      - 'digitalcare/**'
+      - 'tests/digitalcare-check.mjs'
+      - '.github/workflows/digitalcare-check.yml'
+  pull_request:
+    paths:
+      - 'digitalcare/**'
+      - 'tests/digitalcare-check.mjs'
+      - '.github/workflows/digitalcare-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tests/digitalcare-check.mjs
