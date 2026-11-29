@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 const src = fs.readFileSync(path.join(__dirname,'app.js'),'utf8');
 const lines = src.split('\n');
-const names = ['checkHeader','reportSummary','backupCoverage','validateBaseline','csvReport','compareInventories'];
+const names = ['checkHeader','reportSummary','backupCoverage','validateBaseline','csvReport','compareInventories','fingerprintStatusSummary','formatSummary'];
 const code = lines.find(l=>l.startsWith('const signatures='))+'\n'+names.map(n=>{const line=lines.find(l=>l.startsWith('function '+n+'('));if(!line)throw Error('Missing function '+n);return line}).join('\n');
 const api = vm.runInNewContext(code+'\n;({'+names.join(',')+'})');
 const h='a'.repeat(64), k='b'.repeat(64);
@@ -23,7 +23,10 @@ const tests=[
 ['ambiguous names',()=>assert.equal(api.compareInventories([f('a'),f('a')],[f('a')],true)[0].state,'ambiguous')],
 ['invalid hash rejected',()=>assert.throws(()=>api.validateBaseline({schema:'digitalcare-v1',files:[f('a',4,'bad')]}))],
 ['demo report rejected',()=>assert.throws(()=>api.validateBaseline({schema:'digitalcare-v1',demo:true,files:[]}))],
-['CSV formula escaped',()=>assert.ok(api.csvReport([f('=1+1')],false,true).includes("\"'=1+1\""))]
+['CSV formula escaped',()=>assert.ok(api.csvReport([f('=1+1')],false,true).includes("\"'=1+1\""))],
+['CSV tab-prefixed formula escaped',()=>assert.ok(api.csvReport([f('\t=HYPERLINK("https://example.invalid")')],false,true).includes("\"'\t=HYPERLINK("))],
+['fingerprint status accounting',()=>{const c=api.fingerprintStatusSummary([{hash:h},{hashStatus:'size-limit'},{hashStatus:'unavailable'},{hashStatus:'hash-error'},{hashStatus:'not-attempted'},{hashStatus:'unexpected'}]);assert.equal(c.computed,1);assert.equal(c.sizeLimit,1);assert.equal(c.unavailable,1);assert.equal(c.hashError,1);assert.equal(c.notAttempted,1);assert.equal(c.other,1)}],
+['format summary groups case-insensitive extensions',()=>{const g=api.formatSummary([f('docs/A.PDF',10,h),f('docs/b.pdf',20,null),f('archive/data.zip',5,k)]);const pdf=g.find(x=>x.ext==='pdf');assert.equal(pdf.count,2);assert.equal(pdf.bytes,30);assert.equal(pdf.hashed,1);assert.equal(pdf.hashedBytes,10)}]
 ];
 for(const [name,run] of tests){run();console.log('PASS '+name)}
 console.log(tests.length+' regression checks passed');
