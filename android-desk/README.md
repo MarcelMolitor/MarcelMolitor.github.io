@@ -1,6 +1,8 @@
 # Tetherlume
 Your phone. Your desktop.
 
+**Tetherlume by MOLITOR — developed by [Marcel Molitor](https://marcelmolitor.github.io/).**
+
 Free, open-source Windows launcher for scrcpy. Mirror and control one USB-connected Android device, switch off its physical screen, and record MP4 video.
 
 **[Download Tetherlume for Windows (setup, Windows 10/11, 64-bit)](https://github.com/MarcelMolitor/MarcelMolitor.github.io/releases/download/tetherlume-windows-latest/Tetherlume-Setup.exe)** – includes scrcpy. [SHA-256 checksum](https://github.com/MarcelMolitor/MarcelMolitor.github.io/releases/download/tetherlume-windows-latest/SHA256.txt)
