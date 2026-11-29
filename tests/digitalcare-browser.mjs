@@ -38,6 +38,21 @@ await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
 await context.setOffline(true);await page.reload();
 await page.locator('#demo').click();
 await page.waitForFunction(()=>document.querySelector('#count').textContent==='4'&&!document.querySelector('#export').disabled);
+for(const width of [320,390,768,1280]){
+  await page.setViewportSize({width,height:800});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'Horizontal page overflow at '+width);
+  for(const id of ['scan','report','preservation','care','compare']){
+    const link=page.locator('.section-nav a[href="#'+id+'"]');
+    assert.equal(await link.count(),1);
+    await link.click();
+    assert.equal(new URL(page.url()).hash,'#'+id);
+  }
+  await page.locator('#demo').focus();
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'demo');
+  const box=await page.locator('#demo').boundingBox();
+  assert.ok(box&&box.height>=44,'Demo touch target too small');
+}
+console.log('Responsive layout, mobile viewport checks and keyboard focus passed.');
 assert.deepEqual(errors,[]);
 console.log('Chromium demo, downloads, archive comparison and offline reload passed.');
 }finally{try{await browser?.close()}finally{server.close()}}
