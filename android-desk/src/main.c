@@ -152,7 +152,7 @@ static void localize(HWND w) {
     SetDlgItemTextW(w,103,tr(L"Record MP4 ...",L"MP4 aufnehmen ..."));
     SetDlgItemTextW(w,104,tr(L"Help",L"Hilfe"));
     SetDlgItemTextW(w,109,tr(L"Language / Sprache",L"Sprache / Language"));
-    SetDlgItemTextW(w,113,tr(L"Developed in Germany  |  Local USB connection",L"Entwickelt in Deutschland  |  Lokale USB-Verbindung"));
+    SetDlgItemTextW(w,113,tr(L"by MOLITOR | Marcel Molitor | Developed in Germany | Local USB connection",L"by MOLITOR | Marcel Molitor | Entwickelt in Deutschland | Lokale USB-Verbindung"));
     SetDlgItemTextW(w,115,tr(L"DEVICE CONNECTION",L"GERÄTEVERBINDUNG"));
     SetDlgItemTextW(w,116,tr(L"STATUS",L"STATUS"));
     SetDlgItemTextW(w,117,tr(L"Start sharing in Tetherlume Android and paste its local link here.",L"Starte die Bildschirmfreigabe in Tetherlume Android und füge den lokalen Link hier ein."));
@@ -162,7 +162,7 @@ static void localize(HWND w) {
     SetDlgItemTextW(w,119,tr(L"Open Wi-Fi screen",L"WLAN-Bildschirm öffnen"));
     SetDlgItemTextW(w,120,tr(L"Android app",L"Android-App"));
     SetDlgItemTextW(w,121,tr(L"USB control (optional)",L"USB-Steuerung (optional)"));
-    SetDlgItemTextW(w,113,tr(L"Developed in Germany | Local connection",L"Entwickelt in Deutschland | Lokale Verbindung"));
+    SetDlgItemTextW(w,113,tr(L"by MOLITOR | Marcel Molitor | Developed in Germany | Local connection",L"by MOLITOR | Marcel Molitor | Entwickelt in Deutschland | Lokale Verbindung"));
     SetDlgItemTextW(w,125,tr(L"USB display mode",L"USB-Anzeigemodus"));
     HWND combo=GetDlgItem(w,126);
     SendMessageW(combo,CB_RESETCONTENT,0,0);
