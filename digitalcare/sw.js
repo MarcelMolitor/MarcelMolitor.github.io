@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='molitor-digitalcare-0.9-r2';
+const CACHE='molitor-digitalcare-0.9-r3';
 const scope=new URL(self.registration.scope);
 const assets=['./','./app.js?v=0.9','./manifest.webmanifest','./icon.svg','./offline.js'].map(x=>new URL(x,scope).href);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(assets.map(url=>new Request(url,{cache:'reload'}))))));
