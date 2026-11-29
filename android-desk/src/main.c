@@ -20,6 +20,15 @@ static BOOL mirrorControls=TRUE;
 static BOOL mirrorClosing;
 static BOOL desktopDocked;
 static int mirrorMode=1;
+static int videoProfile=1;
+static const wchar_t *video_options(int profile){
+    switch(profile){
+    case 0: return L" --max-size=1024 --max-fps=60 --video-bit-rate=4M";
+    case 2: return L" --max-fps=60 --video-bit-rate=20M";
+    case 3: return L" --max-size=800 --max-fps=30 --video-bit-rate=2M";
+    default: return L" --max-fps=60 --video-bit-rate=12M";
+    }
+}
 static HWND mirrorWindow;
 static BOOL CALLBACK find_mirror(HWND hwnd, LPARAM arg) {
     DWORD pid=0; GetWindowThreadProcessId(hwnd,&pid);
@@ -160,6 +169,14 @@ static void localize(HWND w) {
     SendMessageW(combo,CB_ADDSTRING,0,(LPARAM)tr(L"Always on top",L"Immer im Vordergrund"));
     SendMessageW(combo,CB_ADDSTRING,0,(LPARAM)tr(L"Compact borderless view",L"Kompakte randlose Ansicht"));
     SendMessageW(combo,CB_SETCURSEL,mirrorMode,0);
+    SetDlgItemTextW(w,143,tr(L"USB video quality",L"USB-Bildqualität"));
+    HWND quality=GetDlgItem(w,144);
+    SendMessageW(quality,CB_RESETCONTENT,0,0);
+    SendMessageW(quality,CB_ADDSTRING,0,(LPARAM)tr(L"Performance (1024 px / 4 Mbps)",L"Performance (1024 px / 4 Mbit/s)"));
+    SendMessageW(quality,CB_ADDSTRING,0,(LPARAM)tr(L"Balanced (12 Mbps)",L"Ausgewogen (12 Mbit/s)"));
+    SendMessageW(quality,CB_ADDSTRING,0,(LPARAM)tr(L"High quality (20 Mbps)",L"Hohe Qualität (20 Mbit/s)"));
+    SendMessageW(quality,CB_ADDSTRING,0,(LPARAM)tr(L"Economy (800 px / 2 Mbps)",L"Sparmodus (800 px / 2 Mbit/s)"));
+    SendMessageW(quality,CB_SETCURSEL,videoProfile,0);
     SetDlgItemTextW(w,127,tr(L"Keep control center open",L"Kontrollzentrum geöffnet lassen"));
     SetDlgItemTextW(w,128,tr(L"Show device",L"Handy anzeigen"));
     SetDlgItemTextW(w,129,tr(L"End session",L"Verbindung beenden"));
@@ -330,8 +347,8 @@ static void launch(HWND w, BOOL record) {
     }else if(mirrorMode==2)StringCchCopyW(displayOptions,256,L" --fullscreen");
     else if(mirrorMode==3)StringCchCopyW(displayOptions,256,L" --always-on-top --window-height=560");
 
-    if (FAILED(StringCchPrintfW(cmd,32768,L"\"%ls\" --select-usb --no-audio --no-clipboard-autosync --max-fps=60 --video-bit-rate=12M --window-title=Tetherlume%ls%ls%ls%ls%ls",exe,
-        displayOptions,
+    if (FAILED(StringCchPrintfW(cmd,32768,L"\"%ls\" --select-usb --no-audio --no-clipboard-autosync --window-title=Tetherlume%ls%ls%ls%ls%ls%ls",exe,
+        video_options(videoProfile),displayOptions,
         dark?L" --turn-screen-off":L"", record?L" --record=\"":L"", output,record?L"\"":L""))) {
         status(w,tr(L"The file path is too long.",L"Der Dateipfad ist zu lang.")); return;
     }
@@ -349,7 +366,7 @@ static void launch(HWND w, BOOL record) {
     CloseHandle(pi.hThread); session=pi.hProcess; mirrorArranged=FALSE; mirrorRecord=record; mirrorClosing=FALSE; desktopDocked=FALSE;
     EnableWindow(GetDlgItem(w,102),FALSE); EnableWindow(GetDlgItem(w,103),FALSE);
     EnableWindow(GetDlgItem(w,127),FALSE);
-    EnableWindow(GetDlgItem(w,126),FALSE); EnableWindow(GetDlgItem(w,110),FALSE); EnableWindow(GetDlgItem(w,111),FALSE);
+    EnableWindow(GetDlgItem(w,144),FALSE); EnableWindow(GetDlgItem(w,126),FALSE); EnableWindow(GetDlgItem(w,110),FALSE); EnableWindow(GetDlgItem(w,111),FALSE);
     status(w, record ? tr(L"Recording started. Close the device window to finalize the MP4 file.",L"Aufnahme gestartet. Schließe das Gerätefenster, um die MP4-Datei fertigzustellen.") :
         tr(L"scrcpy started. Approve USB debugging on your device if prompted.",L"scrcpy gestartet. Bestätige bei Bedarf USB-Debugging auf dem Gerät."));
     SetTimer(w,1,500,NULL);
@@ -497,7 +514,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         DWORD language=PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_GERMAN?1:0;
         size=sizeof(value);
         if (RegGetValueW(HKEY_CURRENT_USER,settings,L"GermanUI",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) language=value;
-        german=language!=0; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"KeepControls",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) mirrorControls=value!=0; CheckDlgButton(w,127,mirrorControls?BST_CHECKED:BST_UNCHECKED); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=4) mirrorMode=(int)value; localize(w); SendDlgItemMessageW(w,118,EM_LIMITTEXT,255,0); size=sizeof(value); usbAuto=RegGetValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,140,usbAuto?BST_CHECKED:BST_UNCHECKED); SetTimer(w,3,2000,NULL); CheckDlgButton(w,141,startup_enabled()?BST_CHECKED:BST_UNCHECKED); size=sizeof(value); trayEnabled=RegGetValueW(HKEY_CURRENT_USER,settings,L"MinimizeToTray",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,142,trayEnabled?BST_CHECKED:BST_UNCHECKED); taskbarCreated=RegisterWindowMessageW(L"TaskbarCreated"); if(trayEnabled)trayAdded=tray_icon(w,NIM_ADD); refresh(w); if(backgroundStart)PostMessageW(w,WM_APP+14,0,0); return TRUE;
+        german=language!=0; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"KeepControls",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) mirrorControls=value!=0; CheckDlgButton(w,127,mirrorControls?BST_CHECKED:BST_UNCHECKED); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=4) mirrorMode=(int)value; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"VideoProfile",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=3) videoProfile=(int)value; localize(w); SendDlgItemMessageW(w,118,EM_LIMITTEXT,255,0); size=sizeof(value); usbAuto=RegGetValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,140,usbAuto?BST_CHECKED:BST_UNCHECKED); SetTimer(w,3,2000,NULL); CheckDlgButton(w,141,startup_enabled()?BST_CHECKED:BST_UNCHECKED); size=sizeof(value); trayEnabled=RegGetValueW(HKEY_CURRENT_USER,settings,L"MinimizeToTray",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,142,trayEnabled?BST_CHECKED:BST_UNCHECKED); taskbarCreated=RegisterWindowMessageW(L"TaskbarCreated"); if(trayEnabled)trayAdded=tray_icon(w,NIM_ADD); refresh(w); if(backgroundStart)PostMessageW(w,WM_APP+14,0,0); return TRUE;
     }
     if(msg==WM_APP+14){
         if(trayEnabled && trayAdded)ShowWindow(w,SW_HIDE);
@@ -593,6 +610,13 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
                 mirrorClosing=TRUE; enable_actions(w,FALSE); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE);
                 status(w,tr(L"Closing session safely…",L"Verbindung wird sicher beendet…"));
             } return TRUE;
+        case 144: {
+            if(HIWORD(wp)==CBN_SELCHANGE && !session){
+                LRESULT sel=SendDlgItemMessageW(w,144,CB_GETCURSEL,0,0);
+                if(sel>=0 && sel<=3){videoProfile=(int)sel;DWORD value=(DWORD)sel;RegSetKeyValueW(HKEY_CURRENT_USER,settings,L"VideoProfile",REG_DWORD,&value,sizeof(value));}
+            }
+            return TRUE;
+        }
         case 126: {
             if(HIWORD(wp)==CBN_SELCHANGE){LRESULT sel=SendDlgItemMessageW(w,126,CB_GETCURSEL,0,0);if(sel>=0 && sel<=4){mirrorMode=(int)sel;DWORD value=(DWORD)sel;RegSetKeyValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",REG_DWORD,&value,sizeof(value));}}
             return TRUE;
@@ -657,7 +681,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     }
     if (msg==WM_TIMER && wp==1 && session && WaitForSingleObject(session,0)==WAIT_OBJECT_0) {
         DWORD code=1; GetExitCodeProcess(session,&code); CloseHandle(session); session=NULL;
-        KillTimer(w,1); desktopDocked=FALSE; ShowWindow(GetDlgItem(w,133),SW_SHOW); mirrorClosing=FALSE; EnableWindow(GetDlgItem(w,127),TRUE); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); mirrorWindow=NULL; if(mirrorArranged && IsIconic(w)) ShowWindow(w,SW_RESTORE); mirrorArranged=FALSE; EnableWindow(GetDlgItem(w,126),TRUE); EnableWindow(GetDlgItem(w,110),TRUE); EnableWindow(GetDlgItem(w,111),TRUE); refresh(w);
+        KillTimer(w,1); desktopDocked=FALSE; ShowWindow(GetDlgItem(w,133),SW_SHOW); mirrorClosing=FALSE; EnableWindow(GetDlgItem(w,127),TRUE); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); mirrorWindow=NULL; if(mirrorArranged && IsIconic(w)) ShowWindow(w,SW_RESTORE); mirrorArranged=FALSE; EnableWindow(GetDlgItem(w,144),TRUE); EnableWindow(GetDlgItem(w,126),TRUE); EnableWindow(GetDlgItem(w,110),TRUE); EnableWindow(GetDlgItem(w,111),TRUE); refresh(w);
         if (code) {
             wchar_t detail[768];
             StringCchPrintfW(detail,768,tr(L"Connection ended (exit code %lu). Unlock the phone, approve USB debugging, use a data cable and close other ADB tools.",L"Verbindung beendet (Fehlercode %lu). Handy entsperren, USB-Debugging bestätigen, Datenkabel nutzen und andere ADB-Programme schließen."),(unsigned long)code);
