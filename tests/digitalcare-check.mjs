@@ -30,3 +30,28 @@ const reportSummary=new Function(js.slice(summaryStart,summaryEnd)+';return repo
 assert.deepEqual(reportSummary([{size:10,hash:'a',status:'match'},{size:10,hash:'a',status:'match'},{size:0,hash:null,status:'empty'}]),{files:3,bytes:20,hashed:2,warnings:1,extraCopies:1,duplicateBytes:10});
 assert.deepEqual(reportSummary([]),{files:0,bytes:0,hashed:0,warnings:0,extraCopies:0,duplicateBytes:0});
 console.log('Report summary checks passed.');
+
+import {webcrypto} from 'node:crypto';
+import {File} from 'node:buffer';
+function node(){return {textContent:'',value:'',children:[],dataset:{},replaceChildren(){this.children=[]},append(...items){this.children.push(...items)},setAttribute(){},addEventListener(){}}}
+const elements=new Map([...ids].map(id=>[id,node()]));
+const context=vm.createContext({document:{getElementById:id=>elements.get(id)||null,createElement:node,documentElement:{},querySelectorAll:()=>[]},location:{search:''},URLSearchParams,crypto:webcrypto,File,setTimeout,console});
+const api=new vm.Script(js+'\n;({scan,demoFiles,reportSummary,getState:()=>({rows,complete,isDemo}),clear:()=>$("clear").onclick()})').runInContext(context);
+await api.scan(api.demoFiles(),true);
+const demo=api.getState();
+assert.equal(demo.complete,true);
+assert.equal(demo.isDemo,true);
+assert.equal(demo.rows.length,4);
+assert.equal(demo.rows[0].hash,demo.rows[1].hash);
+assert.equal(demo.rows[2].status,'empty');
+assert.equal(demo.rows[3].status,'mismatch');
+assert.ok(demo.rows.every(r=>/^[a-f0-9]{64}$/.test(r.hash)));
+assert.equal(api.reportSummary(demo.rows).extraCopies,1);
+assert.equal(elements.get('demo-status').hidden,false);
+api.clear();
+assert.equal(api.getState().rows.length,0);
+assert.equal(elements.get('demo-status').hidden,true);
+await api.scan([new File(['hello'],'real.txt')]);
+assert.equal(api.getState().isDemo,false);
+assert.equal(api.getState().rows[0].hash,'2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824');
+console.log('Simulated DOM scan, real SHA-256, demo isolation and reset checks passed.');
