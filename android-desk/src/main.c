@@ -49,6 +49,8 @@ static void arrange_mirror(HWND launcher) {
 
 static HANDLE wifiProbe;
 static HANDLE actionProcess;
+static ULONGLONG actionStarted;
+static const ULONGLONG actionTimeoutMs=10000;
 static void enable_actions(HWND w,BOOL enabled){
     for(int id=135;id<=139;id++) EnableWindow(GetDlgItem(w,id),enabled);
 }
@@ -214,7 +216,7 @@ static void android_action(HWND w,int id){
     if(log!=INVALID_HANDLE_VALUE)CloseHandle(log);
     if(input!=INVALID_HANDLE_VALUE)CloseHandle(input);
     if(!ok){status(w,tr(L"Could not send Android command.",L"Android-Befehl konnte nicht gestartet werden."));return;}
-    CloseHandle(pi.hThread);actionProcess=pi.hProcess;enable_actions(w,FALSE);SetTimer(w,2,200,NULL);
+    CloseHandle(pi.hThread);actionProcess=pi.hProcess;actionStarted=GetTickCount64();enable_actions(w,FALSE);SetTimer(w,2,200,NULL);
 }
 static void refresh(HWND w) {
     enable_actions(w,FALSE);
@@ -429,10 +431,16 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         }
     }
     if(msg==WM_TIMER && wp==2){
+        if(actionProcess && WaitForSingleObject(actionProcess,0)==WAIT_TIMEOUT && GetTickCount64()-actionStarted>=actionTimeoutMs){
+            /* Stop only our short-lived ADB client, never the mirror or ADB server. */
+            if(TerminateProcess(actionProcess,1460)){
+                status(w,tr(L"Android command timed out. Check USB connection.",L"Android-Befehl hat das Zeitlimit erreicht. USB-Verbindung prüfen."));
+            }
+        }
         if(actionProcess && WaitForSingleObject(actionProcess,0)==WAIT_OBJECT_0){
             DWORD code=1;GetExitCodeProcess(actionProcess,&code);CloseHandle(actionProcess);actionProcess=NULL;KillTimer(w,2);
             enable_actions(w,session && mirrorArranged && !mirrorClosing && IsWindow(mirrorWindow));
-            if(code) MessageBoxW(w,tr(L"Android command failed. Check USB connection and authorization.",L"Android-Befehl fehlgeschlagen. USB-Verbindung und Freigabe prüfen."),L"Tetherlume",MB_OK|MB_ICONWARNING);
+            if(code) MessageBoxW(w,code==1460?tr(L"Android command timed out after 10 seconds. Check USB connection and authorization.",L"Android-Befehl nach 10 Sekunden abgebrochen. USB-Verbindung und Freigabe prüfen."):tr(L"Android command failed. Check USB connection and authorization.",L"Android-Befehl fehlgeschlagen. USB-Verbindung und Freigabe prüfen."),L"Tetherlume",MB_OK|MB_ICONWARNING);
         }return TRUE;
     }
     if (msg==WM_TIMER && wp==1 && session && WaitForSingleObject(session,0)==WAIT_TIMEOUT) {
