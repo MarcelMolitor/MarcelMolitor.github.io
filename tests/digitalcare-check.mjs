@@ -80,3 +80,28 @@ assert.throws(()=>helpers.validateBaseline({...valid,algorithm:'MD5'}));
 assert.equal(helpers.preservationHints([{ext:'doc',count:3}])[0].count,3);
 assert.equal(helpers.sortResults([{name:'a',size:1},{name:'b',size:2}],'largest',new Map())[0].name,'b');
 console.log('Export and pagination regression checks passed.');
+
+const swSource=readFileSync(new URL('../digitalcare/sw.js',import.meta.url),'utf8');
+const manifest=JSON.parse(readFileSync(new URL('../digitalcare/manifest.webmanifest',import.meta.url),'utf8'));
+assert.equal(manifest.scope,'./');
+assert.equal(manifest.start_url,'./');
+assert.equal(manifest.display,'standalone');
+const handlers={},cached=[],deleted=[];
+const scope='https://example.test/digitalcare/';
+const cache={addAll:async requests=>{cached.push(...requests.map(r=>r.url))},match:async request=>'cached:'+ (typeof request==='string'?request:request.url)};
+const swContext=vm.createContext({URL,Request,self:{registration:{scope},addEventListener:(name,fn)=>handlers[name]=fn},caches:{open:async()=>cache,keys:async()=>['molitor-digitalcare-obsolete','other-app-cache'],delete:async key=>deleted.push(key)},fetch:async()=>{throw Error('offline')}});
+new vm.Script(swSource).runInContext(swContext);
+let pending;
+handlers.install({waitUntil:p=>pending=p});await pending;
+assert.ok(cached.includes(scope));
+assert.ok(cached.includes(scope+'app.js?v=0.9'));
+for(const url of cached)assert.ok(url.startsWith(scope));
+handlers.activate({waitUntil:p=>pending=p});await pending;
+assert.deepEqual(deleted,['molitor-digitalcare-obsolete']);
+function intercepted(url,mode='navigate',method='GET'){let response;handlers.fetch({request:{url,mode,method},respondWith:p=>response=p});return response}
+assert.equal(await intercepted(scope+'?lang=de'),'cached:'+scope);
+assert.equal(intercepted('https://example.test/epub-leser/'),undefined);
+assert.equal(intercepted(scope+'private-report.json','cors'),undefined);
+assert.equal(intercepted(scope,'navigate','POST'),undefined);
+assert.equal(intercepted('https://another.test/digitalcare/'),undefined);
+console.log('PWA manifest, scoped cache, offline navigation and isolation checks passed.');
