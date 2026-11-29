@@ -36,6 +36,10 @@ Choose Performance (1024 px maximum dimension, 60 FPS cap, 4 Mbit/s), Balanced (
 
 Enable **Forward phone audio** (Handyton übertragen) before opening the device to request scrcpy audio forwarding. This is off by default and persists across launches. Audio forwarding requires Android 11 or later; Android 11 requires the device to be unlocked at startup. Some apps may restrict capture. When recording with audio enabled, the MP4 may also contain forwarded audio. Audio is not guaranteed if the device or encoder does not support capture. Wi-Fi mode is unchanged.
 
+## Native Wi-Fi control (experimental)
+
+On Android 11 or later enable Wireless debugging in Developer options and pair the PC using the bundled ADB `adb pair IP:PAIRING_PORT` command and the phone's pairing code. Use the separate connection IP:port displayed on the main Wireless debugging screen, not the pairing port. Enter that private IPv4 address in Tetherlume and choose Connect Wi-Fi. Both devices must be on the same trusted local network. The desktop uses scrcpy TCP/IP connection mode and targets that endpoint for quick actions. Pairing is not bypassed; no automatic pairing, port scanning or internet connection is added. This feature requires real-device testing. Browser sharing and USB remain available.
+
 ## Build
 Use Zig 0.13.0 in the android-desk directory:
 

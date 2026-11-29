@@ -22,6 +22,8 @@ static BOOL desktopDocked;
 static int mirrorMode=1;
 static int videoProfile=1;
 static BOOL forwardAudio=FALSE;
+static wchar_t sessionEndpoint[32];
+static BOOL nativeWifiSession;
 static const wchar_t *video_options(int profile){
     switch(profile){
     case 0: return L" --max-size=1024 --max-fps=60 --video-bit-rate=4M";
@@ -172,6 +174,8 @@ static void localize(HWND w) {
     SendMessageW(combo,CB_SETCURSEL,mirrorMode,0);
     SetDlgItemTextW(w,143,tr(L"USB video quality",L"USB-Bildqualität"));
     SetDlgItemTextW(w,145,tr(L"Forward phone audio",L"Handyton übertragen"));
+    SetDlgItemTextW(w,146,tr(L"Paired Wi-Fi debugging address (IP:port)",L"Gekoppelte WLAN-Debugging-Adresse (IP:Port)"));
+    SetDlgItemTextW(w,148,tr(L"Connect Wi-Fi",L"WLAN verbinden"));
     HWND quality=GetDlgItem(w,144);
     SendMessageW(quality,CB_RESETCONTENT,0,0);
     SendMessageW(quality,CB_ADDSTRING,0,(LPARAM)tr(L"Performance (1024 px / 4 Mbps)",L"Performance (1024 px / 4 Mbit/s)"));
@@ -298,7 +302,9 @@ static void android_action(HWND w,int id){
     if(FAILED(StringCchCopyW(slash+1,remaining,L"adb.exe")) || GetFileAttributesW(exe)==INVALID_FILE_ATTRIBUTES){
         status(w,tr(L"Bundled ADB not found.",L"Mitgeliefertes ADB nicht gefunden."));return;
     }
-    if(FAILED(StringCchPrintfW(cmd,32768,L"\"%ls\" -d shell input keyevent %d",exe,keys[id-135])))return;
+    if(nativeWifiSession){
+        if(!sessionEndpoint[0] || FAILED(StringCchPrintfW(cmd,32768,L"\"%ls\" -s %ls shell input keyevent %d",exe,sessionEndpoint,keys[id-135])))return;
+    }else if(FAILED(StringCchPrintfW(cmd,32768,L"\"%ls\" -d shell input keyevent %d",exe,keys[id-135])))return;
     SECURITY_ATTRIBUTES sa={sizeof(sa),NULL,TRUE};
     HANDLE log=CreateFileW(L"NUL",GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,&sa,OPEN_EXISTING,0,NULL);
     HANDLE input=CreateFileW(L"NUL",GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,&sa,OPEN_EXISTING,0,NULL);
@@ -319,9 +325,21 @@ static void refresh(HWND w) {
     status(w,found ? tr(L"Ready for Wi-Fi sharing or optional USB control.",L"Bereit für WLAN-Freigabe oder optionale USB-Steuerung.") :
         tr(L"Wi-Fi available independently. For USB, reinstall scrcpy using setup.",L"WLAN unabhängig nutzbar. Für USB bitte das Setup erneut ausführen."));
 }
-static void launch(HWND w, BOOL record) {
+/* Restrict native WLAN connections to explicit private IPv4 endpoints.
+   Pairing is performed separately using Android's authorization flow. */
+static BOOL private_endpoint(const wchar_t *input){
+    unsigned a,b,c,d,p;int n=0;
+    if(swscanf(input,L"%u.%u.%u.%u:%u%n",&a,&b,&c,&d,&p,&n)!=5 || n<=0 || input[n])return FALSE;
+    if(a>255||b>255||c>255||d>255||p<1||p>65535)return FALSE;
+    if(!(a==10||(a==192&&b==168)||(a==172&&b>=16&&b<=31)))return FALSE;
+    wchar_t canonical[32];
+    return SUCCEEDED(StringCchPrintfW(canonical,ARRAYSIZE(canonical),L"%u.%u.%u.%u:%u",a,b,c,d,p)) && wcscmp(input,canonical)==0;
+}
+static void launch_transport(HWND w, BOOL record, const wchar_t *endpoint) {
     wchar_t exe[32768], cmd[32768], output[MAX_PATH] = L"";
     if (session || !executable(exe,32768)) { if (!session) refresh(w); return; }
+    wchar_t transport[96]=L" --select-usb";
+    if(endpoint){if(!private_endpoint(endpoint))return; if(FAILED(StringCchPrintfW(transport,ARRAYSIZE(transport),L" --tcpip=%ls",endpoint)))return;}
     if (record) {
         SYSTEMTIME t; GetLocalTime(&t);
         StringCchPrintfW(output,MAX_PATH,L"Android-%04u-%02u-%02u_%02u-%02u-%02u.mp4",
@@ -349,8 +367,8 @@ static void launch(HWND w, BOOL record) {
     }else if(mirrorMode==2)StringCchCopyW(displayOptions,256,L" --fullscreen");
     else if(mirrorMode==3)StringCchCopyW(displayOptions,256,L" --always-on-top --window-height=560");
 
-    if (FAILED(StringCchPrintfW(cmd,32768,L"\"%ls\" --select-usb --no-clipboard-autosync --window-title=Tetherlume%ls%ls%ls%ls%ls%ls%ls",exe,
-        forwardAudio?L"":L" --no-audio",video_options(videoProfile),displayOptions,
+    if (FAILED(StringCchPrintfW(cmd,32768,L"\"%ls\" --no-clipboard-autosync --window-title=Tetherlume%ls%ls%ls%ls%ls%ls%ls%ls",exe,
+        transport,forwardAudio?L"":L" --no-audio",video_options(videoProfile),displayOptions,
         dark?L" --turn-screen-off":L"", record?L" --record=\"":L"", output,record?L"\"":L""))) {
         status(w,tr(L"The file path is too long.",L"Der Dateipfad ist zu lang.")); return;
     }
@@ -365,13 +383,25 @@ static void launch(HWND w, BOOL record) {
     if (log!=INVALID_HANDLE_VALUE) CloseHandle(log);
     if (input!=INVALID_HANDLE_VALUE) CloseHandle(input);
     if (!ok) { status(w,tr(L"Could not launch scrcpy.",L"scrcpy konnte nicht gestartet werden.")); return; }
-    CloseHandle(pi.hThread); session=pi.hProcess; mirrorArranged=FALSE; mirrorRecord=record; mirrorClosing=FALSE; desktopDocked=FALSE;
+    CloseHandle(pi.hThread); session=pi.hProcess; nativeWifiSession=endpoint!=NULL; sessionEndpoint[0]=0; if(endpoint)StringCchCopyW(sessionEndpoint,ARRAYSIZE(sessionEndpoint),endpoint); mirrorArranged=FALSE; mirrorRecord=record; mirrorClosing=FALSE; desktopDocked=FALSE;
     EnableWindow(GetDlgItem(w,102),FALSE); EnableWindow(GetDlgItem(w,103),FALSE);
+    EnableWindow(GetDlgItem(w,148),FALSE); EnableWindow(GetDlgItem(w,147),FALSE);
     EnableWindow(GetDlgItem(w,127),FALSE);
     EnableWindow(GetDlgItem(w,145),FALSE); EnableWindow(GetDlgItem(w,144),FALSE); EnableWindow(GetDlgItem(w,126),FALSE); EnableWindow(GetDlgItem(w,110),FALSE); EnableWindow(GetDlgItem(w,111),FALSE);
     status(w, record ? tr(L"Recording started. Close the device window to finalize the MP4 file.",L"Aufnahme gestartet. Schließe das Gerätefenster, um die MP4-Datei fertigzustellen.") :
         tr(L"scrcpy started. Approve USB debugging on your device if prompted.",L"scrcpy gestartet. Bestätige bei Bedarf USB-Debugging auf dem Gerät."));
     SetTimer(w,1,500,NULL);
+}
+static void launch(HWND w,BOOL record){launch_transport(w,record,NULL);}
+static void launch_wifi_native(HWND w){
+    wchar_t endpoint[64];
+    if(session || actionProcess)return;
+    GetDlgItemTextW(w,147,endpoint,ARRAYSIZE(endpoint));
+    if(!private_endpoint(endpoint)){
+        status(w,tr(L"Enter a private IPv4 debugging address and port.",L"Private IPv4-Debugging-Adresse mit Port eingeben."));
+        return;
+    }
+    launch_transport(w,FALSE,endpoint);
 }
 /* Only an explicit no-device result rearms automatic launch. Other failures
    may be transient or caused by authorization, multiple devices, or ADB. */
@@ -516,7 +546,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         DWORD language=PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_GERMAN?1:0;
         size=sizeof(value);
         if (RegGetValueW(HKEY_CURRENT_USER,settings,L"GermanUI",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) language=value;
-        german=language!=0; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"KeepControls",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) mirrorControls=value!=0; CheckDlgButton(w,127,mirrorControls?BST_CHECKED:BST_UNCHECKED); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=4) mirrorMode=(int)value; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"VideoProfile",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=3) videoProfile=(int)value; size=sizeof(value); forwardAudio=RegGetValueW(HKEY_CURRENT_USER,settings,L"ForwardAudio",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,145,forwardAudio?BST_CHECKED:BST_UNCHECKED); localize(w); SendDlgItemMessageW(w,118,EM_LIMITTEXT,255,0); size=sizeof(value); usbAuto=RegGetValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,140,usbAuto?BST_CHECKED:BST_UNCHECKED); SetTimer(w,3,2000,NULL); CheckDlgButton(w,141,startup_enabled()?BST_CHECKED:BST_UNCHECKED); size=sizeof(value); trayEnabled=RegGetValueW(HKEY_CURRENT_USER,settings,L"MinimizeToTray",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,142,trayEnabled?BST_CHECKED:BST_UNCHECKED); taskbarCreated=RegisterWindowMessageW(L"TaskbarCreated"); if(trayEnabled)trayAdded=tray_icon(w,NIM_ADD); refresh(w); if(backgroundStart)PostMessageW(w,WM_APP+14,0,0); return TRUE;
+        german=language!=0; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"KeepControls",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) mirrorControls=value!=0; CheckDlgButton(w,127,mirrorControls?BST_CHECKED:BST_UNCHECKED); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=4) mirrorMode=(int)value; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"VideoProfile",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=3) videoProfile=(int)value; size=sizeof(value); forwardAudio=RegGetValueW(HKEY_CURRENT_USER,settings,L"ForwardAudio",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,145,forwardAudio?BST_CHECKED:BST_UNCHECKED); localize(w); SendDlgItemMessageW(w,118,EM_LIMITTEXT,255,0); SendDlgItemMessageW(w,147,EM_LIMITTEXT,31,0); size=sizeof(value); usbAuto=RegGetValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,140,usbAuto?BST_CHECKED:BST_UNCHECKED); SetTimer(w,3,2000,NULL); CheckDlgButton(w,141,startup_enabled()?BST_CHECKED:BST_UNCHECKED); size=sizeof(value); trayEnabled=RegGetValueW(HKEY_CURRENT_USER,settings,L"MinimizeToTray",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,142,trayEnabled?BST_CHECKED:BST_UNCHECKED); taskbarCreated=RegisterWindowMessageW(L"TaskbarCreated"); if(trayEnabled)trayAdded=tray_icon(w,NIM_ADD); refresh(w); if(backgroundStart)PostMessageW(w,WM_APP+14,0,0); return TRUE;
     }
     if(msg==WM_APP+14){
         if(trayEnabled && trayAdded)ShowWindow(w,SW_HIDE);
@@ -639,6 +669,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         case 122: paste_wifi(w); return TRUE;
         case 123: ShellExecuteW(w,L"open",L"https://marcelmolitor.github.io/tetherlume/web/#wifi",NULL,NULL,SW_SHOWNORMAL); return TRUE;
         case 119: open_wifi(w); return TRUE;
+        case 148: launch_wifi_native(w); return TRUE;
         case 120: ShellExecuteW(w,L"open",L"https://github.com/MarcelMolitor/MarcelMolitor.github.io/releases/download/tetherlume-android-latest/Tetherlume.apk",NULL,NULL,SW_SHOWNORMAL); return TRUE;
         case 142: {
             BOOL desired=IsDlgButtonChecked(w,142)==BST_CHECKED;
@@ -686,12 +717,12 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     if (msg==WM_TIMER && wp==1 && session && WaitForSingleObject(session,0)==WAIT_TIMEOUT) {
         arrange_mirror(w);
         if(mirrorArranged && !mirrorClosing && IsWindow(mirrorWindow)){if(!actionProcess)enable_actions(w,TRUE);EnableWindow(GetDlgItem(w,128),TRUE);EnableWindow(GetDlgItem(w,129),TRUE);}
-        if(mirrorArranged && !mirrorClosing) status(w,mirrorRecord?tr(L"Recording active. Close the device window to save MP4.",L"Aufnahme aktiv. Gerätefenster schließen, um MP4 zu speichern."):tr(L"USB screen connected. Alt+W fits the window; Alt+F toggles fullscreen.",L"USB-Bildschirm verbunden. Alt+W passt das Fenster an; Alt+F wechselt Vollbild."));
+        if(mirrorArranged && !mirrorClosing) status(w,mirrorRecord?tr(L"Recording active. Close the device window to save MP4.",L"Aufnahme aktiv. Gerätefenster schließen, um MP4 zu speichern."):tr(L"Device screen connected. Alt+W fits the window; Alt+F toggles fullscreen.",L"Gerätebildschirm verbunden. Alt+W passt das Fenster an; Alt+F wechselt Vollbild."));
         return TRUE;
     }
     if (msg==WM_TIMER && wp==1 && session && WaitForSingleObject(session,0)==WAIT_OBJECT_0) {
         DWORD code=1; GetExitCodeProcess(session,&code); CloseHandle(session); session=NULL;
-        KillTimer(w,1); desktopDocked=FALSE; ShowWindow(GetDlgItem(w,133),SW_SHOW); mirrorClosing=FALSE; EnableWindow(GetDlgItem(w,127),TRUE); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); mirrorWindow=NULL; if(mirrorArranged && IsIconic(w)) ShowWindow(w,SW_RESTORE); mirrorArranged=FALSE; EnableWindow(GetDlgItem(w,145),TRUE); EnableWindow(GetDlgItem(w,144),TRUE); EnableWindow(GetDlgItem(w,126),TRUE); EnableWindow(GetDlgItem(w,110),TRUE); EnableWindow(GetDlgItem(w,111),TRUE); refresh(w);
+        KillTimer(w,1); desktopDocked=FALSE; ShowWindow(GetDlgItem(w,133),SW_SHOW); mirrorClosing=FALSE; EnableWindow(GetDlgItem(w,127),TRUE); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); mirrorWindow=NULL; if(mirrorArranged && IsIconic(w)) ShowWindow(w,SW_RESTORE); mirrorArranged=FALSE; nativeWifiSession=FALSE; sessionEndpoint[0]=0; EnableWindow(GetDlgItem(w,148),TRUE); EnableWindow(GetDlgItem(w,147),TRUE); EnableWindow(GetDlgItem(w,145),TRUE); EnableWindow(GetDlgItem(w,144),TRUE); EnableWindow(GetDlgItem(w,126),TRUE); EnableWindow(GetDlgItem(w,110),TRUE); EnableWindow(GetDlgItem(w,111),TRUE); refresh(w);
         if (code) {
             wchar_t detail[768];
             StringCchPrintfW(detail,768,tr(L"Connection ended (exit code %lu). Unlock the phone, approve USB debugging, use a data cable and close other ADB tools.",L"Verbindung beendet (Fehlercode %lu). Handy entsperren, USB-Debugging bestätigen, Datenkabel nutzen und andere ADB-Programme schließen."),(unsigned long)code);
