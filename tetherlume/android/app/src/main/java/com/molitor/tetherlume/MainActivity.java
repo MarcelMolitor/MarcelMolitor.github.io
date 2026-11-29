@@ -63,6 +63,7 @@ public class MainActivity extends Activity {
 
         TextView brand = label(l, "◈ TETHERLUME", 15, 0xff8abfff);
         brand.setTypeface(Typeface.DEFAULT_BOLD);
+        label(l, "by MOLITOR", 14, 0xffc7d6ec);
         TextView h = label(l, t("Dein Handy.\nLive im Browser.", "Your phone.\nLive in the browser."), 32, Color.WHITE);
         h.setTypeface(Typeface.DEFAULT_BOLD);
 
@@ -92,8 +93,8 @@ public class MainActivity extends Activity {
 
         label(l, t("Datenschutz: Die App sammelt keine Daten. Beim Teilen läuft das Bild nur in deinem WLAN, mit einem zufälligen Zugriffsschlüssel im Link; HTTP ist nicht verschlüsselt, nur in vertrauenswürdigen privaten Netzwerken nutzen. Teilen jederzeit über die Benachrichtigung beenden. USB-Debugging nur an vertrauenswürdigen PCs erlauben.",
                 "Privacy: the app collects no data. When sharing, the picture stays in your Wi-Fi, with a random access token in the link; HTTP is not encrypted, use trusted private networks only. Stop anytime from the notification. Allow USB debugging only on trusted PCs."), 13, 0xff9fb1ca);
-        TextView by = label(l, "" + t("Marcel Molitor · Entwickelt in Deutschland", "Marcel Molitor · Made in Germany"), 13, 0xff6ba5ff);
-        by.setOnClickListener(v -> open(WEB));
+        label(l, t("Entwickelt von Marcel Molitor · Deutschland", "Developed by Marcel Molitor · Germany"), 13, 0xff6ba5ff);
+        button(l, t("MOLITOR · Weitere Projekte", "MOLITOR · More projects"), () -> open(t("https://marcelmolitor.github.io/de.html", "https://marcelmolitor.github.io/")), 0xff1f3e6b);
 
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
