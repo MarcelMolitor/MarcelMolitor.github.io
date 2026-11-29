@@ -27,8 +27,8 @@ console.log('DigitalCare syntax, DOM references and eight comparison assertions 
 const summaryStart=js.indexOf('function fingerprintStatusSummary('),summaryEnd=js.indexOf('function formatSummary(',summaryStart);
 assert.ok(summaryStart>=0&&summaryEnd>summaryStart);
 const {reportSummary,fingerprintStatusSummary}=new Function(js.slice(summaryStart,summaryEnd)+';return {reportSummary,fingerprintStatusSummary}')();
-assert.deepEqual(reportSummary([{size:10,hash:'a',status:'match'},{size:10,hash:'a',status:'match'},{size:0,hash:null,status:'empty'}]),{files:3,bytes:20,hashed:2,warnings:1,extraCopies:1,duplicateBytes:10});
-assert.deepEqual(reportSummary([]),{files:0,bytes:0,hashed:0,warnings:0,extraCopies:0,duplicateBytes:0});
+assert.deepEqual(reportSummary([{size:10,hash:'a',status:'match'},{size:10,hash:'a',status:'match'},{size:0,hash:null,status:'empty'}]),{files:3,bytes:20,hashed:2,warnings:1,extraCopies:1,duplicateBytes:10,fingerprintStatus:{computed:2,sizeLimit:0,unavailable:0,hashError:0,notAttempted:0,other:1}});
+assert.deepEqual(reportSummary([]),{files:0,bytes:0,hashed:0,warnings:0,extraCopies:0,duplicateBytes:0,fingerprintStatus:{computed:0,sizeLimit:0,unavailable:0,hashError:0,notAttempted:0,other:0}});
 assert.deepEqual(fingerprintStatusSummary([{hash:'a'},{hashStatus:'size-limit'},{hashStatus:'unavailable'},{hashStatus:'hash-error'},{hashStatus:'not-attempted'}]),{computed:1,sizeLimit:1,unavailable:1,hashError:1,notAttempted:1,other:0});
 console.log('Report summary checks passed.');
 
