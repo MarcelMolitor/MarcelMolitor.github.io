@@ -8,6 +8,7 @@
 #include <strsafe.h>
 #include <wchar.h>
 #include <stdio.h>
+#include <string.h>
 
 static const wchar_t *runKey=L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 static const wchar_t *runName=L"TetherlumeDesktop";
@@ -52,7 +53,8 @@ static void arrange_mirror(HWND launcher) {
 static HANDLE wifiProbe;
 static HANDLE actionProcess;
 static BOOL usbAuto,usbAttempted,usbCheckTimedOut;
-static HANDLE usbCheck;
+static HANDLE usbCheck,usbOutput;
+static int lastUsbState=-1;
 static ULONGLONG usbCheckStarted;
 static unsigned usbAbsentSamples;
 static ULONGLONG actionStarted;
@@ -352,8 +354,39 @@ static void launch(HWND w, BOOL record) {
         tr(L"scrcpy started. Approve USB debugging on your device if prompted.",L"scrcpy gestartet. Bestätige bei Bedarf USB-Debugging auf dem Gerät."));
     SetTimer(w,1,500,NULL);
 }
-/* A short asynchronous ADB probe checks for a usable USB transport.
-   Two negative samples rearm after disconnect; timeouts do not rearm. */
+/* Only an explicit no-device result rearms automatic launch. Other failures
+   may be transient or caused by authorization, multiple devices, or ADB. */
+enum UsbState { USB_READY,USB_ABSENT,USB_UNAUTHORIZED,USB_OFFLINE,USB_MULTIPLE,USB_ERROR,USB_TIMEOUT };
+static enum UsbState classify_usb(DWORD code,const char *output){
+    if(strstr(output,"unauthorized"))return USB_UNAUTHORIZED;
+    if(strstr(output,"offline"))return USB_OFFLINE;
+    if(strstr(output,"more than one") || strstr(output,"multiple devices"))return USB_MULTIPLE;
+    if(code!=0 && (strstr(output,"no devices/emulators found") || strstr(output,"no devices found")))return USB_ABSENT;
+    if(code==0 && (strcmp(output,"device")==0 || strcmp(output,"device\n")==0 || strcmp(output,"device\r\n")==0))return USB_READY;
+    return USB_ERROR;
+}
+static int usb_self_test(void){
+    return !(classify_usb(0,"device\r\n")==USB_READY &&
+        classify_usb(1,"adb: no devices/emulators found")==USB_ABSENT &&
+        classify_usb(1,"error: device unauthorized.")==USB_UNAUTHORIZED &&
+        classify_usb(1,"error: device offline")==USB_OFFLINE &&
+        classify_usb(1,"error: more than one device/emulator")==USB_MULTIPLE &&
+        classify_usb(1,"unknown failure")==USB_ERROR &&
+        classify_usb(0,"not a device")==USB_ERROR);
+}
+static void usb_status(HWND w,enum UsbState state){
+    if(lastUsbState==(int)state)return;
+    lastUsbState=state;
+    switch(state){
+    case USB_READY: status(w,tr(L"USB device authorized.",L"USB-Gerät autorisiert."));break;
+    case USB_ABSENT: status(w,tr(L"Waiting for Android USB device.",L"Warte auf Android-USB-Gerät."));break;
+    case USB_UNAUTHORIZED: status(w,tr(L"Unlock phone and approve USB debugging.",L"Handy entsperren und USB-Debugging bestätigen."));break;
+    case USB_OFFLINE: status(w,tr(L"USB device offline. Check cable and reconnect.",L"USB-Gerät offline. Kabel prüfen und neu verbinden."));break;
+    case USB_MULTIPLE: status(w,tr(L"Connect only one USB Android device.",L"Nur ein Android-Gerät per USB verbinden."));break;
+    case USB_TIMEOUT: status(w,tr(L"USB check timed out. Retrying.",L"USB-Prüfung dauerte zu lange. Neuer Versuch."));break;
+    default: status(w,tr(L"USB check failed. Check ADB and cable.",L"USB-Prüfung fehlgeschlagen. ADB und Kabel prüfen."));break;
+    }
+}
 static void poll_usb(HWND w) {
     if(usbCheck){
         DWORD state=WaitForSingleObject(usbCheck,0);
@@ -364,37 +397,48 @@ static void poll_usb(HWND w) {
             }
             return;
         }
-        DWORD code=1;
-        BOOL valid=state==WAIT_OBJECT_0 && GetExitCodeProcess(usbCheck,&code) && !usbCheckTimedOut;
+        DWORD code=1,available=0,got=0;
+        BOOL valid=state==WAIT_OBJECT_0 && GetExitCodeProcess(usbCheck,&code);
+        char output[2048]={0};
+        if(usbOutput && PeekNamedPipe(usbOutput,NULL,0,NULL,&available,NULL) && available){
+            if(available>=sizeof(output))available=sizeof(output)-1;
+            if(ReadFile(usbOutput,output,available,&got,NULL))output[got]=0;
+        }
+        if(usbOutput){CloseHandle(usbOutput);usbOutput=NULL;}
         CloseHandle(usbCheck);usbCheck=NULL;
-        if(!usbAuto || session || !valid)return;
-        if(code==0){
+        if(!usbAuto || session || wifiProbe || !valid)return;
+        enum UsbState result=usbCheckTimedOut?USB_TIMEOUT:classify_usb(code,output);
+        usb_status(w,result);
+        if(result==USB_READY){
             usbAbsentSamples=0;
-            if(!usbAttempted && !actionProcess && !wifiProbe){
+            if(!usbAttempted && !actionProcess){
                 usbAttempted=TRUE;
                 launch(w,FALSE);
             }
-        }else if(usbAbsentSamples<2){
-            if(++usbAbsentSamples==2)usbAttempted=FALSE;
-        }
+        }else if(result==USB_ABSENT){
+            if(usbAbsentSamples<2 && ++usbAbsentSamples==2)usbAttempted=FALSE;
+        }else usbAbsentSamples=0;
         return;
     }
     if(!usbAuto || session || actionProcess || wifiProbe)return;
     wchar_t exe[32768],cmd[32768];
-    if(!executable(exe,32768))return;
+    if(!executable(exe,32768)){usb_status(w,USB_ERROR);return;}
     wchar_t *slash=wcsrchr(exe,L'\\');
-    if(!slash || FAILED(StringCchCopyW(slash+1,32768-(size_t)(slash+1-exe),L"adb.exe")) || GetFileAttributesW(exe)==INVALID_FILE_ATTRIBUTES)return;
-    if(FAILED(StringCchPrintfW(cmd,32768,L"\"%ls\" -d shell true",exe)))return;
+    if(!slash || FAILED(StringCchCopyW(slash+1,32768-(size_t)(slash+1-exe),L"adb.exe")) || GetFileAttributesW(exe)==INVALID_FILE_ATTRIBUTES){usb_status(w,USB_ERROR);return;}
+    if(FAILED(StringCchPrintfW(cmd,32768,L"\"%ls\" -d get-state",exe)))return;
     SECURITY_ATTRIBUTES sa={sizeof(sa),NULL,TRUE};
-    HANDLE log=CreateFileW(L"NUL",GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,&sa,OPEN_EXISTING,0,NULL);
+    HANDLE readPipe=NULL,writePipe=NULL;
+    if(!CreatePipe(&readPipe,&writePipe,&sa,4096)){usb_status(w,USB_ERROR);return;}
+    if(!SetHandleInformation(readPipe,HANDLE_FLAG_INHERIT,0)){CloseHandle(readPipe);CloseHandle(writePipe);return;}
     HANDLE input=CreateFileW(L"NUL",GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,&sa,OPEN_EXISTING,0,NULL);
     STARTUPINFOW si={0};si.cb=sizeof(si);si.dwFlags=STARTF_USESTDHANDLES;
-    si.hStdOutput=si.hStdError=log;si.hStdInput=input;
+    si.hStdOutput=si.hStdError=writePipe;si.hStdInput=input;
     PROCESS_INFORMATION pi={0};
-    BOOL ok=log!=INVALID_HANDLE_VALUE && input!=INVALID_HANDLE_VALUE && CreateProcessW(exe,cmd,NULL,NULL,TRUE,CREATE_NO_WINDOW,NULL,NULL,&si,&pi);
-    if(log!=INVALID_HANDLE_VALUE)CloseHandle(log);
+    BOOL ok=input!=INVALID_HANDLE_VALUE && CreateProcessW(exe,cmd,NULL,NULL,TRUE,CREATE_NO_WINDOW,NULL,NULL,&si,&pi);
+    CloseHandle(writePipe);
     if(input!=INVALID_HANDLE_VALUE)CloseHandle(input);
-    if(ok){CloseHandle(pi.hThread);usbCheck=pi.hProcess;usbCheckStarted=GetTickCount64();usbCheckTimedOut=FALSE;}
+    if(ok){CloseHandle(pi.hThread);usbCheck=pi.hProcess;usbOutput=readPipe;usbCheckStarted=GetTickCount64();usbCheckTimedOut=FALSE;}
+    else{CloseHandle(readPipe);usb_status(w,USB_ERROR);}
 }
 static void style_buttons(HWND w) {
     const int ids[]={102,103,104,119,120,122,123,124,128,129,135,136,137,138,139};
@@ -583,7 +627,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         case 140: {
             usbAuto=IsDlgButtonChecked(w,140)==BST_CHECKED;
             DWORD value=usbAuto?1:0; RegSetKeyValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",REG_DWORD,&value,sizeof(value));
-            usbAttempted=session!=NULL;usbAbsentSamples=0;
+            usbAttempted=session!=NULL;usbAbsentSamples=0;lastUsbState=-1;
             return TRUE;
         }
         case 102: case 103: launch(w,LOWORD(wp)==103); if(session){usbAttempted=TRUE;usbAbsentSamples=0;} return TRUE;
@@ -632,7 +676,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         if(wifiProbe){status(w,tr(L"Connection test is still running.",L"Verbindungstest läuft noch."));return TRUE;}
         if (session) { MessageBoxW(w,tr(L"Close the mirrored device window first to save any active recording.",L"Schließe zuerst das gespiegelte Gerätefenster, damit die Aufnahme gespeichert wird."),L"Tetherlume",MB_OK); return TRUE; }
         if(trayAdded){tray_icon(w,NIM_DELETE);trayAdded=FALSE;}
-        KillTimer(w,3); if(usbCheck){TerminateProcess(usbCheck,1460);CloseHandle(usbCheck);usbCheck=NULL;}
+        KillTimer(w,3); if(usbCheck){TerminateProcess(usbCheck,1460);CloseHandle(usbCheck);usbCheck=NULL;} if(usbOutput){CloseHandle(usbOutput);usbOutput=NULL;}
         EndDialog(w,0); return TRUE;
     }
     return FALSE;
@@ -645,6 +689,7 @@ static BOOL CALLBACK activate_existing(HWND w,LPARAM unused){
 }
 int WINAPI wWinMain(HINSTANCE instance,HINSTANCE prev,PWSTR args,int show) {
     (void)prev;(void)show; SetProcessDPIAware();
+    if(args && wcscmp(args,L"--self-test-usb")==0)return usb_self_test();
     backgroundStart=args && wcscmp(args,L"--background")==0;
     activateMessage=RegisterWindowMessageW(L"TetherlumeDesktop.Activate.1");
     HANDLE guard=CreateMutexW(NULL,FALSE,L"Local\\TetherlumeDesktop.Instance.1");
