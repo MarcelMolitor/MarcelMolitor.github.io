@@ -33,6 +33,16 @@ jobs:
           New-Item -ItemType Directory -Force installer/payload | Out-Null
           & $zig rc /fo icon.res src/app.rc
           & $zig cc -target x86_64-windows-gnu -Os -s -municode '-Wl,--subsystem,windows' src/main.c icon.res -lcomdlg32 -ladvapi32 -lshell32 -luser32 -lgdi32 -lwinhttp -o installer/payload/Android-Desk.exe
+      - name: Verify developer metadata
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Get-Item android-desk/installer/payload/Android-Desk.exe
+          $v = $exe.VersionInfo
+          if ($v.CompanyName -ne 'Marcel Molitor') { throw 'Incorrect developer metadata' }
+          if ($v.ProductName -ne 'Tetherlume') { throw 'Incorrect product metadata' }
+          if ($v.FileDescription -ne 'Tetherlume Desktop by MOLITOR') { throw 'Incorrect brand metadata' }
+          Write-Host "Verified: $($v.FileDescription) / $($v.CompanyName)"
       - name: Test USB status classification
         shell: pwsh
         run: |
