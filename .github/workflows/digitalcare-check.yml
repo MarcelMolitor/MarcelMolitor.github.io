@@ -4,11 +4,13 @@ on:
     paths:
       - 'digitalcare/**'
       - 'tests/digitalcare-check.mjs'
+      - 'tests/digitalcare-browser.mjs'
       - '.github/workflows/digitalcare-check.yml'
   pull_request:
     paths:
       - 'digitalcare/**'
       - 'tests/digitalcare-check.mjs'
+      - 'tests/digitalcare-browser.mjs'
       - '.github/workflows/digitalcare-check.yml'
   workflow_dispatch:
 permissions:
@@ -20,3 +22,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node tests/digitalcare-check.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/digitalcare-browser.mjs
