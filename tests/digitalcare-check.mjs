@@ -23,3 +23,10 @@ assert.equal(backupCoverage([r('x',7,'a')],target)[0].state,'notMatched');
 assert.deepEqual(backupCoverage([],target),[]);
 assert.equal(compareInventories([r('x',1,'a')],[r('x',2,'a')],true)[0].state,'changed');
 console.log('DigitalCare syntax, DOM references and eight comparison assertions passed.');
+
+const summaryStart=js.indexOf('function reportSummary('),summaryEnd=js.indexOf('function formatSummary(',summaryStart);
+assert.ok(summaryStart>=0&&summaryEnd>summaryStart);
+const reportSummary=new Function(js.slice(summaryStart,summaryEnd)+';return reportSummary')();
+assert.deepEqual(reportSummary([{size:10,hash:'a',status:'match'},{size:10,hash:'a',status:'match'},{size:0,hash:null,status:'empty'}]),{files:3,bytes:20,hashed:2,warnings:1,extraCopies:1,duplicateBytes:10});
+assert.deepEqual(reportSummary([]),{files:0,bytes:0,hashed:0,warnings:0,extraCopies:0,duplicateBytes:0});
+console.log('Report summary checks passed.');
