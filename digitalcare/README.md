@@ -1,4 +1,4 @@
-# DigitalCare — preview 0.8.3
+# DigitalCare — preview 0.9
 
 Local-first personal file checks and digital preservation by Marcel Molitor.
 
@@ -12,6 +12,7 @@ Local-first personal file checks and digital preservation by Marcel Molitor.
 - Dated JSON and CSV reports; JSON inventory comparison and separate comparison exports.
 - Filename-independent backup content coverage and conservative preservation advice.
 - Bilingual interface and isolated local demo.
+- Scoped offline app cache and web app manifest; browser installation support remains to be verified.
 
 ## Limits and privacy
 
@@ -19,4 +20,6 @@ No file upload or file modification. SHA-256 hashing is limited to 64 MiB per fi
 
 ## Development
 
-Serve the repository through localhost and open `/digitalcare/`. Run `node tests/digitalcare-check.mjs` from the repository root. GitHub Actions runs checks for relevant changes. The test suite includes simulated DOM scanning and real SHA-256 hashing. Real browser and spreadsheet compatibility tests remain necessary.
+Serve the repository through localhost and open `/digitalcare/`. Run `node tests/digitalcare-check.mjs` from the repository root. GitHub Actions runs checks for relevant changes. The test suite includes simulated DOM scanning and real SHA-256 hashing. Chromium integration tests are configured in GitHub Actions (`tests/digitalcare-browser.mjs`). Install Playwright 1.56.1 and Chromium to run them locally. A passing CI run, actual installation and spreadsheet compatibility still require confirmation.
+
+See [release checklist](RELEASE-CHECKLIST.md) before promoting the preview to 1.0.
