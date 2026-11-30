@@ -482,6 +482,65 @@
       "source": "https://www.uniprot.org/uniprotkb/Q8TDV5/entry",
       "functional_evidence_status": "Functional effects not established in this search",
       "clinical_interpretation_status": "not assessed"
+    },
+    {
+      "gene": "TRPA1",
+      "rsid": "rs11988795",
+      "identity_status": "Gene and rsID supported by primary publication; assembly-specific alleles and coordinates pending",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/24752136/",
+      "functional_evidence_status": "Human sensory association; direct channel mechanism not established",
+      "clinical_interpretation_status": "not assessed",
+      "additional_human_evidence": [
+        {
+          "pmid": "24752136",
+          "year": 2014,
+          "model": "human experimental sensory association",
+          "n": 81,
+          "carriers_n": 38,
+          "noncarriers_n": 43,
+          "finding": "Reported associations with nociceptive and olfactory perception.",
+          "limitation": "Small observational genotype comparison; proposed splice mechanism remains a hypothesis.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/24752136/"
+        },
+        {
+          "pmid": "29423295",
+          "model": "human spinal cord injury pilot association",
+          "finding": "Reported differences in rs11988795 genotype frequencies between pain groups.",
+          "limitation": "Pilot clinical cohort; not direct channel function or general population risk.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/29423295/"
+        }
+      ],
+      "evidence_review_date": "2026-11-30"
+    },
+    {
+      "gene": "TRPM8",
+      "rsid": "rs10166942",
+      "consequence": "noncoding_variant",
+      "identity_status": "Noncoding variant near TRPM8 supported by primary publication; assembly-specific coordinates pending",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/31873179/",
+      "functional_evidence_status": "Human allele-specific RNA expression evidence; direct channel activity and causal variant isolation not established",
+      "clinical_interpretation_status": "not assessed",
+      "functional_evidence": [
+        {
+          "pmid": "31873179",
+          "doi": "10.1038/s41598-019-56295-0",
+          "year": 2019,
+          "model": "human donor dorsal root ganglion allele-specific RNA expression",
+          "finding": "Reduced TRPM8 expression from chromosomes harboring rs10166942 C allele.",
+          "limitation": "Linked variants may contribute; RNA abundance is not direct ion-channel activity.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/31873179/"
+        }
+      ],
+      "additional_human_evidence": [
+        {
+          "pmid": "31873179",
+          "model": "human experimental cold sensation study",
+          "finding": "Participants expected to have lower TRPM8 expression exhibited attenuated cold sensation and cold pain.",
+          "limitation": "Same publication as expression study, not independent replication; no individual prediction.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6927963/"
+        }
+      ],
+      "evidence_review_date": "2026-11-30"
     }
   ],
   "limitations": "Variant identity only. No pathogenicity, penetrance, personal trait prediction, or clinical recommendation inferred.",
