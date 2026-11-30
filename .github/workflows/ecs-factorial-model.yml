@@ -1,0 +1,23 @@
+name: ECS factorial model checks
+on:
+  push:
+    paths:
+      - 'research-notes/microglia_factorial_model.py'
+      - '.github/workflows/ecs-factorial-model.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research-notes/microglia_factorial_model.py | tee factorial-scenarios.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-factorial-scenarios
+          path: factorial-scenarios.json
