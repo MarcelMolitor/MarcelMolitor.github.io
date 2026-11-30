@@ -1,0 +1,28 @@
+name: BIO-005 external RefSNP audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  refsnp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Synthetic tests
+        run: python3 -m unittest discover -s ecs-bioinformatik -p 'test_refsnp_bio005.py' -v
+      - name: Retrieve and compare reference data
+        run: |
+          mkdir -p bio005-refsnp-output
+          git rev-parse HEAD > bio005-refsnp-output/commit.txt
+          date -u +%FT%TZ > bio005-refsnp-output/retrieved-at.txt
+          python3 ecs-bioinformatik/refsnp_bio005.py ecs-bioinformatik/bio005_variants.json bio005-refsnp-output/input --fetch > bio005-refsnp-output/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bio005-refsnp-audit
+          path: bio005-refsnp-output/
+          retention-days: 30
+          if-no-files-found: warn
