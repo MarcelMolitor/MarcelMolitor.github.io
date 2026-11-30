@@ -338,7 +338,18 @@
           "source": "https://pubmed.ncbi.nlm.nih.gov/20506567/"
         }
       ],
-      "evidence_review_date": "2026-11-30"
+      "evidence_review_date": "2026-11-30",
+      "coordinate_candidate": {
+        "chromosome": "2",
+        "position_1_based": 230910379,
+        "reported_alleles": [
+          "C",
+          "A"
+        ],
+        "source": "https://jmorp.megabank.tohoku.ac.jp/genome-variations/sr-snvindel/016e1b36f08a00000",
+        "status": "Neighboring variant table; assembly and reference allele require independent confirmation",
+        "checked_date": "2026-11-30"
+      }
     },
     {
       "gene": "MGLL",
@@ -489,7 +500,20 @@
           "limitation": "Different cohort and endpoints; no pooled estimate.",
           "source": "https://pubmed.ncbi.nlm.nih.gov/30209980/"
         }
-      ]
+      ],
+      "coordinate_candidate": {
+        "assembly": "GRCh38",
+        "chromosome": "17",
+        "position_1_based": 3577153,
+        "reported_alleles": [
+          "C",
+          "T"
+        ],
+        "source": "https://bots.snpedia.com/index.php/Rs8065080",
+        "protein_source": "https://web.expasy.org/variant_pages/VAR_022246.html",
+        "status": "Secondary coordinate source; reference allele and placement require primary database confirmation",
+        "checked_date": "2026-11-30"
+      }
     },
     {
       "gene": "GPR119",
