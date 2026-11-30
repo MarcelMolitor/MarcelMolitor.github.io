@@ -1,0 +1,43 @@
+name: ECS microglia analysis checks
+on:
+  push:
+    paths:
+      - 'research-notes/*microglia*.py'
+      - '.github/workflows/ecs-microglia-analysis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research-notes -p test_microglia_codetection.py -v
+  pilot:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install h5py
+      - run: |
+          curl --fail --location --retry 2 --max-time 180 'https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6186nnn/GSM6186059/suppl/GSM6186059_PM052_filtered_feature_bc_matrix.h5' -o pilot.h5
+          python - <<'PY'
+          import hashlib, h5py, json
+          with h5py.File('pilot.h5','r') as f:
+              m=f['matrix']
+              names=m['features/name'].asstr()[:]
+              types=m['features/feature_type'].asstr()[:]
+              report={'accession':'GSM6186059','sha256':hashlib.file_digest(open('pilot.h5','rb'),'sha256').hexdigest(),'matrix_shape':m['shape'][:].tolist(),'feature_matches':{g:int(((names==g)&(types=='Gene Expression')).sum()) for g in ['CNR2','GPR55']},'scope':'Technical input check only; no verified microglial or donor annotations, no expression conclusions'}
+              print(json.dumps(report,indent=2))
+              open('pilot-report.json','w').write(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: microglia-pilot-input-check
+          path: pilot-report.json
