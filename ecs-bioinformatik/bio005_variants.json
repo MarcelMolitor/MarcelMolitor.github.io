@@ -349,8 +349,48 @@
         }
       ],
       "evidence_review_date": "2026-11-30"
+    },
+    {
+      "gene": "DAGLB",
+      "rsid": "rs1880118",
+      "identity_status": "rsID and gene association supported by primary study; assembly-specific alleles pending",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/29476167/",
+      "functional_evidence_status": "Human expression association, not direct enzyme activity evidence",
+      "clinical_interpretation_status": "not assessed",
+      "additional_human_evidence": [
+        {
+          "pmid": "29476167",
+          "year": 2018,
+          "model": "human GWAS and expression association",
+          "outcome": "HDL-C and subcutaneous adipose DAGLB RNA expression",
+          "combined_gwas_p": 1.4e-10,
+          "expression_p": 5.9e-42,
+          "reported_expression_variance_fraction": 0.477,
+          "limitation": "Association in studied samples; does not establish causal variant, enzyme activity or 2-AG levels.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5974016/"
+        }
+      ]
     }
   ],
   "limitations": "Variant identity only. No pathogenicity, penetrance, personal trait prediction, or clinical recommendation inferred.",
-  "audit_scope": "Three specified primary-study abstracts independently rechecked; remaining records not covered by this audit."
+  "audit_scope": "Three specified primary-study abstracts independently rechecked; remaining records not covered by this audit.",
+  "pending_non_rsid_variants": [
+    {
+      "gene": "DAGLA",
+      "clinvar": "VCV003233428.1",
+      "transcript_hgvs": "NM_006133.3:c.2440G>T",
+      "protein_change_literature": "p.Glu814Ter",
+      "source": "https://www.ncbi.nlm.nih.gov/clinvar/variation/3233428/",
+      "functional_evidence": [
+        {
+          "year": 2022,
+          "model": "human case series and cell experiments",
+          "finding": "Truncated protein showed altered localization; no difference in enzymatic activity in the reported assay.",
+          "limitation": "Nine children across eight families carried various variants, not all this variant; no individual prediction.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9586540/"
+        }
+      ],
+      "identity_status": "ClinVar identity checked; rsID not established; separate inventory pending viewer support"
+    }
+  ]
 }
