@@ -1,0 +1,35 @@
+name: BIO-001 receptor sequence analysis
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ecs-bioinformatik/bio001.py'
+      - 'ecs-bioinformatik/test_bio001.py'
+      - '.github/workflows/ecs-bio001.yml'
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test algorithm
+        run: python3 -m unittest discover -s ecs-bioinformatik -p 'test_bio001.py' -v
+      - name: Retrieve sequences and analyze
+        run: |
+          mkdir -p bio001-output
+          python3 ecs-bioinformatik/bio001.py --fetch --cache bio001-output/input > bio001-output/results.json
+          python3 -m json.tool bio001-output/results.json > /dev/null
+          git rev-parse HEAD > bio001-output/commit.txt
+          python3 --version > bio001-output/python-version.txt
+          date -u +%FT%TZ > bio001-output/retrieved-at.txt
+      - name: Preserve data and results
+        uses: actions/upload-artifact@v4
+        with:
+          name: bio001-results
+          path: bio001-output/
+          if-no-files-found: error
+          retention-days: 30
