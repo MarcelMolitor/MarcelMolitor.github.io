@@ -5,13 +5,24 @@ import hashlib
 import io
 import json
 import math
+import re
 import statistics
 import zipfile
 from pathlib import Path
 
 TARGETS = ("CNR1","CNR2","GPR55","FAAH","MGLL","DAGLA","DAGLB","ABHD6","ABHD12")
 
-def analyze(path):
+def validate_mapping(mapping):
+    if not isinstance(mapping, dict) or set(mapping) != set(TARGETS):
+        raise ValueError("Mapping must contain exactly the nine target genes")
+    if any(not isinstance(v,str) or not re.fullmatch(r"ENSG[0-9]{11}",v) for v in mapping.values()):
+        raise ValueError("Invalid Ensembl gene identifier")
+    if len(set(mapping.values())) != len(TARGETS):
+        raise ValueError("Ensembl identifiers must be unique")
+    return {v:k for k,v in mapping.items()}
+
+def analyze(path, mapping=None):
+    reverse = validate_mapping(mapping) if mapping is not None else None
     records = {g: {} for g in TARGETS}
     ids = {g: set() for g in TARGETS}
     with zipfile.ZipFile(path) as archive:
@@ -20,10 +31,13 @@ def analyze(path):
             raise ValueError("Expected one HPA consensus TSV")
         with archive.open(files[0]) as raw:
             reader = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig"), delimiter="\t")
-            if not {"Gene","Gene name","Tissue","nTPM"}.issubset(reader.fieldnames or []):
+            required = {"Gene","Tissue","nTPM"} | ({"Gene name"} if reverse is None else set())
+            if not required.issubset(reader.fieldnames or []):
                 raise ValueError("Unexpected HPA schema")
             for row in reader:
-                gene = row["Gene name"]
+                gene = reverse.get(row["Gene"]) if reverse is not None else row["Gene name"]
+                if reverse is not None and gene is not None and row.get("Gene name") not in (None, "", gene):
+                    raise ValueError("Gene symbol conflicts with explicit mapping")
                 if gene not in records:
                     continue
                 tissue = row["Tissue"]
@@ -46,6 +60,8 @@ def analyze(path):
                            "missing_tissues":sorted(set.union(*(set(v) for v in records.values()))-set(rows))}
     return {"protocol":"BIO-004-v1","source_documentation":"https://www.proteinatlas.org/about/download",
             "input_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
+            "gene_mapping":mapping,
+            "gene_mapping_sha256":hashlib.sha256(json.dumps(mapping,sort_keys=True).encode()).hexdigest() if mapping is not None else None,
             "common_tissues":sorted(common),"genes":summaries,
             "matrix_ntpm":{g:{t:records[g][t] for t in sorted(common)} for g in TARGETS},
             "limitations":"Descriptive bulk tissue RNA, not protein abundance, receptor activity, cell-specific expression or clinical inference. No missing values imputed."}
@@ -53,5 +69,7 @@ def analyze(path):
 if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive",type=Path)
+    p.add_argument("--gene-map",type=Path,help="JSON gene-symbol to Ensembl-ID mapping; verify provenance independently")
     args=p.parse_args()
-    print(json.dumps(analyze(args.archive),indent=2))
+    mapping=json.loads(args.gene_map.read_text(encoding="utf-8")) if args.gene_map else None
+    print(json.dumps(analyze(args.archive,mapping),indent=2))
