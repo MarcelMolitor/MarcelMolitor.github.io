@@ -5,6 +5,7 @@ on:
     paths:
       - 'ecs-bioinformatik/bio001.py'
       - 'ecs-bioinformatik/test_bio001.py'
+      - 'ecs-bioinformatik/validate_bio001.py'
       - '.github/workflows/ecs-bio001.yml'
 permissions:
   contents: read
@@ -26,6 +27,8 @@ jobs:
           git rev-parse HEAD > bio001-output/commit.txt
           python3 --version > bio001-output/python-version.txt
           date -u +%FT%TZ > bio001-output/retrieved-at.txt
+      - name: Replay and validate results
+        run: python3 ecs-bioinformatik/validate_bio001.py bio001-output > bio001-output/validation.json
       - name: Preserve data and results
         uses: actions/upload-artifact@v4
         with:
