@@ -95,7 +95,53 @@
           "limitation": "Tracer validation, not independent replication of the rs324420 genotype effect.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/26082009/"
         }
-      ]
+      ],
+      "additional_human_evidence": [
+        {
+          "pmid": "26808012",
+          "model": "human association; women treated for breast cancer",
+          "genotyped_n": 926,
+          "outcome": "cold pain sensitivity",
+          "comparison": "AA genotype",
+          "beta": -1.48,
+          "ci95": [
+            -2.14,
+            -0.8
+          ],
+          "limitation": "No independent replication; cohort-specific outcome.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/26808012/"
+        },
+        {
+          "pmid": "34893921",
+          "model": "human fMRI association",
+          "outcome": "extinction recall",
+          "comparison": "AC versus CC",
+          "limitation": "Different endpoint from FAAH PET binding; not direct replication.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/34893921/"
+        },
+        {
+          "pmcid": "PMC10530831",
+          "model": "human observational study",
+          "n": 2822,
+          "outcome": "subjective well-being",
+          "finding": "A allele associated with lower well-being at both measurement waves.",
+          "limitation": "Observational association, not causal or individual prediction.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10530831/"
+        },
+        {
+          "pmid": "38114812",
+          "model": "systematic review",
+          "outcome": "obesity-related traits",
+          "finding": "Discordant findings across studies.",
+          "limitation": "Secondary evidence; not direct replication of PET findings.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/38114812/"
+        }
+      ],
+      "additional_human_evidence_review": {
+        "date": "2026-11-30",
+        "scope": "Retrieved abstracts and indexed excerpts; not full-text systematic review",
+        "pet_replication_status": "Not established by these studies; endpoints differ."
+      }
     }
   ],
   "limitations": "Variant identity only. No pathogenicity, penetrance, personal trait prediction, or clinical recommendation inferred."
