@@ -217,18 +217,29 @@
       "gene": "CNR1",
       "rsid": "rs1049353",
       "consequence": "synonymous_variant",
-      "identity_status": "literature supported; reference assembly and transcript pending",
+      "identity_status": "GRCh38.p14 forward-strand C>T placement checked in dbSNP; other alternate alleles listed separately; transcript-specific HGVS pending",
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3706194/",
       "functional_evidence_status": "not established in this review",
       "clinical_interpretation_status": "not assessed",
-      "limitations": "Synonymous coding change; proposed regulatory mechanisms are hypotheses, not established by association."
+      "limitations": "Synonymous coding change; proposed regulatory mechanisms are hypotheses, not established by association.",
+      "assembly": "GRCh38",
+      "chromosome": "6",
+      "position_1_based": 88143916,
+      "reference": "C",
+      "alternate": "T",
+      "other_reported_alternates": [
+        "A",
+        "G"
+      ],
+      "coordinate_source": "https://www.ncbi.nlm.nih.gov/snp/rs1049353",
+      "coordinate_checked_date": "2026-11-30"
     },
     {
       "gene": "CNR2",
       "rsid": "rs2501432",
       "consequence": "missense_variant",
       "protein_change_literature": "Q63R",
-      "identity_status": "literature supported; reference assembly and transcript pending",
+      "identity_status": "GRCh38.p14 T>C placement supported by Foyzun et al. 2024 Table 1 and coding-strand explanation in section 4.1; direct dbSNP retrieval unavailable; transcript HGVS pending",
       "source": "https://doi.org/10.1111/bph.16383",
       "related_variant_note": "rs35761398 describes a combined base change involving rs2501432 and rs2502992; do not treat as identical identifiers.",
       "functional_evidence": [
@@ -276,7 +287,14 @@
         "evidence_type": "secondary review",
         "review_scope": "Indexed review excerpts, not systematic full-text extraction"
       },
-      "functional_evidence_status": "selected primary abstract and secondary review excerpts checked"
+      "functional_evidence_status": "selected primary abstract and secondary review excerpts checked",
+      "assembly": "GRCh38",
+      "chromosome": "1",
+      "position_1_based": 23875430,
+      "reference": "T",
+      "alternate": "C",
+      "coordinate_source": "https://doi.org/10.1111/bph.16383",
+      "coordinate_checked_date": "2026-11-30"
     },
     {
       "gene": "GPR55",
