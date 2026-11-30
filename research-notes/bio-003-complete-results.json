@@ -1,0 +1,88 @@
+{
+  "analysis_id": "MOL-ECS-BIO-003",
+  "date": "2026-11-30",
+  "status": "computed descriptive results; independent replication pending",
+  "method": "Needleman-Wunsch global alignment; match +2, mismatch -1, linear gap -2; diagonal-first ties then up; identity includes gap columns",
+  "records": [
+    {
+      "name": "CB1",
+      "accession": "P21554",
+      "length": 472,
+      "source": "https://rest.uniprot.org/uniprotkb/P21554.fasta",
+      "sha256": "4cf523e4f20641bd9bbbe1036fb5a523dba1b2bf3127cd5b69b0a6d2e2cc6314"
+    },
+    {
+      "name": "CB2",
+      "accession": "P34972",
+      "length": 360,
+      "source": "https://rest.uniprot.org/uniprotkb/P34972.fasta",
+      "sha256": "c497f29417b886ff019812f69b1ed95fa872225c9180283496bec6d9ca65f664"
+    },
+    {
+      "name": "GPR55",
+      "accession": "Q9Y2T6",
+      "length": 319,
+      "source": "https://www.uniprot.org/entry/Q9Y2T6",
+      "md5": "d6e27ac15288e65b2edf64ee525362a8",
+      "sha256": "6b08229612dbd4b34504446bd64df4c729693a87ea9e981bfa0a00f03d2a6ab8"
+    },
+    {
+      "name": "GPR18",
+      "accession": "Q14330",
+      "length": 331,
+      "source": "https://zhanggroup.org/GPCR-HGmod/V2/models/Q14330/",
+      "sha256": "dda6e47e1642bfc2c56d35462fd5d57a488997f61c3aa559b024f70463e9c93a"
+    }
+  ],
+  "comparisons": [
+    {
+      "a": "CB1",
+      "b": "CB2",
+      "score": -50,
+      "matches": 182,
+      "columns": 476,
+      "identity_all_columns_percent": 38.235
+    },
+    {
+      "a": "CB1",
+      "b": "GPR55",
+      "score": -286,
+      "matches": 113,
+      "columns": 472,
+      "identity_all_columns_percent": 23.941
+    },
+    {
+      "a": "CB1",
+      "b": "GPR18",
+      "score": -277,
+      "matches": 117,
+      "columns": 477,
+      "identity_all_columns_percent": 24.528
+    },
+    {
+      "a": "CB2",
+      "b": "GPR55",
+      "score": -164,
+      "matches": 89,
+      "columns": 370,
+      "identity_all_columns_percent": 24.054
+    },
+    {
+      "a": "CB2",
+      "b": "GPR18",
+      "score": -176,
+      "matches": 88,
+      "columns": 377,
+      "identity_all_columns_percent": 23.342
+    },
+    {
+      "a": "GPR55",
+      "b": "GPR18",
+      "score": -82,
+      "matches": 105,
+      "columns": 349,
+      "identity_all_columns_percent": 30.086
+    }
+  ],
+  "limitations": "Sequences manually transcribed from public database displays; GPR18 primary UniProt FASTA unavailable, secondary source used. GPR55 MD5 matches displayed UniProt checksum. Python calculation completed locally; workflow not verified. Not functional inference or phylogeny."
+}
