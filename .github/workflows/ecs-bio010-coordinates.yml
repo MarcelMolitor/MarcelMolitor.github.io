@@ -1,0 +1,35 @@
+name: ECS BIO-010 coordinate acquisition
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-bio010-coordinates.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test contact kernel
+        run: python3 research-notes/bio-010-contact-kernel.py --self-test
+      - name: Acquire original mmCIF coordinates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p bio010-input
+          for pdb in 5U09 6KPG 5ZTY 6KPF; do
+            curl --fail --location --retry 3 --connect-timeout 15 --max-time 90 "https://files.rcsb.org/download/${pdb}.cif" -o "bio010-input/${pdb}.cif"
+            grep -qi "^data_${pdb}" "bio010-input/${pdb}.cif"
+          done
+          cd bio010-input
+          sha256sum *.cif > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          date -u +%FT%TZ > retrieved-at.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bio010-original-coordinates
+          path: bio010-input/
+          retention-days: 30
+          if-no-files-found: error
