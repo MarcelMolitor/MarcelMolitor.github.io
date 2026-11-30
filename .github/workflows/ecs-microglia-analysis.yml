@@ -293,3 +293,40 @@ jobs:
             qc-report.json
             expression-pilot.json
             marker-qc-report.json
+
+  cohort-metadata:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl
+      - name: Inspect study metadata and GEO sample titles without expression selection
+        run: |
+          curl --fail --location --retry 2 --max-time 120 'https://raw.githubusercontent.com/jtuddenham/single-cell-microglia-v2/main/intermediate_data/Table%20S1%20-%20Overview%20of%20demographics%2C%20hashing%20strategy%2C%20and%20quality%20control%2C%20related%20to%20STAR%20Methods..xlsx' -o metadata.xlsx
+          curl --fail --location --retry 2 --max-time 120 'https://ftp.ncbi.nlm.nih.gov/geo/series/GSE204nnn/GSE204702/soft/GSE204702_family.soft.gz' -o series.soft.gz
+          python - <<'PY'
+          import gzip, json, re, hashlib
+          from openpyxl import load_workbook
+          wb=load_workbook('metadata.xlsx',read_only=True,data_only=True)
+          samples=[]
+          accession=None
+          with gzip.open('series.soft.gz','rt',encoding='utf-8',errors='replace') as f:
+              for line in f:
+                  if line.startswith('^SAMPLE = '):
+                      accession=line.split(' = ',1)[1].strip()
+                  elif accession and line.startswith('!Sample_title = '):
+                      title=line.split(' = ',1)[1].strip()
+                      if re.search(r'\bSC\b',title):
+                          samples.append({'accession':accession,'published_title':title})
+          assert samples, 'No spinal cord titles found; review source manually'
+          report={'series':'GSE204702','spinal_cord_titles':samples,'metadata_sheet_headers':[[str(v) if v is not None else '' for v in next(s.iter_rows(values_only=True))] for s in wb.worksheets[:3]],'sha256':{p:hashlib.file_digest(open(p,'rb'),'sha256').hexdigest() for p in ['metadata.xlsx','series.soft.gz']},'scope':'Candidate inventory only; no expression selection, no clinical metadata beyond published sample titles, donor overlap and eligibility require verification.'}
+          print(json.dumps(report,indent=2))
+          open('cohort-inventory.json','w').write(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: microglia-cohort-inventory
+          path: cohort-inventory.json
