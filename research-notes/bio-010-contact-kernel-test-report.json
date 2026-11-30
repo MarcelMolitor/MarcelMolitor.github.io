@@ -1,0 +1,46 @@
+{
+  "analysis": "MOL-ECS-BIO-010",
+  "date": "2026-11-30",
+  "python": "3.13.5",
+  "source_commit": "f6c89c9e0baf4ab042b6261f8975dc1a76d4ca45",
+  "execution": "Fetched kernel functions transcribed into local Python script; self_test invoked directly; original CLI not tested.",
+  "assertions_passed": 6,
+  "assertions_failed": 0,
+  "stdout": "Six synthetic assertions passed",
+  "synthetic_fixture": {
+    "anchor": "6.48",
+    "distances_a": {
+      "3.36": 4,
+      "5.51": 5
+    },
+    "distances_b": {
+      "3.36": 4.5,
+      "5.51": 5
+    },
+    "excluded_a": [
+      "7.53"
+    ],
+    "excluded_b": [],
+    "comparisons": [
+      {
+        "cutoff": 4,
+        "count_a": 1,
+        "count_b": 0,
+        "jaccard": 0
+      },
+      {
+        "cutoff": 4.5,
+        "count_a": 1,
+        "count_b": 1,
+        "jaccard": 1
+      },
+      {
+        "cutoff": 5,
+        "count_a": 2,
+        "count_b": 2,
+        "jaccard": 1
+      }
+    ]
+  },
+  "limitations": "Synthetic coordinates only. No experimental structure measurements, independent validation or CLI execution. Atom completeness, alternate conformers and generic position mapping require separate validation."
+}
