@@ -8,6 +8,7 @@ on:
       - 'ecs-bioinformatik/test_reference_alignment.py'
       - 'ecs-bioinformatik/validate_bio001.py'
       - 'ecs-bioinformatik/sensitivity_bio001.py'
+      - 'ecs-bioinformatik/transmembrane_bio001.py'
       - '.github/workflows/ecs-bio001.yml'
 permissions:
   contents: read
@@ -33,6 +34,8 @@ jobs:
         run: python3 ecs-bioinformatik/validate_bio001.py bio001-output > bio001-output/validation.json
       - name: Scoring sensitivity analysis
         run: python3 ecs-bioinformatik/sensitivity_bio001.py bio001-output/input > bio001-output/sensitivity.json
+      - name: Compare annotated transmembrane regions
+        run: python3 ecs-bioinformatik/transmembrane_bio001.py bio001-output/input --fetch > bio001-output/transmembrane.json
       - name: Preserve data and results
         uses: actions/upload-artifact@v4
         with:
