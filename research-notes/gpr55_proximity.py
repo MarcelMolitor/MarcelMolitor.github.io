@@ -21,7 +21,7 @@ def calculate(rows, pdb=None):
         residue = row["residue"].strip().upper()
         if residue != {98: "GLU", 253: "ARG"}[pos]:
             raise ValueError(f"{structure}: unexpected residue at {pos}: {residue}")
-        distance = float(row["min_distance_A"])
+        distance = float(row.get("min_distance_A") or row["distance_A"])
         if not math.isfinite(distance) or distance < 0:
             raise ValueError("Invalid distance")
         key = (structure, ligand)
@@ -39,6 +39,8 @@ def self_test():
     rows = [{"pdb":"TEST","canonical_position":"98","residue":"GLU","min_distance_A":"3"},
             {"pdb":"TEST","canonical_position":"253","residue":"ARG","min_distance_A":"7"}]
     assert list(calculate(rows))[0][-1] == 4
+    alternative = [{**{k: v for k, v in r.items() if k != "min_distance_A"}, "distance_A": r["min_distance_A"]} for r in rows]
+    assert list(calculate(alternative))[0][-1] == 4
     for bad in (rows[:1], rows + rows[:1], [dict(rows[0], min_distance_A="nan"), rows[1]]):
         try:
             list(calculate(bad))
