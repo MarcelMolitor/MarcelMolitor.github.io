@@ -1,0 +1,53 @@
+{
+  "analysis": "MOL-ECS-BIO-010",
+  "date": "2026-11-30",
+  "method": "Executed Python with NumPy and Bio.PDB.MMCIF2Dict on supplied ZIP; checked SHA256 against manifest; equal-span UniProt mapping; model 1, positive occupancy, blank/A altloc, no H/D; retain only positions with identical residue names and intersect atom names across each pair; exclude sequence neighbors within one residue. No duplicate atom names encountered.",
+  "cutoffs_A": [
+    4,
+    4.5,
+    5
+  ],
+  "pairs": [
+    {
+      "pdb": [
+        "5U09",
+        "6KPG"
+      ],
+      "matched_positions": 269,
+      "different_atom_sets": 17,
+      "jaccard": {
+        "F200": [
+          0.4615384615,
+          0.4375,
+          0.4
+        ],
+        "W356": [
+          0.5833333333,
+          0.6428571429,
+          0.75
+        ]
+      }
+    },
+    {
+      "pdb": [
+        "5ZTY",
+        "6KPF"
+      ],
+      "matched_positions": 280,
+      "different_atom_sets": 5,
+      "jaccard": {
+        "F117": [
+          0.7272727273,
+          0.8333333333,
+          0.7142857143
+        ],
+        "W258": [
+          0.9,
+          0.9166666667,
+          0.8571428571
+        ]
+      }
+    }
+  ],
+  "limitations": "Sensitivity analysis on same four structures, not independent replication. Shared atom names do not guarantee full atom coverage or mapping accuracy. No statistical inference or novelty claim."
+}
