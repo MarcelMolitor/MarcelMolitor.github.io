@@ -1,0 +1,39 @@
+{
+  "protocol": "BIO-002-v1",
+  "checked_date": "2026-11-30",
+  "scope": "Manually selected experimental reference structures; not a systematic survey or structural alignment.",
+  "structures": [
+    {
+      "receptor": "CB1",
+      "pdb": "5TGZ",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 2.8,
+      "source": "https://www.rcsb.org/structure/5TGZ",
+      "context": "AM6538 antagonist-bound engineered construct",
+      "mutations_reported": true
+    },
+    {
+      "receptor": "CB2",
+      "pdb": "5ZTY",
+      "method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 2.8,
+      "source": "https://www.rcsb.org/structure/5ZTY",
+      "context": "Engineered crystallographic construct",
+      "mutations_reported": true
+    },
+    {
+      "receptor": "GPR55",
+      "pdb": "9GE3",
+      "method": "ELECTRON MICROSCOPY",
+      "resolution_angstrom": 2.87,
+      "source": "https://www.rcsb.org/structure/9GE3",
+      "context": "G13 and lysophosphatidylinositol complex",
+      "mutations_reported": true
+    }
+  ],
+  "limitations": [
+    "Experimental methods and functional states differ.",
+    "Resolution is not a measure of receptor similarity.",
+    "Coordinates and chain mappings have not yet been analyzed."
+  ]
+}
