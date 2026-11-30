@@ -149,3 +149,147 @@ jobs:
             qc-report.json
             expression-pilot.json
             marker-qc-report.json
+
+  replication:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {sample: PM039, accession: GSM6186049}
+          - {sample: PM043, accession: GSM6186053}
+          - {sample: PM048, accession: GSM6186057}
+    env:
+      SAMPLE: ${{ matrix.sample }}
+      ACCESSION: ${{ matrix.accession }}
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install h5py
+      - run: |
+          curl --fail --location --retry 2 --max-time 180 "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6186nnn/${ACCESSION}/suppl/${ACCESSION}_${SAMPLE}_filtered_feature_bc_matrix.h5" -o pilot.h5
+          python - <<'PY'
+          import hashlib, h5py, json, os
+          with h5py.File('pilot.h5','r') as f:
+              m=f['matrix']
+              names=m['features/name'].asstr()[:]
+              types=m['features/feature_type'].asstr()[:]
+              report={'accession':os.environ['ACCESSION'],'sha256':hashlib.file_digest(open('pilot.h5','rb'),'sha256').hexdigest(),'matrix_shape':m['shape'][:].tolist(),'feature_matches':{g:int(((names==g)&(types=='Gene Expression')).sum()) for g in ['CNR2','GPR55']},'scope':'Technical input check only; no verified microglial or donor annotations, no expression conclusions'}
+              print(json.dumps(report,indent=2))
+              open('pilot-report.json','w').write(json.dumps(report,indent=2))
+          PY
+      - name: Audit original annotation and sample mapping
+        run: |
+          curl --fail --location --retry 2 --max-time 120 'https://raw.githubusercontent.com/jtuddenham/single-cell-microglia-v2/main/intermediate_data/microglia_IDs.csv' -o annotations.csv
+          curl --fail --location --retry 2 --max-time 120 'https://raw.githubusercontent.com/jtuddenham/single-cell-microglia-v2/main/intermediate_data/Table%20S1%20-%20Overview%20of%20demographics%2C%20hashing%20strategy%2C%20and%20quality%20control%2C%20related%20to%20STAR%20Methods..xlsx' -o metadata.xlsx
+          python -m pip install openpyxl
+          python - <<'PY'
+          import csv, json, hashlib, collections, h5py, re, os
+          from openpyxl import load_workbook
+          with open('annotations.csv',encoding='utf-8-sig',newline='') as f:
+              rows=csv.reader(f)
+              header=next(rows)
+              selected=[r for r in rows if r and r[0].startswith((os.environ['SAMPLE']+'-'))]
+          with h5py.File('pilot.h5') as f:
+              n=int(f['matrix/shape'][1])
+              types=collections.Counter(f['matrix/features/feature_type'].asstr()[:])
+          ids=[r[0] for r in selected]
+          positional=all(re.fullmatch((re.escape(os.environ['SAMPLE'])+r'-[1-9][0-9]*'),i) and int(i.split('-')[1])<=n for i in ids)
+          wb=load_workbook('metadata.xlsx',read_only=True,data_only=True)
+          def matching_rows(sheet):
+              return sum(any(str(v).strip()==os.environ['SAMPLE'] for v in row) for row in sheet.iter_rows(values_only=True))
+          report={'sample':os.environ['SAMPLE'],'annotation_header':header,'annotation_rows':len(selected),'unique_ids':len(set(ids)),'positional_ids_in_bounds':positional,'matrix_barcodes':n,'feature_types':dict(types),'metadata_sheet1_matching_rows':matching_rows(wb.worksheets[0]),'metadata_sheet3_matching_rows':matching_rows(wb.worksheets[2]),'hashes':{p:hashlib.file_digest(open(p,'rb'),'sha256').hexdigest() for p in ['annotations.csv','metadata.xlsx']},'scope':'Mapping diagnostics only; no donor identifiers or expression results published. Positional bounds do not prove identity.'}
+          print(json.dumps(report,indent=2))
+          open('mapping-report.json','w').write(json.dumps(report,indent=2))
+          PY
+      - name: Reproduce nonhashed quality filters and check annotation positions
+        run: |
+          python - <<'PY'
+          import csv, json, re, h5py, numpy as np, os
+          from openpyxl import load_workbook
+          wb=load_workbook('metadata.xlsx',read_only=True,data_only=True)
+          def matches(s):
+              return sum(any(str(v).strip()==os.environ['SAMPLE'] for v in r) for r in s.iter_rows(values_only=True))
+          assert matches(wb.worksheets[0])==1 and matches(wb.worksheets[2])==0
+          with h5py.File('pilot.h5') as f:
+              m=f['matrix']
+              names=m['features/name'].asstr()[:]
+              duplicate_symbols=len(names)-len(set(names))
+              # Keep distinct feature rows. R make.unique appends numeric suffixes;
+              # the author's prefix and -PS regex predicates are invariant to those suffixes.
+              # Do not merge duplicate symbols or resolve targets by arbitrary first match.
+              ids=m['features/id'].asstr()[:]
+              assert len(set(ids))==len(ids), 'Duplicate feature IDs require review'
+              target_ids={}
+              for gene in ('CNR2','GPR55'):
+                  matches_idx=np.flatnonzero(names==gene)
+                  assert len(matches_idx)==1, 'Ambiguous target symbol: '+gene
+                  target_ids[gene]=str(ids[matches_idx[0]])
+              assert set(m['features/feature_type'].asstr()[:])=={'Gene Expression'}
+              ptr=m['indptr'][:]; idx=m['indices'][:]; val=m['data'][:].astype(np.int64)
+              mt=np.array([s.startswith('MT-') for s in names])
+              exclude=np.array([bool(re.search(r'^MT-|^RP[0-9]|^BC[0-9]|^RPL|^RPS|^MTRNR|-PS',s)) for s in names])
+              totals=[]; mito=[]; filtered=[]
+              for a,b in zip(ptr[:-1],ptr[1:]):
+                  v=val[a:b]; i=idx[a:b]; totals.append(v.sum()); mito.append(v[mt[i]].sum()); filtered.append(v[~exclude[i]].sum())
+              totals=np.array(totals); assert np.all(totals>0)
+              pct=100*np.array(mito)/totals; med=np.median(pct); mad=1.4826*np.median(abs(pct-med)); q1,q3=np.quantile(pct,[.25,.75])
+              cutoff=max(10,min(med+2*mad,q3+1.5*(q3-q1)))
+              keep=(pct<cutoff)&(np.array(filtered)>500)&(np.array(filtered)<10000)
+          with open('annotations.csv',encoding='utf-8-sig',newline='') as f:
+              r=csv.reader(f); next(r); pos=[int(x[0].split('-')[1])-1 for x in r if x and x[0].startswith((os.environ['SAMPLE']+'-'))]
+          assert pos and len(pos)==len(set(pos)) and min(pos)>=0 and max(pos)<len(keep)
+          report={'sample':os.environ['SAMPLE'],'duplicate_symbol_rows':duplicate_symbols,'target_feature_ids':target_ids,'qc_retained':int(keep.sum()),'mitochondrial_cutoff_percent':float(cutoff),'annotated':len(pos),'annotated_passing_qc':int(keep[pos].sum()),'annotated_failing_qc':int((~keep[pos]).sum()),'scope':'Python reproduction of published nonhashed filters; compatibility check, not independent identity proof or biological result'}
+          print(json.dumps(report,indent=2))
+          open('qc-report.json','w').write(json.dumps(report,indent=2))
+          assert len(pos)>0 and keep[pos].all(), 'Annotation QC mismatch; do not extract'
+          assert target_ids=={'CNR2':'ENSG00000188822','GPR55':'ENSG00000135898'}
+          assert np.all(val>=0) and len(ptr)==len(keep)+1
+          target_rows=[int(np.flatnonzero(names==g)[0]) for g in ('CNR2','GPR55')]
+          counts=[]
+          for p in pos:
+              a,b=ptr[p:p+2]
+              counts.append([int(val[a:b][idx[a:b]==t].sum()) for t in target_rows])
+          counts=np.array(counts)
+          results={}
+          for threshold in (1,2):
+              a,b=(counts>=threshold).T
+              results[str(threshold)]={'neither':int((~a&~b).sum()),'cnr2_only':int((a&~b).sum()),'gpr55_only':int((~a&b).sum()),'both':int((a&b).sum()),'n':len(pos)}
+              assert sum(results[str(threshold)][k] for k in ('neither','cnr2_only','gpr55_only','both'))==len(pos)
+          result={'sample':os.environ['SAMPLE'],'thresholds_UMI':results,'scope':'Exploratory single-sample positional mapping based on published nonhashed code and QC compatibility; independent barcode identity not confirmed. RNA detection only, no interaction or population inference.'}
+          print(json.dumps(result,indent=2))
+          open('expression-pilot.json','w').write(json.dumps(result,indent=2))
+          # Exploratory marker and sequencing depth diagnostics, not a classifier.
+          marker_panel=['P2RY12','TMEM119','CX3CR1','AIF1','CSF1R','TYROBP','C1QA','C1QB','C1QC','SALL1','ACTB','GAPDH','CNR2','GPR55']
+          markers={}
+          for gene in marker_panel:
+              matches_idx=np.flatnonzero(names==gene)
+              if len(matches_idx)!=1:
+                  markers[gene]={'status':'missing_or_ambiguous','feature_matches':len(matches_idx)}
+                  continue
+              t=int(matches_idx[0])
+              v=[]
+              for p in pos:
+                  a,b=ptr[p:p+2]
+                  v.append(int(val[a:b][idx[a:b]==t].sum()))
+              v=np.array(v)
+              markers[gene]={'feature_id':str(ids[t]),'n':len(pos),'detected_ge1':int((v>=1).sum()),'detected_ge2':int((v>=2).sum()),'total_umi':int(v.sum())}
+          def quantiles(x):
+              return dict(zip(['min','q25','median','q75','max'],np.quantile(x,[0,.25,.5,.75,1]).tolist()))
+          diag={'sample':os.environ['SAMPLE'],'n':len(pos),'raw_umi_per_cell':quantiles(totals[pos]),'filtered_umi_per_cell':quantiles(np.array(filtered)[pos]),'mitochondrial_percent':quantiles(pct[pos]),'markers':markers,'scope':'Exploratory marker detection in author-annotated cells using provisional positional mapping. Marker expression is supportive context, not independent identity proof; no receptor function or donor population inference.'}
+          print(json.dumps(diag,indent=2))
+          open('marker-qc-report.json','w').write(json.dumps(diag,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: microglia-replication-${{ matrix.sample }}
+          path: |
+            pilot-report.json
+            mapping-report.json
+            qc-report.json
+            expression-pilot.json
+            marker-qc-report.json
