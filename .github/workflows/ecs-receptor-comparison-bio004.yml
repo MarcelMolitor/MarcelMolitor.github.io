@@ -1,0 +1,49 @@
+name: ECS BIO-004 receptor sequence comparison
+on:
+  push:
+    paths:
+      - 'research-notes/receptor_comparison_bio004.py'
+      - '.github/workflows/ecs-receptor-comparison-bio004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run sequence comparison
+        run: python3 research-notes/receptor_comparison_bio004.py
+      - name: Check report completeness
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, itertools
+          from pathlib import Path
+          r=json.loads(Path("receptor-comparison-bio004.json").read_text())
+          records=r["records"]
+          expected={"CB1":("P21554",472),"CB2":("P34972",360),"GPR55":("Q9Y2T6",319),"GPR18":("Q14330",331),"GPR119":("Q8TDV5",335)}
+          assert set(records)==set(expected)
+          for name,(accession,length) in expected.items():
+              entry=records[name]
+              assert entry["accession"]==accession
+              assert len(entry["sequence"])==entry["length"]==length
+              assert hashlib.sha256(entry["sequence"].encode()).hexdigest()==entry["sequence_sha256"]
+          pairs={frozenset((c["a"],c["b"])) for c in r["comparisons"]}
+          assert len(r["comparisons"])==10 and pairs=={frozenset(p) for p in itertools.combinations(expected,2)}
+          for c in r["comparisons"]:
+              a,b=c["alignment_a"],c["alignment_b"]
+              assert len(a)==len(b)==c["alignment_columns"]
+              assert a.replace("-","")==records[c["a"]]["sequence"]
+              assert b.replace("-","")==records[c["b"]]["sequence"]
+              matches=sum(x==y for x,y in zip(a,b))
+              assert matches==c["matches"]
+              assert round(100*matches/len(a),3)==c["identity_all_columns_percent"]
+          print("Ten comparisons passed structural checks.")
+          PY
+      - name: Archive validated output
+        uses: actions/upload-artifact@v4
+        with:
+          name: bio-004-receptor-comparison
+          path: receptor-comparison-bio004.json
+          if-no-files-found: error
