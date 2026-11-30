@@ -1,0 +1,47 @@
+name: ECS research data quality
+on:
+  push:
+    paths:
+      - 'research-notes/**'
+      - '.github/workflows/ecs-research-quality.yml'
+  pull_request:
+    paths:
+      - 'research-notes/**'
+      - '.github/workflows/ecs-research-quality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate data integrity
+        run: |
+          set -o pipefail
+          python3 research-notes/validate_dataset.py | tee ecs-quality-report.json
+      - name: Publish report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecs-quality-report
+          path: ecs-quality-report.json
+          if-no-files-found: warn
+  metadata:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve PubMed metadata
+        run: |
+          set -o pipefail
+          python3 research-notes/validate_dataset.py --online | tee ecs-pubmed-report.json
+      - name: Publish metadata artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecs-pubmed-report
+          path: ecs-pubmed-report.json
+          if-no-files-found: warn
