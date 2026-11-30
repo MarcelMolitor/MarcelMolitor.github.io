@@ -73,7 +73,17 @@ jobs:
           with h5py.File('pilot.h5') as f:
               m=f['matrix']
               names=m['features/name'].asstr()[:]
-              assert len(set(names))==len(names), 'Duplicate gene symbols require R-compatible name handling'
+              duplicate_symbols=len(names)-len(set(names))
+              # Keep distinct feature rows. R make.unique appends numeric suffixes;
+              # the author's prefix and -PS regex predicates are invariant to those suffixes.
+              # Do not merge duplicate symbols or resolve targets by arbitrary first match.
+              ids=m['features/id'].asstr()[:]
+              assert len(set(ids))==len(ids), 'Duplicate feature IDs require review'
+              target_ids={}
+              for gene in ('CNR2','GPR55'):
+                  matches_idx=np.flatnonzero(names==gene)
+                  assert len(matches_idx)==1, 'Ambiguous target symbol: '+gene
+                  target_ids[gene]=str(ids[matches_idx[0]])
               assert set(m['features/feature_type'].asstr()[:])=={'Gene Expression'}
               ptr=m['indptr'][:]; idx=m['indices'][:]; val=m['data'][:].astype(np.int64)
               mt=np.array([s.startswith('MT-') for s in names])
@@ -88,11 +98,12 @@ jobs:
           with open('annotations.csv',encoding='utf-8-sig',newline='') as f:
               r=csv.reader(f); next(r); pos=[int(x[0].split('-')[1])-1 for x in r if x and x[0].startswith('PM052-')]
           assert pos and len(pos)==len(set(pos)) and min(pos)>=0 and max(pos)<len(keep)
-          report={'sample':'PM052','qc_retained':int(keep.sum()),'mitochondrial_cutoff_percent':float(cutoff),'annotated':len(pos),'annotated_passing_qc':int(keep[pos].sum()),'annotated_failing_qc':int((~keep[pos]).sum()),'scope':'Python reproduction of published nonhashed filters; compatibility check, not independent identity proof or biological result'}
+          report={'sample':'PM052','duplicate_symbol_rows':duplicate_symbols,'target_feature_ids':target_ids,'qc_retained':int(keep.sum()),'mitochondrial_cutoff_percent':float(cutoff),'annotated':len(pos),'annotated_passing_qc':int(keep[pos].sum()),'annotated_failing_qc':int((~keep[pos]).sum()),'scope':'Python reproduction of published nonhashed filters; compatibility check, not independent identity proof or biological result'}
           print(json.dumps(report,indent=2))
           open('qc-report.json','w').write(json.dumps(report,indent=2))
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: microglia-pilot-input-check
           path: |
