@@ -1,0 +1,94 @@
+{
+  "analysis": "MOL-ECS-BIO-013",
+  "method": "Executed Python on uploaded BIO013 archive; SHA256 manifest matched both files. Deposited equal-span P21554 mapping, chain A; eight expected residue identities checked. Eleven features per structure. Frozen CB2-trained BIO012 thresholds applied to CB1 challenge structures.",
+  "rules": {
+    "tm3_tm6_CA_A": [
+      10.934720141673848,
+      1
+    ],
+    "npxxy_Y_R_CA_A": [
+      14.199214996889351,
+      -1
+    ],
+    "dry_R_W_CA_A": [
+      22.50727294322754,
+      -1
+    ],
+    "vll_550_644_CA_A": [
+      12.502478182287266,
+      -1
+    ],
+    "npxxy_Y_W_CA_A": [
+      18.23789907133112,
+      -1
+    ]
+  },
+  "columns": [
+    "ring_angle_deg",
+    "ring_centroid_A",
+    "min_ring_atom_A",
+    "switch_CA_A",
+    "dry_R_W_CA_A",
+    "vll_340_550_CA_A",
+    "vll_340_644_CA_A",
+    "vll_550_644_CA_A",
+    "npxxy_Y_R_CA_A",
+    "npxxy_Y_W_CA_A",
+    "tm3_tm6_CA_A"
+  ],
+  "structures": [
+    {
+      "pdb": "5XR8",
+      "sha256": "c5204a7047b8c9955b749150080efbeb72a6919da737ba778144c047185fa50e",
+      "features": [
+        74.71804201120275,
+        6.765916380818121,
+        4.176859466154002,
+        11.10473921350701,
+        21.074670602408,
+        7.923772207730337,
+        9.765127648935271,
+        11.714170478527281,
+        13.224653870706776,
+        17.889986053655804,
+        14.430732517789945
+      ],
+      "votes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline": 1,
+      "craf": 1
+    },
+    {
+      "pdb": "5XRA",
+      "sha256": "79d6ad00717847071760ed0ae24d14712e88eaab8822192658355cd6b6b39a16",
+      "features": [
+        77.70507537573322,
+        6.664238284805503,
+        4.495269624838995,
+        10.861295594909501,
+        21.466147255620875,
+        7.183913278986614,
+        9.659168804819618,
+        11.489549164349313,
+        13.238792278754133,
+        18.167775070162,
+        14.176495864634536
+      ],
+      "votes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline": 1,
+      "craf": 1
+    }
+  ],
+  "limitations": "1 means G-protein-complex-like geometry, not functional activation. Same publication cluster; no independent residue mapping or binary ground truth, no accuracy or superiority claim."
+}
