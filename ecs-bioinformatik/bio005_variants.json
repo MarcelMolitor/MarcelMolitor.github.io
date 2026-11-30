@@ -146,6 +146,31 @@
             "note": "Review describes discordant findings; not a new independent experiment.",
             "basis": "Existing catalog summary only; primary publication not independently checked in this annotation pass."
           }
+        },
+        {
+          "pmcid": "PMC8101358",
+          "model": "human family-based genome-wide association study",
+          "finding": "rs324420 was associated at genome-wide significance with DHEA, PEA, LEA and VEA plasma concentrations.",
+          "limitation": "The four named lipid endpoints are not anandamide itself; not direct replication of brain FAAH PET binding or a causal clinical finding.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8101358/",
+          "source_audit": {
+            "level": "Search excerpt checked",
+            "date": "2026-11-30",
+            "scope": "Variant and named lipid endpoints; full methods and effect estimates not audited"
+          }
+        },
+        {
+          "pmid": "34151472",
+          "model": "human fear extinction paradigm with PTSD and healthy participants",
+          "n": 220,
+          "finding": "Minor allele associated with poorer extinction in PTSD participants; in a healthy subgroup of 57 participants the genotype effect depended on plasma AEA concentration.",
+          "limitation": "Context-dependent association; subgroup analysis does not establish a general genotype effect or independent replication of PET findings.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/34151472/",
+          "source_audit": {
+            "level": "Search excerpt checked",
+            "date": "2026-11-30",
+            "scope": "Sample counts and reported association; full methods not audited"
+          }
         }
       ],
       "additional_human_evidence_review": {
