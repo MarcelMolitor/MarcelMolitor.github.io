@@ -1,0 +1,29 @@
+{
+  "analysis_id": "MOL-ECS-BIO-009",
+  "date": "2026-11-30",
+  "source_blob": "8d3149272885a01eb92a194f6e40e4a50c1390fc",
+  "scope": "Local execution of transcribed mapping function with generated gzip XML fixtures; not full repository integration test.",
+  "tests": [
+    {
+      "test": "observed filtering and insertion codes",
+      "status": "pass"
+    },
+    {
+      "test": "duplicate reference",
+      "status": "pass"
+    },
+    {
+      "test": "duplicate author residue",
+      "status": "pass"
+    },
+    {
+      "test": "wrong chain",
+      "status": "pass"
+    },
+    {
+      "test": "out of range",
+      "status": "pass"
+    }
+  ],
+  "limitations": "Synthetic data only. Real PDB/SIFTS input acquisition, reference sequence identity and experimental RMSD remain unverified."
+}
