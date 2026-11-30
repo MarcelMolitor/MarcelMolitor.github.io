@@ -1,0 +1,9 @@
+pdb,receptor,generic_position,expected_uniprot_residue,expected_uniprot_position,label_chain_candidate,auth_chain_candidate,label_seq_id,auth_seq_id,insertion_code,observed_residue,heavy_atom_completeness,review_status
+5U09,CB1,3.36,F,200,A,A,,,,,,pending
+5U09,CB1,6.48,W,356,A,A,,,,,,pending
+6KPG,CB1,3.36,F,200,D,R,,,,,,pending
+6KPG,CB1,6.48,W,356,D,R,,,,,,pending
+5ZTY,CB2,3.36,F,117,,,,,,,,pending
+5ZTY,CB2,6.48,W,258,,,,,,,,pending
+6KPF,CB2,3.36,F,117,D,R,,,,,,pending
+6KPF,CB2,6.48,W,258,D,R,,,,,,pending
