@@ -1,0 +1,383 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-11-30",
+  "status": "Preliminary AI-assisted notes; bibliographic identity and claims require independent verification; not validated evidence.",
+  "hypotheses": [
+    {
+      "id": "MOL-ECS-001",
+      "en": "CB2 effects depend on cell state and intervention duration.",
+      "de": "CB2-Effekte hängen vom Zellzustand und der Interventionsdauer ab.",
+      "endpoints": "cytokines, phagocytosis",
+      "status": "unvalidated",
+      "audit_ids": [
+        1
+      ]
+    },
+    {
+      "id": "MOL-ECS-002",
+      "en": "CB2 and GPR55 activity may interact in microglia.",
+      "de": "CB2- und GPR55-Aktivität könnten in Mikroglia interagieren.",
+      "endpoints": "factorial receptor perturbation",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-ECS-003",
+      "en": "Calcium signal dynamics may modify inflammatory outcomes.",
+      "de": "Calcium-Signaldynamik könnte Entzündungsantworten beeinflussen.",
+      "endpoints": "calcium imaging, cytokines",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-ECS-004",
+      "en": "Endocannabinoid and eicosanoid flux jointly predicts inflammatory outcomes.",
+      "de": "Endocannabinoid- und Eicosanoid-Umsatz könnten gemeinsam Entzündungsantworten erklären.",
+      "endpoints": "lipidomics, prostaglandins",
+      "status": "unvalidated",
+      "audit_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "MOL-ECS-005",
+      "en": "Oxidative lipid metabolism modifies cannabinoid signaling.",
+      "de": "Oxidativer Lipidstoffwechsel beeinflusst möglicherweise Cannabinoidsignale.",
+      "endpoints": "COX-2, LOX, PPAR activity",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-ECS-006",
+      "en": "GPR18 and GPR119 may contribute to immunometabolic regulation via distinct pathways.",
+      "de": "GPR18 und GPR119 könnten über unterschiedliche Wege zur Immunmetabolik beitragen.",
+      "endpoints": "receptor specificity, GLP-1",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-ECS-007",
+      "en": "Microbial metabolites may alter endocannabinoid signaling.",
+      "de": "Mikrobielle Metaboliten könnten endocannabinoide Signale verändern.",
+      "endpoints": "metabolomics, microbial interventions",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-ECS-008",
+      "en": "Timing of 2-AG signaling modifies reward-related circuits.",
+      "de": "Zeitliche 2-AG-Signale könnten Belohnungsnetzwerke modulieren.",
+      "endpoints": "dopamine, synaptic activity",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-ECS-009",
+      "en": "Serial endocannabinoid measurements may improve characterization of stress responses.",
+      "de": "Zeitreihen könnten Stressantworten besser charakterisieren.",
+      "endpoints": "AEA, 2-AG, cortisol",
+      "status": "unvalidated",
+      "audit_ids": [
+        3
+      ]
+    },
+    {
+      "id": "MOL-ECS-MITO-001",
+      "en": "mtCB1 effects vary by age and energetic state.",
+      "de": "mtCB1-Effekte variieren möglicherweise mit Alter und Energiezustand.",
+      "endpoints": "respiration, ATP",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-ECS-FERR-001",
+      "en": "Redox state may modify CBD-associated ferroptosis effects.",
+      "de": "Der Redoxzustand könnte CBD-assoziierte Ferroptoseeffekte beeinflussen.",
+      "endpoints": "GPX4, lipid peroxidation",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-ECS-SEN-001",
+      "en": "Cell type modifies cannabinoid-associated senescence outcomes.",
+      "de": "Der Zelltyp könnte Seneszenzeffekte beeinflussen.",
+      "endpoints": "multiple senescence markers",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-ECS-LONG-001",
+      "en": "Tissue-specific CB1 regulation may influence healthspan.",
+      "de": "Gewebespezifische CB1-Regulation könnte die Gesundheitsspanne beeinflussen.",
+      "endpoints": "insulin sensitivity, healthspan",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-ECS-CIRC-001",
+      "en": "Circadian disruption may alter endocannabinoid profiles.",
+      "de": "Zirkadiane Störungen könnten Endocannabinoidprofile verändern.",
+      "endpoints": "repeated sampling, sleep",
+      "status": "unvalidated",
+      "audit_ids": [
+        3
+      ]
+    },
+    {
+      "id": "MOL-ECS-BBB-001",
+      "en": "Receptor pathways may modify inflammatory barrier disruption.",
+      "de": "Rezeptorsignalwege könnten entzündliche Barrierestörungen beeinflussen.",
+      "endpoints": "TEER, permeability",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-ECS-MYELIN-001",
+      "en": "Receptor effects may vary by remyelination stage.",
+      "de": "Rezeptoreffekte könnten je nach Remyelinisierungsphase variieren.",
+      "endpoints": "OPC maturation, myelin thickness",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-ECS-AD-001",
+      "en": "CB2 effects may vary by dominant Alzheimer pathology.",
+      "de": "CB2-Effekte könnten von der dominanten Alzheimer-Pathologie abhängen.",
+      "endpoints": "amyloid, tau, microglia",
+      "status": "unvalidated",
+      "audit_ids": [
+        1
+      ]
+    },
+    {
+      "id": "MOL-ECS-PD-001",
+      "en": "Microglial CB2 may modify alpha-synuclein-associated inflammation.",
+      "de": "Mikrogliales CB2 könnte Alpha-Synuclein-assoziierte Entzündung beeinflussen.",
+      "endpoints": "NLRP3, neuronal integrity",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-ECS-ALS-001",
+      "en": "CB2 effects may differ between ALS molecular models.",
+      "de": "CB2-Effekte könnten zwischen molekularen ALS-Modellen variieren.",
+      "endpoints": "SOD1, TDP-43, neuron survival",
+      "status": "unvalidated",
+      "audit_ids": []
+    }
+  ],
+  "literature": [
+    {
+      "pmid": "25443294",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25443294/",
+      "verification_status": "independent verification pending",
+      "audit_notes": [
+        {
+          "audit_id": 1,
+          "recorded_fields": [
+            "CB2 knockout mice, microglia",
+            "Reduced response to inflammatory stimuli",
+            "Verminderte Reaktion auf Entzündungsreize",
+            "MOL-ECS-001, MOL-ECS-AD-001"
+          ]
+        }
+      ]
+    },
+    {
+      "pmid": "24722782",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24722782/",
+      "verification_status": "independent verification pending",
+      "audit_notes": [
+        {
+          "audit_id": 1,
+          "recorded_fields": [
+            "J20 mice, 17 controls and 16 knockout animals",
+            "Increased amyloid pathology with CB2 deficiency",
+            "Verstärkte Amyloidpathologie bei CB2-Mangel",
+            "MOL-ECS-AD-001"
+          ]
+        }
+      ]
+    },
+    {
+      "pmid": "35645832",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35645832/",
+      "verification_status": "independent verification pending",
+      "audit_notes": [
+        {
+          "audit_id": 1,
+          "recorded_fields": [
+            "5xFAD mouse model",
+            "CB2 modulates microglial function and amyloid dynamics",
+            "CB2 beeinflusst Mikrogliafunktion und Amyloidprozesse",
+            "MOL-ECS-AD-001"
+          ]
+        }
+      ]
+    },
+    {
+      "pmid": "39587077",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39587077/",
+      "verification_status": "independent verification pending",
+      "audit_notes": [
+        {
+          "audit_id": 1,
+          "recorded_fields": [
+            "App knock-in mice and glial cultures",
+            "CB2 stimulation improved cognitive outcomes in mice",
+            "CB2-Stimulation verbesserte kognitive Parameter bei Mäusen",
+            "MOL-ECS-AD-001"
+          ]
+        }
+      ]
+    },
+    {
+      "pmid": "22021672",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22021672/",
+      "verification_status": "independent verification pending",
+      "audit_notes": [
+        {
+          "audit_id": 1,
+          "recorded_fields": [
+            "Preclinical brain lipid metabolism",
+            "MAGL supplies arachidonic acid for prostaglandin synthesis",
+            "MAGL liefert Arachidonsäure für Prostaglandinsynthese",
+            "MOL-ECS-004"
+          ]
+        },
+        {
+          "audit_id": 2,
+          "recorded_fields": [
+            "Nomura et al. 2011",
+            "Preclinical brain lipid metabolism",
+            "MAGL hydrolysis supplies a major arachidonate pool for neuroinflammatory prostaglandins",
+            "Previously included in audit 001; not a new unique record"
+          ]
+        }
+      ]
+    },
+    {
+      "pmid": "11470906",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11470906/",
+      "verification_status": "independent verification pending",
+      "audit_notes": [
+        {
+          "audit_id": 2,
+          "recorded_fields": [
+            "Cravatt et al. 2001",
+            "FAAH knockout mice",
+            "Brain anandamide approximately 15-fold higher than controls",
+            "Genetic deletion; not a human intervention"
+          ]
+        }
+      ]
+    },
+    {
+      "pmid": "18096503",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18096503/",
+      "verification_status": "independent verification pending",
+      "audit_notes": [
+        {
+          "audit_id": 2,
+          "recorded_fields": [
+            "Blankman et al. 2007",
+            "Mouse brain functional proteomics",
+            "Approximately 85% of measured 2-AG hydrolysis activity attributed to MAGL; remaining activity mostly ABHD6 and ABHD12",
+            "Assay-specific estimate, not universal tissue distribution"
+          ]
+        }
+      ]
+    },
+    {
+      "pmid": "25368979",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25368979/",
+      "verification_status": "independent verification pending",
+      "audit_notes": [
+        {
+          "audit_id": 3,
+          "recorded_fields": [
+            "Controlled daily profile",
+            "Daily variation of circulating 2-AG / Tagesprofil von 2-AG",
+            "Circulation not brain"
+          ]
+        }
+      ]
+    },
+    {
+      "pmid": "27689899",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27689899/",
+      "verification_status": "independent verification pending",
+      "audit_notes": [
+        {
+          "audit_id": 3,
+          "recorded_fields": [
+            "Within-subject, 16 men",
+            "80% higher pre-exercise plasma 2-AG 1.5 hours after waking after restricted sleep, p<0.05 / 80% höher nach Schlafrestriktion",
+            "Small male-only sample; specific time point"
+          ]
+        }
+      ]
+    },
+    {
+      "pmid": "31610409",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31610409/",
+      "verification_status": "independent verification pending",
+      "audit_notes": [
+        {
+          "audit_id": 3,
+          "recorded_fields": [
+            "Daily AEA profile",
+            "AEA rhythm differs from 2-AG / Unterschiedliche Tagesprofile",
+            "Peripheral measures"
+          ]
+        }
+      ]
+    },
+    {
+      "pmid": "35090896",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35090896/",
+      "verification_status": "independent verification pending",
+      "audit_notes": [
+        {
+          "audit_id": 3,
+          "recorded_fields": [
+            "22 healthy men, heat stress",
+            "Changes in endocannabinoids associated with stress response / Zusammenhang mit Stressantwort",
+            "Association; small sample"
+          ]
+        }
+      ]
+    },
+    {
+      "pmid": "33460783",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33460783/",
+      "verification_status": "independent verification pending",
+      "audit_notes": [
+        {
+          "audit_id": 3,
+          "recorded_fields": [
+            "Acute stress, saliva and plasma",
+            "No detected plasma AEA or 2-AG stress effect in male cohort / Kein nachgewiesener Plasmaeffekt",
+            "Null result not equivalence"
+          ]
+        }
+      ]
+    },
+    {
+      "pmid": "26780604",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26780604/",
+      "verification_status": "independent verification pending",
+      "audit_notes": [
+        {
+          "audit_id": 3,
+          "recorded_fields": [
+            "Chronic stress exposure",
+            "Lower circulating 2-AG / Niedrigeres zirkulierendes 2-AG",
+            "Cannot infer central signaling or causation"
+          ]
+        }
+      ]
+    }
+  ]
+}
