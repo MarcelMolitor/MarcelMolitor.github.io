@@ -59,9 +59,17 @@ async function serviceWorkerChecks(){
   assert.equal(dispatch('https://other.invalid/digitalcare/'),undefined);
   assert.equal(dispatch(scope,'POST'),undefined);
   assert.equal(dispatch('https://example.invalid/other/'),undefined);
+  const script=scope+'app.js?v=0.9.1';
+  assert.ok(installed.some(r=>r.url===script));
+  stored.set(script,'cached script');
+  assert.equal(await dispatch(script,'GET','same-origin'),'cached script');
+  assert.equal(dispatch(scope+'app.js?v=unknown','GET','same-origin'),undefined);
+  assert.equal(dispatch(scope+'private.txt','GET','same-origin'),undefined);
+  assert.equal(networkCalls,0);
   stored.clear();
   await assert.rejects(dispatch(scope),/offline/);
-  assert.equal(networkCalls,1);
+  await assert.rejects(dispatch(script,'GET','same-origin'),/offline/);
+  assert.equal(networkCalls,2);
   console.log('PASS service worker install, cache isolation, offline navigation and request boundaries');
 }
 serviceWorkerChecks().catch(error=>{console.error(error);process.exitCode=1});
