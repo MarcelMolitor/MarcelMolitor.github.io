@@ -58,6 +58,18 @@ def audit(data):
                   v.get("reference") != v.get("alternate"))
         if not coords:
             warnings.append(f"{label}: complete genomic reference not recorded")
+        candidate = v.get("coordinate_candidate")
+        if candidate is not None:
+            if not isinstance(candidate,dict):
+                errors.append(f"{label}: invalid provisional coordinate object")
+            elif not (type(candidate.get("position_1_based")) is int
+                      and candidate["position_1_based"] > 0
+                      and str(candidate.get("chromosome")) in {str(n) for n in range(1,23)} | {"X","Y","MT"}
+                      and https_url(candidate.get("source"))
+                      and isinstance(candidate.get("status"),str)
+                      and candidate["status"].strip()):
+                errors.append(f"{label}: incomplete provisional coordinate provenance")
+        coordinate_status = "recorded" if coords else "provisional" if isinstance(candidate,dict) else "missing"
         count = 0
         for group in GROUPS:
             value = v.get(group,[])
@@ -75,7 +87,7 @@ def audit(data):
                     errors.append(f"{label}: evidence record lacks HTTPS source")
         if not count:
             warnings.append(f"{label}: no study records")
-        rows.append({"gene":gene,"identifier":label,"coordinates_recorded":bool(coords),"reference_url_recorded":linked,"study_records":count})
+        rows.append({"gene":gene,"identifier":label,"coordinates_recorded":bool(coords),"coordinate_status":coordinate_status,"reference_url_recorded":linked,"study_records":count})
     return {"protocol":"BIO-005-audit-v1","entries":len(rows),"errors":errors,"warnings":warnings,"records":rows,
             "limitations":"Structural checks only. URL syntax is not source verification. Study records are not unique publications or evidence grades."}
 
