@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If referencing this exploratory register, cite the exact revision and original primary studies separately."
+title: "MOLITOR ECS Research: Exploratory Hypothesis Register and Literature Notes"
+type: dataset
+authors:
+  - family-names: Molitor
+    given-names: Marcel
+version: "1.0"
+date-released: 2026-11-30
+url: "https://marcelmolitor.github.io/research-notes/"
+repository-code: "https://github.com/MarcelMolitor/MarcelMolitor.github.io"
+abstract: "AI-assisted exploratory hypothesis register and preliminary literature notes. Not peer-reviewed; independent bibliographic and scientific validation is pending. No clinical recommendations."
+keywords:
+  - endocannabinoid system
+  - exploratory hypotheses
+  - literature notes
