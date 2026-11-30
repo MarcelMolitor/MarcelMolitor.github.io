@@ -1,9 +1,12 @@
 name: BIO-009 GPR55 mapping review
 on:
+  push:
+    paths:
+      - '.github/workflows/ecs-bio009-review.yml'
   workflow_dispatch:
     inputs:
       chain_a:
-        description: Verified author chain ID for 9GE3
+        description: Candidate author chain ID for 9GE3
         required: true
         type: string
       chain_b:
@@ -17,8 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      CHAIN_A: ${{ inputs.chain_a }}
-      CHAIN_B: ${{ inputs.chain_b }}
+      CHAIN_A: ${{ inputs.chain_a || 'R' }}
+      CHAIN_B: ${{ inputs.chain_b || 'A' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,7 +34,7 @@ jobs:
         run: python research-notes/bio009_fetch_inputs.py
       - name: Retrieve canonical sequence
         run: curl --fail --location --retry 2 --max-time 60 https://rest.uniprot.org/uniprotkb/Q9Y2T6.json -o bio009-inputs/uniprot.json
-      - name: Generate candidate mapping
+      - name: Generate candidate mapping (unverified chain IDs must pass review)
         run: |
           python research-notes/bio009_sifts_mapping.py bio009-inputs/9ge3.xml.gz bio009-inputs/9tc8.xml.gz --chain-a "$CHAIN_A" --chain-b "$CHAIN_B" --output bio009-inputs/gpr55-mapping.csv
       - name: Screen sequence identity and coordinate availability
