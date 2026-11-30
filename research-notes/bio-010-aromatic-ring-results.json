@@ -1,0 +1,52 @@
+{
+  "analysis": "MOL-ECS-BIO-010",
+  "date": "2026-11-30",
+  "method": "SHA256 verified against supplied manifest; Bio.PDB MMCIF2Dict; equal-span UniProt segment mapping via _struct_ref_seq and auth_asym_id; model 1, positive occupancy, blank/A alternate conformer; PHE ring CG CD1 CD2 CE1 CE2 CZ; TRP six-membered ring CD2 CE2 CE3 CZ2 CZ3 CH2; centroid Euclidean distance, unsigned acute angle between least-squares SVD plane normals, minimum inter-ring atom distance.",
+  "results": [
+    {
+      "pdb": "5U09",
+      "sha256": "fcc98ae50eddde2677f780f5286ec31cf779c28d70d84805089897728e191ef8",
+      "centroid_distance_A": 4.468053817566062,
+      "plane_angle_deg": 16.17229662899385,
+      "minimum_ring_distance_A": 3.5982213661752387,
+      "closest_atoms": [
+        "CD1",
+        "CD2"
+      ]
+    },
+    {
+      "pdb": "6KPG",
+      "sha256": "b84c2f4577b8b681934ec09c9c7c3c74f1c0c16b3065cee4262708e0f3cdb30e",
+      "centroid_distance_A": 6.999104732432237,
+      "plane_angle_deg": 81.99254590442605,
+      "minimum_ring_distance_A": 4.979386006326489,
+      "closest_atoms": [
+        "CG",
+        "CZ2"
+      ]
+    },
+    {
+      "pdb": "5ZTY",
+      "sha256": "43bac138137d44e7277ece7a9f0eb30aa226d035326450a62db29fe07eef8ce4",
+      "centroid_distance_A": 5.741316876137584,
+      "plane_angle_deg": 87.83233571200292,
+      "minimum_ring_distance_A": 3.733814805262844,
+      "closest_atoms": [
+        "CD1",
+        "CZ2"
+      ]
+    },
+    {
+      "pdb": "6KPF",
+      "sha256": "407c22506f60eba7e5b4d02808360ea2408304ab659716dcd093e8acdce7742d",
+      "centroid_distance_A": 5.812447569656002,
+      "plane_angle_deg": 83.41318925537597,
+      "minimum_ring_distance_A": 3.709648231301724,
+      "closest_atoms": [
+        "CD1",
+        "CZ2"
+      ]
+    }
+  ],
+  "limitations": "One structure per state per receptor; different constructs, ligands and methods; no causal or statistical inference, interaction energy, independent replication or novelty claim. TRP six-membered ring chosen rather than entire indole. Mapping not independently verified."
+}
