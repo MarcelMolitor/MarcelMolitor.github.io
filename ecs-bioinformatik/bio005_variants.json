@@ -460,6 +460,31 @@
           }
         ],
         "research_gap": "No catalog-supported direct Q63R-specific microglial functional result established here. Monocyte count associations are distinct from signaling assays."
+      },
+      "microglia_context": {
+        "scope": "General CB2 biology, not Q63R-specific evidence. Screened against indexed publication excerpts on 2026-11-30; full methods not audited.",
+        "studies": [
+          {
+            "pmid": "34499767",
+            "model": "preclinical microglia models",
+            "finding": "CB2 loss altered microglial activation and gene expression responses to TLR stimulation.",
+            "source": "https://pubmed.ncbi.nlm.nih.gov/34499767/"
+          },
+          {
+            "pmid": "39160534",
+            "model": "mouse brain, sorted cells and BV2 cells",
+            "finding": "Cnr2 expression differed with inflammatory stimulus and phase; LPS and interferon-gamma responses differed.",
+            "source": "https://pubmed.ncbi.nlm.nih.gov/39160534/"
+          },
+          {
+            "pmcid": "PMC11142740",
+            "model": "mouse graft-versus-host disease model, genetic deletion and single-cell RNA sequencing",
+            "finding": "Microglial CB2 was investigated using targeted deletion and transcriptional profiling.",
+            "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11142740/"
+          }
+        ],
+        "research_question": "Does Q63R modify stimulus-dependent ERK, cAMP and arrestin responses in human microglia compared with matched reference constructs?",
+        "limitations": "No direct Q63R-specific microglial experiment identified in this targeted search. Knockout models are not equivalent to common human variants. No clinical inference."
       }
     },
     {
