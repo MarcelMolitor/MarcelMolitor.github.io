@@ -1,0 +1,104 @@
+name: ECS harmonized eight-sample detection
+on:
+  push:
+    paths:
+      - '.github/workflows/ecs-harmonized-microglia.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {sample: PM039, accession: GSM6186049}
+          - {sample: PM043, accession: GSM6186053}
+          - {sample: PM048, accession: GSM6186057}
+          - {sample: MA004, accession: GSM6186025}
+          - {sample: PM052, accession: GSM6186059}
+          - {sample: SC004, accession: GSM4960331}
+          - {sample: SC005B, accession: GSM4960332}
+          - {sample: SC010, accession: GSM4960333}
+    env:
+      SAMPLE: ${{ matrix.sample }}
+      ACCESSION: ${{ matrix.accession }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install h5py
+      - run: |
+          if [[ "$ACCESSION" == GSM6186* ]]; then
+            folder=GSM6186nnn
+            suffix=filtered_feature_bc_matrix.h5
+          else
+            folder=GSM4960nnn
+            suffix=filtered_gene_bc_matrices_h5.h5
+          fi
+          curl --fail --location --retry 2 --max-time 180 "https://ftp.ncbi.nlm.nih.gov/geo/samples/$folder/$ACCESSION/suppl/${ACCESSION}_${SAMPLE}_$suffix" -o sample.h5
+          python - <<'PY'
+          import os, json, hashlib, h5py, numpy as np
+          with h5py.File('sample.h5') as f:
+              if 'matrix' in f:
+                  m=f['matrix']; names=m['features/name'].asstr()[:]; ids=m['features/id'].asstr()[:]
+                  mask=m['features/feature_type'].asstr()[:] == 'Gene Expression'
+                  schema='v3'
+              else:
+                  groups=[k for k in f if isinstance(f[k],h5py.Group) and all(x in f[k] for x in ('gene_names','genes','shape','barcodes','indptr','indices','data'))]
+                  assert len(groups)==1, 'Ambiguous legacy genome groups'
+                  m=f[groups[0]]; names=m['gene_names'].asstr()[:]; ids=m['genes'].asstr()[:]; mask=np.ones(len(names),dtype=bool)
+                  schema='legacy:'+groups[0]
+              shape=m['shape'][:].tolist()
+              assert len(names)==len(ids)==shape[0] and len(m['barcodes'])==shape[1]
+              targets={g:ids[(names==g)&mask].tolist() for g in ['CNR2','GPR55','P2RY12','TMEM119','AIF1','CSF1R','ACTB','GAPDH']}
+              report={'sample':os.environ['SAMPLE'],'accession':os.environ['ACCESSION'],'schema':schema,'shape':shape,'target_feature_ids':targets,'sha256':hashlib.file_digest(open('sample.h5','rb'),'sha256').hexdigest(),'scope':'Input audit only. No verified cell annotations, no expression results, no healthy control designation.'}
+              print(json.dumps(report,indent=2))
+              open('external-input.json','w').write(json.dumps(report,indent=2))
+          with h5py.File('sample.h5') as f:
+              m=f['matrix'] if schema=='v3' else f[schema.split(':',1)[1]]
+              ptr=m['indptr'][:]; idx=m['indices'][:]; data=m['data'][:]
+              assert np.all(data>=0) and np.all(data==np.floor(data))
+              genes=['CNR2','GPR55','TMEM119','ITGAM','CX3CR1','AIF1','P2RY12','C1QA']
+              rows={}
+              for g in genes:
+                  hits=np.flatnonzero((names==g)&mask)
+                  assert len(hits)==1, 'Missing or ambiguous gene '+g
+                  rows[g]=int(hits[0])
+              assert ids[rows['CNR2']]=='ENSG00000188822' and ids[rows['GPR55']]=='ENSG00000135898'
+              counts=[]; depth=[]; mito=[]; filtered=[]
+              import re
+              mt=np.array([s.startswith('MT-') for s in names]) & mask
+              retain=np.array([not bool(re.search(r'^MT-|^RP[0-9]|^BC[0-9]|^RPL|^RPS|^MTRNR|-PS',s)) for s in names]) & mask
+              for a,b in zip(ptr[:-1],ptr[1:]):
+                  ii=idx[a:b]; vv=data[a:b].astype(np.int64)
+                  counts.append([int(vv[ii==rows[g]].sum()) for g in genes])
+                  depth.append(int(vv[mask[ii]].sum()))
+                  mito.append(int(vv[mt[ii]].sum()))
+                  filtered.append(int(vv[retain[ii]].sum()))
+              counts=np.array(counts); depth=np.array(depth)
+              pct=np.divide(100*np.array(mito),depth,out=np.full(len(depth),np.inf),where=depth>0)
+              filtered=np.array(filtered)
+              qc=(filtered>500)&(filtered<10000)&(pct<15)
+              # Common fixed QC, deliberately not the original adaptive study filter.
+              # Sensitivity: restrict to 2000–6000 filtered UMIs to reduce depth differences.
+              mid=qc&(filtered>=2000)&(filtered<=6000)
+              report2={'sample':os.environ['SAMPLE'],'accession':os.environ['ACCESSION'],'selection_source':'Common exploratory marker OR and fixed QC; not author labels','subsets':{},'scope':'Exploratory marker-selected cells, not original cluster annotations. Common fixed QC: filtered UMI >500 and <10000, mitochondrial fraction <15%; sensitivity 2000–6000 filtered UMI. No ALS effect or receptor interaction inference.'}
+              for label,selected in [('all_barcodes',np.ones(len(counts),dtype=bool)),('marker_or_ge1',(counts[:,2:5]>=1).any(axis=1)),('marker_or_ge2',(counts[:,2:5]>=2).any(axis=1)),('qc_marker_ge1',qc&(counts[:,2:5]>=1).any(axis=1)),('qc_marker_ge2',qc&(counts[:,2:5]>=2).any(axis=1)),('depth_matched_marker_ge1',mid&(counts[:,2:5]>=1).any(axis=1))]:
+                  cc=counts[selected]; n=len(cc)
+                  result={'n':n,'median_raw_umi':float(np.median(depth[selected])) if n else None,'median_filtered_umi':float(np.median(filtered[selected])) if n else None,'thresholds':{}}
+                  for threshold in (1,2):
+                      a,b=(cc[:,:2]>=threshold).T
+                      result['thresholds'][str(threshold)]={'neither':int((~a&~b).sum()),'cnr2_only':int((a&~b).sum()),'gpr55_only':int((~a&b).sum()),'both':int((a&b).sum())}
+                  report2['subsets'][label]=result
+              print(json.dumps(report2,indent=2))
+              open('harmonized-detection.json','w').write(json.dumps(report2,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: harmonized-${{ matrix.sample }}
+          path: |
+            external-input.json
+            harmonized-detection.json
