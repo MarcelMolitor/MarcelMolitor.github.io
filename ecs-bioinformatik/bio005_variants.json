@@ -272,7 +272,41 @@
         "G"
       ],
       "coordinate_source": "https://www.ncbi.nlm.nih.gov/snp/rs1049353",
-      "coordinate_checked_date": "2026-11-30"
+      "coordinate_checked_date": "2026-11-30",
+      "additional_human_evidence": [
+        {
+          "pmid": "19443135",
+          "pmcid": "PMC2769509",
+          "model": "human case-control and combined-sample genetic association",
+          "p": 0.029,
+          "finding": "Nominal association of rs1049353 with at least one cannabis dependence symptom in case-control analysis; not retained in combined sample.",
+          "limitation": "Nominal p-value applies to initial analysis only; combined-sample result was inconclusive; no receptor-function inference.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/19443135/",
+          "result_annotation": {
+            "status": "mixed_reported",
+            "note": "Initial nominal association not sustained in combined sample.",
+            "basis": "PubMed abstract search excerpt checked 2026-11-30."
+          },
+          "source_audit": {
+            "level": "Search excerpt checked",
+            "date": "2026-11-30",
+            "scope": "Initial nominal association and combined-sample nonconfirmation"
+          }
+        },
+        {
+          "pmid": "20192949",
+          "doi": "10.1111/j.1369-1600.2009.00198.x",
+          "model": "systematic review and meta-analysis",
+          "finding": "Eleven articles met inclusion criteria; nine meta-analyses covered rs1049353, rs806379 and an AAT repeat polymorphism.",
+          "limitation": "The abstract highlights the AAT repeat rather than a robust rs1049353 effect. Variant-specific pooled estimates require full-text review.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/20192949/",
+          "source_audit": {
+            "level": "Search excerpt checked",
+            "date": "2026-11-30",
+            "scope": "Review scope and included variant identifiers"
+          }
+        }
+      ]
     },
     {
       "gene": "CNR2",
@@ -339,7 +373,21 @@
       "reference": "T",
       "alternate": "C",
       "coordinate_source": "https://doi.org/10.1111/bph.16383",
-      "coordinate_checked_date": "2026-11-30"
+      "coordinate_checked_date": "2026-11-30",
+      "additional_human_evidence": [
+        {
+          "pmcid": "PMC12256265",
+          "model": "human genetic association within a mixed mouse and human immunomodulation study",
+          "finding": "rs2501432 and rs2502992 were among variants associated with lower monocyte counts (reported p<0.05).",
+          "limitation": "Nominal threshold in available excerpt; multiple-testing correction, effect sizes and independence of linked variants require review. No causal inference.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12256265/",
+          "source_audit": {
+            "level": "Search excerpt checked",
+            "date": "2026-11-30",
+            "scope": "Explicit SNP identifiers, monocyte count direction and reported threshold"
+          }
+        }
+      ]
     },
     {
       "gene": "GPR55",
