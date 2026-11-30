@@ -1,0 +1,45 @@
+{
+  "analysis": "MOL-ECS-BIO-012",
+  "date": "2026-11-30",
+  "input": "bio011_results_v2.json",
+  "status": "descriptive prototype executed locally",
+  "synthetic_tests": {
+    "passed": 2,
+    "failed": 0
+  },
+  "contact_set_arithmetic_checks": 54,
+  "structures": 10,
+  "groups": [
+    {
+      "receptor": "CB1",
+      "state": "inhibited",
+      "n": 2,
+      "median_angle_deg": 19.46024794367052
+    },
+    {
+      "receptor": "CB1",
+      "state": "G-protein complex",
+      "n": 2,
+      "median_angle_deg": 81.36324175254586
+    },
+    {
+      "receptor": "CB2",
+      "state": "inhibited",
+      "n": 1,
+      "median_angle_deg": 87.83233571200292
+    },
+    {
+      "receptor": "CB2",
+      "state": "G-protein complex",
+      "n": 4,
+      "median_angle_deg": 84.14645267176132
+    },
+    {
+      "receptor": "CB2",
+      "state": "agonist without G protein",
+      "n": 1,
+      "median_angle_deg": 66.68097344789813
+    }
+  ],
+  "limitations": "Existing BIO-011 result data used; no coordinate recomputation, independent mapping validation, classifier training, held-out testing or benchmark against RRCS/GPCRdb. Jaccard arithmetic checks are not independent structural replication. State labels inherited from previous analysis. No novelty claim."
+}
