@@ -386,6 +386,49 @@
             "date": "2026-11-30",
             "scope": "Explicit SNP identifiers, monocyte count direction and reported threshold"
           }
+        },
+        {
+          "pmid": "31407233",
+          "doi": "10.1007/s12031-019-01395-9",
+          "year": 2020,
+          "model": "human case-control genetic association",
+          "studied_variant": "rs35761398 (Q63R; related dinucleotide variant, not isolated rs2501432)",
+          "cases": 100,
+          "controls": 100,
+          "outcome": "Multiple sclerosis",
+          "comparison": "Dominant inheritance model, as reported; exact reference genotype requires full-text review",
+          "odds_ratio": 2.7,
+          "ci95": [
+            1.47,
+            4.97
+          ],
+          "p": 0.001,
+          "finding": "Association reported in Iranian participants.",
+          "limitation": "Small candidate-gene case-control study; model selection and population structure require review. No causal inference or direct attribution to rs2501432 alone.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/31407233/",
+          "source_audit": {
+            "level": "PubMed abstract checked",
+            "date": "2026-11-30",
+            "scope": "Studied identifier, sample sizes, dominant-model odds ratio and interval; full text not audited"
+          }
+        },
+        {
+          "pmid": "22465144",
+          "doi": "10.1016/j.phrs.2012.03.011",
+          "year": 2012,
+          "model": "human pediatric genetic association and intestinal biopsy immunohistochemistry",
+          "studied_variant": "rs35761398 (Q63R; related dinucleotide variant, not isolated rs2501432)",
+          "n": 327,
+          "outcome": "Celiac disease",
+          "p": 1.14e-9,
+          "finding": "Association reported in southern Italian children; increased CB2 abundance observed in disease biopsies.",
+          "limitation": "Genetic association and tissue expression are distinct endpoints; cohort-specific estimate, possible confounding, and replication require assessment. No clinical prediction or direct attribution to rs2501432 alone.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/22465144/",
+          "source_audit": {
+            "level": "PubMed abstract checked",
+            "date": "2026-11-30",
+            "scope": "Studied identifier, cohort size, reported p-value and biopsy finding; full text not audited"
+          }
         }
       ]
     },
