@@ -1,0 +1,45 @@
+name: BIO-002 experimental structure inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ecs-bioinformatik/*bio002*.py'
+      - '.github/workflows/ecs-bio002.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install analysis dependencies
+        run: python3 -m pip install numpy==2.3.5 biopython==1.86
+      - name: Test rigid-body superposition
+        run: python3 -m unittest discover -s ecs-bioinformatik -p 'test_rmsd_bio002.py' -v
+      - name: Download experimental structures and metadata
+        run: |
+          mkdir -p bio002-output/input
+          python3 ecs-bioinformatik/download_bio002.py bio002-output/input --fetch > bio002-output/download.json
+      - name: Identify candidate receptor chains
+        run: python3 ecs-bioinformatik/map_bio002_chains.py bio002-output/input --fetch > bio002-output/chains.json
+      - name: Retrieve SIFTS segment mappings
+        run: python3 ecs-bioinformatik/map_bio002_segments.py bio002-output/input --fetch > bio002-output/segments.json
+      - name: Extract observed candidate-chain coordinates
+        run: python3 ecs-bioinformatik/extract_bio002_ca.py bio002-output/input bio002-output/chains.json > bio002-output/coordinates.json
+      - name: Record provenance
+        run: |
+          git rev-parse HEAD > bio002-output/commit.txt
+          python3 --version > bio002-output/python-version.txt
+          python3 -m pip freeze > bio002-output/dependencies.txt
+          date -u +%FT%TZ > bio002-output/completed-at.txt
+          printf '%s\n' 'Inventory only. Candidate chains may contain fusion residues. No residue correspondence, biological RMSD or binding-site comparison established.' > bio002-output/LIMITATIONS.txt
+      - name: Preserve inventory and provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: bio002-structure-inventory
+          path: bio002-output/
+          if-no-files-found: error
+          retention-days: 30
