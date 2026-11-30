@@ -1,0 +1,92 @@
+{
+  "analysis_id": "MOL-ECS-BIO-008",
+  "date": "2026-11-30",
+  "status": "selected PDB records checked against RCSB descriptions; coordinates not analyzed",
+  "records": [
+    {
+      "receptor": "CB1",
+      "pdb": "5U09",
+      "method": "X-ray",
+      "state": "inhibitor-bound",
+      "source": "https://www.rcsb.org/structure/5U09",
+      "coordinates": "https://files.rcsb.org/download/5U09.cif",
+      "doi": "10.2210/pdb5U09/pdb"
+    },
+    {
+      "receptor": "CB1",
+      "pdb": "6KPG",
+      "method": "cryo-EM",
+      "state": "G protein complex",
+      "source": "https://www.rcsb.org/structure/6KPG",
+      "coordinates": "https://files.rcsb.org/download/6KPG.cif",
+      "doi": "10.2210/pdb6KPG/pdb"
+    },
+    {
+      "receptor": "CB2",
+      "pdb": "6KPF",
+      "method": "cryo-EM",
+      "state": "G protein complex",
+      "source": "https://www.rcsb.org/structure/6KPF",
+      "coordinates": "https://files.rcsb.org/download/6KPF.cif",
+      "doi": "10.2210/pdb6KPF/pdb"
+    },
+    {
+      "receptor": "GPR55",
+      "pdb": "9GE3",
+      "method": "cryo-EM",
+      "state": "LPI-bound G13 complex",
+      "source": "https://www.rcsb.org/structure/9GE3",
+      "coordinates": "https://files.rcsb.org/download/9GE3.cif",
+      "doi": "10.2210/pdb9GE3/pdb"
+    },
+    {
+      "receptor": "GPR55",
+      "pdb": "9GE2",
+      "method": "cryo-EM",
+      "state": "ML184-bound G13 complex",
+      "source": "https://www.rcsb.org/structure/9GE2",
+      "coordinates": "https://files.rcsb.org/download/9GE2.cif",
+      "doi": "10.2210/pdb9GE2/pdb"
+    },
+    {
+      "receptor": "GPR55",
+      "pdb": "9TC8",
+      "method": "cryo-EM",
+      "state": "inactive BI-8310-bound",
+      "source": "https://www.rcsb.org/structure/9TC8",
+      "coordinates": "https://files.rcsb.org/download/9TC8.cif",
+      "doi": "10.2210/pdb9TC8/pdb"
+    },
+    {
+      "receptor": "GPR119",
+      "pdb": "7WCM",
+      "method": "cryo-EM",
+      "state": "MBX-2982-bound Gs complex",
+      "source": "https://www.rcsb.org/structure/7WCM",
+      "coordinates": "https://files.rcsb.org/download/7WCM.cif",
+      "doi": "10.2210/pdb7WCM/pdb"
+    },
+    {
+      "receptor": "GPR119",
+      "pdb": "7WCN",
+      "method": "cryo-EM",
+      "state": "AR231453-bound Gs complex",
+      "source": "https://www.rcsb.org/structure/7WCN",
+      "coordinates": "https://files.rcsb.org/download/7WCN.cif",
+      "doi": "10.2210/pdb7WCN/pdb"
+    }
+  ],
+  "gaps": [
+    {
+      "receptor": "GPR18",
+      "status": "no experimental structure identified in targeted search; not proof of absence"
+    }
+  ],
+  "protocol": [
+    "Verify receptor entity and chain mapping to UniProt, construct modifications and missing residues.",
+    "Compare active and inactive states separately; match equivalent GPCR positions and report coverage.",
+    "Retrieve validation reports, resolution and coordinate revision before analysis.",
+    "Compute receptor-only structural alignment and RMSD with explicit matched residue count; exclude G proteins and fusion partners.",
+    "Do not infer ligand affinity or efficacy from structural similarity."
+  ]
+}
