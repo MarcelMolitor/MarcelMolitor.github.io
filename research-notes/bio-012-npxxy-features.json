@@ -1,0 +1,52 @@
+{
+  "analysis": "MOL-ECS-BIO-012",
+  "date": "2026-11-30",
+  "method": "Executed Python with BIO011 v2 parser on both supplied ZIP archives; SHA256 manifest assertions passed; checked NPIIY at CB1 393–397 and NPVIY at CB2 295–299, and DRY arginine identity. Euclidean CA distances, rounded to 0.001 Å.",
+  "columns": [
+    "NPxxY Tyr to DRY Arg CA distance (angstrom)",
+    "NPxxY Tyr to W6.48 CA distance (angstrom)"
+  ],
+  "results": {
+    "5U09": [
+      16.724,
+      19.154
+    ],
+    "5ZTY": [
+      16.159,
+      19.659
+    ],
+    "6KPF": [
+      11.76,
+      16.538
+    ],
+    "6KPG": [
+      12.117,
+      16.843
+    ],
+    "12IZ": [
+      12.024,
+      16.29
+    ],
+    "12JA": [
+      12.454,
+      17.096
+    ],
+    "5TGZ": [
+      18.139,
+      18.695
+    ],
+    "6KPC": [
+      15.709,
+      19.425
+    ],
+    "6N4B": [
+      12.392,
+      16.892
+    ],
+    "6PT0": [
+      13.053,
+      17.173
+    ]
+  },
+  "limitations": "Same ten selected structures; provisional deposited-reference mapping, independent mapping validation pending; single inhibited CB2 structure, no held-out testing or novelty claim."
+}
