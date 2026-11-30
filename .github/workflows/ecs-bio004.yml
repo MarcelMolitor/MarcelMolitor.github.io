@@ -25,7 +25,7 @@ jobs:
           curl --fail --location --proto '=https' --max-time 120 --max-filesize 50000000 --retry 2 'https://v26.proteinatlas.org/download/rna_tissue_consensus.tsv.zip' -o bio004-output/rna_tissue_consensus.tsv.zip
       - name: Analyze and record provenance
         run: |
-          python3 ecs-bioinformatik/bio004.py bio004-output/rna_tissue_consensus.tsv.zip --gene-map ecs-bioinformatik/bio004_gene_map.json > bio004-output/results.json
+          python3 ecs-bioinformatik/bio004.py bio004-output/rna_tissue_consensus.tsv.zip --gene-map ecs-bioinformatik/bio004_gene_map.json --expected-tissue-count 51 > bio004-output/results.json
           cp ecs-bioinformatik/bio004_gene_map.json bio004-output/
           python3 -m json.tool bio004-output/results.json > /dev/null
           git rev-parse HEAD > bio004-output/commit.txt
