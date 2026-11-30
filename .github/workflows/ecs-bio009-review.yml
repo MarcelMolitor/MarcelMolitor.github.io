@@ -1,0 +1,47 @@
+name: BIO-009 GPR55 mapping review
+on:
+  workflow_dispatch:
+    inputs:
+      chain_a:
+        description: Verified author chain ID for 9GE3
+        required: true
+        type: string
+      chain_b:
+        description: Verified author chain ID for 9TC8
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CHAIN_A: ${{ inputs.chain_a }}
+      CHAIN_B: ${{ inputs.chain_b }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 biopython==1.85
+      - name: Synthetic regression checks
+        run: python research-notes/test_bio009_pipeline.py
+      - name: Retrieve coordinates and mappings
+        run: python research-notes/bio009_fetch_inputs.py
+      - name: Retrieve canonical sequence
+        run: curl --fail --location --retry 2 --max-time 60 https://rest.uniprot.org/uniprotkb/Q9Y2T6.json -o bio009-inputs/uniprot.json
+      - name: Generate candidate mapping
+        run: |
+          python research-notes/bio009_sifts_mapping.py bio009-inputs/9ge3.xml.gz bio009-inputs/9tc8.xml.gz --chain-a "$CHAIN_A" --chain-b "$CHAIN_B" --output bio009-inputs/gpr55-mapping.csv
+      - name: Screen sequence identity and coordinate availability
+        run: |
+          python research-notes/bio009_review_mapping.py --a bio009-inputs/9ge3.cif --b bio009-inputs/9tc8.cif --chain-a "$CHAIN_A" --chain-b "$CHAIN_B" --mapping bio009-inputs/gpr55-mapping.csv --uniprot-json bio009-inputs/uniprot.json --output bio009-inputs/review.json
+      - name: Archive inputs and review, including partial outputs on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bio009-review
+          path: bio009-inputs/
+          if-no-files-found: warn
+          retention-days: 30
