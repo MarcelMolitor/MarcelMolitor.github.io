@@ -73,5 +73,20 @@ class ExpressionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             analyze(self.path,mapping)
 
+    def test_strict_complete_coverage(self):
+        self.run_fixture(self.rows)
+        result = analyze(self.path, expected_tissue_count=2)
+        self.assertEqual(result["expected_tissue_count"], 2)
+
+    def test_strict_missing_tissue_all_genes(self):
+        self.run_fixture([row for row in self.rows if row[2] == "synthetic B"])
+        with self.assertRaises(ValueError):
+            analyze(self.path, expected_tissue_count=2)
+
+    def test_strict_missing_tissue_one_gene(self):
+        self.run_fixture(self.rows[1:])
+        with self.assertRaises(ValueError):
+            analyze(self.path, expected_tissue_count=2)
+
 if __name__ == "__main__":
     unittest.main()
