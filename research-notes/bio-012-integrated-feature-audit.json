@@ -1,0 +1,72 @@
+{
+  "analysis": "MOL-ECS-BIO-012",
+  "status": "Integration of seven existing local result files executed; no new coordinate measurements",
+  "structures": 10,
+  "features_per_structure": 11,
+  "finite_nonnegative_values": 110,
+  "pair_comparisons": 9,
+  "checks": "Identical PDB ID sets across all seven inputs; ring angles and centroid distances agree across overlapping sources using math.isclose; all eleven numeric features finite and nonnegative.",
+  "groups": {
+    "inhibited": 3,
+    "g_protein_complex": 6,
+    "agonist_without_g_protein": 1
+  },
+  "nonoverlapping_feature_ranges_A": [
+    {
+      "feature": "dry_R_W_CA_A",
+      "inhibited": [
+        23.62220609934644,
+        23.784748663797153
+      ],
+      "complex": [
+        20.519291703175316,
+        22.04488997477646
+      ]
+    },
+    {
+      "feature": "vll_550_644_CA_A",
+      "inhibited": [
+        13.080212307145478,
+        13.372305336029388
+      ],
+      "complex": [
+        11.33157817781795,
+        12.308068654342165
+      ]
+    },
+    {
+      "feature": "npxxy_Y_R_CA_A",
+      "inhibited": [
+        16.15926177150429,
+        18.139153342976073
+      ],
+      "complex": [
+        11.759876997656054,
+        13.053000344748323
+      ]
+    },
+    {
+      "feature": "npxxy_Y_W_CA_A",
+      "inhibited": [
+        18.694656161587996,
+        19.65874741686255
+      ],
+      "complex": [
+        16.28971015702858,
+        17.172540639055132
+      ]
+    },
+    {
+      "feature": "tm3_tm6_CA_A",
+      "inhibited": [
+        6.74703890606835,
+        8.69267651532023
+      ],
+      "complex": [
+        13.23262974619934,
+        14.940555712556346
+      ]
+    }
+  ],
+  "limitations": "Post hoc descriptive separation on the same small selected dataset, excludes agonist-only structure from binary comparison. Not classifier accuracy, independent validation, or novelty. Pair comparisons remain separate from per-structure features. Mapping and state labels inherited. Full integration files generated locally."
+}
