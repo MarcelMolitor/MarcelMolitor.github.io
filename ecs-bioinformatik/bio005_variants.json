@@ -206,6 +206,35 @@
         "scope": "Retrieved abstracts and indexed article excerpts, not systematic review",
         "limitations": "Different cohorts, sampling conditions and matrices; no pooled estimate; peripheral AEA is not brain AEA."
       }
+    },
+    {
+      "gene": "CNR1",
+      "rsid": "rs1049353",
+      "consequence": "synonymous_variant",
+      "identity_status": "literature supported; reference assembly and transcript pending",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3706194/",
+      "functional_evidence_status": "not established in this review",
+      "clinical_interpretation_status": "not assessed",
+      "limitations": "Synonymous coding change; proposed regulatory mechanisms are hypotheses, not established by association."
+    },
+    {
+      "gene": "CNR2",
+      "rsid": "rs2501432",
+      "consequence": "missense_variant",
+      "protein_change_literature": "Q63R",
+      "identity_status": "literature supported; reference assembly and transcript pending",
+      "source": "https://doi.org/10.1111/bph.16383",
+      "related_variant_note": "rs35761398 describes a combined base change involving rs2501432 and rs2502992; do not treat as identical identifiers.",
+      "functional_evidence": [
+        {
+          "pmid": "29694791",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/29694791/",
+          "model": "human immune cells",
+          "finding": "Differential ERK phosphorylation reported for Q63R receptor variant.",
+          "limitation": "Receptor protein-level evidence; exact genotyping and experimental details require full-text review."
+        }
+      ],
+      "clinical_interpretation_status": "not assessed"
     }
   ],
   "limitations": "Variant identity only. No pathogenicity, penetrance, personal trait prediction, or clinical recommendation inferred."
