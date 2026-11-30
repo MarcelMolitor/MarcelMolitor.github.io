@@ -17,8 +17,46 @@
       "source": "https://www.ncbi.nlm.nih.gov/clinvar/RCV000007116.4/",
       "coordinate_source": "https://www.ncbi.nlm.nih.gov/clinvar/RCV004586480.2/",
       "checked_date": "2026-11-30",
-      "functional_evidence_status": "not yet curated",
-      "clinical_interpretation_status": "not assessed"
+      "functional_evidence_status": "selected primary study abstracts reviewed; not systematic review",
+      "clinical_interpretation_status": "not assessed",
+      "functional_evidence": [
+        {
+          "pmid": "12060782",
+          "year": 2002,
+          "model": [
+            "biochemical assay",
+            "human association"
+          ],
+          "finding": "P129T retained catalytic properties but showed increased susceptibility to proteolytic degradation.",
+          "limitation": "Association component does not establish individual risk; biochemical stability is context dependent.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12060782/"
+        },
+        {
+          "pmid": "15254019",
+          "year": 2004,
+          "doi": "10.1093/hmg/ddh216",
+          "model": [
+            "human lymphocytes",
+            "transfected COS-7 cells"
+          ],
+          "finding": "Reduced cellular abundance and activity; findings support reduced cellular stability.",
+          "limitation": "Cellular measurements do not directly quantify whole-brain FAAH activity.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15254019/"
+        },
+        {
+          "pmid": "25731744",
+          "year": 2015,
+          "doi": "10.1038/ncomms7395",
+          "model": [
+            "knock-in mouse",
+            "human observational study"
+          ],
+          "finding": "Reported parallel effects on fronto-amygdala circuitry and fear-related phenotypes.",
+          "limitation": "Mouse experiments and human associations have different causal interpretations; no individual prediction.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25731744/"
+        }
+      ],
+      "evidence_review_date": "2026-11-30"
     }
   ],
   "limitations": "Variant identity only. No pathogenicity, penetrance, personal trait prediction, or clinical recommendation inferred."
