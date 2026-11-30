@@ -39,5 +39,39 @@ class ExpressionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_fixture([(*self.rows[0][:3],"NaN")]+self.rows[1:])
 
+    def test_explicit_mapping_without_symbols(self):
+        mapping = {g:f"ENSG{i:011d}" for i,g in enumerate(TARGETS,1)}
+        with zipfile.ZipFile(self.path,"w") as z:
+            z.writestr("rna_tissue_consensus.tsv","Gene\tTissue\tnTPM\n"+
+                       "\n".join("\t".join(map(str,(i,t,v))) for i,g,t,v in self.rows))
+        result = analyze(self.path,mapping)
+        self.assertEqual(result["genes"]["CNR1"]["median_ntpm"],5)
+        self.assertEqual(result["gene_mapping"],mapping)
+        self.assertEqual(len(result["gene_mapping_sha256"]),64)
+        with self.assertRaises(ValueError):
+            analyze(self.path)
+
+    def test_duplicate_mapping(self):
+        mapping = {g:"ENSG00000000001" for g in TARGETS}
+        with self.assertRaises(ValueError):
+            analyze(self.path,mapping)
+
+    def test_invalid_mapping(self):
+        mapping = {g:f"ENSG{i:011d}" for i,g in enumerate(TARGETS,1)}
+        mapping["CNR1"]="invalid"
+        with self.assertRaises(ValueError):
+            analyze(self.path,mapping)
+
+    def test_incomplete_mapping(self):
+        with self.assertRaises(ValueError):
+            analyze(self.path,{})
+
+    def test_symbol_conflict(self):
+        self.run_fixture(self.rows)
+        mapping = {g:f"ENSG{i:011d}" for i,g in enumerate(TARGETS,1)}
+        mapping["CNR1"],mapping["CNR2"]=mapping["CNR2"],mapping["CNR1"]
+        with self.assertRaises(ValueError):
+            analyze(self.path,mapping)
+
 if __name__ == "__main__":
     unittest.main()
