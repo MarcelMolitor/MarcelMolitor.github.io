@@ -54,9 +54,33 @@
           "finding": "Reported parallel effects on fronto-amygdala circuitry and fear-related phenotypes.",
           "limitation": "Mouse experiments and human associations have different causal interpretations; no individual prediction.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/25731744/"
+        },
+        {
+          "pmid": "26036940",
+          "doi": "10.1038/jcbfm.2015.119",
+          "year": 2015,
+          "model": [
+            "human observational PET study"
+          ],
+          "sample_size": 24,
+          "tracer": "[11C]CURB",
+          "finding": "Genotype-associated differences in brain FAAH tracer binding were reported.",
+          "limitation": "Small observational sample; tracer binding is not direct measurement of anandamide concentration or individual clinical risk.",
+          "review_scope": "PubMed abstract and indexed article summary; full text not independently inspected",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26036940/"
         }
       ],
-      "evidence_review_date": "2026-11-30"
+      "evidence_review_date": "2026-11-30",
+      "measurement_validation": [
+        {
+          "pmid": "26082009",
+          "year": 2015,
+          "model": "human pharmacological blocking PET study",
+          "finding": "FAAH inhibitor administration reduced tracer binding, supporting target sensitivity.",
+          "limitation": "Tracer validation, not independent replication of the rs324420 genotype effect.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26082009/"
+        }
+      ]
     }
   ],
   "limitations": "Variant identity only. No pathogenicity, penetrance, personal trait prediction, or clinical recommendation inferred."
