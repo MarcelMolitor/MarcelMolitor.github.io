@@ -1,0 +1,53 @@
+{
+  "analysis": "MOL-ECS-BIO-011",
+  "date": "2026-11-30",
+  "status": "RCSB metadata screened; coordinates not acquired or analyzed",
+  "candidates": [
+    {
+      "pdb": "5TGZ",
+      "receptor": "CB1",
+      "state": "antagonist-bound",
+      "publication_doi": "10.1016/j.cell.2016.10.004",
+      "source": "https://www.rcsb.org/structure/5TGZ",
+      "coordinates": "https://files.rcsb.org/download/5TGZ.cif"
+    },
+    {
+      "pdb": "6N4B",
+      "receptor": "CB1",
+      "state": "Gi complex",
+      "source": "https://www.rcsb.org/structure/6N4B",
+      "coordinates": "https://files.rcsb.org/download/6N4B.cif"
+    },
+    {
+      "pdb": "6PT0",
+      "receptor": "CB2",
+      "state": "Gi complex",
+      "publication_doi": "10.1016/j.cell.2020.01.007",
+      "source": "https://www.rcsb.org/structure/6PT0",
+      "coordinates": "https://files.rcsb.org/download/6PT0.cif"
+    },
+    {
+      "pdb": "12IZ",
+      "receptor": "CB2",
+      "state": "Gi complex",
+      "publication_doi": "10.1021/acs.jmedchem.6c00835",
+      "source": "https://www.rcsb.org/structure/12IZ",
+      "coordinates": "https://files.rcsb.org/download/12IZ.cif"
+    },
+    {
+      "pdb": "12JA",
+      "receptor": "CB2",
+      "state": "Gi complex",
+      "publication_doi": "10.1021/acs.jmedchem.6c00835",
+      "source": "https://www.rcsb.org/structure/12JA",
+      "coordinates": "https://files.rcsb.org/download/12JA.cif"
+    }
+  ],
+  "limitations": [
+    "CB2 antagonist-bound replication candidate still needed",
+    "12IZ and 12JA share publication; cluster by study",
+    "No statistical independence assumed; compare construct, ligand, method, resolution and residue mapping",
+    "No new measurements or novelty claim"
+  ],
+  "analysis_plan": "Freeze existing BIO-010 contact cutoffs and ring definitions before processing; report all eligible comparisons and missing data."
+}
