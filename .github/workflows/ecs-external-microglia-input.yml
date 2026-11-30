@@ -1,0 +1,52 @@
+name: ECS external microglia input audit
+on:
+  push:
+    paths:
+      - '.github/workflows/ecs-external-microglia-input.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {sample: SC004, accession: GSM4960331}
+          - {sample: SC005B, accession: GSM4960332}
+          - {sample: SC010, accession: GSM4960333}
+    env:
+      SAMPLE: ${{ matrix.sample }}
+      ACCESSION: ${{ matrix.accession }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install h5py
+      - run: |
+          curl --fail --location --retry 2 --max-time 180 "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4960nnn/${ACCESSION}/suppl/${ACCESSION}_${SAMPLE}_filtered_gene_bc_matrices_h5.h5" -o sample.h5
+          python - <<'PY'
+          import os, json, hashlib, h5py, numpy as np
+          with h5py.File('sample.h5') as f:
+              if 'matrix' in f:
+                  m=f['matrix']; names=m['features/name'].asstr()[:]; ids=m['features/id'].asstr()[:]
+                  mask=m['features/feature_type'].asstr()[:] == 'Gene Expression'
+                  schema='v3'
+              else:
+                  groups=[k for k in f if isinstance(f[k],h5py.Group) and all(x in f[k] for x in ('gene_names','genes','shape','barcodes','indptr','indices','data'))]
+                  assert len(groups)==1, 'Ambiguous legacy genome groups'
+                  m=f[groups[0]]; names=m['gene_names'].asstr()[:]; ids=m['genes'].asstr()[:]; mask=np.ones(len(names),dtype=bool)
+                  schema='legacy:'+groups[0]
+              shape=m['shape'][:].tolist()
+              assert len(names)==len(ids)==shape[0] and len(m['barcodes'])==shape[1]
+              targets={g:ids[(names==g)&mask].tolist() for g in ['CNR2','GPR55','P2RY12','TMEM119','AIF1','CSF1R','ACTB','GAPDH']}
+              report={'sample':os.environ['SAMPLE'],'accession':os.environ['ACCESSION'],'schema':schema,'shape':shape,'target_feature_ids':targets,'sha256':hashlib.file_digest(open('sample.h5','rb'),'sha256').hexdigest(),'scope':'Input audit only. No verified cell annotations, no expression results, no healthy control designation.'}
+              print(json.dumps(report,indent=2))
+              open('external-input.json','w').write(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: external-input-${{ matrix.sample }}
+          path: external-input.json
