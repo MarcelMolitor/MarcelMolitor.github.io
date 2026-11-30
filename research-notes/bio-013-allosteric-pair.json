@@ -1,0 +1,33 @@
+{
+  "analysis": "MOL-ECS-BIO-013",
+  "date": "2026-11-30",
+  "status": "candidate metadata verified; no coordinates analyzed",
+  "candidates": [
+    {
+      "pdb": "9U7L",
+      "receptor": "CB2",
+      "ligands": [
+        "CP55940",
+        "Ec21a"
+      ],
+      "coupling": "Gi",
+      "resolution_A": 3.2,
+      "label_chain": "D",
+      "auth_chain": "R",
+      "uniprot": "P34972",
+      "source": "https://www.rcsb.org/structure/9U7L",
+      "publication": "https://doi.org/10.1038/s41467-026-72923-6"
+    },
+    {
+      "pdb": "8GUR",
+      "receptor": "CB2",
+      "ligands": [
+        "CP55940"
+      ],
+      "coupling": "G protein complex",
+      "source": "https://www.rcsb.org/structure/8GUR"
+    }
+  ],
+  "plan": "Apply frozen BIO012 thresholds; report eleven features and differences without refitting. Compare ligand-matched structures descriptively; verify construct, resolution, ligand identities and mapping. No causal inference from cross-study pair. Existing binary CRAF is not a PAM detector.",
+  "limitations": "Metadata review only. Full Nature article access blocked by authentication redirect; abstract and RCSB metadata accessible. No measurements or superiority claim."
+}
