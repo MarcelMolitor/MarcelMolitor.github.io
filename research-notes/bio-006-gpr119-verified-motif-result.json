@@ -1,0 +1,30 @@
+{
+  "analysis_id": "MOL-ECS-BIO-006",
+  "date": "2026-11-30",
+  "source": "https://www.uniprot.org/uniprotkb/Q8TDV5/entry",
+  "accession": "Q8TDV5",
+  "species": "Homo sapiens",
+  "sequence_version": 1,
+  "length": 335,
+  "sequence_md5": "a19b0013d0c66fd9c1d09acc9857b6af",
+  "checksum_matches_uniprot": true,
+  "method": "Python re.finditer on manually transcribed full UniProt sequence; 1-based inclusive positions; literal regex patterns DRY, NP..Y, CW.P",
+  "results": {
+    "DRY": [
+      {
+        "start": 102,
+        "end": 104,
+        "match": "DRY"
+      }
+    ],
+    "NPxxY": [
+      {
+        "start": 275,
+        "end": 279,
+        "match": "NPLIY"
+      }
+    ],
+    "CWxP": []
+  },
+  "limitations": "One receptor scanned locally. Literal sequence matches are not verified structural positions; absence of exact motif does not imply absence of functional analog. Novelty and independent replication not established."
+}
