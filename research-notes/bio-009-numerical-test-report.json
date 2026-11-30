@@ -1,0 +1,59 @@
+{
+  "analysis_id": "MOL-ECS-BIO-009",
+  "date": "2026-11-30",
+  "status": "four local synthetic numerical checks passed",
+  "environment": {
+    "numpy": "2.3.5",
+    "biopython": "1.86 installed, not used in numerical checks"
+  },
+  "source_blob": "11a80b5a808b07d162728d2dcf33a35d2fdaba60",
+  "execution_scope": "Locally transcribed fit function from fetched repository source; original complete files not executed, due to unavailable direct GitHub network access.",
+  "fixture": {
+    "a": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        3
+      ]
+    ],
+    "b_transform": "a @ [[0,-1,0],[1,0,0],[0,0,1]] + [3,5,7]"
+  },
+  "tests": [
+    {
+      "test": "rigid transformation",
+      "status": "pass",
+      "rmsd_angstrom": 6.280369834735101e-16
+    },
+    {
+      "test": "fewer than three points",
+      "status": "pass",
+      "expected": "ValueError"
+    },
+    {
+      "test": "collinear coordinates",
+      "status": "pass",
+      "expected": "ValueError"
+    },
+    {
+      "test": "nonfinite coordinates",
+      "status": "pass",
+      "expected": "ValueError"
+    }
+  ],
+  "limitations": "Synthetic numerical checks only; full integration suite, pinned CI environment, live SIFTS mapping and experimental GPR55 coordinate analysis remain unverified."
+}
