@@ -1,0 +1,27 @@
+{
+  "analysis_id": "MOL-ECS-BIO-009",
+  "checked_date": "2026-11-30",
+  "status": "PDB entry identities and ligand states checked; residue mapping and coordinates pending",
+  "uniprot": "Q9Y2T6",
+  "records": [
+    {
+      "pdb": "9GE3",
+      "state": "LPI-bound G13 complex",
+      "source": "https://www.rcsb.org/structure/9GE3"
+    },
+    {
+      "pdb": "9TC8",
+      "state": "inactive BI-8310-bound",
+      "source": "https://www.rcsb.org/structure/9TC8",
+      "construct_warning": "GFP and soluble cytochrome b562 fusion components"
+    }
+  ],
+  "mapping_source": "https://www.ebi.ac.uk/pdbe/pdbe-rest-api",
+  "requirements": [
+    "Verify chain and residue-level SIFTS mapping to Q9Y2T6",
+    "Exclude fusion proteins and non-receptor entities",
+    "Confirm observed C-alpha coordinates and residue correspondence",
+    "Report coverage and exclusions before RMSD calculation"
+  ],
+  "results": null
+}
