@@ -1,0 +1,26 @@
+{
+  "analysis": "MOL-ECS-BIO-011",
+  "date": "2026-11-30",
+  "method": "Executed revised Python analysis on both uploaded archives; SHA256 manifest assertions passed. 6N4B deposited reference sequence length 472, construct length 495. Verified exact equality of reference to construct slices [8:95]+[102:487] (zero-based half-open). Map label_seq_id 9–95 to reference 1–87 and 103–487 to 88–472, excluding tags and insertion. Author chain R. Existing geometry and matched-atom methods unchanged.",
+  "results": {
+    "structures": 10,
+    "pairs": 9,
+    "jaccard_values": 54,
+    "pdb": "6N4B",
+    "ring_distance_A": 6.571,
+    "ring_angle_deg": 80.73,
+    "new_pairs_at_4_5_A": [
+      {
+        "pair": "5U09/6N4B",
+        "F200": 0.429,
+        "W356": 0.667
+      },
+      {
+        "pair": "5TGZ/6N4B",
+        "F200": 0.462,
+        "W356": 0.667
+      }
+    ]
+  },
+  "limitations": "Rounded values; mapping checked against deposited reference, not independently against SIFTS or UniProt. Reused structures and study-level dependence, CB2 inactive reference imbalance, no causal or novelty claim."
+}
