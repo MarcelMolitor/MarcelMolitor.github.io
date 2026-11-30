@@ -277,6 +277,50 @@
         "review_scope": "Indexed review excerpts, not systematic full-text extraction"
       },
       "functional_evidence_status": "selected primary abstract and secondary review excerpts checked"
+    },
+    {
+      "gene": "GPR55",
+      "rsid": "rs3749073",
+      "consequence": "missense_variant",
+      "protein_change_literature": "G195V",
+      "uniprot": "Q9Y2T6",
+      "identity_status": "Protein substitution verified in UniProt and primary study; genomic coordinates and transcript HGVS pending",
+      "source": "https://www.uniprot.org/uniprotkb/Q9Y2T6/entry",
+      "functional_evidence_status": "Primary study abstract checked; full text and independent replication pending",
+      "clinical_interpretation_status": "not assessed",
+      "functional_evidence": [
+        {
+          "pmid": "20506567",
+          "doi": "10.1002/syn.20821",
+          "year": 2011,
+          "model": [
+            "CHO cell expression assay"
+          ],
+          "finding": "Val195 yielded less ERK phosphorylation than Gly195 after anandamide or lysophosphatidylinositol treatment in the reported assay.",
+          "limitation": "Assay-specific result; no inference about all GPR55 signaling pathways.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/20506567/"
+        }
+      ],
+      "additional_human_evidence": [
+        {
+          "pmid": "20506567",
+          "model": "human case-control association",
+          "cases": 235,
+          "controls": 1244,
+          "population": "Japanese female participants",
+          "outcome": "anorexia nervosa association",
+          "comparison": "Val195 homozygotes",
+          "odds_ratio": 2.41,
+          "ci95": [
+            1.34,
+            4.34
+          ],
+          "p": 0.0048,
+          "limitation": "Single population association from same paper as cell experiments, not independent replication or causal prediction.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/20506567/"
+        }
+      ],
+      "evidence_review_date": "2026-11-30"
     }
   ],
   "limitations": "Variant identity only. No pathogenicity, penetrance, personal trait prediction, or clinical recommendation inferred.",
