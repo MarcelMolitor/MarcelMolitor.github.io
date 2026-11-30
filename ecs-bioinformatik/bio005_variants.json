@@ -1,0 +1,25 @@
+{
+  "protocol": "BIO-005-v1",
+  "scope": "Curated variant identity inventory, not clinical interpretation",
+  "variants": [
+    {
+      "gene": "FAAH",
+      "rsid": "rs324420",
+      "assembly": "GRCh38",
+      "chromosome": "1",
+      "position_1_based": 46405089,
+      "reference": "C",
+      "alternate": "A",
+      "genomic_hgvs": "NC_000001.11:g.46405089C>A",
+      "transcript_hgvs": "NM_001441.3:c.385C>A",
+      "protein_hgvs": "NP_001432.2:p.Pro129Thr",
+      "consequence": "missense_variant",
+      "source": "https://www.ncbi.nlm.nih.gov/clinvar/RCV000007116.4/",
+      "coordinate_source": "https://www.ncbi.nlm.nih.gov/clinvar/RCV004586480.2/",
+      "checked_date": "2026-11-30",
+      "functional_evidence_status": "not yet curated",
+      "clinical_interpretation_status": "not assessed"
+    }
+  ],
+  "limitations": "Variant identity only. No pathogenicity, penetrance, personal trait prediction, or clinical recommendation inferred."
+}
