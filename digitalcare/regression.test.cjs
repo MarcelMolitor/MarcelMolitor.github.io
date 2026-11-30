@@ -30,3 +30,38 @@ const tests=[
 ];
 for(const [name,run] of tests){run();console.log('PASS '+name)}
 console.log(tests.length+' regression checks passed');
+
+async function serviceWorkerChecks(){
+  const scope='https://example.invalid/digitalcare/';
+  const listeners={}, deleted=[], installed=[], stored=new Map();
+  let networkCalls=0;
+  const cache={addAll:async requests=>{installed.push(...requests)},match:async request=>stored.get(typeof request==='string'?request:request.url)};
+  const caches={open:async()=>cache,keys:async()=>['molitor-digitalcare-old','other-app',cacheName],delete:async key=>{deleted.push(key);return true}};
+  class Request {constructor(url,options={}){this.url=url;Object.assign(this,options)}}
+  const source=fs.readFileSync(path.join(__dirname,'sw.js'),'utf8');
+  const context=vm.createContext({URL,Request,caches,self:{registration:{scope},addEventListener:(name,fn)=>{listeners[name]=fn}},fetch:async()=>{networkCalls++;throw Error('offline')}});
+  vm.runInContext(source,context);
+  const cacheName=vm.runInContext('CACHE',context);
+  let pending;
+  listeners.install({waitUntil:p=>{pending=p}});await pending;
+  assert.ok(installed.some(r=>r.url===scope));
+  assert.ok(installed.every(r=>r.url.startsWith(scope)&&r.cache==='reload'));
+  listeners.activate({waitUntil:p=>{pending=p}});await pending;
+  assert.deepEqual(deleted,['molitor-digitalcare-old']);
+  function dispatch(url,method='GET',mode='navigate'){
+    let response;
+    listeners.fetch({request:{url,method,mode},respondWith:p=>{response=p}});
+    return response;
+  }
+  stored.set(scope,'cached page');
+  assert.equal(await dispatch(scope+'index.html'),'cached page');
+  assert.equal(networkCalls,0);
+  assert.equal(dispatch('https://other.invalid/digitalcare/'),undefined);
+  assert.equal(dispatch(scope,'POST'),undefined);
+  assert.equal(dispatch('https://example.invalid/other/'),undefined);
+  stored.clear();
+  await assert.rejects(dispatch(scope),/offline/);
+  assert.equal(networkCalls,1);
+  console.log('PASS service worker install, cache isolation, offline navigation and request boundaries');
+}
+serviceWorkerChecks().catch(error=>{console.error(error);process.exitCode=1});
