@@ -1,0 +1,39 @@
+name: BIO-005 catalog structural audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ecs-bioinformatik/bio005_variants.json'
+      - 'ecs-bioinformatik/audit_bio005.py'
+      - 'ecs-bioinformatik/test_audit_bio005.py'
+      - '.github/workflows/ecs-bio005.yml'
+  pull_request:
+    paths:
+      - 'ecs-bioinformatik/bio005_variants.json'
+      - 'ecs-bioinformatik/audit_bio005.py'
+      - 'ecs-bioinformatik/test_audit_bio005.py'
+      - '.github/workflows/ecs-bio005.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Synthetic tests
+        run: python3 -m unittest discover -s ecs-bioinformatik -p 'test_audit_bio005.py' -v
+      - name: Audit catalog
+        run: |
+          mkdir -p bio005-output
+          git rev-parse HEAD > bio005-output/commit.txt
+          python3 ecs-bioinformatik/audit_bio005.py ecs-bioinformatik/bio005_variants.json > bio005-output/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bio005-structural-audit
+          path: bio005-output/
+          if-no-files-found: warn
+          retention-days: 30
