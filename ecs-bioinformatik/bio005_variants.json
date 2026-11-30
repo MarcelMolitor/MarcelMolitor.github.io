@@ -430,7 +430,37 @@
             "scope": "Studied identifier, cohort size, reported p-value and biopsy finding; full text not audited"
           }
         }
-      ]
+      ],
+      "pathway_inventory": {
+        "scope": "Synthesis of existing catalog entries only; not a new experiment or independent source verification.",
+        "rows": [
+          {
+            "pathway": "Gi/o – cAMP",
+            "reported": "Similar cAMP inhibition for compared receptor constructs",
+            "pmid": "34484125",
+            "limit": "Comparable response in selected assay does not establish equivalence."
+          },
+          {
+            "pathway": "β-arrestin-2",
+            "reported": "Increased recruitment for Q63R in selected assays",
+            "pmid": "34484125",
+            "limit": "Construct, ligand and assay dependence; no direct immune-cell outcome inferred."
+          },
+          {
+            "pathway": "ERK phosphorylation",
+            "reported": "Differential responses reported",
+            "pmid": "29694791",
+            "limit": "Direction and magnitude require endpoint-specific primary data extraction."
+          },
+          {
+            "pathway": "GRK / internalization",
+            "reported": "Increased interaction and internalization described in secondary review",
+            "pmid": "38802979",
+            "limit": "Secondary synthesis, not independent primary replication."
+          }
+        ],
+        "research_gap": "No catalog-supported direct Q63R-specific microglial functional result established here. Monocyte count associations are distinct from signaling assays."
+      }
     },
     {
       "gene": "GPR55",
