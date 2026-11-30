@@ -101,6 +101,23 @@ jobs:
           report={'sample':'PM052','duplicate_symbol_rows':duplicate_symbols,'target_feature_ids':target_ids,'qc_retained':int(keep.sum()),'mitochondrial_cutoff_percent':float(cutoff),'annotated':len(pos),'annotated_passing_qc':int(keep[pos].sum()),'annotated_failing_qc':int((~keep[pos]).sum()),'scope':'Python reproduction of published nonhashed filters; compatibility check, not independent identity proof or biological result'}
           print(json.dumps(report,indent=2))
           open('qc-report.json','w').write(json.dumps(report,indent=2))
+          assert len(pos)==1904 and keep[pos].all(), 'Annotation QC mismatch; do not extract'
+          assert target_ids=={'CNR2':'ENSG00000188822','GPR55':'ENSG00000135898'}
+          assert np.all(val>=0) and len(ptr)==len(keep)+1
+          target_rows=[int(np.flatnonzero(names==g)[0]) for g in ('CNR2','GPR55')]
+          counts=[]
+          for p in pos:
+              a,b=ptr[p:p+2]
+              counts.append([int(val[a:b][idx[a:b]==t].sum()) for t in target_rows])
+          counts=np.array(counts)
+          results={}
+          for threshold in (1,2):
+              a,b=(counts>=threshold).T
+              results[str(threshold)]={'neither':int((~a&~b).sum()),'cnr2_only':int((a&~b).sum()),'gpr55_only':int((~a&b).sum()),'both':int((a&b).sum()),'n':len(pos)}
+              assert sum(results[str(threshold)][k] for k in ('neither','cnr2_only','gpr55_only','both'))==len(pos)
+          result={'sample':'PM052','thresholds_UMI':results,'scope':'Exploratory single-sample positional mapping based on published nonhashed code and QC compatibility; independent barcode identity not confirmed. RNA detection only, no interaction or population inference.'}
+          print(json.dumps(result,indent=2))
+          open('expression-pilot.json','w').write(json.dumps(result,indent=2))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
@@ -110,3 +127,4 @@ jobs:
             pilot-report.json
             mapping-report.json
             qc-report.json
+            expression-pilot.json
