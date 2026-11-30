@@ -45,8 +45,37 @@ jobs:
               report={'sample':os.environ['SAMPLE'],'accession':os.environ['ACCESSION'],'schema':schema,'shape':shape,'target_feature_ids':targets,'sha256':hashlib.file_digest(open('sample.h5','rb'),'sha256').hexdigest(),'scope':'Input audit only. No verified cell annotations, no expression results, no healthy control designation.'}
               print(json.dumps(report,indent=2))
               open('external-input.json','w').write(json.dumps(report,indent=2))
+          with h5py.File('sample.h5') as f:
+              m=f['matrix'] if schema=='v3' else f[schema.split(':',1)[1]]
+              ptr=m['indptr'][:]; idx=m['indices'][:]; data=m['data'][:]
+              assert np.all(data>=0) and np.all(data==np.floor(data))
+              genes=['CNR2','GPR55','TMEM119','ITGAM','CX3CR1','AIF1','P2RY12','C1QA']
+              rows={}
+              for g in genes:
+                  hits=np.flatnonzero((names==g)&mask)
+                  assert len(hits)==1, 'Missing or ambiguous gene '+g
+                  rows[g]=int(hits[0])
+              assert ids[rows['CNR2']]=='ENSG00000188822' and ids[rows['GPR55']]=='ENSG00000135898'
+              counts=[]; depth=[]
+              for a,b in zip(ptr[:-1],ptr[1:]):
+                  ii=idx[a:b]; vv=data[a:b].astype(np.int64)
+                  counts.append([int(vv[ii==rows[g]].sum()) for g in genes])
+                  depth.append(int(vv[mask[ii]].sum()))
+              counts=np.array(counts); depth=np.array(depth)
+              report2={'sample':os.environ['SAMPLE'],'accession':os.environ['ACCESSION'],'selection_source':'Tansley et al. 2022 PMC8837774 cross-species methods','subsets':{},'scope':'Exploratory marker-selected cells, not original cluster annotations. No human QC threshold claimed. No ALS effect or receptor interaction inference.'}
+              for label,selected in [('all_barcodes',np.ones(len(counts),dtype=bool)),('marker_or_ge1',(counts[:,2:5]>=1).any(axis=1)),('marker_or_ge2',(counts[:,2:5]>=2).any(axis=1))]:
+                  cc=counts[selected]; n=len(cc)
+                  result={'n':n,'median_raw_umi':float(np.median(depth[selected])) if n else None,'thresholds':{}}
+                  for threshold in (1,2):
+                      a,b=(cc[:,:2]>=threshold).T
+                      result['thresholds'][str(threshold)]={'neither':int((~a&~b).sum()),'cnr2_only':int((a&~b).sum()),'gpr55_only':int((~a&b).sum()),'both':int((a&b).sum())}
+                  report2['subsets'][label]=result
+              print(json.dumps(report2,indent=2))
+              open('external-marker-pilot.json','w').write(json.dumps(report2,indent=2))
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: external-input-${{ matrix.sample }}
-          path: external-input.json
+          path: |
+            external-input.json
+            external-marker-pilot.json
