@@ -1,0 +1,3 @@
+# MOL-ECS-002 — technical pilot input check
+2026-11-30. Verified from GitHub Actions job log https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/46396019222/job/141770169066 .
+GEO sample GSM6186059, PM052 filtered feature-barcode matrix. Download succeeded (7.21 MiB); matrix shape 27984 features × 2607 barcodes. Exactly one Gene Expression feature each named CNR2 and GPR55. SHA256 64f7c67ce71602b052d57c851a1f36f00c156bde08ec6ec544edb63f0564646b. Artifact ID 15366515753. Feature presence does not establish nonzero expression. Barcodes are not verified microglia or independent donors. No biological inference. Next: inspect annotation file columns and sample/donor mapping before joining; verify gene IDs and raw-count integrity. No hypothesis validation.
