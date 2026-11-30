@@ -1,0 +1,28 @@
+name: GPR55 proximity calculator checks
+on:
+  push:
+    paths:
+      - 'research-notes/gpr55_proximity.py'
+      - '.github/workflows/gpr55-proximity-check.yml'
+  pull_request:
+    paths:
+      - 'research-notes/gpr55_proximity.py'
+      - '.github/workflows/gpr55-proximity-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile research-notes/gpr55_proximity.py
+      - run: python research-notes/gpr55_proximity.py --self-test
+      - name: Test CSV command line
+        run: |
+          printf 'canonical_position,residue,min_distance_A\n98,GLU,7\n253,ARG,3\n' > /tmp/gpr55-test.csv
+          python research-notes/gpr55_proximity.py /tmp/gpr55-test.csv --pdb TEST > /tmp/gpr55-result.csv
+          python -c "import csv; r=list(csv.DictReader(open('/tmp/gpr55-result.csv'))); assert len(r)==1 and float(r[0]['D_A'])==-4"
