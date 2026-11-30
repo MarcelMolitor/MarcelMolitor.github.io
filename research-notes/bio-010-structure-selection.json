@@ -1,0 +1,45 @@
+{
+  "analysis": "MOL-ECS-BIO-010",
+  "date": "2026-11-30",
+  "status": "RCSB metadata checked; coordinates and mapping not verified",
+  "pairs": [
+    {
+      "receptor": "CB1",
+      "inhibited": "5U09",
+      "g_protein_complex": "6KPG"
+    },
+    {
+      "receptor": "CB2",
+      "antagonist_bound": "5ZTY",
+      "g_protein_complex": "6KPF"
+    }
+  ],
+  "sources": [
+    {
+      "pdb": "5U09",
+      "record": "https://www.rcsb.org/structure/5U09",
+      "coordinates": "https://files.rcsb.org/download/5U09.cif"
+    },
+    {
+      "pdb": "6KPG",
+      "record": "https://www.rcsb.org/structure/6KPG",
+      "coordinates": "https://files.rcsb.org/download/6KPG.cif"
+    },
+    {
+      "pdb": "5ZTY",
+      "record": "https://www.rcsb.org/structure/5ZTY",
+      "coordinates": "https://files.rcsb.org/download/5ZTY.cif"
+    },
+    {
+      "pdb": "6KPF",
+      "record": "https://www.rcsb.org/structure/6KPF",
+      "coordinates": "https://files.rcsb.org/download/6KPF.cif"
+    }
+  ],
+  "limitations": [
+    "Ligands, constructs and experimental methods differ; not controlled causal comparisons",
+    "Verify chain mapping, mutations, residue coverage and coordinate checksums before computing contacts",
+    "No new coordinate measurements"
+  ],
+  "next": "Retrieve coordinate files and curate generic position mapping"
+}
