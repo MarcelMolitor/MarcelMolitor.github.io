@@ -1,0 +1,25 @@
+{
+  "analysis": "MOL-ECS-BIO-012",
+  "date": "2026-11-30",
+  "method": "Executed Python on bio012_integrated_features.csv; train thresholds at midpoint of inhibited and G-protein-complex medians within each receptor, test other receptor. Compare TM3-TM6 alone against majority vote of five previously selected features (TM3-TM6, NPxxY-Y to DRY-R, DRY-R to W6.48, VLL 5.50-6.44, NPxxY-Y to W6.48). Agonist-only excluded.",
+  "folds": [
+    {
+      "train": "CB1",
+      "test": "CB2",
+      "baseline_threshold_A": 11.208737844864274,
+      "baseline_correct": 5,
+      "five_feature_correct": 5,
+      "n": 5
+    },
+    {
+      "train": "CB2",
+      "test": "CB1",
+      "baseline_threshold_A": 10.934720141673848,
+      "baseline_correct": 4,
+      "five_feature_correct": 4,
+      "n": 4
+    }
+  ],
+  "conclusion": "No observed improvement over single-distance baseline.",
+  "limitations": "Post hoc feature selection using full dataset; no independent validation or prospective performance estimate. Only one inhibited CB2 structure. No benchmark against RRCS or GPCRdb, no coordinate recomputation, no novelty claim."
+}
