@@ -1,0 +1,32 @@
+{
+  "analysis_id": "MOL-ECS-BIO-003",
+  "date": "2026-11-30",
+  "status": "partial computational result; independent verification pending",
+  "method": "Needleman-Wunsch global alignment; match +2, mismatch -1, linear gap -2; diagonal-first ties, then up; identity denominator includes gap columns",
+  "records": [
+    {
+      "name": "CB1",
+      "accession": "P21554",
+      "sequence_version": 1,
+      "length": 472,
+      "source": "https://rest.uniprot.org/uniprotkb/P21554.fasta",
+      "sequence_sha256": "4cf523e4f20641bd9bbbe1036fb5a523dba1b2bf3127cd5b69b0a6d2e2cc6314"
+    },
+    {
+      "name": "CB2",
+      "accession": "P34972",
+      "sequence_version": 1,
+      "length": 360,
+      "source": "https://rest.uniprot.org/uniprotkb/P34972.fasta",
+      "sequence_sha256": "c497f29417b886ff019812f69b1ed95fa872225c9180283496bec6d9ca65f664"
+    }
+  ],
+  "comparison": {
+    "score": -50,
+    "matches": 182,
+    "alignment_columns": 476,
+    "columns_with_two_residues": 356,
+    "identity_all_columns_percent": 38.235
+  },
+  "limitations": "FASTA sequences retrieved and transcribed from UniProt; one pair computed with Python; other five pairs and independent replication pending. GitHub workflow execution not verified. Descriptive only, no functional inference."
+}
