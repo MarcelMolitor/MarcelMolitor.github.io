@@ -1,0 +1,18 @@
+{
+  "analysis": "MOL-ECS-BIO-012",
+  "date": "2026-11-30",
+  "method": "Executed Python with existing BIO011 v2 parser on both user ZIP archives; SHA256 manifest assertions passed. CA distance between CB1 R214/D338 or CB2 R131/D240; expected generic positions 3.50/6.30, independently unverified. Observed ARG and ASP in all ten structures.",
+  "results_A": {
+    "5U09": 6.74703890606835,
+    "5ZTY": 7.755333970887391,
+    "6KPF": 14.140976380717145,
+    "6KPG": 14.454680245512174,
+    "12IZ": 13.23262974619934,
+    "12JA": 14.087236244203467,
+    "5TGZ": 8.69267651532023,
+    "6KPC": 8.52531882101778,
+    "6N4B": 14.940555712556346,
+    "6PT0": 14.248824723464041
+  },
+  "limitations": "Distance proxy, not aligned helix displacement. Existing selected ten structures, provisional mapping, one inhibited CB2 reference, no held-out validation or novelty claim."
+}
