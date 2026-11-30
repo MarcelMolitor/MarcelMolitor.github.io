@@ -1,0 +1,97 @@
+{
+  "analysis": "MOL-ECS-BIO-011",
+  "date": "2026-11-30",
+  "status": "exploratory quantitative analysis executed on user supplied mmCIF archives",
+  "input_hashes_matching_manifest": 10,
+  "structures_analyzed": 9,
+  "excluded": {
+    "pdb": "6N4B",
+    "reason": "Unequal reference alignment spans; residue-level mapping required"
+  },
+  "method": "Bio.PDB MMCIF2Dict, equal-span UniProt mapping, model 1, positive occupancy, blank/A altloc, PHE and TRP six-membered ring centroids and unsigned SVD plane angle; shared residue identity and atom names, sequence neighbors excluded, minimum heavy atom distances and Jaccard at 4, 4.5, 5 angstrom.",
+  "geometry": [
+    {
+      "pdb": "5U09",
+      "ring_distance_A": 4.468,
+      "angle_deg": 16.17
+    },
+    {
+      "pdb": "5TGZ",
+      "ring_distance_A": 4.498,
+      "angle_deg": 22.75
+    },
+    {
+      "pdb": "6KPG",
+      "ring_distance_A": 6.999,
+      "angle_deg": 81.99
+    },
+    {
+      "pdb": "5ZTY",
+      "ring_distance_A": 5.741,
+      "angle_deg": 87.83
+    },
+    {
+      "pdb": "6KPF",
+      "ring_distance_A": 5.812,
+      "angle_deg": 83.41
+    },
+    {
+      "pdb": "6PT0",
+      "ring_distance_A": 5.962,
+      "angle_deg": 78.68
+    },
+    {
+      "pdb": "12IZ",
+      "ring_distance_A": 5.195,
+      "angle_deg": 84.88
+    },
+    {
+      "pdb": "12JA",
+      "ring_distance_A": 5.402,
+      "angle_deg": 88.18
+    },
+    {
+      "pdb": "6KPC",
+      "ring_distance_A": 5.512,
+      "angle_deg": 66.68
+    }
+  ],
+  "jaccard_at_4_5_A": [
+    {
+      "pair": "5U09/6KPG",
+      "position_3_36": 0.438,
+      "position_6_48": 0.643
+    },
+    {
+      "pair": "5TGZ/6KPG",
+      "position_3_36": 0.412,
+      "position_6_48": 0.6
+    },
+    {
+      "pair": "5ZTY/6KPF",
+      "position_3_36": 0.833,
+      "position_6_48": 0.917
+    },
+    {
+      "pair": "5ZTY/6PT0",
+      "position_3_36": 0.818,
+      "position_6_48": 0.917
+    },
+    {
+      "pair": "5ZTY/12IZ",
+      "position_3_36": 0.909,
+      "position_6_48": 0.833
+    },
+    {
+      "pair": "5ZTY/12JA",
+      "position_3_36": 0.818,
+      "position_6_48": 0.769
+    },
+    {
+      "pair": "5ZTY/6KPC",
+      "position_3_36": 0.909,
+      "position_6_48": 0.833
+    }
+  ],
+  "limitations": "Rounded summary. Comparisons reuse reference structures; not independent replicates. 6KPC agonist-bound without G protein, separate stratum. 12IZ and 12JA share study. Manifest checks do not authenticate RCSB provenance. Equal-span mapping is provisional. No statistical, causal or novelty claim."
+}
