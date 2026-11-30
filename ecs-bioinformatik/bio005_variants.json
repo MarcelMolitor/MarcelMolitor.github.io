@@ -370,6 +370,34 @@
           "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5974016/"
         }
       ]
+    },
+    {
+      "gene": "ABHD12",
+      "rsid": "rs267606624",
+      "clinvar": "VCV000000027.38",
+      "assembly": "GRCh38",
+      "chromosome": "20",
+      "position_1_based": 25302322,
+      "reference": "G",
+      "alternate": "A",
+      "genomic_hgvs": "NC_000020.11:g.25302322G>A",
+      "transcript_hgvs": "NM_001042472.3:c.1054C>T",
+      "protein_hgvs": "NP_001035937.1:p.Arg352Ter",
+      "consequence": "stop_gained",
+      "identity_status": "ClinVar reference record checked 2026-11-30",
+      "source": "https://www.ncbi.nlm.nih.gov/clinvar/variation/27/",
+      "clinical_interpretation_status": "ClinVar pathogenic classification for PHARC, autosomal recessive context; no personal interpretation",
+      "functional_evidence_status": "Predicted loss of function; variant-specific enzyme activity not established in this review",
+      "additional_human_evidence": [
+        {
+          "pmid": "20797687",
+          "year": 2010,
+          "model": "human case series",
+          "finding": "Homozygous c.1054C>T reported in one affected patient; other ABHD12 loss-of-function variants identified in the series.",
+          "limitation": "Case series; no variant-specific quantitative lipid measurement established here.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933347/"
+        }
+      ]
     }
   ],
   "limitations": "Variant identity only. No pathogenicity, penetrance, personal trait prediction, or clinical recommendation inferred.",
