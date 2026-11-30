@@ -1,0 +1,17 @@
+{
+  "analysis": "MOL-ECS-BIO-012",
+  "method": "Reused BIO011 v2 parser on both user ZIP archives, verified manifest hashes, asserted ASP ARG TYR identities at expected mapped positions, measured Euclidean CA distance between Arg3.50 and Trp6.48.",
+  "results_A": {
+    "5U09": 23.649295570904435,
+    "5TGZ": 23.784748663797153,
+    "6KPG": 20.519291703175316,
+    "6N4B": 21.965646223136705,
+    "5ZTY": 23.62220609934644,
+    "6KPF": 21.140372276759937,
+    "6PT0": 21.353974009537428,
+    "12IZ": 21.430705564679855,
+    "12JA": 22.04488997477646,
+    "6KPC": 22.568353883258744
+  },
+  "limitations": "Same selected structures, provisional deposited-reference mapping, no independent SIFTS validation, one inhibited CB2 reference; descriptive only, no novelty or predictive performance claim."
+}
