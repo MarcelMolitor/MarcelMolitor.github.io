@@ -1,0 +1,21 @@
+{
+  "title": "Reproducible residue–ligand distance analysis of six GPR55 structures",
+  "description": "Exploratory computational dataset and scripts for residue-level minimum heavy-atom distances in six deposited GPR55 structures (9TC7, 9TC8, 9TC9, 9GE2, 9GE3, 8ZX4). The documented local audit reproduced 1,686 archived distances within an absolute numerical tolerance of 1e-6 Å. The Glu98/Arg253 differential proximity index is descriptive, not a validated classifier of receptor activity. No independent biological replication or peer review is claimed.",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Molitor, Marcel",
+      "orcid": "0009-0001-4573-3131"
+    }
+  ],
+  "keywords": [
+    "GPR55",
+    "structural bioinformatics",
+    "reproducibility",
+    "endocannabinoid system",
+    "protein ligand contacts",
+    "mmCIF"
+  ],
+  "version": "1.0.0",
+  "language": "eng"
+}
