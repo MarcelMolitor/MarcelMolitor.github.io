@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "publications": [
+    {
+      "id": "MOL-PUB-001",
+      "title": "MOLITOR ECS Research: Exploratory Hypothesis Register and Literature Notes",
+      "creator": "Marcel Molitor",
+      "orcid": "https://orcid.org/0009-0001-4573-3131",
+      "doi": "10.5281/zenodo.24672704",
+      "url": "https://zenodo.org/records/24672704",
+      "version": "1.0",
+      "type": "dataset",
+      "publication_status": "published as reported by author; external record verification pending",
+      "peer_reviewed": false,
+      "description": "AI-assisted exploratory hypothesis register; not validated scientific findings."
+    }
+  ]
+}
