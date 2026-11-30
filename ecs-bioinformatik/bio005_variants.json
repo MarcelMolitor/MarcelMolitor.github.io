@@ -141,6 +141,70 @@
         "date": "2026-11-30",
         "scope": "Retrieved abstracts and indexed excerpts; not full-text systematic review",
         "pet_replication_status": "Not established by these studies; endpoints differ."
+      },
+      "direct_anandamide_evidence": [
+        {
+          "pmid": "20098695",
+          "year": 2010,
+          "doi": "10.1371/journal.pone.0008792",
+          "matrix": "plasma",
+          "comparison": "AC/AA versus CC",
+          "geometric_means_pmol_ml": {
+            "A_carriers": 15.1,
+            "CC": 13.3
+          },
+          "p": 0.04,
+          "limitation": "Obesity-related cohort; peripheral measurements; not brain concentrations.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/20098695/"
+        },
+        {
+          "pmid": "26561012",
+          "year": 2015,
+          "n": 200,
+          "matrix": "fasting plasma",
+          "finding": "Positive association of AA genotype with AEA concentration.",
+          "limitation": "Observational metabolic cohort; no causal individual prediction.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/26561012/"
+        },
+        {
+          "pmid": "27716956",
+          "year": 2016,
+          "matrix": "serum",
+          "finding": "Higher AEA in A carriers during stress challenge in PTSD and comorbid alcohol dependence cohort.",
+          "limitation": "Clinical cohort and stress paradigm limit generalization.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/27716956/"
+        },
+        {
+          "pmid": "36932421",
+          "year": 2023,
+          "n": 59,
+          "matrix": "plasma",
+          "finding": "No significant FAAH genotype-dependent difference confirmed.",
+          "limitation": "Small healthy volunteer cohort; null result does not prove equivalence.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/36932421/"
+        },
+        {
+          "pmcid": "PMC10743563",
+          "year": 2023,
+          "matrix": "plasma",
+          "comparison": "A carriers versus CC within healthy controls",
+          "means_pmol_ml": {
+            "A_carriers": 0.85,
+            "CC": 0.56
+          },
+          "sd_pmol_ml": {
+            "A_carriers": 0.35,
+            "CC": 0.16
+          },
+          "p": 0.002,
+          "limitation": "Subgroup finding; expected contrast not observed in patient group. No diagnostic interpretation.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10743563/"
+        }
+      ],
+      "direct_anandamide_review": {
+        "date": "2026-11-30",
+        "scope": "Retrieved abstracts and indexed article excerpts, not systematic review",
+        "limitations": "Different cohorts, sampling conditions and matrices; no pooled estimate; peripheral AEA is not brain AEA."
       }
     }
   ],
