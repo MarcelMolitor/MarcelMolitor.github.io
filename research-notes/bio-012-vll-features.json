@@ -1,0 +1,68 @@
+{
+  "analysis": "MOL-ECS-BIO-012",
+  "date": "2026-11-30",
+  "method": "Executed Python BIO011 v2 parser on both user supplied ZIP archives with manifest SHA256 assertions. Verified VAL LEU LEU residue identities at CB1 204/286/352 and CB2 121/201/254. Calculated all three pairwise CA Euclidean distances. Generic position assignments provisional.",
+  "columns": [
+    "3.40-5.50",
+    "3.40-6.44",
+    "5.50-6.44"
+  ],
+  "units": "angstrom",
+  "results": {
+    "5U09": [
+      7.469905153346997,
+      8.778538204051971,
+      13.372305336029388
+    ],
+    "5ZTY": [
+      7.274757521732254,
+      9.252955149572488,
+      13.080212307145478
+    ],
+    "6KPF": [
+      7.339758170403168,
+      8.802172118289903,
+      11.33157817781795
+    ],
+    "6KPG": [
+      8.14867387984081,
+      9.158229850795413,
+      11.579615624017936
+    ],
+    "12IZ": [
+      6.850329262159601,
+      9.446512319369509,
+      11.871907850046684
+    ],
+    "12JA": [
+      7.275599837814069,
+      9.613214446791469,
+      11.97758026481143
+    ],
+    "5TGZ": [
+      7.2729620513240745,
+      8.916916507403215,
+      13.099162301460352
+    ],
+    "6KPC": [
+      7.158192579136162,
+      8.32254011705561,
+      12.49161682889769
+    ],
+    "6N4B": [
+      7.480180412262801,
+      9.987879204315584,
+      11.700993120244101
+    ],
+    "6PT0": [
+      7.152838667270495,
+      9.930917127838697,
+      12.308068654342165
+    ]
+  },
+  "sources": [
+    "https://doi.org/10.1111/febs.15841",
+    "https://doi.org/10.3389/fmolb.2022.860035"
+  ],
+  "limitations": "Same ten structures, one inhibited CB2 reference, no independent mapping validation or held-out prediction. Post hoc descriptive feature; no novelty or causal claim."
+}
