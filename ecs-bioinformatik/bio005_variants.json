@@ -398,6 +398,42 @@
           "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933347/"
         }
       ]
+    },
+    {
+      "gene": "ABHD6",
+      "rsid": "rs11544004",
+      "consequence": "missense_variant",
+      "identity_status": "rsID and gene supported by primary publication; genomic coordinates and transcript pending",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4705992/",
+      "functional_evidence_status": "Primary article indexed excerpt checked; full-text extraction pending",
+      "clinical_interpretation_status": "not assessed",
+      "functional_evidence": [
+        {
+          "model": "COS-7 cell expression assay",
+          "finding": "Reported loss of BMP hydrolase activity for the expressed variant.",
+          "limitation": "Substrate-specific BMP assay; does not establish loss of 2-AG hydrolysis or human clinical effects.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4705992/"
+        }
+      ]
+    },
+    {
+      "gene": "NAPEPLD",
+      "rsid": "rs17605251",
+      "identity_status": "rsID and gene supported by primary study abstract; assembly and alleles pending",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/20885390/",
+      "functional_evidence_status": "Direct effects on enzyme activity or AEA synthesis not established in this review",
+      "clinical_interpretation_status": "not assessed",
+      "additional_human_evidence": [
+        {
+          "pmid": "20885390",
+          "model": "human population-based association (Norwegian HUNT cohort)",
+          "outcome": "BMI at least 35 kg/m2",
+          "p": 0.035,
+          "finding": "Nominal single-variant association with severe obesity.",
+          "limitation": "Nominal significance does not establish correction for multiple testing, causality or replication.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/20885390/"
+        }
+      ]
     }
   ],
   "limitations": "Variant identity only. No pathogenicity, penetrance, personal trait prediction, or clinical recommendation inferred.",
