@@ -23,27 +23,29 @@ def read_fasta(text, accession):
         raise ValueError("Invalid canonical protein sequence")
     return sequence
 
-def global_alignment(a, b):
+def global_alignment(a, b, match=1, mismatch=-1, gap=-2):
+    if not a or not b:
+        raise ValueError('Both sequences must be nonempty')
     # Needleman-Wunsch, match +1, mismatch -1, linear gap -2.
     # Deterministic tie order: diagonal, up, left.
     n, m = len(a), len(b)
     score = [[0] * (m + 1) for _ in range(n + 1)]
     for i in range(n + 1):
-        score[i][0] = -2 * i
+        score[i][0] = gap * i
     for j in range(m + 1):
-        score[0][j] = -2 * j
+        score[0][j] = gap * j
     for i in range(1, n + 1):
         for j in range(1, m + 1):
-            score[i][j] = max(score[i-1][j-1] + (1 if a[i-1] == b[j-1] else -1), score[i-1][j]-2, score[i][j-1]-2)
+            score[i][j] = max(score[i-1][j-1] + (match if a[i-1] == b[j-1] else mismatch), score[i-1][j]+gap, score[i][j-1]+gap)
     i, j = n, m
     matches = columns = gaps = 0
     while i or j:
         columns += 1
-        if i and j and score[i][j] == score[i-1][j-1] + (1 if a[i-1] == b[j-1] else -1):
+        if i and j and score[i][j] == score[i-1][j-1] + (match if a[i-1] == b[j-1] else mismatch):
             matches += a[i-1] == b[j-1]
             i -= 1
             j -= 1
-        elif i and score[i][j] == score[i-1][j]-2:
+        elif i and score[i][j] == score[i-1][j]+gap:
             i -= 1
             gaps += 1
         else:
