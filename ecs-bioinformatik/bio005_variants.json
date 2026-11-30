@@ -66,8 +66,23 @@
           "tracer": "[11C]CURB",
           "finding": "Genotype-associated differences in brain FAAH tracer binding were reported.",
           "limitation": "Small observational sample; tracer binding is not direct measurement of anandamide concentration or individual clinical risk.",
-          "review_scope": "PubMed abstract and indexed article summary; full text not independently inspected",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/26036940/"
+          "review_scope": "PubMed abstract verified; PMC full-text access blocked during this review",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26036940/",
+          "quantitative_result": {
+            "outcome": "brain [11C]CURB binding (lambda k3)",
+            "comparison": "A allele carriers (AC/AA pooled) versus CC",
+            "total_n": 24,
+            "reported_group_percentages": {
+              "CC": 58,
+              "A_carriers": 42
+            },
+            "relative_difference_percent": -23,
+            "normalized_reference": 100,
+            "normalized_carriers": 77,
+            "confidence_interval": null,
+            "source": "https://pubmed.ncbi.nlm.nih.gov/26036940/",
+            "interpretation": "Group-level relative contrast; normalized values derived from reported percentage. No separate AC/AA effect inferred."
+          }
         }
       ],
       "evidence_review_date": "2026-11-30",
