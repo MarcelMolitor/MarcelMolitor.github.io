@@ -1,0 +1,151 @@
+{
+  "analysis": "MOL-ECS-BIO-010",
+  "date": "2026-11-30",
+  "method": "Read supplied mmCIF ZIP; verify SHA256 against manifest; map equal-span _struct_ref_seq segments by author chain to P21554/P34972; model 1, positive occupancy, blank/A alternate conformer, exclude H/D and sequence neighbors within one residue. Compare minimum heavy atom distances over shared observed UniProt positions within each receptor.",
+  "cutoffs_A": [
+    4,
+    4.5,
+    5
+  ],
+  "results": [
+    {
+      "pair": [
+        "5U09",
+        "6KPG"
+      ],
+      "shared_observed_positions": 273,
+      "anchor": 200,
+      "jaccard": [
+        0.4285714286,
+        0.4117647059,
+        0.380952381
+      ],
+      "contacts_at_4_5": {
+        "shared": [
+          196,
+          197,
+          198,
+          202,
+          203,
+          204,
+          356
+        ],
+        "only_a": [
+          279,
+          283,
+          287,
+          352,
+          360
+        ],
+        "only_b": [
+          162,
+          163,
+          166,
+          386,
+          390
+        ]
+      }
+    },
+    {
+      "pair": [
+        "5U09",
+        "6KPG"
+      ],
+      "shared_observed_positions": 273,
+      "anchor": 356,
+      "jaccard": [
+        0.5833333333,
+        0.6,
+        0.7058823529
+      ],
+      "contacts_at_4_5": {
+        "shared": [
+          200,
+          352,
+          353,
+          354,
+          358,
+          359,
+          360,
+          386,
+          389
+        ],
+        "only_a": [
+          196
+        ],
+        "only_b": [
+          204,
+          279,
+          283,
+          287,
+          351
+        ]
+      }
+    },
+    {
+      "pair": [
+        "5ZTY",
+        "6KPF"
+      ],
+      "shared_observed_positions": 285,
+      "anchor": 117,
+      "jaccard": [
+        0.7272727273,
+        0.8333333333,
+        0.7142857143
+      ],
+      "contacts_at_4_5": {
+        "shared": [
+          83,
+          87,
+          113,
+          114,
+          115,
+          119,
+          120,
+          121,
+          258,
+          288
+        ],
+        "only_a": [],
+        "only_b": [
+          289,
+          292
+        ]
+      }
+    },
+    {
+      "pair": [
+        "5ZTY",
+        "6KPF"
+      ],
+      "shared_observed_positions": 285,
+      "anchor": 258,
+      "jaccard": [
+        0.9,
+        0.9166666667,
+        0.8571428571
+      ],
+      "contacts_at_4_5": {
+        "shared": [
+          117,
+          121,
+          202,
+          254,
+          255,
+          256,
+          260,
+          261,
+          262,
+          288,
+          291
+        ],
+        "only_a": [],
+        "only_b": [
+          194
+        ]
+      }
+    }
+  ],
+  "limitations": "One structure per state; different constructs, ligands and methods; partial atom coverage and alternate conformers not systematically assessed; equal-span mapping not independently validated; threshold sensitivity not statistical uncertainty. No general causal or novelty claim."
+}
