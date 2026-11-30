@@ -434,6 +434,54 @@
           "source": "https://pubmed.ncbi.nlm.nih.gov/20885390/"
         }
       ]
+    },
+    {
+      "gene": "TRPV1",
+      "rsid": "rs8065080",
+      "consequence": "missense_variant",
+      "protein_change_literature": "I585V",
+      "identity_status": "rsID and protein substitution supported by primary publication; assembly-specific coordinates pending",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5512168/",
+      "functional_evidence_status": "Primary study abstract and indexed article excerpts checked",
+      "clinical_interpretation_status": "not assessed",
+      "functional_evidence": [
+        {
+          "pmid": "26967694",
+          "year": 2016,
+          "model": "in vitro channel function assays",
+          "finding": "I585V classified as presumptive loss of function across measured properties; effects depend on agonist and assay.",
+          "limitation": "Not a universal reduction of human pain sensitivity.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/26967694/"
+        }
+      ],
+      "additional_human_evidence": [
+        {
+          "pmid": "28817717",
+          "year": 2017,
+          "model": "human experimental capsaicin challenge",
+          "finding": "GG genotype showed reduced capsaicin-induced thermal sensory changes.",
+          "limitation": "Specific sensory endpoints and experimental conditions.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/28817717/"
+        },
+        {
+          "pmid": "30209980",
+          "year": 2018,
+          "model": "human sensory association study",
+          "finding": "Homozygous I585V associated with higher capsaicin sensitivity in Japanese adults.",
+          "limitation": "Different cohort and endpoints; no pooled estimate.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/30209980/"
+        }
+      ]
+    },
+    {
+      "gene": "GPR119",
+      "rsid": "rs5975187",
+      "uniprot": "Q8TDV5",
+      "protein_position": 309,
+      "identity_status": "UniProt natural variant VAR_037221 linked to rs5975187; genomic coordinates and substitution pending",
+      "source": "https://www.uniprot.org/uniprotkb/Q8TDV5/entry",
+      "functional_evidence_status": "Functional effects not established in this search",
+      "clinical_interpretation_status": "not assessed"
     }
   ],
   "limitations": "Variant identity only. No pathogenicity, penetrance, personal trait prediction, or clinical recommendation inferred.",
