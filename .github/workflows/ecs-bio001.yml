@@ -5,6 +5,7 @@ on:
     paths:
       - 'ecs-bioinformatik/bio001.py'
       - 'ecs-bioinformatik/test_bio001.py'
+      - 'ecs-bioinformatik/test_reference_alignment.py'
       - 'ecs-bioinformatik/validate_bio001.py'
       - '.github/workflows/ecs-bio001.yml'
 permissions:
@@ -18,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Test algorithm
-        run: python3 -m unittest discover -s ecs-bioinformatik -p 'test_bio001.py' -v
+        run: python3 -m unittest discover -s ecs-bioinformatik -p 'test_*.py' -v
       - name: Retrieve sequences and analyze
         run: |
           mkdir -p bio001-output
