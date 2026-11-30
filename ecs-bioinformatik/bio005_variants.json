@@ -232,9 +232,33 @@
           "model": "human immune cells",
           "finding": "Differential ERK phosphorylation reported for Q63R receptor variant.",
           "limitation": "Receptor protein-level evidence; exact genotyping and experimental details require full-text review."
+        },
+        {
+          "pmid": "34484125",
+          "doi": "10.3389/fendo.2021.714561",
+          "year": 2021,
+          "model": "in vitro receptor expression and signaling assays",
+          "finding": "Q63R showed increased beta-arrestin-2 recruitment relative to reference CB2, with similar cAMP inhibition.",
+          "limitations": "Assay and ligand dependence; protein variant comparisons do not establish clinical effects or isolate all effects of linked genomic variants.",
+          "review_scope": "PubMed abstract and indexed article excerpts",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/34484125/"
         }
       ],
-      "clinical_interpretation_status": "not assessed"
+      "clinical_interpretation_status": "not assessed",
+      "signal_review": {
+        "pmid": "38802979",
+        "doi": "10.1111/bph.16383",
+        "year": 2024,
+        "source": "https://bpspubs.onlinelibrary.wiley.com/doi/10.1111/bph.16383",
+        "findings": [
+          "ERK responses differed by ligand and assay; reduced efficacy with CP55,940 and reduced potency with 2-AG were reported in CHO cells.",
+          "Increased GRK2/3 interaction, arrestin recruitment and internalization were reported for 63R in selected assays.",
+          "Linked CNR2 variants complicate attribution of population associations to Q63R alone."
+        ],
+        "evidence_type": "secondary review",
+        "review_scope": "Indexed review excerpts, not systematic full-text extraction"
+      },
+      "functional_evidence_status": "selected primary abstract and secondary review excerpts checked"
     }
   ],
   "limitations": "Variant identity only. No pathogenicity, penetrance, personal trait prediction, or clinical recommendation inferred."
