@@ -155,6 +155,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {sample: MA004, accession: GSM6186025}
           - {sample: PM039, accession: GSM6186049}
           - {sample: PM043, accession: GSM6186053}
           - {sample: PM048, accession: GSM6186057}
@@ -322,6 +323,12 @@ jobs:
                       if re.search(r'\bSC\b',title):
                           samples.append({'accession':accession,'published_title':title})
           assert samples, 'No spinal cord titles found; review source manually'
+          rows=wb.worksheets[0].iter_rows(values_only=True)
+          headers=next(rows)
+          wanted={'MA004','PM039','PM043','PM048','PM052'}
+          fields=['Sequencing ID','Donor ID','Brain region','Diagnosis (neurology)','10x Chemistry Version']
+          matched=[{k:str(row[headers.index(k)]) for k in fields} for row in rows if str(row[headers.index('Sequencing ID')]).strip() in wanted]
+          print(json.dumps({'selected_sample_metadata':matched},indent=2))
           report={'series':'GSE204702','spinal_cord_titles':samples,'metadata_sheet_headers':[[str(v) if v is not None else '' for v in next(s.iter_rows(values_only=True))] for s in wb.worksheets[:3]],'sha256':{p:hashlib.file_digest(open(p,'rb'),'sha256').hexdigest() for p in ['metadata.xlsx','series.soft.gz']},'scope':'Candidate inventory only; no expression selection, no clinical metadata beyond published sample titles, donor overlap and eligibility require verification.'}
           print(json.dumps(report,indent=2))
           open('cohort-inventory.json','w').write(json.dumps(report,indent=2))
