@@ -10,6 +10,7 @@ on:
       - 'research-notes/microglia_global_sensitivity.py'
       - 'research-notes/microglia_identifiability.py'
       - 'research-notes/microglia_equal_budget.py'
+      - 'research-notes/microglia_kinetic_uncertainty.py'
       - '.github/workflows/ecs-factorial-model.yml'
   workflow_dispatch:
 permissions:
@@ -36,6 +37,8 @@ jobs:
         shell: bash
       - run: python research-notes/microglia_equal_budget.py | tee equal-budget.json
         shell: bash
+      - run: python research-notes/microglia_kinetic_uncertainty.py | tee kinetic-uncertainty.json
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-factorial-scenarios
@@ -48,3 +51,4 @@ jobs:
             global-sensitivity.json
             identifiability.json
             equal-budget.json
+            kinetic-uncertainty.json
