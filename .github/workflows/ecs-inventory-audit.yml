@@ -1,0 +1,29 @@
+name: ECS evidence inventory audit
+on:
+  push:
+    paths:
+      - 'ecs-evidenzatlas/**'
+      - '.github/workflows/ecs-inventory-audit.yml'
+  pull_request:
+    paths:
+      - 'ecs-evidenzatlas/**'
+      - '.github/workflows/ecs-inventory-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ecs-inventory-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run unit tests
+        run: python3 -m unittest discover -s ecs-evidenzatlas -p 'test_*.py' -v
+      - name: Check bilingual metadata integrity
+        run: python3 ecs-evidenzatlas/audit_inventory.py
