@@ -140,7 +140,12 @@
           "outcome": "obesity-related traits",
           "finding": "Discordant findings across studies.",
           "limitation": "Secondary evidence; not direct replication of PET findings.",
-          "source": "https://pubmed.ncbi.nlm.nih.gov/38114812/"
+          "source": "https://pubmed.ncbi.nlm.nih.gov/38114812/",
+          "result_annotation": {
+            "status": "discordance_reported",
+            "note": "Review describes discordant findings; not a new independent experiment.",
+            "basis": "Existing catalog summary only; primary publication not independently checked in this annotation pass."
+          }
         }
       ],
       "additional_human_evidence_review": {
@@ -187,7 +192,12 @@
           "matrix": "plasma",
           "finding": "No significant FAAH genotype-dependent difference confirmed.",
           "limitation": "Small healthy volunteer cohort; null result does not prove equivalence.",
-          "source": "https://pubmed.ncbi.nlm.nih.gov/36932421/"
+          "source": "https://pubmed.ncbi.nlm.nih.gov/36932421/",
+          "result_annotation": {
+            "status": "null_reported",
+            "note": "No significant genotype-dependent difference reported in this cohort; not evidence of equivalence.",
+            "basis": "Existing catalog summary only; primary publication not independently checked in this annotation pass."
+          }
         },
         {
           "pmcid": "PMC10743563",
@@ -204,7 +214,12 @@
           },
           "p": 0.002,
           "limitation": "Subgroup finding; expected contrast not observed in patient group. No diagnostic interpretation.",
-          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10743563/"
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10743563/",
+          "result_annotation": {
+            "status": "mixed_reported",
+            "note": "Contrast reported in healthy controls but not in patient group; subgroup differences require formal interaction testing.",
+            "basis": "Existing catalog summary only; primary publication not independently checked in this annotation pass."
+          }
         }
       ],
       "direct_anandamide_review": {
@@ -270,6 +285,11 @@
             "level": "PubMed abstract checked",
             "url": "https://pubmed.ncbi.nlm.nih.gov/34484125",
             "note": "Abstract confirms comparable cAMP inhibition and increased beta-arrestin-2 binding for Q63R protein variant; genomic identity remains separate."
+          },
+          "result_annotation": {
+            "status": "mixed_reported",
+            "note": "Different arrestin recruitment with similar cAMP inhibition; endpoints are distinct.",
+            "basis": "Existing catalog summary only; primary publication not independently checked in this annotation pass."
           }
         }
       ],
@@ -600,7 +620,12 @@
           "model": "human case series and cell experiments",
           "finding": "Truncated protein showed altered localization; no difference in enzymatic activity in the reported assay.",
           "limitation": "Nine children across eight families carried various variants, not all this variant; no individual prediction.",
-          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9586540/"
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9586540/",
+          "result_annotation": {
+            "status": "mixed_reported",
+            "note": "Altered localization alongside no reported enzymatic activity difference; assay and variant-specific attribution remain limited.",
+            "basis": "Existing catalog summary only; primary publication not independently checked in this annotation pass."
+          }
         }
       ],
       "identity_status": "ClinVar identity checked; rsID not established; separate inventory pending viewer support"
