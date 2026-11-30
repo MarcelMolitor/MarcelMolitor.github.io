@@ -7,6 +7,7 @@ on:
       - 'research-notes/microglia_time_model.py'
       - 'research-notes/microglia_signal_model.py'
       - 'research-notes/microglia_sensitivity_model.py'
+      - 'research-notes/microglia_global_sensitivity.py'
       - '.github/workflows/ecs-factorial-model.yml'
   workflow_dispatch:
 permissions:
@@ -26,6 +27,8 @@ jobs:
       - run: python research-notes/microglia_signal_model.py > signal-scenarios.json
       - run: python research-notes/microglia_sensitivity_model.py | tee sensitivity-scenarios.json
         shell: bash
+      - run: python research-notes/microglia_global_sensitivity.py | tee global-sensitivity.json
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-factorial-scenarios
@@ -35,3 +38,4 @@ jobs:
             time-scenarios.json
             signal-scenarios.json
             sensitivity-scenarios.json
+            global-sensitivity.json
