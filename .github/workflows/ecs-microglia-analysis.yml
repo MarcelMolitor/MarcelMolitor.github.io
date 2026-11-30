@@ -61,9 +61,41 @@ jobs:
           print(json.dumps(report,indent=2))
           open('mapping-report.json','w').write(json.dumps(report,indent=2))
           PY
+      - name: Reproduce nonhashed quality filters and check annotation positions
+        run: |
+          python - <<'PY'
+          import csv, json, re, h5py, numpy as np
+          from openpyxl import load_workbook
+          wb=load_workbook('metadata.xlsx',read_only=True,data_only=True)
+          def matches(s):
+              return sum(any(str(v).strip()=='PM052' for v in r) for r in s.iter_rows(values_only=True))
+          assert matches(wb.worksheets[0])==1 and matches(wb.worksheets[2])==0
+          with h5py.File('pilot.h5') as f:
+              m=f['matrix']
+              names=m['features/name'].asstr()[:]
+              assert len(set(names))==len(names), 'Duplicate gene symbols require R-compatible name handling'
+              assert set(m['features/feature_type'].asstr()[:])=={'Gene Expression'}
+              ptr=m['indptr'][:]; idx=m['indices'][:]; val=m['data'][:].astype(np.int64)
+              mt=np.array([s.startswith('MT-') for s in names])
+              exclude=np.array([bool(re.search(r'^MT-|^RP[0-9]|^BC[0-9]|^RPL|^RPS|^MTRNR|-PS',s)) for s in names])
+              totals=[]; mito=[]; filtered=[]
+              for a,b in zip(ptr[:-1],ptr[1:]):
+                  v=val[a:b]; i=idx[a:b]; totals.append(v.sum()); mito.append(v[mt[i]].sum()); filtered.append(v[~exclude[i]].sum())
+              totals=np.array(totals); assert np.all(totals>0)
+              pct=100*np.array(mito)/totals; med=np.median(pct); mad=1.4826*np.median(abs(pct-med)); q1,q3=np.quantile(pct,[.25,.75])
+              cutoff=max(10,min(med+2*mad,q3+1.5*(q3-q1)))
+              keep=(pct<cutoff)&(np.array(filtered)>500)&(np.array(filtered)<10000)
+          with open('annotations.csv',encoding='utf-8-sig',newline='') as f:
+              r=csv.reader(f); next(r); pos=[int(x[0].split('-')[1])-1 for x in r if x and x[0].startswith('PM052-')]
+          assert pos and len(pos)==len(set(pos)) and min(pos)>=0 and max(pos)<len(keep)
+          report={'sample':'PM052','qc_retained':int(keep.sum()),'mitochondrial_cutoff_percent':float(cutoff),'annotated':len(pos),'annotated_passing_qc':int(keep[pos].sum()),'annotated_failing_qc':int((~keep[pos]).sum()),'scope':'Python reproduction of published nonhashed filters; compatibility check, not independent identity proof or biological result'}
+          print(json.dumps(report,indent=2))
+          open('qc-report.json','w').write(json.dumps(report,indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: microglia-pilot-input-check
           path: |
             pilot-report.json
             mapping-report.json
+            qc-report.json
