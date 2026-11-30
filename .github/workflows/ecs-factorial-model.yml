@@ -5,6 +5,7 @@ on:
       - 'research-notes/microglia_factorial_model.py'
       - 'research-notes/microglia_dose_model.py'
       - 'research-notes/microglia_time_model.py'
+      - 'research-notes/microglia_signal_model.py'
       - '.github/workflows/ecs-factorial-model.yml'
   workflow_dispatch:
 permissions:
@@ -21,6 +22,7 @@ jobs:
         shell: bash
       - run: python research-notes/microglia_dose_model.py > dose-scenarios.json
       - run: python research-notes/microglia_time_model.py > time-scenarios.json
+      - run: python research-notes/microglia_signal_model.py > signal-scenarios.json
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-factorial-scenarios
@@ -28,3 +30,4 @@ jobs:
             factorial-scenarios.json
             dose-scenarios.json
             time-scenarios.json
+            signal-scenarios.json
