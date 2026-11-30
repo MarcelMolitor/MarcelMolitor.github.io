@@ -3,10 +3,16 @@ on:
   push:
     paths:
       - 'research-notes/gpr55_proximity.py'
+      - 'research-notes/verify_gpr55_public_data.py'
+      - 'research-notes/gpr55-data/**'
+      - 'research-notes/gpr55-reproduced-results.csv'
       - '.github/workflows/gpr55-proximity-check.yml'
   pull_request:
     paths:
       - 'research-notes/gpr55_proximity.py'
+      - 'research-notes/verify_gpr55_public_data.py'
+      - 'research-notes/gpr55-data/**'
+      - 'research-notes/gpr55-reproduced-results.csv'
       - '.github/workflows/gpr55-proximity-check.yml'
   workflow_dispatch:
 permissions:
@@ -26,3 +32,6 @@ jobs:
           printf 'canonical_position,residue,min_distance_A\n98,GLU,7\n253,ARG,3\n' > /tmp/gpr55-test.csv
           python research-notes/gpr55_proximity.py /tmp/gpr55-test.csv --pdb TEST > /tmp/gpr55-result.csv
           python -c "import csv; r=list(csv.DictReader(open('/tmp/gpr55-result.csv'))); assert len(r)==1 and float(r[0]['D_A'])==-4"
+
+      - name: Reproduce six public structure indices
+        run: python research-notes/verify_gpr55_public_data.py
