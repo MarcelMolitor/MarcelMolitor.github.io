@@ -118,6 +118,26 @@ jobs:
           result={'sample':'PM052','thresholds_UMI':results,'scope':'Exploratory single-sample positional mapping based on published nonhashed code and QC compatibility; independent barcode identity not confirmed. RNA detection only, no interaction or population inference.'}
           print(json.dumps(result,indent=2))
           open('expression-pilot.json','w').write(json.dumps(result,indent=2))
+          # Exploratory marker and sequencing depth diagnostics, not a classifier.
+          marker_panel=['P2RY12','TMEM119','CX3CR1','AIF1','CSF1R','TYROBP','C1QA','C1QB','C1QC','SALL1','ACTB','GAPDH','CNR2','GPR55']
+          markers={}
+          for gene in marker_panel:
+              matches_idx=np.flatnonzero(names==gene)
+              if len(matches_idx)!=1:
+                  markers[gene]={'status':'missing_or_ambiguous','feature_matches':len(matches_idx)}
+                  continue
+              t=int(matches_idx[0])
+              v=[]
+              for p in pos:
+                  a,b=ptr[p:p+2]
+                  v.append(int(val[a:b][idx[a:b]==t].sum()))
+              v=np.array(v)
+              markers[gene]={'feature_id':str(ids[t]),'n':len(pos),'detected_ge1':int((v>=1).sum()),'detected_ge2':int((v>=2).sum()),'total_umi':int(v.sum())}
+          def quantiles(x):
+              return dict(zip(['min','q25','median','q75','max'],np.quantile(x,[0,.25,.5,.75,1]).tolist()))
+          diag={'sample':'PM052','n':len(pos),'raw_umi_per_cell':quantiles(totals[pos]),'filtered_umi_per_cell':quantiles(np.array(filtered)[pos]),'mitochondrial_percent':quantiles(pct[pos]),'markers':markers,'scope':'Exploratory marker detection in author-annotated cells using provisional positional mapping. Marker expression is supportive context, not independent identity proof; no receptor function or donor population inference.'}
+          print(json.dumps(diag,indent=2))
+          open('marker-qc-report.json','w').write(json.dumps(diag,indent=2))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
@@ -128,3 +148,4 @@ jobs:
             mapping-report.json
             qc-report.json
             expression-pilot.json
+            marker-qc-report.json
