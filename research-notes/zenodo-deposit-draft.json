@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "title": "MOLITOR ECS Research: Exploratory Hypothesis Register and Literature Notes",
+    "upload_type": "dataset",
+    "creators": [
+      {
+        "name": "Molitor, Marcel",
+        "orcid": "0009-0001-4573-3131"
+      }
+    ],
+    "description": "<p>Version 1.0 of an AI-assisted exploratory endocannabinoid system hypothesis register, comprising 19 unvalidated research hypotheses and 13 preliminary literature records. This dataset documents proposed research questions and source notes rather than established findings. Bibliographic verification, full-text appraisal and independent scientific validation are incomplete. No clinical recommendations.</p>",
+    "version": "1.0",
+    "keywords": [
+      "endocannabinoid system",
+      "bioinformatics",
+      "hypothesis register",
+      "research provenance"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/tree/main/research-notes",
+        "relation": "isSupplementTo",
+        "scheme": "url"
+      }
+    ]
+  },
+  "deposit_status": "local draft only; not submitted; no DOI reserved",
+  "review_before_deposit": [
+    "Confirm authorship and AI disclosure",
+    "Complete reference checks and correct errors",
+    "Select explicit reuse license after confirming rights; no license selected by assistant",
+    "Create immutable release snapshot and SHA-256 manifest",
+    "Review Zenodo metadata against current deposit interface",
+    "Author approves final publication"
+  ]
+}
