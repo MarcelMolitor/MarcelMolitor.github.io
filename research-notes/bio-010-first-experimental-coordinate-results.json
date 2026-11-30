@@ -1,0 +1,65 @@
+{
+  "analysis": "MOL-ECS-BIO-010",
+  "date": "2026-11-30",
+  "method": "Bio.PDB.MMCIF2Dict; map label_seq_id to UniProt using equal-span _struct_ref_seq segments for P21554/P34972 and author chain; model 1, positive occupancy, exclude H/D, retain blank or A alternate locations; compute minimum Euclidean distance across all anchor heavy-atom pairs with NumPy.",
+  "input": "User downloaded RCSB mmCIF files; all four SHA256 values match supplied manifest, not independently authenticated against RCSB.",
+  "results": [
+    {
+      "pdb": "5U09",
+      "sha256": "fcc98ae50eddde2677f780f5286ec31cf779c28d70d84805089897728e191ef8",
+      "anchors": [
+        200,
+        356
+      ],
+      "atoms": [
+        "CD1",
+        "CD2"
+      ],
+      "distance_A": 3.5982213661752387,
+      "observed_positions": 282
+    },
+    {
+      "pdb": "6KPG",
+      "sha256": "b84c2f4577b8b681934ec09c9c7c3c74f1c0c16b3065cee4262708e0f3cdb30e",
+      "anchors": [
+        200,
+        356
+      ],
+      "atoms": [
+        "O",
+        "CZ2"
+      ],
+      "distance_A": 3.7294271678100963,
+      "observed_positions": 285
+    },
+    {
+      "pdb": "5ZTY",
+      "sha256": "43bac138137d44e7277ece7a9f0eb30aa226d035326450a62db29fe07eef8ce4",
+      "anchors": [
+        117,
+        258
+      ],
+      "atoms": [
+        "O",
+        "CH2"
+      ],
+      "distance_A": 3.6924563639940287,
+      "observed_positions": 287
+    },
+    {
+      "pdb": "6KPF",
+      "sha256": "407c22506f60eba7e5b4d02808360ea2408304ab659716dcd093e8acdce7742d",
+      "anchors": [
+        117,
+        258
+      ],
+      "atoms": [
+        "CD1",
+        "CZ2"
+      ],
+      "distance_A": 3.709648231301724,
+      "observed_positions": 290
+    }
+  ],
+  "limitations": "All anchors PHE/TRP with 11/14 observed heavy atoms and no alternate conformers. Different closest atom pairs, including backbone oxygen; distances are not direct evidence of aromatic interactions. Mapping assumes ungapped equal-length segments; independent residue-level validation pending. Different constructs, methods and ligands; no statistical or causal inference. No full contact network comparison or novelty claim."
+}
