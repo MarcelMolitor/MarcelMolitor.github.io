@@ -1,0 +1,22 @@
+name: BIO-009 GPR55 input acquisition
+on:
+  push:
+    paths:
+      - 'research-notes/bio009_fetch_inputs.py'
+      - '.github/workflows/ecs-bio009-inputs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research-notes/bio009_fetch_inputs.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bio009-raw-inputs
+          path: bio009-inputs/
+          if-no-files-found: error
+          retention-days: 30
