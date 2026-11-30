@@ -1,0 +1,35 @@
+name: ECS receptor domains and motifs
+on:
+  push:
+    paths:
+      - 'research-notes/receptor_domains_bio005.py'
+      - 'research-notes/receptor_motifs_bio006.py'
+      - 'research-notes/receptor_comparison_bio004.py'
+      - '.github/workflows/ecs-receptor-domains-motifs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyses:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - script: receptor_domains_bio005.py
+            output: receptor-domains-bio005.json
+            id: bio005
+          - script: receptor_motifs_bio006.py
+            output: receptor-motifs-bio006.json
+            id: bio006
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run analysis
+        run: python3 research-notes/${{ matrix.script }}
+      - name: Archive results
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.id }}
+          path: ${{ matrix.output }}
+          if-no-files-found: error
