@@ -1,6 +1,6 @@
 // Tetherlume Web v5 – Android im Browser per WebUSB (ADB + scrcpy Live-Video)
 // Created by Marcel Molitor
-const VERSION = "5.5";
+const VERSION = "5.6";
 const SERVER_VERSION = "3.3.3";
 const SERVER_FILE = "scrcpy-server-v3.3.3";
 const LIBS = {
@@ -717,14 +717,35 @@ document.addEventListener("fullscreenchange", () => ($("full").textContent = doc
 ui.quality.onchange = () => { try { localStorage.setItem("tetherlume.quality", ui.quality.value); } catch {} if (mode === "live") $("btn-restart").click(); };
 try { const q = localStorage.getItem("tetherlume.quality"); if (q && [...ui.quality.options].some((o) => o.value === q)) ui.quality.value = q; } catch {}
 
+// Diagnostic snapshot excludes raw server logs, device names, serials and file names.
+function diagnosticRows() {
+  const available = v => v ? "Verfügbar" : "Nicht verfügbar";
+  return [
+    ["Sicherer Browserkontext", available(window.isSecureContext)],
+    ["USB-Schnittstelle", available(navigator.usb)],
+    ["ADB-Bibliotheken", available(manager && L)],
+    ["VideoDecoder", available("VideoDecoder" in window)],
+    ["Videoaufnahme", available(typeof MediaRecorder !== "undefined" && typeof HTMLCanvasElement.prototype.captureStream === "function")],
+    ["ADB-Verbindung", adb && !stopping ? "Verbunden" : "Nicht verbunden"],
+    ["Bildmodus", mode === "live" ? "Live" : mode === "fallback" ? "Einzelbilder" : "Kein Bild"],
+    ["Bildgröße", mode === "live" && canvas?.width && canvas?.height ? canvas.width + " × " + canvas.height : "—"],
+    ["Aufnahme", recording ? "Aktiv / Abschluss" : "Inaktiv"],
+  ];
+}
+function renderDiagnostics() {
+  const list = $("diag-rows");
+  if (!list) return;
+  list.replaceChildren();
+  for (const [label, value] of diagnosticRows()) {
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = label; dd.textContent = value; list.append(dt,dd);
+  }
+}
+$("diag-refresh")?.addEventListener("click", renderDiagnostics);
+$("diag-panel")?.addEventListener("toggle", renderDiagnostics);
 $("diag").onclick = async () => {
-  const report = [
-    "Tetherlume Web v" + VERSION + " · scrcpy " + SERVER_VERSION,
-    "Browser: " + navigator.userAgent,
-    "WebUSB: " + Boolean(navigator.usb) + " · HTTPS: " + isSecureContext + " · WebCodecs: " + ("VideoDecoder" in window),
-    "Modus: " + mode,
-    ...log,
-  ].join("\n");
+  renderDiagnostics();
+  const report = ["Tetherlume Web v" + VERSION + " · scrcpy " + SERVER_VERSION, ...diagnosticRows().map(([k,v])=>k+": "+v)].join("\n");
   try { await navigator.clipboard.writeText(report); $("diag").textContent = "✓ Diagnose kopiert"; setTimeout(() => ($("diag").textContent = "Diagnose kopieren"), 2500); }
   catch { window.prompt("Diagnose kopieren:", report); }
 };
