@@ -1,0 +1,26 @@
+name: GPR55 quality checker
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research-notes/gpr55_quality_check.py'
+      - 'research-notes/test_gpr55_quality_check.py'
+      - '.github/workflows/gpr55-quality-check.yml'
+  pull_request:
+    paths:
+      - 'research-notes/gpr55_quality_check.py'
+      - 'research-notes/test_gpr55_quality_check.py'
+      - '.github/workflows/gpr55-quality-check.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install biopython==1.85
+      - run: python -m unittest -v test_gpr55_quality_check
+        working-directory: research-notes
