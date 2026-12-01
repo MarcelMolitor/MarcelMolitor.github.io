@@ -1,0 +1,4 @@
+# MOL-ECS-001-REPRO-07 — Executable VALID-05 benchmark
+2026-12-01 · AI-assisted computational research.
+
+[Python script](cb2_repro07.py) reads the adjacent [approximate figure CSV](cb2-valid03-fig2-approx.csv), excludes baseline, recreates the three nested models, 40 starts per fit and five blocked time-point folds using the VALID-05 seed and bounds. Run `python research-notes/cb2_repro07.py` from a repository checkout. JSON includes fitted parameters and fold predictions. Regression thresholds are 0.02 percentage points for training RMSE and 0.1 for CV RMSE, provisional numerical tolerances rather than biological uncertainty. Python execution and independent figure extraction not yet verified in this report. Source values remain approximate, not original measurements. No biological validation.
