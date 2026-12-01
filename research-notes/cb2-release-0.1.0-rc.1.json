@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "package": "MOL-ECS-001 core reproducibility subset",
+  "version": "0.1.0-rc.1",
+  "date": "2026-12-01",
+  "status": "partial release candidate inventory",
+  "hash_algorithm": "git blob SHA-1, not raw-file checksum",
+  "entries": [
+    {
+      "path": "research-notes/cb2_repro01.py",
+      "git_blob_sha": "2485076c3db8658661d13fdd4f1e39ba599f555f"
+    },
+    {
+      "path": "research-notes/cb2_repro02.py",
+      "git_blob_sha": "463e43795c7eb837df1c5b274747e8e79f6c33b1"
+    },
+    {
+      "path": "research-notes/cb2_repro04.py",
+      "git_blob_sha": "61d4ac55e20b163f85f567cb6a89c5e568e1c383"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-MODEL-01.md",
+      "git_blob_sha": "d5aa0d59afccea359f800b955ae64ec507548ea6"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-MODEL-15.md",
+      "git_blob_sha": "cd43d3dd106d15c5e34e8cfafcc46c6ec6aba9e5"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-REPRO-04.md",
+      "git_blob_sha": "13654cd927fad7691b2b87ed7c05c33a8a1cd022"
+    },
+    {
+      "path": ".github/workflows/cb2-repro.yml",
+      "git_blob_sha": "d2082196dc00a34960925400057dfa2c68fccdc0"
+    }
+  ],
+  "limitations": [
+    "No license confirmed",
+    "No DOI",
+    "No biological validation",
+    "Hosted CI success unverified",
+    "MODEL-02 through MODEL-14 not independently reproduced",
+    "Full report inventory and archive pending"
+  ]
+}
