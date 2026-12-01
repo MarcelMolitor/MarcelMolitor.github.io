@@ -272,55 +272,77 @@ $("thanks-close").onclick = () => ($("thanks").hidden = true);
 $("thanks-pay").onclick = () => setTimeout(() => ($("thanks").hidden = true), 500);
 
 // ---------- Eingaben ----------
-function point(e) {
-  const r = canvas.getBoundingClientRect();
-  const w = canvas.width, h = canvas.height;
-  // object-fit: contain berücksichtigen
+function point(e, target = canvas) {
+  if (!target) return null;
+  const r = target.getBoundingClientRect();
+  const w = target.width, h = target.height;
+  if (!(w > 0 && h > 0 && r.width > 0 && r.height > 0)) return null;
   const scale = Math.min(r.width / w, r.height / h);
   const ox = (r.width - w * scale) / 2, oy = (r.height - h * scale) / 2;
-  const x = Math.round((e.clientX - r.left - ox) / scale);
-  const y = Math.round((e.clientY - r.top - oy) / scale);
-  return { x: Math.max(0, Math.min(w - 1, x)), y: Math.max(0, Math.min(h - 1, y)), w, h };
-}
-
-function touch(action, e) {
-  if (!client?.controller || !canvas.width) return;
-  const p = point(e);
-  const pointerId = e.pointerType === "mouse" ? L.ScrcpyPointerId.Finger : BigInt(e.pointerId);
-  client.controller.injectTouch({
-    action, pointerId,
-    pointerX: p.x, pointerY: p.y, videoWidth: p.w, videoHeight: p.h,
-    pressure: action === L.AndroidMotionEventAction.Up ? 0 : 1,
-    actionButton: 0, buttons: 0,
-  }).catch(() => {});
+  const rawX = (e.clientX - r.left - ox) / scale;
+  const rawY = (e.clientY - r.top - oy) / scale;
+  if (!Number.isFinite(rawX) || !Number.isFinite(rawY)) return null;
+  return { x: Math.max(0, Math.min(w - 1, Math.round(rawX))), y: Math.max(0, Math.min(h - 1, Math.round(rawY))), w, h, inside: rawX >= 0 && rawY >= 0 && rawX < w && rawY < h };
 }
 
 function bindInput(el) {
   const A = L.AndroidMotionEventAction;
+  const session = client;
+  const active = new Map();
+  const current = () => client === session && canvas === el && mode === "live" && !!session?.controller;
+  function transmit(action, e, p) {
+    if (!current() || !p) return;
+    const pointerId = e.pointerType === "mouse" ? L.ScrcpyPointerId.Finger : BigInt(e.pointerId);
+    session.controller.injectTouch({
+      action, pointerId, pointerX: p.x, pointerY: p.y, videoWidth: p.w, videoHeight: p.h,
+      pressure: action === A.Up || action === (A.Cancel ?? 3) ? 0 : 1,
+      actionButton: 0, buttons: 0,
+    }).catch(() => {});
+  }
+  function finish(e, cancel = false) {
+    const saved = active.get(e.pointerId);
+    if (!saved) return;
+    active.delete(e.pointerId);
+    transmit(cancel ? (A.Cancel ?? 3) : A.Up, saved.event, cancel ? saved.point : point(e, el) || saved.point);
+  }
   el.addEventListener("pointerdown", (e) => {
-    if (e.button === 2) { e.preventDefault(); key(4); return; } // Rechtsklick = Zurück
-    if (e.button === 1) { e.preventDefault(); key(3); return; } // Mittelklick = Home
+    if (!current()) return;
+    if (e.button === 2) { e.preventDefault(); key(4); return; }
+    if (e.button === 1) { e.preventDefault(); key(3); return; }
+    if (e.button !== 0 || active.has(e.pointerId)) return;
+    const p = point(e, el);
+    if (!p?.inside) return;
     el.focus({ preventScroll: true });
-    el.setPointerCapture(e.pointerId);
+    try { el.setPointerCapture(e.pointerId); } catch { return; }
     e.preventDefault();
-    touch(A.Down, e);
+    active.set(e.pointerId, {event:e, point:p});
+    transmit(A.Down, e, p);
   });
-  el.addEventListener("pointermove", (e) => { if (e.buttons || e.pointerType !== "mouse") { if (el.hasPointerCapture(e.pointerId)) touch(A.Move, e); } });
-  el.addEventListener("pointerup", (e) => { if (el.hasPointerCapture(e.pointerId)) touch(A.Up, e); });
-  el.addEventListener("pointercancel", (e) => touch(A.Cancel ?? 3, e));
+  el.addEventListener("pointermove", (e) => {
+    if (!active.has(e.pointerId)) return;
+    const p = point(e, el);
+    if (!p) return;
+    active.set(e.pointerId, {event:e, point:p});
+    transmit(A.Move, e, p);
+  });
+  el.addEventListener("pointerup", (e) => finish(e));
+  el.addEventListener("pointercancel", (e) => finish(e, true));
+  el.addEventListener("lostpointercapture", (e) => finish(e, true));
   el.addEventListener("contextmenu", (e) => e.preventDefault());
   el.addEventListener("wheel", (e) => {
-    if (!client?.controller) return;
+    if (!current()) return;
+    const p = point(e, el);
+    if (!p?.inside) return;
     e.preventDefault();
-    const p = point(e);
+    const factor = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientHeight || 800 : 1;
     const clamp = (v) => Math.max(-1, Math.min(1, v));
-    client.controller.injectScroll({
+    session.controller.injectScroll({
       pointerX: p.x, pointerY: p.y, videoWidth: p.w, videoHeight: p.h,
-      scrollX: clamp(-e.deltaX / 100), scrollY: clamp(-e.deltaY / 100), buttons: 0,
+      scrollX: clamp(-e.deltaX * factor / 100), scrollY: clamp(-e.deltaY * factor / 100), buttons: 0,
     }).catch(() => {});
   }, { passive: false });
-  el.addEventListener("keydown", onKey);
-  el.addEventListener("paste", (e) => { const t = e.clipboardData?.getData("text"); if (t) { e.preventDefault(); sendText(t); } });
+  el.addEventListener("keydown", (e) => { if (current()) onKey(e); });
+  el.addEventListener("paste", (e) => { const t = e.clipboardData?.getData("text"); if (current() && t) { e.preventDefault(); sendText(t); } });
 }
 
 const KEYMAP = {
@@ -329,6 +351,7 @@ const KEYMAP = {
   Home: 122, End: 123, PageUp: 92, PageDown: 93,
 };
 function onKey(e) {
+  if (e.isComposing || e.keyCode === 229) return;
   if (e.ctrlKey && e.key.toLowerCase() === "v") return; // Einfügen über paste-Event
   if (e.ctrlKey || e.metaKey || e.altKey) {
     if (e.ctrlKey && /^[acxzy]$/i.test(e.key)) { e.preventDefault(); keyCombo(e.key.toLowerCase()); }
@@ -403,6 +426,7 @@ async function startFallback(token) {
     if (!down) return; const a = down, b = pt(e); down = undefined;
     shell(Math.hypot(a[0] - b[0], a[1] - b[1]) < 12 ? `input tap ${b[0]} ${b[1]}` : `input swipe ${a[0]} ${a[1]} ${b[0]} ${b[1]} 300`);
   };
+  img.onpointercancel = img.onlostpointercapture = () => { down = undefined; };
   img.onkeydown = onKey;
   while (token === epoch && mode === "fallback") {
     try {
