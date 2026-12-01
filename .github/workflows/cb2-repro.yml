@@ -3,17 +3,37 @@ on:
   push:
     paths:
       - 'research-notes/cb2_repro*.py'
+      - 'research-notes/cb2-valid03-fig2-approx.csv'
       - 'research-notes/MOL-ECS-001-*.md'
       - '.github/workflows/cb2-repro.yml'
   pull_request:
     paths:
       - 'research-notes/cb2_repro*.py'
+      - 'research-notes/cb2-valid03-fig2-approx.csv'
       - 'research-notes/MOL-ECS-001-*.md'
       - '.github/workflows/cb2-repro.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  figure-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Reproduce VALID-05
+        run: |
+          set -o pipefail
+          python research-notes/cb2_repro07.py | tee cb2-figure-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cb2-figure-results
+          path: cb2-figure-results.json
+          if-no-files-found: warn
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
