@@ -1,0 +1,7 @@
+time_h,A_vehicle_pct_basal,A_agonist_pct_basal,B_vehicle_pct_vehicle,B_agonist_pct_vehicle,provenance
+0,100,100,100,100,visual_approximation
+0.5,91,32,100,43,visual_approximation
+1,90,36,100,52,visual_approximation
+2,75,38,100,83,visual_approximation
+4,67,35,100,105,visual_approximation
+6,51,33,100,145,visual_approximation
