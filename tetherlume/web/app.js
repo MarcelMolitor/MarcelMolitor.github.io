@@ -1,6 +1,6 @@
 // Tetherlume Web v5 – Android im Browser per WebUSB (ADB + scrcpy Live-Video)
 // Created by Marcel Molitor
-const VERSION = "5.6";
+const VERSION = "5.7";
 const SERVER_VERSION = "3.3.3";
 const SERVER_FILE = "scrcpy-server-v3.3.3";
 const LIBS = {
@@ -71,11 +71,9 @@ async function loadLibs() {
     setState("Nicht verbunden");
     const isMobile = /Android|Mobile/i.test(navigator.userAgent);
     message(isMobile ? "Am Handy: Zweites Android per OTG-Adapter anstecken und „Android verbinden“ tippen – oder den Link am PC öffnen." : "Bereit. Handy per USB anstecken und auf „Android verbinden“ klicken.");
-    // Bereits freigegebene Geräte anzeigen
-    try {
-      const known = await manager.getDevices();
-      if (known.length) message(`Bereit. Bekanntes Gerät gefunden: ${known[0].name || known[0].serial}. Klick auf „Android verbinden“.`);
-    } catch {}
+    // Known devices are shown locally; connecting always requires explicit user action.
+    refreshUsbDevices();
+
   } catch (e) {
     ui.connect.textContent = "Laden fehlgeschlagen";
     setState("Fehler", "bad");
@@ -83,6 +81,24 @@ async function loadLibs() {
     showHelp("libs");
   }
 }
+
+let usbRefreshGeneration = 0;
+async function refreshUsbDevices() {
+  const panel = $("usb-known");
+  if (!panel) return;
+  const generation = ++usbRefreshGeneration;
+  if (!manager) { panel.textContent = "USB-Geräteerkennung nicht verfügbar."; return; }
+  try {
+    const known = await manager.getDevices();
+    if (generation !== usbRefreshGeneration) return;
+    panel.textContent = known.length ? known.length + " bereits freigegebene USB-Geräte erkannt. Zum Verbinden bitte Android verbinden wählen." : "Keine bereits freigegebenen USB-Geräte erkannt. Neue Geräte über Android verbinden auswählen.";
+  } catch {
+    if (generation === usbRefreshGeneration) panel.textContent = "Geräte konnten nicht abgefragt werden.";
+  }
+}
+$("usb-refresh")?.addEventListener("click", refreshUsbDevices);
+navigator.usb?.addEventListener("connect", refreshUsbDevices);
+navigator.usb?.addEventListener("disconnect", refreshUsbDevices);
 
 // ---------- Verbinden ----------
 async function connect() {
