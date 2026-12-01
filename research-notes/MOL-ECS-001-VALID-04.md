@@ -1,0 +1,12 @@
+# MOL-ECS-001-VALID-04 — Exploratory fit to approximate figure readings
+2026-12-01 · AI-assisted exploratory fit, not peer reviewed.
+Input: [VALID-03](MOL-ECS-001-VALID-03.md), [CSV](cb2-valid03-fig2-approx.csv). These are visually approximated means, not raw measurements. Fit 15 nonbaseline points; exclude panel B vehicle normalization and baseline. Fix reserve total 1.5 as MODEL-23; shared vehicle cohort rates. Define V=v+(1-v)exp(-l*t), A=a+(1-a)exp(-m*t), S_vehicle=V+1.5*v*(1-exp(-l*t)), U=P*(1-exp(-k*max(0,t-d))). Predictions 100*V,100*A,100*(A+U)/S_vehicle. Effective parameters (v,l,a,m,P,k,d), bounds [0,.001,0,.001,0,.001,0] to [1,15,1,30,1.5,20,6]. Unweighted squared percentage-point residuals. Deterministic coordinate search: 40 starts (first MODEL-23, remaining uniform), initial steps .15 times bound widths, sweep coordinates in order negative then positive, accept improvement >1e-10, halve steps on no improvement, stop at max step <1e-6 or 3000 sweeps. LCG seed 20261224, multiplier 1664525, increment 1013904223, modulus 2^32, uniform state/2^32. No guarantee global optimum.
+Initial RMSE 10.85172 pp; fitted RMSE 3.18610 pp. Best parameters: 0.0000000, 0.1145877, 0.3479996, 30.0000000, 0.3730290, 0.7700082, 0.3301596.
+| Time h | A vehicle observed / fit | A agonist observed / fit | B agonist observed / fit |
+|---:|---|---|---|
+| 0.5 | 91 / 94.432 | 32 / 34.800 | 43 / 41.695 |
+| 1 | 90 / 89.173 | 36 / 34.800 | 52 / 55.882 |
+| 2 | 75 / 79.519 | 38 / 34.800 | 83 / 77.706 |
+| 4 | 67 / 63.233 | 35 / 34.800 | 105 / 110.532 |
+| 6 | 51 / 50.282 | 33 / 34.800 | 145 / 142.455 |
+Sensitivity: 12 perturbations of each visual point by independent uniform ±5 percentage points, refit same algorithm with continuing PRNG stream. Parameter ranges across perturbations: 0.00000 to 0.10171; 0.10339 to 0.13590; 0.32578 to 0.36966; 6.88424 to 30.00000; 0.32192 to 0.50891; 0.45978 to 19.99963; 0.00000 to 0.96747. These are illustrative perturbations, not measured error or confidence intervals. Fixed reserve, shared vehicle rates, delayed delivery and conserved pools are assumptions, not established biology. Rates hitting bounds or near-zero delay indicate limitations. Monotonic labelled model cannot reproduce nonmonotonic means. No SEM, replicate covariance, held-out data or state-by-duration experiment. No biological validation. JavaScript calculation executed; standalone reproduction pending.
