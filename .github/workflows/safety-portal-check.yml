@@ -22,3 +22,17 @@ jobs:
           node-version: '22'
       - run: node police-radar/check-portal.cjs
       - run: node police-radar/check-tools.cjs
+  browser-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: police-radar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/portal.spec.mjs --workers=1
