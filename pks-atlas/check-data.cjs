@@ -1,0 +1,32 @@
+// Run: node pks-atlas/check-data.cjs
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const context=vm.createContext({});
+for(const file of ["data.js","zeitreihe.js","geschlecht.js","nationalities.js","laenderjahre.js"]) vm.runInContext(fs.readFileSync(path.join(__dirname,file),'utf8'),context,{filename:file});
+function validate(dataset,jahresdaten,sexCounts,nationalities,countryYears){
+const errors=[];let checks=0;const check=(ok,msg)=>{checks++;if(!ok)errors.push(msg)};
+const valid=n=>Number.isSafeInteger(n)&&n>=0;
+check(new Set(dataset.rows.map(r=>r[0])).size===dataset.rows.length,'Duplicate offense key');
+check(new Set(nationalities.names).size===nationalities.names.length,'Duplicate nationality');
+check(new Set(countryYears.names).size===countryYears.names.length,'Duplicate yearly nationality');
+for(const [key,name,total,foreign] of dataset.rows){
+check(valid(total)&&valid(foreign)&&foreign<=total,key+' invalid total');
+const annual=jahresdaten[key]||{},sex=sexCounts[key]||{};
+for(let y=2020;y<=2025;y++){
+const a=annual[y],b=sex[y],c=countryYears.rows[key]?.[y-2020];
+check(Array.isArray(a)&&a.length===4&&a.every(valid),key+' '+y+' invalid yearly row');
+check(Array.isArray(b)&&b.length===4&&b.every(valid),key+' '+y+' invalid sex row');
+if(a&&b){check(b[0]+b[1]===a[0],key+' '+y+' German sex sum');check(b[2]+b[3]===a[1],key+' '+y+' non-German sex sum');}
+check(Array.isArray(c)&&c.length===countryYears.names.length&&c.every(n=>n===null||valid(n)),key+' '+y+' invalid nationality row');
+}
+check(annual[2025]?.[0]+annual[2025]?.[1]===total,key+' 2025 total mismatch');
+check(annual[2025]?.[1]===foreign,key+' 2025 foreign mismatch');
+const n=nationalities.rows[key];check(Array.isArray(n)&&n.length===nationalities.names.length&&n.every(valid),key+' invalid nationality snapshot');
+if(n){const c=countryYears.rows[key]?.[5];for(let i=0;i<n.length;i++){const j=countryYears.names.indexOf(nationalities.names[i]);check(j>=0&&c?.[j]===n[i],key+' snapshot mismatch '+nationalities.names[i]);}}
+}
+return {checks,errors};
+}
+const result=validate(...vm.runInContext('[dataset,jahresdaten,sexCounts,nationalities,countryYears]',context));
+console.log(JSON.stringify(result,null,2));
+if(result.errors.length) process.exitCode=1;
