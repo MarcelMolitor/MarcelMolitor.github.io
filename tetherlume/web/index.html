@@ -263,6 +263,7 @@ footer{margin-bottom:10px}
     <h2>Alternative: USB verbinden</h2>
     <p class="muted">Läuft in Chrome und Edge am PC/Mac, auch am Android-Handy mit OTG-Adapter.</p>
     <button class="primary big" id="connect" disabled>Wird geladen …</button>
+    <p id="usb-known" class="muted" role="status">USB-Geräteerkennung wird vorbereitet.</p><button id="usb-refresh" type="button">USB-Geräte aktualisieren</button>
     <button id="disconnect" class="big" style="margin-top:8px;padding:10px" disabled>Trennen</button>
     <p id="direct-note" role="status" aria-live="polite">Bibliotheken werden geladen …</p>
     <noscript><p>JavaScript ist erforderlich.</p></noscript>
@@ -451,6 +452,6 @@ document.getElementById("share-btn").onclick = async () => {
   if (location.hash === "#demo") start();
 })();
 </script>
-<script type="module" src="app.js?v=5.6"></script>
+<script type="module" src="app.js?v=5.7"></script>
 <script>(()=>{const form=document.getElementById("wifi-form"),input=document.getElementById("wifi-url"),status=document.getElementById("wifi-status");form.addEventListener("submit",e=>{e.preventDefault();try{const u=new URL(input.value.trim());const p=u.hostname.split(".").map(Number);const privateIp=p.length===4&&p.every(n=>Number.isInteger(n)&&n>=0&&n<=255)&&(p[0]===10||(p[0]===192&&p[1]===168)||(p[0]===172&&p[1]>=16&&p[1]<=31));if(u.protocol!=="http:"||!privateIp||u.port!=="8080"||u.username||u.password||u.pathname!=="/"||u.hash||u.searchParams.getAll("k").length!==1||!u.searchParams.get("k")||[...u.searchParams.keys()].some(key=>key!=="k"))throw Error("Bitte den vollständigen lokalen Tetherlume-Link aus der Android-App einfügen.");const link=document.createElement("a");link.href=u.href;link.target="_blank";link.rel="noopener noreferrer";link.referrerPolicy="no-referrer";link.textContent="Lokalen Bildschirm erneut öffnen";status.textContent="Lokaler Bildschirm wurde in einem neuen Tab angefordert. Falls keine Verbindung entsteht, prüfe WLAN, laufende Freigabe und Gastnetz-Isolation.";status.append(document.createElement("br"),link);link.click();input.value="";}catch(err){status.textContent=err.message;}});})();</script><aside id="molitor-related-tools" aria-label="Weitere kostenlose Browser-Tools" style="box-sizing:border-box;max-width:960px;margin:24px auto;padding:20px;border:1px solid #7184a044;border-radius:16px;font:inherit"><h2 style="font-size:1.15rem;margin:0 0 12px">Weitere kostenlose Browser-Tools</h2><ul style="padding-left:22px;margin:0"><li><a style="color:inherit;text-decoration:underline" href="/fotolimit/browser.html">Bilder unter 1 MB verkleinern</a></li><li><a style="color:inherit;text-decoration:underline" href="/epub-leser/">EPUB-Dateien online lesen</a></li><li><a style="color:inherit;text-decoration:underline" href="/digitalcare/?lang=de">Dateien und Backups lokal prüfen</a></li></ul><p><a style="color:inherit" href="/downloads/">Alle MOLITOR-Programme</a></p></aside></body>
 </html>
