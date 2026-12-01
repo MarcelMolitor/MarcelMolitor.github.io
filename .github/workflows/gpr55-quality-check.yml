@@ -5,11 +5,19 @@ on:
     paths:
       - 'research-notes/gpr55_quality_check.py'
       - 'research-notes/test_gpr55_quality_check.py'
+      - 'research-notes/validate_gpr55_quality_register.py'
+      - 'research-notes/gpr55-quality-register.json'
+      - 'research-notes/gpr55-*-audit.md'
+      - 'research-notes/gpr55-external-coordinate-results.md'
       - '.github/workflows/gpr55-quality-check.yml'
   pull_request:
     paths:
       - 'research-notes/gpr55_quality_check.py'
       - 'research-notes/test_gpr55_quality_check.py'
+      - 'research-notes/validate_gpr55_quality_register.py'
+      - 'research-notes/gpr55-quality-register.json'
+      - 'research-notes/gpr55-*-audit.md'
+      - 'research-notes/gpr55-external-coordinate-results.md'
       - '.github/workflows/gpr55-quality-check.yml'
 permissions:
   contents: read
@@ -24,3 +32,5 @@ jobs:
       - run: python -m pip install biopython==1.85
       - run: python -m unittest -v test_gpr55_quality_check
         working-directory: research-notes
+
+      - run: python research-notes/validate_gpr55_quality_register.py
