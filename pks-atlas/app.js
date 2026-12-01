@@ -93,9 +93,7 @@ function installOffenseExport() {
   button.id = 'offense-csv';
   el('reset-offense-search').after(' ', button);
   button.addEventListener('click', () => {
-    const term = el('query').value.trim().toLocaleLowerCase('de');
-    const matches = categories.filter(([key, name]) =>
-      (key + ' ' + name).toLocaleLowerCase('de').includes(term));
+    const matches = filteredOffenses();
     const denominator = country === null ? dataset.rows[0][2] : countryYears.rows['------'][5][country];
     const rows = [['Berichtsjahr','PKS-Schlüssel','Delikt','Auswahl Staatsangehörigkeit',
       'Tatverdächtige der Auswahl beim Delikt','Tatverdächtige der Auswahl über alle Straftaten',
@@ -104,7 +102,7 @@ function installOffenseExport() {
       const count = country === null ? total : countryYears.rows[key][5][country];
       rows.push([2025,key,name,country === null ? 'Alle' : countryYears.names[country],
         count ?? '',denominator ?? '',count === null || !(denominator > 0) ? '' :
-          (100 * count / denominator).toFixed(4).replace('.',','),total,dataset.source]);
+          (100 * count / denominator).toFixed(4).replace('.',','),total,country === null ? dataset.source : el('nat-source').href]);
     }
     const csv = rows.map(row => row.map(value => '"' + String(value).replaceAll('"','""') + '"').join(';')).join('\r\n');
     const url = URL.createObjectURL(new Blob(['\uFEFF',csv,'\r\n'],{type:'text/csv;charset=utf-8'}));
@@ -119,11 +117,10 @@ function installOffenseExport() {
 }
 installOffenseExport();
 
-function render() {
+function filteredOffenses() {
   const term = el('query').value.trim().toLocaleLowerCase('de');
   const matches = categories.filter(([key, name]) => (key + ' ' + name).toLocaleLowerCase('de').includes(term));
   const sort = el('order').value;
-  const groupTotal = country === null ? dataset.rows[0][2] : countryYears.rows['------'][5][country];
   matches.sort((a,b) => {
     if (sort === 'alpha') return a[1].localeCompare(b[1], 'de');
     if (country !== null) {
@@ -136,6 +133,11 @@ function render() {
     if (sort === 'share') return b[3]/b[2] - a[3]/a[2];
     return b[2] - a[2];
   });
+  return matches;
+}
+function render() {
+  const matches = filteredOffenses();
+  const groupTotal = country === null ? dataset.rows[0][2] : countryYears.rows['------'][5][country];
   el('rows').replaceChildren();
   for (const [key, name, total, foreign] of matches.slice(0, limit)) {
     const german = total - foreign;
