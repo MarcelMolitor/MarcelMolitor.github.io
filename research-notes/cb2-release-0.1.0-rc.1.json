@@ -1,11 +1,19 @@
 {
   "schema_version": 1,
-  "package": "MOL-ECS-001 core reproducibility subset",
+  "package": "MOL-ECS-001 research candidate",
   "version": "0.1.0-rc.1",
   "date": "2026-12-01",
-  "status": "partial release candidate inventory",
+  "status": "inventoried source candidate; archive pending",
   "hash_algorithm": "git blob SHA-1, not raw-file checksum",
   "entries": [
+    {
+      "path": ".github/workflows/cb2-repro.yml",
+      "git_blob_sha": "d2082196dc00a34960925400057dfa2c68fccdc0"
+    },
+    {
+      "path": "research-notes/cb2_model04.py",
+      "git_blob_sha": "b9813ebcd85a4d25d993ea8fa2e63e3ed4ed7696"
+    },
     {
       "path": "research-notes/cb2_repro01.py",
       "git_blob_sha": "2485076c3db8658661d13fdd4f1e39ba599f555f"
@@ -23,16 +31,80 @@
       "git_blob_sha": "d5aa0d59afccea359f800b955ae64ec507548ea6"
     },
     {
+      "path": "research-notes/MOL-ECS-001-MODEL-02.md",
+      "git_blob_sha": "af0af9f4df545a1029e3f70952643581621ca2c3"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-MODEL-03.md",
+      "git_blob_sha": "f611e34826202d8906774e948b17280d36838303"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-MODEL-04.md",
+      "git_blob_sha": "368e287ec0879026e10bb019d8e5c1b96c521ecd"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-MODEL-05.md",
+      "git_blob_sha": "b4a32ffb46a9510f0c7c39aee46c8b05f44db4e1"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-MODEL-06.md",
+      "git_blob_sha": "43c3455cdd60954e4f66df8819575bd4e395f607"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-MODEL-07.md",
+      "git_blob_sha": "dc79951e84047cc168075c57ddfb750061dbe5ca"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-MODEL-08.md",
+      "git_blob_sha": "bb7470b23490a42b29bb8924cb2eb06deaf77f2c"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-MODEL-09.md",
+      "git_blob_sha": "3b1f54ff3f338adddd8239095452185db9601f50"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-MODEL-10.md",
+      "git_blob_sha": "6d2af2817d59d88b1d210d2cdc1fbd6ca44044e4"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-MODEL-11.md",
+      "git_blob_sha": "fd53818bd7aa698de9b8699e0c9561be3493bcd8"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-MODEL-12.md",
+      "git_blob_sha": "954a1fd3647be1365d9bf0e3318867d1b4fa3646"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-MODEL-13.md",
+      "git_blob_sha": "02c438622ec19573e2a3e405ec243c6668b3de39"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-MODEL-14.md",
+      "git_blob_sha": "982ed48944d324fac82827743768f2f6ad144fe2"
+    },
+    {
       "path": "research-notes/MOL-ECS-001-MODEL-15.md",
       "git_blob_sha": "cd43d3dd106d15c5e34e8cfafcc46c6ec6aba9e5"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-REPRO-01.md",
+      "git_blob_sha": "2356eeceac20ee1b96ae02baedf63e9a0de63cab"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-REPRO-02.md",
+      "git_blob_sha": "67c5bf7bd33bbd5e610889e173dd6f9fc3f5ffd0"
+    },
+    {
+      "path": "research-notes/MOL-ECS-001-REPRO-03.md",
+      "git_blob_sha": "98c15ac6f8992c718ca190c8bccafd18db4efcce"
     },
     {
       "path": "research-notes/MOL-ECS-001-REPRO-04.md",
       "git_blob_sha": "13654cd927fad7691b2b87ed7c05c33a8a1cd022"
     },
     {
-      "path": ".github/workflows/cb2-repro.yml",
-      "git_blob_sha": "d2082196dc00a34960925400057dfa2c68fccdc0"
+      "path": "research-notes/MOL-ECS-001-REVIEW-01.md",
+      "git_blob_sha": "29d01c522e8699a3dcf606214e467b682ad4536f"
     }
   ],
   "limitations": [
@@ -41,6 +113,6 @@
     "No biological validation",
     "Hosted CI success unverified",
     "MODEL-02 through MODEL-14 not independently reproduced",
-    "Full report inventory and archive pending"
+    "Archive, raw SHA-256 checksums, citation metadata and generated JSON output pending"
   ]
 }
