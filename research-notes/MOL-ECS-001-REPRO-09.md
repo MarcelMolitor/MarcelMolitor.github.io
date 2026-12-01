@@ -1,0 +1,4 @@
+# MOL-ECS-001-REPRO-09 — Pathway model verification
+2026-12-01 · AI-assisted computational verification, not peer reviewed.
+
+[Python module](cb2_repro09.py), standard library only. Local execution of the corresponding module passed eight tests in 0.589 s. Selected MODEL-25–27 endpoint values reproduced, equal effective weights invariant, 180 RK4 comparisons (step <=0.001 h) maximum absolute error 8.614331470369052e-11. MODEL-28 enumerates 126 schedules, four decay scenarios, using Cauchy–Binet squared minors for the information determinant. Best schedule 2,3,4,6 h; early constrained .25,3,4,6 h; worst relative efficiency .8365876906741374. Run `python research-notes/cb2_repro09.py`. These are selected regression tests and conditional synthetic model checks, not exhaustive table replication or biological validation. RK4 independently integrates response but uses analytic surface stock. No new experimental data. Hosted CI status unverified.
