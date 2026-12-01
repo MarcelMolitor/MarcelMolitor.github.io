@@ -1,0 +1,7 @@
+# DATA-19-M2 — Count-matrix header and cohort eligibility audit
+
+2026-12-01. Actual local inspection of MacroMap_raw_expression.txt.gz, archive https://doi.org/10.5281/zenodo.11563707. No expression effects estimated in this step.
+
+The first six fields are gene annotations; the remaining 4,698 columns have unique sample labels. 4,300 labels match `(.+)_([^_]+)_(6|24)_([^_]+)`; the remaining 398 match precursor D0/D2 labels (194 D0, 204 D2). There are 209 distinct inferred prefix/suffix keys, one suffix per prefix, and no duplicate parsed key/condition/time combinations among the 6/24 h columns. These are sample-name-derived keys, not verified donor identifiers.
+
+Requiring exactly one library per condition/time at 6 and 24 hours for R848, sLPS, Ctrl, P3C and PIC gives 138 eligible keys, reproducing the previous selection count. Requiring only R848, sLPS and Ctrl at both times gives 164 keys (26 additional, +18.84%). Among all 209 keys, the number missing from the six required combinations is distributed as follows: 0 missing: 164; 1: 32; 2: 8; 3: 3; 5: 1; 6: 1. No key has four missing combinations. The expanded cohort is a same-dataset post-selection sensitivity analysis, not independent replication. Compare the original 138-key cohort and expanded 164-key cohort using the fixed DATA-18 CPM, alpha=0.1, background-adjusted specification. Report both estimates regardless of direction and note the change in cohort-dependent background and normalization. Official donor and batch metadata remain unverified. No new biological finding claimed.
