@@ -1,0 +1,4 @@
+# MOL-ECS-001-REPRO-10 — cAMP recovery benchmark software
+2026-12-01 · AI-assisted computational research.
+
+[Python module](cb2_repro10.py) consolidates MODEL-29–33 equations and benchmarks using the standard library. Run `python research-notes/cb2_repro10.py` for eight tests; use `--benchmark 32` or `--benchmark 33` for full JSON output. Local equivalent source passed all eight tests, including selected numerical regressions, 54 templates at both anchors, GLS check and reduced Monte Carlo smoke tests. Full benchmark outputs (81,000 + 90,000 vectors) have not yet been compared against the published JavaScript tables. MODEL-32 output uses half-credit ties in family hit counts rather than reporting ties separately. No independent biological validation, new empirical data or confirmed hosted CI execution.
