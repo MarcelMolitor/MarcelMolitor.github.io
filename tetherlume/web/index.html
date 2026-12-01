@@ -318,7 +318,7 @@ footer{margin-bottom:10px}
         <li>Hier <b>„Android verbinden“</b> klicken, Handy auswählen und am Handy <b>„Zulassen“</b> tippen.</li>
       </ol>
     </details>
-    <p style="margin-top:14px"><button id="diag" class="big" style="padding:8px;font-size:14px">Diagnose kopieren</button></p>
+    <details id="diag-panel"><summary>Verbindungsdiagnose</summary><p class="muted">Lokale Momentaufnahme. Der kopierte Bericht enthält keine Gerätekennungen, Dateinamen oder Rohprotokolle. Verfügbarkeit ist kein Nachweis einer funktionierenden Verbindung.</p><dl id="diag-rows" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow-wrap:anywhere"></dl><button id="diag-refresh" type="button">Status aktualisieren</button><button id="diag" type="button">Diagnose kopieren</button></details>
   </aside>
 </div>
 
@@ -451,6 +451,6 @@ document.getElementById("share-btn").onclick = async () => {
   if (location.hash === "#demo") start();
 })();
 </script>
-<script type="module" src="app.js?v=5.5"></script>
+<script type="module" src="app.js?v=5.6"></script>
 <script>(()=>{const form=document.getElementById("wifi-form"),input=document.getElementById("wifi-url"),status=document.getElementById("wifi-status");form.addEventListener("submit",e=>{e.preventDefault();try{const u=new URL(input.value.trim());const p=u.hostname.split(".").map(Number);const privateIp=p.length===4&&p.every(n=>Number.isInteger(n)&&n>=0&&n<=255)&&(p[0]===10||(p[0]===192&&p[1]===168)||(p[0]===172&&p[1]>=16&&p[1]<=31));if(u.protocol!=="http:"||!privateIp||u.port!=="8080"||u.username||u.password||u.pathname!=="/"||u.hash||u.searchParams.getAll("k").length!==1||!u.searchParams.get("k")||[...u.searchParams.keys()].some(key=>key!=="k"))throw Error("Bitte den vollständigen lokalen Tetherlume-Link aus der Android-App einfügen.");const link=document.createElement("a");link.href=u.href;link.target="_blank";link.rel="noopener noreferrer";link.referrerPolicy="no-referrer";link.textContent="Lokalen Bildschirm erneut öffnen";status.textContent="Lokaler Bildschirm wurde in einem neuen Tab angefordert. Falls keine Verbindung entsteht, prüfe WLAN, laufende Freigabe und Gastnetz-Isolation.";status.append(document.createElement("br"),link);link.click();input.value="";}catch(err){status.textContent=err.message;}});})();</script><aside id="molitor-related-tools" aria-label="Weitere kostenlose Browser-Tools" style="box-sizing:border-box;max-width:960px;margin:24px auto;padding:20px;border:1px solid #7184a044;border-radius:16px;font:inherit"><h2 style="font-size:1.15rem;margin:0 0 12px">Weitere kostenlose Browser-Tools</h2><ul style="padding-left:22px;margin:0"><li><a style="color:inherit;text-decoration:underline" href="/fotolimit/browser.html">Bilder unter 1 MB verkleinern</a></li><li><a style="color:inherit;text-decoration:underline" href="/epub-leser/">EPUB-Dateien online lesen</a></li><li><a style="color:inherit;text-decoration:underline" href="/digitalcare/?lang=de">Dateien und Backups lokal prüfen</a></li></ul><p><a style="color:inherit" href="/downloads/">Alle MOLITOR-Programme</a></p></aside></body>
 </html>
