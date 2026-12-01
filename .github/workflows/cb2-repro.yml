@@ -28,6 +28,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Verify core ODE solver
         run: python research-notes/cb2_repro01.py
+      - name: Verify model invariants
+        run: python research-notes/cb2_repro04.py
       - name: Reproduce MODEL-15
         run: |
           set -o pipefail
