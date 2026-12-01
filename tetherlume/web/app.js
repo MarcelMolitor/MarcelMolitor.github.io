@@ -25,6 +25,7 @@ let L;                       // geladene Bibliotheken
 let manager, device, adb, client, decoder, canvas;
 let mode = "none";           // "live" | "fallback" | "none"
 let epoch = 0;
+let stopping = null;
 const log = [];
 
 function message(text, kind = "info") {
@@ -83,6 +84,7 @@ async function loadLibs() {
 
 // ---------- Verbinden ----------
 async function connect() {
+  if (stopping || adb) return;
   ui.connect.disabled = true;
   showHelp(null);
   const token = ++epoch;
@@ -107,7 +109,7 @@ async function connect() {
       connection,
       credentialStore: new L.CredentialStore("Tetherlume"),
     });
-    if (token !== epoch) return;
+    if (token !== epoch) { try { await transport.close(); } catch {} return; }
     adb = new L.Adb(transport);
     enable(true);
     setState("Verbunden", "ok");
@@ -118,6 +120,7 @@ async function connect() {
   } catch (e) {
     console.error(e);
     const msg = String(e?.message || e);
+    if (token !== epoch) return;
     await stop(true);
     if (/claim|in use|busy|Unable to claim|Access denied/i.test(msg) || e?.name === "NetworkError" || e?.name === "SecurityError") {
       message("USB ist belegt oder gesperrt: " + msg, "bad");
@@ -133,13 +136,15 @@ async function connect() {
 }
 
 async function loadDeviceInfo() {
+  const session = adb;
   try {
-    const run = (c) => adb.subprocess.noneProtocol.spawnWaitText(c).then((t) => t.trim());
+    const run = (c) => session.subprocess.noneProtocol.spawnWaitText(c).then((t) => t.trim());
     const [brand, model, release, sdk, battery] = await Promise.all([
-      adb.getProp("ro.product.manufacturer"), adb.getProp("ro.product.model"),
-      adb.getProp("ro.build.version.release"), adb.getProp("ro.build.version.sdk"),
+      session.getProp("ro.product.manufacturer"), session.getProp("ro.product.model"),
+      session.getProp("ro.build.version.release"), session.getProp("ro.build.version.sdk"),
       run("dumpsys battery | grep level").catch(() => ""),
     ]);
+    if (adb !== session) return;
     const lvl = (battery.match(/\d+/) || [""])[0];
     ui.info.innerHTML = "";
     const rows = [["Gerät", `${brand} ${model}`], ["Android", `${release} (API ${sdk})`]];
@@ -171,6 +176,7 @@ async function startLive(token) {
     if (!response.ok) throw new Error("Server-Datei: HTTP " + response.status);
     const buf = new Uint8Array(await response.arrayBuffer());
     if (buf.length < 50000) throw new Error("Server-Datei fehlt");
+    if (token !== epoch || !adb) return;
     await L.AdbScrcpyClient.pushServer(adb, new ReadableStream({ start(c) { c.enqueue(buf); c.close(); } }));
     if (token !== epoch) return;
 
@@ -183,12 +189,14 @@ async function startLive(token) {
       ...qualityOptions(),
     });
     message("Live-Bild wird gestartet …");
-    client = await L.AdbScrcpyClient.start(adb, L.DefaultServerPath, options);
-    if (token !== epoch) { client.close(); return; }
+    const started = await L.AdbScrcpyClient.start(adb, L.DefaultServerPath, options);
+    if (token !== epoch) { try { await started.close(); } catch {} return; }
+    client = started;
     // Server-Ausgabe ins Diagnose-Log
     client.output.pipeTo(new WritableStream({ write(line) { log.push("[server] " + line); if (log.length > 60) log.shift(); } })).catch(() => {});
 
-    const video = await client.videoStream;
+    const video = await started.videoStream;
+    if (token !== epoch) return;
     if (!video) throw new Error("Kein Videostream");
     const Renderer = L.WebGLVideoFrameRenderer?.isSupported ? L.WebGLVideoFrameRenderer : L.BitmapVideoFrameRenderer;
     const renderer = new Renderer();
@@ -210,6 +218,7 @@ async function startLive(token) {
       }
     }, 15000);
     decoder.sizeChanged(({ width, height }) => {
+      if (token !== epoch) return;
       ui.stage.classList.toggle("landscape", width > height);
       if (first) { first = false; clearTimeout(watchdog); setState("Live verbunden", "ok"); message(`Live! ${video.metadata.deviceName || "Android"} · ${width} × ${height}. Klicke ins Bild zum Steuern, tippe zum Schreiben.`, "ok"); }
     });
@@ -228,9 +237,10 @@ async function startLive(token) {
   } catch (e) {
     console.error(e);
     const out = e?.output ? " | " + e.output.slice(-3).join(" / ") : "";
+    if (token !== epoch) return;
     log.push("Live-Fehler: " + e.message + out);
-    try { await client?.close(); } catch {}
-    client = undefined;
+    const failed = client; client = undefined;
+    try { await failed?.close(); } catch {}
     if (token !== epoch) return;
     message("Live-Video nicht möglich (" + e.message + "). Wechsle in den Bild-Modus …", "warn");
     await startFallback(token);
@@ -413,7 +423,15 @@ async function startFallback(token) {
 
 // ---------- Trennen ----------
 async function stop(silent) {
+  if (stopping) return stopping;
+  stopping = stopSession(silent);
+  try { await stopping; } finally { stopping = null; enable(false); }
+}
+async function stopSession(silent) {
   epoch++;
+  controls.forEach(b => b.disabled = true);
+  ui.connect.disabled = true;
+  ui.disconnect.disabled = true;
   mode = "none";
   try { decoder?.dispose(); } catch {}
   decoder = undefined;
@@ -422,6 +440,9 @@ async function stop(silent) {
   try { await adb?.close(); } catch {}
   adb = undefined;
   device = undefined;
+  canvas = undefined;
+  screenOff = false;
+  $("btn-screen").textContent = "◐ Display aus";
   ui.screen.replaceChildren();
   ui.screen.hidden = true;
   ui.fallbackImg.hidden = true;
@@ -431,7 +452,6 @@ async function stop(silent) {
   ui.fps.textContent = "";
   ui.stage.classList.remove("landscape");
   setState("Nicht verbunden");
-  enable(false);
   if (!silent) message("Getrennt.");
 }
 
