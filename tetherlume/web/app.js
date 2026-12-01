@@ -38,6 +38,7 @@ function message(text, kind = "info") {
 function setState(text, kind) { ui.state.textContent = text; ui.state.dataset.kind = kind || ""; }
 function enable(on) {
   controls.forEach((b) => (b.disabled = !on));
+  if (restartPending) { $("btn-restart").disabled = true; $("btn-screen").disabled = true; }
   ui.disconnect.disabled = !on;
   ui.connect.disabled = on || !L;
 }
@@ -495,21 +496,44 @@ document.querySelectorAll("[data-key]").forEach((b) => (b.onclick = () => key(Nu
 $("btn-notify").onclick = () => mode === "live" ? client?.controller?.expandNotificationPanel() : shell("cmd statusbar expand-notifications");
 $("btn-rotate").onclick = () => mode === "live" ? client?.controller?.rotateDevice() : null;
 let screenOff = false;
+let restartPending = false;
 $("btn-screen").onclick = async () => {
-  if (mode !== "live") return;
-  screenOff = !screenOff;
-  await client.controller.setScreenPowerMode(screenOff ? 0 : 2).catch(() => {});
-  $("btn-screen").textContent = screenOff ? "☀ Display an" : "◐ Display aus";
-  message(screenOff ? "Handy-Display ist aus, Steuerung läuft weiter (spart Akku)." : "Handy-Display ist wieder an.");
+  const active = client;
+  if (mode !== "live" || !active?.controller || restartPending || stopping) return;
+  const token = epoch, next = !screenOff, button = $("btn-screen");
+  button.disabled = true;
+  try {
+    await active.controller.setScreenPowerMode(next ? 0 : 2);
+    if (token !== epoch || active !== client) return;
+    screenOff = next;
+    button.textContent = screenOff ? "☀ Display an" : "◐ Display aus";
+    message(screenOff ? "Display-Ausschaltbefehl gesendet." : "Display-Einschaltbefehl gesendet.", "ok");
+  } catch (e) {
+    if (token === epoch && active === client) message("Displaysteuerung fehlgeschlagen: " + e.message, "warn");
+  } finally {
+    if (token === epoch && active === client && !stopping) button.disabled = false;
+  }
 };
 $("btn-restart").onclick = async () => {
-  if (!adb) return;
-  const token = ++epoch;
-  try { decoder?.dispose(); } catch {}
-  try { await client?.close(); } catch {}
-  client = decoder = undefined;
+  if (!adb || restartPending || stopping) return;
+  restartPending = true;
+  const token = ++epoch, previous = client, previousDecoder = decoder;
+  $("btn-restart").disabled = true;
+  $("btn-screen").disabled = true;
   mode = "none";
-  await startLive(token);
+  client = decoder = canvas = undefined;
+  try {
+    try { previousDecoder?.dispose(); } catch {}
+    try { await previous?.close(); } catch {}
+    if (token !== epoch || !adb || stopping) return;
+    await startLive(token);
+  } finally {
+    restartPending = false;
+    if (adb && !stopping) {
+      $("btn-restart").disabled = false;
+      $("btn-screen").disabled = mode !== "live";
+    }
+  }
 };
 $("btn-shot").onclick = async () => {
   try {
