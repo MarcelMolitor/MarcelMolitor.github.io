@@ -152,3 +152,41 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:63.99rem){header .nav{display:flex;flex-direction:row;align-items:center;justify-content:space-between}.view-menu nav{max-width:min(300px,85vw)}}
 @media(max-width:600px){.wrap{width:calc(100% - 28px)}.hero .grid{gap:22px}.hero-links a{flex:1 1 180px;justify-content:center;text-align:center}.summary{padding:18px}.summary strong{font-size:clamp(2rem,9vw,3rem)}.controls{display:grid;grid-template-columns:minmax(0,1fr)}.controls label{width:100%;min-width:0}.controls :is(select,input:not([type=checkbox])){width:100%;min-width:0;font-size:16px}.nat table,.pop-grid table,#bundeslaender table{font-size:.85rem;table-layout:fixed}.nat th,.nat td,.pop-grid th,.pop-grid td,#bundeslaender th,#bundeslaender td{padding:8px 4px;overflow-wrap:anywhere}#opfer td{white-space:normal}.notes{gap:12px}.line{flex-wrap:wrap}.share-action button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* PKS chart polish 2026-12 */
+.year-figure{min-width:0;padding:clamp(12px,2.4vw,24px)}
+.year-figure figcaption{font-size:1.15rem;line-height:1.4;color:#142c46;margin-bottom:12px}
+#chart-legend{gap:8px 18px;margin:0 0 12px;font-size:.88rem;color:#344b63;overflow-wrap:anywhere}
+.chart-series:before{border-color:#1767bd;border-width:3px}
+.chart-series.series-1:before{border-color:#a66b2b}
+.curve.series-0{stroke:#1767bd}
+.curve.series-1{stroke:#a66b2b}
+.curve{stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.dot.series-0{fill:#1767bd}
+.dot.series-1{fill:#a66b2b}
+.dot{stroke:white;stroke-width:1.2}
+.chart-grid{stroke:#d5e0ed}
+.chart-break{stroke:#64748b}
+.year-figure svg text{fill:#344b63;font-size:12px}
+.year-hit[aria-pressed=true]{fill:#1767bd12;stroke:#1767bd;stroke-width:1;stroke-dasharray:3 3}
+.year-hit:focus-visible{stroke:#075db5;stroke-width:2}
+#year-detail{background:#edf4fc;border:1px solid #d5e0ed;border-radius:10px;padding:12px 14px;margin-top:8px;font-size:.9rem;line-height:1.65;color:#172b43;overflow-wrap:anywhere}
+#year-detail span{margin-top:5px}
+#chart-events:not(:empty){border-left:3px solid #a66b2b;padding:8px 12px;margin-top:10px;background:#faf5eb;color:#634519;font-size:.82rem}
+#vergleich .bar{background:#dba459;height:12px;border-radius:6px}
+#vergleich .bar span{background:#1767bd}
+#comparison-key i{background:#1767bd}
+#comparison-key span+span i{background:#dba459}
+#opfer .victim-track,#opfer .age-track,#vergleich .dual-track{border-radius:5px}
+#opfer .victim-change,#opfer .victim-value,#opfer .age-number{color:#344b63}
+#opfer .fold{border-color:#d5e0ed}
+@media(max-width:520px){
+ .year-figure{padding:10px}
+ #chart-legend{font-size:.8rem;gap:6px 12px}
+ #year-detail{padding:10px;font-size:.82rem}
+ #opfer .victim-row{grid-template-columns:40px minmax(0,1fr) 78px;gap:4px 8px}
+ #opfer .victim-change{grid-column:3;text-align:right}
+ #opfer .victim-value{white-space:nowrap;font-size:.78rem}
+ #opfer .age-heading{font-size:.9rem}
+ #region-table-details td:nth-child(4){white-space:normal}
+}
