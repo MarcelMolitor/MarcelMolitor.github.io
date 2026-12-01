@@ -85,6 +85,40 @@ function syncCountry(name) {
   el('comparison-note').hidden = !selected;
   el('order').querySelector('[value="share"]').textContent = selected ? 'Anteil am Delikt' : 'Anteil Nichtdeutsche';
 }
+// Export the full filtered result, not only the visible page.
+function installOffenseExport() {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'Gefilterte Delikte als CSV';
+  button.id = 'offense-csv';
+  el('reset-offense-search').after(' ', button);
+  button.addEventListener('click', () => {
+    const term = el('query').value.trim().toLocaleLowerCase('de');
+    const matches = categories.filter(([key, name]) =>
+      (key + ' ' + name).toLocaleLowerCase('de').includes(term));
+    const denominator = country === null ? dataset.rows[0][2] : countryYears.rows['------'][5][country];
+    const rows = [['Berichtsjahr','PKS-Schlüssel','Delikt','Auswahl Staatsangehörigkeit',
+      'Tatverdächtige der Auswahl beim Delikt','Tatverdächtige der Auswahl über alle Straftaten',
+      'Anteil an allen Tatverdächtigen der Auswahl (%)','Tatverdächtige beim Delikt insgesamt','Quelle']];
+    for (const [key,name,total] of matches) {
+      const count = country === null ? total : countryYears.rows[key][5][country];
+      rows.push([2025,key,name,country === null ? 'Alle' : countryYears.names[country],
+        count ?? '',denominator ?? '',count === null || !(denominator > 0) ? '' :
+          (100 * count / denominator).toFixed(4).replace('.',','),total,dataset.source]);
+    }
+    const csv = rows.map(row => row.map(value => '"' + String(value).replaceAll('"','""') + '"').join(';')).join('\r\n');
+    const url = URL.createObjectURL(new Blob(['\uFEFF',csv,'\r\n'],{type:'text/csv;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'PKS-2025-Deliktvergleich.csv';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),60000);
+  });
+}
+installOffenseExport();
+
 function render() {
   const term = el('query').value.trim().toLocaleLowerCase('de');
   const matches = categories.filter(([key, name]) => (key + ' ' + name).toLocaleLowerCase('de').includes(term));
@@ -156,6 +190,7 @@ function render() {
     row.lastElementChild.append(rateLine, sexDetail);
     el('rows').append(row);
   }
+  el('offense-csv').disabled = matches.length === 0;
   el('more').hidden = limit >= matches.length;
   el('count').textContent = matches.length ? Math.min(limit, matches.length) + ' von ' + matches.length + ' Delikten und Deliktsgruppen angezeigt' : 'Kein Treffer. Versuche einen anderen Namen oder PKS-Schlüssel.';
 }
