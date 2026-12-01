@@ -1,0 +1,42 @@
+name: CB2 reproducibility
+on:
+  push:
+    paths:
+      - 'research-notes/cb2_repro*.py'
+      - 'research-notes/MOL-ECS-001-*.md'
+      - '.github/workflows/cb2-repro.yml'
+  pull_request:
+    paths:
+      - 'research-notes/cb2_repro*.py'
+      - 'research-notes/MOL-ECS-001-*.md'
+      - '.github/workflows/cb2-repro.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify core ODE solver
+        run: python research-notes/cb2_repro01.py
+      - name: Reproduce MODEL-15
+        run: |
+          set -o pipefail
+          python research-notes/cb2_repro02.py | tee cb2-results.json
+      - name: Archive results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cb2-results-python-${{ matrix.python }}
+          path: cb2-results.json
+          if-no-files-found: warn
+          retention-days: 30
