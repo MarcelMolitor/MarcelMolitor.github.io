@@ -202,8 +202,8 @@ for (const [id, event] of [['query','input'], ['order','change']]) {
 }
 el('more').addEventListener('click', () => {limit += 8; render();});
 el('reset-offense-search').addEventListener('click', () => { el('query').value = ''; el('order').value = 'total'; limit = 8; render(); el('query').focus(); });
+// Restore the URL selection before rendering the offense list for the first time.
 summary();
-render();
 
 const shareSelector = el('share-offense');
 const choices = [dataset.rows[1], dataset.rows[0], ...categories.slice().sort((a,b) => a[1].localeCompare(b[1],'de'))];
