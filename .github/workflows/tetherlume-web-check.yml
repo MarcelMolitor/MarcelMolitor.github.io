@@ -21,3 +21,17 @@ jobs:
         with:
           node-version: '22'
       - run: node tetherlume/web/check-web.cjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tetherlume/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/web.spec.mjs --workers=1
