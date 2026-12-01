@@ -1,0 +1,28 @@
+name: CB2 candidate archive
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/cb2-archive.yml'
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build and verify pinned source archive
+        run: python research-notes/cb2_build_archive.py
+      - name: Upload verified candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: MOL-ECS-001-0.1.0-rc.1
+          path: MOL-ECS-001-0.1.0-rc.1.zip
+          if-no-files-found: error
+          retention-days: 30
