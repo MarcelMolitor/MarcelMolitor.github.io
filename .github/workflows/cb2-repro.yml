@@ -56,6 +56,8 @@ jobs:
         run: python research-notes/cb2_repro06.py
       - name: Verify pathway models and sampling design
         run: python research-notes/cb2_repro09.py
+      - name: Verify cAMP recovery benchmarks
+        run: python research-notes/cb2_repro10.py
       - name: Reproduce MODEL-15
         run: |
           set -o pipefail
