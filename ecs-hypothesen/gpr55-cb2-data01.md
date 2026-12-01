@@ -1,0 +1,8 @@
+# MOLITOR-GPR55-CB2-01 — DATA-01: human microglia dataset selection
+2026-12-01 · AI-assisted preliminary data inventory; no expression analysis yet.
+
+Primary candidate: [GSE249315](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE249315), 67 donors, 398 samples, inflammatory/restorative stimuli including LPS, IFN-gamma, R848, TNF-alpha, ATP, dexamethasone and IL-4. GEO lists GSE249315_Raw_Counts.txt.gz and GSE249315_Raw_TPM.txt.gz. Series page direct access encountered browser verification; indexed GEO records verified filenames, study description and sample examples. No matrix downloaded or gene values inspected. Candidate replication datasets: GSE255658 (human iPSC microglia, WT/PILRA KO, LPS/IFN-gamma, 24h); GSE199154 (iPSC microglia, TREM2 and inflammatory stimuli); GSE221013 (human/mouse comparison). Verify metadata and independent biological units before analysis.
+
+Prespecified initial descriptive question: are GPR55 and CNR2 transcripts detectable, and do their within-donor changes under LPS differ from matched unstimulated samples from the same region? Secondary genes PTGS2, PTGES, HPGD, P2RY12, TMEM119. Check identifiers (GENCODE v30), missing versus zero counts, library size, sample pairing and QC. For raw count inference use donor/region blocking and appropriate count model; report effect sizes, uncertainty and multiplicity. TPM only for descriptive plots. Do not equate transcript abundance with receptor protein, PGE2 release or causal receptor interaction. No discovery claim; novelty of specific expression contrasts requires additional literature appraisal. Stop if target coverage or matched sample count inadequate.
+
+Next: obtain actual count matrix and metadata; confirm target rows and paired samples. No simulated substitutes.
