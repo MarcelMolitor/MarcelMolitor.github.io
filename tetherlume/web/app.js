@@ -1,6 +1,6 @@
 // Tetherlume Web v5 – Android im Browser per WebUSB (ADB + scrcpy Live-Video)
 // Created by Marcel Molitor
-const VERSION = "5.4";
+const VERSION = "5.5";
 const SERVER_VERSION = "3.3.3";
 const SERVER_FILE = "scrcpy-server-v3.3.3";
 const LIBS = {
@@ -212,8 +212,10 @@ async function startLive(token) {
     const watchdog = setTimeout(() => {
       if (token === epoch && mode === "live" && first) {
         message("Kein Live-Bild nach 15 Sekunden. Bild-Modus wird versucht …", "warn");
+        stopRecording();
         const next = ++epoch;
         mode = "none";
+        syncRecordingButton();
         try { decoder?.dispose(); } catch {}
         const old = client; client = decoder = undefined;
         Promise.resolve().then(() => old?.close()).catch(() => {}).finally(() => { if (next === epoch && adb) startFallback(next); });
@@ -224,8 +226,8 @@ async function startLive(token) {
       ui.stage.classList.toggle("landscape", width > height);
       if (first) { first = false; clearTimeout(watchdog); setState("Live verbunden", "ok"); message(`Live! ${video.metadata.deviceName || "Android"} · ${width} × ${height}. Klicke ins Bild zum Steuern, tippe zum Schreiben.`, "ok"); }
     });
-    video.stream.pipeTo(decoder.writable).catch((e) => { if (token === epoch) message("Videostream beendet: " + e.message, "warn"); });
-    client.exited.then(() => { if (token === epoch && mode === "live") { message("Live-Server wurde beendet. Klicke „Bild neu starten“.", "warn"); setState("Verbunden · kein Bild", "warn"); } });
+    video.stream.pipeTo(decoder.writable).catch((e) => { if (token === epoch) { stopRecording(); mode = "none"; syncRecordingButton(); setState("Verbunden · kein Bild", "warn"); message("Videostream beendet: " + e.message, "warn"); } });
+    client.exited.then(() => { if (token === epoch && mode === "live") { stopRecording(); mode = "none"; syncRecordingButton(); message("Live-Server wurde beendet. Klicke „Bild neu starten“.", "warn"); setState("Verbunden · kein Bild", "warn"); } });
 
     mode = "live";
     syncRecordingButton();
@@ -612,7 +614,19 @@ $("btn-restart").onclick = async () => {
 // Local silent recording; memory and duration limits protect the browser.
 let recording = null;
 const recordButton = () => $("btn-record");
+function recordingTime(ms) {
+  const seconds = Math.max(0, Math.floor(ms / 1000));
+  return String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+}
+function updateRecordingStatus() {
+  const status = $("record-status");
+  if (!status) return;
+  const r = recording;
+  status.hidden = !r;
+  if (r) status.textContent = (r.recorder.state === "recording" ? "● REC " : "Video wird abgeschlossen · ") + recordingTime(performance.now() - r.startedAt) + " · " + (r.bytes / 1048576).toFixed(1) + " MiB";
+}
 function syncRecordingButton() {
+  updateRecordingStatus();
   const b = recordButton();
   if (!b) return;
   b.disabled = recording ? recording.recorder.state !== "recording" : !(mode === "live" && canvas?.captureStream && typeof MediaRecorder !== "undefined" && !stopping && !restartPending);
@@ -622,7 +636,8 @@ function syncRecordingButton() {
 function stopRecording() {
   const r = recording;
   if (!r) return;
-  if (r.recorder.state === "recording" || r.recorder.state === "paused") r.recorder.stop();
+  try { if (r.recorder.state === "recording" || r.recorder.state === "paused") r.recorder.stop(); }
+  catch { r.failed = true; clearTimeout(r.timer); clearInterval(r.ticker); r.stream.getTracks().forEach(t => t.stop()); if (recording === r) recording = null; message("Aufnahme konnte nicht abgeschlossen werden.", "warn"); }
   syncRecordingButton();
 }
 function beginRecording() {
@@ -634,16 +649,17 @@ function beginRecording() {
     const mimeType = ["video/webm;codecs=vp8","video/webm"].find(t => MediaRecorder.isTypeSupported(t));
     if (!mimeType) throw new Error("WebM-Aufnahme nicht unterstützt");
     const recorder = new MediaRecorder(stream, {mimeType, videoBitsPerSecond: 4000000});
-    const r = {recorder, stream, chunks:[], bytes:0, failed:false, timer:null};
+    const r = {recorder, stream, chunks:[], bytes:0, failed:false, timer:null, ticker:null, startedAt:performance.now()};
     recorder.ondataavailable = e => {
       if (!e.data.size || r.failed) return;
-      if (r.bytes + e.data.size > 128 * 1024 * 1024) { stopRecording(); return; }
+      if (r.bytes + e.data.size > 128 * 1024 * 1024) { r.failed = true; message("Aufnahme überschreitet das Speicherlimit. Kein unvollständiges Video wird exportiert.", "warn"); stopRecording(); return; }
       r.chunks.push(e.data); r.bytes += e.data.size;
       if (r.bytes >= 120 * 1024 * 1024) stopRecording();
     };
     recorder.onerror = () => { r.failed = true; message("Videoaufnahme fehlgeschlagen.", "warn"); stopRecording(); };
     recorder.onstop = () => {
       clearTimeout(r.timer);
+      clearInterval(r.ticker);
       stream.getTracks().forEach(t => t.stop());
       if (recording === r) recording = null;
       syncRecordingButton();
@@ -657,6 +673,7 @@ function beginRecording() {
     recorder.start(1000);
     recording = r;
     r.timer = setTimeout(stopRecording, 5 * 60 * 1000);
+    r.ticker = setInterval(updateRecordingStatus, 500);
     syncRecordingButton();
     message("Lokale Videoaufnahme läuft · ohne Ton · maximal 5 Minuten.", "ok");
   } catch(e) { stream?.getTracks().forEach(t=>t.stop()); message("Aufnahme nicht möglich: "+e.message,"warn"); }
