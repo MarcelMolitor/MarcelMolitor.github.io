@@ -481,36 +481,79 @@ async function stopSession(silent) {
 }
 
 // ---------- Dateien & APKs per Drag & Drop ----------
-async function pushFile(file) {
-  if (!adb) return;
+let transferBusy = false;
+function safeTransferName(name) {
+  const clean = name.replace(/[^\w.\-äöüÄÖÜß ]/g, "_").trim();
+  if (!clean || clean === "." || clean === "..") throw new Error("Ungültiger Dateiname");
+  return clean;
+}
+async function pushFile(file, session) {
+  if (!session || adb !== session || stopping) return;
   const isApk = /\.apk$/i.test(file.name);
   if (isApk && !window.confirm("APK auf dem verbundenen Android installieren?\n" + file.name)) return;
-  const safe = file.name.replace(/[^\w.\-äöüÄÖÜß ]/g, "_");
-  const target = isApk ? "/data/local/tmp/tetherlume.apk" : "/sdcard/Download/" + safe;
-  message(`${file.name} wird übertragen …`);
-  const sync = await adb.sync();
+  const safe = safeTransferName(file.name);
+  const target = isApk ? "/data/local/tmp/tetherlume-" + crypto.randomUUID() + ".apk" : "/sdcard/Download/" + safe;
+  if (!isApk && !window.confirm("Datei nach Android/Download übertragen? Gleichnamige Dateien können überschrieben werden.\n" + safe)) return;
+  const current = () => adb === session && !stopping;
+  if (!current()) return;
+  message(file.name + " wird übertragen …");
+  const sync = await session.sync();
+  let sent = 0, last = 0;
   try {
-    const data = new Uint8Array(await file.arrayBuffer());
-    await sync.write({ filename: target, file: new ReadableStream({ start(c) { c.enqueue(data); c.close(); } }) });
+    const source = file.stream().pipeThrough(new TransformStream({
+      transform(chunk, controller) {
+        if (!current()) throw new Error("Verbindung beendet");
+        sent += chunk.byteLength;
+        if (Date.now() - last >= 500) {
+          last = Date.now();
+          message("Übertragung: " + Math.floor(sent / Math.max(1, file.size) * 100) + " % · " + safe);
+        }
+        controller.enqueue(chunk);
+      }
+    }));
+    if (!current()) throw new Error("Verbindung beendet");
+    await sync.write({ filename: target, file: source });
   } finally { await sync.dispose(); }
+  if (!current()) return;
   if (isApk) {
-    message(`${file.name} wird installiert …`);
-    const out = await shell(`pm install -r "${target}"; rm "${target}"`);
-    message(/Success/i.test(out) ? `${file.name} installiert ✓` : "Installation: " + out.trim(), /Success/i.test(out) ? "ok" : "warn");
+    message(safe + " wird installiert …");
+    let out;
+    try { out = await session.subprocess.noneProtocol.spawnWaitText(`pm install -r "${target}"`); }
+    finally { try { await session.subprocess.noneProtocol.spawnWaitText(`rm "${target}"`); } catch {} }
+    if (!current()) return;
+    const ok = /^Success\s*$/m.test(out);
+    message(ok ? safe + " installiert ✓" : "Installation: " + out.trim(), ok ? "ok" : "warn");
   } else {
-    message(`${file.name} liegt jetzt im Ordner „Download“ auf dem Handy ✓`, "ok");
-    shell(`am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://${target}"`);
+    message(safe + " wurde nach Download übertragen ✓", "ok");
+    try { await session.subprocess.noneProtocol.spawnWaitText(`am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://${target}"`); } catch {}
   }
+}
+async function transferFiles(files) {
+  if (!adb || stopping) return;
+  if (transferBusy) { message("Eine Dateiübertragung läuft bereits.", "warn"); return; }
+  const session = adb;
+  transferBusy = true;
+  try {
+    for (const file of files) {
+      if (adb !== session || stopping) break;
+      try { await pushFile(file, session); }
+      catch (err) {
+        if (adb === session && !stopping) message("Übertragung fehlgeschlagen: " + err.message + ". Eine unvollständige Datei kann auf dem Gerät verbleiben.", "bad");
+        break;
+      }
+    }
+  } finally { transferBusy = false; }
 }
 ui.stage.addEventListener("dragover", (e) => { if (adb) { e.preventDefault(); ui.drop.hidden = false; } });
 ui.stage.addEventListener("dragleave", () => (ui.drop.hidden = true));
 ui.stage.addEventListener("drop", async (e) => {
   e.preventDefault(); ui.drop.hidden = true;
-  for (const f of e.dataTransfer.files) { try { await pushFile(f); } catch (err) { message("Übertragung fehlgeschlagen: " + err.message, "bad"); } }
+  await transferFiles([...e.dataTransfer.files]);
 });
 $("file-input").addEventListener("change", async (e) => {
-  for (const f of e.target.files) { try { await pushFile(f); } catch (err) { message("Übertragung fehlgeschlagen: " + err.message, "bad"); } }
+  const files = [...e.target.files];
   e.target.value = "";
+  await transferFiles(files);
 });
 
 // ---------- Buttons ----------
