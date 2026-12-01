@@ -30,6 +30,8 @@ jobs:
         run: python research-notes/cb2_repro01.py
       - name: Verify model invariants
         run: python research-notes/cb2_repro04.py
+      - name: Verify compartment model
+        run: python research-notes/cb2_repro05.py
       - name: Reproduce MODEL-15
         run: |
           set -o pipefail
