@@ -86,3 +86,69 @@ button:where(:hover,:focus-visible){border-color:#1767bd}
 :where(a,button,summary,select,input):focus-visible{outline:3px solid #347ff5;outline-offset:3px}
 .molitor-identity{background:linear-gradient(115deg,#142c46,#203d5d);border-color:#315071}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* PKS dashboard design 2026-12 — presentation only, no data changes */
+:root{--pks-ink:#172b43;--pks-muted:#455b72;--pks-border:#d5e0ed;--pks-bg:#f3f6fb;--pks-radius:14px;--pks-shadow:0 4px 18px #142c4609}
+body{background:var(--pks-bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+.wrap{width:min(1280px,calc(100% - 40px))}
+h1,h2,h3{font-family:inherit;letter-spacing:-.035em;font-weight:720;line-height:1.18}
+h1{font-size:clamp(2.2rem,4.7vw,4.5rem)}
+h2{font-size:clamp(1.65rem,3vw,2.65rem);max-width:none}
+.nat h2{max-width:none}
+.eyebrow{font-family:inherit;color:#365b83;font-size:.72rem;letter-spacing:.11em}
+label,.small,#count,footer{font-family:inherit}
+label{font-weight:600;color:var(--pks-muted)}
+.section>p,.method p,.pop-grid article p,.small,.line small{color:var(--pks-muted)}
+header .brand,header nav a,.hero a{color:#fff}
+header .brand{white-space:nowrap;letter-spacing:-.035em}
+header .nav{gap:16px}
+.view-menu nav{background:#142c46;border-color:#58718b}
+.view-menu nav a{border-radius:8px;line-height:1.3}
+.view-menu nav a:hover,.view-menu nav a[aria-current]{background:#ffffff18;color:#fff;text-decoration:underline;text-underline-offset:4px}
+.hero{padding-block:clamp(28px,5vw,64px);background:linear-gradient(125deg,#142c46 10%,#24558a 100%)}
+.hero h1 em{color:#d2e7ff;font-style:normal;font-weight:720}
+.hero .eyebrow{color:#c8e0fb}
+.summary{background:#10263e;border:1px solid #7998b8;border-radius:var(--pks-radius);box-shadow:0 12px 30px #081e3433}
+.summary .eyebrow{color:#c8e0fb}
+.summary select{background-color:#10263e;border-color:#91abc5;color:#fff}
+.summary strong{font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+.hero-links{margin-top:20px;gap:10px}
+.hero-links a{border:1px solid #a6c4e3;border-radius:9px;padding:8px 14px;text-decoration:none}
+.hero-links a:first-child{background:#fff;color:#142c46;border-color:#fff}
+.hero-links a:hover{text-decoration:underline}
+.section,.method{padding-block:clamp(28px,4vw,48px)}
+.population,.method{background:#e8eff8;border-block:1px solid var(--pks-border)}
+.pop-grid article,.year-figure,.atlas-options a,.notes article,#pks-overview .pks-kpi,#vergleich .dual-offense,#opfer .victim-trend,#opfer .age-chart{background:#fff;border:1px solid var(--pks-border);border-radius:var(--pks-radius);box-shadow:var(--pks-shadow)}
+#pks-overview .pks-kpi{padding:20px;border-top:3px solid #1767bd}
+#pks-overview .pks-kpi h3{letter-spacing:0;font-size:.94rem}
+#rows{display:grid;gap:10px}
+#rows .row{padding:clamp(14px,2vw,24px);background:#fff;border:1px solid var(--pks-border);border-radius:var(--pks-radius);box-shadow:var(--pks-shadow);min-width:0}
+#rows .row>div{min-width:0;overflow-wrap:anywhere}
+#rows .row h3{font-size:1.05rem}
+#rows .row a{display:inline-block;margin-block:6px}
+.notes article{padding:18px}
+.notes h3{margin:0 0 8px}
+.controls{gap:12px;flex-wrap:wrap}
+.controls label{min-width:0;max-width:100%}
+select,input:not([type=checkbox]),button{min-height:44px;border:1px solid #9aafc3;border-radius:9px;max-width:100%}
+button{color:#164d83;background:#fff;font-size:.92rem;font-weight:650}
+button:not(:disabled):hover{background:#e7f0fc}
+button:disabled{opacity:.55;cursor:not-allowed}
+:where(a,button,summary,select,input):focus-visible{outline:3px solid #075db5;outline-offset:3px}
+.hero :where(a,button,summary,select,input):focus-visible,header :where(a,summary):focus-visible{outline-color:#fff}
+.fold summary{padding:12px 4px;color:#23486d;line-height:1.45}
+.summary .fold summary{color:#fff}
+.nat caption{background:#e6eef8;color:#142c46}
+.nat thead th,.pop-grid thead th,#bundeslaender thead th{background:#e6eef8;color:#142c46}
+.nat tbody tr:nth-child(even),#bundeslaender tbody tr:nth-child(even){background:#e9f0f8}
+.nat tbody tr:hover,#bundeslaender tbody tr:hover{background:#e0eaf7}
+.nat th,.nat td,.pop-grid th,.pop-grid td{border-color:var(--pks-border)}
+.nat td,.pop-grid td{font-variant-numeric:tabular-nums}
+#bundeslaender .region-tile{border-radius:9px;min-height:62px}
+#bundeslaender .region-grid{margin-inline:auto}
+#bundeslaender .region-tile[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px #142c46}
+#opfer .victim-row,#opfer .age-bar-row,#vergleich .dual-barline{min-width:0}
+@media(min-width:64rem){.view-menu nav{background:transparent;flex-wrap:wrap;justify-content:flex-end;gap:3px}.view-menu nav a{font-size:.82rem;padding:9px 7px}}
+@media(max-width:63.99rem){header .nav{display:flex;flex-direction:row;align-items:center;justify-content:space-between}.view-menu nav{max-width:min(300px,85vw)}}
+@media(max-width:600px){.wrap{width:calc(100% - 28px)}.hero .grid{gap:22px}.hero-links a{flex:1 1 180px;justify-content:center;text-align:center}.summary{padding:18px}.summary strong{font-size:clamp(2rem,9vw,3rem)}.controls{display:grid;grid-template-columns:minmax(0,1fr)}.controls label{width:100%;min-width:0}.controls :is(select,input:not([type=checkbox])){width:100%;min-width:0;font-size:16px}.nat table,.pop-grid table,#bundeslaender table{font-size:.85rem;table-layout:fixed}.nat th,.nat td,.pop-grid th,.pop-grid td,#bundeslaender th,#bundeslaender td{padding:8px 4px;overflow-wrap:anywhere}#opfer td{white-space:normal}.notes{gap:12px}.line{flex-wrap:wrap}.share-action button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
