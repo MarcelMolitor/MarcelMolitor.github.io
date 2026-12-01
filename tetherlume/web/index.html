@@ -185,7 +185,39 @@ header strong{font-size:21px;letter-spacing:.035em}header strong small{font-weig
 footer{margin-bottom:10px}
 @media(max-width:850px){main{padding:12px 12px 100px}.dock{overflow-x:auto;justify-content:flex-start;width:calc(100% - 24px)}.workspace-heading>small,.window-title small{display:none}}
 </style>
-<link rel="stylesheet" href="/molitor-identity.css?v=brand-1"><link rel="stylesheet" href="studio.css?v=orbit-1"><link rel="icon" type="image/svg+xml" href="/molitor-logo.svg?v=1"><style id="tetherlume-accessible-controls-v1">button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8abfff;outline-offset:3px}button:disabled{cursor:not-allowed}button:not(:disabled){cursor:pointer}input,select{max-width:100%;min-width:0}#connect,#disconnect,#btn-restart,#full,#send-to-pc,#copy-link{min-height:44px}nav a{min-height:44px;display:inline-flex;align-items:center}@media(max-width:600px){main{padding-inline:12px}header{gap:8px}header nav{width:100%;gap:4px}header nav a{padding-inline:10px}.hero{grid-template-columns:minmax(0,1fr);gap:12px}.hero h1{overflow-wrap:anywhere}#send-to-pc,#copy-link{max-width:100%;white-space:normal}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style><style id="molitor-product-alignment">.creator .mo-product-mark{vertical-align:middle;object-fit:contain;margin-right:5px}.creator a:focus-visible{outline:3px solid #9acbff;outline-offset:3px}</style></head>
+<link rel="stylesheet" href="/molitor-identity.css?v=brand-1"><link rel="stylesheet" href="studio.css?v=orbit-1"><link rel="icon" type="image/svg+xml" href="/molitor-logo.svg?v=1"><style id="tetherlume-accessible-controls-v1">button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8abfff;outline-offset:3px}button:disabled{cursor:not-allowed}button:not(:disabled){cursor:pointer}input,select{max-width:100%;min-width:0}#connect,#disconnect,#btn-restart,#full,#send-to-pc,#copy-link{min-height:44px}nav a{min-height:44px;display:inline-flex;align-items:center}@media(max-width:600px){main{padding-inline:12px}header{gap:8px}header nav{width:100%;gap:4px}header nav a{padding-inline:10px}.hero{grid-template-columns:minmax(0,1fr);gap:12px}.hero h1{overflow-wrap:anywhere}#send-to-pc,#copy-link{max-width:100%;white-space:normal}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style><style id="molitor-product-alignment">.creator .mo-product-mark{vertical-align:middle;object-fit:contain;margin-right:5px}.creator a:focus-visible{outline:3px solid #9acbff;outline-offset:3px}</style><style id="tetherlume-responsive-workspace">
+#workspace .bar>span{min-width:0;overflow-wrap:anywhere}
+#workspace .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+#workspace .keys .sep{display:none}
+#workspace .keys button{min-height:44px;min-width:0;padding:8px;white-space:normal;line-height:1.35}
+#record-status{grid-column:1/-1;padding:8px 10px;border:1px solid #633b4b;border-radius:8px;background:#281a28}
+#device-center .window-title{gap:8px;flex-wrap:wrap}
+#diag-rows dt{color:var(--mut);min-width:0}
+#diag-rows dd{margin:0;min-width:0;font-weight:650}
+#usb-refresh,#diag-refresh,#diag{min-height:44px}
+#device-center summary{padding-block:8px}
+#workspace,#device-center,#wifi,#download{scroll-margin-top:16px}
+#workspace .stage:fullscreen{height:100dvh;min-height:0;padding:0}
+@media(max-width:850px){
+ main{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+ .dock{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ #launcher{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+ .dock a,.dock button{min-height:44px}
+ #workspace .stage:not(:fullscreen){height:clamp(280px,56svh,600px);min-height:0}
+}
+@media(max-width:480px){
+ #workspace,#device-center{padding:12px}
+ #workspace .keys{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #workspace .bar>.row{width:100%;flex:1 1 100%!important}
+ #workspace .bar>.row button{min-width:0;padding:8px;white-space:normal}
+ #device-center form.inline{flex-wrap:wrap}
+ #device-center form.inline input{flex:1 1 100%}
+ #device-center form.inline button{flex:1 1 auto;min-height:44px}
+ #diag-refresh,#diag,#usb-refresh{width:100%;margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){.phone{animation:none!important}}
+</style>
+</head>
 <body><div class="molitor-identity" role="navigation" aria-label="MOLITOR"><a class="mi-brand" href="/de.html"><span class="mi-mark" aria-hidden="true">M</span>MOLITOR</a><div class="mi-links"><a href="/de.html#projekte">Projekte</a><a class="mi-download" href="/downloads/">Downloads</a><a href="/ueber-mich/">Über mich</a></div></div>
 <main>
 <header>
