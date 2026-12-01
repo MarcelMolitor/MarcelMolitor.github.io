@@ -60,6 +60,8 @@ jobs:
         run: python research-notes/cb2_repro10.py
       - name: Verify open-set calibration benchmarks
         run: python research-notes/cb2_repro11.py
+      - name: Verify early cAMP attenuation models
+        run: python research-notes/cb2_repro12.py
       - name: Reproduce MODEL-15
         run: |
           set -o pipefail
