@@ -497,17 +497,27 @@ window.addEventListener('hashchange', syncNavigation);
 menu.querySelector('nav').addEventListener('click', resetMenu);
 syncNavigation();
 
-let chartWidth = 0;
-new ResizeObserver(([entry]) => {
-  const width = Math.round(entry.contentRect.width);
-  if (width && width !== chartWidth) {
-    chartWidth = width;
-    const focusedYear = el('year-chart').contains(document.activeElement)
-      ? document.activeElement.getAttribute('aria-label') : null;
-    showYears();
-    if (focusedYear) {
-      Array.from(el('year-chart').querySelectorAll('[role=button]'))
-        .find(button => button.getAttribute('aria-label') === focusedYear)?.focus({preventScroll: true});
-    }
-  }
-}).observe(el('year-chart'));
+// Coalesce resize notifications and use the same width bounds as drawYearChart.
+const effectiveChartWidth = width => Math.max(320, Math.min(900, Math.floor(width || 360)));
+let chartWidth = effectiveChartWidth(el('year-chart').clientWidth);
+let pendingChartResize = 0;
+if (typeof ResizeObserver === 'function') {
+  new ResizeObserver(() => {
+    if (pendingChartResize) return;
+    pendingChartResize = requestAnimationFrame(() => {
+      pendingChartResize = 0;
+      const svg = el('year-chart');
+      if (!svg.clientWidth) return;
+      const width = effectiveChartWidth(svg.clientWidth);
+      if (width === chartWidth) return;
+      chartWidth = width;
+      const focusedYear = svg.contains(document.activeElement)
+        ? document.activeElement.getAttribute('aria-label') : null;
+      showYears();
+      if (focusedYear) {
+        Array.from(svg.querySelectorAll('[role=button]'))
+          .find(button => button.getAttribute('aria-label') === focusedYear)?.focus({preventScroll: true});
+      }
+    });
+  }).observe(el('year-chart'));
+}
