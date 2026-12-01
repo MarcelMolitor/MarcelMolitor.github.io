@@ -7,7 +7,7 @@ const src = fs.readFileSync(path.join(__dirname,'app.js'),'utf8');
 const lines = src.split('\n');
 const names = ['checkHeader','reportSummary','backupCoverage','validateBaseline','csvReport','compareInventories','fingerprintStatusSummary','formatSummary'];
 const code = lines.find(l=>l.startsWith('const signatures='))+'\n'+names.map(n=>{const line=lines.find(l=>l.startsWith('function '+n+'('));if(!line)throw Error('Missing function '+n);return line}).join('\n');
-const api = vm.runInNewContext(code+'\n;({'+names.join(',')+'})');
+const api = vm.runInNewContext(code+'\n;({'+names.join(',')+'})',{scanStarted:null,scanFinished:null});
 const h='a'.repeat(64), k='b'.repeat(64);
 const f=(name,size=4,hash=h,status='match')=>({name,size,hash,status});
 const tests=[
@@ -25,6 +25,8 @@ const tests=[
 ['changed content',()=>assert.equal(api.compareInventories([f('a')],[f('a',4,k)],true)[0].state,'changed')],
 ['ambiguous names',()=>assert.equal(api.compareInventories([f('a'),f('a')],[f('a')],true)[0].state,'ambiguous')],
 ['invalid hash rejected',()=>assert.throws(()=>api.validateBaseline({schema:'digitalcare-v1',files:[f('a',4,'bad')]}))],
+['baseline normalizes uppercase SHA-256',()=>assert.equal(api.validateBaseline({schema:'digitalcare-v1',files:[f('a',4,h.toUpperCase())]}).files[0].hash,h)],
+['baseline rejects reversed scan chronology',()=>assert.throws(()=>api.validateBaseline({schema:'digitalcare-v1',files:[],scanStarted:'2026-11-30T12:00:00Z',scanFinished:'2026-11-30T11:00:00Z'}))],
 ['demo report rejected',()=>assert.throws(()=>api.validateBaseline({schema:'digitalcare-v1',demo:true,files:[]}))],
 ['CSV formula escaped',()=>assert.ok(api.csvReport([f('=1+1')],false,true).includes("\"'=1+1\""))],
 ['CSV tab-prefixed formula escaped',()=>assert.ok(api.csvReport([f('\t=HYPERLINK("https://example.invalid")')],false,true).includes("\"'\t=HYPERLINK("))],
