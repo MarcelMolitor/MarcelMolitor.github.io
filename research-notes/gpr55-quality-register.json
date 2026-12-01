@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "audit": "QC-05",
+  "date": "2026-12-01",
+  "scope": "Transcription of QC-01; no new coordinate calculation. Target residue completeness only; not biological validation.",
+  "source": "gpr55-quality-audit-qc01.md",
+  "structures": [
+    {
+      "pdb": "9TC7",
+      "ccd": "A1JU1",
+      "d_angstrom": 5.785237,
+      "glu98_expected": 9,
+      "arg253_expected": 11,
+      "glu98_observed": null,
+      "arg253_observed": null,
+      "target_completeness": "unknown",
+      "ligand_completeness": "unknown",
+      "source_report": "gpr55-raw-coordinate-audit.md"
+    },
+    {
+      "pdb": "9TC8",
+      "ccd": "A1JU4",
+      "d_angstrom": 4.208667,
+      "glu98_expected": 9,
+      "arg253_expected": 11,
+      "glu98_observed": null,
+      "arg253_observed": null,
+      "target_completeness": "unknown",
+      "ligand_completeness": "unknown",
+      "source_report": "gpr55-raw-coordinate-audit.md"
+    },
+    {
+      "pdb": "9TC9",
+      "ccd": "A1JU1",
+      "d_angstrom": 5.117471,
+      "glu98_expected": 9,
+      "arg253_expected": 11,
+      "glu98_observed": null,
+      "arg253_observed": null,
+      "target_completeness": "unknown",
+      "ligand_completeness": "unknown",
+      "source_report": "gpr55-raw-coordinate-audit.md"
+    },
+    {
+      "pdb": "9GE2",
+      "ccd": "A1IKH",
+      "d_angstrom": 4.248625,
+      "glu98_expected": 9,
+      "arg253_expected": 11,
+      "glu98_observed": null,
+      "arg253_observed": null,
+      "target_completeness": "unknown",
+      "ligand_completeness": "unknown",
+      "source_report": "gpr55-raw-coordinate-audit.md"
+    },
+    {
+      "pdb": "9GE3",
+      "ccd": "A1IKT",
+      "d_angstrom": -3.953613,
+      "glu98_expected": 9,
+      "arg253_expected": 11,
+      "glu98_observed": null,
+      "arg253_observed": null,
+      "target_completeness": "unknown",
+      "ligand_completeness": "unknown",
+      "source_report": "gpr55-raw-coordinate-audit.md"
+    },
+    {
+      "pdb": "8ZX4",
+      "ccd": "A1D9E",
+      "d_angstrom": -4.283244,
+      "glu98_expected": 9,
+      "arg253_expected": 11,
+      "glu98_observed": null,
+      "arg253_observed": null,
+      "target_completeness": "unknown",
+      "ligand_completeness": "unknown",
+      "source_report": "gpr55-raw-coordinate-audit.md"
+    },
+    {
+      "pdb": "8ZX5",
+      "ccd": "A1D9D",
+      "d_angstrom": 3.053566,
+      "glu98_expected": 9,
+      "arg253_expected": 11,
+      "glu98_observed": 9,
+      "arg253_observed": 5,
+      "target_completeness": "incomplete",
+      "ligand_completeness": "unknown",
+      "source_report": "gpr55-external-coordinate-results.md"
+    },
+    {
+      "pdb": "9IYA",
+      "ccd": "A1L3E",
+      "d_angstrom": 4.281206,
+      "glu98_expected": 9,
+      "arg253_expected": 11,
+      "glu98_observed": 9,
+      "arg253_observed": 11,
+      "target_completeness": "reported_complete",
+      "ligand_completeness": "unknown",
+      "source_report": "gpr55-external-coordinate-results.md"
+    }
+  ]
+}
