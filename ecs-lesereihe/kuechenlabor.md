@@ -1,6 +1,6 @@
 ---
 title: Küchenlabor ohne Labor
-subtitle: Acht Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
+subtitle: Neun Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
 date: November 2026
@@ -8,7 +8,7 @@ date: November 2026
 
 # Das Experiment beginnt mit einer Schublade
 
-Stelle dir acht Lebensmittel nebeneinander vor. Schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao und Rosmarin haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir neun Lebensmittel nebeneinander vor. Schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin und Olivenöl haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
 Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
@@ -113,9 +113,23 @@ Zeichne zwei Spalten. Links steht „chemische Redoxreaktion“, rechts „zellu
 
 **Auflösung.** Ein Nrf2-abhängiger Befund genügt dafür nicht. Man müsste die Abhängigkeit von den betreffenden Cannabinoid-Rezeptoren mit geeigneten unabhängigen Kontrollen prüfen. Die beiden ausgewählten Arbeiten belegen keine direkte CB1- oder CB2-Aktivierung und keine klinische Schutzwirkung durch den Verzehr von Rosmarin. Die Übung ist eine Literaturaufgabe, kein Selbstversuch.
 
-# Die Gegenüberstellung · Acht Lebensmittel, acht verschiedene Fragen
+# Olivenöl · Wenn aus einem Nahrungsbestandteil ein Botenstoff entsteht
 
-Lege deine acht Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Olivenöl enthält viel Ölsäure. Doch Ölsäure ist nicht dasselbe Molekül wie Oleoylethanolamid (OEA). In Darmzellen kann aufgenommene Ölsäure als Ausgangsstoff für die Bildung von OEA dienen. Schwartz und Kollegen untersuchten 2008 diesen Zusammenhang in Nagetiermodellen. Ihre Befunde verbinden die Aufnahme von Nahrungsfett, den Fettsäuretransporter CD36 und die intestinale OEA-Bildung mit der Regulation der Nahrungsaufnahme. [Originalarbeit, PMID 18840358](https://pubmed.ncbi.nlm.nih.gov/18840358/).
+
+OEA ist mit Anandamid chemisch verwandt, aber kein klassischer Cannabinoid-Rezeptoragonist. In präklinischen Modellen ist der nukleäre Rezeptor PPARα an seiner sättigungsbezogenen Wirkung beteiligt. OEA kann in experimentellen Systemen auch GPR119 aktivieren. Daraus folgt nicht, dass beide Rezeptoren dieselbe Funktion vermitteln oder dass eine Portion Olivenöl beide Zielstrukturen in einem bestimmten Ausmaß aktiviert. [Originalarbeit zur intestinalen OEA-Regulation, PMID 17121838](https://pubmed.ncbi.nlm.nih.gov/17121838/).
+
+## Vom Ausgangsstoff zum Signal
+
+Zeichne vier Kästchen: Ölsäure in der Nahrung, Aufnahme in Darmzellen, OEA-Bildung, funktionelle Antwort. Verbinde die Kästchen mit Pfeilen. Schreibe unter jeden Pfeil, welche Messung den jeweiligen Schritt belegen könnte. Eine weitere präklinische Arbeit verglich 2023 Diäten mit unterschiedlichem Ölsäuregehalt und untersuchte die intestinale OEA-Synthese. [Originalarbeit, PMID 36733808](https://pubmed.ncbi.nlm.nih.gov/36733808/).
+
+**Deine Notiz.** Ist ein hoher Ölsäuregehalt im Öl bereits ein Beleg dafür, dass die OEA-Konzentration in menschlichen Darmzellen steigt?
+
+**Auflösung.** Nein. Zusammensetzung, Aufnahme, Stoffwechsel und funktionelle Rezeptorantwort sind getrennte Evidenzschritte. Die ausgewählten präklinischen Studien liefern keine quantitative Aussage über die Sättigungswirkung einer bestimmten Portion Olivenöl beim Menschen. Die Aufgabe erfordert keinen Selbstversuch.
+
+# Die Gegenüberstellung · Neun Lebensmittel, neun verschiedene Fragen
+
+Lege deine neun Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
 
 | Lebensmittel | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
@@ -127,6 +141,7 @@ Lege deine acht Karteikarten nebeneinander. Du hast jetzt keine Rangliste der ge
 | Kurkuma | Curcumin | Keine direkte ECS-Zuordnung aus diesen Quellen | Sind Exposition und Messsignal ausreichend charakterisiert? |
 | Kakao | Anandamid und verwandte Lipide | Stoffnachweis; keine belegte Rezeptorantwort nach Verzehr | Reicht der Stoffnachweis für eine Wirkungsaussage? |
 | Rosmarin | Carnosolsäure | Keap1/Nrf2; keine direkte ECS-Zuordnung aus diesen Quellen | Wurde eine chemische Reaktion oder Genregulation untersucht? |
+| Olivenöl | Ölsäure als möglicher OEA-Vorläufer | PPARα und GPR119 (OEA, präklinisch) | Wurde der Ausgangsstoff oder der gebildete Botenstoff untersucht? |
 
 Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
