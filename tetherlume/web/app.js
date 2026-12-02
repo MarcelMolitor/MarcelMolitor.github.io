@@ -507,9 +507,10 @@ async function sendText(text) {
 }
 
 async function shell(cmd) {
-  if (!adb) return "";
-  try { return await adb.subprocess.noneProtocol.spawnWaitText(cmd); }
-  catch (e) { message("Befehl fehlgeschlagen: " + e.message, "warn"); return ""; }
+  const session = adb;
+  if (!session || stopping) return "";
+  try { const result = await session.subprocess.noneProtocol.spawnWaitText(cmd); return adb === session && !stopping ? result : ""; }
+  catch (e) { if (adb === session && !stopping) message("Befehl fehlgeschlagen: " + e.message, "warn"); return ""; }
 }
 
 // ---------- Bild-Modus (Fallback ohne Video) ----------
@@ -596,6 +597,10 @@ async function stopSession(silent) {
   ui.fallbackImg.removeAttribute("src");
   ui.placeholder.hidden = false;
   ui.info.hidden = true;
+  ui.info.replaceChildren();
+  $("shell-input").value = "";
+  $("shell-output").textContent = english ? "Commands run directly on your phone." : "Befehle werden direkt auf deinem Handy ausgeführt.";
+  $("text-input").value = "";
   ui.fps.textContent = "";
   ui.stage.classList.remove("landscape");
   setState("Nicht verbunden");
@@ -824,13 +829,18 @@ $("text-form").onsubmit = (e) => {
   sendText(input.value);
   input.value = "";
 };
+let shellRequest = 0;
 $("shell-form").onsubmit = async (e) => {
   e.preventDefault();
   const cmd = $("shell-input").value.trim();
-  if (!cmd) return;
-  $("shell-output").textContent = "$ " + cmd + "\n…";
+  const session = adb;
+  if (!cmd || !session || stopping) return;
+  const output = $("shell-output");
+  const request = ++shellRequest;
+  output.textContent = "$ " + cmd + "\n…";
   const out = await shell(cmd);
-  $("shell-output").textContent = "$ " + cmd + "\n" + (out || tr("(keine Ausgabe)"));
+  if (adb !== session || stopping || request !== shellRequest) return;
+  output.textContent = "$ " + cmd + "\n" + (out || tr("(keine Ausgabe)"));
 };
 document.querySelectorAll("[data-app]").forEach((b) => (b.onclick = () =>
   shell(`monkey -p ${b.dataset.app} -c android.intent.category.LAUNCHER 1`)));
