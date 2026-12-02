@@ -42,5 +42,17 @@ for(const [i,table] of tables.entries()){
   if(captions.length!==1||!captions[0][1].replace(/<[^>]*>/g,'').replace(/&nbsp;|&#160;|&#xA0;/gi,' ').trim())
     result.errors.push('HTML table '+(i+1)+' requires one non-empty caption');
 }
+// Static column-header regression for the atlas's simple, single-row tables.
+for(const [i,table] of tables.entries()){
+  const heads=[...table[1].matchAll(/<thead\b[^>]*>([\s\S]*?)<\/thead\s*>/gi)];
+  const headers=heads.length===1?[...heads[0][1].matchAll(/<th\b([^>]*)>([\s\S]*?)<\/th\s*>/gi)]:[];
+  result.checks++;
+  if(!headers.length) result.errors.push('HTML table '+(i+1)+' requires column headers');
+  for(const [j,header] of headers.entries()){
+    result.checks++;
+    if(!/\sscope\s*=\s*(?:"col"|'col'|col)(?=\s|$)/i.test(header[1])||!header[2].replace(/<[^>]*>/g,'').replace(/&nbsp;|&#160;|&#xA0;/gi,' ').trim())
+      result.errors.push('HTML table '+(i+1)+' column '+(j+1)+' requires a non-empty scoped header');
+  }
+}
 console.log(JSON.stringify(result,null,2));
 if(result.errors.length) process.exitCode=1;
