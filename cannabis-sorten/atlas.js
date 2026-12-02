@@ -70,16 +70,23 @@ function sortenlink(name, text) {
 function parentLabel(value) {
   return /(?:Ã.|Â.){3}/u.test(value) ? 'Elternname in der Quelle unleserlich' : value;
 }
+function sourceClass(row){
+  const breeder=String(row[2]||'').trim().toLowerCase();
+  const catalog=String(row[6]||'').trim().toLowerCase();
+  const hasLink=typeof row[10]==='string' && /^https:\/\/[^\s]+$/i.test(row[10]);
+  return hasLink ? (breeder && breeder===catalog ? 'matching' : 'catalog') : 'dataset';
+}
 function datenquelle(row) {
-  if (typeof row[10] === 'string' && row[10].startsWith('https://')) {
-    const breederCatalog = row[2].trim().toLowerCase() === row[6].trim().toLowerCase();
-    const link = node('a', breederCatalog ? 'Zum Katalog des Züchters' : 'Zum Eintrag bei ' + row[6]);
-    link.href = row[10];
-    return link;
-  }
-  const link = node('a', 'Quelldatensatz ansehen');
-  link.href = 'https://github.com/Shannon-Goddard/ci-strains-pro/blob/80fbe5d40fac8dda5120f50b946f069c4961f253/raw-data.csv';
-  return link;
+  const panel=node('section','');panel.className='source-evidence';
+  panel.append(node('h4','Quellenstatus'));
+  const kind=sourceClass(row);
+  const title={matching:'Züchter- und Katalogname stimmen überein',catalog:'Katalogverweis vorhanden',dataset:'Nur Quelldatensatz verfügbar'}[kind];
+  panel.append(node('strong',title));
+  const link=node('a',kind==='dataset'?'Quelldatensatz ansehen':'Gespeicherten Katalogverweis ansehen');
+  link.href=kind==='dataset'?'https://github.com/Shannon-Goddard/ci-strains-pro/blob/80fbe5d40fac8dda5120f50b946f069c4961f253/raw-data.csv':row[10];
+  panel.append(node('p','Die Einordnung beruht ausschließlich auf den gespeicherten Metadaten. Übereinstimmende Namen belegen keine Urheberschaft. Externe Links wurden nicht einzeln geprüft.'));
+  panel.append(node('p','Evidenz: Katalogangaben. Kein unabhängiger chargenbezogener Laborbefund im Datensatz nachgewiesen.'),link);
+  return panel;
 }
 function elternlinien(first, second) {
   const line = node('p', 'Elternlinien: ');
