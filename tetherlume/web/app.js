@@ -3,7 +3,7 @@
 const VERSION = "5.8";
 const english = new URLSearchParams(location.search).get("lang") === "en";
 const translations = {"Browser nicht unterstützt":"Browser not supported","Nicht verbunden":"Disconnected","Fehler":"Error","Kein Gerät ausgewählt.":"No device selected.","Verbinde …":"Connecting …","USB-Schnittstelle wird geöffnet …":"Opening USB interface …","Verbunden":"Connected","ADB verbunden. Live-Bild wird gestartet …":"ADB connected. Starting live video …","Verbindung zum Handy verloren.":"Device connection lost.","Live verbunden":"Live connected","Verbunden · kein Bild":"Connected · no picture","Warte auf Live-Bild …":"Waiting for live video …","Verbunden · Bild-Modus":"Connected · still-image mode","Getrennt.":"Disconnected.","USB-Kabel getrennt.":"USB cable disconnected.","Android verbinden":"Connect Android","USB nicht verfügbar":"USB unavailable","Laden fehlgeschlagen":"Loading failed","☀ Display an":"☀ Screen on","◐ Display aus":"◐ Screen off","■ Aufnahme beenden":"■ Stop recording","● Aufnahme starten":"● Start recording","⤡ Vollbild beenden":"⤡ Exit fullscreen","⤢ Vollbild":"⤢ Fullscreen","Diagnose kopieren":"Copy diagnostics","✓ Diagnose kopiert":"✓ Diagnostics copied","Verfügbar":"Available","Nicht verfügbar":"Unavailable","Sicherer Browserkontext":"Secure browser context","USB-Schnittstelle":"USB interface","ADB-Bibliotheken":"ADB libraries","Videoaufnahme":"Video recording","ADB-Verbindung":"ADB connection","Bildmodus":"Video mode","Bildgröße":"Frame size","Aufnahme":"Recording","Einzelbilder":"Still images","Kein Bild":"No picture","Aktiv / Abschluss":"Active / finalizing","Inaktiv":"Inactive","USB-Geräteerkennung nicht verfügbar.":"USB device discovery unavailable.","Keine bereits freigegebenen USB-Geräte erkannt. Neue Geräte über Android verbinden auswählen.":"No previously authorized USB devices detected. Select Connect Android to choose a device.","Geräte konnten nicht abgefragt werden.":"Could not query USB devices."," bereits freigegebene USB-Geräte erkannt. Zum Verbinden bitte Android verbinden wählen.":" previously authorized USB devices detected. Select Connect Android to connect.","Auf dem iPhone geht es nicht (Apple erlaubt kein WebUSB). Öffne den Link am PC in Chrome oder Edge.":"WebUSB is unavailable on iPhone. Open this page in Chrome or Edge on a computer.","WebUSB fehlt. Öffne die Seite in Chrome oder Edge (PC/Mac oder Android-Handy mit OTG).":"WebUSB unavailable. Use Chrome or Edge on a computer or compatible Android device with OTG.","Bitte am entsperrten Handy „USB-Debugging zulassen“ bestätigen (Haken bei „Immer zulassen“).":"Unlock your phone and approve the USB debugging prompt.","Live-Server wird aufs Handy kopiert …":"Copying the live video server to your phone …","Live-Bild wird gestartet …":"Starting live video …","Kein Live-Bild nach 15 Sekunden. Bild-Modus wird versucht …":"No live video after 15 seconds. Trying still-image mode …","Dein Browser kann kein Live-Video dekodieren – Bild-Modus wird genutzt.":"Your browser cannot decode live video. Using still-image mode.","Live-Server wurde beendet. Klicke „Bild neu starten“.":"Live server stopped. Select Restart video.","Eine Dateiübertragung läuft bereits.":"A file transfer is already running.","Videoaufnahme fehlgeschlagen.":"Video recording failed.","Aufnahme konnte nicht abgeschlossen werden.":"Recording could not be finalized.","Aufnahme überschreitet das Speicherlimit. Kein unvollständiges Video wird exportiert.":"Recording exceeded the memory limit. No incomplete video will be exported.","Video-Download angefordert. Bitte Downloads prüfen.":"Video download requested. Check your downloads.","Lokale Videoaufnahme läuft · ohne Ton · maximal 5 Minuten.":"Local recording in progress · no audio · maximum five minutes.","Screenshot gespeichert ✓":"Screenshot saved ✓","Vollbild nicht möglich.":"Fullscreen unavailable.","Diagnose kopieren:":"Copy diagnostics:","Video wird abgeschlossen · ":"Finalizing video · "};
-Object.assign(translations, {"Videostream beendet. Bild-Modus wird versucht …":"Video stream ended. Trying still-image mode …","Live-Server beendet. Bild-Modus wird versucht …":"Live server stopped. Trying still-image mode …","Am Handy: Zweites Android per OTG-Adapter anstecken und „Android verbinden“ tippen – oder den Link am PC öffnen.":"On your phone, connect a second Android device via OTG and select Connect Android, or open this link on a computer.","Bereit. Handy per USB anstecken und auf „Android verbinden“ klicken.":"Ready. Connect your phone via USB and select Connect Android.","Android ist zu alt für Live-Video (mind. Android 5). Bild-Modus wird genutzt.":"Android is too old for live video (Android 5 minimum). Using still-image mode.","Display-Ausschaltbefehl gesendet.":"Screen-off command sent.","Display-Einschaltbefehl gesendet.":"Screen-on command sent.","Gerät":"Device","(keine Ausgabe)":"(no output)","APK auf dem verbundenen Android installieren?\n":"Install APK on the connected Android device?\n","Datei nach Android/Download übertragen? Gleichnamige Dateien können überschrieben werden.\n":"Transfer file to Android/Download? Existing files with the same name may be overwritten.\n"});
+Object.assign(translations, {"Bildaktivität":"Frame activity","Neue Frames":"New frames","Keine neuen Frames seit mindestens 15 s":"No new frames for at least 15 s","Warte auf Frames":"Waiting for frames","Videostream beendet. Bild-Modus wird versucht …":"Video stream ended. Trying still-image mode …","Live-Server beendet. Bild-Modus wird versucht …":"Live server stopped. Trying still-image mode …","Am Handy: Zweites Android per OTG-Adapter anstecken und „Android verbinden“ tippen – oder den Link am PC öffnen.":"On your phone, connect a second Android device via OTG and select Connect Android, or open this link on a computer.","Bereit. Handy per USB anstecken und auf „Android verbinden“ klicken.":"Ready. Connect your phone via USB and select Connect Android.","Android ist zu alt für Live-Video (mind. Android 5). Bild-Modus wird genutzt.":"Android is too old for live video (Android 5 minimum). Using still-image mode.","Display-Ausschaltbefehl gesendet.":"Screen-off command sent.","Display-Einschaltbefehl gesendet.":"Screen-on command sent.","Gerät":"Device","(keine Ausgabe)":"(no output)","APK auf dem verbundenen Android installieren?\n":"Install APK on the connected Android device?\n","Datei nach Android/Download übertragen? Gleichnamige Dateien können überschrieben werden.\n":"Transfer file to Android/Download? Existing files with the same name may be overwritten.\n"});
 const translationFragments = [["Bibliotheken konnten nicht geladen werden (","Could not load libraries ("],["). Prüfe Internet/Adblocker und lade neu.","). Check your internet connection and content blocker, then reload."],["USB ist belegt oder gesperrt: ","USB is busy or blocked: "],["Keine Antwort vom Handy: ","No response from phone: "],["Verbindung fehlgeschlagen: ","Connection failed: "],[". Klicke ins Bild zum Steuern, tippe zum Schreiben.",". Click the screen to control it and type to enter text."],["Videostream beendet: ","Video stream stopped: "],["Live-Video nicht möglich (","Live video unavailable ("],["). Wechsle in den Bild-Modus …","). Switching to still-image mode …"],["Taste fehlgeschlagen: ","Key press failed: "],["Text senden fehlgeschlagen: ","Text transfer failed: "],["Befehl fehlgeschlagen: ","Command failed: "],["Bild-Modus: ","Still-image mode: "],[". Bitte Handy entsperren und Bild neu starten.",". Unlock your phone and restart video."],[" wird übertragen …"," is being transferred …"],["Übertragung: ","Transfer: "],[" wird installiert …"," is being installed …"],[" installiert ✓"," installed ✓"],["Installation: ","Installation: "],[" wurde nach Download übertragen ✓"," transferred to Download ✓"],["Übertragung fehlgeschlagen: ","Transfer failed: "],[". Eine unvollständige Datei kann auf dem Gerät verbleiben.",". An incomplete file may remain on the device."],["Displaysteuerung fehlgeschlagen: ","Screen control failed: "],["Aufnahme nicht möglich: ","Recording unavailable: "],["Screenshot fehlgeschlagen: ","Screenshot failed: "]];
 function tr(text) { if (!english) return text; if (Object.hasOwn(translations,text)) return translations[text]; return translationFragments.reduce((out,[from,to])=>out.replace(from,to),text); }
 
@@ -291,14 +291,34 @@ async function startLive(token) {
   }
 }
 
+let frameHealth = "unknown";
+function frameActivity(count, previous, quietMs) {
+  if (!Number.isFinite(count) || count < 0) return "unknown";
+  if (count > previous) return "active";
+  return quietMs >= 15000 ? "quiet" : "waiting";
+}
 function fpsMeter(token) {
-  let last = 0;
+  let last = 0, lastSample = performance.now(), lastFrame = lastSample;
+  frameHealth = "waiting";
   const t = setInterval(() => {
-    if (token !== epoch || !decoder || mode !== "live") { clearInterval(t); if (token === epoch) ui.fps.textContent = ""; return; }
-    const n = decoder.framesRendered;
-    ui.fps.textContent = (n - last) + " FPS";
-    last = n;
-  }, 1000);
+    if (token !== epoch || !decoder || mode !== "live") {
+      clearInterval(t);
+      if (token === epoch) { ui.fps.textContent = ""; frameHealth = "unknown"; }
+      return;
+    }
+    const now = performance.now(), n = decoder.framesRendered;
+    if (document.hidden) {
+      last = Number.isFinite(n) ? n : 0;
+      lastSample = lastFrame = now;
+      frameHealth = "waiting";
+      return;
+    }
+    if (n > last || now-lastSample > 3000) lastFrame = now;
+    frameHealth = frameActivity(n,last,now-lastFrame);
+    ui.fps.textContent = Number.isFinite(n) ? Math.max(0,Math.round((n-last)*1000/Math.max(1,now-lastSample)))+" FPS" : "— FPS";
+    last = Number.isFinite(n) ? n : 0;
+    lastSample = now;
+  },1000);
 }
 
 // ---------- Dezente Spendenbitte (nach 4 Min. erfolgreicher Nutzung, max. alle 7 Tage) ----------
@@ -769,6 +789,7 @@ function diagnosticRows() {
     ["Videoaufnahme", available(typeof MediaRecorder !== "undefined" && typeof HTMLCanvasElement.prototype.captureStream === "function")],
     ["ADB-Verbindung", adb && !stopping ? "Verbunden" : "Nicht verbunden"],
     ["Bildmodus", mode === "live" ? "Live" : mode === "fallback" ? "Einzelbilder" : "Kein Bild"],
+    ["Bildaktivität", mode !== "live" ? "—" : frameHealth === "active" ? "Neue Frames" : frameHealth === "quiet" ? "Keine neuen Frames seit mindestens 15 s" : frameHealth === "waiting" ? "Warte auf Frames" : "Nicht verfügbar"],
     ["Bildgröße", mode === "live" && canvas?.width && canvas?.height ? canvas.width + " × " + canvas.height : "—"],
     ["Aufnahme", recording ? "Aktiv / Abschluss" : "Inaktiv"],
   ];
@@ -795,6 +816,7 @@ const diagnosticTips = {
 };
 function currentDiagnosticAdvice() {
   const key = diagnosticAdvice({secure:window.isSecureContext,usb:!!navigator.usb,libraries:!!(manager&&L),stopping:!!stopping,connected:!!adb,mode});
+  if (key === "live" && frameHealth === "quiet") return english ? "No new frames for at least 15 seconds. A static screen can be normal; if the phone image does not respond, try Restart video." : "Seit mindestens 15 Sekunden keine neuen Frames. Bei einem statischen Bildschirm kann das normal sein. Reagiert das Bild nicht, wähle Bild neu starten.";
   return diagnosticTips[key][english?1:0];
 }
 function renderDiagnostics() {
