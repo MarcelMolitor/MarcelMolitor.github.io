@@ -1,6 +1,6 @@
 ---
 title: Küchenlabor ohne Labor
-subtitle: Elf Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
+subtitle: Zwölf Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
 date: November 2026
@@ -8,7 +8,7 @@ date: November 2026
 
 # Das Experiment beginnt mit einer Schublade
 
-Stelle dir elf Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee und Leinsamen haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir zwölf Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen und Hanfsamen haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
 Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
@@ -164,9 +164,23 @@ Eine Veränderung des Lipidprofils ist nicht automatisch eine stärkere oder sch
 
 **Auflösung.** Ein verändertes Lipidprofil nach einer Ernährungsintervention im Mausmodell ist kein Nachweis einer bestimmten CB1- oder CB2-Wirkung beim Menschen. Die ausgewählten Studien wurden anhand öffentlich zugänglicher Zusammenfassungen eingeordnet. Sie erlauben keine quantitative Empfehlung zum Verzehr von Leinsamen zur Veränderung eines individuellen ECS-Tonus.
 
-# Die Gegenüberstellung · Elf Lebensmittel, elf verschiedene Fragen
+# Hanfsamen · Ein Pflanzenname ist noch kein Wirkmechanismus
 
-Lege deine elf Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Hanfsamen enthalten unter anderem Linolsäure und Alpha-Linolensäure. Eine Untersuchung von 29 Industriehanfsorten aus dem Jahr 2024 fand Unterschiede in der Fettsäurezusammensetzung. [Originalarbeit, PMID 38254511](https://pubmed.ncbi.nlm.nih.gov/38254511/). Laut Bundesinstitut für Risikobewertung enthalten Hanfsamen von Natur aus keine Cannabinoide; THC-Rückstände können durch Kontakt mit anderen Pflanzenteilen entstehen. [BfR, Fragen und Antworten zu hanfhaltigen Lebensmitteln](https://www.bfr.bund.de/en/release/questions-and-answers-on-the-health-risks-of-food-and-feed-containing-hemp/).
+
+## Das Endocannabinoidom im Vergleich
+
+Ben Necib und Kollegen verglichen 2022 Hanfsamen und Leinsamen in einem Mausmodell mit fett- und zuckerreicher Ernährung. Beide Interventionen veränderten mehrere aus Omega-3-Fettsäuren gebildete Lipidmediatoren. Die Veränderungen waren vom untersuchten Gewebe abhängig. Auch Parameter der Darmbarriere wurden untersucht. [Originalarbeit, DOI 10.3389/fimmu.2022.882455](https://doi.org/10.3389/fimmu.2022.882455).
+
+Das erweiterte Endocannabinoidom umfasst neben klassischen Endocannabinoiden weitere verwandte Lipidmediatoren, ihre Stoffwechselenzyme und molekularen Zielstrukturen. Die Konzentration eines solchen Lipids ist nicht gleich der Aktivität eines bestimmten Rezeptors.
+
+**Deine Notiz.** Vergleiche die Kapitel über Leinsamen und Hanfsamen. Beide verweisen auf dieselbe Mausstudie von 2022. Wie viele unabhängige Studien liegen für diesen Vergleich vor? Welche Endpunkte wurden tatsächlich gemessen?
+
+**Auflösung.** Zwei Lebensmittelprofile können auf dieselbe Studie zurückgehen. Zähle sie daher nicht als zwei unabhängige Bestätigungen. Die Studie liefert Hinweise auf ernährungsabhängige Lipidveränderungen im Mausmodell, aber keinen Nachweis einer direkten CB1- oder CB2-Aktivierung oder einer klinischen Wirkung beim Menschen. Die Übung verlangt keine Ernährungsintervention.
+
+# Die Gegenüberstellung · Zwölf Lebensmittel, zwölf verschiedene Fragen
+
+Lege deine zwölf Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
 
 | Lebensmittel | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
@@ -181,6 +195,7 @@ Lege deine elf Karteikarten nebeneinander. Du hast jetzt keine Rangliste der ges
 | Olivenöl | Ölsäure als möglicher OEA-Vorläufer | PPARα und GPR119 (OEA, präklinisch) | Wurde der Ausgangsstoff oder der gebildete Botenstoff untersucht? |
 | Grüner Tee | Catechine und Kaempferol | CB1-Bindung bzw. FAAH-Hemmung in getrennten Assays | Sind Bindung und Enzymhemmung vergleichbar? |
 | Leinsamen | Alpha-Linolensäure | Lipidstoffwechsel; keine direkte Rezeptorzuordnung | Welche Lipidmediatoren wurden in welchem Gewebe gemessen? |
+| Hanfsamen | Linolsäure und Alpha-Linolensäure | Erweitertes Endocannabinoidom, präklinisch | Sind die Belege unabhängig oder stammt der Vergleich aus derselben Studie? |
 
 Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
