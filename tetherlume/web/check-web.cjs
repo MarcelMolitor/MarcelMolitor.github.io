@@ -34,6 +34,14 @@ const time=extract('recordingTime');
 for(const [ms,expected] of [[0,'00:00'],[999,'00:00'],[59000,'00:59'],[60000,'01:00'],[300000,'05:00']])test('Timer '+ms,()=>assert.equal(time(ms),expected));
 const advice=extract('performanceAdvice');
 for(const [state,expected] of [[{},"normal"],[{"connected":false},"offline"],[{"stopping":true},"offline"],[{"mode":"fallback"},"fallback"],[{"mode":"none"},"waiting"],[{"health":"quiet","lowSamples":5},"quiet"],[{"health":"waiting"},"waiting"],[{"lowSamples":4},"normal"],[{"lowSamples":5},"lower"],[{"lowSamples":5,"economy":true},"economy"]])test('Performance advice '+expected,()=>assert.equal(advice({...{"connected":true,"stopping":false,"mode":"live","health":"active","lowSamples":0,"economy":false},...state}),expected));
+const battery=extract('parseBatteryLevel');
+for(const [raw,expected] of [['  level: 0',0],['level: 100',100],['level: 101',null],['level: 73\n',73],['other: 55',null],['level: -1',null],['level: 50%',null],['',null]])test('Battery '+JSON.stringify(raw),()=>assert.equal(battery(raw),expected));
+const shortcut=extract('navigationShortcut');
+const altLeft={altKey:true,key:'ArrowLeft'};
+for(const [event,enabled,expected] of [[altLeft,true,4],[{...altLeft,key:'ArrowUp'},true,3],[{...altLeft,key:'ArrowRight'},true,187],[altLeft,false,null],[{...altLeft,ctrlKey:true},true,null],[{...altLeft,repeat:true},true,null],[{...altLeft,isComposing:true},true,null],[{...altLeft,key:'a'},true,null],[{...altLeft,getModifierState:()=>true},true,null]])test('Navigation shortcut '+JSON.stringify(event)+' enabled='+enabled,()=>assert.equal(shortcut(event,enabled),expected));
+const dashboard=extract('dashboardValues');
+const connected={connected:true,stopping:false,connecting:false,mode:'live',fps:'24 FPS',recording:false};
+for(const [state,expected] of [[{},['Verbunden','Live','24 FPS','Inaktiv']],[{connected:false},['Nicht verbunden','—','—','Inaktiv']],[{connected:false,connecting:true},['Verbinde …','—','—','Inaktiv']],[{stopping:true},['Trennt …','—','—','Inaktiv']],[{mode:'fallback',recording:true},['Verbunden','Einzelbilder','—','Aktiv / Abschluss']]])test('Dashboard '+JSON.stringify(state),()=>assert.equal(JSON.stringify(dashboard({...connected,...state})),JSON.stringify(expected)));
 async function recoveryChecks() {
   const start=js.indexOf('async function recoverVideo(');
   const end=js.indexOf('\nasync function startLive(',start);
