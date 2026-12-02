@@ -18,6 +18,9 @@ static BOOL mirrorArranged;
 static BOOL mirrorRecord;
 static BOOL mirrorControls=TRUE;
 static BOOL mirrorClosing;
+static ULONGLONG mirrorCloseStarted;
+static BOOL mirrorCloseNotice;
+static BOOL mirror_window_valid(void);
 static BOOL desktopDocked;
 static int mirrorMode=1;
 static int videoProfile=1;
@@ -33,6 +36,12 @@ static const wchar_t *video_options(int profile){
     }
 }
 static HWND mirrorWindow;
+static BOOL mirror_window_valid(void){
+    DWORD pid=0;
+    if(!session || !mirrorWindow || !IsWindow(mirrorWindow))return FALSE;
+    GetWindowThreadProcessId(mirrorWindow,&pid);
+    return pid!=0 && pid==GetProcessId(session);
+}
 static BOOL CALLBACK find_mirror(HWND hwnd, LPARAM arg) {
     DWORD pid=0; GetWindowThreadProcessId(hwnd,&pid);
     if(pid!=(DWORD)arg || !IsWindowVisible(hwnd) || GetWindow(hwnd,GW_OWNER)) return TRUE;
@@ -383,7 +392,7 @@ static void launch_transport(HWND w, BOOL record, const wchar_t *endpoint) {
     if (log!=INVALID_HANDLE_VALUE) CloseHandle(log);
     if (input!=INVALID_HANDLE_VALUE) CloseHandle(input);
     if (!ok) { status(w,tr(L"Could not launch scrcpy.",L"scrcpy konnte nicht gestartet werden.")); return; }
-    CloseHandle(pi.hThread); session=pi.hProcess; nativeWifiSession=endpoint!=NULL; sessionEndpoint[0]=0; if(endpoint)StringCchCopyW(sessionEndpoint,ARRAYSIZE(sessionEndpoint),endpoint); mirrorArranged=FALSE; mirrorRecord=record; mirrorClosing=FALSE; desktopDocked=FALSE;
+    CloseHandle(pi.hThread); session=pi.hProcess; nativeWifiSession=endpoint!=NULL; sessionEndpoint[0]=0; if(endpoint)StringCchCopyW(sessionEndpoint,ARRAYSIZE(sessionEndpoint),endpoint); mirrorArranged=FALSE; mirrorRecord=record; mirrorClosing=FALSE; mirrorCloseStarted=0; mirrorCloseNotice=FALSE; desktopDocked=FALSE;
     EnableWindow(GetDlgItem(w,102),FALSE); EnableWindow(GetDlgItem(w,103),FALSE);
     EnableWindow(GetDlgItem(w,148),FALSE); EnableWindow(GetDlgItem(w,147),FALSE);
     EnableWindow(GetDlgItem(w,127),FALSE);
@@ -646,9 +655,9 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         case 128:
             if(session && IsWindow(mirrorWindow) && !mirrorClosing){if(IsIconic(mirrorWindow)) ShowWindow(mirrorWindow,SW_RESTORE); SetForegroundWindow(mirrorWindow);} return TRUE;
         case 129:
-            if(session && IsWindow(mirrorWindow) && !mirrorClosing && PostMessageW(mirrorWindow,WM_CLOSE,0,0)){
-                mirrorClosing=TRUE; enable_actions(w,FALSE); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE);
-                status(w,tr(L"Closing session safely…",L"Verbindung wird sicher beendet…"));
+            if(mirror_window_valid() && !mirrorClosing && PostMessageW(mirrorWindow,WM_CLOSE,0,0)){
+                mirrorClosing=TRUE; mirrorCloseStarted=GetTickCount64(); mirrorCloseNotice=FALSE; enable_actions(w,FALSE); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE);
+                status(w,mirrorRecord?tr(L"Finalizing MP4. Please keep Tetherlume open.",L"MP4 wird abgeschlossen. Tetherlume geöffnet lassen."):tr(L"Closing session safely…",L"Verbindung wird sicher beendet…"));
             } return TRUE;
         case 145: {
             if(!session){
@@ -723,9 +732,13 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         }return TRUE;
     }
     if (msg==WM_TIMER && wp==1 && session && WaitForSingleObject(session,0)==WAIT_TIMEOUT) {
+        if(mirrorClosing && !mirrorCloseNotice && GetTickCount64()-mirrorCloseStarted>=15000){
+            mirrorCloseNotice=TRUE;
+            status(w,mirrorRecord?tr(L"Recording finalization is taking longer. Do not force-close scrcpy; the MP4 could be damaged.",L"Aufnahmeabschluss dauert länger. scrcpy nicht zwangsweise beenden; die MP4-Datei könnte beschädigt werden."):tr(L"Session is still closing. The process has not exited yet.",L"Sitzung wird noch beendet. Der Prozess läuft weiterhin."));
+        }
         arrange_mirror(w);
         if(mirrorArranged && !mirrorClosing && IsWindow(mirrorWindow)){if(!actionProcess)enable_actions(w,TRUE);EnableWindow(GetDlgItem(w,128),TRUE);EnableWindow(GetDlgItem(w,129),TRUE);}
-        if(mirrorArranged && !mirrorClosing) status(w,mirrorRecord?tr(L"Recording active. Close the device window to save MP4.",L"Aufnahme aktiv. Gerätefenster schließen, um MP4 zu speichern."):tr(L"Device screen connected. Alt+W fits the window; Alt+F toggles fullscreen.",L"Gerätebildschirm verbunden. Alt+W passt das Fenster an; Alt+F wechselt Vollbild."));
+        if(mirrorArranged && !mirrorClosing && mirror_window_valid()) status(w,mirrorRecord?tr(L"Recording active. Close the device window to save MP4.",L"Aufnahme aktiv. Gerätefenster schließen, um MP4 zu speichern."):tr(L"Device screen connected. Alt+W fits the window; Alt+F toggles fullscreen.",L"Gerätebildschirm verbunden. Alt+W passt das Fenster an; Alt+F wechselt Vollbild."));
         return TRUE;
     }
     if (msg==WM_TIMER && wp==1 && session && WaitForSingleObject(session,0)==WAIT_OBJECT_0) {
