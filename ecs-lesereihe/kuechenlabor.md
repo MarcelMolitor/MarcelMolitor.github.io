@@ -1,6 +1,6 @@
 ---
 title: Küchenlabor ohne Labor
-subtitle: Vier Gewürze und die Kunst, einen Rezeptorbefund zu lesen
+subtitle: Fünf Gewürze und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
 date: November 2026
@@ -8,9 +8,9 @@ date: November 2026
 
 # Das Experiment beginnt mit einer Schublade
 
-Hol vier Gewürze aus der Küche oder stelle sie dir nebeneinander vor. Schwarzer Pfeffer, Ingwer, Zimt und Senf haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir fünf Gewürze nebeneinander vor. Schwarzer Pfeffer, Ingwer, Zimt, Senf und Chili haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
-Dieses Lesebuch führt durch vier seiner Einträge. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
+Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
 Der Atlas führt neben den klassischen Cannabinoidrezeptoren CB1 und CB2 auch verwandte Zielstrukturen auf. Darunter sind TRP-Kanäle, die den Durchtritt von Ionen durch Zellmembranen ermöglichen. Eine Seite im selben Atlas zu haben bedeutet also nicht, dass Zimt und Pfeffer auf denselben Rezeptor wirken. Der Reiz des Vergleichs liegt gerade darin, die Unterschiede aufzuspüren.
 
@@ -48,9 +48,25 @@ Ein Senfglas trägt dagegen einen Produktnamen. Er beschreibt keine einheitliche
 
 **Deine Notiz.** Öffne die drei Profile und lege sie in den Vergleich. Welche Angabe taucht mehrfach auf? Prüfe anschließend, ob hinter mehreren Verweisen dieselbe Originalarbeit steht. Drei passende Einträge können auf genau einen experimentellen Vergleich zurückgehen. Zähle für eine Literaturübersicht deshalb die unterschiedlichen Studien.
 
-# Die Gegenüberstellung · Vier Gewürze, vier verschiedene Fragen
+# Chili · Warum eine Antwort mit der Zeit kleiner werden kann
 
-Lege deine vier Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Ein Stück Chili kann sich heiß anfühlen, obwohl seine Temperatur unverändert bleibt. Capsaicin ist ein Beispiel dafür, wie chemische und thermische Reize an einem gemeinsamen molekularen Ziel zusammentreffen können. Caterina und Kollegen beschrieben 1997 einen durch Capsaicin und Wärme aktivierbaren Kationenkanal, heute TRPV1 genannt. [Originalarbeit, DOI 10.1038/39807](https://doi.org/10.1038/39807).
+
+Stelle dir nun zwei gedachte Messkurven vor. In beiden wird ein TRPV1-Kanal wiederholt aktiviert. In der zweiten fällt die Antwort schwächer aus. Bedeutet das, dass weniger Capsaicin vorhanden ist? Nicht zwangsläufig. Die Empfindlichkeit des Kanals kann sich verändern. Mohapatra und Nau untersuchten 2005 die calciumabhängige Desensitisierung von TRPV1 und die Beteiligung regulatorischer Enzyme. [Originalarbeit, PMID 15691846](https://pubmed.ncbi.nlm.nih.gov/15691846/).
+
+## Das Gedankenexperiment
+
+Zeichne zwei senkrechte Striche als Zeitpunkte einer hypothetischen Reizung. Zeichne danach zwei unterschiedlich hohe Antwortkurven. Beschrifte die waagerechte Achse mit Zeit und die senkrechte mit relativer Kanalantwort. Das sind erfundene Übungskurven, keine Studiendaten.
+
+**Deine Notiz.** Welche Bedingungen müssten gleich bleiben, damit du die beiden Antworten vergleichen kannst? Denke an die Capsaicinkonzentration, Temperatur, Calciumverfügbarkeit und den zeitlichen Abstand.
+
+**Auflösung.** Eine schwächere zweite Antwort kann auf Desensitisierung hinweisen. Ohne geeignete Kontrollen lassen sich andere Ursachen nicht ausschließen. Auch eine subjektiv schwächere Schärfe beweist nicht unmittelbar eine Veränderung der Zahl funktionsfähiger TRPV1-Kanäle. Eine Übersicht zur Verbindung von TRPV1-Funktion und Schärfewahrnehmung erläutert diese unterschiedlichen Ebenen. [Übersicht, DOI 10.1155/2016/1512457](https://doi.org/10.1155/2016/1512457).
+
+Du brauchst für diese Übung weder Chili zu essen noch konzentriertes Capsaicin anzuwenden. Es geht darum, Messungen zu interpretieren. Die drei Quellen wurden anhand öffentlich zugänglicher Publikationsinformationen ausgewählt; sie belegen keinen allgemeinen gesundheitlichen Nutzen von Chili und bilden keine systematische Literaturübersicht.
+
+# Die Gegenüberstellung · Fünf Gewürze, fünf verschiedene Fragen
+
+Lege deine fünf Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
 
 | Gewürz | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
@@ -58,6 +74,7 @@ Lege deine vier Karteikarten nebeneinander. Du hast jetzt keine Rangliste der ge
 | Ingwer | [6]-Gingerol | TRPV1 | Wurden menschliche Zellen oder ganze Personen untersucht? |
 | Zimt | Zimtaldehyd | TRPA1 | Wurde eine Kanalantwort oder eine subjektive Empfindung gemessen? |
 | Senf | Isothiocyanate | TRPA1 | Wurde ein Einzelstoff oder ein Lebensmittel untersucht? |
+| Chili | Capsaicin | TRPV1 | Wie verändert sich die Antwort bei wiederholter Aktivierung? |
 
 Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
@@ -70,7 +87,7 @@ Stell dir vor, du liest den Satz: „Vier Gewürze aktivieren das Endocannabinoi
 - **Endocannabinoid-System:** Geht es um CB1 oder CB2 oder um einen verwandten Ionenkanal?
 - **Schützen die Gesundheit:** Gibt es tatsächlich einen entsprechenden klinischen Endpunkt?
 
-**Auflösung.** Die vier Lesekarten tragen diese pauschale Überschrift nicht. Ein vorsichtigerer Satz wäre: „Einzelne Bestandteile dieser Gewürze wurden in unterschiedlichen experimentellen Modellen an Cannabinoid-Rezeptoren und verwandten Ionenkanälen untersucht.“ Auch dieser Satz ersetzt nicht die Prüfung der jeweiligen Originalarbeit.
+**Auflösung.** Die Lesekarten tragen diese pauschale Überschrift nicht. Ein vorsichtigerer Satz wäre: „Einzelne Bestandteile dieser Gewürze wurden in unterschiedlichen experimentellen Modellen an Cannabinoid-Rezeptoren und verwandten Ionenkanälen untersucht.“ Auch dieser Satz ersetzt nicht die Prüfung der jeweiligen Originalarbeit.
 
 ## Dein Quellenprotokoll
 
@@ -82,7 +99,7 @@ Vergleiche danach deine beiden Notizen. Kannst du die Antworten überhaupt auf d
 
 # Deine persönliche Lesekarte
 
-Suche im Foodatlas eine fünfte Zutat. Nimm dir zunächst nur eine einzige Zuordnung vor. Übertrage sie in diese Vorlage:
+Suche im Foodatlas eine weitere Zutat. Nimm dir zunächst nur eine einzige Zuordnung vor. Übertrage sie in diese Vorlage:
 
 - **Lebensmittel und Form:** Welche Probe wurde tatsächlich untersucht?
 - **Verbindung und Ziel:** Ist das Molekül im Lebensmittel nachgewiesen, am Rezeptor geprüft oder beides?
@@ -90,10 +107,10 @@ Suche im Foodatlas eine fünfte Zutat. Nimm dir zunächst nur eine einzige Zuord
 - **Mein vorsichtiger Ergebnissatz:** Welches Verb bezeichnet die Messung am genauesten?
 - **Der fehlende Schritt:** Welche Untersuchung wäre nötig, um den nächsten Schluss zu tragen?
 
-Der Dokumentationsfilter hilft beim Auffinden gut beschriebenen Materials. Vollständige Felder machen einen Eintrag leichter prüfbar. Für die Bewertung der Evidenz bleiben Studiendesign, Vergleichsgruppe und Übertragbarkeit entscheidend. Das schönste Ergebnis der Übung kann eine präzise Lücke sein. Wer „Das wissen wir aus dieser Studie noch nicht“ begründen kann, hat mehr gelernt als jemand, der sich vier Rezeptornamen gemerkt hat.
+Der Dokumentationsfilter hilft beim Auffinden gut beschriebenen Materials. Vollständige Felder machen einen Eintrag leichter prüfbar. Für die Bewertung der Evidenz bleiben Studiendesign, Vergleichsgruppe und Übertragbarkeit entscheidend. Das schönste Ergebnis der Übung kann eine präzise Lücke sein. Wer „Das wissen wir aus dieser Studie noch nicht“ begründen kann, hat mehr gelernt als jemand, der sich Rezeptornamen gemerkt hat.
 
 ## Weiterlesen und unterstützen
 
-**Datengrundlage:** Öffentlicher [Endocannabinoid Foodatlas](https://marcelmolitor.github.io/ecs-food-atlas/) von Marcel Molitor, eingesehen am 26. November 2026. Verwendet wurden die Lebensmittelprofile, die Forschungsmodell-Filter und die bei den Beispielen verlinkten Originalarbeiten. Die Auswahl ist ein Leseführer und keine systematische Literaturübersicht. Erste Ausgabe, KI-gestützte Redaktion.
+**Datengrundlage:** Öffentlicher [Endocannabinoid Foodatlas](https://marcelmolitor.github.io/ecs-food-atlas/) von Marcel Molitor, eingesehen am 26. November 2026. Verwendet wurden die Lebensmittelprofile, die Forschungsmodell-Filter und die bei den Beispielen verlinkten Originalarbeiten. Die Auswahl ist ein Leseführer und keine systematische Literaturübersicht. Erweiterter Manuskriptentwurf, KI-gestützte Redaktion.
 
 Wenn dir die Lesekarte beim nächsten Fachartikel hilft, kannst du die kostenlose Pflege des Atlas freiwillig unterstützen. [Zum PayPal-Profil](https://www.paypal.biz/molitormarcel93).
