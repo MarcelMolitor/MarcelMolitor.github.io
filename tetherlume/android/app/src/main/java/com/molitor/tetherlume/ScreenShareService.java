@@ -55,7 +55,10 @@ public class ScreenShareService extends Service {
     private VirtualDisplay display;
     private ImageReader reader;
     private HandlerThread thread;
-    private ServerSocket server;
+    private volatile ServerSocket server;
+    private final Object socketLock = new Object();
+    private final java.util.Set<Socket> clients = new java.util.HashSet<>();
+    private static final int MAX_CLIENTS = 4;
     private volatile boolean running;
     private final Object frameLock = new Object();
     private byte[] frame;
@@ -72,7 +75,7 @@ public class ScreenShareService extends Service {
         byte[] secret = new byte[24]; new SecureRandom().nextBytes(secret);
         key = android.util.Base64.encodeToString(secret, android.util.Base64.URL_SAFE | android.util.Base64.NO_WRAP | android.util.Base64.NO_PADDING);
         String ip = localIp();
-        shareUrl = "http://" + (ip == null ? "IP-ADRESSE" : ip) + ":" + PORT + "/?k=" + key;
+        if (ip == null) { stopSelf(); return START_NOT_STICKY; }
         Notification n = notification();
         if (Build.VERSION.SDK_INT >= 29) startForeground(NOTIFICATION_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
         else startForeground(NOTIFICATION_ID, n);
@@ -84,7 +87,7 @@ public class ScreenShareService extends Service {
             if (projection == null) { stopSelf(); return START_NOT_STICKY; }
             running = true;
             startCapture();
-            startServer();
+            startServer(ip);
         } catch (Exception e) {
             stopSelf();
         }
@@ -135,15 +138,27 @@ public class ScreenShareService extends Service {
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, reader.getSurface(), null, handler);
     }
 
-    private void startServer() {
+    private void startServer(String ip) {
         new Thread(() -> {
-            try (ServerSocket s = new ServerSocket(PORT, 8, InetAddress.getByName(localIp()))) {
-                server = s;
+            try (ServerSocket s = new ServerSocket(PORT, 8, InetAddress.getByName(ip))) {
+                synchronized (socketLock) {
+                    if (!running) return;
+                    server = s;
+                    shareUrl = "http://" + ip + ":" + PORT + "/?k=" + key;
+                }
+                sendBroadcast(new Intent(MainActivity.ACTION_CHANGED).setPackage(getPackageName()));
                 while (running) {
                     Socket c = s.accept();
-                    new Thread(() -> handle(c), "client").start();
+                    synchronized (socketLock) {
+                        if (!running || clients.size() >= MAX_CLIENTS) { c.close(); continue; }
+                        clients.add(c);
+                    }
+                    new Thread(() -> {
+                        try { handle(c); }
+                        finally { synchronized (socketLock) { clients.remove(c); } }
+                    }, "client").start();
                 }
-            } catch (Exception ignored) { stopSelf(); }
+            } catch (Exception ignored) { if (running) stopSelf(); }
         }, "server").start();
     }
 
@@ -176,7 +191,8 @@ public class ScreenShareService extends Service {
         while (running) {
             byte[] f;
             synchronized (frameLock) {
-                while (running && frameNo == seen) frameLock.wait(2000);
+                while (running && (frame == null || frameNo == seen)) frameLock.wait(2000);
+                if (!running) return;
                 f = frame; seen = frameNo;
             }
             if (f == null) continue;
@@ -215,7 +231,8 @@ public class ScreenShareService extends Service {
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, CHANNEL) : legacyBuilder();
         return b.setSmallIcon(android.R.drawable.ic_menu_share)
                 .setContentTitle("Tetherlume teilt deinen Bildschirm")
-                .setContentText(shareUrl)
+                .setContentText("Local screen sharing · HTTP")
+                .setVisibility(Notification.VISIBILITY_PRIVATE)
                 .setContentIntent(open)
                 .setOngoing(true)
                 .addAction(new Notification.Action.Builder(null, "Beenden", stop).build())
@@ -244,10 +261,14 @@ public class ScreenShareService extends Service {
 
     @Override
     public void onDestroy() {
-        running = false;
-        shareUrl = null;
-        synchronized (frameLock) { frameLock.notifyAll(); }
-        try { if (server != null) server.close(); } catch (Exception ignored) { }
+        synchronized (socketLock) {
+            running = false;
+            shareUrl = null;
+            try { if (server != null) server.close(); } catch (Exception ignored) { }
+            for (Socket c : clients) { try { c.close(); } catch (Exception ignored) { } }
+            clients.clear();
+        }
+        synchronized (frameLock) { frame = null; frameLock.notifyAll(); }
         try { if (display != null) display.release(); } catch (Exception ignored) { }
         try { if (reader != null) reader.close(); } catch (Exception ignored) { }
         try { if (projection != null) projection.stop(); } catch (Exception ignored) { }
