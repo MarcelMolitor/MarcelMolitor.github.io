@@ -7,7 +7,7 @@ Free, open-source Windows launcher for scrcpy. Mirror and control one USB-connec
 
 **[Download Tetherlume for Windows (setup, Windows 10/11, 64-bit)](https://github.com/MarcelMolitor/MarcelMolitor.github.io/releases/download/tetherlume-windows-latest/Tetherlume-Setup.exe)** – includes scrcpy. [SHA-256 checksum](https://github.com/MarcelMolitor/MarcelMolitor.github.io/releases/download/tetherlume-windows-latest/SHA256.txt)
 
-Windows SmartScreen may warn about new programs: choose "More info" → "Run anyway".
+Windows SmartScreen may warn about unsigned or unfamiliar programs. Verify the source, signature status and checksum before installation; do not bypass warnings for an untrusted download.
 
 `MOLITOR-Android-Desk.exe` in this folder is only the launcher and needs scrcpy; use the setup above.
 
@@ -41,6 +41,30 @@ Enable **Forward phone audio** (Handyton übertragen) before opening the device 
 ## Native Wi-Fi control (experimental)
 
 On Android 11 or later enable Wireless debugging in Developer options and pair the PC using the bundled ADB `adb pair IP:PAIRING_PORT` command and the phone's pairing code. Use the separate connection IP:port displayed on the main Wireless debugging screen, not the pairing port. Enter that private IPv4 address in Tetherlume and choose Connect Wi-Fi. Both devices must be on the same trusted local network. The desktop uses scrcpy TCP/IP connection mode and targets that endpoint for quick actions. Pairing is not bypassed; no automatic pairing, port scanning or internet connection is added. This feature requires real-device testing. Browser sharing and USB remain available.
+
+## Preview builds / Vorschauversionen
+
+The [Desktop preview workflow](https://github.com/MarcelMolitor/marcelmolitor.github.io/actions/workflows/tetherlume-desktop-preview.yml) compiles the native launcher on Windows, runs its self-tests and creates a ZIP artifact containing `Tetherlume-Preview.exe` and `SHA256.txt` only after successful checks. Artifacts expire after seven days. The public installer is not replaced.
+
+The preview is an unsigned launcher, not a complete installer. Use a separate test directory with the matching scrcpy distribution. Verify the SHA-256 checksum in PowerShell before testing:
+
+```powershell
+Get-FileHash .\Tetherlume-Preview.exe -Algorithm SHA256
+```
+
+Compare the hash against the checksum file from the same trusted workflow run. A matching checksum confirms file integrity, not publisher identity or safety. Do not bypass Windows security warnings for an untrusted executable.
+
+### Hardware acceptance checklist
+
+- USB: one authorized device, then an unauthorized device and a cable disconnect.
+- Auto-open: verify that manual session closure does not immediately reopen the device.
+- Video: rotate the phone and change quality profiles between sessions.
+- MP4: record a short clip, close the mirrored window normally and verify playback.
+- Wi-Fi: use a paired private IPv4 debugging endpoint; verify that incorrect ports fail without connecting to unrelated devices.
+- Tray and sign-in: confirm both options are opt-in and can be disabled again.
+- Record Windows version, Android version, preview commit and pass/fail results. Do not include device serial numbers or pairing codes.
+
+A passing native build is not a substitute for these hardware and installation checks.
 
 ## Build
 Use Zig 0.13.0 in the android-desk directory:
