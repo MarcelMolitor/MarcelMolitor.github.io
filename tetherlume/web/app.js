@@ -1,6 +1,10 @@
 // Tetherlume Web v5 – Android im Browser per WebUSB (ADB + scrcpy Live-Video)
 // Created by Marcel Molitor
-const VERSION = "5.7";
+const VERSION = "5.8";
+const english = new URLSearchParams(location.search).get("lang") === "en";
+const translations = {"Browser nicht unterstützt":"Browser not supported","Nicht verbunden":"Disconnected","Fehler":"Error","Kein Gerät ausgewählt.":"No device selected.","Verbinde …":"Connecting …","USB-Schnittstelle wird geöffnet …":"Opening USB interface …","Verbunden":"Connected","ADB verbunden. Live-Bild wird gestartet …":"ADB connected. Starting live video …","Verbindung zum Handy verloren.":"Device connection lost.","Live verbunden":"Live connected","Verbunden · kein Bild":"Connected · no picture","Warte auf Live-Bild …":"Waiting for live video …","Verbunden · Bild-Modus":"Connected · still-image mode","Getrennt.":"Disconnected.","USB-Kabel getrennt.":"USB cable disconnected.","Android verbinden":"Connect Android","USB nicht verfügbar":"USB unavailable","Laden fehlgeschlagen":"Loading failed","☀ Display an":"☀ Screen on","◐ Display aus":"◐ Screen off","■ Aufnahme beenden":"■ Stop recording","● Aufnahme starten":"● Start recording","⤡ Vollbild beenden":"⤡ Exit fullscreen","⤢ Vollbild":"⤢ Fullscreen","Diagnose kopieren":"Copy diagnostics","✓ Diagnose kopiert":"✓ Diagnostics copied","Verfügbar":"Available","Nicht verfügbar":"Unavailable","Sicherer Browserkontext":"Secure browser context","USB-Schnittstelle":"USB interface","ADB-Bibliotheken":"ADB libraries","Videoaufnahme":"Video recording","ADB-Verbindung":"ADB connection","Bildmodus":"Video mode","Bildgröße":"Frame size","Aufnahme":"Recording","Einzelbilder":"Still images","Kein Bild":"No picture","Aktiv / Abschluss":"Active / finalizing","Inaktiv":"Inactive"};
+function tr(text) { return english ? (translations[text] || text) : text; }
+
 const SERVER_VERSION = "3.3.3";
 const SERVER_FILE = "scrcpy-server-v3.3.3";
 const LIBS = {
@@ -29,13 +33,13 @@ let stopping = null;
 const log = [];
 
 function message(text, kind = "info") {
-  ui.note.textContent = text;
+  ui.note.textContent = tr(text);
   ui.note.dataset.kind = kind;
   log.push(new Date().toLocaleTimeString("de-DE") + " " + text);
   if (log.length > 60) log.shift();
   console.info("[Tetherlume]", text);
 }
-function setState(text, kind) { ui.state.textContent = text; ui.state.dataset.kind = kind || ""; }
+function setState(text, kind) { ui.state.textContent = tr(text); ui.state.dataset.kind = kind || ""; }
 function enable(on) {
   controls.forEach((b) => (b.disabled = !on));
   if (restartPending) { $("btn-restart").disabled = true; $("btn-screen").disabled = true; }
@@ -53,7 +57,7 @@ function showHelp(key) {
 async function loadLibs() {
   if (!window.isSecureContext || !navigator.usb) {
     setState("Browser nicht unterstützt", "bad");
-    ui.connect.textContent = "USB nicht verfügbar";
+    ui.connect.textContent = tr("USB nicht verfügbar");
     message(/iPhone|iPad/i.test(navigator.userAgent) ? "Auf dem iPhone geht es nicht (Apple erlaubt kein WebUSB). Öffne den Link am PC in Chrome oder Edge." : "WebUSB fehlt. Öffne die Seite in Chrome oder Edge (PC/Mac oder Android-Handy mit OTG).", "bad");
     showHelp("browser");
     return;
@@ -67,7 +71,7 @@ async function loadLibs() {
     manager = L.AdbDaemonWebUsbDeviceManager.BROWSER;
     if (!manager) throw new Error("WebUSB-Manager nicht verfügbar");
     ui.connect.disabled = false;
-    ui.connect.textContent = "Android verbinden";
+    ui.connect.textContent = tr("Android verbinden");
     setState("Nicht verbunden");
     const isMobile = /Android|Mobile/i.test(navigator.userAgent);
     message(isMobile ? "Am Handy: Zweites Android per OTG-Adapter anstecken und „Android verbinden“ tippen – oder den Link am PC öffnen." : "Bereit. Handy per USB anstecken und auf „Android verbinden“ klicken.");
@@ -75,7 +79,7 @@ async function loadLibs() {
     refreshUsbDevices();
 
   } catch (e) {
-    ui.connect.textContent = "Laden fehlgeschlagen";
+    ui.connect.textContent = tr("Laden fehlgeschlagen");
     setState("Fehler", "bad");
     message("Bibliotheken konnten nicht geladen werden (" + e.message + "). Prüfe Internet/Adblocker und lade neu.", "bad");
     showHelp("libs");
@@ -490,7 +494,7 @@ async function stopSession(silent) {
   device = undefined;
   canvas = undefined;
   screenOff = false;
-  $("btn-screen").textContent = "◐ Display aus";
+  $("btn-screen").textContent = tr("◐ Display aus");
   ui.screen.replaceChildren();
   ui.screen.hidden = true;
   ui.fallbackImg.hidden = true;
@@ -596,7 +600,7 @@ $("btn-screen").onclick = async () => {
     await active.controller.setScreenPowerMode(next ? 0 : 2);
     if (token !== epoch || active !== client) return;
     screenOff = next;
-    button.textContent = screenOff ? "☀ Display an" : "◐ Display aus";
+    button.textContent = screenOff ? tr("☀ Display an") : tr("◐ Display aus");
     message(screenOff ? "Display-Ausschaltbefehl gesendet." : "Display-Einschaltbefehl gesendet.", "ok");
   } catch (e) {
     if (token === epoch && active === client) message("Displaysteuerung fehlgeschlagen: " + e.message, "warn");
@@ -646,7 +650,7 @@ function syncRecordingButton() {
   const b = recordButton();
   if (!b) return;
   b.disabled = recording ? recording.recorder.state !== "recording" : !(mode === "live" && canvas?.captureStream && typeof MediaRecorder !== "undefined" && !stopping && !restartPending);
-  b.textContent = recording ? "■ Aufnahme beenden" : "● Aufnahme starten";
+  b.textContent = recording ? tr("■ Aufnahme beenden") : tr("● Aufnahme starten");
   b.setAttribute("aria-pressed", String(!!recording));
 }
 function stopRecording() {
@@ -729,7 +733,7 @@ $("full").onclick = async () => {
   try { document.fullscreenElement ? await document.exitFullscreen() : await ui.stage.requestFullscreen(); canvas?.focus(); }
   catch { message("Vollbild nicht möglich.", "warn"); }
 };
-document.addEventListener("fullscreenchange", () => ($("full").textContent = document.fullscreenElement ? "⤡ Vollbild beenden" : "⤢ Vollbild"));
+document.addEventListener("fullscreenchange", () => ($("full").textContent = document.fullscreenElement ? tr("⤡ Vollbild beenden") : tr("⤢ Vollbild")));
 ui.quality.onchange = () => { try { localStorage.setItem("tetherlume.quality", ui.quality.value); } catch {} if (mode === "live") $("btn-restart").click(); };
 try { const q = localStorage.getItem("tetherlume.quality"); if (q && [...ui.quality.options].some((o) => o.value === q)) ui.quality.value = q; } catch {}
 
@@ -754,15 +758,15 @@ function renderDiagnostics() {
   list.replaceChildren();
   for (const [label, value] of diagnosticRows()) {
     const dt = document.createElement("dt"), dd = document.createElement("dd");
-    dt.textContent = label; dd.textContent = value; list.append(dt,dd);
+    dt.textContent = tr(label); dd.textContent = tr(value); list.append(dt,dd);
   }
 }
 $("diag-refresh")?.addEventListener("click", renderDiagnostics);
 $("diag-panel")?.addEventListener("toggle", renderDiagnostics);
 $("diag").onclick = async () => {
   renderDiagnostics();
-  const report = ["Tetherlume Web v" + VERSION + " · scrcpy " + SERVER_VERSION, ...diagnosticRows().map(([k,v])=>k+": "+v)].join("\n");
-  try { await navigator.clipboard.writeText(report); $("diag").textContent = "✓ Diagnose kopiert"; setTimeout(() => ($("diag").textContent = "Diagnose kopieren"), 2500); }
+  const report = ["Tetherlume Web v" + VERSION + " · scrcpy " + SERVER_VERSION, ...diagnosticRows().map(([k,v])=>tr(k)+": "+tr(v))].join("\n");
+  try { await navigator.clipboard.writeText(report); $("diag").textContent = tr("✓ Diagnose kopiert"); setTimeout(() => ($("diag").textContent = "Diagnose kopieren"), 2500); }
   catch { window.prompt("Diagnose kopieren:", report); }
 };
 navigator.usb?.addEventListener("disconnect", (e) => {
