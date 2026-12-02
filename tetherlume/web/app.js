@@ -461,7 +461,13 @@ const KEYMAP = {
   ArrowUp: 19, ArrowDown: 20, ArrowLeft: 21, ArrowRight: 22,
   Home: 122, End: 123, PageUp: 92, PageDown: 93,
 };
+function navigationShortcut(e, enabled) {
+  if (!enabled || e.isComposing || e.repeat || e.ctrlKey || e.metaKey || e.shiftKey || !e.altKey || e.getModifierState?.("AltGraph")) return null;
+  return ({ArrowLeft:4,ArrowUp:3,ArrowRight:187})[e.key] ?? null;
+}
 function onKey(e) {
+  const shortcut = navigationShortcut(e, document.getElementById("nav-shortcuts")?.checked);
+  if (shortcut !== null && adb && !stopping && (mode === "live" || mode === "fallback")) { e.preventDefault(); void key(shortcut); return; }
   if (e.isComposing || e.keyCode === 229) return;
   if (e.ctrlKey && e.key.toLowerCase() === "v") return; // Einfügen über paste-Event
   if (e.ctrlKey || e.metaKey || e.altKey) {
