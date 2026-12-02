@@ -1,6 +1,6 @@
 ---
 title: Küchenlabor ohne Labor
-subtitle: Vierzehn Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
+subtitle: Sechzehn Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
 date: November 2026
@@ -8,7 +8,7 @@ date: November 2026
 
 # Das Experiment beginnt mit einer Schublade
 
-Stelle dir vierzehn Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen, Hanfsamen, Oregano und Minze haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir sechzehn Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen, Hanfsamen, Oregano, Minze, Knoblauch und Gewürznelken haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
 Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
@@ -194,9 +194,29 @@ Menthol ist ein charakteristischer Bestandteil verschiedener Minzarten. Zwei una
 
 **Auflösung.** Ein Kanalstrom im Zellmodell und eine wahrgenommene Abkühlung sind verschiedene Endpunkte. Menthol kann einen Kältereiz auf molekularer Ebene nachahmen, ohne dass daraus ein tatsächlicher Temperaturabfall folgt. TRPM8-Aktivierung beweist keine Aktivierung von CB1 oder CB2 und keine klinische Wirkung des Verzehrs von Minze. Die Aufgabe erfordert keinen Selbstversuch.
 
-# Die Gegenüberstellung · Vierzehn Lebensmittel, vierzehn verschiedene Fragen
+# Knoblauch · Wenn die Verarbeitung den Untersuchungsstoff verändert
 
-Lege deine vierzehn Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Beim Zerkleinern von Knoblauch entsteht durch die Alliinase aus Alliin unter anderem Allicin. Allicin ist instabil. Ein Extrakt aus frisch zerkleinertem Knoblauch ist deshalb nicht ohne Weiteres mit einem erhitzten Lebensmittel oder einer gereinigten Substanz vergleichbar. Bautista und Kollegen untersuchten 2005 Allicin und weitere Schwefelverbindungen an sensorischen Nervenzellen und TRPA1-exprimierenden Zellen. [Originalarbeit, PMID 16103371](https://pubmed.ncbi.nlm.nih.gov/16103371/).
+
+Eine weitere Originalarbeit aus demselben Jahr beschrieb auch TRPV1-Aktivierung durch Allicin. Eine Untersuchung von 2008 zeigte im experimentellen System die Bedeutung eines bestimmten Cysteinrests im N-terminalen Bereich von TRPV1. [PMID 15916949](https://pubmed.ncbi.nlm.nih.gov/15916949/) · [PMID 18297068](https://pubmed.ncbi.nlm.nih.gov/18297068/).
+
+**Deine Notiz.** Welche Angaben zur Probenvorbereitung, Lagerzeit und chemischen Zusammensetzung brauchst du, um zwei Studien zu vergleichen?
+
+**Auflösung.** Ein gemeinsamer Lebensmittelname garantiert keine identische Probe. Die Kanalantworten zeigen keine direkte CB1- oder CB2-Aktivierung und belegen keine gesundheitliche Wirkung des Knoblauchverzehrs. Es handelt sich um eine Literaturübung.
+
+# Gewürznelken · Von der Kanalantwort zur menschlichen Empfindung
+
+Eugenol ist ein Bestandteil des ätherischen Öls von Gewürznelken. Xu und Kollegen untersuchten 2006 die Aktivierung und Sensitisierung von TRPV3 durch Eugenol. Eine spätere Arbeit untersuchte Eugenol an TRPA1 mittels Calcium-Messung und elektrophysiologischer Verfahren. [PMID 16617338](https://pubmed.ncbi.nlm.nih.gov/16617338/) · [PMID 24384226](https://pubmed.ncbi.nlm.nih.gov/24384226/).
+
+Eine Untersuchung an Menschen von 2013 verglich die zeitliche Entwicklung oraler Reizempfindungen nach experimenteller Anwendung von Eugenol und Carvacrol. Damit wurde ein anderer Endpunkt untersucht als in den Zellstudien: die wahrgenommene Empfindung. [PMID 23791894](https://pubmed.ncbi.nlm.nih.gov/23791894/).
+
+**Deine Notiz.** Schreibe drei getrennte Ergebnissätze: einen für eine Kanalantwort, einen für die subjektive Empfindung und einen für eine hypothetische klinische Wirkung. Welche Quellen tragen welche Aussage?
+
+**Auflösung.** Die beiden ersten Aussagen können durch die jeweiligen experimentellen Messungen gestützt werden. Eine therapeutische Wirkung erfordert andere Studien. Die Humanuntersuchung belegt nicht allein, welcher Kanal für jede Empfindung verantwortlich ist. Es sind keine Selbstversuche mit Nelkenöl oder anderen konzentrierten Stoffen vorgesehen.
+
+# Die Gegenüberstellung · Sechzehn Lebensmittel, sechzehn verschiedene Fragen
+
+Lege deine sechzehn Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
 
 | Lebensmittel | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
@@ -214,6 +234,8 @@ Lege deine vierzehn Karteikarten nebeneinander. Du hast jetzt keine Rangliste de
 | Hanfsamen | Linolsäure und Alpha-Linolensäure | Erweitertes Endocannabinoidom, präklinisch | Sind die Belege unabhängig oder stammt der Vergleich aus derselben Studie? |
 | Oregano | Carvacrol | TRPV3 und TRPA1 | Wie unterscheiden sich die zeitlichen Kanalantworten? |
 | Minze | Menthol | TRPM8 | Wurde Temperatur, Kanalstrom oder subjektive Kühle gemessen? |
+| Knoblauch | Allicin | TRPA1 und TRPV1 | Wie beeinflusst die Probenvorbereitung die Vergleichbarkeit? |
+| Gewürznelken | Eugenol | TRPV3 und TRPA1 | Wie unterscheiden sich Kanalantwort und subjektive Empfindung? |
 
 Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
