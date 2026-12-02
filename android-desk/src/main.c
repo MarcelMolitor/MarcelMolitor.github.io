@@ -73,7 +73,7 @@ static void arrange_mirror(HWND launcher) {
 
 static HANDLE wifiProbe;
 static HANDLE actionProcess;
-static BOOL usbAuto,usbAttempted,usbCheckTimedOut;
+static BOOL usbAuto,usbAttempted,usbCheckTimedOut,usbCheckStale;
 static HANDLE usbCheck,usbOutput;
 static int lastUsbState=-1;
 static ULONGLONG usbCheckStarted;
@@ -345,6 +345,10 @@ static BOOL private_endpoint(const wchar_t *input){
     return SUCCEEDED(StringCchPrintfW(canonical,ARRAYSIZE(canonical),L"%u.%u.%u.%u:%u",a,b,c,d,p)) && wcscmp(input,canonical)==0;
 }
 static void launch_transport(HWND w, BOOL record, const wchar_t *endpoint) {
+    /* Discard any probe initiated before this explicit session attempt. */
+    if(usbCheck)usbCheckStale=TRUE;
+    usbAbsentSamples=0;
+    if(actionProcess || wifiProbe)return;
     wchar_t exe[32768], cmd[32768], output[MAX_PATH] = L"";
     if (session || !executable(exe,32768)) { if (!session) refresh(w); return; }
     wchar_t transport[96]=L" --select-usb";
@@ -472,7 +476,7 @@ static void poll_usb(HWND w) {
         }
         if(usbOutput){CloseHandle(usbOutput);usbOutput=NULL;}
         CloseHandle(usbCheck);usbCheck=NULL;
-        if(!usbAuto || session || wifiProbe || !valid)return;
+        if(usbCheckStale || !usbAuto || session || actionProcess || wifiProbe || !valid){usbAbsentSamples=0;return;}
         enum UsbState result=usbCheckTimedOut?USB_TIMEOUT:classify_usb(code,output);
         usb_status(w,result);
         if(result==USB_READY){
@@ -503,7 +507,7 @@ static void poll_usb(HWND w) {
     BOOL ok=input!=INVALID_HANDLE_VALUE && CreateProcessW(exe,cmd,NULL,NULL,TRUE,CREATE_NO_WINDOW,NULL,NULL,&si,&pi);
     CloseHandle(writePipe);
     if(input!=INVALID_HANDLE_VALUE)CloseHandle(input);
-    if(ok){CloseHandle(pi.hThread);usbCheck=pi.hProcess;usbOutput=readPipe;usbCheckStarted=GetTickCount64();usbCheckTimedOut=FALSE;}
+    if(ok){CloseHandle(pi.hThread);usbCheck=pi.hProcess;usbOutput=readPipe;usbCheckStarted=GetTickCount64();usbCheckTimedOut=FALSE;usbCheckStale=FALSE;}
     else{CloseHandle(readPipe);usb_status(w,USB_ERROR);}
 }
 static void style_buttons(HWND w) {
@@ -709,6 +713,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         case 140: {
             usbAuto=IsDlgButtonChecked(w,140)==BST_CHECKED;
             DWORD value=usbAuto?1:0; RegSetKeyValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",REG_DWORD,&value,sizeof(value));
+            if(usbCheck)usbCheckStale=TRUE;
             usbAttempted=session!=NULL;usbAbsentSamples=0;lastUsbState=-1;
             return TRUE;
         }
