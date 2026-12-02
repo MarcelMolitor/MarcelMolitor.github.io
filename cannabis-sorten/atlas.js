@@ -93,6 +93,24 @@ function elternlinien(first, second) {
   });
   return line;
 }
+function lineageDiagram(name,first,second){
+  const figure=document.createElement('figure');
+  figure.className='lineage-diagram';
+  figure.append(node('figcaption','Dokumentierte Elternlinien · Anbieterangaben'));
+  const parents=node('div','');parents.className='lineage-parents';
+  for(const [index,parent] of [first,second].entries()){
+    const item=node('div','');item.append(node('small','Elternlinie '+(index+1)));
+    const label=parent?parentLabel(parent):'Keine Angabe';
+    const match=parent&&label===parent&&sortennamen.get(parent.toLowerCase());
+    item.append(match?sortenlink(match,label):node('strong',label));
+    parents.append(item);
+  }
+  const connector=node('div','');connector.className='lineage-connector';connector.setAttribute('aria-hidden','true');
+  const child=node('div','');child.className='lineage-child';
+  child.append(node('small','Katalogvariante'),node('strong',name));
+  figure.append(parents,connector,child,node('p','Keine genetische Bestätigung. Fehlende Angaben werden nicht ergänzt; gleichlautende Namen können unterschiedliche Linien bezeichnen.'));
+  return figure;
+}
 let comparisonGroups = new Map();
 const sides = ['a', 'b'];
 function syncComparison() {
@@ -232,7 +250,7 @@ function draw() {
       for (const {row, photo} of cards) {
         const [,original,breeder,type,p1,p2,bank,terpenes,thc] = row;
         const card = document.createElement('article');
-        card.append(node('h3',original),node('p',breeder+' · '+(labels[type]||type)),elternlinien(p1,p2),node('p','THC laut Katalog: '+gehalt(thc)),node('p','CBD laut Katalog: '+cbdAngabe(row)),node('p','Terpene laut Katalog: '+(terpenes || 'Keine belegte Angabe')),node('p','Katalog: '+bank), datenquelle(row));
+        card.append(node('h3',original),node('p',breeder+' · '+(labels[type]||type)),lineageDiagram(original,p1,p2),node('p','THC laut Katalog: '+gehalt(thc)),node('p','CBD laut Katalog: '+cbdAngabe(row)),node('p','Terpene laut Katalog: '+(terpenes || 'Keine belegte Angabe')),node('p','Katalog: '+bank), datenquelle(row));
         if (photo) card.insertBefore(photoFigure(photo), card.children[2]);
         detail.append(card);
       }
