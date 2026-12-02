@@ -1,6 +1,11 @@
 name: Tetherlume Android preview
 on:
   workflow_dispatch:
+    inputs:
+      publish_test_apk:
+        description: 'Replace public test APK after successful checks (main only)'
+        type: boolean
+        default: false
   push:
     paths:
       - 'tetherlume/android/**'
@@ -34,16 +39,21 @@ jobs:
           TL_KEYSTORE_PASSWORD: ${{ secrets.TL_KEYSTORE_PASSWORD }}
           TL_KEY_ALIAS: ${{ secrets.TL_KEY_ALIAS }}
           TL_KEY_PASSWORD: ${{ secrets.TL_KEY_PASSWORD }}
+      - name: Generate APK checksum
+        run: |
+          cd app/build/outputs/apk/debug
+          sha256sum app-debug.apk > SHA256.txt
       - uses: actions/upload-artifact@v4
         with:
           name: tetherlume-android-test
           path: |
             tetherlume/android/app/build/outputs/apk/debug/*.apk
+            tetherlume/android/app/build/outputs/apk/debug/SHA256.txt
             tetherlume/android/app/build/outputs/bundle/release/*.aab
             tetherlume/android/app/build/reports/lint-results-debug.html
           retention-days: 7
       - name: APK als Download veroeffentlichen (nur main)
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish_test_apk
         working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}
