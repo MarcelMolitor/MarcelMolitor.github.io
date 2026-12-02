@@ -33,6 +33,13 @@ def compare(inactive_path, active_path, reference_paths=None):
         pairs = (("9TC8", "9GE3"), ("9GE2", "9GE3"), ("9TC7", "9TC9"))
         result["five_structure_comparison"] = {
             "common_identical_positions": len(common),
+            "shared_contacts_by_threshold": {
+                str(cutoff): [{"position": key[0], "residue": key[1],
+                               "distances_A": {pdb: matrix[key] for pdb, matrix in matrices.items()}}
+                              for key in sorted(common)
+                              if all(matrix[key] <= cutoff for matrix in matrices.values())]
+                for cutoff in (3, 3.5, 4, 4.5, 5)
+            },
             "pairs": {f"{left}_vs_{right}": threshold_counts(
                 left, right, matrices[left], matrices[right], common
             ) for left, right in pairs},
