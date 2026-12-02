@@ -28,7 +28,7 @@ Enable **Minimize to notification area** to hide the control center when minimiz
 
 Windows sign-in startup uses a background launch argument: it starts in the notification area when that option is enabled, otherwise minimized on the taskbar. A second manual launch requests restoration of the existing window instead of starting another USB monitor. An existing startup entry is migrated when the app is opened.
 
-USB auto-open now distinguishes an authorized device, no device, authorization pending, offline device, multiple devices and timeouts. Only two consecutive explicit no-device responses rearm auto-open after a session closes. The build runs a USB status classifier self-test; real Android hardware testing remains necessary.
+USB auto-open now distinguishes an authorized device, no device, authorization pending, offline device, multiple devices and timeouts. Only two consecutive explicit no-device responses rearm auto-open after a session closes. The build's `--self-test-usb` check covers the USB status classifier and 19 private IPv4 endpoint validation cases (4 valid, 15 invalid). Real Android hardware testing remains necessary.
 
 ## USB video quality
 
