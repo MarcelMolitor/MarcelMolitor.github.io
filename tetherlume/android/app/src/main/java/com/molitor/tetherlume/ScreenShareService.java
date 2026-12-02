@@ -166,19 +166,34 @@ public class ScreenShareService extends Service {
         try (Socket socket = c; OutputStream out = socket.getOutputStream()) {
             socket.setTcpNoDelay(true);
             socket.setSoTimeout(5000);
-            BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
-            String line = in.readLine();
-            if (line == null) return;
-            String path = line.split(" ").length > 1 ? line.split(" ")[1] : "/";
-            String query = android.net.Uri.parse(path).getQueryParameter("k");
-            if (!key.equals(query)) {
+            BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.US_ASCII));
+            // Bound the request line and require a complete local GET request.
+            StringBuilder request = new StringBuilder();
+            long deadline = SystemClock.elapsedRealtime() + 5000;
+            boolean complete = false;
+            while (request.length() < 2048 && SystemClock.elapsedRealtime() < deadline) {
+                int ch = in.read();
+                if (ch < 0) break;
+                if (ch == '\n') { complete = true; break; }
+                request.append((char) ch);
+            }
+            if (!complete) { write(out, "400 Bad Request", "text/plain", "Invalid request"); return; }
+            String line = request.toString();
+            if (line.endsWith("\r")) line = line.substring(0, line.length() - 1);
+            String[] parts = line.split(" ", -1);
+            if (parts.length != 3 || !parts[0].equals("GET") ||
+                    !(parts[2].equals("HTTP/1.1") || parts[2].equals("HTTP/1.0"))) {
+                write(out, "400 Bad Request", "text/plain", "Invalid request"); return;
+            }
+            String path = parts[1];
+            if (!running || !(path.equals("/?k=" + key) || path.equals("/stream?k=" + key) || path.equals("/shot?k=" + key))) {
                 write(out, "403 Forbidden", "text/html; charset=utf-8", page(false));
                 return;
             }
-            if (path.startsWith("/stream")) stream(out);
-            else if (path.startsWith("/shot")) {
+            if (path.equals("/stream?k=" + key)) stream(out);
+            else if (path.equals("/shot?k=" + key)) {
                 byte[] f; synchronized (frameLock) { f = frame; }
-                if (f == null) f = new byte[0];
+                if (f == null) { write(out, "503 Service Unavailable", "text/plain", "No frame available yet"); return; }
                 out.write(("HTTP/1.1 200 OK\r\nContent-Type: image/jpeg\r\nContent-Length: " + f.length + "\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nConnection: close\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
                 out.write(f);
             } else write(out, "200 OK", "text/html; charset=utf-8", page(true));
@@ -186,7 +201,7 @@ public class ScreenShareService extends Service {
     }
 
     private void stream(OutputStream out) throws Exception {
-        out.write(("HTTP/1.1 200 OK\r\nContent-Type: multipart/x-mixed-replace; boundary=tl\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
+        out.write(("HTTP/1.1 200 OK\r\nContent-Type: multipart/x-mixed-replace; boundary=tl\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\nConnection: close\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
         long seen = -1;
         while (running) {
             byte[] f;
@@ -205,7 +220,7 @@ public class ScreenShareService extends Service {
 
     private static void write(OutputStream out, String status, String type, String body) throws Exception {
         byte[] b = body.getBytes(StandardCharsets.UTF_8);
-        out.write(("HTTP/1.1 " + status + "\r\nContent-Type: " + type + "\r\nContent-Length: " + b.length + "\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
+        out.write(("HTTP/1.1 " + status + "\r\nContent-Type: " + type + "\r\nContent-Length: " + b.length + "\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\nConnection: close\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
         out.write(b);
     }
 
@@ -220,7 +235,7 @@ public class ScreenShareService extends Service {
         return head + "<header><b>◈ TETHERLUME SHARE</b><span><a href='/shot?k=" + key + "' download='tetherlume.jpg'>📸</a> "
                 + "<button onclick=\"document.querySelector('img').requestFullscreen&&document.querySelector('img').requestFullscreen()\">⤢</button></span></header>"
                 + "<main><img src='/stream?k=" + key + "' alt='Handy-Bildschirm'></main>"
-                + "<footer>Live vom Handy · nur in deinem WLAN · <a href='https://marcelmolitor.github.io/tetherlume/web/#unterstuetzen' target=_blank>☕ Tetherlume unterstützen</a></footer></body></html>";
+                + "<footer>Live vom Handy · nur in deinem WLAN · <a href='https://marcelmolitor.github.io/tetherlume/web/#unterstuetzen' target=_blank rel='noopener noreferrer'>☕ Tetherlume unterstützen</a></footer></body></html>";
     }
 
     private Notification notification() {
@@ -248,7 +263,7 @@ public class ScreenShareService extends Service {
             for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
                 if (!ni.isUp() || ni.isLoopback()) continue;
                 for (InetAddress a : Collections.list(ni.getInetAddresses())) {
-                    if (a instanceof Inet4Address && !a.isLoopbackAddress()) {
+                    if (a instanceof Inet4Address && a.isSiteLocalAddress() && !a.isLoopbackAddress()) {
                         String ip = a.getHostAddress();
                         if (ni.getName().startsWith("wlan") || ni.getName().startsWith("ap") || ni.getName().startsWith("swlan")) return ip;
                         if (a.isSiteLocalAddress() && fallback == null) fallback = ip;
