@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOL-ECS-004 · Lipid mediators and inflammatory outcomes | MOLITOR Research</title>
+<meta name="description" content="A bilingual, exploratory analysis plan to test whether combined lipid measurements improve prediction of a later inflammatory readout.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/mol-ecs-004.html">
+<style>
+body{margin:0;background:#f4f7fb;color:#192c44;font:1rem/1.65 system-ui,sans-serif}
+main{width:min(48rem,calc(100% - 2rem));margin:2rem auto 4rem}
+h1,h2,h3{line-height:1.2}
+section{margin-block:2rem;padding-block-start:1rem;border-block-start:1px solid #c7d4e4}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem}
+a{color:#155398}
+a:focus-visible{outline:2px solid #155398;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<nav aria-label="Research register and language"><a href="./#MOL-ECS-004">Research register</a><a href="./?lang=de#MOL-ECS-004" lang="de">Forschungsregister</a><a href="#de" lang="de">Deutsch</a></nav>
+<h1>MOL-ECS-004</h1>
+<section id="en" aria-labelledby="en-title">
+<h2 id="en-title">Do endocannabinoid and eicosanoid measurements jointly predict inflammatory outcomes?</h2>
+<p><strong>Status:</strong> Exploratory analysis plan. Predictive value has yet to be tested.</p>
+<h3>Biological rationale</h3>
+<p>Nomura and colleagues identified MAGL-mediated 2-AG hydrolysis as a source of arachidonate for prostaglandin production in preclinical brain models. Kozak and colleagues described a separate route in which COX-2 oxygenates 2-AG to prostaglandin glycerol esters. These studies motivate joint measurement. They leave the prediction question open. A conventional prostaglandin measurement alone cannot identify its precursor route. [1, 2]</p>
+<h3>Primary comparison</h3>
+<p>Start with existing, paired longitudinal data from one prespecified biological model. Use early 2-AG and conventional prostaglandin measurements to predict a later IL-6 protein measurement. Fix the time windows and outcome before evaluating predictions. Compare four regularized models: common covariates alone, covariates plus the endocannabinoid panel, covariates plus the prostaglandin panel, and covariates plus both panels. Use the same samples and validation splits for all four models.</p>
+<p>Keep all observations from a donor or animal together in training or validation. Perform imputation, scaling and model tuning within training folds. Compare held-out mean absolute error against both single-panel models, and report paired uncertainty at the biological-unit level. Define the smallest worthwhile improvement before evaluation. If the combined model fails to improve meaningfully over both single-panel models, the prediction is unsupported in that dataset. An imprecise estimate remains inconclusive.</p>
+<h3>When to call it flux</h3>
+<p>Ordinary lipidomics measures abundance. Repeated abundance measurements can describe trajectories. Use the term flux only when suitable tracer data and a model support an estimate of pathway-specific rates. If only abundance data are available, report the comparison as an abundance-based test and leave the flux hypothesis open. Predictive improvement alone cannot establish causation or a clinical biomarker. [3]</p>
+</section>
+<section id="de" lang="de" aria-labelledby="de-title">
+<h2 id="de-title">Sagen Endocannabinoid- und Eicosanoid-Messwerte Entzündungsantworten gemeinsam besser voraus?</h2>
+<p><strong>Status:</strong> Explorativer Analyseplan. Der Vorhersagewert wurde noch nicht getestet.</p>
+<h3>Biologische Grundlage</h3>
+<p>Nomura und Kollegen beschrieben in präklinischen Gehirnmodellen, wie MAGL beim Abbau von 2-AG Arachidonsäure für die Bildung von Prostaglandinen bereitstellt. Kozak und Kollegen beschrieben einen zweiten Weg, bei dem COX-2 aus 2-AG Prostaglandin-Glycerolester bildet. Beide Arbeiten begründen eine gemeinsame Messung. Ob sie die Vorhersage verbessert, bleibt offen. Ein gewöhnlicher Prostaglandin-Messwert allein lässt den Vorläuferweg offen. [1, 2]</p>
+<h3>Primärer Modellvergleich</h3>
+<p>Ausgangspunkt sind vorhandene, gepaarte Verlaufsdaten aus einem vorab festgelegten biologischen Modell. Frühe Messungen von 2-AG und konventionellen Prostaglandinen sollen einen späteren IL-6-Proteinwert vorhersagen. Zeitfenster und Zielgröße werden vor der Auswertung festgelegt. Verglichen werden vier regularisierte Modelle mit denselben Proben und Validierungssplits: nur gemeinsame Kovariaten, zusätzlich die Endocannabinoid-Messwerte, zusätzlich die Prostaglandin-Messwerte und zusätzlich beide Gruppen von Messwerten.</p>
+<p>Alle Messungen eines Spenders oder Tiers bleiben gemeinsam im Training oder in der Validierung. Fehlende Werte, Skalierung und Modellabstimmung werden innerhalb der Trainingsdaten behandelt. Verglichen wird der mittlere absolute Fehler auf zurückgehaltenen Daten, mit gepaarter Unsicherheit auf Ebene der biologischen Einheit. Die kleinste relevante Verbesserung wird vorab festgelegt. Verbessert das kombinierte Modell die Vorhersage gegenüber den beiden Einzelmodellen nicht ausreichend, stützt dieser Datensatz die Vorhersage nicht. Bei hoher Unsicherheit bleibt der Befund offen.</p>
+<h3>Wann von Stofffluss gesprochen werden kann</h3>
+<p>Gewöhnliche Lipidomik misst Mengen oder Konzentrationen. Wiederholte Messungen können Verläufe beschreiben. Stofffluss setzt geeignete Tracerdaten und ein Modell zur Schätzung wegspezifischer Raten voraus. Liegen nur Mengen- oder Konzentrationsdaten vor, prüft die Auswertung die Vorhersage auf dieser Ebene. Die Stofffluss-Hypothese bleibt offen. Eine bessere Vorhersage allein belegt weder Kausalität noch einen klinischen Biomarker. [3]</p>
+</section>
+<section aria-labelledby="references"><h2 id="references">References / <span lang="de">Quellen</span></h2>
+<ol>
+<li>Nomura et al., <i>Science</i> (2011). <a href="https://pubmed.ncbi.nlm.nih.gov/22021672/">PMID 22021672</a> · <a href="https://doi.org/10.1126/science.1209200">DOI 10.1126/science.1209200</a>.</li>
+<li>Kozak, Rowlinson and Marnett, <i>Journal of Biological Chemistry</i> (2000). <a href="https://pubmed.ncbi.nlm.nih.gov/10931854/">PMID 10931854</a> · <a href="https://doi.org/10.1074/jbc.M007088200">DOI 10.1074/jbc.M007088200</a>.</li>
+<li>Jang, Chen and Rabinowitz, <i>Cell</i> (2018). <a href="https://pubmed.ncbi.nlm.nih.gov/29727671/">PMID 29727671</a> · <a href="https://doi.org/10.1016/j.cell.2018.03.055">DOI 10.1016/j.cell.2018.03.055</a>.</li>
+</ol></section>
+</main></body></html>
