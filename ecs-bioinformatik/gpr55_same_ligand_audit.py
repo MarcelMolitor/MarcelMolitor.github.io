@@ -25,7 +25,20 @@ def contacts_excluded_by_one_structure(matrices, common, cutoff):
     return extra
 
 
-def compare(inactive_path, active_path, reference_paths=None):
+def shared_contacts(matrices, common):
+    return {
+        str(cutoff): [{"position": key[0], "residue": key[1],
+                       "distances_A": {pdb: matrix[key] for pdb, matrix in matrices.items()},
+                       "largest_minimum_distance_A": max(matrix[key] for matrix in matrices.values())}
+                      for key in sorted(common)
+                      if all(matrix[key] <= cutoff for matrix in matrices.values())]
+        for cutoff in (3, 3.5, 3.9, 4, 4.1, 4.5, 5)
+    }
+
+
+def compare(inactive_path, active_path, reference_paths=None, external_path=None):
+    if external_path is not None and reference_paths is None:
+        raise ValueError("The external check requires all three reference structures.")
     inactive = distances_for(inactive_path, "A", "A1JU1", "1202", ((282, 493, 1), (600, 690, 216)))
     active = distances_for(active_path, "R", "A1JU1", "401", ((282, 600, 1),))
     shared = inactive.keys() & active.keys()
@@ -44,20 +57,23 @@ def compare(inactive_path, active_path, reference_paths=None):
         pairs = (("9TC8", "9GE3"), ("9GE2", "9GE3"), ("9TC7", "9TC9"))
         result["five_structure_comparison"] = {
             "common_identical_positions": len(common),
-            "shared_contacts_by_threshold": {
-                str(cutoff): [{"position": key[0], "residue": key[1],
-                               "distances_A": {pdb: matrix[key] for pdb, matrix in matrices.items()},
-                               "largest_minimum_distance_A": max(matrix[key] for matrix in matrices.values())}
-                              for key in sorted(common)
-                              if all(matrix[key] <= cutoff for matrix in matrices.values())]
-                for cutoff in (3, 3.5, 3.9, 4, 4.1, 4.5, 5)
-            },
+            "shared_contacts_by_threshold": shared_contacts(matrices, common),
             "additional_contacts_if_one_omitted_at_4A": contacts_excluded_by_one_structure(
                 matrices, common, 4
             ),
             "pairs": {f"{left}_vs_{right}": threshold_counts(
                 left, right, matrices[left], matrices[right], common
             ) for left, right in pairs},
+        }
+    if external_path is not None:
+        paths["8ZX4"] = external_path
+        external = distances_for(external_path, "R", "A1D9E", "301", ((1, 297, 1),))
+        six_structure_positions = common & external.keys()
+        result["external_8ZX4_check"] = {
+            "common_identical_positions": len(six_structure_positions),
+            "shared_contacts_by_threshold": shared_contacts(
+                {**matrices, "8ZX4": external}, six_structure_positions
+            ),
         }
     result["input_sha256"] = {pdb: hashlib.sha256(path.read_bytes()).hexdigest()
                               for pdb, path in paths.items()}
@@ -70,5 +86,8 @@ if __name__ == "__main__":
     parser.add_argument("pdb_9tc9", type=Path)
     parser.add_argument("--reference-structures", type=Path, nargs=3,
                         metavar=("9TC8", "9GE3", "9GE2"))
+    parser.add_argument("--pdb-8zx4", type=Path, help="External LPI comparator; requires reference structures")
     args = parser.parse_args()
-    print(json.dumps(compare(args.pdb_9tc7, args.pdb_9tc9, args.reference_structures), indent=2))
+    if args.pdb_8zx4 and not args.reference_structures:
+        parser.error("--pdb-8zx4 requires --reference-structures")
+    print(json.dumps(compare(args.pdb_9tc7, args.pdb_9tc9, args.reference_structures, args.pdb_8zx4), indent=2))
