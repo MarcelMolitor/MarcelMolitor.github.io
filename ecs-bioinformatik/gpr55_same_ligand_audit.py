@@ -5,33 +5,48 @@ import json
 from math import dist
 from pathlib import Path
 
-from gpr55_raw_audit import extract, threshold_counts
+from gpr55_raw_audit import ACTIVE_COMPARISON, STRUCTURES, extract, threshold_counts
 
 
-def compare(inactive_path, active_path):
-    selections = (
-        (inactive_path, "A", "1202", ((282, 493, 1), (600, 690, 216))),
-        (active_path, "R", "401", ((282, 600, 1),)),
-    )
-    distances = []
-    for path, chain, ligand_position, ranges in selections:
-        receptor, ligand = extract(path, chain, "A1JU1", ligand_position, ranges)
-        distances.append({key: min(dist(a, b) for a in atoms for b in ligand)
-                          for key, atoms in receptor.items()})
-    inactive, active = distances
+def distances_for(path, chain, compound, ligand_position, ranges):
+    receptor, ligand = extract(path, chain, compound, ligand_position, ranges)
+    return {key: min(dist(a, b) for a in atoms for b in ligand)
+            for key, atoms in receptor.items()}
+
+
+def compare(inactive_path, active_path, reference_paths=None):
+    inactive = distances_for(inactive_path, "A", "A1JU1", "1202", ((282, 493, 1), (600, 690, 216)))
+    active = distances_for(active_path, "R", "A1JU1", "401", ((282, 600, 1),))
     shared = inactive.keys() & active.keys()
-    return {
-        "input_sha256": {pdb: hashlib.sha256(path.read_bytes()).hexdigest()
-                         for pdb, path in (("9TC7", inactive_path), ("9TC9", active_path))},
+    paths = {"9TC7": inactive_path, "9TC9": active_path}
+    result = {
         "common_identical_positions": len(shared),
         "position_171_included": any(position == 171 for position, _ in shared),
         "thresholds": threshold_counts("9TC7", "9TC9", inactive, active, shared),
     }
+    if reference_paths is not None:
+        matrices = {"9TC7": inactive, "9TC9": active}
+        for path, (pdb, *selection) in zip(reference_paths, (*STRUCTURES, ACTIVE_COMPARISON)):
+            paths[pdb] = path
+            matrices[pdb] = distances_for(path, *selection)
+        common = set.intersection(*(set(matrix) for matrix in matrices.values()))
+        pairs = (("9TC8", "9GE3"), ("9GE2", "9GE3"), ("9TC7", "9TC9"))
+        result["five_structure_comparison"] = {
+            "common_identical_positions": len(common),
+            "pairs": {f"{left}_vs_{right}": threshold_counts(
+                left, right, matrices[left], matrices[right], common
+            ) for left, right in pairs},
+        }
+    result["input_sha256"] = {pdb: hashlib.sha256(path.read_bytes()).hexdigest()
+                              for pdb, path in paths.items()}
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdb_9tc7", type=Path)
     parser.add_argument("pdb_9tc9", type=Path)
+    parser.add_argument("--reference-structures", type=Path, nargs=3,
+                        metavar=("9TC8", "9GE3", "9GE2"))
     args = parser.parse_args()
-    print(json.dumps(compare(args.pdb_9tc7, args.pdb_9tc9), indent=2))
+    print(json.dumps(compare(args.pdb_9tc7, args.pdb_9tc9, args.reference_structures), indent=2))
