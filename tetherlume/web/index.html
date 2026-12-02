@@ -223,7 +223,7 @@ footer{margin-bottom:10px}
 <header>
   <div class="creator"><strong><img class="mo-product-mark" src="/molitor-logo.svg" width="28" height="28" alt=""> TETHERLUME OS <small>by MOLITOR · Web · Early Access</small></strong><div><small>Created by</small><a href="/de.html">Marcel Molitor</a></div></div>
   <nav aria-label="Hauptmenü">
-    <a href="#wifi">WLAN verbinden</a><a href="#so-gehts">USB-Hilfe</a>
+    <a href="#wifi">WLAN verbinden</a><a href="#english-guide" lang="en">English guide</a><a href="#so-gehts">USB-Hilfe</a>
     <a href="#faq">Hilfe</a>
     <a href="account.html">Optionales Konto</a>
     <a href="/android-desk/de.html">Desktop-Version</a>
@@ -355,6 +355,14 @@ footer{margin-bottom:10px}
   </aside>
 </div>
 
+<section id="english-guide" class="panel" lang="en" aria-labelledby="english-guide-title" style="margin-top:18px;scroll-margin-top:16px">
+<div class="window-title"><span>English quick start</span><small>TETHERLUME WEB</small></div>
+<h2 id="english-guide-title">Your Android screen. Your workspace.</h2>
+<p>Choose local Wi-Fi screen sharing or USB control. Tetherlume is in early access; the main controls currently use German labels.</p>
+<div class="wifi-grid"><article><h3>Wi-Fi screen sharing</h3><ol><li>Install the Android test app from the <a href="#download">download center</a>.</li><li>Connect your phone and computer to the same trusted private network.</li><li>Start screen sharing in the app and confirm the Android permission prompt.</li><li>Paste the complete local link in the <a href="#wifi">Wi-Fi connection form</a> and select “WLAN-Bildschirm öffnen”.</li></ol><p>Wi-Fi is currently view-only. The local HTTP stream is not encrypted. Never publish your pairing link; stop sharing when finished.</p></article>
+<article><h3>USB control</h3><ol><li>Use a compatible Chromium browser, such as Chrome or Edge, and a USB data cable.</li><li>Enable developer options and USB debugging on your own Android device.</li><li>Select “Android verbinden” in the <a href="#device-center">device center</a>, choose your device and approve the debugging request on the phone.</li><li>Use mouse and keyboard controls in the <a href="#workspace">workspace</a>. Select “Trennen” to disconnect.</li></ol><p>Live video, silent WebM recording and file transfer depend on browser and device compatibility. Disable USB debugging when no longer needed.</p></article></div>
+<h3>Troubleshooting</h3><p>For USB problems, close other applications using ADB, check your cable and unlock the phone. Open “Verbindungsdiagnose” in the device center to inspect capabilities. For Wi-Fi problems, check the active sharing session and whether the network isolates devices.</p><p><a href="#download">Download center</a> · <a href="#workspace">Open workspace</a></p>
+</section>
 <section class="downloads panel" id="download" aria-label="Downloads">
   <div class="window-title"><span><i class="dots"><b></b><b></b><b></b></i>⬇ &nbsp;Download-Center</span><small>ALLE PLATTFORMEN · KOSTENLOS</small></div>
   <div class="dl-grid">
