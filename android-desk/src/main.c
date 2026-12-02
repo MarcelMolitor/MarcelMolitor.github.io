@@ -66,8 +66,12 @@ static void arrange_mirror(HWND launcher) {
     RECT a=mi.rcWork; int aw=a.right-a.left, ah=a.bottom-a.top;
     int width=frame.right-frame.left,height=frame.bottom-frame.top;
     if(width<1||height<1)return;
-    /* The decoder chose the correct window size. Center without changing it. */
-    SetWindowPos(mirrorWindow,NULL,a.left+(aw-width)/2,a.top+(ah-height)/2,0,0,SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE);
+    /* Keep oversized windows reachable on small screens and secondary monitors.
+       Preserve the decoder's dimensions rather than stretching the video. */
+    if(aw<=0 || ah<=0)return;
+    int x=a.left+(width<aw?(aw-width)/2:0);
+    int y=a.top+(height<ah?(ah-height)/2:0);
+    if(!SetWindowPos(mirrorWindow,NULL,x,y,0,0,SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE))return;
     mirrorArranged=TRUE;
     if(!mirrorControls) ShowWindow(launcher,SW_MINIMIZE);
 }
@@ -385,7 +389,7 @@ static void launch_transport(HWND w, BOOL record, const wchar_t *endpoint) {
         if(mirrorMode==4)targetHeight=MulDiv(targetHeight,75,100);
         StringCchPrintfW(displayOptions,256,L" --window-height=%d%ls",targetHeight,mirrorMode==4?L" --window-borderless":L"");
     }else if(mirrorMode==2)StringCchCopyW(displayOptions,256,L" --fullscreen");
-    else if(mirrorMode==3)StringCchCopyW(displayOptions,256,L" --always-on-top --window-height=560");
+    else if(mirrorMode==3)StringCchPrintfW(displayOptions,256,L" --always-on-top --window-height=%d",targetHeight<560?targetHeight:560);
 
     if (FAILED(StringCchPrintfW(cmd,32768,L"\"%ls\" --no-clipboard-autosync --window-title=Tetherlume%ls%ls%ls%ls%ls%ls%ls%ls",exe,
         transport,forwardAudio?L"":L" --no-audio",video_options(videoProfile),displayOptions,
