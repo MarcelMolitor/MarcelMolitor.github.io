@@ -514,12 +514,16 @@ async function shell(cmd) {
 }
 
 // ---------- Bild-Modus (Fallback ohne Video) ----------
-async function capturePng() {
+async function capturePng(session = adb, token = epoch) {
+  const current = () => !!session && adb === session && token === epoch && !stopping;
+  if (!current()) throw new Error("Session ended");
   const valid = (b) => b?.length > 8 && b[0] === 137 && b[1] === 80;
   let bytes;
-  try { bytes = await adb.subprocess.noneProtocol.spawnWait(["screencap", "-p"]); } catch {}
+  try { bytes = await session.subprocess.noneProtocol.spawnWait(["screencap", "-p"]); } catch {}
+  if (!current()) throw new Error("Session ended");
   if (!valid(bytes)) {
-    const txt = await adb.subprocess.noneProtocol.spawnWaitText("screencap -p | base64");
+    const txt = await session.subprocess.noneProtocol.spawnWaitText("screencap -p | base64");
+    if (!current()) throw new Error("Session ended");
     bytes = Uint8Array.from(atob(txt.replace(/\s/g, "")), (c) => c.charCodeAt(0));
   }
   if (!valid(bytes)) throw new Error("Kein Bild erhalten – Handy entsperren");
@@ -527,6 +531,8 @@ async function capturePng() {
 }
 
 async function startFallback(token) {
+  const session = adb;
+  if (!session || stopping || token !== epoch) return;
   stopRecording();
   mode = "fallback";
   syncRecordingButton();
@@ -550,7 +556,7 @@ async function startFallback(token) {
   img.onkeydown = onKey;
   while (token === epoch && mode === "fallback") {
     try {
-      const blob = await capturePng();
+      const blob = await capturePng(session, token);
       if (token !== epoch) { if (url) URL.revokeObjectURL(url); return; }
       const next = URL.createObjectURL(blob);
       img.src = next;
@@ -810,18 +816,24 @@ function beginRecording() {
 }
 if (recordButton()) recordButton().onclick = beginRecording;
 $("btn-shot").onclick = async () => {
+  const session = adb, token = epoch;
+  const current = () => !!session && adb === session && token === epoch && !stopping;
+  if (!current()) return;
   try {
     let blob;
     if (mode === "live" && decoder) blob = await decoder.snapshot();
+    if (!current()) return;
     if (!blob && canvas && mode === "live") blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
-    if (!blob) blob = await capturePng();
+    if (!current()) return;
+    if (!blob) blob = await capturePng(session, token);
+    if (!current()) return;
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "tetherlume-" + new Date().toISOString().replace(/[:.]/g, "-") + ".png";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     message("Screenshot gespeichert ✓", "ok");
-  } catch (e) { message("Screenshot fehlgeschlagen: " + e.message, "warn"); }
+  } catch (e) { if (current()) message("Screenshot fehlgeschlagen: " + e.message, "warn"); }
 };
 $("text-form").onsubmit = (e) => {
   e.preventDefault();
