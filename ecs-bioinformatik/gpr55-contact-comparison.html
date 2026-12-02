@@ -16,4 +16,18 @@
 <p lang="de">9TC9 trägt die Mutation N171Q. Position 171 fällt deshalb aus dem Vergleich identischer Aminosäuren heraus. Mutation, Rezeptorkonstrukte und Kopplungsbedingungen unterscheiden sich weiterhin. Der Vergleich isoliert daher keinen kausalen Aktivierungseffekt.</p>
 <p><a href="gpr55_same_ligand_audit.py" download>Same-ligand script / <span lang="de">Vergleichsskript</span></a> · <a href="https://files.rcsb.org/download/9TC7.cif">9TC7 mmCIF</a> · <a href="https://files.rcsb.org/download/9TC9.cif">9TC9 mmCIF</a> · <a href="https://doi.org/10.1038/s41467-026-78538-1">Claff et al. (2026)</a></p>
 <p><code>python3 gpr55_same_ligand_audit.py 9TC7.cif 9TC9.cif</code></p>
+<h3>Common position set / <span lang="de">Gemeinsame Positionsmenge</span></h3>
+<p>All three pairs were recalculated on the intersection of 263 positions with identical residue names in all five structures. Cells report shared positions divided by the contact union.</p>
+<p lang="de">Alle drei Paare wurden auf derselben Schnittmenge von 263 Positionen mit identischem Aminosäurenamen in allen fünf Strukturen berechnet. Jede Zelle zeigt die gemeinsamen Kontakte geteilt durch alle unterschiedlichen Kontaktpositionen des Paars.</p>
+<div class="scroll" role="region" tabindex="0" aria-labelledby="five-structure-table"><table>
+<caption id="five-structure-table">Threshold comparison / <span lang="de">Grenzwertvergleich</span></caption>
+<thead><tr><th scope="col">Å</th><th scope="col">9TC8–9GE3</th><th scope="col">9GE2–9GE3</th><th scope="col">9TC7–9TC9</th></tr></thead>
+<tbody><tr><th scope="row">3</th><td>0/3</td><td>0/3</td><td>2/3</td></tr>
+<tr><th scope="row">3.5</th><td>2/11</td><td>3/10</td><td>4/9</td></tr>
+<tr><th scope="row">4</th><td>7/20</td><td>11/19</td><td>11/16</td></tr>
+<tr><th scope="row">4.5</th><td>8/21</td><td>11/19</td><td>15/17</td></tr>
+<tr><th scope="row">5</th><td>9/26</td><td>12/25</td><td>16/17</td></tr></tbody></table></div>
+<p>The BI-6229 pair has the highest overlap at every tested threshold. The two other pairs tie at 3 Å and rank in the same order from 3.5 to 5 Å. The magnitude depends on the cutoff, particularly when very few contacts contribute.</p>
+<p lang="de">Das BI-6229-Paar hat bei jedem geprüften Grenzwert die höchste Überlappung. Die anderen beiden Paare liegen bei 3 Å gleichauf und behalten von 3,5 bis 5 Å ihre Reihenfolge. Die Größe des Unterschieds hängt vom Grenzwert ab, besonders wenn nur wenige Kontakte eingehen.</p>
+<p><code>python3 gpr55_same_ligand_audit.py 9TC7.cif 9TC9.cif --reference-structures 9TC8.cif 9GE3.cif 9GE2.cif</code></p>
 <p>Sources / <span lang="de">Strukturquellen</span>: <a href="https://www.rcsb.org/structure/9TC8">PDB 9TC8</a> · <a href="https://www.rcsb.org/structure/9GE3">PDB 9GE3</a> · <a href="https://www.uniprot.org/uniprotkb/Q9Y2T6/entry">UniProt Q9Y2T6</a></p></section></main></body></html>
