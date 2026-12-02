@@ -75,5 +75,38 @@ async function recoveryChecks() {
     await h.recover(7,'failure');assert.deepEqual(h.calls.fallback,[8]);
   });
 }
-recoveryChecks().then(()=>console.log(passed+' checks passed. No real USB device or browser tested.')).catch(error=>{console.error(error);process.exitCode=1;});
+async function authenticationChecks() {
+  const start=js.indexOf('async function connect()');
+  const end=js.indexOf('\nasync function loadDeviceInfo()',start);
+  assert(start>=0 && end>start);
+  async function check(name,fn){await fn();passed++;console.log('PASS '+name);}
+  function harness(){
+    let resolveAuth,timeout;
+    const calls={closed:0,late:0,live:0,stopped:0,cleared:0};
+    const connection={close:async()=>{calls.closed++;}};
+    const transport={close:async()=>{calls.late++;}};
+    const ctx={connecting:false,stopping:null,adb:undefined,epoch:0,device:undefined,pendingConnection:undefined,cancelAuthentication:undefined,english:true,
+      manager:{requestDevice:async()=>({serial:'mock',connect:async()=>connection})},
+      ui:{connect:{},disconnect:{}},showHelp(){},setState(){},message(){},tr:t=>t,enable(){},loadDeviceInfo(){},
+      startLive:async()=>{calls.live++;},stop:async()=>{calls.stopped++;ctx.epoch++;},
+      console:{error(){}},setTimeout:(fn,ms)=>{assert.equal(ms,60000);timeout=fn;return 1;},clearTimeout:()=>calls.cleared++,
+      L:{CredentialStore:class{},Adb:class{constructor(t){this.transport=t;}},AdbDaemonTransport:{authenticate:()=>new Promise(resolve=>{resolveAuth=resolve;})}}};
+    const connect=vm.runInNewContext(js.slice(start,end)+'\nconnect',ctx);
+    return {ctx,calls,connect,success:()=>resolveAuth(transport),timeout:()=>timeout()};
+  }
+  async function begin(h){const pending=h.connect();for(let i=0;i<12&&!h.ctx.cancelAuthentication;i++)await Promise.resolve();assert.equal(typeof h.ctx.cancelAuthentication,'function');return {pending};}
+  await check('Authentication success activates only one session',async()=>{
+    const h=harness();const {pending}=await begin(h);await h.connect();h.success();await pending;
+    assert.equal(h.calls.live,1);assert.equal(h.calls.cleared,1);assert(h.ctx.adb);assert.equal(h.ctx.connecting,false);
+  });
+  await check('Authentication timeout closes connection and rejects late transport',async()=>{
+    const h=harness();const {pending}=await begin(h);h.timeout();await pending;h.success();for(let i=0;i<8;i++)await Promise.resolve();
+    assert.equal(h.calls.closed,1);assert.equal(h.calls.late,1);assert.equal(h.calls.live,0);assert.equal(h.ctx.connecting,false);
+  });
+  await check('Cancelled authentication cannot activate late transport',async()=>{
+    const h=harness();const {pending}=await begin(h);h.ctx.epoch++;h.ctx.cancelAuthentication();await pending;h.success();for(let i=0;i<8;i++)await Promise.resolve();
+    assert.equal(h.calls.closed,1);assert.equal(h.calls.late,1);assert.equal(h.calls.live,0);assert.equal(h.ctx.ui.connect.disabled,false);
+  });
+}
+recoveryChecks().then(authenticationChecks).then(()=>console.log(passed+' checks passed. No real USB device or browser tested.')).catch(error=>{console.error(error);process.exitCode=1;});
 
