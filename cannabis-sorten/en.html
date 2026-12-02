@@ -37,9 +37,15 @@
  pager.hidden=pages<=1;prev.disabled=page===0;next.disabled=page>=pages-1;pageLabel.textContent='Page '+(page+1)+' of '+pages;
  for(const {r} of hits.slice(offset,offset+size)){
  const card=document.createElement('article'),title=document.createElement('h3'),parents=document.createElement('p'),note=document.createElement('small');
- title.textContent=String(r[0]||'Unnamed record');parents.textContent='Reported parent lines: '+[r[4],r[5]].filter(v=>typeof v==='string'&&v.trim()).join(' × ')||'Not documented';
- if(![r[4],r[5]].some(v=>typeof v==='string'&&v.trim()))parents.textContent='Reported parent lines: not documented';
- note.textContent='Catalog metadata, not verified genetic identity.';card.append(title,parents,note);results.append(card);
+ title.textContent=String(r[0]||'Unnamed record');
+ parents.textContent='Reported parent lines';
+ const diagram=document.createElement('figure');diagram.style.margin='12px 0';diagram.style.padding='12px';diagram.style.background='#f7f5eb';diagram.style.borderRadius='8px';
+ const pair=document.createElement('div');pair.style.display='grid';pair.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';pair.style.gap='8px';
+ for(const [i,p] of [r[4],r[5]].entries()){const item=document.createElement('div');item.style.border='1px solid #9aab9e';item.style.padding='8px';item.style.overflowWrap='anywhere';const label=document.createElement('small');label.textContent='Parent '+(i+1);const value=document.createElement('div');value.textContent=typeof p==='string'&&p.trim()?p:'Not documented';item.append(label,value);pair.append(item)}
+ const child=document.createElement('div');child.style.textAlign='center';child.style.padding='10px';child.style.fontWeight='bold';child.style.overflowWrap='anywhere';child.textContent=title.textContent;
+ const connector=document.createElement('div');connector.textContent='↓';connector.style.textAlign='center';connector.setAttribute('aria-hidden','true');
+ const caption=document.createElement('figcaption');caption.textContent='Reported lineage from catalog metadata; genetic identity not verified.';caption.style.fontSize='.85rem';diagram.append(pair,connector,child,caption);
+ note.textContent='Catalog metadata, not verified genetic identity.';card.append(title,parents,diagram,note);results.append(card);
  }
  };
  let timer;query.addEventListener('input',()=>{clearTimeout(timer);page=0;timer=setTimeout(render,150)});prev.addEventListener('click',()=>{page--;render()});next.addEventListener('click',()=>{page++;render()});search.hidden=false;render();
