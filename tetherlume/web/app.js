@@ -800,23 +800,41 @@ function currentDiagnosticAdvice() {
 function renderDiagnostics() {
   const list = $("diag-rows");
   if (!list) return;
-  let advice = $("diag-advice");
+  let advice = document.getElementById("diag-advice");
   if (!advice) {
     advice = document.createElement("p");
     advice.id = "diag-advice";
     advice.setAttribute("role","status");
     list.before(advice);
   }
-  advice.textContent = currentDiagnosticAdvice();
+  const tip = currentDiagnosticAdvice();
+  if (advice.textContent !== tip) advice.textContent = tip;
   advice.lang = english ? "en" : "de";
+  const rows = diagnosticRows();
+  const signature = JSON.stringify(rows);
+  if (list.dataset.signature === signature) return;
+  list.dataset.signature = signature;
   list.replaceChildren();
-  for (const [label, value] of diagnosticRows()) {
+  for (const [label, value] of rows) {
     const dt = document.createElement("dt"), dd = document.createElement("dd");
     dt.textContent = tr(label); dd.textContent = tr(value); list.append(dt,dd);
   }
 }
 $("diag-refresh")?.addEventListener("click", renderDiagnostics);
-$("diag-panel")?.addEventListener("toggle", renderDiagnostics);
+let diagnosticTimer;
+$("diag-panel")?.addEventListener("toggle", () => {
+  clearInterval(diagnosticTimer);
+  diagnosticTimer = undefined;
+  if ($("diag-panel").open) {
+    renderDiagnostics();
+    diagnosticTimer = setInterval(() => {
+      if ($("diag-panel").open && !document.hidden) renderDiagnostics();
+    }, 1000);
+  }
+});
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && $("diag-panel")?.open) renderDiagnostics();
+});
 $("diag").onclick = async () => {
   renderDiagnostics();
   const report = ["Tetherlume Web v" + VERSION + " · scrcpy " + SERVER_VERSION, ...diagnosticRows().map(([k,v])=>tr(k)+": "+tr(v))].join("\n");
