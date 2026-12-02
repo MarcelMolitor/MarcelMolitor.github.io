@@ -54,5 +54,19 @@ for(const [i,table] of tables.entries()){
       result.errors.push('HTML table '+(i+1)+' column '+(j+1)+' requires a non-empty scoped header');
   }
 }
+// Static body rows must match the column count in simple atlas tables.
+// Empty bodies are populated by JavaScript and are intentionally allowed.
+for(const [i,table] of tables.entries()){
+  const head=table[1].match(/<thead\b[^>]*>([\s\S]*?)<\/thead\s*>/i);
+  const width=head?[...head[1].matchAll(/<th\b[^>]*>/gi)].length:0;
+  for(const body of table[1].matchAll(/<tbody\b[^>]*>([\s\S]*?)<\/tbody\s*>/gi)){
+    for(const [j,row] of [...body[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr\s*>/gi)].entries()){
+      const cells=[...row[1].matchAll(/<t[dh]\b([^>]*)>/gi)];
+      result.checks++;
+      if(cells.length!==width||cells.some(cell=>/\s(?:colspan|rowspan)\s*=/i.test(cell[1])))
+        result.errors.push('HTML table '+(i+1)+' body row '+(j+1)+' requires '+width+' simple cells');
+    }
+  }
+}
 console.log(JSON.stringify(result,null,2));
 if(result.errors.length) process.exitCode=1;
