@@ -46,10 +46,11 @@ def compare(inactive_path, active_path, reference_paths=None):
             "common_identical_positions": len(common),
             "shared_contacts_by_threshold": {
                 str(cutoff): [{"position": key[0], "residue": key[1],
-                               "distances_A": {pdb: matrix[key] for pdb, matrix in matrices.items()}}
+                               "distances_A": {pdb: matrix[key] for pdb, matrix in matrices.items()},
+                               "largest_minimum_distance_A": max(matrix[key] for matrix in matrices.values())}
                               for key in sorted(common)
                               if all(matrix[key] <= cutoff for matrix in matrices.values())]
-                for cutoff in (3, 3.5, 4, 4.5, 5)
+                for cutoff in (3, 3.5, 3.9, 4, 4.1, 4.5, 5)
             },
             "additional_contacts_if_one_omitted_at_4A": contacts_excluded_by_one_structure(
                 matrices, common, 4
