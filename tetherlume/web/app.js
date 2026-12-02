@@ -2,7 +2,7 @@
 // Created by Marcel Molitor
 const VERSION = "5.8";
 const english = new URLSearchParams(location.search).get("lang") === "en";
-const translations = {"Browser nicht unterstützt":"Browser not supported","Nicht verbunden":"Disconnected","Fehler":"Error","Kein Gerät ausgewählt.":"No device selected.","Verbinde …":"Connecting …","USB-Schnittstelle wird geöffnet …":"Opening USB interface …","Verbunden":"Connected","ADB verbunden. Live-Bild wird gestartet …":"ADB connected. Starting live video …","Verbindung zum Handy verloren.":"Device connection lost.","Live verbunden":"Live connected","Verbunden · kein Bild":"Connected · no picture","Warte auf Live-Bild …":"Waiting for live video …","Verbunden · Bild-Modus":"Connected · still-image mode","Getrennt.":"Disconnected.","USB-Kabel getrennt.":"USB cable disconnected.","Android verbinden":"Connect Android","USB nicht verfügbar":"USB unavailable","Laden fehlgeschlagen":"Loading failed","☀ Display an":"☀ Screen on","◐ Display aus":"◐ Screen off","■ Aufnahme beenden":"■ Stop recording","● Aufnahme starten":"● Start recording","⤡ Vollbild beenden":"⤡ Exit fullscreen","⤢ Vollbild":"⤢ Fullscreen","Diagnose kopieren":"Copy diagnostics","✓ Diagnose kopiert":"✓ Diagnostics copied","Verfügbar":"Available","Nicht verfügbar":"Unavailable","Sicherer Browserkontext":"Secure browser context","USB-Schnittstelle":"USB interface","ADB-Bibliotheken":"ADB libraries","Videoaufnahme":"Video recording","ADB-Verbindung":"ADB connection","Bildmodus":"Video mode","Bildgröße":"Frame size","Aufnahme":"Recording","Einzelbilder":"Still images","Kein Bild":"No picture","Aktiv / Abschluss":"Active / finalizing","Inaktiv":"Inactive"};
+const translations = {"Browser nicht unterstützt":"Browser not supported","Nicht verbunden":"Disconnected","Fehler":"Error","Kein Gerät ausgewählt.":"No device selected.","Verbinde …":"Connecting …","USB-Schnittstelle wird geöffnet …":"Opening USB interface …","Verbunden":"Connected","ADB verbunden. Live-Bild wird gestartet …":"ADB connected. Starting live video …","Verbindung zum Handy verloren.":"Device connection lost.","Live verbunden":"Live connected","Verbunden · kein Bild":"Connected · no picture","Warte auf Live-Bild …":"Waiting for live video …","Verbunden · Bild-Modus":"Connected · still-image mode","Getrennt.":"Disconnected.","USB-Kabel getrennt.":"USB cable disconnected.","Android verbinden":"Connect Android","USB nicht verfügbar":"USB unavailable","Laden fehlgeschlagen":"Loading failed","☀ Display an":"☀ Screen on","◐ Display aus":"◐ Screen off","■ Aufnahme beenden":"■ Stop recording","● Aufnahme starten":"● Start recording","⤡ Vollbild beenden":"⤡ Exit fullscreen","⤢ Vollbild":"⤢ Fullscreen","Diagnose kopieren":"Copy diagnostics","✓ Diagnose kopiert":"✓ Diagnostics copied","Verfügbar":"Available","Nicht verfügbar":"Unavailable","Sicherer Browserkontext":"Secure browser context","USB-Schnittstelle":"USB interface","ADB-Bibliotheken":"ADB libraries","Videoaufnahme":"Video recording","ADB-Verbindung":"ADB connection","Bildmodus":"Video mode","Bildgröße":"Frame size","Aufnahme":"Recording","Einzelbilder":"Still images","Kein Bild":"No picture","Aktiv / Abschluss":"Active / finalizing","Inaktiv":"Inactive","USB-Geräteerkennung nicht verfügbar.":"USB device discovery unavailable.","Keine bereits freigegebenen USB-Geräte erkannt. Neue Geräte über Android verbinden auswählen.":"No previously authorized USB devices detected. Select Connect Android to choose a device.","Geräte konnten nicht abgefragt werden.":"Could not query USB devices."," bereits freigegebene USB-Geräte erkannt. Zum Verbinden bitte Android verbinden wählen.":" previously authorized USB devices detected. Select Connect Android to connect.","Auf dem iPhone geht es nicht (Apple erlaubt kein WebUSB). Öffne den Link am PC in Chrome oder Edge.":"WebUSB is unavailable on iPhone. Open this page in Chrome or Edge on a computer.","WebUSB fehlt. Öffne die Seite in Chrome oder Edge (PC/Mac oder Android-Handy mit OTG).":"WebUSB unavailable. Use Chrome or Edge on a computer or compatible Android device with OTG.","Bitte am entsperrten Handy „USB-Debugging zulassen“ bestätigen (Haken bei „Immer zulassen“).":"Unlock your phone and approve the USB debugging prompt.","Live-Server wird aufs Handy kopiert …":"Copying the live video server to your phone …","Live-Bild wird gestartet …":"Starting live video …","Kein Live-Bild nach 15 Sekunden. Bild-Modus wird versucht …":"No live video after 15 seconds. Trying still-image mode …","Dein Browser kann kein Live-Video dekodieren – Bild-Modus wird genutzt.":"Your browser cannot decode live video. Using still-image mode.","Live-Server wurde beendet. Klicke „Bild neu starten“.":"Live server stopped. Select Restart video.","Eine Dateiübertragung läuft bereits.":"A file transfer is already running.","Videoaufnahme fehlgeschlagen.":"Video recording failed.","Aufnahme konnte nicht abgeschlossen werden.":"Recording could not be finalized.","Aufnahme überschreitet das Speicherlimit. Kein unvollständiges Video wird exportiert.":"Recording exceeded the memory limit. No incomplete video will be exported.","Video-Download angefordert. Bitte Downloads prüfen.":"Video download requested. Check your downloads.","Lokale Videoaufnahme läuft · ohne Ton · maximal 5 Minuten.":"Local recording in progress · no audio · maximum five minutes.","Screenshot gespeichert ✓":"Screenshot saved ✓","Vollbild nicht möglich.":"Fullscreen unavailable.","Diagnose kopieren:":"Copy diagnostics:","Video wird abgeschlossen · ":"Finalizing video · "};
 function tr(text) { return english ? (translations[text] || text) : text; }
 
 const SERVER_VERSION = "3.3.3";
@@ -91,13 +91,13 @@ async function refreshUsbDevices() {
   const panel = $("usb-known");
   if (!panel) return;
   const generation = ++usbRefreshGeneration;
-  if (!manager) { panel.textContent = "USB-Geräteerkennung nicht verfügbar."; return; }
+  if (!manager) { panel.textContent = tr("USB-Geräteerkennung nicht verfügbar."); return; }
   try {
     const known = await manager.getDevices();
     if (generation !== usbRefreshGeneration) return;
-    panel.textContent = known.length ? known.length + " bereits freigegebene USB-Geräte erkannt. Zum Verbinden bitte Android verbinden wählen." : "Keine bereits freigegebenen USB-Geräte erkannt. Neue Geräte über Android verbinden auswählen.";
+    panel.textContent = known.length ? known.length + tr(" bereits freigegebene USB-Geräte erkannt. Zum Verbinden bitte Android verbinden wählen.") : tr("Keine bereits freigegebenen USB-Geräte erkannt. Neue Geräte über Android verbinden auswählen.");
   } catch {
-    if (generation === usbRefreshGeneration) panel.textContent = "Geräte konnten nicht abgefragt werden.";
+    if (generation === usbRefreshGeneration) panel.textContent = tr("Geräte konnten nicht abgefragt werden.");
   }
 }
 $("usb-refresh")?.addEventListener("click", refreshUsbDevices);
@@ -643,7 +643,7 @@ function updateRecordingStatus() {
   if (!status) return;
   const r = recording;
   status.hidden = !r;
-  if (r) status.textContent = (r.recorder.state === "recording" ? "● REC " : "Video wird abgeschlossen · ") + recordingTime(performance.now() - r.startedAt) + " · " + (r.bytes / 1048576).toFixed(1) + " MiB";
+  if (r) status.textContent = (r.recorder.state === "recording" ? "● REC " : tr("Video wird abgeschlossen · ")) + recordingTime(performance.now() - r.startedAt) + " · " + (r.bytes / 1048576).toFixed(1) + " MiB";
 }
 function syncRecordingButton() {
   updateRecordingStatus();
@@ -766,8 +766,8 @@ $("diag-panel")?.addEventListener("toggle", renderDiagnostics);
 $("diag").onclick = async () => {
   renderDiagnostics();
   const report = ["Tetherlume Web v" + VERSION + " · scrcpy " + SERVER_VERSION, ...diagnosticRows().map(([k,v])=>tr(k)+": "+tr(v))].join("\n");
-  try { await navigator.clipboard.writeText(report); $("diag").textContent = tr("✓ Diagnose kopiert"); setTimeout(() => ($("diag").textContent = "Diagnose kopieren"), 2500); }
-  catch { window.prompt("Diagnose kopieren:", report); }
+  try { await navigator.clipboard.writeText(report); $("diag").textContent = tr("✓ Diagnose kopiert"); setTimeout(() => ($("diag").textContent = tr("Diagnose kopieren")), 2500); }
+  catch { window.prompt(tr("Diagnose kopieren:"), report); }
 };
 navigator.usb?.addEventListener("disconnect", (e) => {
   if (device && (device.raw === e.device || device.device === e.device)) { stop(true); message("USB-Kabel getrennt.", "warn"); }
