@@ -69,3 +69,39 @@ test('Reduced-motion preference disables placeholder animation',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(page.locator('#placeholder .phone')).toHaveCSS('animation-name','none');
 });
+
+test('English workspace labels and unavailable USB state',async({page})=>{
+  await page.goto('https://tetherlume.test/?lang=en');
+  await expect(page.locator('#connection-state')).toHaveText('Browser not supported');
+  await expect(page.locator('#connect')).toHaveText('USB unavailable');
+  await expect(page.locator('#btn-record')).toHaveText('● Start recording');
+  await page.locator('#usb-refresh').click();
+  await expect(page.locator('#usb-known')).toHaveText('USB device discovery unavailable.');
+});
+test('English diagnostic rows',async({page})=>{
+  await page.goto('https://tetherlume.test/?lang=en');
+  await page.locator('#diag-panel summary').click();
+  await page.locator('#diag-refresh').click();
+  await expect(page.locator('#diag-rows dt')).toHaveCount(9);
+  await expect(page.locator('#diag-rows')).toContainText('Secure browser context');
+  await expect(page.locator('#diag-rows')).toContainText('Disconnected');
+});
+test('English pairing validation rejects public destinations',async({page})=>{
+  await page.locator('#wifi-url-en').fill('http://example.org:8080/?k=test');
+  await page.locator('#wifi-form-en button[type=submit]').click();
+  await expect(page.locator('#wifi-status-en')).toHaveText('Enter the complete local Tetherlume link from the Android app.');
+  await expect(page.locator('#wifi-status-en a')).toHaveCount(0);
+});
+test('English pairing retry link is cleared when input changes',async({page})=>{
+  await page.evaluate(()=>document.addEventListener('click',e=>{if(e.target.closest('#wifi-status-en a'))e.preventDefault();},true));
+  await page.locator('#wifi-url-en').fill('http://192.168.1.2:8080/?k=synthetic-test');
+  await page.locator('#wifi-form-en button[type=submit]').click();
+  await expect(page.locator('#wifi-status-en a')).toHaveAttribute('rel','noopener noreferrer');
+  await page.locator('#wifi-url-en').fill('http://192.168.1.3:8080/?k=test');
+  await expect(page.locator('#wifi-status-en')).toBeEmpty();
+});
+test('Explicit German workspace retains German controls',async({page})=>{
+  await page.goto('https://tetherlume.test/?lang=de');
+  await expect(page.locator('#connection-state')).toHaveText('Browser nicht unterstützt');
+  await expect(page.locator('#btn-record')).toHaveText('● Aufnahme starten');
+});
