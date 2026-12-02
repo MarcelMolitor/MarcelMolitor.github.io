@@ -1,6 +1,6 @@
 ---
 title: Küchenlabor ohne Labor
-subtitle: Zwanzig Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
+subtitle: Zweiundzwanzig Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
 date: November 2026
@@ -8,7 +8,7 @@ date: November 2026
 
 # Das Experiment beginnt mit einer Schublade
 
-Stelle dir zwanzig Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen, Hanfsamen, Oregano, Minze, Knoblauch, Gewürznelken, Thymian, Hopfen, Brokkoli und Trauben haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir zweiundzwanzig Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen, Hanfsamen, Oregano, Minze, Knoblauch, Gewürznelken, Thymian, Hopfen, Brokkoli, Trauben, Äpfel und Zitrusfrüchte haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
 Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
@@ -262,9 +262,29 @@ Spätere Arbeiten differenzierten dieses Bild: Eine Untersuchung von 2013 fand, 
 
 **Auflösung.** Ja. Man sollte dieselben Substrate unter vergleichbaren Bedingungen prüfen und Messartefakte ausschließen. Die Arbeiten illustrieren die Bedeutung des Testsystems, beweisen aber weder eine direkte ECS-Aktivierung noch eine lebensverlängernde Wirkung durch Traubenverzehr. Es handelt sich um eine Literaturübung.
 
-# Die Gegenüberstellung · Zwanzig Lebensmittel, zwanzig verschiedene Fragen
+# Äpfel · Wie weit liegen Labor und Blutkonzentration auseinander?
 
-Lege deine zwanzig Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Quercetin kommt in Äpfeln in verschiedenen chemischen Formen vor. Eine Humanstudie von 2012 verglich die Aufnahme aus Apfelschalen und Zwiebelpulver; bei letzterem beobachteten die Forschenden eine schnellere Aufnahme und höhere Bioverfügbarkeit. [PMID 22439822](https://pubmed.ncbi.nlm.nih.gov/22439822/). Eine weitere Arbeit identifizierte nach dem Verzehr angereicherten Apfelmuses verschiedene Sulfat-, Glucuronid- und Methylmetaboliten im Plasma. [PMID 22867437](https://pubmed.ncbi.nlm.nih.gov/22867437/).
+
+In einem biochemischen Test von 2008 hemmte Quercetin FAAH mit einer IC50 von 35 µM. Die Autoren hielten eine relevante FAAH-Hemmung durch die gewöhnliche Aufnahme von Flavonoiden über Lebensmittel für unwahrscheinlich. [PMID 18552875](https://pubmed.ncbi.nlm.nih.gov/18552875/). Diese Arbeit wurde bereits beim grünen Tee besprochen.
+
+**Deine Notiz.** Warum darfst du eine Konzentration von Quercetin-Metaboliten im Plasma nicht unmittelbar mit der IC50 des unveränderten Quercetins vergleichen?
+
+**Auflösung.** Es handelt sich möglicherweise um unterschiedliche Moleküle, freie Konzentrationen und Messbedingungen. Ein Enzymbefund im Labor belegt keine FAAH-Hemmung nach Apfelverzehr.
+
+# Zitrusfrüchte · Auch ein negatives Ergebnis zählt
+
+Limonen ist ein charakteristischer Bestandteil vieler Zitrusschalenöle. Santiago und Kollegen fanden 2019 in ihrem Zellmodell keine entsprechende Membranpotentialänderung durch Limonen an CB1 oder CB2. [PMID 31559333](https://pubmed.ncbi.nlm.nih.gov/31559333/). Finlay und Kollegen fanden 2020 in ihren Bindungs- und Funktionstests ebenfalls keine Unterstützung für eine direkte Wechselwirkung von Limonen mit den klassischen Cannabinoid-Rezeptoren. [PMID 32269529](https://pubmed.ncbi.nlm.nih.gov/32269529/).
+
+Eine neuere Arbeit von 2026 berichtet dagegen Hinweise auf synergistische Wechselwirkungen von Limonen und THC an CB1 in ihrem experimentellen Modell. [PMID 42349621](https://pubmed.ncbi.nlm.nih.gov/42349621/). Das ist eine andere Fragestellung als die direkte Aktivierung durch Limonen allein. Die Ergebnisse verlangen einen Vergleich der Versuchsbedingungen und keine pauschale Behauptung einer ECS-Aktivierung.
+
+**Deine Notiz.** Unterscheide die Hypothesen „Limonen aktiviert CB1 allein“ und „Limonen verändert eine THC-vermittelte Antwort“.
+
+**Auflösung.** Beide Hypothesen benötigen getrennte Kontrollen. Die ausgewählten Arbeiten belegen keine entsprechende Wirkung durch den Verzehr von Zitrusfrüchten. Die Übung verlangt keine Anwendung konzentrierter Öle oder Cannabinoide.
+
+# Die Gegenüberstellung · Zweiundzwanzig Lebensmittel, zweiundzwanzig verschiedene Fragen
+
+Lege deine zweiundzwanzig Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
 
 | Lebensmittel | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
@@ -288,6 +308,8 @@ Lege deine zwanzig Karteikarten nebeneinander. Du hast jetzt keine Rangliste der
 | Hopfen | Myrcen und α-Humulen | CB1-bezogene Terpenforschung; uneinheitliche Befunde | Sind Liganden, Modelle und Endpunkte tatsächlich vergleichbar? |
 | Brokkoli | Glucoraphanin und Sulforaphan | Keap1/Nrf2; keine direkte ECS-Zuordnung | Sind Stoffnachweis und funktioneller Endpunkt getrennt? |
 | Trauben | Resveratrol | SIRT1; substratabhängige Enzymregulation | Welche Rolle spielt das Substrat im Testsystem? |
+| Äpfel | Quercetin | FAAH-Hemmung im biochemischen Test | Sind Metaboliten und unveränderter Stoff vergleichbar? |
+| Zitrusfrüchte | Limonen | CB1/CB2-bezogene Forschung; unterschiedliche Befunde | Werden direkte Aktivierung und Modulation getrennt geprüft? |
 
 Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
