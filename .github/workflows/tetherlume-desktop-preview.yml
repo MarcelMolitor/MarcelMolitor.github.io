@@ -1,0 +1,45 @@
+name: Tetherlume Desktop preview build
+on:
+  push:
+    paths:
+      - 'android-desk/src/**'
+      - 'android-desk/android-desk.ico'
+      - '.github/workflows/tetherlume-desktop-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: android-desk
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.13.0
+      - name: Compile resources and launcher
+        run: |
+          zig rc /fo icon.res src/app.rc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          zig cc -target x86_64-windows-gnu -Os -s -municode "-Wl,--subsystem,windows" src/main.c icon.res -lcomdlg32 -ladvapi32 -lshell32 -luser32 -lgdi32 -lwinhttp -o Tetherlume-Preview.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run native self-tests
+        run: |
+          $p = Start-Process -FilePath (Join-Path $PWD 'Tetherlume-Preview.exe') -ArgumentList '--self-test-usb' -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "Native self-tests failed: $($p.ExitCode)" }
+      - name: Generate checksum
+        run: |
+          $hash = (Get-FileHash Tetherlume-Preview.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  Tetherlume-Preview.exe" | Set-Content -Encoding ascii SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tetherlume-desktop-preview
+          path: |
+            android-desk/Tetherlume-Preview.exe
+            android-desk/SHA256.txt
+          if-no-files-found: error
+          retention-days: 7
