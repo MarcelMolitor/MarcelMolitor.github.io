@@ -518,9 +518,10 @@ static void poll_usb(HWND w) {
     else{CloseHandle(readPipe);usb_status(w,USB_ERROR);}
 }
 static void style_buttons(HWND w) {
-    const int ids[]={102,103,104,119,120,122,123,124,128,129,135,136,137,138,139};
+    const int ids[]={102,103,104,119,120,122,123,124,128,129,135,136,137,138,139,148};
     for(size_t i=0;i<sizeof(ids)/sizeof(ids[0]);i++){
         HWND b=GetDlgItem(w,ids[i]);
+        if(!b)continue;
         LONG_PTR style=GetWindowLongPtrW(b,GWL_STYLE);
         SetWindowLongPtrW(b,GWL_STYLE,(style & ~(LONG_PTR)BS_TYPEMASK)|BS_OWNERDRAW);
         InvalidateRect(b,NULL,TRUE);
@@ -529,11 +530,12 @@ static void style_buttons(HWND w) {
 static BOOL draw_button(DRAWITEMSTRUCT *d) {
     if(d->CtlType!=ODT_BUTTON || !backgroundBrush) return FALSE;
     HDC dc=d->hDC; RECT r=d->rcItem; FillRect(dc,&r,backgroundBrush);
-    BOOL primary=d->CtlID==119||d->CtlID==102;
+    BOOL primary=d->CtlID==119||d->CtlID==102||d->CtlID==148;
+    BOOL stop=d->CtlID==129;
     BOOL disabled=(d->itemState & ODS_DISABLED)!=0, pressed=(d->itemState & ODS_SELECTED)!=0;
-    COLORREF bg=disabled?RGB(226,232,240):primary?(pressed?RGB(29,78,216):RGB(37,99,235)):(pressed?RGB(219,234,254):RGB(255,255,255));
-    COLORREF fg=disabled?RGB(100,116,139):primary?RGB(255,255,255):RGB(11,22,40);
-    HBRUSH b=CreateSolidBrush(bg); HPEN p=CreatePen(PS_SOLID,1,primary&&!disabled?bg:RGB(203,213,225));
+    COLORREF bg=disabled?RGB(226,232,240):stop?(pressed?RGB(153,27,27):RGB(185,28,28)):primary?(pressed?RGB(29,78,216):RGB(37,99,235)):(pressed?RGB(219,234,254):RGB(255,255,255));
+    COLORREF fg=disabled?RGB(100,116,139):(primary||stop)?RGB(255,255,255):RGB(11,22,40);
+    HBRUSH b=CreateSolidBrush(bg); HPEN p=CreatePen(PS_SOLID,1,(primary||stop)&&!disabled?bg:RGB(203,213,225));
     if(!b||!p){if(b)DeleteObject(b);if(p)DeleteObject(p);return FALSE;}
     HGDIOBJ ob=SelectObject(dc,b),op=SelectObject(dc,p);
     int radius=MulDiv(10,GetDeviceCaps(dc,LOGPIXELSX),96);
@@ -546,7 +548,10 @@ static BOOL draw_button(DRAWITEMSTRUCT *d) {
     RECT t=r;InflateRect(&t,-5,-2);
     DrawTextW(dc,label,-1,&t,DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_END_ELLIPSIS);
     if(oldFont)SelectObject(dc,oldFont);
-    if(d->itemState&ODS_FOCUS){InflateRect(&r,-4,-4);DrawFocusRect(dc,&r);}
+    if((d->itemState&ODS_FOCUS) && !(d->itemState&ODS_NOFOCUSRECT)){
+        InflateRect(&r,-4,-4);
+        DrawFocusRect(dc,&r);
+    }
     return TRUE;
 }
 static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
