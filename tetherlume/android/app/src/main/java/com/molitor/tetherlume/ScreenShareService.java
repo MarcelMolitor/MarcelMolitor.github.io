@@ -70,19 +70,20 @@ public class ScreenShareService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent == null || ACTION_STOP.equals(intent.getAction())) { stopSelf(); return START_NOT_STICKY; }
+        if (intent == null || ACTION_STOP.equals(intent.getAction())) { running = false; stopSelf(); return START_NOT_STICKY; }
         if (running) return START_NOT_STICKY;
         byte[] secret = new byte[24]; new SecureRandom().nextBytes(secret);
         key = android.util.Base64.encodeToString(secret, android.util.Base64.URL_SAFE | android.util.Base64.NO_WRAP | android.util.Base64.NO_PADDING);
         String ip = localIp();
-        if (ip == null) { stopSelf(); return START_NOT_STICKY; }
-        Notification n = notification();
-        if (Build.VERSION.SDK_INT >= 29) startForeground(NOTIFICATION_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
-        else startForeground(NOTIFICATION_ID, n);
         try {
+            Notification n = notification();
+            if (Build.VERSION.SDK_INT >= 29) startForeground(NOTIFICATION_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
+            else startForeground(NOTIFICATION_ID, n);
+            if (ip == null) { stopSelf(); return START_NOT_STICKY; }
             int code = intent.getIntExtra(EXTRA_CODE, 0);
             Intent data = Build.VERSION.SDK_INT >= 33 ? intent.getParcelableExtra(EXTRA_DATA, Intent.class) : legacyData(intent);
             MediaProjectionManager mpm = (MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
+            if (code != android.app.Activity.RESULT_OK || data == null || mpm == null) { stopSelf(); return START_NOT_STICKY; }
             projection = mpm.getMediaProjection(code, data);
             if (projection == null) { stopSelf(); return START_NOT_STICKY; }
             running = true;
@@ -114,7 +115,9 @@ public class ScreenShareService extends Service {
         reader = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, 2);
         reader.setOnImageAvailableListener(r -> {
             Image img = null;
+            Bitmap bmp = null, out = null;
             try {
+                if (!running) return;
                 img = r.acquireLatestImage();
                 if (img == null) return;
                 long now = SystemClock.uptimeMillis();
@@ -123,16 +126,20 @@ public class ScreenShareService extends Service {
                 Image.Plane p = img.getPlanes()[0];
                 ByteBuffer buf = p.getBuffer();
                 int ps = p.getPixelStride(), rs = p.getRowStride();
-                Bitmap bmp = Bitmap.createBitmap(rs / ps, h, Bitmap.Config.ARGB_8888);
+                bmp = Bitmap.createBitmap(rs / ps, h, Bitmap.Config.ARGB_8888);
                 bmp.copyPixelsFromBuffer(buf);
-                Bitmap out = bmp.getWidth() == w ? bmp : Bitmap.createBitmap(bmp, 0, 0, w, h);
+                out = bmp.getWidth() == w ? bmp : Bitmap.createBitmap(bmp, 0, 0, w, h);
                 ByteArrayOutputStream o = new ByteArrayOutputStream(64 * 1024);
-                out.compress(Bitmap.CompressFormat.JPEG, 65, o);
-                if (out != bmp) out.recycle();
-                bmp.recycle();
-                synchronized (frameLock) { frame = o.toByteArray(); frameNo++; frameLock.notifyAll(); }
+                if (!out.compress(Bitmap.CompressFormat.JPEG, 65, o)) return;
+                synchronized (frameLock) {
+                    if (running) { frame = o.toByteArray(); frameNo++; frameLock.notifyAll(); }
+                }
             } catch (Exception ignored) {
-            } finally { if (img != null) img.close(); }
+            } finally {
+                if (out != null && out != bmp) out.recycle();
+                if (bmp != null) bmp.recycle();
+                if (img != null) img.close();
+            }
         }, handler);
         display = projection.createVirtualDisplay("Tetherlume", w, h, m.densityDpi,
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, reader.getSurface(), null, handler);
@@ -285,7 +292,7 @@ public class ScreenShareService extends Service {
         }
         synchronized (frameLock) { frame = null; frameLock.notifyAll(); }
         try { if (display != null) display.release(); } catch (Exception ignored) { }
-        try { if (reader != null) reader.close(); } catch (Exception ignored) { }
+        try { if (reader != null) { reader.setOnImageAvailableListener(null, null); reader.close(); } } catch (Exception ignored) { }
         try { if (projection != null) projection.stop(); } catch (Exception ignored) { }
         if (thread != null) thread.quitSafely();
         sendBroadcast(new Intent(MainActivity.ACTION_CHANGED).setPackage(getPackageName()));
