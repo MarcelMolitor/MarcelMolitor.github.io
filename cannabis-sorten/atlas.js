@@ -86,6 +86,11 @@ function datenquelle(row) {
   link.href=kind==='dataset'?'https://github.com/Shannon-Goddard/ci-strains-pro/blob/80fbe5d40fac8dda5120f50b946f069c4961f253/raw-data.csv':row[10];
   panel.append(node('p','Die Einordnung beruht ausschließlich auf den gespeicherten Metadaten. Übereinstimmende Namen belegen keine Urheberschaft. Externe Links wurden nicht einzeln geprüft.'));
   panel.append(node('p','Evidenz: Katalogangaben. Kein unabhängiger chargenbezogener Laborbefund im Datensatz nachgewiesen.'),link);
+  const fields=[[7,'Terpennennungen'],[8,'THC-Katalogangabe'],[9,'CBD-Katalogangabe'],[4,'Elternlinie 1'],[5,'Elternlinie 2']];
+  const details=node('details','');details.append(node('summary','Dokumentationsstatus der fünf Felder'));
+  const list=node('ul','');for(const [index,label] of fields)list.append(node('li',label+': '+(hasField(row,index)?'Formatprüfung bestanden':'Fehlt oder ungültig')));
+  details.append(list,node('p','Die Formatprüfung ist keine Prüfung der wissenschaftlichen Richtigkeit.'));
+  const method=node('a','Methodik der Evidenzeinordnung');method.href='#evidenzpfad';details.append(method);panel.append(details);
   return panel;
 }
 function elternlinien(first, second) {
