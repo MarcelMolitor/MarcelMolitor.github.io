@@ -218,6 +218,7 @@ static void status(HWND w, const wchar_t *s) {
     wchar_t current[1024];
     HWND label=GetDlgItem(w,105);
     if(!label)return;
+    current[0]=0;
     GetWindowTextW(label,current,ARRAYSIZE(current));
     if(wcscmp(current,s)!=0)SetWindowTextW(label,s);
 }
@@ -549,12 +550,14 @@ static BOOL draw_button(DRAWITEMSTRUCT *d) {
     SetBkMode(dc,TRANSPARENT);SetTextColor(dc,fg);
     HFONT font=(HFONT)SendMessageW(d->hwndItem,WM_GETFONT,0,0);
     HGDIOBJ oldFont=font?SelectObject(dc,font):NULL;
-    RECT t=r;InflateRect(&t,-5,-2);
+    int dpi=GetDeviceCaps(dc,LOGPIXELSX); if(dpi<=0)dpi=96;
+    RECT t=r;InflateRect(&t,-MulDiv(5,dpi,96),-MulDiv(2,dpi,96));
     DrawTextW(dc,label,-1,&t,DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_END_ELLIPSIS);
     if(oldFont)SelectObject(dc,oldFont);
     if((d->itemState&ODS_FOCUS) && !(d->itemState&ODS_NOFOCUSRECT)){
-        InflateRect(&r,-4,-4);
-        DrawFocusRect(dc,&r);
+        int inset=MulDiv(4,dpi,96);
+        InflateRect(&r,-inset,-inset);
+        if(r.right>r.left && r.bottom>r.top)DrawFocusRect(dc,&r);
     }
     return TRUE;
 }
