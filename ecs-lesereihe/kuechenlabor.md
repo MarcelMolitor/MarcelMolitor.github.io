@@ -1,6 +1,6 @@
 ---
 title: Küchenlabor ohne Labor
-subtitle: Zwölf Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
+subtitle: Vierzehn Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
 date: November 2026
@@ -8,7 +8,7 @@ date: November 2026
 
 # Das Experiment beginnt mit einer Schublade
 
-Stelle dir zwölf Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen und Hanfsamen haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir vierzehn Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen, Hanfsamen, Oregano und Minze haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
 Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
@@ -178,9 +178,25 @@ Das erweiterte Endocannabinoidom umfasst neben klassischen Endocannabinoiden wei
 
 **Auflösung.** Zwei Lebensmittelprofile können auf dieselbe Studie zurückgehen. Zähle sie daher nicht als zwei unabhängige Bestätigungen. Die Studie liefert Hinweise auf ernährungsabhängige Lipidveränderungen im Mausmodell, aber keinen Nachweis einer direkten CB1- oder CB2-Aktivierung oder einer klinischen Wirkung beim Menschen. Die Übung verlangt keine Ernährungsintervention.
 
-# Die Gegenüberstellung · Zwölf Lebensmittel, zwölf verschiedene Fragen
+# Oregano · Ein Stoff, zwei Ionenkanäle
 
-Lege deine zwölf Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Carvacrol, ein Bestandteil ätherischer Öle von Oregano, kann mehrere molekulare Zielstrukturen beeinflussen. Xu und Kollegen beschrieben 2006 in experimentellen Systemen eine Aktivierung und Sensitisierung von TRPV3 sowie eine Aktivierung mit rascher Desensitisierung von TRPA1. [Originalarbeit, PMID 16617338](https://pubmed.ncbi.nlm.nih.gov/16617338/). Eine weitere Studie aus dem Jahr 2022 untersuchte mittels molekularer und funktioneller Methoden die Beteiligung des S2-S3-Verbindungsbereichs von TRPV3 an der Wirkung von Carvacrol. [Originalarbeit, PMID 35150742](https://pubmed.ncbi.nlm.nih.gov/35150742/).
+
+**Deine Notiz.** Zeichne zwei hypothetische Zeitkurven, eine für TRPV3 und eine für TRPA1. Markiere unterschiedliche Veränderungen bei wiederholter oder anhaltender Reizung. Welche Messbedingungen müsstest du kennen, bevor du die Kurven vergleichst?
+
+**Auflösung.** Ein gemeinsamer Ligand bedeutet nicht, dass zwei Kanäle identisch reagieren. Konzentration, Dauer der Exposition und Messprotokoll sind entscheidend. Die Studien untersuchen isolierte Stoffe und experimentelle Systeme, nicht den gesundheitlichen Nutzen von Oregano als Lebensmittel. TRPV3 und TRPA1 sind keine klassischen Cannabinoid-Rezeptoren. Die Übung verlangt keine Anwendung konzentrierter ätherischer Öle.
+
+# Minze · Kühle ohne Temperaturabfall
+
+Menthol ist ein charakteristischer Bestandteil verschiedener Minzarten. Zwei unabhängige Originalarbeiten von McKemy und Kollegen sowie Peier und Kollegen beschrieben 2002 einen Ionenkanal, der sowohl auf Kälte als auch auf Menthol reagieren kann: TRPM8. [McKemy et al., PMID 11882888](https://pubmed.ncbi.nlm.nih.gov/11882888/) · [Peier et al., PMID 11893340](https://pubmed.ncbi.nlm.nih.gov/11893340/). Eine genetische Untersuchung aus dem Jahr 2007 stützte die Bedeutung von TRPM8 für die Kältewahrnehmung im Mausmodell. [Originalarbeit, PMID 17538622](https://pubmed.ncbi.nlm.nih.gov/17538622/).
+
+**Deine Notiz.** Entwirf auf Papier drei getrennte Messungen: Temperatur, elektrische Kanalantwort und subjektive Kälteempfindung. Welche davon könnte ein Zellversuch erfassen, welche erfordert eine Untersuchung an Personen?
+
+**Auflösung.** Ein Kanalstrom im Zellmodell und eine wahrgenommene Abkühlung sind verschiedene Endpunkte. Menthol kann einen Kältereiz auf molekularer Ebene nachahmen, ohne dass daraus ein tatsächlicher Temperaturabfall folgt. TRPM8-Aktivierung beweist keine Aktivierung von CB1 oder CB2 und keine klinische Wirkung des Verzehrs von Minze. Die Aufgabe erfordert keinen Selbstversuch.
+
+# Die Gegenüberstellung · Vierzehn Lebensmittel, vierzehn verschiedene Fragen
+
+Lege deine vierzehn Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
 
 | Lebensmittel | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
@@ -196,6 +212,8 @@ Lege deine zwölf Karteikarten nebeneinander. Du hast jetzt keine Rangliste der 
 | Grüner Tee | Catechine und Kaempferol | CB1-Bindung bzw. FAAH-Hemmung in getrennten Assays | Sind Bindung und Enzymhemmung vergleichbar? |
 | Leinsamen | Alpha-Linolensäure | Lipidstoffwechsel; keine direkte Rezeptorzuordnung | Welche Lipidmediatoren wurden in welchem Gewebe gemessen? |
 | Hanfsamen | Linolsäure und Alpha-Linolensäure | Erweitertes Endocannabinoidom, präklinisch | Sind die Belege unabhängig oder stammt der Vergleich aus derselben Studie? |
+| Oregano | Carvacrol | TRPV3 und TRPA1 | Wie unterscheiden sich die zeitlichen Kanalantworten? |
+| Minze | Menthol | TRPM8 | Wurde Temperatur, Kanalstrom oder subjektive Kühle gemessen? |
 
 Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
