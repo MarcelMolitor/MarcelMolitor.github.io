@@ -14,6 +14,17 @@ def distances_for(path, chain, compound, ligand_position, ranges):
             for key, atoms in receptor.items()}
 
 
+def contacts_excluded_by_one_structure(matrices, common, cutoff):
+    extra = {pdb: [] for pdb in matrices}
+    for key in sorted(common):
+        outside = [pdb for pdb, matrix in matrices.items() if matrix[key] > cutoff]
+        if len(outside) == 1:
+            pdb = outside[0]
+            extra[pdb].append({"position": key[0], "residue": key[1],
+                               "omitted_structure_distance_A": matrices[pdb][key]})
+    return extra
+
+
 def compare(inactive_path, active_path, reference_paths=None):
     inactive = distances_for(inactive_path, "A", "A1JU1", "1202", ((282, 493, 1), (600, 690, 216)))
     active = distances_for(active_path, "R", "A1JU1", "401", ((282, 600, 1),))
@@ -40,6 +51,9 @@ def compare(inactive_path, active_path, reference_paths=None):
                               if all(matrix[key] <= cutoff for matrix in matrices.values())]
                 for cutoff in (3, 3.5, 4, 4.5, 5)
             },
+            "additional_contacts_if_one_omitted_at_4A": contacts_excluded_by_one_structure(
+                matrices, common, 4
+            ),
             "pairs": {f"{left}_vs_{right}": threshold_counts(
                 left, right, matrices[left], matrices[right], common
             ) for left, right in pairs},
