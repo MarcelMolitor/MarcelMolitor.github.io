@@ -1,6 +1,6 @@
 ---
 title: Küchenlabor ohne Labor
-subtitle: Sechzehn Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
+subtitle: Achtzehn Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
 date: November 2026
@@ -8,7 +8,7 @@ date: November 2026
 
 # Das Experiment beginnt mit einer Schublade
 
-Stelle dir sechzehn Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen, Hanfsamen, Oregano, Minze, Knoblauch und Gewürznelken haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir achtzehn Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen, Hanfsamen, Oregano, Minze, Knoblauch, Gewürznelken, Thymian und Hopfen haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
 Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
@@ -214,9 +214,33 @@ Eine Untersuchung an Menschen von 2013 verglich die zeitliche Entwicklung oraler
 
 **Auflösung.** Die beiden ersten Aussagen können durch die jeweiligen experimentellen Messungen gestützt werden. Eine therapeutische Wirkung erfordert andere Studien. Die Humanuntersuchung belegt nicht allein, welcher Kanal für jede Empfindung verantwortlich ist. Es sind keine Selbstversuche mit Nelkenöl oder anderen konzentrierten Stoffen vorgesehen.
 
-# Die Gegenüberstellung · Sechzehn Lebensmittel, sechzehn verschiedene Fragen
+# Thymian · Wie mehrere Messmethoden eine Aussage stützen
 
-Lege deine sechzehn Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Thymol ist ein Bestandteil des ätherischen Öls von Thymian. Xu und Kollegen untersuchten 2006 die Aktivierung und Sensitisierung von TRPV3 durch Thymol, Carvacrol und Eugenol. Die Arbeit ist bereits in den Kapiteln über Oregano und Gewürznelken vertreten und zählt deshalb nicht als neue unabhängige Bestätigung. [PMID 16617338](https://pubmed.ncbi.nlm.nih.gov/16617338/).
+
+Eine Originalarbeit von 2008 untersuchte humanes TRPA1 in gentechnisch veränderten HEK293-Zellen. Die Forschenden verwendeten fluoreszenzbasierte Messungen des Membranpotentials und der Calciumantwort sowie elektrophysiologische Messungen des Kanalstroms. Sie beobachteten eine konzentrationsabhängige Aktivierung von TRPA1 durch Thymol. [PMID 18334983](https://pubmed.ncbi.nlm.nih.gov/18334983/) · [DOI 10.1038/bjp.2008.85](https://doi.org/10.1038/bjp.2008.85).
+
+**Deine Notiz.** Warum ist ein direkt gemessener Kanalstrom eine sinnvolle Ergänzung zu einem Fluoreszenzsignal? Zeichne zwei Spalten für die unterschiedlichen Messverfahren.
+
+**Auflösung.** Ein Fluoreszenzsignal kann durch mehrere biologische oder technische Faktoren beeinflusst werden. Eine elektrophysiologische Messung erfasst dagegen den elektrischen Strom unter definierten Bedingungen. Zusammen mit geeigneten Kontrollen können beide Messungen die Zuordnung einer Antwort zu einem Ionenkanal stützen. Die Untersuchungen betreffen isoliertes Thymol, nicht die gesundheitliche Wirkung von Thymian als Lebensmittel. TRPA1 und TRPV3 sind keine klassischen Cannabinoid-Rezeptoren. Es ist kein Selbstversuch mit ätherischem Öl vorgesehen.
+
+# Hopfen · Warum widersprüchliche Terpenbefunde wichtig sind
+
+Hopfen dient hier als Ausgangspunkt für die Betrachtung der Terpene Myrcen und α-Humulen. Die folgenden Originalarbeiten untersuchten jedoch isolierte Terpene im Kontext der Cannabinoid-Forschung, nicht Hopfen als Lebensmittel.
+
+Finlay und Kollegen fanden 2020 für die untersuchten Terpene, darunter Myrcen, keine überzeugenden Hinweise auf direkte Wechselwirkungen mit CB1 oder CB2; eine mögliche schwache Wechselwirkung von β-Caryophyllen mit CB2 blieb eine Ausnahme. [PMID 32269529](https://pubmed.ncbi.nlm.nih.gov/32269529/).
+
+Eine andere Arbeit von 2021 berichtete für α-Humulen und weitere Terpene funktionelle CB1-Antworten in Zellmodellen sowie cannabinoidähnliche Verhaltensbefunde bei Mäusen. Hinweise auf die Beteiligung anderer Zielstrukturen erschweren eine ausschließlich CB1-vermittelte Erklärung. [PMID 33859287](https://pubmed.ncbi.nlm.nih.gov/33859287/).
+
+Eine Untersuchung von 2022 an neuronalen Modellen beobachtete bei ausgewählten Terpenen Veränderungen endocannabinoidabhängiger Signalprozesse, ohne dass daraus eine unmittelbare CB1-Hemmung folgte. [PMID 36080421](https://pubmed.ncbi.nlm.nih.gov/36080421/).
+
+**Deine Notiz.** Vergleiche Stoffauswahl, Modell und Messgröße der drei Arbeiten. Prüfen alle dieselbe Hypothese? Darf man einen fehlenden Bindungsbefund mit einer funktionellen Antwort in einem anderen System gleichsetzen?
+
+**Auflösung.** Nein. Die Arbeiten untersuchen teilweise verschiedene Terpene und unterschiedliche Endpunkte. Direkte Bindung, funktionelle Signalübertragung und Verhalten sind getrennte Evidenzebenen. Die Ergebnisse begründen weitere Forschungsfragen, aber keine Aussage, dass Hopfenverzehr oder ein Hopfengetränk CB1 oder CB2 beim Menschen aktiviert. Die Übung verlangt keine Einnahme von Terpenkonzentraten oder alkoholischen Getränken.
+
+# Die Gegenüberstellung · Achtzehn Lebensmittel, achtzehn verschiedene Fragen
+
+Lege deine achtzehn Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
 
 | Lebensmittel | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
@@ -236,6 +260,8 @@ Lege deine sechzehn Karteikarten nebeneinander. Du hast jetzt keine Rangliste de
 | Minze | Menthol | TRPM8 | Wurde Temperatur, Kanalstrom oder subjektive Kühle gemessen? |
 | Knoblauch | Allicin | TRPA1 und TRPV1 | Wie beeinflusst die Probenvorbereitung die Vergleichbarkeit? |
 | Gewürznelken | Eugenol | TRPV3 und TRPA1 | Wie unterscheiden sich Kanalantwort und subjektive Empfindung? |
+| Thymian | Thymol | TRPV3 und TRPA1 | Stützen unterschiedliche Messmethoden dieselbe Kanalzuordnung? |
+| Hopfen | Myrcen und α-Humulen | CB1-bezogene Terpenforschung; uneinheitliche Befunde | Sind Liganden, Modelle und Endpunkte tatsächlich vergleichbar? |
 
 Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
