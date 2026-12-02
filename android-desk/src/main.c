@@ -729,13 +729,19 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         return TRUE;
     }
     if (msg==WM_TIMER && wp==1 && session && WaitForSingleObject(session,0)==WAIT_OBJECT_0) {
-        DWORD code=1; GetExitCodeProcess(session,&code); CloseHandle(session); session=NULL;
+        DWORD code=1; BOOL exitKnown=GetExitCodeProcess(session,&code); BOOL wasWifi=nativeWifiSession, wasRecording=mirrorRecord; CloseHandle(session); session=NULL; mirrorRecord=FALSE;
         KillTimer(w,1); desktopDocked=FALSE; ShowWindow(GetDlgItem(w,133),SW_SHOW); mirrorClosing=FALSE; EnableWindow(GetDlgItem(w,127),TRUE); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); mirrorWindow=NULL; if(mirrorArranged && IsIconic(w)) ShowWindow(w,SW_RESTORE); mirrorArranged=FALSE; nativeWifiSession=FALSE; sessionEndpoint[0]=0; EnableWindow(GetDlgItem(w,148),TRUE); EnableWindow(GetDlgItem(w,147),TRUE); EnableWindow(GetDlgItem(w,145),TRUE); EnableWindow(GetDlgItem(w,144),TRUE); EnableWindow(GetDlgItem(w,126),TRUE); EnableWindow(GetDlgItem(w,110),TRUE); EnableWindow(GetDlgItem(w,111),TRUE); refresh(w);
-        if (code) {
+        if (!exitKnown) {
+            status(w,tr(L"Session ended; exit status unavailable. Check any recording before reuse.",L"Sitzung beendet; Exitstatus unbekannt. Aufnahme bei Bedarf prüfen."));
+        } else if (code) {
             wchar_t detail[768];
-            StringCchPrintfW(detail,768,tr(L"Connection ended (exit code %lu). Unlock the phone, approve USB debugging, use a data cable and close other ADB tools.",L"Verbindung beendet (Fehlercode %lu). Handy entsperren, USB-Debugging bestätigen, Datenkabel nutzen und andere ADB-Programme schließen."),(unsigned long)code);
+            const wchar_t *hint=wasWifi ?
+                tr(L"Check wireless debugging, pairing and the current connection port.",L"WLAN-Debugging, Kopplung und aktuellen Verbindungsport prüfen.") :
+                tr(L"Unlock the phone, approve USB debugging and check the data cable.",L"Handy entsperren, USB-Debugging bestätigen und Datenkabel prüfen.");
+            StringCchPrintfW(detail,ARRAYSIZE(detail),tr(L"Connection ended (exit code %lu). %ls",L"Verbindung beendet (Fehlercode %lu). %ls"),(unsigned long)code,hint);
             status(w,detail);
-
+        } else if(wasRecording) {
+            status(w,tr(L"Recording session ended. Check the MP4 file in the selected folder.",L"Aufnahmesitzung beendet. MP4-Datei im gewählten Ordner prüfen."));
         } else status(w,tr(L"Session ended.",L"Sitzung beendet."));
         return TRUE;
     }
