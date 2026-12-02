@@ -267,6 +267,8 @@ async function startLive(token) {
     if (token !== epoch) return;
     log.push("Live-Fehler: " + e.message + out);
     const failed = client; client = undefined;
+    try { decoder?.dispose(); } catch {}
+    decoder = canvas = undefined;
     try { await failed?.close(); } catch {}
     if (token !== epoch) return;
     message("Live-Video nicht möglich (" + e.message + "). Wechsle in den Bild-Modus …", "warn");
@@ -277,7 +279,7 @@ async function startLive(token) {
 function fpsMeter(token) {
   let last = 0;
   const t = setInterval(() => {
-    if (token !== epoch || !decoder) { clearInterval(t); ui.fps.textContent = ""; return; }
+    if (token !== epoch || !decoder || mode !== "live") { clearInterval(t); if (token === epoch) ui.fps.textContent = ""; return; }
     const n = decoder.framesRendered;
     ui.fps.textContent = (n - last) + " FPS";
     last = n;
@@ -462,12 +464,14 @@ async function startFallback(token) {
       if (token !== epoch) { if (url) URL.revokeObjectURL(url); return; }
       const next = URL.createObjectURL(blob);
       img.src = next;
-      await img.decode().catch(() => {});
+      try { await img.decode(); } catch (e) { URL.revokeObjectURL(next); throw e; }
+      if (token !== epoch || mode !== "fallback") { URL.revokeObjectURL(next); if (url) URL.revokeObjectURL(url); return; }
       if (url) URL.revokeObjectURL(url);
       url = next; fails = 0;
       ui.stage.classList.toggle("landscape", img.naturalWidth > img.naturalHeight);
     } catch (e) {
-      if (++fails >= 3) { if (url) URL.revokeObjectURL(url); setState("Verbunden · kein Bild", "warn"); message("Bild-Modus: " + e.message + ". Bitte Handy entsperren und Bild neu starten.", "bad"); return; }
+      if (token !== epoch || mode !== "fallback") { if (url) URL.revokeObjectURL(url); return; }
+      if (++fails >= 3) { mode = "none"; img.removeAttribute("src"); img.hidden = true; ui.placeholder.hidden = false; if (url) URL.revokeObjectURL(url); syncRecordingButton(); setState("Verbunden · kein Bild", "warn"); message("Bild-Modus: " + e.message + ". Bitte Handy entsperren und Bild neu starten.", "bad"); return; }
     }
     await new Promise((r) => setTimeout(r, 400));
   }
