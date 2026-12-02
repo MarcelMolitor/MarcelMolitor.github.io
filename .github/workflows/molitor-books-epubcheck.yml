@@ -1,0 +1,44 @@
+name: MOLITOR BOOKS - EPUB validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ecs-lesereihe/kuechenlabor-v2.epub'
+      - '.github/workflows/molitor-books-epubcheck.yml'
+  pull_request:
+    paths:
+      - 'ecs-lesereihe/kuechenlabor-v2.epub'
+      - '.github/workflows/molitor-books-epubcheck.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download official EPUBCheck 5.4.0
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip -o "$RUNNER_TEMP/epubcheck.zip"
+          unzip -q "$RUNNER_TEMP/epubcheck.zip" -d "$RUNNER_TEMP"
+      - name: Validate expanded German edition
+        run: |
+          set -euo pipefail
+          java -jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" ecs-lesereihe/kuechenlabor-v2.epub 2>&1 | tee epubcheck-report.txt
+      - name: Preserve validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kuechenlabor-epubcheck
+          path: epubcheck-report.txt
+          if-no-files-found: warn
+          retention-days: 30
