@@ -1,6 +1,6 @@
 ---
 title: Küchenlabor ohne Labor
-subtitle: Sechs Gewürze und die Kunst, einen Rezeptorbefund zu lesen
+subtitle: Sieben Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
 date: November 2026
@@ -8,7 +8,7 @@ date: November 2026
 
 # Das Experiment beginnt mit einer Schublade
 
-Stelle dir sechs Gewürze nebeneinander vor. Schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili und Kurkuma haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir sieben Lebensmittel nebeneinander vor. Schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma und Kakao haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
 Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
@@ -78,11 +78,30 @@ Nelson und Kollegen erläuterten 2017, warum Curcumin in biochemischen Tests bes
 
 **Auflösung.** Eine Konzentrationsmessung im Blut ersetzt weder die Bestimmung der Konzentration im Zielgewebe noch einen rezeptorspezifischen Funktionstest. Kurkuma dient in diesem Kapitel als methodisches Vergleichsbeispiel, nicht als nachgewiesener CB1- oder CB2-Agonist. Die Übung erfordert keine Einnahme von Gewürzen oder Präparaten.
 
-# Die Gegenüberstellung · Sechs Gewürze, sechs verschiedene Fragen
+# Kakao · Ein Botenstoff ist noch kein Wirkungsnachweis
 
-Lege deine sechs Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Eine Tasse Kakao ist ein guter Ausgangspunkt für eine ungewöhnliche Frage: Was bedeutet es, wenn ein körpereigener Signalstoff auch in einem Lebensmittel nachgewiesen wird?
 
-| Gewürz | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
+Di Tomaso, Beltramo und Piomelli berichteten 1996 in Nature über Anandamid und verwandte N-Acylethanolamine in Schokolade. [Originalpublikation, PMID 8751435](https://pubmed.ncbi.nlm.nih.gov/8751435/).
+
+1998 folgte eine wissenschaftliche Debatte. Eine weitere Untersuchung stellte die Bedeutung der gefundenen Konzentrationen für cannabisähnliche Wirkungen infrage. In ihrer Antwort unterschieden Beltramo und Piomelli die unmittelbare Aktivierung von Cannabinoid-Rezeptoren von einer möglichen Beeinflussung des Anandamid-Abbaus durch verwandte Lipide. [Diskussionsbeitrag, DOI 10.1038/25267](https://doi.org/10.1038/25267) · [Antwort, DOI 10.1038/25270](https://doi.org/10.1038/25270).
+
+## Vier Fragen an einen Stoffnachweis
+
+1. Welche Verbindung wurde tatsächlich chemisch nachgewiesen?
+2. In welcher Probe und in welcher Konzentration?
+3. Welche Menge erreicht nach der Verdauung das untersuchte Zielgewebe?
+4. Wurde dort eine rezeptorabhängige Antwort gemessen?
+
+**Deine Notiz.** Formuliere zwei unterschiedliche Überschriften: eine zum chemischen Nachweis und eine zur hypothetischen Wirkung beim Menschen. Markiere, welche zusätzlichen Belege die zweite Überschrift benötigen würde.
+
+**Auflösung.** Ein chemischer Nachweis in Schokolade trägt keine Aussage über eine berauschende, stimmungsaufhellende oder therapeutische Wirkung durch das ECS. Auch die Beeinflussung eines Abbauwegs in einem experimentellen Modell ist nicht gleichbedeutend mit einer direkten Rezeptoraktivierung. Die historischen Publikationen dienen hier als Beispiel für wissenschaftliche Diskussion und kritische Interpretation, nicht als systematische Bewertung aktueller Ernährungsforschung.
+
+# Die Gegenüberstellung · Sieben Lebensmittel, sieben verschiedene Fragen
+
+Lege deine sieben Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+
+| Lebensmittel | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
 | Schwarzer Pfeffer | β-Caryophyllen | CB2 | Stimmen die Ergebnisse verschiedener Testsysteme überein? |
 | Ingwer | [6]-Gingerol | TRPV1 | Wurden menschliche Zellen oder ganze Personen untersucht? |
@@ -90,6 +109,7 @@ Lege deine sechs Karteikarten nebeneinander. Du hast jetzt keine Rangliste der g
 | Senf | Isothiocyanate | TRPA1 | Wurde ein Einzelstoff oder ein Lebensmittel untersucht? |
 | Chili | Capsaicin | TRPV1 | Wie verändert sich die Antwort bei wiederholter Aktivierung? |
 | Kurkuma | Curcumin | Keine direkte ECS-Zuordnung aus diesen Quellen | Sind Exposition und Messsignal ausreichend charakterisiert? |
+| Kakao | Anandamid und verwandte Lipide | Stoffnachweis; keine belegte Rezeptorantwort nach Verzehr | Reicht der Stoffnachweis für eine Wirkungsaussage? |
 
 Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
