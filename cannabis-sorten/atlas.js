@@ -160,7 +160,11 @@ function validContent(value) {
   return (value.length===1 || value.length===2) && value.every(validNumber) &&
     (value.length===1 || value[0]<=value[1]);
 }
+function terpeneNames(row){
+  return [...new Set((typeof row[7]==='string'?row[7]:'').split(',').map(t=>t.trim()).filter(Boolean))];
+}
 function hasField(row,index){
+  if(index===7)return terpeneNames(row).length>0;
   if(index===8||index===9)return validContent(row[index]);
   return typeof row[index]==='string' && row[index].trim().length>0;
 }
@@ -189,7 +193,7 @@ function drawComparison() {
     head.append(th);
   }
   table.tHead.replaceChildren(head);
-  const chart=el('terpene-compare');if(chart){chart.replaceChildren(node('h3','Terpenvergleich · dokumentierte Nennungen'));const sets=rows.map(r=>new Set((r[7]||'').split(', ').filter(Boolean)));for(const t of [...new Set([...sets[0],...sets[1]])].sort(collator.compare)){const line=node('p',t+' · '+rows.map((r,i)=>r[0]+': '+(sets[i].has(t)?'genannt':'nicht genannt')).join(' | '));chart.append(line)}chart.append(node('small','Nicht genannt bedeutet nicht nachweislich abwesend. Keine Konzentrationsmessung.'));}
+  const chart=el('terpene-compare');if(chart){chart.replaceChildren(node('h3','Terpenvergleich · dokumentierte Nennungen'));const sets=rows.map(r=>new Set(terpeneNames(r)));for(const t of [...new Set([...sets[0],...sets[1]])].sort(collator.compare)){const line=node('p',t+' · '+rows.map((r,i)=>r[0]+': '+(sets[i].has(t)?'genannt':'nicht genannt')).join(' | '));chart.append(line)}chart.append(node('small','Nicht genannt bedeutet nicht nachweislich abwesend. Keine Konzentrationsmessung.'));}
   const body = table.tBodies[0];
   body.replaceChildren();
   for (const [label, value] of [
@@ -328,7 +332,7 @@ function appendQualitySummary(grid,rows){
   card.append(node('small','Vollständigkeit ist kein Nachweis wissenschaftlicher Validität. Katalogangaben sind keine chargenbezogenen Laborbefunde; Quellverweise wurden hier nicht einzeln auf Erreichbarkeit geprüft.'));
   grid.append(card);
 }
-function dashboard(rows){const grid=el('coverage-grid');grid.hidden=false;grid.replaceChildren();for(const [label,index] of [['THC',8],['CBD',9],['Terpene',7]]){const n=rows.filter(r=>hasField(r,index)).length;const card=node('div','');card.append(node('small',label+' · Katalogabdeckung'),node('strong',rows.length?Math.round(n/rows.length*100)+' %':'–'));const p=document.createElement('progress');p.max=rows.length||1;p.value=n;p.setAttribute('aria-label',label+' Datenabdeckung');card.append(p,node('small',format(n)+' / '+format(rows.length)));grid.append(card)}const counts=new Map();for(const r of rows)for(const t of new Set((hasField(r,7)?r[7]:'').split(',').map(t=>t.trim()).filter(Boolean)))counts.set(t,(counts.get(t)||0)+1);const card=node('div','');card.style.gridColumn='1 / -1';card.append(node('h3','Terpenprofil · häufigste Katalognennungen'),node('p','Anteil aller aktuell ausgewählten Katalogeinträge mit der jeweiligen Terpennennung. Mehrfachnennungen sind möglich; die Anteile summieren sich nicht zwingend zu 100 %. Keine Konzentration oder Wirkstärke.'));for(const [t,n] of [...counts].sort((a,b)=>b[1]-a[1]).slice(0,8)){const line=node('div','');line.style.border='0';line.style.padding='5px';line.append(node('small',t+' · '+format(n)+' / '+format(rows.length)+' ('+Math.round(n/rows.length*100)+' %)'));const p=document.createElement('progress');p.max=rows.length||1;p.value=n;p.setAttribute('aria-label',t+' · Anteil aller ausgewählten Katalogeinträge');line.append(p);card.append(line)}if(!counts.size)card.append(node('p','Keine Terpennennungen in der aktuellen Auswahl.'));grid.append(card);const types=new Map();for(const r of rows){const t=labels[r[3]]||r[3]||'Ohne Typangabe';types.set(t,(types.get(t)||0)+1)}const typeCard=node('div','');typeCard.style.gridColumn='1 / -1';typeCard.append(node('h3','Verteilung der Katalogtypen'));for(const [t,n] of [...types].sort((a,b)=>b[1]-a[1])){typeCard.append(node('p',t+' · '+format(n)+' ('+Math.round(n/rows.length*100)+' %)'));const p=document.createElement('progress');p.max=rows.length||1;p.value=n;p.setAttribute('aria-label',t);typeCard.append(p)}grid.append(typeCard);appendQualitySummary(grid,rows);el('export').disabled=!rows.length}
+function dashboard(rows){const grid=el('coverage-grid');grid.hidden=false;grid.replaceChildren();for(const [label,index] of [['THC',8],['CBD',9],['Terpene',7]]){const n=rows.filter(r=>hasField(r,index)).length;const card=node('div','');card.append(node('small',label+' · Katalogabdeckung'),node('strong',rows.length?Math.round(n/rows.length*100)+' %':'–'));const p=document.createElement('progress');p.max=rows.length||1;p.value=n;p.setAttribute('aria-label',label+' Datenabdeckung');card.append(p,node('small',format(n)+' / '+format(rows.length)));grid.append(card)}const counts=new Map();for(const r of rows)for(const t of terpeneNames(r))counts.set(t,(counts.get(t)||0)+1);const card=node('div','');card.style.gridColumn='1 / -1';card.append(node('h3','Terpenprofil · häufigste Katalognennungen'),node('p','Anteil aller aktuell ausgewählten Katalogeinträge mit der jeweiligen Terpennennung. Mehrfachnennungen sind möglich; die Anteile summieren sich nicht zwingend zu 100 %. Keine Konzentration oder Wirkstärke.'));for(const [t,n] of [...counts].sort((a,b)=>b[1]-a[1]).slice(0,8)){const line=node('div','');line.style.border='0';line.style.padding='5px';line.append(node('small',t+' · '+format(n)+' / '+format(rows.length)+' ('+Math.round(n/rows.length*100)+' %)'));const p=document.createElement('progress');p.max=rows.length||1;p.value=n;p.setAttribute('aria-label',t+' · Anteil aller ausgewählten Katalogeinträge');line.append(p);card.append(line)}if(!counts.size)card.append(node('p','Keine Terpennennungen in der aktuellen Auswahl.'));grid.append(card);const types=new Map();for(const r of rows){const t=labels[r[3]]||r[3]||'Ohne Typangabe';types.set(t,(types.get(t)||0)+1)}const typeCard=node('div','');typeCard.style.gridColumn='1 / -1';typeCard.append(node('h3','Verteilung der Katalogtypen'));for(const [t,n] of [...types].sort((a,b)=>b[1]-a[1])){typeCard.append(node('p',t+' · '+format(n)+' ('+Math.round(n/rows.length*100)+' %)'));const p=document.createElement('progress');p.max=rows.length||1;p.value=n;p.setAttribute('aria-label',t);typeCard.append(p)}grid.append(typeCard);appendQualitySummary(grid,rows);el('export').disabled=!rows.length}
 el('coverage').onchange=search;
 el('export').onclick=()=>{const rows=matches.flatMap(g=>g[1].map(x=>x.row));const cell=v=>'"'+String(v??'').replace(/^[\s]*[=+@-]/,m=>"'"+m).replace(/"/g,'""')+'"';const csv=[['Sorte','Variante','Züchter','Typ','Elternlinie 1','Elternlinie 2','Katalog','Terpene','THC Katalog','CBD Katalog','Quelle'],...rows.map(r=>r.map((v,i)=>i===8||i===9?gehalt(v):v))].map(r=>r.map(cell).join(';')).join('\r\n');const u=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='molitor-sortenatlas.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function search() {
@@ -344,7 +348,7 @@ function search() {
   const ranked=[[],[],[],[]];
   for (const [name,items] of catalog) {
     if (el('saved-only').checked && !saved.has(name.toLowerCase())) continue;
-    const hits=items.filter(({row,terms})=>coverageMatch(row)&&(!breeder||row[2]===breeder)&&(!type||(row[3]||'unknown')===type)&&(!terpene || (row[7] && (terpene==='*' || row[7].split(', ').includes(terpene))))&&words.every(w=>terms.includes(w)));
+    const hits=items.filter(({row,terms})=>coverageMatch(row)&&(!breeder||row[2]===breeder)&&(!type||(row[3]||'unknown')===type)&&(!terpene || (hasField(row,7) && (terpene==='*' || terpeneNames(row).includes(terpene))))&&words.every(w=>terms.includes(w)));
     if (!hits.length) continue;
     const normalizedName=normalize(name);
     let rank=3;
@@ -374,7 +378,7 @@ async function start() {
     const [name,,breeder,type]=row, key=name.toLowerCase();
     if(!groups.has(key)) groups.set(key,[name,[]]);
     groups.get(key)[1].push({row,terms:normalize(row.slice(0,8).join(' '))});
-    if (row[7]) for (const name of row[7].split(', ')) terpenes.add(name);
+    for (const name of terpeneNames(row)) terpenes.add(name);
     breeders.add(breeder); types.add(type);
   }
   catalog=[...groups.values()].sort((a,b)=>collator.compare(a[0],b[0]));
