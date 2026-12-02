@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -48,7 +49,9 @@ def complete_rows(lipids, inflammation):
     return np.array(rows, dtype=object), np.array(outcomes)
 
 
-def compare(lipids, inflammation, validation=None):
+def compare(lipids, inflammation, validation=None, minimum_improvement=None):
+    if minimum_improvement is not None and (not math.isfinite(minimum_improvement) or minimum_improvement <= 0):
+        raise ValueError("Minimum improvement must be a positive, finite MAE difference.")
     features, target = complete_rows(lipids, inflammation)
     if len(target) < 10:
         raise ValueError("At least 10 complete matched training rows are required.")
@@ -93,7 +96,7 @@ def compare(lipids, inflammation, validation=None):
     ])
     range_2ag, range_pge2 = paired_resampling_ranges(differences)
 
-    return {
+    report = {
         "evaluation_mode": evaluation_mode,
         "complete_matched_participants": len(target),
         "evaluation_participants": len(evaluation_target),
@@ -109,6 +112,18 @@ def compare(lipids, inflammation, validation=None):
             "error_reduction_vs_pge2": range_pge2,
         },
     }
+    if minimum_improvement is not None:
+        report["minimum_improvement_check"] = {
+            "threshold_in_outcome_units": minimum_improvement,
+            "point_estimates_meet_threshold_against_both": all(
+                report[key] >= minimum_improvement
+                for key in ("error_reduction_vs_2ag", "error_reduction_vs_pge2")
+            ),
+            "descriptive_ranges_entirely_at_or_above_threshold": (
+                min(range_2ag[0], range_pge2[0]) >= minimum_improvement
+            ),
+        }
+    return report
 
 
 def main():
@@ -117,6 +132,8 @@ def main():
     parser.add_argument("inflammation", type=Path)
     parser.add_argument("--validation-lipids", type=Path)
     parser.add_argument("--validation-il6", type=Path)
+    parser.add_argument("--minimum-improvement", type=float,
+                        help="Prespecified absolute MAE reduction in the input IL-6 outcome units")
     args = parser.parse_args()
     if bool(args.validation_lipids) != bool(args.validation_il6):
         parser.error("Provide both validation CSVs or neither.")
@@ -127,7 +144,7 @@ def main():
             read_participants(args.validation_lipids, LIPID_FIELDS),
             read_participants(args.validation_il6, (*IL6_FIELDS, "trial_arm")),
         ) if args.validation_lipids else None
-        report = compare(lipids, inflammation, validation)
+        report = compare(lipids, inflammation, validation, args.minimum_improvement)
     except (OSError, UnicodeError, csv.Error, ValueError) as error:
         parser.exit(2, f"Comparison failed: {error}\n")
     print(json.dumps(report, indent=2, allow_nan=False))
