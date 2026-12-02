@@ -773,9 +773,42 @@ function diagnosticRows() {
     ["Aufnahme", recording ? "Aktiv / Abschluss" : "Inaktiv"],
   ];
 }
+function diagnosticAdvice(state) {
+  if (!state.secure) return "secure";
+  if (!state.usb) return "usb";
+  if (!state.libraries) return "libraries";
+  if (state.stopping) return "stopping";
+  if (!state.connected) return "connect";
+  if (state.mode === "fallback") return "fallback";
+  if (state.mode === "live") return "live";
+  return "restart";
+}
+const diagnosticTips = {
+  secure: ["Öffne Tetherlume über HTTPS.", "Open Tetherlume over HTTPS."],
+  usb: ["Nutze einen Browser mit WebUSB oder die WLAN-Bildschirmfreigabe.", "Use a browser with WebUSB or Wi-Fi screen sharing."],
+  libraries: ["Warte auf die Bibliotheken. Bei einem Ladefehler prüfe die Internetverbindung und lade neu.", "Wait for the libraries. If loading fails, check your internet connection and reload."],
+  stopping: ["Die Verbindung wird gerade beendet.", "The connection is being closed."],
+  connect: ["Entsperre dein Android, verwende ein USB-Datenkabel und bestätige die Debugging-Abfrage.", "Unlock Android, use a USB data cable and approve the debugging prompt."],
+  fallback: ["Einzelbildmodus aktiv. Für Live-Video kannst du Bild neu starten wählen.", "Still-image mode active. Select Restart video to retry live video."],
+  live: ["Live-Modus aktiv. Prüfe, ob das Bild tatsächlich aktualisiert wird.", "Live mode active. Check whether the image is actually updating."],
+  restart: ["ADB verbunden, aber kein aktiver Bildmodus. Entsperre das Handy und starte das Bild neu.", "ADB connected, but no active video mode. Unlock your phone and restart video."]
+};
+function currentDiagnosticAdvice() {
+  const key = diagnosticAdvice({secure:window.isSecureContext,usb:!!navigator.usb,libraries:!!(manager&&L),stopping:!!stopping,connected:!!adb,mode});
+  return diagnosticTips[key][english?1:0];
+}
 function renderDiagnostics() {
   const list = $("diag-rows");
   if (!list) return;
+  let advice = $("diag-advice");
+  if (!advice) {
+    advice = document.createElement("p");
+    advice.id = "diag-advice";
+    advice.setAttribute("role","status");
+    list.before(advice);
+  }
+  advice.textContent = currentDiagnosticAdvice();
+  advice.lang = english ? "en" : "de";
   list.replaceChildren();
   for (const [label, value] of diagnosticRows()) {
     const dt = document.createElement("dt"), dd = document.createElement("dd");
