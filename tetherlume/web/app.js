@@ -849,7 +849,33 @@ function dashboardValues(state) {
     state.connected && !state.stopping && state.mode === "live" ? (state.fps || "—") : "—",
     state.recording ? "Aktiv / Abschluss" : "Inaktiv"];
 }
+function performanceAdvice(state) {
+  if (state.stopping || !state.connected) return "offline";
+  if (state.mode === "fallback") return "fallback";
+  if (state.mode !== "live") return "waiting";
+  if (state.health === "quiet") return "quiet";
+  if (state.health !== "active") return "waiting";
+  if (state.lowSamples >= 5) return state.economy ? "economy" : "lower";
+  return "normal";
+}
+const performanceTips = {
+  offline:["USB-Gerät verbinden, um die Bildaktivität zu beurteilen.","Connect a USB device to assess frame activity."],
+  fallback:["Einzelbildmodus aktiv. Bei Bedarf Live-Video erneut starten.","Still-image mode active. Retry live video if needed."],
+  waiting:["Warte auf aussagekräftige Videoframes.","Waiting for meaningful video frame activity."],
+  quiet:["Keine neuen Frames seit mindestens 15 Sekunden. Ein statischer Bildschirm kann normal sein. Bei fehlender Reaktion Bild neu starten.","No new frames for at least 15 seconds. A static screen can be normal. Restart video if unresponsive."],
+  lower:["Mehrere niedrige FPS-Messwerte. Falls bewegte Inhalte ruckeln, ein niedrigeres Qualitätsprofil ausprobieren.","Several low FPS readings. If moving content stutters, try a lower quality profile."],
+  economy:["Mehrere niedrige FPS-Messwerte im Sparprofil. Bei Ruckeln USB-Kabel, Browserlast und Handy prüfen.","Several low FPS readings in Economy mode. If stuttering occurs, check the USB cable, browser load and phone."],
+  normal:["Neue Videoframes werden empfangen. Die tatsächliche Bildrate hängt vom Bildinhalt ab.","New video frames are being received. Actual frame rate depends on screen content."]
+};
+let performanceSamples = 0, performanceEpoch = -1;
 function renderDashboard() {
+  if (performanceEpoch !== epoch) { performanceSamples = 0; performanceEpoch = epoch; }
+  const fpsMatch = ui.fps.textContent.match(/^(\d+) FPS$/);
+  const low = !!adb && !stopping && mode === "live" && frameHealth === "active" && fpsMatch && Number(fpsMatch[1]) < 15;
+  performanceSamples = low ? Math.min(5, performanceSamples + 1) : 0;
+  const tip = performanceAdvice({connected:!!adb,stopping:!!stopping,mode,health:frameHealth,lowSamples:performanceSamples,economy:ui.quality.value === "800,2000000,30"});
+  const advice = document.getElementById("performance-advice");
+  if (advice && advice.textContent !== performanceTips[tip][english?1:0]) advice.textContent = performanceTips[tip][english?1:0];
   const values = dashboardValues({stopping:!!stopping,connected:!!adb,connecting,mode,fps:ui.fps.textContent,recording:!!recording});
   for (const [i,id] of ["dash-connection","dash-video","dash-fps","dash-record"].entries()) {
     const el = document.getElementById(id);
@@ -861,11 +887,12 @@ function initDashboard() {
   if (!panel) return;
   if (english) {
     panel.lang = "en";
-    for (const [id,label] of Object.entries({"dashboard-title":"USB connection overview","dash-label-connection":"Connection","dash-label-video":"Video mode","dash-label-fps":"Frame rate","dash-label-record":"Recording","dash-note":"Wi-Fi screen sharing opens separately and is not measured here."})) document.getElementById(id).textContent=label;
+    for (const [id,label] of Object.entries({"performance-title":"Performance advisor","dashboard-title":"USB connection overview","dash-label-connection":"Connection","dash-label-video":"Video mode","dash-label-fps":"Frame rate","dash-label-record":"Recording","dash-note":"Wi-Fi screen sharing opens separately and is not measured here."})) document.getElementById(id).textContent=label;
   }
   let timer;
   function refresh() {
     clearInterval(timer);
+    performanceSamples = 0;
     if (!document.hidden) { renderDashboard(); timer=setInterval(renderDashboard,1000); }
   }
   document.addEventListener("visibilitychange",refresh);
