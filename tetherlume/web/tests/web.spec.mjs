@@ -43,3 +43,29 @@ test('valid local pairing creates a private retry link',async({page})=>{
   await expect(link).toHaveAttribute('rel','noopener noreferrer');
   await expect(page.locator('#wifi-url')).toHaveValue('');
 });
+
+for(const width of [360,390,768]){
+  test('Responsive workspace '+width+'px',async({page})=>{
+    await page.setViewportSize({width,height:844});
+    const result=await page.locator('#workspace .keys').evaluate(el=>({
+      width:el.clientWidth,scrollWidth:el.scrollWidth,
+      buttons:[...el.querySelectorAll('button')].map(b=>b.getBoundingClientRect().height)
+    }));
+    expect(result.scrollWidth).toBeLessThanOrEqual(result.width+1);
+    expect(result.buttons.every(h=>h>=44)).toBeTruthy();
+  });
+}
+test('Launcher can be opened and closed with keyboard',async({page})=>{
+  const button=page.locator('#start-menu');
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#launcher')).toBeVisible();
+  await expect(button).toHaveAttribute('aria-expanded','true');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#launcher')).toBeHidden();
+  await expect(button).toHaveAttribute('aria-expanded','false');
+});
+test('Reduced-motion preference disables placeholder animation',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(page.locator('#placeholder .phone')).toHaveCSS('animation-name','none');
+});
