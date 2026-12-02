@@ -3,7 +3,7 @@ title: Küchenlabor ohne Labor
 subtitle: Fünfundzwanzig Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
-date: Dezember 2026
+publication_month: Dezember 2026
 ---
 
 # Das Experiment beginnt mit einer Schublade
