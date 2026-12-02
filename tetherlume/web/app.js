@@ -32,6 +32,7 @@ let manager, device, adb, client, decoder, canvas;
 let mode = "none";           // "live" | "fallback" | "none"
 let epoch = 0;
 let stopping = null;
+let connecting = false;
 const log = [];
 
 function message(text, kind = "info") {
@@ -46,7 +47,7 @@ function enable(on) {
   controls.forEach((b) => (b.disabled = !on));
   if (restartPending) { $("btn-restart").disabled = true; $("btn-screen").disabled = true; }
   ui.disconnect.disabled = !on;
-  ui.connect.disabled = on || !L;
+  ui.connect.disabled = on || !L || connecting || !!stopping;
   syncRecordingButton();
 }
 function showHelp(key) {
@@ -108,10 +109,12 @@ navigator.usb?.addEventListener("disconnect", refreshUsbDevices);
 
 // ---------- Verbinden ----------
 async function connect() {
-  if (stopping || adb) return;
+  if (stopping || adb || connecting || !manager) return;
+  connecting = true;
   ui.connect.disabled = true;
   showHelp(null);
   const token = ++epoch;
+  let connection;
   try {
     try {
       device = await manager.requestDevice();
@@ -126,7 +129,8 @@ async function connect() {
     }
     setState("Verbinde …", "busy");
     message("USB-Schnittstelle wird geöffnet …");
-    const connection = await device.connect();
+    connection = await device.connect();
+    if (token !== epoch) { try { await connection.close?.(); } catch {} return; }
     message("Bitte am entsperrten Handy „USB-Debugging zulassen“ bestätigen (Haken bei „Immer zulassen“).", "warn");
     const transport = await L.AdbDaemonTransport.authenticate({
       serial: device.serial,
@@ -144,6 +148,7 @@ async function connect() {
   } catch (e) {
     console.error(e);
     const msg = String(e?.message || e);
+    if (!adb && connection) { try { await connection.close?.(); } catch {} }
     if (token !== epoch) return;
     await stop(true);
     if (/claim|in use|busy|Unable to claim|Access denied/i.test(msg) || e?.name === "NetworkError" || e?.name === "SecurityError") {
@@ -156,6 +161,9 @@ async function connect() {
       message("Verbindung fehlgeschlagen: " + msg, "bad");
       showHelp("general");
     }
+  } finally {
+    connecting = false;
+    ui.connect.disabled = !!adb || !!stopping || !manager;
   }
 }
 
@@ -218,9 +226,17 @@ async function startLive(token) {
   }
   try {
     message("Live-Server wird aufs Handy kopiert …");
-    const response = await fetch(SERVER_FILE, { cache: "no-cache" });
-    if (!response.ok) throw new Error("Server-Datei: HTTP " + response.status);
-    const buf = new Uint8Array(await response.arrayBuffer());
+    const download = new AbortController();
+    const downloadTimer = setTimeout(() => download.abort(), 20000);
+    let buf;
+    try {
+      const response = await fetch(SERVER_FILE, { cache: "no-cache", signal: download.signal });
+      if (!response.ok) throw new Error("Server-Datei: HTTP " + response.status);
+      buf = new Uint8Array(await response.arrayBuffer());
+    } catch (error) {
+      if (download.signal.aborted) throw new Error(english ? "Server download timed out" : "Zeitlimit für Server-Download erreicht");
+      throw error;
+    } finally { clearTimeout(downloadTimer); }
     if (buf.length < 50000) throw new Error("Server-Datei fehlt");
     if (token !== epoch || !adb) return;
     await L.AdbScrcpyClient.pushServer(adb, new ReadableStream({ start(c) { c.enqueue(buf); c.close(); } }));
