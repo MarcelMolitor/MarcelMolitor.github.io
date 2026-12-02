@@ -14,6 +14,7 @@ STRUCTURES = (
     ("9TC8", "A", "A1JU4", "1202", ((282, 493, 1), (600, 690, 216))),
     ("9GE3", "R", "A1IKT", "401", ((282, 600, 1),)),
 )
+ACTIVE_COMPARISON = ("9GE2", "R", "A1IKH", "401", ((282, 600, 1),))
 
 
 def atom_sites(path):
@@ -56,23 +57,32 @@ def extract(path, chain, compound, ligand_number, ranges):
     return receptor, ligand
 
 
-def audit(paths, published):
+def threshold_counts(left_id, right_id, left, right, shared):
+    rows = []
+    for cutoff in (3, 3.5, 4, 4.5, 5):
+        a = {key for key in shared if left[key] <= cutoff}
+        b = {key for key in shared if right[key] <= cutoff}
+        rows.append({"angstrom": cutoff, left_id: len(a), right_id: len(b),
+                     "shared": len(a & b), "union": len(a | b)})
+    return rows
+
+
+def audit(paths, published, active_path=None):
     inputs = []
     matrices = []
-    for path, (pdb, *selection) in zip(paths, STRUCTURES):
+    selections = STRUCTURES
+    if active_path is not None:
+        paths = (*paths, active_path)
+        selections = (*selections, ACTIVE_COMPARISON)
+    for path, (pdb, *selection) in zip(paths, selections):
         receptor, ligand = extract(path, *selection)
         inputs.append({"pdb": pdb, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                        "modeled_receptor_positions": len(receptor), "ligand_heavy_atoms": len(ligand)})
         matrices.append({key: min(math.dist(a, b) for a in atoms for b in ligand)
                          for key, atoms in receptor.items()})
-    left, right = matrices
+    left, right = matrices[:2]
     shared = left.keys() & right.keys()
-    thresholds = []
-    for cutoff in (3, 3.5, 4, 4.5, 5):
-        a = {key for key in shared if left[key] <= cutoff}
-        b = {key for key in shared if right[key] <= cutoff}
-        thresholds.append({"angstrom": cutoff, "9TC8": len(a), "9GE3": len(b),
-                           "shared": len(a & b), "union": len(a | b)})
+    thresholds = threshold_counts("9TC8", "9GE3", left, right, shared)
     recalculated = {key for key in shared if min(left[key], right[key]) <= 4}
     with published.open(encoding="utf-8", newline="") as file:
         archived = {(int(row["uniprot_position"]), row["residue"]):
@@ -80,9 +90,23 @@ def audit(paths, published):
                     for row in csv.DictReader(file)}
     difference = max((max(abs(left[key] - archived[key][0]), abs(right[key] - archived[key][1]))
                       for key in recalculated & archived.keys()), default=None)
-    return {"inputs": inputs, "common_identical_positions": len(shared), "thresholds": thresholds,
-            "archived_contact_union_matches": recalculated == archived.keys(),
-            "max_archived_distance_difference_A": difference}
+    result = {"inputs": inputs, "common_identical_positions": len(shared), "thresholds": thresholds,
+              "archived_contact_union_matches": recalculated == archived.keys(),
+              "max_archived_distance_difference_A": difference}
+    if active_path is not None:
+        active = matrices[2]
+        active_pair = active.keys() & right.keys()
+        all_three = shared & active_pair
+        result["active_pair"] = {
+            "common_identical_positions": len(active_pair),
+            "thresholds": threshold_counts("9GE2", "9GE3", active, right, active_pair),
+        }
+        result["common_three_structure_positions"] = {
+            "count": len(all_three),
+            "9GE2_vs_9GE3": threshold_counts("9GE2", "9GE3", active, right, all_three),
+            "9TC8_vs_9GE3": threshold_counts("9TC8", "9GE3", left, right, all_three),
+        }
+    return result
 
 
 if __name__ == "__main__":
@@ -90,5 +114,6 @@ if __name__ == "__main__":
     parser.add_argument("pdb_9tc8", type=Path)
     parser.add_argument("pdb_9ge3", type=Path)
     parser.add_argument("archived_csv", type=Path)
+    parser.add_argument("--pdb-9ge2", type=Path, help="Optional same-state comparison with ML184")
     args = parser.parse_args()
-    print(json.dumps(audit((args.pdb_9tc8, args.pdb_9ge3), args.archived_csv), indent=2))
+    print(json.dumps(audit((args.pdb_9tc8, args.pdb_9ge3), args.archived_csv, args.pdb_9ge2), indent=2))
