@@ -1,6 +1,6 @@
 ---
 title: Küchenlabor ohne Labor
-subtitle: Zehn Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
+subtitle: Elf Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
 date: November 2026
@@ -8,7 +8,7 @@ date: November 2026
 
 # Das Experiment beginnt mit einer Schublade
 
-Stelle dir zehn Lebensmittel nebeneinander vor. Schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl und grünen Tee haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir elf Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee und Leinsamen haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
 Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
@@ -150,9 +150,23 @@ Eine andere Untersuchung aus dem Jahr 2008 betrachtete Flavonoide und die Fetts�
 
 **Auflösung.** Die ersten drei Werte betreffen Rezeptorbindung, der vierte ein anderes Zielprotein und eine andere Messmethode. Keiner der Werte belegt eine entsprechende Wirkung nach dem Trinken von grünem Tee. Dafür wären unter anderem Daten zu Aufnahme, Stoffwechsel, Zielgewebe und funktionellen Antworten notwendig. Die Quellen wurden anhand ihrer öffentlich zugänglichen Studieninformationen eingeordnet. Diese Übung ist keine Einnahmeempfehlung oder systematische Literaturübersicht.
 
-# Die Gegenüberstellung · Zehn Lebensmittel, zehn verschiedene Fragen
+# Leinsamen · Ausgangsstoffe verändern ein ganzes Lipidprofil
 
-Lege deine zehn Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Leinsamen enthalten Alpha-Linolensäure (ALA), eine Omega-3-Fettsäure. ALA ist weder Anandamid noch 2-AG. Die beiden klassischen Endocannabinoide enthalten Arachidonsäure als molekularen Baustein. Eine veränderte Fettsäurezufuhr kann jedoch die Zusammensetzung der Lipidvorstufen beeinflussen, aus denen Zellen verschiedene Botenstoffe bilden.
+
+Eine Mausstudie von 2016 verglich unter anderem Diäten mit Leinöl und untersuchte spätere Veränderungen des hepatischen Endocannabinoid-Stoffwechsels. Eine weitere Mausstudie von 2022 verglich Hanfsamen und Leinsamen in einer fett- und zuckerreichen Diät. Die Autoren beobachteten Veränderungen verschiedener Omega-3-abgeleiteter Lipidmediatoren. [Originalarbeit 2016, PMID 27207550](https://pubmed.ncbi.nlm.nih.gov/27207550/) · [Originalarbeit 2022, PMC9552265](https://pmc.ncbi.nlm.nih.gov/articles/PMC9552265/).
+
+## Mehr als zwei Botenstoffe
+
+Eine Veränderung des Lipidprofils ist nicht automatisch eine stärkere oder schwächere Aktivierung des gesamten ECS. Verschiedene Lipide können unterschiedliche Zielproteine beeinflussen. Eine Messung der Konzentration in einem Gewebe verrät noch nicht, welche Rezeptoren dort funktionell reagieren. Eine weitere Untersuchung an kultivierten Mausfettzellen verglich verschiedene Fettsäuren hinsichtlich ihrer Wirkung auf Endocannabinoid- und verwandte Lipidkonzentrationen. [Originalarbeit, PMID 18054340](https://pubmed.ncbi.nlm.nih.gov/18054340/).
+
+**Deine Notiz.** Erstelle eine Tabelle mit den Spalten Nahrungsbestandteil, Gewebe, gemessener Lipidmediator und funktionelle Rezeptorantwort. Trage für die drei Studien nur Angaben ein, die du tatsächlich in der jeweiligen Quelle findest.
+
+**Auflösung.** Ein verändertes Lipidprofil nach einer Ernährungsintervention im Mausmodell ist kein Nachweis einer bestimmten CB1- oder CB2-Wirkung beim Menschen. Die ausgewählten Studien wurden anhand öffentlich zugänglicher Zusammenfassungen eingeordnet. Sie erlauben keine quantitative Empfehlung zum Verzehr von Leinsamen zur Veränderung eines individuellen ECS-Tonus.
+
+# Die Gegenüberstellung · Elf Lebensmittel, elf verschiedene Fragen
+
+Lege deine elf Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
 
 | Lebensmittel | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
@@ -166,6 +180,7 @@ Lege deine zehn Karteikarten nebeneinander. Du hast jetzt keine Rangliste der ge
 | Rosmarin | Carnosolsäure | Keap1/Nrf2; keine direkte ECS-Zuordnung aus diesen Quellen | Wurde eine chemische Reaktion oder Genregulation untersucht? |
 | Olivenöl | Ölsäure als möglicher OEA-Vorläufer | PPARα und GPR119 (OEA, präklinisch) | Wurde der Ausgangsstoff oder der gebildete Botenstoff untersucht? |
 | Grüner Tee | Catechine und Kaempferol | CB1-Bindung bzw. FAAH-Hemmung in getrennten Assays | Sind Bindung und Enzymhemmung vergleichbar? |
+| Leinsamen | Alpha-Linolensäure | Lipidstoffwechsel; keine direkte Rezeptorzuordnung | Welche Lipidmediatoren wurden in welchem Gewebe gemessen? |
 
 Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
