@@ -1,6 +1,6 @@
 ---
 title: Küchenlabor ohne Labor
-subtitle: Zweiundzwanzig Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
+subtitle: Fünfundzwanzig Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
 date: November 2026
@@ -8,7 +8,7 @@ date: November 2026
 
 # Das Experiment beginnt mit einer Schublade
 
-Stelle dir zweiundzwanzig Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen, Hanfsamen, Oregano, Minze, Knoblauch, Gewürznelken, Thymian, Hopfen, Brokkoli, Trauben, Äpfel und Zitrusfrüchte haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir fünfundzwanzig Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen, Hanfsamen, Oregano, Minze, Knoblauch, Gewürznelken, Thymian, Hopfen, Brokkoli, Trauben, Äpfel, Zitrusfrüchte, Kamille, Lavendel und Schwarzkümmel haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
 Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
@@ -282,9 +282,33 @@ Eine neuere Arbeit von 2026 berichtet dagegen Hinweise auf synergistische Wechse
 
 **Auflösung.** Beide Hypothesen benötigen getrennte Kontrollen. Die ausgewählten Arbeiten belegen keine entsprechende Wirkung durch den Verzehr von Zitrusfrüchten. Die Übung verlangt keine Anwendung konzentrierter Öle oder Cannabinoide.
 
-# Die Gegenüberstellung · Zweiundzwanzig Lebensmittel, zweiundzwanzig verschiedene Fragen
+# Kamille · Ein Bindungsbefund erklärt nicht jedes Verhalten
 
-Lege deine zweiundzwanzig Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Apigenin ist ein Flavonoid aus Kamillenblüten. Viola und Kollegen beschrieben 1995 seine Affinität zur Benzodiazepin-Bindungsstelle und angstbezogene Verhaltensbefunde bei Mäusen. [PMID 7617761](https://pubmed.ncbi.nlm.nih.gov/7617761/). Eine spätere Untersuchung von 2000 fand hingegen, dass die verminderte Bewegungsaktivität bei Ratten nicht durch den verwendeten Benzodiazepin-Antagonisten aufgehoben wurde. [PMID 10751547](https://pubmed.ncbi.nlm.nih.gov/10751547/).
+
+**Deine Notiz.** Ist jede Veränderung des Verhaltens eines Tieres ein Beleg für denselben Rezeptormechanismus?
+
+**Auflösung.** Nein. Bindung, Bewegungsaktivität und angstbezogenes Verhalten sind unterschiedliche Endpunkte. Die Befunde belegen keine direkte CB1- oder CB2-Aktivierung und keine Behandlung durch Kamillentee.
+
+# Lavendel · Der Weg zum Ziel ist Teil des Experiments
+
+Linalool kommt im ätherischen Öl von Lavendel vor. Eine Studie von 2018 beobachtete bei Mäusen nach Geruchsexposition Veränderungen in angstbezogenen Verhaltenstests. Eine pharmakologische Blockade stützte die Beteiligung benzodiazepinempfindlicher GABA-A-Rezeptoren an diesem Effekt. [PMID 30405369](https://pubmed.ncbi.nlm.nih.gov/30405369/). Eine andere Studie von 2023 untersuchte isoliertes Linalool an sensorischen Nervenzellen und beobachtete eine Hemmung von TRPA1-Antworten und spannungsabhängigen Calciumkanälen. [PMID 37102121](https://pubmed.ncbi.nlm.nih.gov/37102121/).
+
+**Deine Notiz.** Vergleiche Geruchsexposition und direkte Anwendung einer Verbindung im Zellmodell. Welche Unterschiede bestehen hinsichtlich Zielgewebe und Endpunkt?
+
+**Auflösung.** Die beiden Experimente beantworten verschiedene Fragen. Sie belegen weder direkte Cannabinoid-Rezeptoraktivierung noch eine entsprechende Wirkung von Lavendeltee. Eine Anwendung konzentrierter Öle ist für die Übung nicht erforderlich.
+
+# Schwarzkümmel · Wann ist ein Signalweg ursächlich beteiligt?
+
+Thymochinon aus Schwarzkümmel wurde in verschiedenen Zellmodellen untersucht. Eine Arbeit von 2017 beschrieb in BV2-Mikrogliazellen Veränderungen Nrf2-abhängiger Genregulation und entzündungsbezogener Signalantworten. [PMID 28458100](https://pubmed.ncbi.nlm.nih.gov/28458100/). Eine weitere Untersuchung beschrieb in menschlichen HaCaT-Keratinozyten die Regulation von Hämoxygenase-1 über Nrf2/ARE und vorgeschaltete Signalwege. [PMID 24355171](https://pubmed.ncbi.nlm.nih.gov/24355171/).
+
+**Deine Notiz.** Welche zusätzliche Kontrolle wäre nötig, um zu unterscheiden, ob Nrf2 für einen beobachteten Effekt erforderlich ist oder lediglich gleichzeitig aktiviert wird?
+
+**Auflösung.** Eine gezielte Veränderung der Nrf2-Funktion mit passenden Vergleichsbedingungen könnte die Abhängigkeit prüfen. Die Studien betreffen isoliertes Thymochinon und Zellmodelle. Sie belegen keine direkte ECS-Aktivierung und keine klinische Wirkung des Schwarzkümmelverzehrs.
+
+# Die Gegenüberstellung · Fünfundzwanzig Lebensmittel, fünfundzwanzig verschiedene Fragen
+
+Lege deine fünfundzwanzig Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
 
 | Lebensmittel | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
@@ -310,6 +334,9 @@ Lege deine zweiundzwanzig Karteikarten nebeneinander. Du hast jetzt keine Rangli
 | Trauben | Resveratrol | SIRT1; substratabhängige Enzymregulation | Welche Rolle spielt das Substrat im Testsystem? |
 | Äpfel | Quercetin | FAAH-Hemmung im biochemischen Test | Sind Metaboliten und unveränderter Stoff vergleichbar? |
 | Zitrusfrüchte | Limonen | CB1/CB2-bezogene Forschung; unterschiedliche Befunde | Werden direkte Aktivierung und Modulation getrennt geprüft? |
+| Kamille | Apigenin | GABA-A-assoziierte Benzodiazepin-Bindungsstelle | Erklärt ein Bindungsbefund jeden Verhaltenseffekt? |
+| Lavendel | Linalool | TRPA1 und GABAerge Signalübertragung in getrennten Modellen | Sind Expositionsweg und Endpunkt vergleichbar? |
+| Schwarzkümmel | Thymochinon | Nrf2/ARE; keine direkte ECS-Zuordnung | Ist ein Signalweg ursächlich beteiligt? |
 
 Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
