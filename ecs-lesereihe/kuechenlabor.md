@@ -1,6 +1,6 @@
 ---
 title: Küchenlabor ohne Labor
-subtitle: Sieben Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
+subtitle: Acht Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
 date: November 2026
@@ -8,7 +8,7 @@ date: November 2026
 
 # Das Experiment beginnt mit einer Schublade
 
-Stelle dir sieben Lebensmittel nebeneinander vor. Schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma und Kakao haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir acht Lebensmittel nebeneinander vor. Schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao und Rosmarin haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
 Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
@@ -97,9 +97,25 @@ Di Tomaso, Beltramo und Piomelli berichteten 1996 in Nature über Anandamid und 
 
 **Auflösung.** Ein chemischer Nachweis in Schokolade trägt keine Aussage über eine berauschende, stimmungsaufhellende oder therapeutische Wirkung durch das ECS. Auch die Beeinflussung eines Abbauwegs in einem experimentellen Modell ist nicht gleichbedeutend mit einer direkten Rezeptoraktivierung. Die historischen Publikationen dienen hier als Beispiel für wissenschaftliche Diskussion und kritische Interpretation, nicht als systematische Bewertung aktueller Ernährungsforschung.
 
-# Die Gegenüberstellung · Sieben Lebensmittel, sieben verschiedene Fragen
+# Rosmarin · Wenn eine Zelle ihre eigenen Schutzprogramme verändert
 
-Lege deine sieben Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Rosmarin enthält Carnosolsäure (englisch carnosic acid). Sie bietet ein Beispiel für einen Signalmechanismus außerhalb der klassischen Cannabinoid-Rezeptoren. Statt nur zu fragen, ob ein Pflanzenstoff freie Radikale abfängt, lohnt sich die Frage, ob er die körpereigene Regulation von Schutzenzymen verändert.
+
+Satoh und Kollegen untersuchten 2008 Carnosolsäure in Zell- und Tiermodellen. Ihre Befunde unterstützen eine Beteiligung des Keap1/Nrf2-Signalwegs: Eine reaktive Form der Verbindung kann bestimmte Cysteinreste von Keap1 modifizieren, wodurch Nrf2-abhängige Genregulation begünstigt wird. [Originalarbeit, PMID 17995931](https://pubmed.ncbi.nlm.nih.gov/17995931/) · [DOI 10.1111/j.1471-4159.2007.05039.x](https://doi.org/10.1111/j.1471-4159.2007.05039.x).
+
+Eine zweite Arbeit untersuchte neuronale HT22-Zellen und beobachtete die Aktivierung eines transkriptionellen Schutzprogramms einschließlich Genen, die an der Redoxregulation beteiligt sind. [Originalarbeit, PMID 18329808](https://pubmed.ncbi.nlm.nih.gov/18329808/).
+
+## Zwei verschiedene Arten von Messungen
+
+Zeichne zwei Spalten. Links steht „chemische Redoxreaktion“, rechts „zelluläre Genregulation“. Ordne eine Messung in einem zellfreien Test und eine Messung der Expression eines Nrf2-Zielgens zu. Beide können etwas über Redoxprozesse aussagen, beantworten aber verschiedene Fragen.
+
+**Deine Notiz.** Welche zusätzliche Untersuchung wäre nötig, um eine Beteiligung von CB1 oder CB2 zu belegen?
+
+**Auflösung.** Ein Nrf2-abhängiger Befund genügt dafür nicht. Man müsste die Abhängigkeit von den betreffenden Cannabinoid-Rezeptoren mit geeigneten unabhängigen Kontrollen prüfen. Die beiden ausgewählten Arbeiten belegen keine direkte CB1- oder CB2-Aktivierung und keine klinische Schutzwirkung durch den Verzehr von Rosmarin. Die Übung ist eine Literaturaufgabe, kein Selbstversuch.
+
+# Die Gegenüberstellung · Acht Lebensmittel, acht verschiedene Fragen
+
+Lege deine acht Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
 
 | Lebensmittel | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
@@ -110,6 +126,7 @@ Lege deine sieben Karteikarten nebeneinander. Du hast jetzt keine Rangliste der 
 | Chili | Capsaicin | TRPV1 | Wie verändert sich die Antwort bei wiederholter Aktivierung? |
 | Kurkuma | Curcumin | Keine direkte ECS-Zuordnung aus diesen Quellen | Sind Exposition und Messsignal ausreichend charakterisiert? |
 | Kakao | Anandamid und verwandte Lipide | Stoffnachweis; keine belegte Rezeptorantwort nach Verzehr | Reicht der Stoffnachweis für eine Wirkungsaussage? |
+| Rosmarin | Carnosolsäure | Keap1/Nrf2; keine direkte ECS-Zuordnung aus diesen Quellen | Wurde eine chemische Reaktion oder Genregulation untersucht? |
 
 Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
