@@ -20,6 +20,7 @@ static BOOL mirrorControls=TRUE;
 static BOOL mirrorClosing;
 static ULONGLONG mirrorCloseStarted;
 static BOOL mirrorCloseNotice;
+static BOOL mirrorReadyAnnounced;
 static BOOL mirror_window_valid(void);
 static BOOL desktopDocked;
 static int mirrorMode=1;
@@ -209,7 +210,13 @@ static void localize(HWND w) {
     SetDlgItemTextW(w,142,tr(L"Minimize to notification area",L"In Infobereich minimieren"));
     CheckRadioButton(w,110,111,german?111:110);
 }
-static void status(HWND w, const wchar_t *s) { SetDlgItemTextW(w,105,s); }
+static void status(HWND w, const wchar_t *s) {
+    wchar_t current[1024];
+    HWND label=GetDlgItem(w,105);
+    if(!label)return;
+    GetWindowTextW(label,current,ARRAYSIZE(current));
+    if(wcscmp(current,s)!=0)SetWindowTextW(label,s);
+}
 
 /* Accept only the application's private IPv4 HTTP session URL. No shell command. */
 static BOOL wifi_url(const wchar_t *url) {
@@ -396,7 +403,7 @@ static void launch_transport(HWND w, BOOL record, const wchar_t *endpoint) {
     if (log!=INVALID_HANDLE_VALUE) CloseHandle(log);
     if (input!=INVALID_HANDLE_VALUE) CloseHandle(input);
     if (!ok) { status(w,tr(L"Could not launch scrcpy.",L"scrcpy konnte nicht gestartet werden.")); return; }
-    CloseHandle(pi.hThread); session=pi.hProcess; nativeWifiSession=endpoint!=NULL; sessionEndpoint[0]=0; if(endpoint)StringCchCopyW(sessionEndpoint,ARRAYSIZE(sessionEndpoint),endpoint); mirrorArranged=FALSE; mirrorRecord=record; mirrorClosing=FALSE; mirrorCloseStarted=0; mirrorCloseNotice=FALSE; desktopDocked=FALSE;
+    CloseHandle(pi.hThread); session=pi.hProcess; nativeWifiSession=endpoint!=NULL; sessionEndpoint[0]=0; if(endpoint)StringCchCopyW(sessionEndpoint,ARRAYSIZE(sessionEndpoint),endpoint); mirrorArranged=FALSE; mirrorRecord=record; mirrorClosing=FALSE; mirrorCloseStarted=0; mirrorCloseNotice=FALSE; mirrorReadyAnnounced=FALSE; desktopDocked=FALSE;
     EnableWindow(GetDlgItem(w,102),FALSE); EnableWindow(GetDlgItem(w,103),FALSE);
     EnableWindow(GetDlgItem(w,148),FALSE); EnableWindow(GetDlgItem(w,147),FALSE);
     EnableWindow(GetDlgItem(w,127),FALSE);
@@ -742,8 +749,14 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
             status(w,mirrorRecord?tr(L"Recording finalization is taking longer. Do not force-close scrcpy; the MP4 could be damaged.",L"Aufnahmeabschluss dauert länger. scrcpy nicht zwangsweise beenden; die MP4-Datei könnte beschädigt werden."):tr(L"Session is still closing. The process has not exited yet.",L"Sitzung wird noch beendet. Der Prozess läuft weiterhin."));
         }
         arrange_mirror(w);
-        if(mirrorArranged && !mirrorClosing && IsWindow(mirrorWindow)){if(!actionProcess)enable_actions(w,TRUE);EnableWindow(GetDlgItem(w,128),TRUE);EnableWindow(GetDlgItem(w,129),TRUE);}
-        if(mirrorArranged && !mirrorClosing && mirror_window_valid()) status(w,mirrorRecord?tr(L"Recording active. Close the device window to save MP4.",L"Aufnahme aktiv. Gerätefenster schließen, um MP4 zu speichern."):tr(L"Device screen connected. Alt+W fits the window; Alt+F toggles fullscreen.",L"Gerätebildschirm verbunden. Alt+W passt das Fenster an; Alt+F wechselt Vollbild."));
+        BOOL ready=mirrorArranged && !mirrorClosing && mirror_window_valid();
+        if(!actionProcess)enable_actions(w,ready);
+        EnableWindow(GetDlgItem(w,128),ready);EnableWindow(GetDlgItem(w,129),ready);
+        if(ready && !mirrorReadyAnnounced){
+            mirrorReadyAnnounced=TRUE;
+            status(w,mirrorRecord?tr(L"Recording active. Close the device window to save MP4.",L"Aufnahme aktiv. Gerätefenster schließen, um MP4 zu speichern."):tr(L"Device screen connected. Alt+W fits the window; Alt+F toggles fullscreen.",L"Gerätebildschirm verbunden. Alt+W passt das Fenster an; Alt+F wechselt Vollbild."));
+        }
+        if(!ready && !mirrorClosing)mirrorReadyAnnounced=FALSE;
         return TRUE;
     }
     if (msg==WM_TIMER && wp==1 && session && WaitForSingleObject(session,0)==WAIT_OBJECT_0) {
