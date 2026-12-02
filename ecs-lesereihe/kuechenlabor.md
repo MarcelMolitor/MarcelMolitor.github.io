@@ -1,6 +1,6 @@
 ---
 title: Küchenlabor ohne Labor
-subtitle: Achtzehn Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
+subtitle: Zwanzig Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
 date: November 2026
@@ -8,7 +8,7 @@ date: November 2026
 
 # Das Experiment beginnt mit einer Schublade
 
-Stelle dir achtzehn Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen, Hanfsamen, Oregano, Minze, Knoblauch, Gewürznelken, Thymian und Hopfen haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir zwanzig Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen, Hanfsamen, Oregano, Minze, Knoblauch, Gewürznelken, Thymian, Hopfen, Brokkoli und Trauben haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
 Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
@@ -238,9 +238,33 @@ Eine Untersuchung von 2022 an neuronalen Modellen beobachtete bei ausgewählten 
 
 **Auflösung.** Nein. Die Arbeiten untersuchen teilweise verschiedene Terpene und unterschiedliche Endpunkte. Direkte Bindung, funktionelle Signalübertragung und Verhalten sind getrennte Evidenzebenen. Die Ergebnisse begründen weitere Forschungsfragen, aber keine Aussage, dass Hopfenverzehr oder ein Hopfengetränk CB1 oder CB2 beim Menschen aktiviert. Die Übung verlangt keine Einnahme von Terpenkonzentraten oder alkoholischen Getränken.
 
-# Die Gegenüberstellung · Achtzehn Lebensmittel, achtzehn verschiedene Fragen
+# Brokkoli · Gleicher Ausgangsstoff, unterschiedliche Exposition
 
-Lege deine achtzehn Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Brokkoli enthält Glucoraphanin, aus dem durch enzymatische Hydrolyse Sulforaphan entstehen kann. Die pflanzliche Myrosinase und unter bestimmten Bedingungen auch mikrobielle Enzyme im Darm tragen dazu bei. Deshalb ist die Menge des Vorläufers nicht gleich der tatsächlich verfügbaren Menge des gebildeten Stoffes.
+
+Eine Humanstudie von 2011 verglich Brokkolisprossen mit einem Brokkolipräparat und beobachtete Unterschiede in der Bioverfügbarkeit von Sulforaphan und Erucin. [PMID 21816223](https://pubmed.ncbi.nlm.nih.gov/21816223/). Eine weitere Humanstudie verglich 2015 frische Sprossen mit einem myrosinasebehandelten Extrakt. Trotz messbarer Sulforaphan-Metaboliten fanden die Autoren keine signifikante Erhöhung der untersuchten HO-1-Expression in den ausgewerteten Blutproben. [PMID 25522265](https://pubmed.ncbi.nlm.nih.gov/25522265/).
+
+Eine Übersicht von 2017 ordnet die Keap1/Nrf2-Regulation als gut begründetes molekulares Ziel von Sulforaphan ein. [PMID 29242678](https://pubmed.ncbi.nlm.nih.gov/29242678/). Das ist jedoch nicht dasselbe wie eine direkte Aktivierung von CB1 oder CB2.
+
+**Deine Notiz.** Trenne die drei Aussagen: Ein Vorläufer befindet sich im Lebensmittel; ein Metabolit wird im Blut nachgewiesen; ein bestimmtes Schutzgen wird stärker exprimiert. Welche Messung trägt jeweils welche Aussage?
+
+**Auflösung.** Alle drei Aussagen benötigen eigene Daten. Ein messbarer Metabolit garantiert keine nachweisbare Veränderung eines bestimmten Zielgens. Die Studien liefern keine allgemeine Aussage über die ECS-Wirkung von Brokkoli und keine Einnahmeempfehlung.
+
+# Trauben · Warum das Substrat das Ergebnis verändern kann
+
+Resveratrol ist ein pflanzliches Polyphenol, das unter anderem in Trauben vorkommt. Es wird im Zusammenhang mit SIRT1 untersucht, einem NAD+-abhängigen Enzym, das Acetylgruppen von bestimmten Proteinsubstraten entfernen kann. SIRT1 ist kein Cannabinoid-Rezeptor.
+
+Beher und Kollegen berichteten 2009, dass die beobachtete direkte Aktivierung von SIRT1 in ihrem Test von einem fluoreszenzmarkierten Substrat abhing. Bei den von ihnen geprüften unmarkierten Peptiden fanden sie keine entsprechende Aktivierung. [PMID 19843076](https://pubmed.ncbi.nlm.nih.gov/19843076/).
+
+Spätere Arbeiten differenzierten dieses Bild: Eine Untersuchung von 2013 fand, dass Resveratrol die Deacetylierung bestimmter Substrate fördern, bei anderen aber hemmen kann. Eine strukturbiologische Arbeit von 2015 untersuchte einen Komplex von SIRT1, Resveratrol und einem markierten Peptid. [PMID 23524286](https://pubmed.ncbi.nlm.nih.gov/23524286/) · [PMID 26109052](https://pubmed.ncbi.nlm.nih.gov/26109052/).
+
+**Deine Notiz.** Zwei Labore verwenden dasselbe Enzym, aber verschiedene Substrate. Kann ein unterschiedliches Ergebnis durch die Substratauswahl erklärt werden? Welche Kontrollmessung wäre hilfreich?
+
+**Auflösung.** Ja. Man sollte dieselben Substrate unter vergleichbaren Bedingungen prüfen und Messartefakte ausschließen. Die Arbeiten illustrieren die Bedeutung des Testsystems, beweisen aber weder eine direkte ECS-Aktivierung noch eine lebensverlängernde Wirkung durch Traubenverzehr. Es handelt sich um eine Literaturübung.
+
+# Die Gegenüberstellung · Zwanzig Lebensmittel, zwanzig verschiedene Fragen
+
+Lege deine zwanzig Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
 
 | Lebensmittel | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
@@ -262,6 +286,8 @@ Lege deine achtzehn Karteikarten nebeneinander. Du hast jetzt keine Rangliste de
 | Gewürznelken | Eugenol | TRPV3 und TRPA1 | Wie unterscheiden sich Kanalantwort und subjektive Empfindung? |
 | Thymian | Thymol | TRPV3 und TRPA1 | Stützen unterschiedliche Messmethoden dieselbe Kanalzuordnung? |
 | Hopfen | Myrcen und α-Humulen | CB1-bezogene Terpenforschung; uneinheitliche Befunde | Sind Liganden, Modelle und Endpunkte tatsächlich vergleichbar? |
+| Brokkoli | Glucoraphanin und Sulforaphan | Keap1/Nrf2; keine direkte ECS-Zuordnung | Sind Stoffnachweis und funktioneller Endpunkt getrennt? |
+| Trauben | Resveratrol | SIRT1; substratabhängige Enzymregulation | Welche Rolle spielt das Substrat im Testsystem? |
 
 Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
