@@ -414,8 +414,16 @@ static enum UsbState classify_usb(DWORD code,const char *output){
     if(code==0 && (strcmp(output,"device")==0 || strcmp(output,"device\n")==0 || strcmp(output,"device\r\n")==0))return USB_READY;
     return USB_ERROR;
 }
+static BOOL endpoint_self_test(void){
+    const wchar_t *valid[]={L"10.0.0.1:5555",L"172.16.0.1:1",L"172.31.255.254:65535",L"192.168.1.2:37001"};
+    const wchar_t *invalid[]={L"",L"8.8.8.8:5555",L"127.0.0.1:5555",L"172.15.0.1:5555",L"172.32.0.1:5555",L"192.168.1.256:5555",L"192.168.1.2:0",L"192.168.1.2:65536",L"192.168.01.2:5555",L"192.168.1.2:5555 ",L" 192.168.1.2:5555",L"192.168.1.2:5555 --no-control",L"192.168.1.2:+5555",L"192.168.1.2",L"http://192.168.1.2:5555"};
+    for(size_t i=0;i<ARRAYSIZE(valid);i++)if(!private_endpoint(valid[i]))return FALSE;
+    for(size_t i=0;i<ARRAYSIZE(invalid);i++)if(private_endpoint(invalid[i]))return FALSE;
+    return TRUE;
+}
 static int usb_self_test(void){
-    return !(classify_usb(0,"device\r\n")==USB_READY &&
+    return !(endpoint_self_test() &&
+        classify_usb(0,"device\r\n")==USB_READY &&
         classify_usb(1,"adb: no devices/emulators found")==USB_ABSENT &&
         classify_usb(1,"error: device unauthorized.")==USB_UNAUTHORIZED &&
         classify_usb(1,"error: device offline")==USB_OFFLINE &&
