@@ -32,6 +32,8 @@ test('Unsafe separators replaced',()=>assert.equal(safe('a"/b.txt'),'a__b.txt'))
 for(const n of ['.','..',' '])test('Reject filename '+JSON.stringify(n),()=>assert.throws(()=>safe(n)));
 const time=extract('recordingTime');
 for(const [ms,expected] of [[0,'00:00'],[999,'00:00'],[59000,'00:59'],[60000,'01:00'],[300000,'05:00']])test('Timer '+ms,()=>assert.equal(time(ms),expected));
+const advice=extract('performanceAdvice');
+for(const [state,expected] of [[{},"normal"],[{"connected":false},"offline"],[{"stopping":true},"offline"],[{"mode":"fallback"},"fallback"],[{"mode":"none"},"waiting"],[{"health":"quiet","lowSamples":5},"quiet"],[{"health":"waiting"},"waiting"],[{"lowSamples":4},"normal"],[{"lowSamples":5},"lower"],[{"lowSamples":5,"economy":true},"economy"]])test('Performance advice '+expected,()=>assert.equal(advice({...{"connected":true,"stopping":false,"mode":"live","health":"active","lowSamples":0,"economy":false},...state}),expected));
 async function recoveryChecks() {
   const start=js.indexOf('async function recoverVideo(');
   const end=js.indexOf('\nasync function startLive(',start);
