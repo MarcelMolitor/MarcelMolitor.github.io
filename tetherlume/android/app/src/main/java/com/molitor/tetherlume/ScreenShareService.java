@@ -59,6 +59,9 @@ public class ScreenShareService extends Service {
     private final Object socketLock = new Object();
     private final java.util.Set<Socket> clients = new java.util.HashSet<>();
     private static final int MAX_CLIENTS = 4;
+    private static final long ACTIVE_FRAME_INTERVAL_MS = 66;
+    private static final long IDLE_FRAME_INTERVAL_MS = 500;
+    private final java.util.concurrent.atomic.AtomicInteger activeStreams = new java.util.concurrent.atomic.AtomicInteger();
     private volatile boolean running;
     private final Object frameLock = new Object();
     private byte[] frame;
@@ -109,7 +112,8 @@ public class ScreenShareService extends Service {
         WindowManager wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
         //noinspection deprecation
         wm.getDefaultDisplay().getRealMetrics(m);
-        float scale = Math.min(1f, 720f / Math.min(m.widthPixels, m.heightPixels));
+        float scale = Math.min(1f, Math.min(720f / Math.max(1, Math.min(m.widthPixels, m.heightPixels)),
+                1600f / Math.max(1, Math.max(m.widthPixels, m.heightPixels))));
         final int w = Math.max(2, Math.round(m.widthPixels * scale) & ~1);
         final int h = Math.max(2, Math.round(m.heightPixels * scale) & ~1);
         reader = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, 2);
@@ -121,7 +125,8 @@ public class ScreenShareService extends Service {
                 img = r.acquireLatestImage();
                 if (img == null) return;
                 long now = SystemClock.uptimeMillis();
-                if (now - lastFrame < 66) return; // ca. 15 FPS
+                long interval = activeStreams.get() > 0 ? ACTIVE_FRAME_INTERVAL_MS : IDLE_FRAME_INTERVAL_MS;
+                if (now - lastFrame < interval) return;
                 lastFrame = now;
                 Image.Plane p = img.getPlanes()[0];
                 ByteBuffer buf = p.getBuffer();
@@ -197,7 +202,10 @@ public class ScreenShareService extends Service {
                 write(out, "403 Forbidden", "text/html; charset=utf-8", page(false));
                 return;
             }
-            if (path.equals("/stream?k=" + key)) stream(out);
+            if (path.equals("/stream?k=" + key)) {
+                activeStreams.incrementAndGet();
+                try { stream(out); } finally { activeStreams.decrementAndGet(); }
+            }
             else if (path.equals("/shot?k=" + key)) {
                 byte[] f; synchronized (frameLock) { f = frame; }
                 if (f == null) { write(out, "503 Service Unavailable", "text/plain", "No frame available yet"); return; }
