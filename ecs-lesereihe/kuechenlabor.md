@@ -48,6 +48,38 @@ Ein Senfglas trägt dagegen einen Produktnamen. Er beschreibt keine einheitliche
 
 **Deine Notiz.** Öffne die drei Profile und lege sie in den Vergleich. Welche Angabe taucht mehrfach auf? Prüfe anschließend, ob hinter mehreren Verweisen dieselbe Originalarbeit steht. Drei passende Einträge können auf genau einen experimentellen Vergleich zurückgehen. Zähle für eine Literaturübersicht deshalb die unterschiedlichen Studien.
 
+# Die Gegenüberstellung · Vier Gewürze, vier verschiedene Fragen
+
+Lege deine vier Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+
+| Gewürz | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
+|---|---|---|---|
+| Schwarzer Pfeffer | β-Caryophyllen | CB2 | Stimmen die Ergebnisse verschiedener Testsysteme überein? |
+| Ingwer | [6]-Gingerol | TRPV1 | Wurden menschliche Zellen oder ganze Personen untersucht? |
+| Zimt | Zimtaldehyd | TRPA1 | Wurde eine Kanalantwort oder eine subjektive Empfindung gemessen? |
+| Senf | Isothiocyanate | TRPA1 | Wurde ein Einzelstoff oder ein Lebensmittel untersucht? |
+
+Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
+
+## Eine Überschrift auf die Probe stellen
+
+Stell dir vor, du liest den Satz: „Vier Gewürze aktivieren das Endocannabinoid-System und schützen die Gesundheit.“ Unterstreiche jedes Teilstück, das einen eigenen Beleg braucht.
+
+- **Vier Gewürze:** Wurden die Lebensmittel selbst untersucht oder isolierte Verbindungen?
+- **Aktivieren:** Wurde eine Bindung, eine Kanalantwort oder eine andere funktionelle Messgröße untersucht?
+- **Endocannabinoid-System:** Geht es um CB1 oder CB2 oder um einen verwandten Ionenkanal?
+- **Schützen die Gesundheit:** Gibt es tatsächlich einen entsprechenden klinischen Endpunkt?
+
+**Auflösung.** Die vier Lesekarten tragen diese pauschale Überschrift nicht. Ein vorsichtigerer Satz wäre: „Einzelne Bestandteile dieser Gewürze wurden in unterschiedlichen experimentellen Modellen an Cannabinoid-Rezeptoren und verwandten Ionenkanälen untersucht.“ Auch dieser Satz ersetzt nicht die Prüfung der jeweiligen Originalarbeit.
+
+## Dein Quellenprotokoll
+
+Wähle zwei der bereits genannten Originalarbeiten. Notiere für jede das Publikationsjahr, die PMID, das untersuchte Modell und die gemessene Antwort. Prüfe, ob die Autoren eine Vergleichsbedingung beschreiben. Wenn du eine Information im Abstract nicht findest, notiere „im Abstract nicht berichtet“ statt „nicht durchgeführt“.
+
+Vergleiche danach deine beiden Notizen. Kannst du die Antworten überhaupt auf derselben Skala vergleichen? Falls nicht, formuliere zwei getrennte Ergebnissätze. Das ist keine Niederlage, sondern eine sauberere Darstellung.
+
+**Deine Notiz.** Schreibe eine Frage auf, die keine der beiden Studien beantwortet. Welche zusätzliche Messung würde helfen? Du musst dazu kein Experiment in der Küche durchführen: Es geht um das Lesen und Planen, nicht um Selbstversuche oder die Einnahme konzentrierter Pflanzenstoffe.
+
 # Deine persönliche Lesekarte
 
 Suche im Foodatlas eine fünfte Zutat. Nimm dir zunächst nur eine einzige Zuordnung vor. Übertrage sie in diese Vorlage:
