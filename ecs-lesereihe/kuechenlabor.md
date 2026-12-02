@@ -3,18 +3,24 @@ title: Küchenlabor ohne Labor
 subtitle: Fünfundzwanzig Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
-date: November 2026
+date: Dezember 2026
 ---
 
 # Das Experiment beginnt mit einer Schublade
 
-Stelle dir fünfundzwanzig Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen, Hanfsamen, Oregano, Minze, Knoblauch, Gewürznelken, Thymian, Hopfen, Brokkoli, Trauben, Äpfel, Zitrusfrüchte, Kamille, Lavendel und Schwarzkümmel haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir fünfundzwanzig Lebensmittel nebeneinander vor: schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl, grüner Tee, Leinsamen, Hanfsamen, Oregano, Minze, Knoblauch, Gewürznelken, Thymian, Hopfen, Brokkoli, Trauben, Äpfel, Zitrusfrüchte, Kamille, Lavendel und Schwarzkümmel. Manche fallen durch ihren Geschmack auf, andere durch ihre Farbe oder ihren Duft. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
-Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
+Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jedes Beispiel zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
 Der Atlas führt neben den klassischen Cannabinoidrezeptoren CB1 und CB2 auch verwandte Zielstrukturen auf. Darunter sind TRP-Kanäle, die den Durchtritt von Ionen durch Zellmembranen ermöglichen. Eine Seite im selben Atlas zu haben bedeutet also nicht, dass Zimt und Pfeffer auf denselben Rezeptor wirken. Der Reiz des Vergleichs liegt gerade darin, die Unterschiede aufzuspüren.
 
-# Schwarzer Pfeffer · Wie viel steckt in einem Pfeil?
+## So liest du dieses Buch
+
+Die 25 nummerierten Lebensmittelkapitel sind eigenständige Lesekarten. Du kannst sie nacheinander lesen oder gezielt ein Lebensmittel auswählen. Die Übungen sind Gedanken- und Literaturaufgaben, keine Anleitungen zu Selbstversuchen. Das Buch gibt keine Dosierungs-, Ernährungs- oder Behandlungsempfehlungen.
+
+Die Quellen unterscheiden sich hinsichtlich Modell und Aussagekraft. Ein Zellversuch mit menschlichen Zellen ist keine klinische Studie; ein Tierexperiment ist kein Nachweis beim Menschen. Auch verwandte Signalwege außerhalb von CB1 und CB2 werden als methodische Vergleichsbeispiele behandelt.
+
+# 01 · Schwarzer Pfeffer · Wie viel steckt in einem Pfeil?
 
 Im Pfefferprofil führt ein Weg von β-Caryophyllen zu CB2. Stelle dir diesen Weg als drei Karteikarten vor. Auf der ersten steht „in einem Lebensmittel enthalten“, auf der zweiten „als Einzelstoff untersucht“, auf der dritten „welche Wirkung beim Menschen?“. In einer Überschrift passen diese Karten mühelos hintereinander. Die Belege liegen weiter auseinander.
 
@@ -24,7 +30,7 @@ Warum sollte man den widersprüchlichen Befund aufheben? Weil er die nächste Fr
 
 **Deine Notiz.** Ergänze den Satz „In dieser Untersuchung wurde … verabreicht.“ Setzt du „schwarzer Pfeffer“ ein, prüfe im Original, ob dort tatsächlich das ganze Gewürz steht. Der Unterschied zwischen Gewürz und Einzelstoff trägt hier mehr Bedeutung als der Name des Rezeptors.
 
-# Ingwer · Was bedeutet „human“?
+# 02 · Ingwer · Was bedeutet „human“?
 
 Im Ingwerprofil begegnet dir [6]-Gingerol. Eine der im Atlas verknüpften Arbeiten untersuchte den Stoff an primären menschlichen neutrophilen Granulozyten. Das sind Zellen der angeborenen Immunabwehr. Die Forschenden betrachteten, wie die Zellen nach Kontakt mit dem Stoff auf einen weiteren Reiz reagierten. Dass eine TRPV1-Hemmung die beobachtete Veränderung beeinflusste, liefert einen Hinweis auf die Beteiligung dieses Kanals unter den untersuchten Bedingungen. [Andersen et al., PMID 36564924](https://pubmed.ncbi.nlm.nih.gov/36564924/)
 
@@ -32,7 +38,7 @@ Lies nun zwei Formulierungen laut. „In menschlichen Zellen veränderte sich di
 
 **Deine Notiz.** Verwende im Atlas den Filter für das Forschungsmodell und öffne anschließend die Quelle. Schreibe hinter das Wort *human* entweder „Herkunft der Zellen“ oder „Untersuchung an Personen“. Ein einziges zusätzliches Wort verhindert hier eine weitreichende Fehldeutung.
 
-# Zimt · Wie nah liegt ein Ionenkanal am Alltag?
+# 03 · Zimt · Wie nah liegt ein Ionenkanal am Alltag?
 
 Der Foodatlas führt Zimtaldehyd als Beispiel für eine Verbindung zwischen einem Gewürz und TRPA1. Bandell und Kollegen untersuchten, wie bestimmte scharfe Pflanzenstoffe diesen Ionenkanal aktivieren. So lässt sich eine molekulare Frage an einem kontrollierten System beantworten. Für diese Frage ist es sogar ein Vorteil, viele Bestandteile einer Mahlzeit wegzulassen. [Bandell et al., PMID 15046718](https://pubmed.ncbi.nlm.nih.gov/15046718/)
 
@@ -40,7 +46,7 @@ Schwieriger wird es auf dem Rückweg in die Küche. Zwei Menschen können dassel
 
 **Deine Notiz.** „TRPA1 wurde aktiviert“ und „die Versuchsperson empfand Schärfe“ verlangen verschiedene Messungen. Schreibe neben jeden Satz, was du in den Methoden der Studie finden müsstest. Wenn dort keine befragten Personen vorkommen, ist die zweite Formulierung keine Beschreibung dieses Versuchs.
 
-# Senf · Ein Gewürz ist keine konstante Probe
+# 04 · Senf · Ein Gewürz ist keine konstante Probe
 
 Im Atlas liegen Wasabi, Meerrettich und weißer Senf auf einer gemeinsamen Spur. Terada und Kollegen untersuchten verschiedene Isothiocyanate im Hinblick auf die Aktivierung von TRPA1. Ein Vergleich isolierter Verbindungen erlaubt die Frage, ob sich Moleküle in einem bestimmten Test unterschiedlich verhalten. [Terada et al., PMID 26263397](https://pubmed.ncbi.nlm.nih.gov/26263397/)
 
@@ -48,7 +54,7 @@ Ein Senfglas trägt dagegen einen Produktnamen. Er beschreibt keine einheitliche
 
 **Deine Notiz.** Öffne die drei Profile und lege sie in den Vergleich. Welche Angabe taucht mehrfach auf? Prüfe anschließend, ob hinter mehreren Verweisen dieselbe Originalarbeit steht. Drei passende Einträge können auf genau einen experimentellen Vergleich zurückgehen. Zähle für eine Literaturübersicht deshalb die unterschiedlichen Studien.
 
-# Chili · Warum eine Antwort mit der Zeit kleiner werden kann
+# 05 · Chili · Warum eine Antwort mit der Zeit kleiner werden kann
 
 Ein Stück Chili kann sich heiß anfühlen, obwohl seine Temperatur unverändert bleibt. Capsaicin ist ein Beispiel dafür, wie chemische und thermische Reize an einem gemeinsamen molekularen Ziel zusammentreffen können. Caterina und Kollegen beschrieben 1997 einen durch Capsaicin und Wärme aktivierbaren Kationenkanal, heute TRPV1 genannt. [Originalarbeit, DOI 10.1038/39807](https://doi.org/10.1038/39807).
 
@@ -64,7 +70,7 @@ Zeichne zwei senkrechte Striche als Zeitpunkte einer hypothetischen Reizung. Zei
 
 Du brauchst für diese Übung weder Chili zu essen noch konzentriertes Capsaicin anzuwenden. Es geht darum, Messungen zu interpretieren. Die drei Quellen wurden anhand öffentlich zugänglicher Publikationsinformationen ausgewählt; sie belegen keinen allgemeinen gesundheitlichen Nutzen von Chili und bilden keine systematische Literaturübersicht.
 
-# Kurkuma · Was kommt überhaupt am Ziel an?
+# 06 · Kurkuma · Was kommt überhaupt am Ziel an?
 
 Kurkuma färbt ein Gericht gelb. Doch die sichtbare Farbe verrät nicht, wie viel Curcumin nach der Verdauung im Blut oder an einem bestimmten Rezeptor ankommt. Bioverfügbarkeit beschreibt bei systemisch wirkenden Arzneistoffen den Anteil einer verabreichten Menge, der unverändert den systemischen Kreislauf erreicht. Sie ist nicht gleich der Konzentration in einem bestimmten Zielgewebe.
 
@@ -78,7 +84,7 @@ Nelson und Kollegen erläuterten 2017, warum Curcumin in biochemischen Tests bes
 
 **Auflösung.** Eine Konzentrationsmessung im Blut ersetzt weder die Bestimmung der Konzentration im Zielgewebe noch einen rezeptorspezifischen Funktionstest. Kurkuma dient in diesem Kapitel als methodisches Vergleichsbeispiel, nicht als nachgewiesener CB1- oder CB2-Agonist. Die Übung erfordert keine Einnahme von Gewürzen oder Präparaten.
 
-# Kakao · Ein Botenstoff ist noch kein Wirkungsnachweis
+# 07 · Kakao · Ein Botenstoff ist noch kein Wirkungsnachweis
 
 Eine Tasse Kakao ist ein guter Ausgangspunkt für eine ungewöhnliche Frage: Was bedeutet es, wenn ein körpereigener Signalstoff auch in einem Lebensmittel nachgewiesen wird?
 
@@ -97,7 +103,7 @@ Di Tomaso, Beltramo und Piomelli berichteten 1996 in Nature über Anandamid und 
 
 **Auflösung.** Ein chemischer Nachweis in Schokolade trägt keine Aussage über eine berauschende, stimmungsaufhellende oder therapeutische Wirkung durch das ECS. Auch die Beeinflussung eines Abbauwegs in einem experimentellen Modell ist nicht gleichbedeutend mit einer direkten Rezeptoraktivierung. Die historischen Publikationen dienen hier als Beispiel für wissenschaftliche Diskussion und kritische Interpretation, nicht als systematische Bewertung aktueller Ernährungsforschung.
 
-# Rosmarin · Wenn eine Zelle ihre eigenen Schutzprogramme verändert
+# 08 · Rosmarin · Wenn eine Zelle ihre eigenen Schutzprogramme verändert
 
 Rosmarin enthält Carnosolsäure (englisch carnosic acid). Sie bietet ein Beispiel für einen Signalmechanismus außerhalb der klassischen Cannabinoid-Rezeptoren. Statt nur zu fragen, ob ein Pflanzenstoff freie Radikale abfängt, lohnt sich die Frage, ob er die körpereigene Regulation von Schutzenzymen verändert.
 
@@ -113,7 +119,7 @@ Zeichne zwei Spalten. Links steht „chemische Redoxreaktion“, rechts „zellu
 
 **Auflösung.** Ein Nrf2-abhängiger Befund genügt dafür nicht. Man müsste die Abhängigkeit von den betreffenden Cannabinoid-Rezeptoren mit geeigneten unabhängigen Kontrollen prüfen. Die beiden ausgewählten Arbeiten belegen keine direkte CB1- oder CB2-Aktivierung und keine klinische Schutzwirkung durch den Verzehr von Rosmarin. Die Übung ist eine Literaturaufgabe, kein Selbstversuch.
 
-# Olivenöl · Wenn aus einem Nahrungsbestandteil ein Botenstoff entsteht
+# 09 · Olivenöl · Wenn aus einem Nahrungsbestandteil ein Botenstoff entsteht
 
 Olivenöl enthält viel Ölsäure. Doch Ölsäure ist nicht dasselbe Molekül wie Oleoylethanolamid (OEA). In Darmzellen kann aufgenommene Ölsäure als Ausgangsstoff für die Bildung von OEA dienen. Schwartz und Kollegen untersuchten 2008 diesen Zusammenhang in Nagetiermodellen. Ihre Befunde verbinden die Aufnahme von Nahrungsfett, den Fettsäuretransporter CD36 und die intestinale OEA-Bildung mit der Regulation der Nahrungsaufnahme. [Originalarbeit, PMID 18840358](https://pubmed.ncbi.nlm.nih.gov/18840358/).
 
@@ -127,7 +133,7 @@ Zeichne vier Kästchen: Ölsäure in der Nahrung, Aufnahme in Darmzellen, OEA-Bi
 
 **Auflösung.** Nein. Zusammensetzung, Aufnahme, Stoffwechsel und funktionelle Rezeptorantwort sind getrennte Evidenzschritte. Die ausgewählten präklinischen Studien liefern keine quantitative Aussage über die Sättigungswirkung einer bestimmten Portion Olivenöl beim Menschen. Die Aufgabe erfordert keinen Selbstversuch.
 
-# Grüner Tee · Bindung ist nicht gleich Aktivierung
+# 10 · Grüner Tee · Bindung ist nicht gleich Aktivierung
 
 Grüner Tee enthält verschiedene Catechine. Korte und Kollegen untersuchten 2010 ausgewählte Catechine in kompetitiven Radioliganden-Bindungsassays mit rekombinanten menschlichen Cannabinoid-Rezeptoren. Für CB1 berichteten sie folgende Hemmkonstanten (Ki): EGCG 33,6 µM, EGC 35,7 µM und ECG 47,3 µM. Catechin und Epicatechin zeigten dagegen vernachlässigbare Affinität. [Originalarbeit, PMID 19897346](https://pubmed.ncbi.nlm.nih.gov/19897346/).
 
@@ -150,7 +156,7 @@ Eine andere Untersuchung aus dem Jahr 2008 betrachtete Flavonoide und die Fetts�
 
 **Auflösung.** Die ersten drei Werte betreffen Rezeptorbindung, der vierte ein anderes Zielprotein und eine andere Messmethode. Keiner der Werte belegt eine entsprechende Wirkung nach dem Trinken von grünem Tee. Dafür wären unter anderem Daten zu Aufnahme, Stoffwechsel, Zielgewebe und funktionellen Antworten notwendig. Die Quellen wurden anhand ihrer öffentlich zugänglichen Studieninformationen eingeordnet. Diese Übung ist keine Einnahmeempfehlung oder systematische Literaturübersicht.
 
-# Leinsamen · Ausgangsstoffe verändern ein ganzes Lipidprofil
+# 11 · Leinsamen · Ausgangsstoffe verändern ein ganzes Lipidprofil
 
 Leinsamen enthalten Alpha-Linolensäure (ALA), eine Omega-3-Fettsäure. ALA ist weder Anandamid noch 2-AG. Die beiden klassischen Endocannabinoide enthalten Arachidonsäure als molekularen Baustein. Eine veränderte Fettsäurezufuhr kann jedoch die Zusammensetzung der Lipidvorstufen beeinflussen, aus denen Zellen verschiedene Botenstoffe bilden.
 
@@ -164,7 +170,7 @@ Eine Veränderung des Lipidprofils ist nicht automatisch eine stärkere oder sch
 
 **Auflösung.** Ein verändertes Lipidprofil nach einer Ernährungsintervention im Mausmodell ist kein Nachweis einer bestimmten CB1- oder CB2-Wirkung beim Menschen. Die ausgewählten Studien wurden anhand öffentlich zugänglicher Zusammenfassungen eingeordnet. Sie erlauben keine quantitative Empfehlung zum Verzehr von Leinsamen zur Veränderung eines individuellen ECS-Tonus.
 
-# Hanfsamen · Ein Pflanzenname ist noch kein Wirkmechanismus
+# 12 · Hanfsamen · Ein Pflanzenname ist noch kein Wirkmechanismus
 
 Hanfsamen enthalten unter anderem Linolsäure und Alpha-Linolensäure. Eine Untersuchung von 29 Industriehanfsorten aus dem Jahr 2024 fand Unterschiede in der Fettsäurezusammensetzung. [Originalarbeit, PMID 38254511](https://pubmed.ncbi.nlm.nih.gov/38254511/). Laut Bundesinstitut für Risikobewertung enthalten Hanfsamen von Natur aus keine Cannabinoide; THC-Rückstände können durch Kontakt mit anderen Pflanzenteilen entstehen. [BfR, Fragen und Antworten zu hanfhaltigen Lebensmitteln](https://www.bfr.bund.de/en/release/questions-and-answers-on-the-health-risks-of-food-and-feed-containing-hemp/).
 
@@ -178,7 +184,7 @@ Das erweiterte Endocannabinoidom umfasst neben klassischen Endocannabinoiden wei
 
 **Auflösung.** Zwei Lebensmittelprofile können auf dieselbe Studie zurückgehen. Zähle sie daher nicht als zwei unabhängige Bestätigungen. Die Studie liefert Hinweise auf ernährungsabhängige Lipidveränderungen im Mausmodell, aber keinen Nachweis einer direkten CB1- oder CB2-Aktivierung oder einer klinischen Wirkung beim Menschen. Die Übung verlangt keine Ernährungsintervention.
 
-# Oregano · Ein Stoff, zwei Ionenkanäle
+# 13 · Oregano · Ein Stoff, zwei Ionenkanäle
 
 Carvacrol, ein Bestandteil ätherischer Öle von Oregano, kann mehrere molekulare Zielstrukturen beeinflussen. Xu und Kollegen beschrieben 2006 in experimentellen Systemen eine Aktivierung und Sensitisierung von TRPV3 sowie eine Aktivierung mit rascher Desensitisierung von TRPA1. [Originalarbeit, PMID 16617338](https://pubmed.ncbi.nlm.nih.gov/16617338/). Eine weitere Studie aus dem Jahr 2022 untersuchte mittels molekularer und funktioneller Methoden die Beteiligung des S2-S3-Verbindungsbereichs von TRPV3 an der Wirkung von Carvacrol. [Originalarbeit, PMID 35150742](https://pubmed.ncbi.nlm.nih.gov/35150742/).
 
@@ -186,7 +192,7 @@ Carvacrol, ein Bestandteil ätherischer Öle von Oregano, kann mehrere molekular
 
 **Auflösung.** Ein gemeinsamer Ligand bedeutet nicht, dass zwei Kanäle identisch reagieren. Konzentration, Dauer der Exposition und Messprotokoll sind entscheidend. Die Studien untersuchen isolierte Stoffe und experimentelle Systeme, nicht den gesundheitlichen Nutzen von Oregano als Lebensmittel. TRPV3 und TRPA1 sind keine klassischen Cannabinoid-Rezeptoren. Die Übung verlangt keine Anwendung konzentrierter ätherischer Öle.
 
-# Minze · Kühle ohne Temperaturabfall
+# 14 · Minze · Kühle ohne Temperaturabfall
 
 Menthol ist ein charakteristischer Bestandteil verschiedener Minzarten. Zwei unabhängige Originalarbeiten von McKemy und Kollegen sowie Peier und Kollegen beschrieben 2002 einen Ionenkanal, der sowohl auf Kälte als auch auf Menthol reagieren kann: TRPM8. [McKemy et al., PMID 11882888](https://pubmed.ncbi.nlm.nih.gov/11882888/) · [Peier et al., PMID 11893340](https://pubmed.ncbi.nlm.nih.gov/11893340/). Eine genetische Untersuchung aus dem Jahr 2007 stützte die Bedeutung von TRPM8 für die Kältewahrnehmung im Mausmodell. [Originalarbeit, PMID 17538622](https://pubmed.ncbi.nlm.nih.gov/17538622/).
 
@@ -194,7 +200,7 @@ Menthol ist ein charakteristischer Bestandteil verschiedener Minzarten. Zwei una
 
 **Auflösung.** Ein Kanalstrom im Zellmodell und eine wahrgenommene Abkühlung sind verschiedene Endpunkte. Menthol kann einen Kältereiz auf molekularer Ebene nachahmen, ohne dass daraus ein tatsächlicher Temperaturabfall folgt. TRPM8-Aktivierung beweist keine Aktivierung von CB1 oder CB2 und keine klinische Wirkung des Verzehrs von Minze. Die Aufgabe erfordert keinen Selbstversuch.
 
-# Knoblauch · Wenn die Verarbeitung den Untersuchungsstoff verändert
+# 15 · Knoblauch · Wenn die Verarbeitung den Untersuchungsstoff verändert
 
 Beim Zerkleinern von Knoblauch entsteht durch die Alliinase aus Alliin unter anderem Allicin. Allicin ist instabil. Ein Extrakt aus frisch zerkleinertem Knoblauch ist deshalb nicht ohne Weiteres mit einem erhitzten Lebensmittel oder einer gereinigten Substanz vergleichbar. Bautista und Kollegen untersuchten 2005 Allicin und weitere Schwefelverbindungen an sensorischen Nervenzellen und TRPA1-exprimierenden Zellen. [Originalarbeit, PMID 16103371](https://pubmed.ncbi.nlm.nih.gov/16103371/).
 
@@ -204,7 +210,7 @@ Eine weitere Originalarbeit aus demselben Jahr beschrieb auch TRPV1-Aktivierung 
 
 **Auflösung.** Ein gemeinsamer Lebensmittelname garantiert keine identische Probe. Die Kanalantworten zeigen keine direkte CB1- oder CB2-Aktivierung und belegen keine gesundheitliche Wirkung des Knoblauchverzehrs. Es handelt sich um eine Literaturübung.
 
-# Gewürznelken · Von der Kanalantwort zur menschlichen Empfindung
+# 16 · Gewürznelken · Von der Kanalantwort zur menschlichen Empfindung
 
 Eugenol ist ein Bestandteil des ätherischen Öls von Gewürznelken. Xu und Kollegen untersuchten 2006 die Aktivierung und Sensitisierung von TRPV3 durch Eugenol. Eine spätere Arbeit untersuchte Eugenol an TRPA1 mittels Calcium-Messung und elektrophysiologischer Verfahren. [PMID 16617338](https://pubmed.ncbi.nlm.nih.gov/16617338/) · [PMID 24384226](https://pubmed.ncbi.nlm.nih.gov/24384226/).
 
@@ -214,7 +220,7 @@ Eine Untersuchung an Menschen von 2013 verglich die zeitliche Entwicklung oraler
 
 **Auflösung.** Die beiden ersten Aussagen können durch die jeweiligen experimentellen Messungen gestützt werden. Eine therapeutische Wirkung erfordert andere Studien. Die Humanuntersuchung belegt nicht allein, welcher Kanal für jede Empfindung verantwortlich ist. Es sind keine Selbstversuche mit Nelkenöl oder anderen konzentrierten Stoffen vorgesehen.
 
-# Thymian · Wie mehrere Messmethoden eine Aussage stützen
+# 17 · Thymian · Wie mehrere Messmethoden eine Aussage stützen
 
 Thymol ist ein Bestandteil des ätherischen Öls von Thymian. Xu und Kollegen untersuchten 2006 die Aktivierung und Sensitisierung von TRPV3 durch Thymol, Carvacrol und Eugenol. Die Arbeit ist bereits in den Kapiteln über Oregano und Gewürznelken vertreten und zählt deshalb nicht als neue unabhängige Bestätigung. [PMID 16617338](https://pubmed.ncbi.nlm.nih.gov/16617338/).
 
@@ -224,7 +230,7 @@ Eine Originalarbeit von 2008 untersuchte humanes TRPA1 in gentechnisch veränder
 
 **Auflösung.** Ein Fluoreszenzsignal kann durch mehrere biologische oder technische Faktoren beeinflusst werden. Eine elektrophysiologische Messung erfasst dagegen den elektrischen Strom unter definierten Bedingungen. Zusammen mit geeigneten Kontrollen können beide Messungen die Zuordnung einer Antwort zu einem Ionenkanal stützen. Die Untersuchungen betreffen isoliertes Thymol, nicht die gesundheitliche Wirkung von Thymian als Lebensmittel. TRPA1 und TRPV3 sind keine klassischen Cannabinoid-Rezeptoren. Es ist kein Selbstversuch mit ätherischem Öl vorgesehen.
 
-# Hopfen · Warum widersprüchliche Terpenbefunde wichtig sind
+# 18 · Hopfen · Warum widersprüchliche Terpenbefunde wichtig sind
 
 Hopfen dient hier als Ausgangspunkt für die Betrachtung der Terpene Myrcen und α-Humulen. Die folgenden Originalarbeiten untersuchten jedoch isolierte Terpene im Kontext der Cannabinoid-Forschung, nicht Hopfen als Lebensmittel.
 
@@ -238,7 +244,7 @@ Eine Untersuchung von 2022 an neuronalen Modellen beobachtete bei ausgewählten 
 
 **Auflösung.** Nein. Die Arbeiten untersuchen teilweise verschiedene Terpene und unterschiedliche Endpunkte. Direkte Bindung, funktionelle Signalübertragung und Verhalten sind getrennte Evidenzebenen. Die Ergebnisse begründen weitere Forschungsfragen, aber keine Aussage, dass Hopfenverzehr oder ein Hopfengetränk CB1 oder CB2 beim Menschen aktiviert. Die Übung verlangt keine Einnahme von Terpenkonzentraten oder alkoholischen Getränken.
 
-# Brokkoli · Gleicher Ausgangsstoff, unterschiedliche Exposition
+# 19 · Brokkoli · Gleicher Ausgangsstoff, unterschiedliche Exposition
 
 Brokkoli enthält Glucoraphanin, aus dem durch enzymatische Hydrolyse Sulforaphan entstehen kann. Die pflanzliche Myrosinase und unter bestimmten Bedingungen auch mikrobielle Enzyme im Darm tragen dazu bei. Deshalb ist die Menge des Vorläufers nicht gleich der tatsächlich verfügbaren Menge des gebildeten Stoffes.
 
@@ -250,7 +256,7 @@ Eine Übersicht von 2017 ordnet die Keap1/Nrf2-Regulation als gut begründetes m
 
 **Auflösung.** Alle drei Aussagen benötigen eigene Daten. Ein messbarer Metabolit garantiert keine nachweisbare Veränderung eines bestimmten Zielgens. Die Studien liefern keine allgemeine Aussage über die ECS-Wirkung von Brokkoli und keine Einnahmeempfehlung.
 
-# Trauben · Warum das Substrat das Ergebnis verändern kann
+# 20 · Trauben · Warum das Substrat das Ergebnis verändern kann
 
 Resveratrol ist ein pflanzliches Polyphenol, das unter anderem in Trauben vorkommt. Es wird im Zusammenhang mit SIRT1 untersucht, einem NAD+-abhängigen Enzym, das Acetylgruppen von bestimmten Proteinsubstraten entfernen kann. SIRT1 ist kein Cannabinoid-Rezeptor.
 
@@ -262,7 +268,7 @@ Spätere Arbeiten differenzierten dieses Bild: Eine Untersuchung von 2013 fand, 
 
 **Auflösung.** Ja. Man sollte dieselben Substrate unter vergleichbaren Bedingungen prüfen und Messartefakte ausschließen. Die Arbeiten illustrieren die Bedeutung des Testsystems, beweisen aber weder eine direkte ECS-Aktivierung noch eine lebensverlängernde Wirkung durch Traubenverzehr. Es handelt sich um eine Literaturübung.
 
-# Äpfel · Wie weit liegen Labor und Blutkonzentration auseinander?
+# 21 · Äpfel · Wie weit liegen Labor und Blutkonzentration auseinander?
 
 Quercetin kommt in Äpfeln in verschiedenen chemischen Formen vor. Eine Humanstudie von 2012 verglich die Aufnahme aus Apfelschalen und Zwiebelpulver; bei letzterem beobachteten die Forschenden eine schnellere Aufnahme und höhere Bioverfügbarkeit. [PMID 22439822](https://pubmed.ncbi.nlm.nih.gov/22439822/). Eine weitere Arbeit identifizierte nach dem Verzehr angereicherten Apfelmuses verschiedene Sulfat-, Glucuronid- und Methylmetaboliten im Plasma. [PMID 22867437](https://pubmed.ncbi.nlm.nih.gov/22867437/).
 
@@ -272,7 +278,7 @@ In einem biochemischen Test von 2008 hemmte Quercetin FAAH mit einer IC50 von 35
 
 **Auflösung.** Es handelt sich möglicherweise um unterschiedliche Moleküle, freie Konzentrationen und Messbedingungen. Ein Enzymbefund im Labor belegt keine FAAH-Hemmung nach Apfelverzehr.
 
-# Zitrusfrüchte · Auch ein negatives Ergebnis zählt
+# 22 · Zitrusfrüchte · Auch ein negatives Ergebnis zählt
 
 Limonen ist ein charakteristischer Bestandteil vieler Zitrusschalenöle. Santiago und Kollegen fanden 2019 in ihrem Zellmodell keine entsprechende Membranpotentialänderung durch Limonen an CB1 oder CB2. [PMID 31559333](https://pubmed.ncbi.nlm.nih.gov/31559333/). Finlay und Kollegen fanden 2020 in ihren Bindungs- und Funktionstests ebenfalls keine Unterstützung für eine direkte Wechselwirkung von Limonen mit den klassischen Cannabinoid-Rezeptoren. [PMID 32269529](https://pubmed.ncbi.nlm.nih.gov/32269529/).
 
@@ -282,7 +288,7 @@ Eine neuere Arbeit von 2026 berichtet dagegen Hinweise auf synergistische Wechse
 
 **Auflösung.** Beide Hypothesen benötigen getrennte Kontrollen. Die ausgewählten Arbeiten belegen keine entsprechende Wirkung durch den Verzehr von Zitrusfrüchten. Die Übung verlangt keine Anwendung konzentrierter Öle oder Cannabinoide.
 
-# Kamille · Ein Bindungsbefund erklärt nicht jedes Verhalten
+# 23 · Kamille · Ein Bindungsbefund erklärt nicht jedes Verhalten
 
 Apigenin ist ein Flavonoid aus Kamillenblüten. Viola und Kollegen beschrieben 1995 seine Affinität zur Benzodiazepin-Bindungsstelle und angstbezogene Verhaltensbefunde bei Mäusen. [PMID 7617761](https://pubmed.ncbi.nlm.nih.gov/7617761/). Eine spätere Untersuchung von 2000 fand hingegen, dass die verminderte Bewegungsaktivität bei Ratten nicht durch den verwendeten Benzodiazepin-Antagonisten aufgehoben wurde. [PMID 10751547](https://pubmed.ncbi.nlm.nih.gov/10751547/).
 
@@ -290,7 +296,7 @@ Apigenin ist ein Flavonoid aus Kamillenblüten. Viola und Kollegen beschrieben 1
 
 **Auflösung.** Nein. Bindung, Bewegungsaktivität und angstbezogenes Verhalten sind unterschiedliche Endpunkte. Die Befunde belegen keine direkte CB1- oder CB2-Aktivierung und keine Behandlung durch Kamillentee.
 
-# Lavendel · Der Weg zum Ziel ist Teil des Experiments
+# 24 · Lavendel · Der Weg zum Ziel ist Teil des Experiments
 
 Linalool kommt im ätherischen Öl von Lavendel vor. Eine Studie von 2018 beobachtete bei Mäusen nach Geruchsexposition Veränderungen in angstbezogenen Verhaltenstests. Eine pharmakologische Blockade stützte die Beteiligung benzodiazepinempfindlicher GABA-A-Rezeptoren an diesem Effekt. [PMID 30405369](https://pubmed.ncbi.nlm.nih.gov/30405369/). Eine andere Studie von 2023 untersuchte isoliertes Linalool an sensorischen Nervenzellen und beobachtete eine Hemmung von TRPA1-Antworten und spannungsabhängigen Calciumkanälen. [PMID 37102121](https://pubmed.ncbi.nlm.nih.gov/37102121/).
 
@@ -298,7 +304,7 @@ Linalool kommt im ätherischen Öl von Lavendel vor. Eine Studie von 2018 beobac
 
 **Auflösung.** Die beiden Experimente beantworten verschiedene Fragen. Sie belegen weder direkte Cannabinoid-Rezeptoraktivierung noch eine entsprechende Wirkung von Lavendeltee. Eine Anwendung konzentrierter Öle ist für die Übung nicht erforderlich.
 
-# Schwarzkümmel · Wann ist ein Signalweg ursächlich beteiligt?
+# 25 · Schwarzkümmel · Wann ist ein Signalweg ursächlich beteiligt?
 
 Thymochinon aus Schwarzkümmel wurde in verschiedenen Zellmodellen untersucht. Eine Arbeit von 2017 beschrieb in BV2-Mikrogliazellen Veränderungen Nrf2-abhängiger Genregulation und entzündungsbezogener Signalantworten. [PMID 28458100](https://pubmed.ncbi.nlm.nih.gov/28458100/). Eine weitere Untersuchung beschrieb in menschlichen HaCaT-Keratinozyten die Regulation von Hämoxygenase-1 über Nrf2/ARE und vorgeschaltete Signalwege. [PMID 24355171](https://pubmed.ncbi.nlm.nih.gov/24355171/).
 
@@ -308,7 +314,7 @@ Thymochinon aus Schwarzkümmel wurde in verschiedenen Zellmodellen untersucht. E
 
 # Die Gegenüberstellung · Fünfundzwanzig Lebensmittel, fünfundzwanzig verschiedene Fragen
 
-Lege deine fünfundzwanzig Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Lege deine fünfundzwanzig Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Lebensmittel, sondern eine Sammlung unterschiedlicher Forschungsfragen.
 
 | Lebensmittel | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
@@ -338,18 +344,18 @@ Lege deine fünfundzwanzig Karteikarten nebeneinander. Du hast jetzt keine Rangl
 | Lavendel | Linalool | TRPA1 und GABAerge Signalübertragung in getrennten Modellen | Sind Expositionsweg und Endpunkt vergleichbar? |
 | Schwarzkümmel | Thymochinon | Nrf2/ARE; keine direkte ECS-Zuordnung | Ist ein Signalweg ursächlich beteiligt? |
 
-Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
+Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Lebensmittel. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
 ## Eine Überschrift auf die Probe stellen
 
-Stell dir vor, du liest den Satz: „Vier Gewürze aktivieren das Endocannabinoid-System und schützen die Gesundheit.“ Unterstreiche jedes Teilstück, das einen eigenen Beleg braucht.
+Stell dir vor, du liest den Satz: „Diese Lebensmittel aktivieren das Endocannabinoid-System und schützen die Gesundheit.“ Unterstreiche jedes Teilstück, das einen eigenen Beleg braucht.
 
-- **Vier Gewürze:** Wurden die Lebensmittel selbst untersucht oder isolierte Verbindungen?
+- **Diese Lebensmittel:** Wurden die Lebensmittel selbst untersucht oder isolierte Verbindungen?
 - **Aktivieren:** Wurde eine Bindung, eine Kanalantwort oder eine andere funktionelle Messgröße untersucht?
 - **Endocannabinoid-System:** Geht es um CB1 oder CB2 oder um einen verwandten Ionenkanal?
 - **Schützen die Gesundheit:** Gibt es tatsächlich einen entsprechenden klinischen Endpunkt?
 
-**Auflösung.** Die Lesekarten tragen diese pauschale Überschrift nicht. Ein vorsichtigerer Satz wäre: „Einzelne Bestandteile dieser Gewürze wurden in unterschiedlichen experimentellen Modellen an Cannabinoid-Rezeptoren und verwandten Ionenkanälen untersucht.“ Auch dieser Satz ersetzt nicht die Prüfung der jeweiligen Originalarbeit.
+**Auflösung.** Die Lesekarten tragen diese pauschale Überschrift nicht. Ein vorsichtigerer Satz wäre: „Einzelne Bestandteile ausgewählter Lebensmittel wurden in experimentellen Modellen an Cannabinoid-Rezeptoren, verwandten Ionenkanälen oder anderen molekularen Zielstrukturen untersucht.“ Auch dieser Satz ersetzt nicht die Prüfung der jeweiligen Originalarbeit.
 
 ## Dein Quellenprotokoll
 
@@ -371,7 +377,84 @@ Suche im Foodatlas eine weitere Zutat. Nimm dir zunächst nur eine einzige Zuord
 
 Der Dokumentationsfilter hilft beim Auffinden gut beschriebenen Materials. Vollständige Felder machen einen Eintrag leichter prüfbar. Für die Bewertung der Evidenz bleiben Studiendesign, Vergleichsgruppe und Übertragbarkeit entscheidend. Das schönste Ergebnis der Übung kann eine präzise Lücke sein. Wer „Das wissen wir aus dieser Studie noch nicht“ begründen kann, hat mehr gelernt als jemand, der sich Rezeptornamen gemerkt hat.
 
-## Weiterlesen und unterstützen
+# Kleines Forschungslexikon
+
+- **AEA und 2-AG:** Anandamid und 2-Arachidonoylglycerol, zwei klassische Endocannabinoide.
+- **CB1 und CB2:** G-Protein-gekoppelte Cannabinoid-Rezeptoren.
+- **TRP-Kanäle:** Ionenkanäle; einzelne Mitglieder reagieren unter anderem auf chemische oder thermische Reize.
+- **FAAH:** Fettsäureamidhydrolase, ein Enzym des Lipidstoffwechsels.
+- **OEA:** Oleoylethanolamid, ein mit Anandamid verwandter Lipidmediator.
+- **PPARα:** Ein nukleärer Rezeptor, der unter anderem an der Regulation des Stoffwechsels beteiligt ist.
+- **GPR119:** G-Protein-gekoppelter Rezeptor, der durch bestimmte Lipidmediatoren aktiviert werden kann.
+- **Ki:** Hemmkonstante; ihre Bedeutung hängt vom jeweiligen Bindungs- oder Enzymmodell ab.
+- **IC50:** Konzentration, bei der unter bestimmten Versuchsbedingungen eine halbmaximale Hemmung beobachtet wird.
+- **Bioverfügbarkeit:** Bei systemisch wirkenden Arzneistoffen der Anteil einer verabreichten Menge, der unverändert den systemischen Kreislauf erreicht.
+- **Endpunkt:** Die im Versuch definierte Messgröße.
+- **PMID / DOI:** Kennungen zum Auffinden wissenschaftlicher Publikationen; keine Qualitätsnachweise.
+
+# Quellenregister
+
+Dieses Register sammelt die unterschiedlichen bibliografischen Links aus dem Manuskript in der Reihenfolge ihres ersten Auftretens. PMID-, DOI- und PMC-Verweise können dieselbe Publikation bezeichnen. Die Anzahl der Links ist daher nicht die Anzahl unabhängiger Studien. Eine bibliografische und inhaltliche Vollprüfung steht aus.
+
+1. [pubmed.ncbi.nlm.nih.gov/18574142/](https://pubmed.ncbi.nlm.nih.gov/18574142/)
+2. [pubmed.ncbi.nlm.nih.gov/32269529/](https://pubmed.ncbi.nlm.nih.gov/32269529/)
+3. [pubmed.ncbi.nlm.nih.gov/36564924/](https://pubmed.ncbi.nlm.nih.gov/36564924/)
+4. [pubmed.ncbi.nlm.nih.gov/15046718/](https://pubmed.ncbi.nlm.nih.gov/15046718/)
+5. [pubmed.ncbi.nlm.nih.gov/26263397/](https://pubmed.ncbi.nlm.nih.gov/26263397/)
+6. [doi.org/10.1038/39807](https://doi.org/10.1038/39807)
+7. [pubmed.ncbi.nlm.nih.gov/15691846/](https://pubmed.ncbi.nlm.nih.gov/15691846/)
+8. [doi.org/10.1155/2016/1512457](https://doi.org/10.1155/2016/1512457)
+9. [pubmed.ncbi.nlm.nih.gov/9619120/](https://pubmed.ncbi.nlm.nih.gov/9619120/)
+10. [doi.org/10.1021/acs.jmedchem.6b00975](https://doi.org/10.1021/acs.jmedchem.6b00975)
+11. [pubmed.ncbi.nlm.nih.gov/8751435/](https://pubmed.ncbi.nlm.nih.gov/8751435/)
+12. [doi.org/10.1038/25267](https://doi.org/10.1038/25267)
+13. [doi.org/10.1038/25270](https://doi.org/10.1038/25270)
+14. [pubmed.ncbi.nlm.nih.gov/17995931/](https://pubmed.ncbi.nlm.nih.gov/17995931/)
+15. [doi.org/10.1111/j.1471-4159.2007.05039.x](https://doi.org/10.1111/j.1471-4159.2007.05039.x)
+16. [pubmed.ncbi.nlm.nih.gov/18329808/](https://pubmed.ncbi.nlm.nih.gov/18329808/)
+17. [pubmed.ncbi.nlm.nih.gov/18840358/](https://pubmed.ncbi.nlm.nih.gov/18840358/)
+18. [pubmed.ncbi.nlm.nih.gov/17121838/](https://pubmed.ncbi.nlm.nih.gov/17121838/)
+19. [pubmed.ncbi.nlm.nih.gov/36733808/](https://pubmed.ncbi.nlm.nih.gov/36733808/)
+20. [pubmed.ncbi.nlm.nih.gov/19897346/](https://pubmed.ncbi.nlm.nih.gov/19897346/)
+21. [pubmed.ncbi.nlm.nih.gov/18552875/](https://pubmed.ncbi.nlm.nih.gov/18552875/)
+22. [doi.org/10.1371/journal.pone.0089566](https://doi.org/10.1371/journal.pone.0089566)
+23. [pubmed.ncbi.nlm.nih.gov/27207550/](https://pubmed.ncbi.nlm.nih.gov/27207550/)
+24. [pmc.ncbi.nlm.nih.gov/articles/PMC9552265/](https://pmc.ncbi.nlm.nih.gov/articles/PMC9552265/)
+25. [pubmed.ncbi.nlm.nih.gov/18054340/](https://pubmed.ncbi.nlm.nih.gov/18054340/)
+26. [pubmed.ncbi.nlm.nih.gov/38254511/](https://pubmed.ncbi.nlm.nih.gov/38254511/)
+27. [doi.org/10.3389/fimmu.2022.882455](https://doi.org/10.3389/fimmu.2022.882455)
+28. [pubmed.ncbi.nlm.nih.gov/16617338/](https://pubmed.ncbi.nlm.nih.gov/16617338/)
+29. [pubmed.ncbi.nlm.nih.gov/35150742/](https://pubmed.ncbi.nlm.nih.gov/35150742/)
+30. [pubmed.ncbi.nlm.nih.gov/11882888/](https://pubmed.ncbi.nlm.nih.gov/11882888/)
+31. [pubmed.ncbi.nlm.nih.gov/11893340/](https://pubmed.ncbi.nlm.nih.gov/11893340/)
+32. [pubmed.ncbi.nlm.nih.gov/17538622/](https://pubmed.ncbi.nlm.nih.gov/17538622/)
+33. [pubmed.ncbi.nlm.nih.gov/16103371/](https://pubmed.ncbi.nlm.nih.gov/16103371/)
+34. [pubmed.ncbi.nlm.nih.gov/15916949/](https://pubmed.ncbi.nlm.nih.gov/15916949/)
+35. [pubmed.ncbi.nlm.nih.gov/18297068/](https://pubmed.ncbi.nlm.nih.gov/18297068/)
+36. [pubmed.ncbi.nlm.nih.gov/24384226/](https://pubmed.ncbi.nlm.nih.gov/24384226/)
+37. [pubmed.ncbi.nlm.nih.gov/23791894/](https://pubmed.ncbi.nlm.nih.gov/23791894/)
+38. [pubmed.ncbi.nlm.nih.gov/18334983/](https://pubmed.ncbi.nlm.nih.gov/18334983/)
+39. [doi.org/10.1038/bjp.2008.85](https://doi.org/10.1038/bjp.2008.85)
+40. [pubmed.ncbi.nlm.nih.gov/33859287/](https://pubmed.ncbi.nlm.nih.gov/33859287/)
+41. [pubmed.ncbi.nlm.nih.gov/36080421/](https://pubmed.ncbi.nlm.nih.gov/36080421/)
+42. [pubmed.ncbi.nlm.nih.gov/21816223/](https://pubmed.ncbi.nlm.nih.gov/21816223/)
+43. [pubmed.ncbi.nlm.nih.gov/25522265/](https://pubmed.ncbi.nlm.nih.gov/25522265/)
+44. [pubmed.ncbi.nlm.nih.gov/29242678/](https://pubmed.ncbi.nlm.nih.gov/29242678/)
+45. [pubmed.ncbi.nlm.nih.gov/19843076/](https://pubmed.ncbi.nlm.nih.gov/19843076/)
+46. [pubmed.ncbi.nlm.nih.gov/23524286/](https://pubmed.ncbi.nlm.nih.gov/23524286/)
+47. [pubmed.ncbi.nlm.nih.gov/26109052/](https://pubmed.ncbi.nlm.nih.gov/26109052/)
+48. [pubmed.ncbi.nlm.nih.gov/22439822/](https://pubmed.ncbi.nlm.nih.gov/22439822/)
+49. [pubmed.ncbi.nlm.nih.gov/22867437/](https://pubmed.ncbi.nlm.nih.gov/22867437/)
+50. [pubmed.ncbi.nlm.nih.gov/31559333/](https://pubmed.ncbi.nlm.nih.gov/31559333/)
+51. [pubmed.ncbi.nlm.nih.gov/42349621/](https://pubmed.ncbi.nlm.nih.gov/42349621/)
+52. [pubmed.ncbi.nlm.nih.gov/7617761/](https://pubmed.ncbi.nlm.nih.gov/7617761/)
+53. [pubmed.ncbi.nlm.nih.gov/10751547/](https://pubmed.ncbi.nlm.nih.gov/10751547/)
+54. [pubmed.ncbi.nlm.nih.gov/30405369/](https://pubmed.ncbi.nlm.nih.gov/30405369/)
+55. [pubmed.ncbi.nlm.nih.gov/37102121/](https://pubmed.ncbi.nlm.nih.gov/37102121/)
+56. [pubmed.ncbi.nlm.nih.gov/28458100/](https://pubmed.ncbi.nlm.nih.gov/28458100/)
+57. [pubmed.ncbi.nlm.nih.gov/24355171/](https://pubmed.ncbi.nlm.nih.gov/24355171/)
+
+# Weiterlesen und unterstützen
 
 **Datengrundlage:** Öffentlicher [Endocannabinoid Foodatlas](https://marcelmolitor.github.io/ecs-food-atlas/) von Marcel Molitor, eingesehen am 26. November 2026. Verwendet wurden die Lebensmittelprofile, die Forschungsmodell-Filter und die bei den Beispielen verlinkten Originalarbeiten. Die Auswahl ist ein Leseführer und keine systematische Literaturübersicht. Erweiterter Manuskriptentwurf, KI-gestützte Redaktion.
 
