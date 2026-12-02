@@ -289,14 +289,14 @@ function featured(groups){
  for(const [i,name] of selected.entries()){
   const group=groups.get(name.toLowerCase());if(!group)continue;
   const items=group[1];
-  const row=items.map(x=>x.row).sort((a,b)=>[7,8,9,4,5].filter(k=>!!b[k]).length-[7,8,9,4,5].filter(k=>!!a[k]).length||collator.compare(a[2],b[2]))[0];
+  const row=items.map(x=>x.row).sort((a,b)=>[7,8,9,4,5].filter(k=>hasField(b,k)).length-[7,8,9,4,5].filter(k=>hasField(a,k)).length||collator.compare(a[2],b[2]))[0];
   const card=node('article','');card.className='botanical-card';
   const head=node('div','');head.className='botanical-head';head.append(node('small','MOLITOR · BOTANIK'),node('small','B-'+String(i+1).padStart(3,'0')));
   const art=node('div','');art.className='botanical-art';
   const photo=listingPhoto(row);
   if(photo){art.append(photoFigure(photo));}else{const img=document.createElement('img');img.src='botanical-illustration.svg';img.alt='Schematische Cannabis-Pflanzenillustration, keine Sortenfotografie';img.loading='lazy';art.append(img,node('small','Allgemeine botanische Illustration'));}
   const title=node('h3',group[0]);const data=node('dl','');data.className='botanical-data';
-  for(const [label,value] of [['THC · Katalog',gehalt(row[8])],['CBD · Katalog',cbdAngabe(row)],['Terpene',row[7]||'Nicht dokumentiert'],['Elternlinien',row.slice(4,6).filter(Boolean).map(parentLabel).join(' × ')||'Nicht dokumentiert'],['Katalogtyp',labels[row[3]]||row[3]||'Nicht dokumentiert'],['Variante',row[1]],['Züchter / Katalog',row[2]+' / '+row[6]]]){data.append(node('dt',label),node('dd',value));}
+  for(const [label,value] of [['THC · Katalog',gehalt(row[8])],['CBD · Katalog',cbdAngabe(row)],['Terpene',hasField(row,7)?row[7]:'Nicht dokumentiert'],['Elternlinien',row.slice(4,6).filter(Boolean).map(parentLabel).join(' × ')||'Nicht dokumentiert'],['Katalogtyp',labels[row[3]]||row[3]||'Nicht dokumentiert'],['Variante',row[1]],['Züchter / Katalog',row[2]+' / '+row[6]]]){data.append(node('dt',label),node('dd',value));}
   const actions=node('div','');actions.className='botanical-actions';actions.append(sortenlink(group[0],'Alle Varianten ansehen'),datenquelle(row));
   const button=node('button','Profil zur Sammlung');button.type='button';button.className='collection-action';button.onclick=()=>{if(collected.has(name))collected.delete(name);else collected.add(name);let ok=true;try{localStorage.setItem(key,JSON.stringify([...collected]))}catch{ok=false}refresh();if(!ok)status.textContent='Sammlung nur für diese Sitzung gespeichert.'};actions.prepend(button);card.append(head,title,art,data,actions);target.append(card);cards.push({name,card,button});
  }
@@ -310,7 +310,7 @@ function coverageSummary(rows) {
     if(fields===3)counts.complete++;
     else if(fields===0)counts.none++;
     else counts.partial++;
-    if(row[4] && row[5])counts.parents++;
+    if(hasField(row,4) && hasField(row,5))counts.parents++;
     if(sourceClass(row)!=='dataset')counts.source++;
   }
   return counts;
