@@ -1,0 +1,65 @@
+{
+  "analysis": "DATA-19 same-dataset sensitivity",
+  "matrix_sha256": "eb9dd32b6f25ae9912e47dcc5e1f5170a98af919a42d48a4bca3a680fc5353d9",
+  "matrix_md5": "3e585dfeb097368db7eaab9889f76f58",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "seed": 20261215,
+  "bootstrap": 3000,
+  "normalization": "CPM",
+  "alpha": 0.1,
+  "adjust": true,
+  "original": {
+    "n": 138,
+    "background_genes": 18971,
+    "correlations": [
+      -0.245988984566215,
+      -0.09168760308472318,
+      0.0287157123885805,
+      -0.296969237333412
+    ],
+    "contrast": 0.47998633120348433,
+    "ci95": [
+      0.18675978006575036,
+      0.7554899807816675
+    ],
+    "valid_bootstrap": 3000
+  },
+  "expanded": {
+    "n": 164,
+    "background_genes": 19025,
+    "correlations": [
+      -0.2605068171299818,
+      -0.06670583438764141,
+      0.018854931824504286,
+      -0.2373443200740236
+    ],
+    "contrast": 0.45000023464086825,
+    "ci95": [
+      0.2019036255787463,
+      0.6879742598731153
+    ],
+    "valid_bootstrap": 3000
+  },
+  "conditions": [
+    [
+      "R848",
+      6
+    ],
+    [
+      "R848",
+      24
+    ],
+    [
+      "sLPS",
+      6
+    ],
+    [
+      "sLPS",
+      24
+    ]
+  ],
+  "original_reproduced": true,
+  "additional_keys": 26,
+  "notes": "One-pass equivalent implementation of repository estimator. Sample-name-derived keys, not verified donors. Same discovery dataset; no independent replication, causal inference or multiplicity-adjusted inference."
+}
