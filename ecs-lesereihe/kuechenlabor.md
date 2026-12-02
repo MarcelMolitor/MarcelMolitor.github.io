@@ -1,6 +1,6 @@
 ---
 title: Küchenlabor ohne Labor
-subtitle: Neun Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
+subtitle: Zehn Lebensmittel und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
 date: November 2026
@@ -8,7 +8,7 @@ date: November 2026
 
 # Das Experiment beginnt mit einer Schublade
 
-Stelle dir neun Lebensmittel nebeneinander vor. Schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin und Olivenöl haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir zehn Lebensmittel nebeneinander vor. Schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili, Kurkuma, Kakao, Rosmarin, Olivenöl und grünen Tee haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
 Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
@@ -127,9 +127,32 @@ Zeichne vier Kästchen: Ölsäure in der Nahrung, Aufnahme in Darmzellen, OEA-Bi
 
 **Auflösung.** Nein. Zusammensetzung, Aufnahme, Stoffwechsel und funktionelle Rezeptorantwort sind getrennte Evidenzschritte. Die ausgewählten präklinischen Studien liefern keine quantitative Aussage über die Sättigungswirkung einer bestimmten Portion Olivenöl beim Menschen. Die Aufgabe erfordert keinen Selbstversuch.
 
-# Die Gegenüberstellung · Neun Lebensmittel, neun verschiedene Fragen
+# Grüner Tee · Bindung ist nicht gleich Aktivierung
 
-Lege deine neun Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Grüner Tee enthält verschiedene Catechine. Korte und Kollegen untersuchten 2010 ausgewählte Catechine in kompetitiven Radioliganden-Bindungsassays mit rekombinanten menschlichen Cannabinoid-Rezeptoren. Für CB1 berichteten sie folgende Hemmkonstanten (Ki): EGCG 33,6 µM, EGC 35,7 µM und ECG 47,3 µM. Catechin und Epicatechin zeigten dagegen vernachlässigbare Affinität. [Originalarbeit, PMID 19897346](https://pubmed.ncbi.nlm.nih.gov/19897346/).
+
+Ein kleinerer Ki-Wert bedeutet unter vergleichbaren Versuchsbedingungen eine höhere Bindungsaffinität. Diese Werte zeigen jedoch nicht, ob die Stoffe CB1 aktivieren oder hemmen. Auch sind sie keine Konzentrationsangaben für eine Tasse Tee oder das menschliche Gehirn.
+
+## Ein Rezeptor ist kein Abbauenzym
+
+Eine andere Untersuchung aus dem Jahr 2008 betrachtete Flavonoide und die Fettsäureamidhydrolase (FAAH). Für Kaempferol berichteten die Autoren eine kompetitive Hemmung mit einem Ki von 5 µM. Kaempferol kommt unter anderem in Tee vor, ist aber nicht EGCG. Der Befund darf deshalb nicht als Nachweis einer FAAH-Hemmung durch EGCG ausgegeben werden. [Originalarbeit, PMID 18552875](https://pubmed.ncbi.nlm.nih.gov/18552875/) · [Übersicht zur Einordnung von Nahrungsbestandteilen, DOI 10.1371/journal.pone.0089566](https://doi.org/10.1371/journal.pone.0089566).
+
+## Deine Auswertung
+
+| Einzelstoff | Ziel | Ki (µM) | Messung |
+|---|---|---:|---|
+| EGCG | CB1 | 33,6 | Radioligandenbindung |
+| EGC | CB1 | 35,7 | Radioligandenbindung |
+| ECG | CB1 | 47,3 | Radioligandenbindung |
+| Kaempferol | FAAH | 5 | Enzymhemmung |
+
+**Deine Notiz.** Warum wäre es falsch, aus diesen vier Werten eine Rangliste der stärksten ECS-Aktivatoren zu erstellen?
+
+**Auflösung.** Die ersten drei Werte betreffen Rezeptorbindung, der vierte ein anderes Zielprotein und eine andere Messmethode. Keiner der Werte belegt eine entsprechende Wirkung nach dem Trinken von grünem Tee. Dafür wären unter anderem Daten zu Aufnahme, Stoffwechsel, Zielgewebe und funktionellen Antworten notwendig. Die Quellen wurden anhand ihrer öffentlich zugänglichen Studieninformationen eingeordnet. Diese Übung ist keine Einnahmeempfehlung oder systematische Literaturübersicht.
+
+# Die Gegenüberstellung · Zehn Lebensmittel, zehn verschiedene Fragen
+
+Lege deine zehn Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
 
 | Lebensmittel | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
@@ -142,6 +165,7 @@ Lege deine neun Karteikarten nebeneinander. Du hast jetzt keine Rangliste der ge
 | Kakao | Anandamid und verwandte Lipide | Stoffnachweis; keine belegte Rezeptorantwort nach Verzehr | Reicht der Stoffnachweis für eine Wirkungsaussage? |
 | Rosmarin | Carnosolsäure | Keap1/Nrf2; keine direkte ECS-Zuordnung aus diesen Quellen | Wurde eine chemische Reaktion oder Genregulation untersucht? |
 | Olivenöl | Ölsäure als möglicher OEA-Vorläufer | PPARα und GPR119 (OEA, präklinisch) | Wurde der Ausgangsstoff oder der gebildete Botenstoff untersucht? |
+| Grüner Tee | Catechine und Kaempferol | CB1-Bindung bzw. FAAH-Hemmung in getrennten Assays | Sind Bindung und Enzymhemmung vergleichbar? |
 
 Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
