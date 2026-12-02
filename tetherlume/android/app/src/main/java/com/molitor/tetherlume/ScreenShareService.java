@@ -53,7 +53,9 @@ public class ScreenShareService extends Service {
 
     private MediaProjection projection;
     private VirtualDisplay display;
-    private ImageReader reader;
+    private volatile ImageReader reader;
+    private Handler captureHandler;
+    private int captureWidth, captureHeight, captureDensity;
     private HandlerThread thread;
     private volatile ServerSocket server;
     private final Object socketLock = new Object();
@@ -91,7 +93,7 @@ public class ScreenShareService extends Service {
             if (projection == null) { stopSelf(); return START_NOT_STICKY; }
             running = true;
             startCapture();
-            startServer(ip);
+            if (running) startServer(ip);
         } catch (Exception e) {
             stopSelf();
         }
@@ -104,24 +106,66 @@ public class ScreenShareService extends Service {
     private void startCapture() {
         thread = new HandlerThread("capture");
         thread.start();
-        Handler handler = new Handler(thread.getLooper());
+        captureHandler = new Handler(thread.getLooper());
         projection.registerCallback(new MediaProjection.Callback() {
-            @Override public void onStop() { stopSelf(); }
-        }, handler);
+            @Override public void onStop() { running = false; stopSelf(); }
+            @Override public void onCapturedContentResize(int width, int height) {
+                if (Build.VERSION.SDK_INT >= 34) resizeCapture(width, height, getResources().getDisplayMetrics().densityDpi);
+            }
+        }, new Handler(getMainLooper()));
         DisplayMetrics m = new DisplayMetrics();
         WindowManager wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
         //noinspection deprecation
         wm.getDefaultDisplay().getRealMetrics(m);
-        float scale = Math.min(1f, Math.min(720f / Math.max(1, Math.min(m.widthPixels, m.heightPixels)),
-                1600f / Math.max(1, Math.max(m.widthPixels, m.heightPixels))));
-        final int w = Math.max(2, Math.round(m.widthPixels * scale) & ~1);
-        final int h = Math.max(2, Math.round(m.heightPixels * scale) & ~1);
-        reader = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, 2);
-        reader.setOnImageAvailableListener(r -> {
+        resizeCapture(m.widthPixels, m.heightPixels, m.densityDpi);
+    }
+
+    @Override public void onConfigurationChanged(android.content.res.Configuration config) {
+        super.onConfigurationChanged(config);
+        if (Build.VERSION.SDK_INT >= 34 || !running || display == null) return;
+        DisplayMetrics m = new DisplayMetrics();
+        WindowManager wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
+        wm.getDefaultDisplay().getRealMetrics(m);
+        resizeCapture(m.widthPixels, m.heightPixels, m.densityDpi);
+    }
+
+    // Reuse the authorized virtual display; Android 14+ prohibits creating a second one.
+    private void resizeCapture(int width, int height, int density) {
+        if (!running || width <= 0 || height <= 0 || density <= 0) return;
+        float scale = Math.min(1f, Math.min(720f / Math.min(width, height), 1600f / Math.max(width, height)));
+        int w = Math.max(2, Math.round(width * scale) & ~1);
+        int h = Math.max(2, Math.round(height * scale) & ~1);
+        if (reader != null && w == captureWidth && h == captureHeight && density == captureDensity) return;
+        ImageReader old = reader;
+        ImageReader next = null;
+        try {
+            next = createReader(w, h);
+            synchronized (frameLock) { reader = next; frame = null; frameLock.notifyAll(); }
+            if (display == null) {
+                display = projection.createVirtualDisplay("Tetherlume", w, h, density,
+                        DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, next.getSurface(), null, captureHandler);
+                if (display == null) throw new IllegalStateException("No virtual display");
+            } else {
+                display.resize(w, h, density);
+                display.setSurface(next.getSurface());
+            }
+            captureWidth = w; captureHeight = h; captureDensity = density;
+        } catch (Exception e) {
+            running = false;
+            if (next != null && next != reader) next.close();
+            stopSelf();
+        } finally {
+            if (old != null && old != reader) { old.setOnImageAvailableListener(null, null); old.close(); }
+        }
+    }
+
+    private ImageReader createReader(final int w, final int h) {
+        ImageReader source = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, 2);
+        source.setOnImageAvailableListener(r -> {
             Image img = null;
             Bitmap bmp = null, out = null;
             try {
-                if (!running) return;
+                if (!running || r != reader) return;
                 img = r.acquireLatestImage();
                 if (img == null) return;
                 long now = SystemClock.uptimeMillis();
@@ -137,7 +181,7 @@ public class ScreenShareService extends Service {
                 ByteArrayOutputStream o = new ByteArrayOutputStream(64 * 1024);
                 if (!out.compress(Bitmap.CompressFormat.JPEG, 65, o)) return;
                 synchronized (frameLock) {
-                    if (running) { frame = o.toByteArray(); frameNo++; frameLock.notifyAll(); }
+                    if (running && r == reader) { frame = o.toByteArray(); frameNo++; frameLock.notifyAll(); }
                 }
             } catch (Exception ignored) {
             } finally {
@@ -145,9 +189,8 @@ public class ScreenShareService extends Service {
                 if (bmp != null) bmp.recycle();
                 if (img != null) img.close();
             }
-        }, handler);
-        display = projection.createVirtualDisplay("Tetherlume", w, h, m.densityDpi,
-                DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, reader.getSurface(), null, handler);
+        }, captureHandler);
+        return source;
     }
 
     private void startServer(String ip) {
