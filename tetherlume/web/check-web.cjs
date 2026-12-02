@@ -32,4 +32,48 @@ test('Unsafe separators replaced',()=>assert.equal(safe('a"/b.txt'),'a__b.txt'))
 for(const n of ['.','..',' '])test('Reject filename '+JSON.stringify(n),()=>assert.throws(()=>safe(n)));
 const time=extract('recordingTime');
 for(const [ms,expected] of [[0,'00:00'],[999,'00:00'],[59000,'00:59'],[60000,'01:00'],[300000,'05:00']])test('Timer '+ms,()=>assert.equal(time(ms),expected));
-console.log(passed+' checks passed. No real USB device or browser tested.');
+async function recoveryChecks() {
+  const start=js.indexOf('async function recoverVideo(');
+  const end=js.indexOf('\nasync function startLive(',start);
+  assert(start>=0 && end>start,'Missing recovery helper');
+  function harness(overrides={}) {
+    const calls={fallback:[],closed:0,disposed:0,recording:0};
+    const buttons={};
+    const ctx={epoch:7,adb:{},stopping:false,mode:'live',canvas:{},
+      client:{close:async()=>{calls.closed++;}},
+      decoder:{dispose:()=>{calls.disposed++;}},
+      ui:{fps:{},screen:{replaceChildren(){}},placeholder:{}},
+      $:id=>buttons[id]??(buttons[id]={}),
+      stopRecording:()=>calls.recording++,syncRecordingButton:()=>{},
+      message:()=>{},startFallback:token=>calls.fallback.push(token),...overrides};
+    const recover=vm.runInNewContext(js.slice(start,end)+'\nrecoverVideo',ctx);
+    return {ctx,calls,recover,buttons};
+  }
+  async function check(name,fn){await fn();passed++;console.log('PASS '+name);}
+  await check('Recovery runs once for concurrent stream failures',async()=>{
+    const h=harness();await Promise.all([h.recover(7,'failure'),h.recover(7,'failure')]);
+    assert.deepEqual(h.calls.fallback,[8]);assert.equal(h.calls.closed,1);
+    assert.equal(h.calls.disposed,1);assert.equal(h.calls.recording,1);
+    assert.equal(h.ctx.epoch,8);assert(h.ctx.adb);
+    assert.equal(h.buttons['btn-restart'].disabled,false);
+  });
+  await check('Stale recovery token ignored',async()=>{
+    const h=harness();await h.recover(6,'stale');assert.equal(h.calls.closed,0);assert.equal(h.calls.fallback.length,0);
+  });
+  await check('Disconnected or stopping session ignored',async()=>{
+    for(const state of [{adb:undefined},{stopping:true},{mode:'fallback'}]){
+      const h=harness(state);await h.recover(7,'ignored');assert.equal(h.calls.fallback.length,0);assert.equal(h.ctx.epoch,7);
+    }
+  });
+  await check('Disconnect during cleanup prevents fallback',async()=>{
+    let release;const h=harness({client:{close:()=>new Promise(resolve=>{release=resolve;})}});
+    const pending=h.recover(7,'failure');h.ctx.epoch++;h.ctx.adb=undefined;release();await pending;
+    assert.equal(h.calls.fallback.length,0);
+  });
+  await check('Cleanup failure still permits fallback',async()=>{
+    const h=harness({client:{close:async()=>{throw Error('close failed');}},decoder:{dispose:()=>{throw Error('dispose failed');}}});
+    await h.recover(7,'failure');assert.deepEqual(h.calls.fallback,[8]);
+  });
+}
+recoveryChecks().then(()=>console.log(passed+' checks passed. No real USB device or browser tested.')).catch(error=>{console.error(error);process.exitCode=1;});
+
