@@ -1,6 +1,6 @@
 ---
 title: Küchenlabor ohne Labor
-subtitle: Fünf Gewürze und die Kunst, einen Rezeptorbefund zu lesen
+subtitle: Sechs Gewürze und die Kunst, einen Rezeptorbefund zu lesen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
 date: November 2026
@@ -8,7 +8,7 @@ date: November 2026
 
 # Das Experiment beginnt mit einer Schublade
 
-Stelle dir fünf Gewürze nebeneinander vor. Schwarzer Pfeffer, Ingwer, Zimt, Senf und Chili haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
+Stelle dir sechs Gewürze nebeneinander vor. Schwarzer Pfeffer, Ingwer, Zimt, Senf, Chili und Kurkuma haben eines gemeinsam: Man merkt oft schon beim ersten Bissen, dass sie da sind. Doch eine Empfindung verrät wenig darüber, welches Molekül welche Zelle erreicht hat. Genau an dieser Stelle beginnt der Endocannabinoid Foodatlas.
 
 Dieses Lesebuch führt durch ausgewählte Lebensmittel und ergänzende Fachliteratur. Jeder zeigt eine andere Schwierigkeit beim Übersetzen von Forschung in Alltagssprache. Du brauchst dazu keine Küchengeräte. Ein Stift genügt. Notiere bei jedem Beispiel vier Dinge: **Lebensmittel, untersuchter Stoff, Messung, offene Frage.** Lass ein Feld leer, wenn die Studie es nicht beantwortet.
 
@@ -64,9 +64,23 @@ Zeichne zwei senkrechte Striche als Zeitpunkte einer hypothetischen Reizung. Zei
 
 Du brauchst für diese Übung weder Chili zu essen noch konzentriertes Capsaicin anzuwenden. Es geht darum, Messungen zu interpretieren. Die drei Quellen wurden anhand öffentlich zugänglicher Publikationsinformationen ausgewählt; sie belegen keinen allgemeinen gesundheitlichen Nutzen von Chili und bilden keine systematische Literaturübersicht.
 
-# Die Gegenüberstellung · Fünf Gewürze, fünf verschiedene Fragen
+# Kurkuma · Was kommt überhaupt am Ziel an?
 
-Lege deine fünf Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
+Kurkuma färbt ein Gericht gelb. Doch die sichtbare Farbe verrät nicht, wie viel Curcumin nach der Verdauung im Blut oder an einem bestimmten Rezeptor ankommt. Bioverfügbarkeit beschreibt bei systemisch wirkenden Arzneistoffen den Anteil einer verabreichten Menge, der unverändert den systemischen Kreislauf erreicht. Sie ist nicht gleich der Konzentration in einem bestimmten Zielgewebe.
+
+Shoba und Kollegen verglichen 1998 die Pharmakokinetik von Curcumin mit und ohne Piperin in Tiermodellen und bei Menschen. Die Kombination veränderte die gemessene systemische Exposition. Daraus folgt weder eine Empfehlung zur Einnahme konzentrierter Präparate noch eine nachgewiesene Aktivierung von CB1 oder CB2. [Originalarbeit, PMID 9619120](https://pubmed.ncbi.nlm.nih.gov/9619120/).
+
+## Wenn das Messsignal täuscht
+
+Nelson und Kollegen erläuterten 2017, warum Curcumin in biochemischen Tests besonders sorgfältige Kontrollen benötigt: chemische Instabilität, Reaktivität und mögliche Interferenzen mit Testverfahren erschweren die Zuordnung eines Signals zu einer bestimmten Zielstruktur. Eine beobachtete Änderung kann einen echten biologischen Effekt darstellen, aber auch durch das Messverfahren beeinflusst sein. [Kritische Übersicht, DOI 10.1021/acs.jmedchem.6b00975](https://doi.org/10.1021/acs.jmedchem.6b00975).
+
+**Deine Notiz.** Zeichne drei Kästchen: Lebensmittel, Blut, Zielgewebe. Welche Messung gehört in welches Kästchen? Ergänze ein viertes Kästchen für die funktionelle Rezeptorantwort.
+
+**Auflösung.** Eine Konzentrationsmessung im Blut ersetzt weder die Bestimmung der Konzentration im Zielgewebe noch einen rezeptorspezifischen Funktionstest. Kurkuma dient in diesem Kapitel als methodisches Vergleichsbeispiel, nicht als nachgewiesener CB1- oder CB2-Agonist. Die Übung erfordert keine Einnahme von Gewürzen oder Präparaten.
+
+# Die Gegenüberstellung · Sechs Gewürze, sechs verschiedene Fragen
+
+Lege deine sechs Karteikarten nebeneinander. Du hast jetzt keine Rangliste der gesündesten Gewürze, sondern eine Sammlung unterschiedlicher Forschungsfragen.
 
 | Gewürz | Beispielstoff | Zielstruktur | Was du beim Lesen prüfen solltest |
 |---|---|---|---|
@@ -75,6 +89,7 @@ Lege deine fünf Karteikarten nebeneinander. Du hast jetzt keine Rangliste der g
 | Zimt | Zimtaldehyd | TRPA1 | Wurde eine Kanalantwort oder eine subjektive Empfindung gemessen? |
 | Senf | Isothiocyanate | TRPA1 | Wurde ein Einzelstoff oder ein Lebensmittel untersucht? |
 | Chili | Capsaicin | TRPV1 | Wie verändert sich die Antwort bei wiederholter Aktivierung? |
+| Kurkuma | Curcumin | Keine direkte ECS-Zuordnung aus diesen Quellen | Sind Exposition und Messsignal ausreichend charakterisiert? |
 
 Die Tabelle fasst die zuvor besprochenen Quellen zusammen. Sie ist keine Bewertung der gesundheitlichen Wirkung der Gewürze. Insbesondere die gemeinsame Nennung von TRPA1 bei Zimt und Senf bedeutet nicht, dass die Stoffe im gleichen Konzentrationsbereich oder auf die gleiche Weise wirken.
 
