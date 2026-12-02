@@ -22,7 +22,7 @@ test('unsupported USB gracefully disables connection and recording',async({page}
 test('diagnostic snapshot without connected hardware',async({page})=>{
   await page.locator('#diag-panel summary').click();
   await page.locator('#diag-refresh').click();
-  await expect(page.locator('#diag-rows dt')).toHaveCount(9);
+  await expect(page.locator('#diag-rows dt')).toHaveCount(10);
   await expect(page.locator('#diag-rows')).toContainText('Nicht verbunden');
 });
 for(const input of ['http://example.org:8080/?k=test','http://192.168.1.2:8080/?k=a&k=b','http://192.168.1.2:8080/?k=a&extra=b','https://192.168.1.2:8080/?k=a']){
@@ -82,7 +82,7 @@ test('English diagnostic rows',async({page})=>{
   await page.goto('https://tetherlume.test/?lang=en');
   await page.locator('#diag-panel summary').click();
   await page.locator('#diag-refresh').click();
-  await expect(page.locator('#diag-rows dt')).toHaveCount(9);
+  await expect(page.locator('#diag-rows dt')).toHaveCount(10);
   await expect(page.locator('#diag-rows')).toContainText('Secure browser context');
   await expect(page.locator('#diag-rows')).toContainText('Disconnected');
 });
@@ -104,4 +104,44 @@ test('Explicit German workspace retains German controls',async({page})=>{
   await page.goto('https://tetherlume.test/?lang=de');
   await expect(page.locator('#connection-state')).toHaveText('Browser nicht unterstützt');
   await expect(page.locator('#btn-record')).toHaveText('● Aufnahme starten');
+});
+
+test('Workspace preferences persist and reset',async({page})=>{
+  const view=page.locator('#view-size'),quality=page.locator('#quality'),shortcut=page.locator('#nav-shortcuts');
+  await view.selectOption('large');
+  await expect(page.locator('#stage')).toHaveAttribute('data-view','large');
+  await quality.selectOption('800,2000000,30');
+  await expect(page.locator('#quality-profile-description')).toContainText('Sparsam');
+  await shortcut.check();
+  await page.reload();
+  await expect(view).toHaveValue('large');
+  await expect(quality).toHaveValue('800,2000000,30');
+  await expect(shortcut).toBeChecked();
+  await page.locator('#settings-reset').click();
+  await expect(view).toHaveValue('standard');
+  await expect(quality).toHaveValue('1920,8000000,60');
+  await expect(shortcut).not.toBeChecked();
+  await expect(page.locator('#settings-status')).toHaveText('Standardeinstellungen wiederhergestellt.');
+  await page.reload();
+  await expect(view).toHaveValue('standard');
+  await expect(quality).toHaveValue('1920,8000000,60');
+  await expect(shortcut).not.toBeChecked();
+});
+test('Disconnected dashboard and direct diagnostics access',async({page})=>{
+  await expect(page.locator('#dash-connection')).toHaveText('Nicht verbunden');
+  await expect(page.locator('#dash-video')).toHaveText('—');
+  await expect(page.locator('#dash-fps')).toHaveText('—');
+  await expect(page.locator('#dash-record')).toHaveText('Inaktiv');
+  await expect(page.locator('#performance-advice')).toContainText('USB-Gerät verbinden');
+  await page.locator('#quick-diagnostics').click();
+  await expect(page.locator('#diag-panel')).toHaveAttribute('open','');
+  await expect(page.locator('#diag-rows dt')).toHaveCount(10);
+});
+test('English settings and performance advice',async({page})=>{
+  await page.goto('https://tetherlume.test/?lang=en');
+  await expect(page.locator('#settings-heading')).toHaveText('Workspace settings');
+  await expect(page.locator('#performance-title')).toHaveText('Performance advisor');
+  await expect(page.locator('#dash-connection')).toHaveText('Disconnected');
+  await page.locator('#quality').selectOption('800,2000000,30');
+  await expect(page.locator('#quality-profile-description')).toContainText('Economy');
 });
