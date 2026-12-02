@@ -28,5 +28,19 @@ if(n){const c=countryYears.rows[key]?.[5];for(let i=0;i<n.length;i++){const j=co
 return {checks,errors};
 }
 const result=validate(...vm.runInContext('[dataset,jahresdaten,sexCounts,nationalities,countryYears]',context));
+// Static HTML regression: captions must be meaningful before JavaScript runs.
+const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8')
+  .replace(/<!--[\s\S]*?-->/g,'')
+  .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'')
+  .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi,'');
+const tables=[...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table\s*>/gi)];
+result.checks++;
+if(!tables.length) result.errors.push('No static HTML tables found');
+for(const [i,table] of tables.entries()){
+  const captions=[...table[1].matchAll(/<caption\b[^>]*>([\s\S]*?)<\/caption\s*>/gi)];
+  result.checks++;
+  if(captions.length!==1||!captions[0][1].replace(/<[^>]*>/g,'').replace(/&nbsp;|&#160;|&#xA0;/gi,' ').trim())
+    result.errors.push('HTML table '+(i+1)+' requires one non-empty caption');
+}
 console.log(JSON.stringify(result,null,2));
 if(result.errors.length) process.exitCode=1;
