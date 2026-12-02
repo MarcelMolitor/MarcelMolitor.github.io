@@ -69,8 +69,20 @@ def compare(inactive_path, active_path, reference_paths=None, external_path=None
         paths["8ZX4"] = external_path
         external = distances_for(external_path, "R", "A1D9E", "301", ((1, 297, 1),))
         six_structure_positions = common & external.keys()
+        lpi_reference = matrices["9GE3"]
+        lpi_positions = lpi_reference.keys() & external.keys()
         result["external_8ZX4_check"] = {
             "common_identical_positions": len(six_structure_positions),
+            "lpi_pair": {
+                "common_identical_positions": len(lpi_positions),
+                "thresholds": threshold_counts("9GE3", "8ZX4", lpi_reference, external, lpi_positions),
+                "different_contact_class_at_4A": [
+                    {"position": key[0], "residue": key[1],
+                     "distances_A": {"9GE3": lpi_reference[key], "8ZX4": external[key]}}
+                    for key in sorted(lpi_positions)
+                    if (lpi_reference[key] <= 4) != (external[key] <= 4)
+                ],
+            },
             "shared_contacts_by_threshold": shared_contacts(
                 {**matrices, "8ZX4": external}, six_structure_positions
             ),
