@@ -257,6 +257,16 @@
       "code": [
         "/ecs-hypothesen/gse249315_mgll_joint.py"
       ]
+    },
+    {
+      "title": "GSE249315 MGLL regional sensitivity",
+      "report": "/ecs-hypothesen/gse249315-mgll-regions-report.md",
+      "results": [
+        "/ecs-hypothesen/gse249315-mgll-regions-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse249315_mgll_regions.py"
+      ]
     }
   ],
   "reproducibility": {
