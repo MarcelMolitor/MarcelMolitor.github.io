@@ -1,0 +1,296 @@
+{
+  "accession": "GSE226705",
+  "primary": "GPR55 median TPM xMG_8week minus iMG",
+  "files": {
+    "tpm.gz": {
+      "sha256": "8ba949925d02c269b112bc1f87ed9fcc4df4ef2424169477b3344b7cdf21afa8",
+      "genes": {
+        "GPR55": {
+          "refseq": "NM_005683",
+          "groups": {
+            "iMG": {
+              "values": {
+                "human_iMG1": 0.0,
+                "human_iMG2": 0.046,
+                "human_iMG3": 0.192,
+                "human_iMG4": 0.0,
+                "human_iMG5": 0.0,
+                "human_iMG6": 0.033
+              },
+              "median": 0.0165,
+              "positive": 3
+            },
+            "oMG": {
+              "values": {
+                "human_oMG1": 0.101,
+                "human_oMG2": 0.0,
+                "human_oMG3": 0.156,
+                "human_oMG4": 0.081,
+                "human_oMG5": 0.148,
+                "human_oMG6": 0.344
+              },
+              "median": 0.1245,
+              "positive": 5
+            },
+            "xMG_P7": {
+              "values": {
+                "human_xMG1_P7": 0.039,
+                "human_xMG2_P7": 0.049,
+                "human_xMG3_P7": 0.0
+              },
+              "median": 0.039,
+              "positive": 2
+            },
+            "xMG_P12": {
+              "values": {
+                "human_xMG1_P12": 0.18,
+                "human_xMG2_P12": 0.0,
+                "human_xMG3_P12": 0.0,
+                "human_xMG4_P12": 0.0
+              },
+              "median": 0.0,
+              "positive": 1
+            },
+            "xMG_3week": {
+              "values": {
+                "human_xMG1_3week": 0.0,
+                "human_xMG2_3week": 0.0,
+                "human_xMG3_3week": 0.0
+              },
+              "median": 0.0,
+              "positive": 0
+            },
+            "xMG_8week": {
+              "values": {
+                "human_xMG1_8week": 0.201,
+                "human_xMG2_8week": 0.033,
+                "human_xMG3_8week": 0.026
+              },
+              "median": 0.033,
+              "positive": 3
+            }
+          },
+          "primary_median_difference": 0.0165,
+          "pairs_positive": 12,
+          "pairs_tied": 1,
+          "pairs_total": 18
+        },
+        "CNR2": {
+          "refseq": "NM_001841",
+          "groups": {
+            "iMG": {
+              "values": {
+                "human_iMG1": 5.833,
+                "human_iMG2": 5.511,
+                "human_iMG3": 9.197,
+                "human_iMG4": 9.096,
+                "human_iMG5": 7.562,
+                "human_iMG6": 9.864
+              },
+              "median": 8.329,
+              "positive": 6
+            },
+            "oMG": {
+              "values": {
+                "human_oMG1": 0.8,
+                "human_oMG2": 13.96,
+                "human_oMG3": 20.194,
+                "human_oMG4": 2.449,
+                "human_oMG5": 2.954,
+                "human_oMG6": 0.297
+              },
+              "median": 2.7015000000000002,
+              "positive": 6
+            },
+            "xMG_P7": {
+              "values": {
+                "human_xMG1_P7": 0.209,
+                "human_xMG2_P7": 0.427,
+                "human_xMG3_P7": 0.024
+              },
+              "median": 0.209,
+              "positive": 3
+            },
+            "xMG_P12": {
+              "values": {
+                "human_xMG1_P12": 0.334,
+                "human_xMG2_P12": 0.387,
+                "human_xMG3_P12": 0.0,
+                "human_xMG4_P12": 0.374
+              },
+              "median": 0.354,
+              "positive": 3
+            },
+            "xMG_3week": {
+              "values": {
+                "human_xMG1_3week": 0.089,
+                "human_xMG2_3week": 0.0,
+                "human_xMG3_3week": 0.123
+              },
+              "median": 0.089,
+              "positive": 2
+            },
+            "xMG_8week": {
+              "values": {
+                "human_xMG1_8week": 0.0,
+                "human_xMG2_8week": 0.0,
+                "human_xMG3_8week": 0.0
+              },
+              "median": 0.0,
+              "positive": 0
+            }
+          },
+          "primary_median_difference": -8.329,
+          "pairs_positive": 0,
+          "pairs_tied": 0,
+          "pairs_total": 18
+        }
+      }
+    },
+    "raw.gz": {
+      "sha256": "af3137c68f6d41857dc73dc25790c874b0228b88f53dd29df33caf4b7d8027a5",
+      "genes": {
+        "GPR55": {
+          "refseq": "NM_005683",
+          "groups": {
+            "iMG": {
+              "values": {
+                "human_iMG1": 0.0,
+                "human_iMG2": 2.0,
+                "human_iMG3": 6.0,
+                "human_iMG4": 0.0,
+                "human_iMG5": 0.0,
+                "human_iMG6": 1.0
+              },
+              "median": 0.5,
+              "positive": 3
+            },
+            "oMG": {
+              "values": {
+                "human_oMG1": 3.0,
+                "human_oMG2": 0.0,
+                "human_oMG3": 5.0,
+                "human_oMG4": 3.0,
+                "human_oMG5": 4.0,
+                "human_oMG6": 10.0
+              },
+              "median": 3.5,
+              "positive": 5
+            },
+            "xMG_P7": {
+              "values": {
+                "human_xMG1_P7": 2.0,
+                "human_xMG2_P7": 2.0,
+                "human_xMG3_P7": 0.0
+              },
+              "median": 2.0,
+              "positive": 2
+            },
+            "xMG_P12": {
+              "values": {
+                "human_xMG1_P12": 14.0,
+                "human_xMG2_P12": 0.0,
+                "human_xMG3_P12": 0.0,
+                "human_xMG4_P12": 0.0
+              },
+              "median": 0.0,
+              "positive": 1
+            },
+            "xMG_3week": {
+              "values": {
+                "human_xMG1_3week": 0.0,
+                "human_xMG2_3week": 0.0,
+                "human_xMG3_3week": 0.0
+              },
+              "median": 0.0,
+              "positive": 0
+            },
+            "xMG_8week": {
+              "values": {
+                "human_xMG1_8week": 5.0,
+                "human_xMG2_8week": 1.0,
+                "human_xMG3_8week": 1.0
+              },
+              "median": 1.0,
+              "positive": 3
+            }
+          },
+          "primary_median_difference": 0.5,
+          "pairs_positive": 11,
+          "pairs_tied": 2,
+          "pairs_total": 18
+        },
+        "CNR2": {
+          "refseq": "NM_001841",
+          "groups": {
+            "iMG": {
+              "values": {
+                "human_iMG1": 93.0,
+                "human_iMG2": 112.0,
+                "human_iMG3": 133.0,
+                "human_iMG4": 160.0,
+                "human_iMG5": 109.0,
+                "human_iMG6": 140.0
+              },
+              "median": 122.5,
+              "positive": 6
+            },
+            "oMG": {
+              "values": {
+                "human_oMG1": 11.0,
+                "human_oMG2": 221.0,
+                "human_oMG3": 300.0,
+                "human_oMG4": 42.0,
+                "human_oMG5": 37.0,
+                "human_oMG6": 4.0
+              },
+              "median": 39.5,
+              "positive": 6
+            },
+            "xMG_P7": {
+              "values": {
+                "human_xMG1_P7": 5.0,
+                "human_xMG2_P7": 8.0,
+                "human_xMG3_P7": 1.0
+              },
+              "median": 5.0,
+              "positive": 3
+            },
+            "xMG_P12": {
+              "values": {
+                "human_xMG1_P12": 12.0,
+                "human_xMG2_P12": 8.0,
+                "human_xMG3_P12": 0.0,
+                "human_xMG4_P12": 14.0
+              },
+              "median": 10.0,
+              "positive": 3
+            },
+            "xMG_3week": {
+              "values": {
+                "human_xMG1_3week": 1.0,
+                "human_xMG2_3week": 0.0,
+                "human_xMG3_3week": 2.0
+              },
+              "median": 1.0,
+              "positive": 2
+            },
+            "xMG_8week": {
+              "values": {
+                "human_xMG1_8week": 0.0,
+                "human_xMG2_8week": 0.0,
+                "human_xMG3_8week": 0.0
+              },
+              "median": 0.0,
+              "positive": 0
+            }
+          },
+          "primary_median_difference": -122.5,
+          "pairs_positive": 0,
+          "pairs_tied": 0,
+          "pairs_total": 18
+        }
+      }
+    }
+  }
+}
