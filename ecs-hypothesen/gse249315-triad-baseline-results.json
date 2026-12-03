@@ -1,0 +1,162 @@
+{
+  "scope": "Post hoc baseline context; no prediction validation or inference; title-derived donor keys.",
+  "input_sha256": {
+    "counts.gz": "d71d6414facb7dd5aeca8283925aaa413861f1548acd1569cf5bb9f3cc272821",
+    "series.gz": "3e8b431ea15974df518291d83328dbe7c97eb6507b21523d5f3a44692932b0ad"
+  },
+  "results": {
+    "0.1": {
+      "n": 38,
+      "triad": 19,
+      "baseline": {
+        "MGLL": {
+          "median_baseline_log2_cpm_triad": 7.909153005686671,
+          "median_baseline_log2_cpm_other": 7.920956557507687,
+          "spearman_score": 0.167304956778641,
+          "leave_one_key_out_rho_range": [
+            0.11000474158368895,
+            0.23186344238975812
+          ]
+        },
+        "ABHD6": {
+          "median_baseline_log2_cpm_triad": 4.294543518044453,
+          "median_baseline_log2_cpm_other": 3.3971954743335666,
+          "spearman_score": 0.35375861691651167,
+          "leave_one_key_out_rho_range": [
+            0.3136557610241821,
+            0.4544807965860597
+          ]
+        },
+        "ABHD12": {
+          "median_baseline_log2_cpm_triad": 4.690422177001812,
+          "median_baseline_log2_cpm_other": 4.869560625025658,
+          "spearman_score": -0.1390742969690338,
+          "leave_one_key_out_rho_range": [
+            -0.18895211000474157,
+            -0.08416311047889995
+          ]
+        },
+        "CXCL10": {
+          "median_baseline_log2_cpm_triad": 3.8323939301028287,
+          "median_baseline_log2_cpm_other": 4.142712840633361,
+          "spearman_score": -0.10799868694605536,
+          "leave_one_key_out_rho_range": [
+            -0.2003319108582266,
+            -0.05523944997629207
+          ]
+        },
+        "NFKBIA": {
+          "median_baseline_log2_cpm_triad": 10.91470166051784,
+          "median_baseline_log2_cpm_other": 10.508554769241487,
+          "spearman_score": 0.10712331764963343,
+          "leave_one_key_out_rho_range": [
+            0.04883831199620673,
+            0.19274537695590327
+          ]
+        }
+      }
+    },
+    "0.5": {
+      "n": 38,
+      "triad": 19,
+      "baseline": {
+        "MGLL": {
+          "median_baseline_log2_cpm_triad": 7.9115849401989795,
+          "median_baseline_log2_cpm_other": 7.923335756995598,
+          "spearman_score": 0.17387022650180545,
+          "leave_one_key_out_rho_range": [
+            0.11782835467045992,
+            0.23944997629208153
+          ]
+        },
+        "ABHD6": {
+          "median_baseline_log2_cpm_triad": 4.323702468139374,
+          "median_baseline_log2_cpm_other": 3.456696841417956,
+          "spearman_score": 0.34960061275850746,
+          "leave_one_key_out_rho_range": [
+            0.31318160265528683,
+            0.4502133712660028
+          ]
+        },
+        "ABHD12": {
+          "median_baseline_log2_cpm_triad": 4.712600784396002,
+          "median_baseline_log2_cpm_other": 4.889166955902352,
+          "spearman_score": -0.1294452347083926,
+          "leave_one_key_out_rho_range": [
+            -0.1785206258890469,
+            -0.07373162636320531
+          ]
+        },
+        "CXCL10": {
+          "median_baseline_log2_cpm_triad": 3.8777010910671534,
+          "median_baseline_log2_cpm_other": 4.178186787863757,
+          "spearman_score": -0.11937848779954041,
+          "leave_one_key_out_rho_range": [
+            -0.2126600284495021,
+            -0.06756756756756756
+          ]
+        },
+        "NFKBIA": {
+          "median_baseline_log2_cpm_triad": 10.915000568109841,
+          "median_baseline_log2_cpm_other": 10.508950850885611,
+          "spearman_score": 0.09749425538899222,
+          "leave_one_key_out_rho_range": [
+            0.038406827880512084,
+            0.18231389284020863
+          ]
+        }
+      }
+    },
+    "1.0": {
+      "n": 38,
+      "triad": 19,
+      "baseline": {
+        "MGLL": {
+          "median_baseline_log2_cpm_triad": 7.914618949189263,
+          "median_baseline_log2_cpm_other": 7.926304249355353,
+          "spearman_score": 0.16642958748221906,
+          "leave_one_key_out_rho_range": [
+            0.11190137505926978,
+            0.23186344238975812
+          ]
+        },
+        "ABHD6": {
+          "median_baseline_log2_cpm_triad": 4.3593388824857335,
+          "median_baseline_log2_cpm_other": 3.5271635471691813,
+          "spearman_score": 0.34763103184155814,
+          "leave_one_key_out_rho_range": [
+            0.3084400189663347,
+            0.4480796586059744
+          ]
+        },
+        "ABHD12": {
+          "median_baseline_log2_cpm_triad": 4.739853013011689,
+          "median_baseline_log2_cpm_other": 4.913306011768112,
+          "spearman_score": -0.13097713097713098,
+          "leave_one_key_out_rho_range": [
+            -0.17970602181128495,
+            -0.07515410146989093
+          ]
+        },
+        "CXCL10": {
+          "median_baseline_log2_cpm_triad": 3.9319249363239934,
+          "median_baseline_log2_cpm_other": 4.221173134761208,
+          "spearman_score": -0.13229018492176386,
+          "leave_one_key_out_rho_range": [
+            -0.22664770033191084,
+            -0.0734945471787577
+          ]
+        },
+        "NFKBIA": {
+          "median_baseline_log2_cpm_triad": 10.915374115532169,
+          "median_baseline_log2_cpm_other": 10.509445800072143,
+          "spearman_score": 0.09968267863004705,
+          "leave_one_key_out_rho_range": [
+            0.04077761972498814,
+            0.18468468468468466
+          ]
+        }
+      }
+    }
+  }
+}
