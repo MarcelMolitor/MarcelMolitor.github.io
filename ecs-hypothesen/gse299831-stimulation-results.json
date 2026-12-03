@@ -1,0 +1,287 @@
+{
+  "accession": "GSE299831",
+  "scope": "Descriptive, no independent donor or causal inference; CPM from supplied count rows.",
+  "sha256": "449e4bb38d539da6065a2d90212b94f33df70e38a65ff4ca40bd34efda1f1b27",
+  "sample_names": [
+    "iTF-iPSCs_rep1",
+    "iTF-iPSCs_rep2",
+    "iTF-iPSCs_rep3",
+    "iTF-iPSCs_LPS_IFNG_rep1",
+    "iTF-iPSCs_LPS_IFNG_rep2",
+    "iTF-iPSCs_LPS_IFNG_rep3",
+    "iTF-Microglia_rep1",
+    "iTF-Microglia_rep2",
+    "iTF-Microglia_rep3",
+    "iTF-Microglia_LPS_IFNG_rep1",
+    "iTF-Microglia_LPS_IFNG_rep2",
+    "iTF-Microglia_LPS_IFNG_rep3"
+  ],
+  "library_sums": [
+    22098673,
+    25887825,
+    22270695,
+    19016065,
+    19343418,
+    27414780,
+    26088448,
+    24733790,
+    27205267,
+    22408559,
+    28055739,
+    21030887
+  ],
+  "genes": {
+    "GPR55": {
+      "groups": {
+        "iTF-iPSCs": {
+          "raw": [
+            9,
+            9,
+            9
+          ],
+          "cpm": [
+            0.4072642732891699,
+            0.34765377160885474,
+            0.40411850640494157
+          ],
+          "median_raw": 9,
+          "median_cpm": 0.40411850640494157
+        },
+        "iTF-iPSCs_LPS_IFNG": {
+          "raw": [
+            3,
+            10,
+            11
+          ],
+          "cpm": [
+            0.15776134547289358,
+            0.5169717161672255,
+            0.4012434168722127
+          ],
+          "median_raw": 10,
+          "median_cpm": 0.4012434168722127
+        },
+        "iTF-Microglia": {
+          "raw": [
+            1,
+            3,
+            5
+          ],
+          "cpm": [
+            0.03833114181418534,
+            0.12129156105877828,
+            0.18378794076896948
+          ],
+          "median_raw": 3,
+          "median_cpm": 0.12129156105877828
+        },
+        "iTF-Microglia_LPS_IFNG": {
+          "raw": [
+            4,
+            9,
+            2
+          ],
+          "cpm": [
+            0.1785032228087491,
+            0.32078998168609996,
+            0.09509822386473761
+          ],
+          "median_raw": 4,
+          "median_cpm": 0.1785032228087491
+        }
+      },
+      "microglia_cpm_pairs_positive": 6,
+      "pairs_tied": 0,
+      "pairs_total": 9
+    },
+    "CNR2": {
+      "groups": {
+        "iTF-iPSCs": {
+          "raw": [
+            0,
+            0,
+            0
+          ],
+          "cpm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_raw": 0,
+          "median_cpm": 0.0
+        },
+        "iTF-iPSCs_LPS_IFNG": {
+          "raw": [
+            0,
+            0,
+            0
+          ],
+          "cpm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_raw": 0,
+          "median_cpm": 0.0
+        },
+        "iTF-Microglia": {
+          "raw": [
+            9,
+            4,
+            5
+          ],
+          "cpm": [
+            0.3449802763276681,
+            0.16172208141170438,
+            0.18378794076896948
+          ],
+          "median_raw": 5,
+          "median_cpm": 0.18378794076896948
+        },
+        "iTF-Microglia_LPS_IFNG": {
+          "raw": [
+            1,
+            9,
+            9
+          ],
+          "cpm": [
+            0.04462580570218728,
+            0.32078998168609996,
+            0.42794200739131927
+          ],
+          "median_raw": 9,
+          "median_cpm": 0.32078998168609996
+        }
+      },
+      "microglia_cpm_pairs_positive": 5,
+      "pairs_tied": 0,
+      "pairs_total": 9
+    },
+    "CXCL10": {
+      "groups": {
+        "iTF-iPSCs": {
+          "raw": [
+            0,
+            0,
+            0
+          ],
+          "cpm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_raw": 0,
+          "median_cpm": 0.0
+        },
+        "iTF-iPSCs_LPS_IFNG": {
+          "raw": [
+            1,
+            0,
+            0
+          ],
+          "cpm": [
+            0.05258711515763119,
+            0.0,
+            0.0
+          ],
+          "median_raw": 0,
+          "median_cpm": 0.0
+        },
+        "iTF-Microglia": {
+          "raw": [
+            86,
+            24,
+            42
+          ],
+          "cpm": [
+            3.2964781960199394,
+            0.9703324884702262,
+            1.5438187024593437
+          ],
+          "median_raw": 42,
+          "median_cpm": 1.5438187024593437
+        },
+        "iTF-Microglia_LPS_IFNG": {
+          "raw": [
+            147998,
+            166037,
+            144479
+          ],
+          "cpm": [
+            6604.529992312313,
+            5918.111798801664,
+            6869.848142876713
+          ],
+          "median_raw": 147998,
+          "median_cpm": 6604.529992312313
+        }
+      },
+      "microglia_cpm_pairs_positive": 9,
+      "pairs_tied": 0,
+      "pairs_total": 9
+    },
+    "NFKBIA": {
+      "groups": {
+        "iTF-iPSCs": {
+          "raw": [
+            586,
+            675,
+            607
+          ],
+          "cpm": [
+            26.517429349717062,
+            26.074032870664105,
+            27.255548154199946
+          ],
+          "median_raw": 607,
+          "median_cpm": 26.517429349717062
+        },
+        "iTF-iPSCs_LPS_IFNG": {
+          "raw": [
+            496,
+            568,
+            756
+          ],
+          "cpm": [
+            26.08320911818507,
+            29.363993478298408,
+            27.576365741399346
+          ],
+          "median_raw": 568,
+          "median_cpm": 27.576365741399346
+        },
+        "iTF-Microglia": {
+          "raw": [
+            1951,
+            1878,
+            2055
+          ],
+          "cpm": [
+            74.78405767947561,
+            75.92851722279522,
+            75.53684365604646
+          ],
+          "median_raw": 1951,
+          "median_cpm": 75.53684365604646
+        },
+        "iTF-Microglia_LPS_IFNG": {
+          "raw": [
+            7743,
+            9457,
+            7724
+          ],
+          "cpm": [
+            345.5376135520361,
+            337.0789840894941,
+            367.26934056561663
+          ],
+          "median_raw": 7743,
+          "median_cpm": 345.5376135520361
+        }
+      },
+      "microglia_cpm_pairs_positive": 9,
+      "pairs_tied": 0,
+      "pairs_total": 9
+    }
+  }
+}
