@@ -1,0 +1,847 @@
+{
+  "title": "ECS signaling pathways – bilingual model catalog",
+  "version": "2026-12-03",
+  "creator": "Marcel Molitor",
+  "scope": "Educational schematic models. Array order reflects visual diagram order, not necessarily causal or temporal order. Arrows and symbols are qualitative, not measured values. Source links support selected mechanisms; no independent study validation.",
+  "models": [
+    {
+      "id": "p0",
+      "title": {
+        "de": "CB1",
+        "en": "CB1"
+      },
+      "category": {
+        "de": "Rezeptoren",
+        "en": "Receptors"
+      },
+      "diagram": {
+        "de": [
+          "AEA / 2-AG",
+          "CB1",
+          "Gi/o",
+          "Adenylylcyclase ↓",
+          "cAMP / PKA ↓"
+        ],
+        "en": [
+          "AEA / 2-AG",
+          "CB1",
+          "Gi/o",
+          "Adenylyl cyclase ↓",
+          "cAMP / PKA ↓"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/2869405/",
+        "https://pubmed.ncbi.nlm.nih.gov/1315042/",
+        "https://pubmed.ncbi.nlm.nih.gov/11279497/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p0",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p0"
+      }
+    },
+    {
+      "id": "p1",
+      "title": {
+        "de": "CB2",
+        "en": "CB2"
+      },
+      "category": {
+        "de": "Rezeptoren",
+        "en": "Receptors"
+      },
+      "diagram": {
+        "de": [
+          "AEA / 2-AG",
+          "CB2",
+          "Gi/o",
+          "cAMP / MAPK",
+          "Immunantwort"
+        ],
+        "en": [
+          "AEA / 2-AG",
+          "CB2",
+          "Gi/o",
+          "cAMP / MAPK",
+          "Immune response"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/7498464/",
+        "https://pubmed.ncbi.nlm.nih.gov/21951063/",
+        "https://pubmed.ncbi.nlm.nih.gov/32259074/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p1",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p1"
+      }
+    },
+    {
+      "id": "p2",
+      "title": {
+        "de": "GPR55",
+        "en": "GPR55"
+      },
+      "category": {
+        "de": "Rezeptoren",
+        "en": "Receptors"
+      },
+      "diagram": {
+        "de": [
+          "LPI",
+          "GPR55",
+          "G12/13 / Gq",
+          "RhoA / PLC",
+          "Ca²⁺ / NFAT"
+        ],
+        "en": [
+          "LPI",
+          "GPR55",
+          "G12/13 / Gq",
+          "RhoA / PLC",
+          "Ca²⁺ / NFAT"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/18757503/",
+        "https://www.rcsb.org/structure/9GE3"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p2",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p2"
+      }
+    },
+    {
+      "id": "p3",
+      "title": {
+        "de": "GPR119",
+        "en": "GPR119"
+      },
+      "category": {
+        "de": "Rezeptoren",
+        "en": "Receptors"
+      },
+      "diagram": {
+        "de": [
+          "OEA",
+          "GPR119",
+          "Gs",
+          "Adenylylcyclase ↑",
+          "cAMP ↑"
+        ],
+        "en": [
+          "OEA",
+          "GPR119",
+          "Gs",
+          "Adenylyl cyclase ↑",
+          "cAMP ↑"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/19208912/",
+        "https://pubmed.ncbi.nlm.nih.gov/26144594/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p3",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p3"
+      }
+    },
+    {
+      "id": "p4",
+      "title": {
+        "de": "TRPV1",
+        "en": "TRPV1"
+      },
+      "category": {
+        "de": "Ionenkanäle",
+        "en": "Ion channels"
+      },
+      "diagram": {
+        "de": [
+          "AEA / Capsaicin",
+          "TRPV1",
+          "Kationenstrom",
+          "Ca²⁺ ↑",
+          "Erregbarkeit"
+        ],
+        "en": [
+          "AEA / capsaicin",
+          "TRPV1",
+          "Cation current",
+          "Ca²⁺ ↑",
+          "Excitability"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/10694225/",
+        "https://pubmed.ncbi.nlm.nih.gov/10440374/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p4",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p4"
+      }
+    },
+    {
+      "id": "p5",
+      "title": {
+        "de": "TRPA1",
+        "en": "TRPA1"
+      },
+      "category": {
+        "de": "Ionenkanäle",
+        "en": "Ion channels"
+      },
+      "diagram": {
+        "de": [
+          "Elektrophile / Liganden",
+          "TRPA1",
+          "Kationenstrom",
+          "Ca²⁺ ↑",
+          "Sensorische Antwort"
+        ],
+        "en": [
+          "Electrophiles / ligands",
+          "TRPA1",
+          "Cation current",
+          "Ca²⁺ ↑",
+          "Sensory response"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/17164327/",
+        "https://pubmed.ncbi.nlm.nih.gov/21175579/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p5",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p5"
+      }
+    },
+    {
+      "id": "p6",
+      "title": {
+        "de": "TRPM8",
+        "en": "TRPM8"
+      },
+      "category": {
+        "de": "Ionenkanäle",
+        "en": "Ion channels"
+      },
+      "diagram": {
+        "de": [
+          "Kälte / Menthol",
+          "TRPM8",
+          "Kationenstrom",
+          "Membranpotential",
+          "Kältesensorik"
+        ],
+        "en": [
+          "Cold / menthol",
+          "TRPM8",
+          "Cation current",
+          "Membrane potential",
+          "Cold sensing"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/11882888/",
+        "https://pubmed.ncbi.nlm.nih.gov/21175579/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p6",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p6"
+      }
+    },
+    {
+      "id": "p7",
+      "title": {
+        "de": "PPARα",
+        "en": "PPARα"
+      },
+      "category": {
+        "de": "Kernrezeptoren",
+        "en": "Nuclear receptors"
+      },
+      "diagram": {
+        "de": [
+          "OEA / PEA",
+          "PPARα",
+          "RXR-Heterodimer",
+          "DNA-Regulation",
+          "Genexpression"
+        ],
+        "en": [
+          "OEA / PEA",
+          "PPARα",
+          "RXR heterodimer",
+          "DNA regulation",
+          "Gene expression"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/12955147/",
+        "https://pubmed.ncbi.nlm.nih.gov/15465922/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p7",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p7"
+      }
+    },
+    {
+      "id": "p8",
+      "title": {
+        "de": "PPARγ",
+        "en": "PPARγ"
+      },
+      "category": {
+        "de": "Kernrezeptoren",
+        "en": "Nuclear receptors"
+      },
+      "diagram": {
+        "de": [
+          "Lipidliganden",
+          "PPARγ",
+          "RXR-Heterodimer",
+          "DNA-Regulation",
+          "Genexpression"
+        ],
+        "en": [
+          "Lipid ligands",
+          "PPARγ",
+          "RXR heterodimer",
+          "DNA regulation",
+          "Gene expression"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/22163051/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8917779/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p8",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p8"
+      }
+    },
+    {
+      "id": "p9",
+      "title": {
+        "de": "2-AG-Synthese",
+        "en": "2-AG synthesis"
+      },
+      "category": {
+        "de": "Lipidstoffwechsel",
+        "en": "Lipid metabolism"
+      },
+      "diagram": {
+        "de": [
+          "Gq-Signal",
+          "PLCβ",
+          "DAG",
+          "DAGLα/β",
+          "2-AG"
+        ],
+        "en": [
+          "Gq signal",
+          "PLCβ",
+          "DAG",
+          "DAGLα/β",
+          "2-AG"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/20159446/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p9",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p9"
+      }
+    },
+    {
+      "id": "p10",
+      "title": {
+        "de": "2-AG-Abbau",
+        "en": "2-AG degradation"
+      },
+      "category": {
+        "de": "Lipidstoffwechsel",
+        "en": "Lipid metabolism"
+      },
+      "diagram": {
+        "de": [
+          "2-AG",
+          "MAGL",
+          "Hydrolyse",
+          "Arachidonsäure + Glycerol",
+          "Produktstoffwechsel"
+        ],
+        "en": [
+          "2-AG",
+          "MAGL",
+          "Hydrolysis",
+          "Arachidonic acid + glycerol",
+          "Product metabolism"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/18096503/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p10",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p10"
+      }
+    },
+    {
+      "id": "p11",
+      "title": {
+        "de": "AEA-Abbau",
+        "en": "AEA degradation"
+      },
+      "category": {
+        "de": "Lipidstoffwechsel",
+        "en": "Lipid metabolism"
+      },
+      "diagram": {
+        "de": [
+          "Anandamid",
+          "FAAH",
+          "Hydrolyse",
+          "Arachidonsäure + Ethanolamin",
+          "Produktstoffwechsel"
+        ],
+        "en": [
+          "Anandamide",
+          "FAAH",
+          "Hydrolysis",
+          "Arachidonic acid + ethanolamine",
+          "Product metabolism"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/11470906/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p11",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p11"
+      }
+    },
+    {
+      "id": "p12",
+      "title": {
+        "de": "AEA-Bildung",
+        "en": "AEA formation"
+      },
+      "category": {
+        "de": "Lipidstoffwechsel",
+        "en": "Lipid metabolism"
+      },
+      "diagram": {
+        "de": [
+          "Membranlipide",
+          "NAPE",
+          "NAPE-PLD",
+          "AEA",
+          "Lokale Signalgebung"
+        ],
+        "en": [
+          "Membrane lipids",
+          "NAPE",
+          "NAPE-PLD",
+          "AEA",
+          "Local signaling"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/16605240/",
+        "https://pubmed.ncbi.nlm.nih.gov/16938887/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p12",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p12"
+      }
+    },
+    {
+      "id": "p13",
+      "title": {
+        "de": "Retrograde Synapse",
+        "en": "Retrograde synaptic signaling"
+      },
+      "category": {
+        "de": "Netzwerke",
+        "en": "Networks"
+      },
+      "diagram": {
+        "de": [
+          "Postsynaptisches Ca²⁺",
+          "2-AG-Bildung",
+          "CB1 präsynaptisch",
+          "Ca²⁺-Einstrom ↓",
+          "Transmitterfreisetzung ↓"
+        ],
+        "en": [
+          "Postsynaptic Ca²⁺",
+          "2-AG formation",
+          "Presynaptic CB1",
+          "Ca²⁺ influx ↓",
+          "Transmitter release ↓"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/11279497/",
+        "https://pubmed.ncbi.nlm.nih.gov/20159446/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p13",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p13"
+      }
+    },
+    {
+      "id": "p14",
+      "title": {
+        "de": "MAPK / ERK",
+        "en": "MAPK / ERK"
+      },
+      "category": {
+        "de": "Netzwerke",
+        "en": "Networks"
+      },
+      "diagram": {
+        "de": [
+          "Rezeptorsignal",
+          "G-Protein / Adapter",
+          "MEK",
+          "ERK",
+          "Zellantwort"
+        ],
+        "en": [
+          "Receptor signal",
+          "G protein / adaptor",
+          "MEK",
+          "ERK",
+          "Cellular response"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/8526880/",
+        "https://pubmed.ncbi.nlm.nih.gov/21951063/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p14",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p14"
+      }
+    },
+    {
+      "id": "p15",
+      "title": {
+        "de": "β-Arrestin",
+        "en": "β-Arrestin"
+      },
+      "category": {
+        "de": "Netzwerke",
+        "en": "Networks"
+      },
+      "diagram": {
+        "de": [
+          "Aktivierter GPCR",
+          "GRK",
+          "β-Arrestin",
+          "Desensibilisierung",
+          "Internalisierung"
+        ],
+        "en": [
+          "Activated GPCR",
+          "GRK",
+          "β-Arrestin",
+          "Desensitization",
+          "Internalization"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/18331587/",
+        "https://pubmed.ncbi.nlm.nih.gov/23449980/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p15",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p15"
+      }
+    },
+    {
+      "id": "p16",
+      "title": {
+        "de": "COX-2",
+        "en": "COX-2"
+      },
+      "category": {
+        "de": "Lipidstoffwechsel",
+        "en": "Lipid metabolism"
+      },
+      "diagram": {
+        "de": [
+          "AEA / 2-AG",
+          "COX-2",
+          "Oxidation",
+          "Prostamid / PG-G",
+          "Lipidnetzwerk"
+        ],
+        "en": [
+          "AEA / 2-AG",
+          "COX-2",
+          "Oxidation",
+          "Prostamide / PG-G",
+          "Lipid network"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/10931854/",
+        "https://pubmed.ncbi.nlm.nih.gov/12244105/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p16",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p16"
+      }
+    },
+    {
+      "id": "p17",
+      "title": {
+        "de": "GPR18",
+        "en": "GPR18"
+      },
+      "category": {
+        "de": "Rezeptoren",
+        "en": "Receptors"
+      },
+      "diagram": {
+        "de": [
+          "Kandidatenliganden",
+          "GPR18",
+          "GPCR-Signale",
+          "Zellantwort",
+          "Offene Pharmakologie"
+        ],
+        "en": [
+          "Candidate ligands",
+          "GPR18",
+          "GPCR signals",
+          "Cellular response",
+          "Unresolved pharmacology"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/16844083/",
+        "https://pubmed.ncbi.nlm.nih.gov/23104136/",
+        "https://pubmed.ncbi.nlm.nih.gov/24762058/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p17",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p17"
+      }
+    },
+    {
+      "id": "p18",
+      "title": {
+        "de": "PI3K / AKT",
+        "en": "PI3K / AKT"
+      },
+      "category": {
+        "de": "Netzwerke",
+        "en": "Networks"
+      },
+      "diagram": {
+        "de": [
+          "Rezeptorsignal",
+          "PI3K",
+          "PIP3",
+          "AKT",
+          "Zellantwort"
+        ],
+        "en": [
+          "Receptor signal",
+          "PI3K",
+          "PIP3",
+          "AKT",
+          "Cellular response"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/10749665/",
+        "https://pubmed.ncbi.nlm.nih.gov/32259074/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p18",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p18"
+      }
+    },
+    {
+      "id": "p19",
+      "title": {
+        "de": "NF-κB",
+        "en": "NF-κB"
+      },
+      "category": {
+        "de": "Netzwerke",
+        "en": "Networks"
+      },
+      "diagram": {
+        "de": [
+          "Entzündungsreiz",
+          "IKK",
+          "IκB-Regulation",
+          "NF-κB",
+          "Transkription"
+        ],
+        "en": [
+          "Inflammatory stimulus",
+          "IKK",
+          "IκB regulation",
+          "NF-κB",
+          "Transcription"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/19910459/",
+        "https://pubmed.ncbi.nlm.nih.gov/35393641/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p19",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p19"
+      }
+    },
+    {
+      "id": "p20",
+      "title": {
+        "de": "JAK / STAT",
+        "en": "JAK / STAT"
+      },
+      "category": {
+        "de": "Netzwerke",
+        "en": "Networks"
+      },
+      "diagram": {
+        "de": [
+          "Zytokin",
+          "Zytokinrezeptor",
+          "JAK",
+          "STAT",
+          "Genexpression"
+        ],
+        "en": [
+          "Cytokine",
+          "Cytokine receptor",
+          "JAK",
+          "STAT",
+          "Gene expression"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/19910459/",
+        "https://pubmed.ncbi.nlm.nih.gov/32259074/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p20",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p20"
+      }
+    },
+    {
+      "id": "p21",
+      "title": {
+        "de": "PLC / IP3",
+        "en": "PLC / IP3"
+      },
+      "category": {
+        "de": "Netzwerke",
+        "en": "Networks"
+      },
+      "diagram": {
+        "de": [
+          "Gq-Signal",
+          "PLCβ",
+          "PIP2-Spaltung",
+          "IP3",
+          "Ca²⁺-Freisetzung"
+        ],
+        "en": [
+          "Gq signal",
+          "PLCβ",
+          "PIP2 cleavage",
+          "IP3",
+          "Ca²⁺ release"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/18263732/",
+        "https://pubmed.ncbi.nlm.nih.gov/18757503/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p21",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p21"
+      }
+    },
+    {
+      "id": "p22",
+      "title": {
+        "de": "PKC",
+        "en": "PKC"
+      },
+      "category": {
+        "de": "Netzwerke",
+        "en": "Networks"
+      },
+      "diagram": {
+        "de": [
+          "PLC-Signal",
+          "DAG",
+          "PKC-Isoformen",
+          "Phosphorylierung",
+          "Zellantwort"
+        ],
+        "en": [
+          "PLC signal",
+          "DAG",
+          "PKC isoforms",
+          "Phosphorylation",
+          "Cellular response"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/9526000/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p22",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p22"
+      }
+    },
+    {
+      "id": "p23",
+      "title": {
+        "de": "CREB",
+        "en": "CREB"
+      },
+      "category": {
+        "de": "Netzwerke",
+        "en": "Networks"
+      },
+      "diagram": {
+        "de": [
+          "cAMP / Ca²⁺",
+          "PKA / weitere Kinasen",
+          "CREB",
+          "DNA-Regulation",
+          "Genexpression"
+        ],
+        "en": [
+          "cAMP / Ca²⁺",
+          "PKA / other kinases",
+          "CREB",
+          "DNA regulation",
+          "Gene expression"
+        ]
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/19429161/",
+        "https://pubmed.ncbi.nlm.nih.gov/15591144/"
+      ],
+      "url": {
+        "de": "https://marcelmolitor.github.io/ecs-signalwege/#p23",
+        "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html#p23"
+      }
+    }
+  ]
+}
