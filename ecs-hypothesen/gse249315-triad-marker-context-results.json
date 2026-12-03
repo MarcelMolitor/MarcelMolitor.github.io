@@ -1,0 +1,57 @@
+{
+  "scope": "Post hoc descriptive marker context; no inference; title-derived donor keys.",
+  "input_sha256": {
+    "counts.gz": "d71d6414facb7dd5aeca8283925aaa413861f1548acd1569cf5bb9f3cc272821",
+    "series.gz": "3e8b431ea15974df518291d83328dbe7c97eb6507b21523d5f3a44692932b0ad"
+  },
+  "results": {
+    "0.1": {
+      "n": 38,
+      "triad": 19,
+      "markers": {
+        "CXCL10": {
+          "median_contrast_triad": -5.955884468913659,
+          "median_contrast_other": -5.452103976846376,
+          "spearman_score": 0.00032826348615822297
+        },
+        "NFKBIA": {
+          "median_contrast_triad": 0.6486815437081397,
+          "median_contrast_other": 0.6404802714731308,
+          "spearman_score": 0.13644818907976802
+        }
+      }
+    },
+    "0.5": {
+      "n": 38,
+      "triad": 19,
+      "markers": {
+        "CXCL10": {
+          "median_contrast_triad": -5.92847191306156,
+          "median_contrast_other": -5.437313119043013,
+          "spearman_score": -0.0007659481343691869
+        },
+        "NFKBIA": {
+          "median_contrast_triad": 0.6486227288568429,
+          "median_contrast_other": 0.6398707696769064,
+          "spearman_score": 0.10821752927016084
+        }
+      }
+    },
+    "1.0": {
+      "n": 38,
+      "triad": 19,
+      "markers": {
+        "CXCL10": {
+          "median_contrast_triad": -5.895169092542388,
+          "median_contrast_other": -5.419045113701218,
+          "spearman_score": 0.00010942116205274099
+        },
+        "NFKBIA": {
+          "median_contrast_triad": 0.6485492255407799,
+          "median_contrast_other": 0.6391122916064684,
+          "spearman_score": 0.11040595251121565
+        }
+      }
+    }
+  }
+}
