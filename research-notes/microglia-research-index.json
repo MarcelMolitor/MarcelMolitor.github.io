@@ -141,6 +141,16 @@
       "code": [
         "/ecs-hypothesen/codetection_reference.py"
       ]
+    },
+    {
+      "title": "Sample-level robustness of GPR55 and CNR2 contrasts",
+      "report": "/ecs-hypothesen/microglia-sample-robustness-report.md",
+      "results": [
+        "/ecs-hypothesen/microglia-sample-robustness-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/microglia_sample_robustness.py"
+      ]
     }
   ],
   "reproducibility": {
