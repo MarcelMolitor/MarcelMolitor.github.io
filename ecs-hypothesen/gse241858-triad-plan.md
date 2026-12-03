@@ -1,0 +1,2 @@
+# GSE241858 independent short-time triad test
+2026-12-03. Before target inspection: use cytokine count file, WT CTRL group only. Primary matched title keys A_2, B_1, B_2 with LPS and IFN at 2h; require verified sample mapping. Predict median LPS–IFN log2(CPM+0.5) positive MGLL, negative ABHD6 and ABHD12; report each and joint counts; compare untreated same keys for context. Sensitivity pseudocount 0.1 and 1.0. No donor inference, p-values or activity claim. R47H excluded from primary. Source https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE241858. Own plan CC BY 4.0.
