@@ -360,6 +360,16 @@
       "code": [
         "/ecs-hypothesen/gse241858_mgll_normalization.py"
       ]
+    },
+    {
+      "title": "GSE241858 TREM2 genotype context",
+      "report": "/ecs-hypothesen/gse241858-trem2-context-report.md",
+      "results": [
+        "/ecs-hypothesen/gse241858-trem2-context-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse241858_trem2_context.py"
+      ]
     }
   ],
   "reproducibility": {
