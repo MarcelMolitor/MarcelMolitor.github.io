@@ -1,0 +1,60 @@
+{
+  "scope": "Post hoc direct matched contrasts; title-derived donor keys, descriptive only.",
+  "input_sha256": {
+    "counts.gz": "d71d6414facb7dd5aeca8283925aaa413861f1548acd1569cf5bb9f3cc272821",
+    "series.gz": "3e8b431ea15974df518291d83328dbe7c97eb6507b21523d5f3a44692932b0ad"
+  },
+  "results": {
+    "0.1": {
+      "matched_regions": 62,
+      "donor_title_keys": 38,
+      "LPS_higher_IFN_lower": 19,
+      "LPS_lower_IFN_higher": 1,
+      "both_higher": 7,
+      "both_lower": 11,
+      "any_zero": 0,
+      "LPS_vs_IFN_median_log2": 0.33884377827439327,
+      "positive": 31,
+      "negative": 7,
+      "ties": 0,
+      "leave_one_key_out_median_range": [
+        0.33223076280887565,
+        0.34545679373991095
+      ]
+    },
+    "0.5": {
+      "matched_regions": 62,
+      "donor_title_keys": 38,
+      "LPS_higher_IFN_lower": 19,
+      "LPS_lower_IFN_higher": 1,
+      "both_higher": 7,
+      "both_lower": 11,
+      "any_zero": 0,
+      "LPS_vs_IFN_median_log2": 0.3383281858718291,
+      "positive": 31,
+      "negative": 7,
+      "ties": 0,
+      "leave_one_key_out_median_range": [
+        0.3317106490777091,
+        0.3449457226659491
+      ]
+    },
+    "1.0": {
+      "matched_regions": 62,
+      "donor_title_keys": 38,
+      "LPS_higher_IFN_lower": 19,
+      "LPS_lower_IFN_higher": 1,
+      "both_higher": 7,
+      "both_lower": 11,
+      "any_zero": 0,
+      "LPS_vs_IFN_median_log2": 0.3376860212629216,
+      "positive": 31,
+      "negative": 7,
+      "ties": 0,
+      "leave_one_key_out_median_range": [
+        0.33106290931019666,
+        0.3443091332156465
+      ]
+    }
+  }
+}
