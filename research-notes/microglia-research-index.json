@@ -327,6 +327,16 @@
       "code": [
         "/ecs-hypothesen/gse249315_abhd6_component.py"
       ]
+    },
+    {
+      "title": "GSE255658 ABHD6 baseline cross-model sensitivity",
+      "report": "/ecs-hypothesen/gse255658-abhd6-baseline-report.md",
+      "results": [
+        "/ecs-hypothesen/gse255658-abhd6-baseline-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse255658_abhd6_baseline.py"
+      ]
     }
   ],
   "reproducibility": {
