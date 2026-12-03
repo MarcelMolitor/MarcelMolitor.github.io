@@ -1,0 +1,873 @@
+{
+  "accession": "GSE255658",
+  "scope": "Prespecified MGLL transfer and exploratory panel, 5 sample labels per treatment, no donor inference, no statistical or causal claim. Independent iPSC differentiation protocol; cross-dataset detection not directly comparable.",
+  "sha256": "c8fcf7644bcee48a56a4e8796e545e24865754b79c63dfea958afce0d8abd756",
+  "openpyxl_version": "3.1.5",
+  "group_sizes": {
+    "IFN": 5,
+    "LPS": 5,
+    "Untreated": 5
+  },
+  "genes": {
+    "MGLL": {
+      "gene_id": "ENSG00000074416.16",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 54.0,
+          "raw": [
+            310.0,
+            300.0,
+            210.0,
+            260.0,
+            440.0
+          ],
+          "cpm": [
+            65.0,
+            54.0,
+            45.0,
+            50.0,
+            82.0
+          ],
+          "positive_pairs": 5,
+          "negative_pairs": 20
+        },
+        "LPS": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 210.0,
+          "raw": [
+            840.0,
+            1100.0,
+            1100.0,
+            1000.0,
+            1300.0
+          ],
+          "cpm": [
+            160.0,
+            180.0,
+            270.0,
+            210.0,
+            240.0
+          ],
+          "positive_pairs": 25,
+          "negative_pairs": 0
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 69.0,
+          "raw": [
+            310.0,
+            320.0,
+            270.0,
+            330.0,
+            490.0
+          ],
+          "cpm": [
+            67.0,
+            64.0,
+            69.0,
+            70.0,
+            90.0
+          ]
+        }
+      },
+      "group_sample_ids": {
+        "IFN": [
+          "HSA-000004444",
+          "HSA-000004450",
+          "HSA-000004456",
+          "HSA-000004462",
+          "HSA-000004468"
+        ],
+        "LPS": [
+          "HSA-000004443",
+          "HSA-000004449",
+          "HSA-000004455",
+          "HSA-000004461",
+          "HSA-000004467"
+        ],
+        "Untreated": [
+          "HSA-000004442",
+          "HSA-000004448",
+          "HSA-000004454",
+          "HSA-000004460",
+          "HSA-000004466"
+        ]
+      }
+    },
+    "DAGLA": {
+      "gene_id": "ENSG00000134780.10",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 8.5,
+          "raw": [
+            43.0,
+            47.0,
+            33.0,
+            41.0,
+            56.0
+          ],
+          "cpm": [
+            8.9,
+            8.5,
+            7.1,
+            8.0,
+            11.0
+          ],
+          "positive_pairs": 7,
+          "negative_pairs": 17
+        },
+        "LPS": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 7.7,
+          "raw": [
+            23.0,
+            48.0,
+            34.0,
+            21.0,
+            43.0
+          ],
+          "cpm": [
+            4.4,
+            8.0,
+            8.2,
+            4.5,
+            7.7
+          ],
+          "positive_pairs": 3,
+          "negative_pairs": 22
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 9.5,
+          "raw": [
+            47.0,
+            45.0,
+            29.0,
+            45.0,
+            58.0
+          ],
+          "cpm": [
+            10.0,
+            9.1,
+            7.4,
+            9.5,
+            11.0
+          ]
+        }
+      },
+      "group_sample_ids": {
+        "IFN": [
+          "HSA-000004444",
+          "HSA-000004450",
+          "HSA-000004456",
+          "HSA-000004462",
+          "HSA-000004468"
+        ],
+        "LPS": [
+          "HSA-000004443",
+          "HSA-000004449",
+          "HSA-000004455",
+          "HSA-000004461",
+          "HSA-000004467"
+        ],
+        "Untreated": [
+          "HSA-000004442",
+          "HSA-000004448",
+          "HSA-000004454",
+          "HSA-000004460",
+          "HSA-000004466"
+        ]
+      }
+    },
+    "DAGLB": {
+      "gene_id": "ENSG00000164535.15",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 9.9,
+          "raw": [
+            48.0,
+            49.0,
+            46.0,
+            65.0,
+            67.0
+          ],
+          "cpm": [
+            9.9,
+            8.8,
+            9.9,
+            13.0,
+            13.0
+          ],
+          "positive_pairs": 18,
+          "negative_pairs": 7
+        },
+        "LPS": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 13.0,
+          "raw": [
+            69.0,
+            52.0,
+            29.0,
+            73.0,
+            78.0
+          ],
+          "cpm": [
+            13.0,
+            8.6,
+            7.1,
+            16.0,
+            14.0
+          ],
+          "positive_pairs": 17,
+          "negative_pairs": 8
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 8.9,
+          "raw": [
+            42.0,
+            36.0,
+            30.0,
+            50.0,
+            60.0
+          ],
+          "cpm": [
+            8.9,
+            7.2,
+            7.7,
+            11.0,
+            11.0
+          ]
+        }
+      },
+      "group_sample_ids": {
+        "IFN": [
+          "HSA-000004444",
+          "HSA-000004450",
+          "HSA-000004456",
+          "HSA-000004462",
+          "HSA-000004468"
+        ],
+        "LPS": [
+          "HSA-000004443",
+          "HSA-000004449",
+          "HSA-000004455",
+          "HSA-000004461",
+          "HSA-000004467"
+        ],
+        "Untreated": [
+          "HSA-000004442",
+          "HSA-000004448",
+          "HSA-000004454",
+          "HSA-000004460",
+          "HSA-000004466"
+        ]
+      }
+    },
+    "ABHD6": {
+      "gene_id": "ENSG00000163686.15",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 20.0,
+          "raw": [
+            100.0,
+            130.0,
+            95.0,
+            100.0,
+            96.0
+          ],
+          "cpm": [
+            21.0,
+            24.0,
+            20.0,
+            20.0,
+            18.0
+          ],
+          "positive_pairs": 9,
+          "negative_pairs": 11
+        },
+        "LPS": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 11.0,
+          "raw": [
+            57.0,
+            73.0,
+            35.0,
+            59.0,
+            59.0
+          ],
+          "cpm": [
+            11.0,
+            12.0,
+            8.4,
+            13.0,
+            11.0
+          ],
+          "positive_pairs": 0,
+          "negative_pairs": 25
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 20.0,
+          "raw": [
+            120.0,
+            98.0,
+            78.0,
+            110.0,
+            100.0
+          ],
+          "cpm": [
+            24.0,
+            20.0,
+            20.0,
+            22.0,
+            19.0
+          ]
+        }
+      },
+      "group_sample_ids": {
+        "IFN": [
+          "HSA-000004444",
+          "HSA-000004450",
+          "HSA-000004456",
+          "HSA-000004462",
+          "HSA-000004468"
+        ],
+        "LPS": [
+          "HSA-000004443",
+          "HSA-000004449",
+          "HSA-000004455",
+          "HSA-000004461",
+          "HSA-000004467"
+        ],
+        "Untreated": [
+          "HSA-000004442",
+          "HSA-000004448",
+          "HSA-000004454",
+          "HSA-000004460",
+          "HSA-000004466"
+        ]
+      }
+    },
+    "ABHD12": {
+      "gene_id": "ENSG00000100997.20",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 81.0,
+          "raw": [
+            360.0,
+            420.0,
+            410.0,
+            480.0,
+            430.0
+          ],
+          "cpm": [
+            74.0,
+            77.0,
+            89.0,
+            93.0,
+            81.0
+          ],
+          "positive_pairs": 24,
+          "negative_pairs": 0
+        },
+        "LPS": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 53.0,
+          "raw": [
+            210.0,
+            320.0,
+            260.0,
+            250.0,
+            310.0
+          ],
+          "cpm": [
+            40.0,
+            53.0,
+            63.0,
+            53.0,
+            56.0
+          ],
+          "positive_pairs": 0,
+          "negative_pairs": 24
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 71.0,
+          "raw": [
+            350.0,
+            350.0,
+            250.0,
+            340.0,
+            340.0
+          ],
+          "cpm": [
+            74.0,
+            71.0,
+            65.0,
+            71.0,
+            63.0
+          ]
+        }
+      },
+      "group_sample_ids": {
+        "IFN": [
+          "HSA-000004444",
+          "HSA-000004450",
+          "HSA-000004456",
+          "HSA-000004462",
+          "HSA-000004468"
+        ],
+        "LPS": [
+          "HSA-000004443",
+          "HSA-000004449",
+          "HSA-000004455",
+          "HSA-000004461",
+          "HSA-000004467"
+        ],
+        "Untreated": [
+          "HSA-000004442",
+          "HSA-000004448",
+          "HSA-000004454",
+          "HSA-000004460",
+          "HSA-000004466"
+        ]
+      }
+    },
+    "NAPEPLD": {
+      "gene_id": "ENSG00000161048.12",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 4.8,
+          "raw": [
+            30.0,
+            27.0,
+            15.0,
+            17.0,
+            29.0
+          ],
+          "cpm": [
+            6.2,
+            4.8,
+            3.2,
+            3.3,
+            5.4
+          ],
+          "positive_pairs": 2,
+          "negative_pairs": 22
+        },
+        "LPS": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 5.1,
+          "raw": [
+            24.0,
+            31.0,
+            19.0,
+            34.0,
+            33.0
+          ],
+          "cpm": [
+            4.6,
+            5.1,
+            4.6,
+            7.3,
+            5.9
+          ],
+          "positive_pairs": 4,
+          "negative_pairs": 21
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 7.4,
+          "raw": [
+            37.0,
+            39.0,
+            26.0,
+            35.0,
+            26.0
+          ],
+          "cpm": [
+            7.8,
+            7.9,
+            6.7,
+            7.4,
+            4.8
+          ]
+        }
+      },
+      "group_sample_ids": {
+        "IFN": [
+          "HSA-000004444",
+          "HSA-000004450",
+          "HSA-000004456",
+          "HSA-000004462",
+          "HSA-000004468"
+        ],
+        "LPS": [
+          "HSA-000004443",
+          "HSA-000004449",
+          "HSA-000004455",
+          "HSA-000004461",
+          "HSA-000004467"
+        ],
+        "Untreated": [
+          "HSA-000004442",
+          "HSA-000004448",
+          "HSA-000004454",
+          "HSA-000004460",
+          "HSA-000004466"
+        ]
+      }
+    },
+    "FAAH": {
+      "gene_id": "ENSG00000117480.16",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 0.19,
+          "raw": [
+            3.0,
+            1.0,
+            3.0,
+            1.0,
+            1.0
+          ],
+          "cpm": [
+            0.62,
+            0.18,
+            0.65,
+            0.19,
+            0.19
+          ],
+          "positive_pairs": 10,
+          "negative_pairs": 14
+        },
+        "LPS": {
+          "positive_raw_count_samples": 4,
+          "median_author_normalized_cpm": 0.49,
+          "raw": [
+            0.0,
+            2.4,
+            2.1,
+            5.0,
+            3.0
+          ],
+          "cpm": [
+            0.0,
+            0.4,
+            0.49,
+            1.1,
+            0.54
+          ],
+          "positive_pairs": 15,
+          "negative_pairs": 9
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 0.21,
+          "raw": [
+            1.0,
+            2.0,
+            5.0,
+            1.0,
+            1.0
+          ],
+          "cpm": [
+            0.21,
+            0.4,
+            1.3,
+            0.21,
+            0.18
+          ]
+        }
+      },
+      "group_sample_ids": {
+        "IFN": [
+          "HSA-000004444",
+          "HSA-000004450",
+          "HSA-000004456",
+          "HSA-000004462",
+          "HSA-000004468"
+        ],
+        "LPS": [
+          "HSA-000004443",
+          "HSA-000004449",
+          "HSA-000004455",
+          "HSA-000004461",
+          "HSA-000004467"
+        ],
+        "Untreated": [
+          "HSA-000004442",
+          "HSA-000004448",
+          "HSA-000004454",
+          "HSA-000004460",
+          "HSA-000004466"
+        ]
+      }
+    },
+    "CNR1": {
+      "gene_id": "ENSG00000118432.13",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 0.42,
+          "raw": [
+            2.0,
+            4.1,
+            1.0,
+            1.0,
+            6.1
+          ],
+          "cpm": [
+            0.42,
+            0.73,
+            0.22,
+            0.19,
+            1.1
+          ],
+          "positive_pairs": 19,
+          "negative_pairs": 6
+        },
+        "LPS": {
+          "positive_raw_count_samples": 2,
+          "median_author_normalized_cpm": 0.0,
+          "raw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            2.0
+          ],
+          "cpm": [
+            0.0,
+            0.0,
+            0.0,
+            0.21,
+            0.36
+          ],
+          "positive_pairs": 5,
+          "negative_pairs": 13
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 3,
+          "median_author_normalized_cpm": 0.21,
+          "raw": [
+            0.0,
+            3.0,
+            0.0,
+            1.0,
+            2.0
+          ],
+          "cpm": [
+            0.0,
+            0.6,
+            0.0,
+            0.21,
+            0.37
+          ]
+        }
+      },
+      "group_sample_ids": {
+        "IFN": [
+          "HSA-000004444",
+          "HSA-000004450",
+          "HSA-000004456",
+          "HSA-000004462",
+          "HSA-000004468"
+        ],
+        "LPS": [
+          "HSA-000004443",
+          "HSA-000004449",
+          "HSA-000004455",
+          "HSA-000004461",
+          "HSA-000004467"
+        ],
+        "Untreated": [
+          "HSA-000004442",
+          "HSA-000004448",
+          "HSA-000004454",
+          "HSA-000004460",
+          "HSA-000004466"
+        ]
+      }
+    },
+    "CXCL10": {
+      "gene_id": "ENSG00000169245.6",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 130.0,
+          "raw": [
+            330.0,
+            320.0,
+            1500.0,
+            690.0,
+            1500.0
+          ],
+          "cpm": [
+            68.0,
+            57.0,
+            320.0,
+            130.0,
+            290.0
+          ],
+          "positive_pairs": 25,
+          "negative_pairs": 0
+        },
+        "LPS": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 330.0,
+          "raw": [
+            1000.0,
+            2000.0,
+            6700.0,
+            520.0,
+            2400.0
+          ],
+          "cpm": [
+            190.0,
+            330.0,
+            1600.0,
+            110.0,
+            430.0
+          ],
+          "positive_pairs": 25,
+          "negative_pairs": 0
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 6.0,
+          "raw": [
+            18.0,
+            30.0,
+            35.0,
+            45.0,
+            29.0
+          ],
+          "cpm": [
+            3.9,
+            6.0,
+            8.9,
+            9.4,
+            5.4
+          ]
+        }
+      },
+      "group_sample_ids": {
+        "IFN": [
+          "HSA-000004444",
+          "HSA-000004450",
+          "HSA-000004456",
+          "HSA-000004462",
+          "HSA-000004468"
+        ],
+        "LPS": [
+          "HSA-000004443",
+          "HSA-000004449",
+          "HSA-000004455",
+          "HSA-000004461",
+          "HSA-000004467"
+        ],
+        "Untreated": [
+          "HSA-000004442",
+          "HSA-000004448",
+          "HSA-000004454",
+          "HSA-000004460",
+          "HSA-000004466"
+        ]
+      }
+    },
+    "NFKBIA": {
+      "gene_id": "ENSG00000100906.12",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 200.0,
+          "raw": [
+            940.0,
+            910.0,
+            940.0,
+            1000.0,
+            1500.0
+          ],
+          "cpm": [
+            190.0,
+            160.0,
+            200.0,
+            200.0,
+            280.0
+          ],
+          "positive_pairs": 13,
+          "negative_pairs": 11
+        },
+        "LPS": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 1300.0,
+          "raw": [
+            7000.0,
+            7700.0,
+            5800.0,
+            6000.0,
+            7300.0
+          ],
+          "cpm": [
+            1300.0,
+            1300.0,
+            1400.0,
+            1300.0,
+            1300.0
+          ],
+          "positive_pairs": 25,
+          "negative_pairs": 0
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 190.0,
+          "raw": [
+            880.0,
+            850.0,
+            700.0,
+            1100.0,
+            1200.0
+          ],
+          "cpm": [
+            190.0,
+            170.0,
+            180.0,
+            220.0,
+            220.0
+          ]
+        }
+      },
+      "group_sample_ids": {
+        "IFN": [
+          "HSA-000004444",
+          "HSA-000004450",
+          "HSA-000004456",
+          "HSA-000004462",
+          "HSA-000004468"
+        ],
+        "LPS": [
+          "HSA-000004443",
+          "HSA-000004449",
+          "HSA-000004455",
+          "HSA-000004461",
+          "HSA-000004467"
+        ],
+        "Untreated": [
+          "HSA-000004442",
+          "HSA-000004448",
+          "HSA-000004454",
+          "HSA-000004460",
+          "HSA-000004466"
+        ]
+      }
+    }
+  }
+}
