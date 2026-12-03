@@ -130,6 +130,19 @@
         "/ecs-hypothesen/gse226705_validation.py"
       ],
       "related_accession": null
+    },
+    {
+      "accession": "GSE299831",
+      "type": "bulk",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299831",
+      "report": "/ecs-hypothesen/gse299831-stimulation-report.md",
+      "results": [
+        "/ecs-hypothesen/gse299831-stimulation-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse299831_stimulation.py"
+      ],
+      "related_accession": null
     }
   ],
   "additional_analyses": [
