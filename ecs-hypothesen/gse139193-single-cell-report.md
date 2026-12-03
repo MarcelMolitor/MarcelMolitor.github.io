@@ -18,3 +18,17 @@ Counts are descriptive totals, not independent replicates. The sample-level medi
 - https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139193/soft/GSE139193_family.soft.gz → family.gz
 
 Run `python3 gse139193_single_cell_screen.py /path/to/files` using NumPy and SciPy (versions recorded). No barcode-level data published.
+
+## Post-result marker sensitivity (2026-12-03)
+The same matrices were screened for at least 0, 1, 2 or 3 detected markers among human P2RY12, TMEM119, AIF1 and CX3CR1, holding the original >=1000 human UMI and >=90% human fraction requirements. These markers are not exclusive to microglia and their detection depends on maturity, RNA depth and dropout; this is not a definitive cell-type annotation. The [original publication](https://pmc.ncbi.nlm.nih.gov/articles/PMC6911218/) assessed P2RY12, TMEM119 and IBA1 protein markers.
+
+| Minimum markers | In vitro eligible / GPR55+ / both+ | Transplanted eligible / GPR55+ / both+ |
+|---|---|---|
+| 0 | 13,534 / 1 / 0 | 19,090 / 25 / 2 |
+| 1 | 12,951 / 1 / 0 | 18,985 / 25 / 2 |
+| 2 | 5,061 / 1 / 0 | 17,933 / 24 / 2 |
+| 3 | 112 / 0 / 0 | 14,219 / 21 / 2 |
+
+Both double-positive barcodes retain at least three markers, but there are no GPR55-positive barcodes with more than one GPR55 UMI. The sum of per-sample descriptive independent-detection expectations (GPR55+ × CNR2+ / eligible) for transplanted barcodes with >=2 markers is 0.254 versus 2 observed. This is **not** an enrichment test or evidence of receptor co-expression: sparse counts, variable cell depth, ambient RNA, doublets and marker-based selection violate a simple independence interpretation. The strongly differing marker-filter retention (5,061/13,534 vs 17,933/19,090 at >=2) prevents treating filtered groups as matched populations. No cell-level statistical tests.
+
+[Marker sensitivity code](gse139193_marker_screen.py) · [Aggregate JSON](gse139193-marker-results.json). Same inputs and dependencies as primary analysis. Run `python3 gse139193_marker_screen.py /path/to/files`. No barcode identities or individual expression records released.
