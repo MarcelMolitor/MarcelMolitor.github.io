@@ -1,0 +1,151 @@
+{
+  "scope": "Post hoc cross-study comparison; batch-matched descriptive ratios, no inferential claims.",
+  "input_sha256": "c8fcf7644bcee48a56a4e8796e545e24865754b79c63dfea958afce0d8abd756",
+  "genes": {
+    "MGLL": {
+      "LPS_vs_IFN": {
+        "median_log2_ratio": 1.7276707021102446,
+        "positive": 5,
+        "negative": 0,
+        "range": [
+          1.2930064855848529,
+          2.571690143628119
+        ]
+      },
+      "LPS_vs_Untreated": {
+        "median_log2_ratio": 1.484627771463917,
+        "positive": 5,
+        "negative": 0,
+        "range": [
+          1.2496138900714722,
+          1.9605437111033077
+        ]
+      },
+      "IFN_vs_Untreated": {
+        "median_log2_ratio": -0.24304293064632784,
+        "positive": 0,
+        "negative": 5,
+        "range": [
+          -0.611146432524811,
+          -0.04339259551338068
+        ]
+      }
+    },
+    "DAGLA": {
+      "LPS_vs_IFN": {
+        "median_log2_ratio": -0.48793804632629156,
+        "positive": 1,
+        "negative": 4,
+        "range": [
+          -0.939879007562429,
+          0.19501598240514267
+        ]
+      },
+      "LPS_vs_Untreated": {
+        "median_log2_ratio": -0.48793804632629156,
+        "positive": 1,
+        "negative": 4,
+        "range": [
+          -1.0995356735509143,
+          0.1391627476716252
+        ]
+      },
+      "IFN_vs_Untreated": {
+        "median_log2_ratio": -0.09310940439148147,
+        "positive": 0,
+        "negative": 4,
+        "range": [
+          -0.23446525363702297,
+          0.0
+        ]
+      }
+    },
+    "DAGLB": {
+      "LPS_vs_IFN": {
+        "median_log2_ratio": 0.10309349296410372,
+        "positive": 3,
+        "negative": 2,
+        "range": [
+          -0.45251220469750675,
+          0.3763758789097388
+        ]
+      },
+      "LPS_vs_Untreated": {
+        "median_log2_ratio": 0.3344190390705593,
+        "positive": 4,
+        "negative": 1,
+        "range": [
+          -0.10962449117449813,
+          0.5222267453731936
+        ]
+      },
+      "IFN_vs_Untreated": {
+        "median_log2_ratio": 0.2313255461064558,
+        "positive": 5,
+        "negative": 0,
+        "range": [
+          0.14585086646345485,
+          0.34288771352300873
+        ]
+      }
+    },
+    "ABHD6": {
+      "LPS_vs_IFN": {
+        "median_log2_ratio": -0.9027027986450852,
+        "positive": 0,
+        "negative": 5,
+        "range": [
+          -1.2037466685390483,
+          -0.6026645024546151
+        ]
+      },
+      "LPS_vs_Untreated": {
+        "median_log2_ratio": -0.7618402628052354,
+        "positive": 0,
+        "negative": 5,
+        "range": [
+          -1.2037466685390483,
+          -0.713695814843359
+        ]
+      },
+      "IFN_vs_Untreated": {
+        "median_log2_ratio": -0.07594885323329863,
+        "positive": 1,
+        "negative": 3,
+        "range": [
+          -0.1884450894131103,
+          0.25715783949712445
+        ]
+      }
+    },
+    "ABHD12": {
+      "LPS_vs_IFN": {
+        "median_log2_ratio": -0.5346574188730906,
+        "positive": 0,
+        "negative": 5,
+        "range": [
+          -0.8793185175775369,
+          -0.49513109049209064
+        ]
+      },
+      "LPS_vs_Untreated": {
+        "median_log2_ratio": -0.4184043503772425,
+        "positive": 0,
+        "negative": 5,
+        "range": [
+          -0.8793185175775369,
+          -0.044738314765284504
+        ]
+      },
+      "IFN_vs_Untreated": {
+        "median_log2_ratio": 0.36004346745891164,
+        "positive": 4,
+        "negative": 0,
+        "range": [
+          0.0,
+          0.4503927757268061
+        ]
+      }
+    }
+  }
+}
