@@ -11,6 +11,7 @@
 | --- | --- |
 | [source-index.csv](source-index.csv) | Bilingual model–source mapping, UTF-8 CSV |
 | [source-index-metadata.json](source-index-metadata.json) | Field definitions, counts, provenance and limitations |
+| [model-catalog.json](model-catalog.json) | Bilingual model titles, ordered diagram labels, source URLs and direct links; 120 nodes per language |
 | [check-source-index.py](check-source-index.py) | Offline consistency validation |
 | [index.html](index.html) / [en.html](en.html) | German and English atlas source pages |
 
@@ -41,7 +42,7 @@ Run from this directory:
 python3 check-source-index.py
 ```
 
-The check compares model IDs, titles, categories, reference links, visible source indexes and metadata with the CSV. It verifies structural consistency, not whether papers substantiate the models.
+The check compares model IDs, titles, categories, reference links, visible source indexes and metadata with the CSV, and diagram labels with the JSON model catalog. It verifies structural consistency, not whether papers substantiate the models.
 
 [Automated validation status](https://github.com/MarcelMolitor/marcelmolitor.github.io/actions/workflows/ecs-source-index-check.yml)
 
