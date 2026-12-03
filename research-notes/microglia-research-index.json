@@ -267,6 +267,16 @@
       "code": [
         "/ecs-hypothesen/gse249315_mgll_regions.py"
       ]
+    },
+    {
+      "title": "GSE249315 regional 2-AG-associated metabolic panel",
+      "report": "/ecs-hypothesen/gse249315-ecs-regional-panel-report.md",
+      "results": [
+        "/ecs-hypothesen/gse249315-ecs-regional-panel-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse249315_ecs_regional_panel.py"
+      ]
     }
   ],
   "reproducibility": {
