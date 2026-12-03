@@ -207,6 +207,16 @@
       "code": [
         "/ecs-hypothesen/gse226705_marker_context.py"
       ]
+    },
+    {
+      "title": "GSE299831 ECS-associated metabolic gene panel",
+      "report": "/ecs-hypothesen/gse299831-ecs-panel-report.md",
+      "results": [
+        "/ecs-hypothesen/gse299831-ecs-panel-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse299831_ecs_panel.py"
+      ]
     }
   ],
   "reproducibility": {
