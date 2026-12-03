@@ -1,0 +1,76 @@
+{
+  "scope": "Post hoc batch-level descriptive transfer; no donor inference or prediction validation.",
+  "input_sha256": "c8fcf7644bcee48a56a4e8796e545e24865754b79c63dfea958afce0d8abd756",
+  "n_batches": 5,
+  "results": {
+    "0.1": {
+      "full": {
+        "rho": 0.20519567041703082,
+        "leave_one_batch_out_range": [
+          -0.632455532033676,
+          0.632455532033676
+        ]
+      },
+      "without_ABHD6": {
+        "rho": 0.20519567041703082,
+        "leave_one_batch_out_range": [
+          -0.632455532033676,
+          0.632455532033676
+        ]
+      },
+      "negative_ABHD6": {
+        "rho": -0.15389675281277312,
+        "leave_one_batch_out_range": [
+          -0.7378647873726218,
+          0.316227766016838
+        ]
+      }
+    },
+    "0.5": {
+      "full": {
+        "rho": 0.20519567041703082,
+        "leave_one_batch_out_range": [
+          -0.632455532033676,
+          0.632455532033676
+        ]
+      },
+      "without_ABHD6": {
+        "rho": 0.20519567041703082,
+        "leave_one_batch_out_range": [
+          -0.632455532033676,
+          0.632455532033676
+        ]
+      },
+      "negative_ABHD6": {
+        "rho": -0.15389675281277312,
+        "leave_one_batch_out_range": [
+          -0.7378647873726218,
+          0.316227766016838
+        ]
+      }
+    },
+    "1.0": {
+      "full": {
+        "rho": 0.20519567041703082,
+        "leave_one_batch_out_range": [
+          -0.632455532033676,
+          0.632455532033676
+        ]
+      },
+      "without_ABHD6": {
+        "rho": 0.20519567041703082,
+        "leave_one_batch_out_range": [
+          -0.632455532033676,
+          0.632455532033676
+        ]
+      },
+      "negative_ABHD6": {
+        "rho": -0.15389675281277312,
+        "leave_one_batch_out_range": [
+          -0.7378647873726218,
+          0.316227766016838
+        ]
+      }
+    }
+  }
+}
