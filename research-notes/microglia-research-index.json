@@ -117,6 +117,19 @@
         "/ecs-hypothesen/gse133433_single_cell_screen.py"
       ],
       "related_accession": "GSE133432"
+    },
+    {
+      "accession": "GSE226705",
+      "type": "bulk",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE226705",
+      "report": "/ecs-hypothesen/gse226705-validation-report.md",
+      "results": [
+        "/ecs-hypothesen/gse226705-validation-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse226705_validation.py"
+      ],
+      "related_accession": null
     }
   ],
   "additional_analyses": [
