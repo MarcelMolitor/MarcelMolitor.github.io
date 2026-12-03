@@ -1,0 +1,86 @@
+{
+  "title": {
+    "de": "ECS Signalwege – Modell-Quellen-Register",
+    "en": "ECS signaling pathways – model-to-source index"
+  },
+  "version": "2026-12-03",
+  "creator": "Marcel Molitor",
+  "orcid": "https://orcid.org/0009-0001-4573-3131",
+  "file": "source-index.csv",
+  "format": {
+    "media_type": "text/csv",
+    "encoding": "UTF-8",
+    "delimiter": ",",
+    "header": true
+  },
+  "counts": {
+    "models": 24,
+    "model_source_associations": 47,
+    "unique_source_identifiers": 39,
+    "source_types": {
+      "PMID": 37,
+      "PMC": 1,
+      "PDB": 1
+    }
+  },
+  "row_definition": "One unique model/source association; identifiers may refer to the same underlying publication.",
+  "fields": [
+    {
+      "name": "model_id",
+      "type": "string",
+      "description": "Stable atlas model anchor"
+    },
+    {
+      "name": "model_de",
+      "type": "string",
+      "description": "German model title"
+    },
+    {
+      "name": "model_en",
+      "type": "string",
+      "description": "English model title"
+    },
+    {
+      "name": "category_de",
+      "type": "string",
+      "description": "German category"
+    },
+    {
+      "name": "category_en",
+      "type": "string",
+      "description": "English category"
+    },
+    {
+      "name": "source_type",
+      "type": "string",
+      "description": "PMID, PMC or PDB"
+    },
+    {
+      "name": "source_id",
+      "type": "string",
+      "description": "Source identifier"
+    },
+    {
+      "name": "source_url",
+      "type": "string",
+      "description": "Source destination"
+    },
+    {
+      "name": "model_url_de",
+      "type": "string",
+      "description": "German model deep link"
+    },
+    {
+      "name": "model_url_en",
+      "type": "string",
+      "description": "English model deep link"
+    }
+  ],
+  "provenance": {
+    "de": "https://marcelmolitor.github.io/ecs-signalwege/",
+    "en": "https://marcelmolitor.github.io/ecs-signalwege/en.html",
+    "method": "Extracted and deduplicated source links by model; German and English identifier sets matched for every model."
+  },
+  "limitations": "Educational atlas reference mapping. Not a systematic review, independent study validation, or proof that sources substantiate every pathway step. No clinical claims.",
+  "related_exploratory_dataset": "https://doi.org/10.5281/zenodo.24772145"
+}
