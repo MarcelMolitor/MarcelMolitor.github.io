@@ -1,0 +1,6 @@
+# GSE226705 independent validation plan
+2026-12-03 · MOLITOR Research · prospective specification for this dataset before target values inspected.
+
+Source: [GSE226705](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE226705), [PMID 37582369](https://pubmed.ncbi.nlm.nih.gov/37582369/). Independent study of human microglia maturation. Primary comparison: iMG (six samples) versus xMG at eight weeks (three samples), closest available time to prior 60-day contrast. Verify sample mapping and unique target rows before analysis. Primary endpoint: difference in median author-reported TPM for GPR55, predicted higher in xMG. CNR2 direction secondary, no universal opposite direction assumed. Report all sample values, detection counts, cross-condition pair directions and median contrasts; raw count matrix as sensitivity if available. Other groups (oMG, xMG 7/12 days and 3 weeks) exploratory, report all without cherry-picking. No pooling of studies, no p-values, no causal or protein claims. A nonpositive primary contrast counts against generalizability; positive is descriptive support only, not proof. If sample or target mapping cannot be resolved, report blocked. No target values inspected at registration.
+
+Own plan CC BY 4.0; source material retains original terms.
