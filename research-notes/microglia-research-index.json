@@ -247,6 +247,16 @@
       "code": [
         "/ecs-hypothesen/gse255658_mgll_batch.py"
       ]
+    },
+    {
+      "title": "GSE249315 joint matched MGLL stimulus contrast",
+      "report": "/ecs-hypothesen/gse249315-mgll-joint-report.md",
+      "results": [
+        "/ecs-hypothesen/gse249315-mgll-joint-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse249315_mgll_joint.py"
+      ]
     }
   ],
   "reproducibility": {
