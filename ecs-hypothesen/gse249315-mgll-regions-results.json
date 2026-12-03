@@ -1,0 +1,53 @@
+{
+  "accession": "GSE249315",
+  "scope": "Post hoc region stratification, common matched sets; region labels and donor keys title-derived; no inference.",
+  "input_sha256": {
+    "counts.gz": "d71d6414facb7dd5aeca8283925aaa413861f1548acd1569cf5bb9f3cc272821",
+    "series.gz": "3e8b431ea15974df518291d83328dbe7c97eb6507b21523d5f3a44692932b0ad"
+  },
+  "regions": {
+    "CC": {
+      "n": 7,
+      "median_LPS_vs_control": -0.006911220304158583,
+      "median_IFN_vs_control": -0.12900342846110746,
+      "median_LPS_vs_IFN": 0.023623745143130037,
+      "LPS_vs_IFN_positive": 5,
+      "joint_opposite": 2
+    },
+    "GFM": {
+      "n": 18,
+      "median_LPS_vs_control": 0.2885913734267209,
+      "median_IFN_vs_control": -0.15519077628369837,
+      "median_LPS_vs_IFN": 0.23943713860559468,
+      "LPS_vs_IFN_positive": 11,
+      "joint_opposite": 7
+    },
+    "GFS": {
+      "n": 1
+    },
+    "GTS": {
+      "n": 8,
+      "median_LPS_vs_control": 0.4065794794716324,
+      "median_IFN_vs_control": -0.011343472455745296,
+      "median_LPS_vs_IFN": 0.28796293849665355,
+      "LPS_vs_IFN_positive": 8,
+      "joint_opposite": 3
+    },
+    "SVZ": {
+      "n": 19,
+      "median_LPS_vs_control": 0.34523893835233643,
+      "median_IFN_vs_control": -0.28501591970099227,
+      "median_LPS_vs_IFN": 0.5726770264110943,
+      "LPS_vs_IFN_positive": 16,
+      "joint_opposite": 10
+    },
+    "THA": {
+      "n": 9,
+      "median_LPS_vs_control": 0.15740636916669715,
+      "median_IFN_vs_control": -0.26034878543552864,
+      "median_LPS_vs_IFN": 0.3652158000879897,
+      "LPS_vs_IFN_positive": 7,
+      "joint_opposite": 4
+    }
+  }
+}
