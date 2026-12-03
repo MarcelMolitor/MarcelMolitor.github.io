@@ -1,0 +1,51 @@
+{
+  "scope": "Post hoc matched batch sensitivity, not donor replicates or independent validation.",
+  "input_sha256": "c8fcf7644bcee48a56a4e8796e545e24865754b79c63dfea958afce0d8abd756",
+  "batches": {
+    "59 days in vitro": {
+      "IFN": 65.0,
+      "LPS": 160.0,
+      "Untreated": 67.0
+    },
+    "63 days in vitro": {
+      "IFN": 54.0,
+      "LPS": 180.0,
+      "Untreated": 64.0
+    },
+    "70 days in vitro": {
+      "IFN": 45.0,
+      "LPS": 270.0,
+      "Untreated": 69.0
+    },
+    "73 days in vitro": {
+      "IFN": 50.0,
+      "LPS": 210.0,
+      "Untreated": 70.0
+    },
+    "77 days in vitro": {
+      "IFN": 82.0,
+      "LPS": 240.0,
+      "Untreated": 90.0
+    }
+  },
+  "results": {
+    "LPS": {
+      "median_log2_ratio": 1.4918530963296748,
+      "positive": 5,
+      "negative": 0,
+      "range": [
+        1.25583890442959,
+        1.968291140272662
+      ]
+    },
+    "IFN": {
+      "median_log2_ratio": -0.24511249783653147,
+      "positive": 0,
+      "negative": 5,
+      "range": [
+        -0.6166713604484944,
+        -0.043721377429317886
+      ]
+    }
+  }
+}
