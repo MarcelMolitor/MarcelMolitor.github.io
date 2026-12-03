@@ -217,6 +217,16 @@
       "code": [
         "/ecs-hypothesen/gse299831_ecs_panel.py"
       ]
+    },
+    {
+      "title": "GSE255658 MGLL stimulus-specific transfer screen",
+      "report": "/ecs-hypothesen/gse255658-mgll-report.md",
+      "results": [
+        "/ecs-hypothesen/gse255658-mgll-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse255658_mgll_transfer.py"
+      ]
     }
   ],
   "reproducibility": {
