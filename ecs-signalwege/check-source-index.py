@@ -18,6 +18,8 @@ class Atlas(HTMLParser):
         self.models = {}
         self.current = None
         self.in_title = False
+        self.chain_tag = None
+        self.node_tag = None
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
@@ -26,11 +28,16 @@ class Atlas(HTMLParser):
             self.current = a["id"]
             if self.current in self.models:
                 raise ValueError(f"Duplicate model: {self.current}")
-            self.models[self.current] = {"category": a.get("data-cat", ""), "title": "", "sources": set()}
+            self.models[self.current] = {"category": a.get("data-cat", ""), "title": "", "sources": set(), "nodes": []}
         if self.current is None:
             return
         if tag == "h2":
             self.in_title = True
+        if tag in ("div", "ol") and "chain" in a.get("class", "").split():
+            self.chain_tag = tag
+        if self.chain_tag and (tag == "li" or (tag == "span" and "node" in a.get("class", "").split())):
+            self.node_tag = tag
+            self.models[self.current]["nodes"].append("")
         if tag == "a":
             url = a.get("href", "")
             if SOURCE.fullmatch(url):
@@ -39,8 +46,14 @@ class Atlas(HTMLParser):
     def handle_data(self, data):
         if self.current is not None and self.in_title:
             self.models[self.current]["title"] += data
+        if self.current is not None and self.node_tag:
+            self.models[self.current]["nodes"][-1] += data
 
     def handle_endtag(self, tag):
+        if tag == self.node_tag:
+            self.node_tag = None
+        if tag == self.chain_tag:
+            self.chain_tag = None
         if tag == "h2":
             self.in_title = False
         if tag == "article":
@@ -143,6 +156,23 @@ def main():
               "unique_source_identifiers": len(identifiers), "source_types": dict(Counter(k for k, _ in identifiers))}
     require(meta["counts"] == counts, "Metadata counts differ")
     require([x["name"] for x in meta["fields"]] == FIELDS, "Metadata fields differ")
+    catalog = json.loads((ROOT / "model-catalog.json").read_text(encoding="utf-8"))
+    models = catalog["models"]
+    catalog_by_id = {m["id"]: m for m in models}
+    require(len(models) == len(catalog_by_id) and catalog_by_id.keys() == de.keys(),
+            "Model catalog IDs differ")
+    for model, d in de.items():
+        e = en[model]
+        m = catalog_by_id[model]
+        require(m["title"] == {"de": d["title"].strip(), "en": e["title"].strip()}, f"Catalog title differs: {model}")
+        require(m["category"] == {"de": d["category"], "en": e["category"]}, f"Catalog category differs: {model}")
+        require(m["diagram"] == {"de": d["nodes"], "en": e["nodes"]}, f"Catalog diagram differs: {model}")
+        require(len(m["source_urls"]) == len(set(m["source_urls"])) and set(m["source_urls"]) == d["sources"],
+                f"Catalog sources differ: {model}")
+        require(m["url"] == {"de": f"https://marcelmolitor.github.io/ecs-signalwege/#{model}",
+                              "en": f"https://marcelmolitor.github.io/ecs-signalwege/en.html#{model}"},
+                f"Catalog URL differs: {model}")
+    print(f"PASS: model catalog, {sum(len(x['nodes']) for x in de.values())} diagram nodes per language.")
     print(f"PASS: {len(de)} bilingual models, {len(actual)} associations, {len(identifiers)} source identifiers; both visible source registers match.")
     print("Structural consistency only; no scientific evidence validation.")
 
