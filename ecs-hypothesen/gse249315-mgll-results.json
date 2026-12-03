@@ -1,0 +1,118 @@
+{
+  "accession": "GSE249315",
+  "scope": "Title-derived matched regions; conservative prior QC exclusions, no reconciled donor identities, descriptive only.",
+  "input_sha256": {
+    "counts.gz": "d71d6414facb7dd5aeca8283925aaa413861f1548acd1569cf5bb9f3cc272821",
+    "series.gz": "3e8b431ea15974df518291d83328dbe7c97eb6507b21523d5f3a44692932b0ad"
+  },
+  "results": {
+    "LPS": {
+      "False": {
+        "0.1": {
+          "matched_regions": 106,
+          "donor_title_keys": 52,
+          "median_log2_change": 0.1488308577938297,
+          "positive": 36,
+          "negative": 16,
+          "ties": 0
+        },
+        "0.5": {
+          "matched_regions": 106,
+          "donor_title_keys": 52,
+          "median_log2_change": 0.14860063479446517,
+          "positive": 36,
+          "negative": 16,
+          "ties": 0
+        },
+        "1.0": {
+          "matched_regions": 106,
+          "donor_title_keys": 52,
+          "median_log2_change": 0.14831396537027886,
+          "positive": 36,
+          "negative": 16,
+          "ties": 0
+        }
+      },
+      "True": {
+        "0.1": {
+          "matched_regions": 62,
+          "donor_title_keys": 38,
+          "median_log2_change": 0.20014184204211283,
+          "positive": 26,
+          "negative": 12,
+          "ties": 0
+        },
+        "0.5": {
+          "matched_regions": 62,
+          "donor_title_keys": 38,
+          "median_log2_change": 0.19973021380095002,
+          "positive": 26,
+          "negative": 12,
+          "ties": 0
+        },
+        "1.0": {
+          "matched_regions": 62,
+          "donor_title_keys": 38,
+          "median_log2_change": 0.19921871183305395,
+          "positive": 26,
+          "negative": 12,
+          "ties": 0
+        }
+      }
+    },
+    "IFNy": {
+      "False": {
+        "0.1": {
+          "matched_regions": 68,
+          "donor_title_keys": 38,
+          "median_log2_change": -0.14926158025718106,
+          "positive": 10,
+          "negative": 28,
+          "ties": 0
+        },
+        "0.5": {
+          "matched_regions": 68,
+          "donor_title_keys": 38,
+          "median_log2_change": -0.14867959615792703,
+          "positive": 10,
+          "negative": 28,
+          "ties": 0
+        },
+        "1.0": {
+          "matched_regions": 68,
+          "donor_title_keys": 38,
+          "median_log2_change": -0.14795901185459215,
+          "positive": 10,
+          "negative": 28,
+          "ties": 0
+        }
+      },
+      "True": {
+        "0.1": {
+          "matched_regions": 62,
+          "donor_title_keys": 38,
+          "median_log2_change": -0.18204367362718488,
+          "positive": 8,
+          "negative": 30,
+          "ties": 0
+        },
+        "0.5": {
+          "matched_regions": 62,
+          "donor_title_keys": 38,
+          "median_log2_change": -0.18160653093244372,
+          "positive": 8,
+          "negative": 30,
+          "ties": 0
+        },
+        "1.0": {
+          "matched_regions": 62,
+          "donor_title_keys": 38,
+          "median_log2_change": -0.1810632306962372,
+          "positive": 8,
+          "negative": 30,
+          "ties": 0
+        }
+      }
+    }
+  }
+}
