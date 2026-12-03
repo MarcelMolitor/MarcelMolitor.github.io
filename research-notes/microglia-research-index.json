@@ -151,6 +151,16 @@
       "code": [
         "/ecs-hypothesen/microglia_sample_robustness.py"
       ]
+    },
+    {
+      "title": "Equal-UMI-depth sensitivity of GSE139193",
+      "report": "/ecs-hypothesen/gse139193-depth-standardization-report.md",
+      "results": [
+        "/ecs-hypothesen/gse139193-depth-standardization-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse139193_depth_standardization.py"
+      ]
     }
   ],
   "reproducibility": {
