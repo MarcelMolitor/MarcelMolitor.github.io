@@ -1,0 +1,30 @@
+{
+  "scope": "Post hoc component exclusion sensitivity; no inference.",
+  "input_sha256": {
+    "counts.gz": "d71d6414facb7dd5aeca8283925aaa413861f1548acd1569cf5bb9f3cc272821",
+    "series.gz": "3e8b431ea15974df518291d83328dbe7c97eb6507b21523d5f3a44692932b0ad"
+  },
+  "results": {
+    "0.1": {
+      "full": 0.35375861691651167,
+      "without_ABHD6": 0.06816938395885765,
+      "MGLL": 0.12550607287449392,
+      "negative_ABHD6": 0.44435933909618114,
+      "negative_ABHD12": -0.022431338220811906
+    },
+    "0.5": {
+      "full": 0.34960061275850746,
+      "without_ABHD6": 0.07079549184812342,
+      "MGLL": 0.12550607287449392,
+      "negative_ABHD6": 0.45836524783893207,
+      "negative_ABHD12": -0.021337126600284494
+    },
+    "1.0": {
+      "full": 0.34763103184155814,
+      "without_ABHD6": 0.07561002297844403,
+      "MGLL": 0.13207134259765838,
+      "negative_ABHD6": 0.4706204179888391,
+      "negative_ABHD12": -0.021337126600284494
+    }
+  }
+}
