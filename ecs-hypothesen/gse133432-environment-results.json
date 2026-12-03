@@ -1,0 +1,404 @@
+{
+  "accession": "GSE133432",
+  "scope": "Descriptive bulk RNA screen. One named line in primary control comparison. Different cell preparation and host selection; no causal inference or donor assumption.",
+  "files_sha256": {
+    "counts.gz": "7ec1c99b28c3494bbec9ef88484e22e32c65e5e2bee0d378c8eba1bf5f8f55ff",
+    "family.gz": "c3c95f596b94636191c0f1c89303dcb4e3b5a8100c964b7107d34736351ac36b"
+  },
+  "matrix_rows": 35338,
+  "group_sizes": {
+    "MBJ_iMGL_SAL": 3,
+    "MBJ_iMGL_LPS": 3,
+    "MBJ_xMG_GFP": 3,
+    "MBJ_xMG_GFP_LPS": 5,
+    "MBJ_xMG_CDI": 6,
+    "MBJ_xMG_10C": 4,
+    "MBJ_iMGL_GFP": 6,
+    "MBJ_ExVivo": 2
+  },
+  "group_metadata": {
+    "MBJ_iMGL_SAL": {
+      "cell type": [
+        "iMGL"
+      ],
+      "cell line": [
+        "AICS-0036 (Coriell)"
+      ],
+      "treatment": [
+        "DPBS"
+      ]
+    },
+    "MBJ_iMGL_LPS": {
+      "cell type": [
+        "iMGL"
+      ],
+      "cell line": [
+        "AICS-0036 (Coriell)"
+      ],
+      "treatment": [
+        "24hrs, 100ng/mL LPS"
+      ]
+    },
+    "MBJ_xMG_GFP": {
+      "cell type": [
+        "xMG"
+      ],
+      "cell line": [
+        "AICS-0036 (Coriell)"
+      ],
+      "treatment": [
+        "Intraperitoneal DPBS"
+      ]
+    },
+    "MBJ_xMG_GFP_LPS": {
+      "cell type": [
+        "xMG"
+      ],
+      "cell line": [
+        "AICS-0036 (Coriell)"
+      ],
+      "treatment": [
+        "Intraperitoneal 2mg/kg LPS (3X)"
+      ]
+    },
+    "MBJ_xMG_CDI": {
+      "cell type": [
+        "xMG"
+      ],
+      "cell line": [
+        "iCell Hematopoietic Progenitor Cells (CDI)"
+      ],
+      "treatment": [
+        "NA"
+      ]
+    },
+    "MBJ_xMG_10C": {
+      "cell type": [
+        "xMG"
+      ],
+      "cell line": [
+        "BIONi010-C (EBiSC)"
+      ],
+      "treatment": [
+        "NA"
+      ]
+    },
+    "MBJ_iMGL_GFP": {
+      "cell type": [
+        "InVitro"
+      ],
+      "cell line": [
+        "AICS-0036 (Coriell)"
+      ],
+      "treatment": [
+        "NA"
+      ]
+    },
+    "MBJ_ExVivo": {
+      "cell type": [
+        "ExVivo"
+      ],
+      "cell line": [
+        "NA"
+      ],
+      "treatment": [
+        "NA"
+      ]
+    }
+  },
+  "genes": {
+    "CNR2": {
+      "ensembl": "ENSG00000188822",
+      "groups": {
+        "MBJ_iMGL_SAL": {
+          "positive_count_samples": 3,
+          "median_cpm": 3.4697175242873812
+        },
+        "MBJ_iMGL_LPS": {
+          "positive_count_samples": 3,
+          "median_cpm": 0.10327466318460485
+        },
+        "MBJ_xMG_GFP": {
+          "positive_count_samples": 3,
+          "median_cpm": 0.7055422406074526
+        },
+        "MBJ_xMG_GFP_LPS": {
+          "positive_count_samples": 5,
+          "median_cpm": 0.3461097503806361
+        },
+        "MBJ_xMG_CDI": {
+          "positive_count_samples": 6,
+          "median_cpm": 0.9688081799626849
+        },
+        "MBJ_xMG_10C": {
+          "positive_count_samples": 4,
+          "median_cpm": 1.0909847183446737
+        },
+        "MBJ_iMGL_GFP": {
+          "positive_count_samples": 6,
+          "median_cpm": 12.411701540240971
+        },
+        "MBJ_ExVivo": {
+          "positive_count_samples": 2,
+          "median_cpm": 1.198583898700666
+        }
+      }
+    },
+    "GPR55": {
+      "ensembl": "ENSG00000135898",
+      "groups": {
+        "MBJ_iMGL_SAL": {
+          "positive_count_samples": 2,
+          "median_cpm": 0.046504901176702945
+        },
+        "MBJ_iMGL_LPS": {
+          "positive_count_samples": 0,
+          "median_cpm": 0.0
+        },
+        "MBJ_xMG_GFP": {
+          "positive_count_samples": 3,
+          "median_cpm": 0.3669955695464319
+        },
+        "MBJ_xMG_GFP_LPS": {
+          "positive_count_samples": 2,
+          "median_cpm": 0.0
+        },
+        "MBJ_xMG_CDI": {
+          "positive_count_samples": 6,
+          "median_cpm": 1.242743766543937
+        },
+        "MBJ_xMG_10C": {
+          "positive_count_samples": 4,
+          "median_cpm": 1.0600275171699063
+        },
+        "MBJ_iMGL_GFP": {
+          "positive_count_samples": 4,
+          "median_cpm": 0.2612682686265622
+        },
+        "MBJ_ExVivo": {
+          "positive_count_samples": 2,
+          "median_cpm": 0.7143004611748767
+        }
+      }
+    },
+    "HPGD": {
+      "ensembl": "ENSG00000164120",
+      "groups": {
+        "MBJ_iMGL_SAL": {
+          "positive_count_samples": 3,
+          "median_cpm": 0.2827851995148091
+        },
+        "MBJ_iMGL_LPS": {
+          "positive_count_samples": 0,
+          "median_cpm": 0.0
+        },
+        "MBJ_xMG_GFP": {
+          "positive_count_samples": 2,
+          "median_cpm": 0.06715644869104666
+        },
+        "MBJ_xMG_GFP_LPS": {
+          "positive_count_samples": 1,
+          "median_cpm": 0.0
+        },
+        "MBJ_xMG_CDI": {
+          "positive_count_samples": 6,
+          "median_cpm": 0.7185287039805188
+        },
+        "MBJ_xMG_10C": {
+          "positive_count_samples": 3,
+          "median_cpm": 0.03472483933502027
+        },
+        "MBJ_iMGL_GFP": {
+          "positive_count_samples": 6,
+          "median_cpm": 7.551530970512255
+        },
+        "MBJ_ExVivo": {
+          "positive_count_samples": 0,
+          "median_cpm": 0.0
+        }
+      }
+    },
+    "P2RY12": {
+      "ensembl": "ENSG00000169313",
+      "groups": {
+        "MBJ_iMGL_SAL": {
+          "positive_count_samples": 3,
+          "median_cpm": 98.44932700724837
+        },
+        "MBJ_iMGL_LPS": {
+          "positive_count_samples": 3,
+          "median_cpm": 1.2108068075354
+        },
+        "MBJ_xMG_GFP": {
+          "positive_count_samples": 3,
+          "median_cpm": 10288.80445638484
+        },
+        "MBJ_xMG_GFP_LPS": {
+          "positive_count_samples": 5,
+          "median_cpm": 1148.212071075464
+        },
+        "MBJ_xMG_CDI": {
+          "positive_count_samples": 6,
+          "median_cpm": 5227.605084080622
+        },
+        "MBJ_xMG_10C": {
+          "positive_count_samples": 4,
+          "median_cpm": 7191.887704258616
+        },
+        "MBJ_iMGL_GFP": {
+          "positive_count_samples": 6,
+          "median_cpm": 302.53759531633426
+        },
+        "MBJ_ExVivo": {
+          "positive_count_samples": 2,
+          "median_cpm": 1309.3833865849206
+        }
+      }
+    },
+    "PTGES": {
+      "ensembl": "ENSG00000148344",
+      "groups": {
+        "MBJ_iMGL_SAL": {
+          "positive_count_samples": 1,
+          "median_cpm": 0.0
+        },
+        "MBJ_iMGL_LPS": {
+          "positive_count_samples": 3,
+          "median_cpm": 9.87811638559585
+        },
+        "MBJ_xMG_GFP": {
+          "positive_count_samples": 3,
+          "median_cpm": 0.21340095077542878
+        },
+        "MBJ_xMG_GFP_LPS": {
+          "positive_count_samples": 5,
+          "median_cpm": 0.2715784273173236
+        },
+        "MBJ_xMG_CDI": {
+          "positive_count_samples": 6,
+          "median_cpm": 0.30250968460499594
+        },
+        "MBJ_xMG_10C": {
+          "positive_count_samples": 4,
+          "median_cpm": 0.2783193766501828
+        },
+        "MBJ_iMGL_GFP": {
+          "positive_count_samples": 5,
+          "median_cpm": 0.07788430386359294
+        },
+        "MBJ_ExVivo": {
+          "positive_count_samples": 2,
+          "median_cpm": 0.4036655934009327
+        }
+      }
+    },
+    "PTGS2": {
+      "ensembl": "ENSG00000073756",
+      "groups": {
+        "MBJ_iMGL_SAL": {
+          "positive_count_samples": 3,
+          "median_cpm": 2.9692445949054957
+        },
+        "MBJ_iMGL_LPS": {
+          "positive_count_samples": 3,
+          "median_cpm": 520.0415238364543
+        },
+        "MBJ_xMG_GFP": {
+          "positive_count_samples": 3,
+          "median_cpm": 99.95624785101
+        },
+        "MBJ_xMG_GFP_LPS": {
+          "positive_count_samples": 5,
+          "median_cpm": 49.106008128626634
+        },
+        "MBJ_xMG_CDI": {
+          "positive_count_samples": 6,
+          "median_cpm": 76.54925611881103
+        },
+        "MBJ_xMG_10C": {
+          "positive_count_samples": 4,
+          "median_cpm": 58.52601513588023
+        },
+        "MBJ_iMGL_GFP": {
+          "positive_count_samples": 6,
+          "median_cpm": 4.7819156540669985
+        },
+        "MBJ_ExVivo": {
+          "positive_count_samples": 2,
+          "median_cpm": 322.40722082161835
+        }
+      }
+    },
+    "TMEM119": {
+      "ensembl": "ENSG00000183160",
+      "groups": {
+        "MBJ_iMGL_SAL": {
+          "positive_count_samples": 3,
+          "median_cpm": 0.9311565104285657
+        },
+        "MBJ_iMGL_LPS": {
+          "positive_count_samples": 3,
+          "median_cpm": 0.17287092818295077
+        },
+        "MBJ_xMG_GFP": {
+          "positive_count_samples": 3,
+          "median_cpm": 867.2415892840039
+        },
+        "MBJ_xMG_GFP_LPS": {
+          "positive_count_samples": 5,
+          "median_cpm": 297.40161489610637
+        },
+        "MBJ_xMG_CDI": {
+          "positive_count_samples": 6,
+          "median_cpm": 672.0104129333156
+        },
+        "MBJ_xMG_10C": {
+          "positive_count_samples": 4,
+          "median_cpm": 681.8176673887729
+        },
+        "MBJ_iMGL_GFP": {
+          "positive_count_samples": 6,
+          "median_cpm": 1.875185906266668
+        },
+        "MBJ_ExVivo": {
+          "positive_count_samples": 2,
+          "median_cpm": 726.9219285619758
+        }
+      }
+    }
+  },
+  "bulk_codetection": {
+    "MBJ_iMGL_SAL": {
+      "both_positive": 2,
+      "n": 3
+    },
+    "MBJ_iMGL_LPS": {
+      "both_positive": 0,
+      "n": 3
+    },
+    "MBJ_xMG_GFP": {
+      "both_positive": 3,
+      "n": 3
+    },
+    "MBJ_xMG_GFP_LPS": {
+      "both_positive": 2,
+      "n": 5
+    },
+    "MBJ_xMG_CDI": {
+      "both_positive": 6,
+      "n": 6
+    },
+    "MBJ_xMG_10C": {
+      "both_positive": 4,
+      "n": 4
+    },
+    "MBJ_iMGL_GFP": {
+      "both_positive": 4,
+      "n": 6
+    },
+    "MBJ_ExVivo": {
+      "both_positive": 2,
+      "n": 2
+    }
+  }
+}
