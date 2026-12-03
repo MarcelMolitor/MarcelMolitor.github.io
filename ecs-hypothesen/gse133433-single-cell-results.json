@@ -1,0 +1,314 @@
+{
+  "accession": "GSE133433",
+  "scope": "Independent study with xenografts only; human feature matrix and author mouse barcode exclusion. No human fraction computable without mouse feature counts. No inference or host-genotype effect claim.",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "samples": {
+    "GSM3908568": {
+      "host_genotype": "MITRG",
+      "host_sex": "Male",
+      "barcodes": 7880,
+      "listed_mouse_barcodes": 310,
+      "mouse_barcode_overlap": 58,
+      "thresholds": {
+        "500_markers_0": {
+          "eligible_barcodes": 7822,
+          "GPR55_positive": 11,
+          "CNR2_positive": 4,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 26496325,
+          "GPR55_aggregate_cpm": 0.4151519125765554,
+          "CNR2_aggregate_cpm": 0.15096433184602015
+        },
+        "500_markers_2": {
+          "eligible_barcodes": 7584,
+          "GPR55_positive": 11,
+          "CNR2_positive": 3,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 26022325,
+          "GPR55_aggregate_cpm": 0.4227139581109682,
+          "CNR2_aggregate_cpm": 0.11528562493935496
+        },
+        "1000_markers_0": {
+          "eligible_barcodes": 7822,
+          "GPR55_positive": 11,
+          "CNR2_positive": 4,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 26496325,
+          "GPR55_aggregate_cpm": 0.4151519125765554,
+          "CNR2_aggregate_cpm": 0.15096433184602015
+        },
+        "1000_markers_2": {
+          "eligible_barcodes": 7584,
+          "GPR55_positive": 11,
+          "CNR2_positive": 3,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 26022325,
+          "GPR55_aggregate_cpm": 0.4227139581109682,
+          "CNR2_aggregate_cpm": 0.11528562493935496
+        },
+        "2000_markers_0": {
+          "eligible_barcodes": 6523,
+          "GPR55_positive": 11,
+          "CNR2_positive": 4,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 24308066,
+          "GPR55_aggregate_cpm": 0.4525246887185513,
+          "CNR2_aggregate_cpm": 0.16455443226129138
+        },
+        "2000_markers_2": {
+          "eligible_barcodes": 6446,
+          "GPR55_positive": 11,
+          "CNR2_positive": 3,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 24086581,
+          "GPR55_aggregate_cpm": 0.45668582020835585,
+          "CNR2_aggregate_cpm": 0.12455067823864249
+        }
+      }
+    },
+    "GSM3908569": {
+      "host_genotype": "MITRG",
+      "host_sex": "Female",
+      "barcodes": 7027,
+      "listed_mouse_barcodes": 3317,
+      "mouse_barcode_overlap": 1252,
+      "thresholds": {
+        "500_markers_0": {
+          "eligible_barcodes": 5775,
+          "GPR55_positive": 4,
+          "CNR2_positive": 5,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 18730746,
+          "GPR55_aggregate_cpm": 0.21355262625418123,
+          "CNR2_aggregate_cpm": 0.26694078281772654
+        },
+        "500_markers_2": {
+          "eligible_barcodes": 5187,
+          "GPR55_positive": 4,
+          "CNR2_positive": 5,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 17804543,
+          "GPR55_aggregate_cpm": 0.22466176188852474,
+          "CNR2_aggregate_cpm": 0.2808272023606559
+        },
+        "1000_markers_0": {
+          "eligible_barcodes": 5775,
+          "GPR55_positive": 4,
+          "CNR2_positive": 5,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 18730746,
+          "GPR55_aggregate_cpm": 0.21355262625418123,
+          "CNR2_aggregate_cpm": 0.26694078281772654
+        },
+        "1000_markers_2": {
+          "eligible_barcodes": 5187,
+          "GPR55_positive": 4,
+          "CNR2_positive": 5,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 17804543,
+          "GPR55_aggregate_cpm": 0.22466176188852474,
+          "CNR2_aggregate_cpm": 0.2808272023606559
+        },
+        "2000_markers_0": {
+          "eligible_barcodes": 4388,
+          "GPR55_positive": 3,
+          "CNR2_positive": 5,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 16715257,
+          "GPR55_aggregate_cpm": 0.17947674989382456,
+          "CNR2_aggregate_cpm": 0.29912791648970755
+        },
+        "2000_markers_2": {
+          "eligible_barcodes": 4290,
+          "GPR55_positive": 3,
+          "CNR2_positive": 5,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 16460554,
+          "GPR55_aggregate_cpm": 0.18225389011815765,
+          "CNR2_aggregate_cpm": 0.3037564835302627
+        }
+      }
+    },
+    "GSM3908570": {
+      "host_genotype": "5X-MITRG",
+      "host_sex": "Male",
+      "barcodes": 6303,
+      "listed_mouse_barcodes": 186,
+      "mouse_barcode_overlap": 58,
+      "thresholds": {
+        "500_markers_0": {
+          "eligible_barcodes": 6245,
+          "GPR55_positive": 10,
+          "CNR2_positive": 5,
+          "both_positive": 0,
+          "GPR55_multi_umi": 1,
+          "both_multi_umi": 0,
+          "human_umis": 21898816,
+          "GPR55_aggregate_cpm": 0.5023102618881313,
+          "CNR2_aggregate_cpm": 0.22832284631278696
+        },
+        "500_markers_2": {
+          "eligible_barcodes": 5952,
+          "GPR55_positive": 10,
+          "CNR2_positive": 5,
+          "both_positive": 0,
+          "GPR55_multi_umi": 1,
+          "both_multi_umi": 0,
+          "human_umis": 21263366,
+          "GPR55_aggregate_cpm": 0.5173216695795012,
+          "CNR2_aggregate_cpm": 0.23514621344522782
+        },
+        "1000_markers_0": {
+          "eligible_barcodes": 6245,
+          "GPR55_positive": 10,
+          "CNR2_positive": 5,
+          "both_positive": 0,
+          "GPR55_multi_umi": 1,
+          "both_multi_umi": 0,
+          "human_umis": 21898816,
+          "GPR55_aggregate_cpm": 0.5023102618881313,
+          "CNR2_aggregate_cpm": 0.22832284631278696
+        },
+        "1000_markers_2": {
+          "eligible_barcodes": 5952,
+          "GPR55_positive": 10,
+          "CNR2_positive": 5,
+          "both_positive": 0,
+          "GPR55_multi_umi": 1,
+          "both_multi_umi": 0,
+          "human_umis": 21263366,
+          "GPR55_aggregate_cpm": 0.5173216695795012,
+          "CNR2_aggregate_cpm": 0.23514621344522782
+        },
+        "2000_markers_0": {
+          "eligible_barcodes": 5334,
+          "GPR55_positive": 10,
+          "CNR2_positive": 5,
+          "both_positive": 0,
+          "GPR55_multi_umi": 1,
+          "both_multi_umi": 0,
+          "human_umis": 20376249,
+          "GPR55_aggregate_cpm": 0.5398442078323641,
+          "CNR2_aggregate_cpm": 0.24538373083289275
+        },
+        "2000_markers_2": {
+          "eligible_barcodes": 5210,
+          "GPR55_positive": 10,
+          "CNR2_positive": 5,
+          "both_positive": 0,
+          "GPR55_multi_umi": 1,
+          "both_multi_umi": 0,
+          "human_umis": 20010194,
+          "GPR55_aggregate_cpm": 0.5497198078139572,
+          "CNR2_aggregate_cpm": 0.2498726399154351
+        }
+      }
+    },
+    "GSM3908571": {
+      "host_genotype": "5X-MITRG",
+      "host_sex": "Female",
+      "barcodes": 4834,
+      "listed_mouse_barcodes": 153,
+      "mouse_barcode_overlap": 25,
+      "thresholds": {
+        "500_markers_0": {
+          "eligible_barcodes": 4809,
+          "GPR55_positive": 6,
+          "CNR2_positive": 3,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 17387613,
+          "GPR55_aggregate_cpm": 0.34507324265843736,
+          "CNR2_aggregate_cpm": 0.17253662132921868
+        },
+        "500_markers_2": {
+          "eligible_barcodes": 4399,
+          "GPR55_positive": 6,
+          "CNR2_positive": 3,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 16489923,
+          "GPR55_aggregate_cpm": 0.36385858199580434,
+          "CNR2_aggregate_cpm": 0.18192929099790217
+        },
+        "1000_markers_0": {
+          "eligible_barcodes": 4809,
+          "GPR55_positive": 6,
+          "CNR2_positive": 3,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 17387613,
+          "GPR55_aggregate_cpm": 0.34507324265843736,
+          "CNR2_aggregate_cpm": 0.17253662132921868
+        },
+        "1000_markers_2": {
+          "eligible_barcodes": 4399,
+          "GPR55_positive": 6,
+          "CNR2_positive": 3,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 16489923,
+          "GPR55_aggregate_cpm": 0.36385858199580434,
+          "CNR2_aggregate_cpm": 0.18192929099790217
+        },
+        "2000_markers_0": {
+          "eligible_barcodes": 4089,
+          "GPR55_positive": 6,
+          "CNR2_positive": 3,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 16241522,
+          "GPR55_aggregate_cpm": 0.36942350599900675,
+          "CNR2_aggregate_cpm": 0.18471175299950338
+        },
+        "2000_markers_2": {
+          "eligible_barcodes": 3940,
+          "GPR55_positive": 6,
+          "CNR2_positive": 3,
+          "both_positive": 0,
+          "GPR55_multi_umi": 0,
+          "both_multi_umi": 0,
+          "human_umis": 15741989,
+          "GPR55_aggregate_cpm": 0.38114624524258023,
+          "CNR2_aggregate_cpm": 0.19057312262129011
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "raw.tar": "414b4c7fd232cba9f81a6778b41857b8fd73fa734d86f7bea35d6f6bc91e2334",
+    "family.gz": "68fec13331d53e985f8520056b7caa872d5b5113ca07a727ee3f144262e2d5da"
+  }
+}
