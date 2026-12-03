@@ -1,0 +1,101 @@
+{
+  "scope": "Post hoc, same study; sample-level descriptive contrasts only; no independent validation.",
+  "thresholds": {
+    "500": {
+      "GPR55": {
+        "median_difference_cpm": 0.4055762282380674,
+        "pairwise_positive": 8,
+        "pairwise_total": 8,
+        "pairwise_difference_range_cpm": [
+          0.2344341784452325,
+          0.4941114619459352
+        ],
+        "leave_one_out_difference_range_cpm": [
+          0.34704786073187366,
+          0.4641045957442611
+        ],
+        "leave_one_out_positive": 6,
+        "leave_one_out_total": 6
+      },
+      "CNR2": {
+        "median_difference_cpm": 1.1638229975844454,
+        "pairwise_positive": 4,
+        "pairwise_total": 8,
+        "pairwise_difference_range_cpm": [
+          -1.0397301123297051,
+          4.7682630673238835
+        ],
+        "leave_one_out_difference_range_cpm": [
+          -0.4866234649139128,
+          2.8142694600828038
+        ],
+        "leave_one_out_positive": 4,
+        "leave_one_out_total": 6
+      }
+    },
+    "1000": {
+      "GPR55": {
+        "median_difference_cpm": 0.3934025967143518,
+        "pairwise_positive": 8,
+        "pairwise_total": 8,
+        "pairwise_difference_range_cpm": [
+          0.23889560664297885,
+          0.48440908177412645
+        ],
+        "leave_one_out_difference_range_cpm": [
+          0.3514776046337918,
+          0.4353275887949118
+        ],
+        "leave_one_out_positive": 6,
+        "leave_one_out_total": 6
+      },
+      "CNR2": {
+        "median_difference_cpm": 1.1865732625338488,
+        "pairwise_positive": 4,
+        "pairwise_total": 8,
+        "pairwise_difference_range_cpm": [
+          -1.0422647975201778,
+          4.839930128623374
+        ],
+        "leave_one_out_difference_range_cpm": [
+          -0.48339090835625337,
+          2.8565374334239504
+        ],
+        "leave_one_out_positive": 4,
+        "leave_one_out_total": 6
+      }
+    },
+    "2000": {
+      "GPR55": {
+        "median_difference_cpm": 0.38510769344341045,
+        "pairwise_positive": 8,
+        "pairwise_total": 8,
+        "pairwise_difference_range_cpm": [
+          0.2720913907679163,
+          0.5305780063743643
+        ],
+        "leave_one_out_difference_range_cpm": [
+          0.3712674430389568,
+          0.3989479438478641
+        ],
+        "leave_one_out_positive": 6,
+        "leave_one_out_total": 6
+      },
+      "CNR2": {
+        "median_difference_cpm": 0.9900274624302872,
+        "pairwise_positive": 4,
+        "pairwise_total": 8,
+        "pairwise_difference_range_cpm": [
+          -1.0241785299295691,
+          4.807542026351197
+        ],
+        "leave_one_out_difference_range_cpm": [
+          -0.4678042645656143,
+          2.4478591894261887
+        ],
+        "leave_one_out_positive": 4,
+        "leave_one_out_total": 6
+      }
+    }
+  }
+}
