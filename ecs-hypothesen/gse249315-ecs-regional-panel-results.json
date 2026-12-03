@@ -1,0 +1,255 @@
+{
+  "accession": "GSE249315",
+  "scope": "Post hoc descriptive metabolic panel; same matched sets and QC, no inference.",
+  "input_sha256": {
+    "counts.gz": "d71d6414facb7dd5aeca8283925aaa413861f1548acd1569cf5bb9f3cc272821",
+    "series.gz": "3e8b431ea15974df518291d83328dbe7c97eb6507b21523d5f3a44692932b0ad"
+  },
+  "genes": {
+    "MGLL": {
+      "donor_title_summary": {
+        "n": 38,
+        "median_LPS_vs_control": 0.19973021380095002,
+        "median_IFN_vs_control": -0.18160653093244372,
+        "median_LPS_vs_IFN": 0.3383281858718291,
+        "LPS_vs_IFN_positive": 31
+      },
+      "regions": {
+        "CC": {
+          "n": 7,
+          "median_LPS_vs_control": -0.006911220304158583,
+          "median_IFN_vs_control": -0.12900342846110746,
+          "median_LPS_vs_IFN": 0.023623745143130037,
+          "LPS_vs_IFN_positive": 5
+        },
+        "GFM": {
+          "n": 18,
+          "median_LPS_vs_control": 0.2885913734267209,
+          "median_IFN_vs_control": -0.15519077628369837,
+          "median_LPS_vs_IFN": 0.23943713860559468,
+          "LPS_vs_IFN_positive": 11
+        },
+        "GFS": {
+          "n": 1
+        },
+        "GTS": {
+          "n": 8,
+          "median_LPS_vs_control": 0.4065794794716324,
+          "median_IFN_vs_control": -0.011343472455745296,
+          "median_LPS_vs_IFN": 0.28796293849665355,
+          "LPS_vs_IFN_positive": 8
+        },
+        "SVZ": {
+          "n": 19,
+          "median_LPS_vs_control": 0.34523893835233643,
+          "median_IFN_vs_control": -0.28501591970099227,
+          "median_LPS_vs_IFN": 0.5726770264110943,
+          "LPS_vs_IFN_positive": 16
+        },
+        "THA": {
+          "n": 9,
+          "median_LPS_vs_control": 0.15740636916669715,
+          "median_IFN_vs_control": -0.26034878543552864,
+          "median_LPS_vs_IFN": 0.3652158000879897,
+          "LPS_vs_IFN_positive": 7
+        }
+      }
+    },
+    "ABHD12": {
+      "donor_title_summary": {
+        "n": 38,
+        "median_LPS_vs_control": -0.35659124645803897,
+        "median_IFN_vs_control": -0.09594756649280414,
+        "median_LPS_vs_IFN": -0.2386116110129466,
+        "LPS_vs_IFN_positive": 11
+      },
+      "regions": {
+        "CC": {
+          "n": 7,
+          "median_LPS_vs_control": -0.2810016119191596,
+          "median_IFN_vs_control": 0.17691971547960073,
+          "median_LPS_vs_IFN": -0.29464256035705905,
+          "LPS_vs_IFN_positive": 1
+        },
+        "GFM": {
+          "n": 18,
+          "median_LPS_vs_control": -0.484294074428941,
+          "median_IFN_vs_control": -0.27313289351197767,
+          "median_LPS_vs_IFN": -0.2378165661520073,
+          "LPS_vs_IFN_positive": 7
+        },
+        "GFS": {
+          "n": 1
+        },
+        "GTS": {
+          "n": 8,
+          "median_LPS_vs_control": 0.13433552447352848,
+          "median_IFN_vs_control": 0.3941827726466105,
+          "median_LPS_vs_IFN": -0.14998941446184588,
+          "LPS_vs_IFN_positive": 3
+        },
+        "SVZ": {
+          "n": 19,
+          "median_LPS_vs_control": -0.26449126517979993,
+          "median_IFN_vs_control": -0.5120720627950437,
+          "median_LPS_vs_IFN": -0.19354125140207978,
+          "LPS_vs_IFN_positive": 7
+        },
+        "THA": {
+          "n": 9,
+          "median_LPS_vs_control": 0.1965339751347912,
+          "median_IFN_vs_control": 0.32187244673637894,
+          "median_LPS_vs_IFN": -0.09804419203391213,
+          "LPS_vs_IFN_positive": 4
+        }
+      }
+    },
+    "DAGLA": {
+      "donor_title_summary": {
+        "n": 38,
+        "median_LPS_vs_control": -0.2458162192010506,
+        "median_IFN_vs_control": -0.1487119882344512,
+        "median_LPS_vs_IFN": 0.13058916730156228,
+        "LPS_vs_IFN_positive": 24
+      },
+      "regions": {
+        "CC": {
+          "n": 7,
+          "median_LPS_vs_control": -0.15809076888720952,
+          "median_IFN_vs_control": -0.18537539953323523,
+          "median_LPS_vs_IFN": 0.06822418570465483,
+          "LPS_vs_IFN_positive": 5
+        },
+        "GFM": {
+          "n": 18,
+          "median_LPS_vs_control": 0.12784629802562159,
+          "median_IFN_vs_control": -0.050111226648250906,
+          "median_LPS_vs_IFN": 0.06439853172795362,
+          "LPS_vs_IFN_positive": 11
+        },
+        "GFS": {
+          "n": 1
+        },
+        "GTS": {
+          "n": 8,
+          "median_LPS_vs_control": -0.7556503036031177,
+          "median_IFN_vs_control": -0.226707464720731,
+          "median_LPS_vs_IFN": 0.2659930833421737,
+          "LPS_vs_IFN_positive": 5
+        },
+        "SVZ": {
+          "n": 19,
+          "median_LPS_vs_control": -0.4764356555455076,
+          "median_IFN_vs_control": -0.4754813108733512,
+          "median_LPS_vs_IFN": 0.2499478045865836,
+          "LPS_vs_IFN_positive": 11
+        },
+        "THA": {
+          "n": 9,
+          "median_LPS_vs_control": 0.12643683796348226,
+          "median_IFN_vs_control": 0.7379482121630134,
+          "median_LPS_vs_IFN": 0.12783197440440075,
+          "LPS_vs_IFN_positive": 5
+        }
+      }
+    },
+    "ABHD6": {
+      "donor_title_summary": {
+        "n": 38,
+        "median_LPS_vs_control": -1.3036657981747448,
+        "median_IFN_vs_control": -0.5250049077839695,
+        "median_LPS_vs_IFN": -0.5623181247479203,
+        "LPS_vs_IFN_positive": 11
+      },
+      "regions": {
+        "CC": {
+          "n": 7,
+          "median_LPS_vs_control": -0.41610905178726654,
+          "median_IFN_vs_control": -0.4450550573459431,
+          "median_LPS_vs_IFN": -0.5362313311794353,
+          "LPS_vs_IFN_positive": 2
+        },
+        "GFM": {
+          "n": 18,
+          "median_LPS_vs_control": -1.2285687103444571,
+          "median_IFN_vs_control": -0.510939426177432,
+          "median_LPS_vs_IFN": -0.42848049075284866,
+          "LPS_vs_IFN_positive": 7
+        },
+        "GFS": {
+          "n": 1
+        },
+        "GTS": {
+          "n": 8,
+          "median_LPS_vs_control": -0.28616377498847523,
+          "median_IFN_vs_control": -0.1967652658435688,
+          "median_LPS_vs_IFN": 0.11402430429200883,
+          "LPS_vs_IFN_positive": 5
+        },
+        "SVZ": {
+          "n": 19,
+          "median_LPS_vs_control": -1.8347829542373506,
+          "median_IFN_vs_control": -1.0510580156251983,
+          "median_LPS_vs_IFN": -0.7704199353836296,
+          "LPS_vs_IFN_positive": 7
+        },
+        "THA": {
+          "n": 9,
+          "median_LPS_vs_control": -1.677631330135596,
+          "median_IFN_vs_control": -0.42596215847371566,
+          "median_LPS_vs_IFN": -1.1402066703180394,
+          "LPS_vs_IFN_positive": 2
+        }
+      }
+    },
+    "DAGLB": {
+      "donor_title_summary": {
+        "n": 38,
+        "median_LPS_vs_control": -0.7335349210285698,
+        "median_IFN_vs_control": -0.210793554704029,
+        "median_LPS_vs_IFN": -0.4167318086557299,
+        "LPS_vs_IFN_positive": 10
+      },
+      "regions": {
+        "CC": {
+          "n": 7,
+          "median_LPS_vs_control": -0.21683544744298544,
+          "median_IFN_vs_control": 0.13413491379640075,
+          "median_LPS_vs_IFN": -0.19536564937304046,
+          "LPS_vs_IFN_positive": 1
+        },
+        "GFM": {
+          "n": 18,
+          "median_LPS_vs_control": -0.7165515908921507,
+          "median_IFN_vs_control": -0.2515165102075363,
+          "median_LPS_vs_IFN": -0.3908462804255488,
+          "LPS_vs_IFN_positive": 6
+        },
+        "GFS": {
+          "n": 1
+        },
+        "GTS": {
+          "n": 8,
+          "median_LPS_vs_control": -0.43554919172109097,
+          "median_IFN_vs_control": -0.0657871008997235,
+          "median_LPS_vs_IFN": -0.2527461424320485,
+          "LPS_vs_IFN_positive": 2
+        },
+        "SVZ": {
+          "n": 19,
+          "median_LPS_vs_control": -0.886106888918786,
+          "median_IFN_vs_control": -0.34936388092246595,
+          "median_LPS_vs_IFN": -0.5826649391620711,
+          "LPS_vs_IFN_positive": 5
+        },
+        "THA": {
+          "n": 9,
+          "median_LPS_vs_control": -0.811784639618649,
+          "median_IFN_vs_control": -0.0885051420710683,
+          "median_LPS_vs_IFN": -0.8046493335823683,
+          "LPS_vs_IFN_positive": 1
+        }
+      }
+    }
+  }
+}
