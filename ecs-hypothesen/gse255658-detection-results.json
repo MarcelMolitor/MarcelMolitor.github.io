@@ -1,0 +1,132 @@
+{
+  "accession": "GSE255658",
+  "scope": "Exploratory WT detection only, 5 sample labels per treatment, no donor inference, no statistical or causal claim. Independent iPSC differentiation protocol; cross-dataset detection not directly comparable.",
+  "sha256": "c8fcf7644bcee48a56a4e8796e545e24865754b79c63dfea958afce0d8abd756",
+  "openpyxl_version": "3.1.5",
+  "group_sizes": {
+    "IFN": 5,
+    "LPS": 5,
+    "Untreated": 5
+  },
+  "genes": {
+    "GPR55": {
+      "gene_id": "ENSG00000135898.10",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 3,
+          "median_author_normalized_cpm": 0.18
+        },
+        "LPS": {
+          "positive_raw_count_samples": 1,
+          "median_author_normalized_cpm": 0.0
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 3,
+          "median_author_normalized_cpm": 0.18
+        }
+      }
+    },
+    "CNR2": {
+      "gene_id": "ENSG00000188822.8",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 3,
+          "median_author_normalized_cpm": 0.22
+        },
+        "LPS": {
+          "positive_raw_count_samples": 1,
+          "median_author_normalized_cpm": 0.0
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 2,
+          "median_author_normalized_cpm": 0.0
+        }
+      }
+    },
+    "PTGS2": {
+      "gene_id": "ENSG00000073756.13",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 3.3
+        },
+        "LPS": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 28.0
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 1.9
+        }
+      }
+    },
+    "PTGES": {
+      "gene_id": "ENSG00000148344.11",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 0.9
+        },
+        "LPS": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 75.0
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 1.3
+        }
+      }
+    },
+    "HPGD": {
+      "gene_id": "ENSG00000164120.14",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 6.0
+        },
+        "LPS": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 4.1
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 7.1
+        }
+      }
+    },
+    "P2RY12": {
+      "gene_id": "ENSG00000169313.10",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 2.6
+        },
+        "LPS": {
+          "positive_raw_count_samples": 3,
+          "median_author_normalized_cpm": 0.21
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 1.3
+        }
+      }
+    },
+    "TMEM119": {
+      "gene_id": "ENSG00000183160.9",
+      "groups": {
+        "IFN": {
+          "positive_raw_count_samples": 3,
+          "median_author_normalized_cpm": 0.19
+        },
+        "LPS": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 0.33
+        },
+        "Untreated": {
+          "positive_raw_count_samples": 5,
+          "median_author_normalized_cpm": 0.37
+        }
+      }
+    }
+  }
+}
