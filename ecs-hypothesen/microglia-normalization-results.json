@@ -1,0 +1,143 @@
+{
+  "scope": "Post-result sensitivity; no causal or statistical inference, no pooling. Median-ratio factors are a descriptive DESeq-style calculation, not a fitted differential-expression model.",
+  "studies": {
+    "GSE139192": {
+      "input_sha256": "358002805ac4e6e83c485bc0719f96bc0188eef64fdd8147c1062884caba85e1",
+      "n_per_group": 6,
+      "all_positive_reference_genes": 17303,
+      "methods": {
+        "raw": {
+          "GPR55": {
+            "in_vitro_median": 0.5,
+            "transplanted_median": 19.5,
+            "direction": "higher"
+          },
+          "CNR2": {
+            "in_vitro_median": 20.5,
+            "transplanted_median": 4.5,
+            "direction": "lower"
+          }
+        },
+        "library_sum": {
+          "GPR55": {
+            "in_vitro_median": 0.45600875563165805,
+            "transplanted_median": 21.16011855148558,
+            "direction": "higher"
+          },
+          "CNR2": {
+            "in_vitro_median": 18.415179299507713,
+            "transplanted_median": 4.486835260540757,
+            "direction": "lower"
+          }
+        },
+        "median_ratio": {
+          "GPR55": {
+            "in_vitro_median": 0.5014305682926822,
+            "transplanted_median": 18.324020123966427,
+            "direction": "higher"
+          },
+          "CNR2": {
+            "in_vitro_median": 22.28885216264994,
+            "transplanted_median": 3.8016269903675735,
+            "direction": "lower"
+          }
+        },
+        "upper_quartile_positive": {
+          "GPR55": {
+            "in_vitro_median": 0.5309016667304657,
+            "transplanted_median": 19.893809137793674,
+            "direction": "higher"
+          },
+          "CNR2": {
+            "in_vitro_median": 19.640717375601547,
+            "transplanted_median": 4.222082603231635,
+            "direction": "lower"
+          }
+        }
+      },
+      "raw_log2_GPR55_CNR2_ratio": {
+        "0.1": {
+          "in_vitro_median": -5.438642066761598,
+          "transplanted_median": 2.4802376584972863
+        },
+        "0.5": {
+          "in_vitro_median": -4.094088352999267,
+          "transplanted_median": 2.344649580267946
+        },
+        "1": {
+          "in_vitro_median": -3.4351823597917024,
+          "transplanted_median": 2.2024919173074604
+        }
+      }
+    },
+    "GSE133432": {
+      "input_sha256": "7ec1c99b28c3494bbec9ef88484e22e32c65e5e2bee0d378c8eba1bf5f8f55ff",
+      "n_per_group": 3,
+      "all_positive_reference_genes": 13950,
+      "methods": {
+        "raw": {
+          "CNR2": {
+            "in_vitro_median": 65.64288962,
+            "transplanted_median": 19.83359913,
+            "direction": "lower"
+          },
+          "GPR55": {
+            "in_vitro_median": 1.0,
+            "transplanted_median": 11.0,
+            "direction": "higher"
+          }
+        },
+        "library_sum": {
+          "CNR2": {
+            "in_vitro_median": 91.49954669677368,
+            "transplanted_median": 18.605778349137154,
+            "direction": "lower"
+          },
+          "GPR55": {
+            "in_vitro_median": 1.226375734353336,
+            "transplanted_median": 9.678000591739675,
+            "direction": "higher"
+          }
+        },
+        "median_ratio": {
+          "CNR2": {
+            "in_vitro_median": 90.52765128548667,
+            "transplanted_median": 17.962335475528704,
+            "direction": "lower"
+          },
+          "GPR55": {
+            "in_vitro_median": 1.1920875706116925,
+            "transplanted_median": 9.32216940147914,
+            "direction": "higher"
+          }
+        },
+        "upper_quartile_positive": {
+          "CNR2": {
+            "in_vitro_median": 82.28827505779903,
+            "transplanted_median": 20.45246031321846,
+            "direction": "lower"
+          },
+          "GPR55": {
+            "in_vitro_median": 1.0161480207182132,
+            "transplanted_median": 11.061050513115964,
+            "direction": "higher"
+          }
+        }
+      },
+      "raw_log2_GPR55_CNR2_ratio": {
+        "0.1": {
+          "in_vitro_median": -5.129443757942874,
+          "transplanted_median": -1.2624609278173808
+        },
+        "0.5": {
+          "in_vitro_median": -4.6968948376029775,
+          "transplanted_median": -1.2328962974980107
+        },
+        "1": {
+          "in_vitro_median": -4.3657157328451826,
+          "transplanted_median": -1.1979394203378768
+        }
+      }
+    }
+  }
+}
