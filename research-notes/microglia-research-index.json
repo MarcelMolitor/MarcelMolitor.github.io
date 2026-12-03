@@ -287,6 +287,16 @@
       "code": [
         "/ecs-hypothesen/gse255658_ecs_batch_panel.py"
       ]
+    },
+    {
+      "title": "GSE249315 joint MGLL–ABHD6–ABHD12 direction screen",
+      "report": "/ecs-hypothesen/gse249315-ecs-joint-triad-report.md",
+      "results": [
+        "/ecs-hypothesen/gse249315-ecs-joint-triad-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse249315_ecs_joint_triad.py"
+      ]
     }
   ],
   "reproducibility": {
