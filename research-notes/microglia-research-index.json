@@ -297,6 +297,16 @@
       "code": [
         "/ecs-hypothesen/gse249315_ecs_joint_triad.py"
       ]
+    },
+    {
+      "title": "GSE249315 triad inflammatory marker context",
+      "report": "/ecs-hypothesen/gse249315-triad-marker-context-report.md",
+      "results": [
+        "/ecs-hypothesen/gse249315-triad-marker-context-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse249315_triad_marker_context.py"
+      ]
     }
   ],
   "reproducibility": {
