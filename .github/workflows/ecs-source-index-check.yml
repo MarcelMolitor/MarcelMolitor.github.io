@@ -1,0 +1,20 @@
+name: ECS source index consistency
+on:
+  push:
+    paths:
+      - 'ecs-signalwege/**'
+      - '.github/workflows/ecs-source-index-check.yml'
+  pull_request:
+    paths:
+      - 'ecs-signalwege/**'
+      - '.github/workflows/ecs-source-index-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate atlas source mapping
+        run: python3 ecs-signalwege/check-source-index.py
