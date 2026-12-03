@@ -1,0 +1,92 @@
+{
+  "scope": "Post hoc group summaries; descriptive Spearman correlations across four xenograft time-group medians only; no inference or paired longitudinal samples.",
+  "sha256": "8ba949925d02c269b112bc1f87ed9fcc4df4ef2424169477b3344b7cdf21afa8",
+  "median_tpm": {
+    "GPR55": {
+      "iMG": 0.0165,
+      "oMG": 0.1245,
+      "xMG_P7": 0.039,
+      "xMG_P12": 0.0,
+      "xMG_3week": 0.0,
+      "xMG_8week": 0.033
+    },
+    "CNR2": {
+      "iMG": 8.329,
+      "oMG": 2.7015000000000002,
+      "xMG_P7": 0.209,
+      "xMG_P12": 0.354,
+      "xMG_3week": 0.089,
+      "xMG_8week": 0.0
+    },
+    "P2RY12": {
+      "iMG": 176.8635,
+      "oMG": 64.4745,
+      "xMG_P7": 143.475,
+      "xMG_P12": 1387.614,
+      "xMG_3week": 5773.049,
+      "xMG_8week": 2808.305
+    },
+    "TMEM119": {
+      "iMG": 0.157,
+      "oMG": 0.0245,
+      "xMG_P7": 0.165,
+      "xMG_P12": 2.9080000000000004,
+      "xMG_3week": 113.71,
+      "xMG_8week": 209.682
+    },
+    "SALL1": {
+      "iMG": 0.0815,
+      "oMG": 0.0675,
+      "xMG_P7": 0.086,
+      "xMG_P12": 8.214,
+      "xMG_3week": 63.122,
+      "xMG_8week": 109.268
+    },
+    "CX3CR1": {
+      "iMG": 380.91549999999995,
+      "oMG": 220.065,
+      "xMG_P7": 263.618,
+      "xMG_P12": 996.216,
+      "xMG_3week": 2149.065,
+      "xMG_8week": 1871.273
+    },
+    "AIF1": {
+      "iMG": 604.4639999999999,
+      "oMG": 505.367,
+      "xMG_P7": 1002.668,
+      "xMG_P12": 830.5925,
+      "xMG_3week": 268.052,
+      "xMG_8week": 477.976
+    }
+  },
+  "xenograft_group_rank_associations": {
+    "GPR55": {
+      "vs_ordered_time": -0.316227766016838,
+      "vs_GPR55": 1.0
+    },
+    "CNR2": {
+      "vs_ordered_time": -0.7999999999999999,
+      "vs_GPR55": -0.21081851067789195
+    },
+    "P2RY12": {
+      "vs_ordered_time": 0.7999999999999999,
+      "vs_GPR55": -0.632455532033676
+    },
+    "TMEM119": {
+      "vs_ordered_time": 1.0,
+      "vs_GPR55": -0.316227766016838
+    },
+    "SALL1": {
+      "vs_ordered_time": 1.0,
+      "vs_GPR55": -0.316227766016838
+    },
+    "CX3CR1": {
+      "vs_ordered_time": 0.7999999999999999,
+      "vs_GPR55": -0.632455532033676
+    },
+    "AIF1": {
+      "vs_ordered_time": -0.7999999999999999,
+      "vs_GPR55": 0.632455532033676
+    }
+  }
+}
