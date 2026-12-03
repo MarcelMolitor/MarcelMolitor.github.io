@@ -1,0 +1,26 @@
+{
+  "GSE139193 transplanted": {
+    "samples": 4,
+    "expected": 0.27361875007382586,
+    "observed": 2,
+    "hypothetical_probability_zero": 0.7584371950545298,
+    "hypothetical_probability_at_least_two": 0.029642580077699984,
+    "probability_sum": 0.9999999999999999
+  },
+  "GSE139193 in_vitro": {
+    "samples": 2,
+    "expected": 0.006389776357827476,
+    "observed": 0,
+    "hypothetical_probability_zero": 0.9936102236421726,
+    "hypothetical_probability_at_least_two": 0,
+    "probability_sum": 1
+  },
+  "GSE133433 xenograft": {
+    "samples": 4,
+    "expected": 0.020837750301899816,
+    "observed": 0,
+    "hypothetical_probability_zero": 0.9793587152603239,
+    "hypothetical_probability_at_least_two": 0.00019534348546115676,
+    "probability_sum": 1
+  }
+}
