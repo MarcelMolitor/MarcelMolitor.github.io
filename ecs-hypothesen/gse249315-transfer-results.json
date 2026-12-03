@@ -1,0 +1,44 @@
+{
+  "accession": "GSE249315",
+  "scope": "Exploratory transfer; no independent preregistration, official donor metadata reconciliation, causal interpretation or scientific novelty claim.",
+  "inputs_sha256": {
+    "counts.gz": "d71d6414facb7dd5aeca8283925aaa413861f1548acd1569cf5bb9f3cc272821",
+    "series.gz": "3e8b431ea15974df518291d83328dbe7c97eb6507b21523d5f3a44692932b0ad"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "matched_region_sets": 33,
+  "donor_title_keys": 26,
+  "main_pseudocount_0.5": {
+    "rho_R848": -0.016068376068376067,
+    "rho_LPS": 0.212991452991453,
+    "contrast_R848_minus_LPS": -0.22905982905982908
+  },
+  "bootstrap": {
+    "seed": 20261203,
+    "replicates": 5000,
+    "finite": 5000,
+    "percentile_95_interval": [
+      -0.7277799633114639,
+      0.2772670505449143
+    ]
+  },
+  "pseudocount_sensitivity": {
+    "0.1": {
+      "rho_R848": 0.02222222222222222,
+      "rho_LPS": 0.22188034188034186,
+      "contrast_R848_minus_LPS": -0.19965811965811964
+    },
+    "1.0": {
+      "rho_R848": -0.03931623931623932,
+      "rho_LPS": 0.21094017094017092,
+      "contrast_R848_minus_LPS": -0.25025641025641027
+    }
+  },
+  "leave_one_donor_out_contrast_range": [
+    -0.35846153846153844,
+    -0.13
+  ]
+}
