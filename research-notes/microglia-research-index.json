@@ -237,6 +237,16 @@
       "code": [
         "/ecs-hypothesen/gse249315_mgll_response.py"
       ]
+    },
+    {
+      "title": "MGLL literature context and matched batch sensitivity",
+      "report": "/ecs-hypothesen/mgll-literature-context-report.md",
+      "results": [
+        "/ecs-hypothesen/gse255658-mgll-batch-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse255658_mgll_batch.py"
+      ]
     }
   ],
   "reproducibility": {
