@@ -1,0 +1,153 @@
+{
+  "title": "MOLITOR Research — Microglia transcriptomics",
+  "version": "2026-12-03",
+  "creator": {
+    "name": "Marcel Molitor",
+    "orcid": "https://orcid.org/0009-0001-4573-3131"
+  },
+  "status": "exploratory; Zenodo release candidate, no DOI assigned",
+  "scope": "Eight GEO accessions, not eight independent studies. No clinical evidence, independently confirmed novelty or receptor function established.",
+  "datasets": [
+    {
+      "accession": "GSE249315",
+      "type": "bulk",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE249315",
+      "report": "/ecs-hypothesen/gse249315-transfer-report.md",
+      "results": [
+        "/ecs-hypothesen/gse249315-feasibility.json",
+        "/ecs-hypothesen/gse249315-transfer-results.json",
+        "/ecs-hypothesen/gse249315-transfer-qc-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/audit_gse249315.py",
+        "/ecs-hypothesen/transfer_gse249315.py",
+        "/ecs-hypothesen/transfer_gse249315_qc.py"
+      ],
+      "related_accession": null
+    },
+    {
+      "accession": "GSE221013",
+      "type": "bulk",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE221013",
+      "report": "/ecs-hypothesen/gse221013-time-profile-report.md",
+      "results": [
+        "/ecs-hypothesen/gse221013-time-profile-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse221013_time_profile.py"
+      ],
+      "related_accession": null
+    },
+    {
+      "accession": "GSE255658",
+      "type": "bulk",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE255658",
+      "report": "/ecs-hypothesen/gpr55-microglia-model-detection-report.md",
+      "results": [
+        "/ecs-hypothesen/gse255658-detection-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse255658_detection.py"
+      ],
+      "related_accession": null
+    },
+    {
+      "accession": "GSE178846",
+      "type": "bulk_reprocessed",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE178846",
+      "report": "/ecs-hypothesen/gse178846-model-screen-report.md",
+      "results": [
+        "/ecs-hypothesen/gse178846-model-screen-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse178846_model_screen.py"
+      ],
+      "related_accession": null
+    },
+    {
+      "accession": "GSE139192",
+      "type": "bulk",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE139192",
+      "report": "/ecs-hypothesen/gse139192-environment-report.md",
+      "results": [
+        "/ecs-hypothesen/gse139192-environment-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse139192_environment_screen.py"
+      ],
+      "related_accession": "GSE139193"
+    },
+    {
+      "accession": "GSE133432",
+      "type": "bulk",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE133432",
+      "report": "/ecs-hypothesen/gse133432-environment-report.md",
+      "results": [
+        "/ecs-hypothesen/gse133432-environment-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse133432_environment_screen.py"
+      ],
+      "related_accession": "GSE133433"
+    },
+    {
+      "accession": "GSE139193",
+      "type": "single_cell",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE139193",
+      "report": "/ecs-hypothesen/gse139193-single-cell-report.md",
+      "results": [
+        "/ecs-hypothesen/gse139193-single-cell-results.json",
+        "/ecs-hypothesen/gse139193-marker-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse139193_single_cell_screen.py",
+        "/ecs-hypothesen/gse139193_marker_screen.py"
+      ],
+      "related_accession": "GSE139192"
+    },
+    {
+      "accession": "GSE133433",
+      "type": "single_cell",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE133433",
+      "report": "/ecs-hypothesen/gse133433-single-cell-report.md",
+      "results": [
+        "/ecs-hypothesen/gse133433-single-cell-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse133433_single_cell_screen.py"
+      ],
+      "related_accession": "GSE133432"
+    }
+  ],
+  "additional_analyses": [
+    {
+      "title": "Transplant robustness and normalization",
+      "report": "/ecs-hypothesen/microglia-transplant-robustness-report.md",
+      "results": [
+        "/ecs-hypothesen/microglia-transplant-robustness-results.json",
+        "/ecs-hypothesen/microglia-normalization-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/microglia_transplant_robustness.py",
+        "/ecs-hypothesen/microglia_normalization_screen.py"
+      ]
+    },
+    {
+      "title": "Conditional overlap reference",
+      "report": "/ecs-hypothesen/codetection-reference-report.md",
+      "results": [
+        "/ecs-hypothesen/codetection-reference-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/codetection_reference.py"
+      ]
+    }
+  ],
+  "reproducibility": {
+    "scripts_rerun": 13,
+    "scripts_total": 14,
+    "matched": 13,
+    "report": "/ecs-hypothesen/microglia-release-reproducibility-check.md",
+    "limitation": "Exact GENCODE v30 annotation download unavailable for one rerun."
+  }
+}
