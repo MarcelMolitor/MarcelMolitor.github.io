@@ -1,0 +1,277 @@
+{
+  "accession": "GSE178846",
+  "scope": "Descriptive reprocessed matrix; different original cohorts and cell preparations, no donor-level inference or universal model comparison.",
+  "files_sha256": {
+    "counts.gz": "327749dcf990318c55acbf2be0d03a26785700d865f217faa498ff09c13600f4",
+    "family.gz": "4eedb7a8e3ac34df2bedb0de9c8ec79d85d6b0ab8eecaaa0372da0c89c31d790",
+    "map.xlsx": "d9a89dab2b7bcdd3fd7dfa9161c2539a9eae7b17c79addd35a188f491cd25602"
+  },
+  "matrix_rows": 60617,
+  "matrix_samples": 82,
+  "groups": {
+    "iPSdMiG_new": 9,
+    "iMGL_Abud": 9,
+    "primary_Galatro": 39
+  },
+  "genes": {
+    "CNR2": {
+      "ensembl": "ENSG00000188822",
+      "groups": {
+        "iPSdMiG_new": {
+          "n": 9,
+          "positive_count_samples": 7,
+          "median_cpm": 0.42616074681091126
+        },
+        "iMGL_Abud": {
+          "n": 9,
+          "positive_count_samples": 9,
+          "median_cpm": 24.599318948451277
+        },
+        "primary_Galatro": {
+          "n": 39,
+          "positive_count_samples": 22,
+          "median_cpm": 0.1289278680810054
+        }
+      },
+      "new_protocol_line_summaries": {
+        "iLB-31f-r1 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 2,
+          "median_cpm": 1.0016542775691453
+        },
+        "ILB-C133bm-S4 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 2,
+          "median_cpm": 0.42616074681091126
+        },
+        "ILB-C14m-S11 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 3,
+          "median_cpm": 0.3860966965663166
+        }
+      }
+    },
+    "PTGS2": {
+      "ensembl": "ENSG00000073756",
+      "groups": {
+        "iPSdMiG_new": {
+          "n": 9,
+          "positive_count_samples": 7,
+          "median_cpm": 0.6944209354023606
+        },
+        "iMGL_Abud": {
+          "n": 9,
+          "positive_count_samples": 9,
+          "median_cpm": 14.648896450601208
+        },
+        "primary_Galatro": {
+          "n": 39,
+          "positive_count_samples": 39,
+          "median_cpm": 13.708387191111482
+        }
+      },
+      "new_protocol_line_summaries": {
+        "iLB-31f-r1 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 3,
+          "median_cpm": 0.6944209354023606
+        },
+        "ILB-C133bm-S4 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 3,
+          "median_cpm": 2.277804632371281
+        },
+        "ILB-C14m-S11 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 1,
+          "median_cpm": 0.0
+        }
+      }
+    },
+    "GPR55": {
+      "ensembl": "ENSG00000135898",
+      "groups": {
+        "iPSdMiG_new": {
+          "n": 9,
+          "positive_count_samples": 2,
+          "median_cpm": 0.0
+        },
+        "iMGL_Abud": {
+          "n": 9,
+          "positive_count_samples": 9,
+          "median_cpm": 1.4543405121543218
+        },
+        "primary_Galatro": {
+          "n": 39,
+          "positive_count_samples": 27,
+          "median_cpm": 1.0102424148834686
+        }
+      },
+      "new_protocol_line_summaries": {
+        "iLB-31f-r1 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 1,
+          "median_cpm": 0.0
+        },
+        "ILB-C133bm-S4 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 0,
+          "median_cpm": 0.0
+        },
+        "ILB-C14m-S11 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 1,
+          "median_cpm": 0.0
+        }
+      }
+    },
+    "P2RY12": {
+      "ensembl": "ENSG00000169313",
+      "groups": {
+        "iPSdMiG_new": {
+          "n": 9,
+          "positive_count_samples": 8,
+          "median_cpm": 0.7812235523276555
+        },
+        "iMGL_Abud": {
+          "n": 9,
+          "positive_count_samples": 9,
+          "median_cpm": 124.79626680486135
+        },
+        "primary_Galatro": {
+          "n": 39,
+          "positive_count_samples": 39,
+          "median_cpm": 644.305800568656
+        }
+      },
+      "new_protocol_line_summaries": {
+        "iLB-31f-r1 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 2,
+          "median_cpm": 0.36423791911605286
+        },
+        "ILB-C133bm-S4 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 3,
+          "median_cpm": 1.9481990569603307
+        },
+        "ILB-C14m-S11 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 3,
+          "median_cpm": 0.6652123856844394
+        }
+      }
+    },
+    "HPGD": {
+      "ensembl": "ENSG00000164120",
+      "groups": {
+        "iPSdMiG_new": {
+          "n": 9,
+          "positive_count_samples": 6,
+          "median_cpm": 0.45529739889506604
+        },
+        "iMGL_Abud": {
+          "n": 9,
+          "positive_count_samples": 9,
+          "median_cpm": 16.655661579672113
+        },
+        "primary_Galatro": {
+          "n": 39,
+          "positive_count_samples": 16,
+          "median_cpm": 0.0
+        }
+      },
+      "new_protocol_line_summaries": {
+        "iLB-31f-r1 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 3,
+          "median_cpm": 0.6797071761066916
+        },
+        "ILB-C133bm-S4 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 2,
+          "median_cpm": 0.5966250455352758
+        },
+        "ILB-C14m-S11 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 1,
+          "median_cpm": 0.0
+        }
+      }
+    },
+    "PTGES": {
+      "ensembl": "ENSG00000148344",
+      "groups": {
+        "iPSdMiG_new": {
+          "n": 9,
+          "positive_count_samples": 9,
+          "median_cpm": 1.5456531433947978
+        },
+        "iMGL_Abud": {
+          "n": 9,
+          "positive_count_samples": 5,
+          "median_cpm": 0.029786285190932172
+        },
+        "primary_Galatro": {
+          "n": 39,
+          "positive_count_samples": 27,
+          "median_cpm": 0.16795928129551696
+        }
+      },
+      "new_protocol_line_summaries": {
+        "iLB-31f-r1 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 3,
+          "median_cpm": 1.7370294500504342
+        },
+        "ILB-C133bm-S4 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 3,
+          "median_cpm": 1.6698849059659977
+        },
+        "ILB-C14m-S11 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 3,
+          "median_cpm": 0.3860966965663166
+        }
+      }
+    },
+    "TMEM119": {
+      "ensembl": "ENSG00000183160",
+      "groups": {
+        "iPSdMiG_new": {
+          "n": 9,
+          "positive_count_samples": 9,
+          "median_cpm": 11.97876113569072
+        },
+        "iMGL_Abud": {
+          "n": 9,
+          "positive_count_samples": 9,
+          "median_cpm": 0.22370588224390806
+        },
+        "primary_Galatro": {
+          "n": 39,
+          "positive_count_samples": 39,
+          "median_cpm": 256.34767538910756
+        }
+      },
+      "new_protocol_line_summaries": {
+        "iLB-31f-r1 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 3,
+          "median_cpm": 11.97876113569072
+        },
+        "ILB-C133bm-S4 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 3,
+          "median_cpm": 14.843421386364424
+        },
+        "ILB-C14m-S11 iPSCs": {
+          "n": 3,
+          "positive_count_samples": 3,
+          "median_cpm": 2.4131043535394787
+        }
+      }
+    }
+  }
+}
