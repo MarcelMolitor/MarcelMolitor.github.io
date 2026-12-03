@@ -1,0 +1,332 @@
+{
+  "accession": "GSE139193",
+  "scope": "Post hoc expected sampling without replacement to equal human UMI depth per barcode; same six samples, no independent validation or inference.",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "samples": {
+    "GSM4133419": {
+      "condition": "transplanted",
+      "barcodes": 4701,
+      "human_features": 58825,
+      "mouse_features": 55450,
+      "thresholds": {
+        "500": {
+          "eligible_barcodes": 4384,
+          "GPR55": {
+            "expected_detected_barcodes": 0.8786277760161769,
+            "expected_detection_fraction": 0.0002004169197117192,
+            "equal_barcode_weight_cpm": 0.40083383942343837,
+            "original_aggregate_cpm": 0.47778525511702036
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 11.429270369747321,
+            "expected_detection_fraction": 0.0026070415989387138,
+            "equal_barcode_weight_cpm": 5.220696568242816,
+            "original_aggregate_cpm": 5.434807276956107
+          }
+        },
+        "1000": {
+          "eligible_barcodes": 4076,
+          "GPR55": {
+            "expected_detected_barcodes": 1.7572555520323538,
+            "expected_detection_fraction": 0.0004311225593798709,
+            "equal_barcode_weight_cpm": 0.43112255937987093,
+            "original_aggregate_cpm": 0.48440908177412645
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 22.829489621576936,
+            "expected_detection_fraction": 0.005600954274184724,
+            "equal_barcode_weight_cpm": 5.6151947387577295,
+            "original_aggregate_cpm": 5.510153305180689
+          }
+        },
+        "2000": {
+          "eligible_barcodes": 3164,
+          "GPR55": {
+            "expected_detected_barcodes": 3.5145111040647077,
+            "expected_detection_fraction": 0.0011107810063415637,
+            "equal_barcode_weight_cpm": 0.5553905031707819,
+            "original_aggregate_cpm": 0.5305780063743643
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 33.520694431971464,
+            "expected_detection_fraction": 0.010594404055616772,
+            "equal_barcode_weight_cpm": 5.33391074128341,
+            "original_aggregate_cpm": 5.438424565337233
+          }
+        }
+      }
+    },
+    "GSM4133420": {
+      "condition": "transplanted",
+      "barcodes": 4577,
+      "human_features": 58825,
+      "mouse_features": 55450,
+      "thresholds": {
+        "500": {
+          "eligible_barcodes": 4227,
+          "GPR55": {
+            "expected_detected_barcodes": 0.6672802597065912,
+            "expected_detection_fraction": 0.000157861428839979,
+            "equal_barcode_weight_cpm": 0.315722857679958,
+            "original_aggregate_cpm": 0.3607285201046329
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 9.050549904358608,
+            "expected_detection_fraction": 0.0021411284372743335,
+            "equal_barcode_weight_cpm": 4.282256874548667,
+            "original_aggregate_cpm": 3.667406621063768
+          }
+        },
+        "1000": {
+          "eligible_barcodes": 3953,
+          "GPR55": {
+            "expected_detected_barcodes": 1.3345605194131824,
+            "expected_detection_fraction": 0.00033760701224720024,
+            "equal_barcode_weight_cpm": 0.33760701224720024,
+            "original_aggregate_cpm": 0.36519161512747833
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 18.101099808717215,
+            "expected_detection_fraction": 0.00457907913198007,
+            "equal_barcode_weight_cpm": 4.5790791319800705,
+            "original_aggregate_cpm": 3.7127814204626968
+          }
+        },
+        "2000": {
+          "eligible_barcodes": 3201,
+          "GPR55": {
+            "expected_detected_barcodes": 2.6691210388263653,
+            "expected_detection_fraction": 0.0008338397497114543,
+            "equal_barcode_weight_cpm": 0.4169198748557271,
+            "original_aggregate_cpm": 0.393046766866079
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 20.912980102560148,
+            "expected_detection_fraction": 0.006533264636851031,
+            "equal_barcode_weight_cpm": 3.2666323184255153,
+            "original_aggregate_cpm": 3.275389723883991
+          }
+        }
+      }
+    },
+    "GSM4133421": {
+      "condition": "transplanted",
+      "barcodes": 6240,
+      "human_features": 58825,
+      "mouse_features": 55450,
+      "thresholds": {
+        "500": {
+          "eligible_barcodes": 5957,
+          "GPR55": {
+            "expected_detected_barcodes": 0.7093413071568762,
+            "expected_detection_fraction": 0.00011907693590009672,
+            "equal_barcode_weight_cpm": 0.23815387180019343,
+            "original_aggregate_cpm": 0.26179549719075107
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 1.1597106189126734,
+            "expected_detection_fraction": 0.00019468031205517432,
+            "equal_barcode_weight_cpm": 0.3893606241103486,
+            "original_aggregate_cpm": 0.3665136960670515
+          }
+        },
+        "1000": {
+          "eligible_barcodes": 5512,
+          "GPR55": {
+            "expected_detected_barcodes": 1.4186826143137523,
+            "expected_detection_fraction": 0.0002573807355431336,
+            "equal_barcode_weight_cpm": 0.25738073554313357,
+            "original_aggregate_cpm": 0.26632362763035194
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 2.3194212378253467,
+            "expected_detection_fraction": 0.0004207948544675883,
+            "equal_barcode_weight_cpm": 0.4207948544675883,
+            "original_aggregate_cpm": 0.3728530786824928
+          }
+        },
+        "2000": {
+          "eligible_barcodes": 4117,
+          "GPR55": {
+            "expected_detected_barcodes": 2.8373652286275046,
+            "expected_detection_fraction": 0.0006891827128072637,
+            "equal_barcode_weight_cpm": 0.34459135640363187,
+            "original_aggregate_cpm": 0.29977189157682355
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 2.679978616688891,
+            "expected_detection_fraction": 0.0006509542425768498,
+            "equal_barcode_weight_cpm": 0.3254771212884249,
+            "original_aggregate_cpm": 0.35972626989218826
+          }
+        }
+      }
+    },
+    "GSM4133422": {
+      "condition": "transplanted",
+      "barcodes": 6921,
+      "human_features": 58825,
+      "mouse_features": 55450,
+      "thresholds": {
+        "500": {
+          "eligible_barcodes": 6578,
+          "GPR55": {
+            "expected_detected_barcodes": 1.9194746692292026,
+            "expected_detection_fraction": 0.00029180216923520866,
+            "equal_barcode_weight_cpm": 0.5836043384704174,
+            "original_aggregate_cpm": 0.4941114619459352
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 0.0,
+            "expected_detection_fraction": 0.0,
+            "equal_barcode_weight_cpm": 0.0,
+            "original_aggregate_cpm": 0.0
+          }
+        },
+        "1000": {
+          "eligible_barcodes": 5549,
+          "GPR55": {
+            "expected_detected_barcodes": 2.8308848223293737,
+            "expected_detection_fraction": 0.0005101612583040861,
+            "equal_barcode_weight_cpm": 0.510161258304086,
+            "original_aggregate_cpm": 0.4490415992885983
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 0.0,
+            "expected_detection_fraction": 0.0,
+            "equal_barcode_weight_cpm": 0.0,
+            "original_aggregate_cpm": 0.0
+          }
+        },
+        "2000": {
+          "eligible_barcodes": 3241,
+          "GPR55": {
+            "expected_detected_barcodes": 3.2350254222488894,
+            "expected_detection_fraction": 0.0009981565634831502,
+            "equal_barcode_weight_cpm": 0.49907828174157515,
+            "original_aggregate_cpm": 0.4048491208296492
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 0.0,
+            "expected_detection_fraction": 0.0,
+            "equal_barcode_weight_cpm": 0.0,
+            "original_aggregate_cpm": 0.0
+          }
+        }
+      }
+    },
+    "GSM4133423": {
+      "condition": "in_vitro",
+      "barcodes": 6076,
+      "human_features": 58825,
+      "mouse_features": 0,
+      "thresholds": {
+        "500": {
+          "eligible_barcodes": 6076,
+          "GPR55": {
+            "expected_detected_barcodes": 0.09423294383716548,
+            "expected_detection_fraction": 1.5509042764510446e-05,
+            "equal_barcode_weight_cpm": 0.03101808552902089,
+            "original_aggregate_cpm": 0.02736131874551856
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 3.7710635673889517,
+            "expected_detection_fraction": 0.0006206490400574311,
+            "equal_barcode_weight_cpm": 1.2412980801148623,
+            "original_aggregate_cpm": 1.0397301123297051
+          }
+        },
+        "1000": {
+          "eligible_barcodes": 5947,
+          "GPR55": {
+            "expected_detected_barcodes": 0.18846588767433095,
+            "expected_detection_fraction": 3.169091771890549e-05,
+            "equal_barcode_weight_cpm": 0.03169091771890549,
+            "original_aggregate_cpm": 0.0274280209873731
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 7.542127134777903,
+            "expected_detection_fraction": 0.0012682238329877087,
+            "equal_barcode_weight_cpm": 1.2682238329877087,
+            "original_aggregate_cpm": 1.0422647975201778
+          }
+        },
+        "2000": {
+          "eligible_barcodes": 5741,
+          "GPR55": {
+            "expected_detected_barcodes": 0.3769317753486619,
+            "expected_detection_fraction": 6.565611833280995e-05,
+            "equal_barcode_weight_cpm": 0.03282805916640497,
+            "original_aggregate_cpm": 0.027680500808907275
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 13.298539983841522,
+            "expected_detection_fraction": 0.0023164152558511624,
+            "equal_barcode_weight_cpm": 1.1582076279255809,
+            "original_aggregate_cpm": 1.0241785299295691
+          }
+        }
+      }
+    },
+    "GSM4133424": {
+      "condition": "in_vitro",
+      "barcodes": 7785,
+      "human_features": 58825,
+      "mouse_features": 0,
+      "thresholds": {
+        "500": {
+          "eligible_barcodes": 7785,
+          "GPR55": {
+            "expected_detected_barcodes": 0.0,
+            "expected_detection_fraction": 0.0,
+            "equal_barcode_weight_cpm": 0.0,
+            "original_aggregate_cpm": 0.0
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 3.239617100905935,
+            "expected_detection_fraction": 0.0004161357868857977,
+            "equal_barcode_weight_cpm": 0.8322715737715954,
+            "original_aggregate_cpm": 0.6665442096322234
+          }
+        },
+        "1000": {
+          "eligible_barcodes": 7587,
+          "GPR55": {
+            "expected_detected_barcodes": 0.0,
+            "expected_detection_fraction": 0.0,
+            "equal_barcode_weight_cpm": 0.0,
+            "original_aggregate_cpm": 0.0
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 6.47923420181187,
+            "expected_detection_fraction": 0.0008539915911179478,
+            "equal_barcode_weight_cpm": 0.8539915911179479,
+            "original_aggregate_cpm": 0.6702231765573147
+          }
+        },
+        "2000": {
+          "eligible_barcodes": 6692,
+          "GPR55": {
+            "expected_detected_barcodes": 0.0,
+            "expected_detection_fraction": 0.0,
+            "equal_barcode_weight_cpm": 0.0,
+            "original_aggregate_cpm": 0.0
+          },
+          "CNR2": {
+            "expected_detected_barcodes": 10.154179249424208,
+            "expected_detection_fraction": 0.0015173609159330856,
+            "equal_barcode_weight_cpm": 0.7586804579665429,
+            "original_aggregate_cpm": 0.630882538986036
+          }
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "raw.tar": "bc86898c96a3c995443364bc5cdec6d3d525fa35bd91b6e22aa1f2ca68d7263d",
+    "family.gz": "be3932873c3a473895fbf2ad8b884ecd801a1084b82a3c0ac2ceca6cdd978930"
+  }
+}
