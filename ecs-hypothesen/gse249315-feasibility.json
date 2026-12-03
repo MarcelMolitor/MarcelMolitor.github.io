@@ -1,0 +1,118 @@
+{
+  "accession": "GSE249315",
+  "scope": "Descriptive feasibility; sample-title-derived donor/region keys, no independent metadata/QC reconciliation; no inferential testing or causal claims.",
+  "files": {
+    "counts.gz": "d71d6414facb7dd5aeca8283925aaa413861f1548acd1569cf5bb9f3cc272821",
+    "series.gz": "3e8b431ea15974df518291d83328dbe7c97eb6507b21523d5f3a44692932b0ad",
+    "gencode30.gtf.gz": "b44273041d018ecdbc6f79dec871fa865e144a3fee54ee1e4eaed7ef592ce92f"
+  },
+  "matrix": {
+    "rows": 58929,
+    "samples": 398,
+    "matched_metadata_titles": 398,
+    "discordant_treatment_excluded": 1,
+    "matched_lps_unstim_pairs_excluding_na": 108,
+    "donor_title_keys": 54,
+    "pairs_by_region": {
+      "GTS": 19,
+      "SVZ": 27,
+      "GFM": 28,
+      "THA": 19,
+      "CC": 14,
+      "GFS": 1
+    }
+  },
+  "genes": {
+    "GPR55": {
+      "ensembl": "ENSG00000135898.10",
+      "status": "present",
+      "positive_counts_samples": 334,
+      "cpm_ge_1_samples": 210,
+      "median_cpm_all": 1.1820978530494317,
+      "paired_unstim_positive": 95,
+      "paired_lps_positive": 99,
+      "median_donor_mean_log2cpm_difference": 0.20213033194460195,
+      "donors_positive_difference": 35,
+      "donors_negative_difference": 18,
+      "donors_zero_difference": 1
+    },
+    "CNR2": {
+      "ensembl": "ENSG00000188822.8",
+      "status": "present",
+      "positive_counts_samples": 376,
+      "cpm_ge_1_samples": 301,
+      "median_cpm_all": 4.327940614788231,
+      "paired_unstim_positive": 103,
+      "paired_lps_positive": 105,
+      "median_donor_mean_log2cpm_difference": 0.17412833052922894,
+      "donors_positive_difference": 31,
+      "donors_negative_difference": 23,
+      "donors_zero_difference": 0
+    },
+    "PTGS2": {
+      "ensembl": "ENSG00000073756.12",
+      "status": "present",
+      "positive_counts_samples": 398,
+      "cpm_ge_1_samples": 397,
+      "median_cpm_all": 119.01820791743522,
+      "paired_unstim_positive": 108,
+      "paired_lps_positive": 108,
+      "median_donor_mean_log2cpm_difference": 1.5482118854519227,
+      "donors_positive_difference": 46,
+      "donors_negative_difference": 8,
+      "donors_zero_difference": 0
+    },
+    "PTGES": {
+      "ensembl": "ENSG00000148344.11",
+      "status": "present",
+      "positive_counts_samples": 376,
+      "cpm_ge_1_samples": 280,
+      "median_cpm_all": 2.1471462937172503,
+      "paired_unstim_positive": 104,
+      "paired_lps_positive": 102,
+      "median_donor_mean_log2cpm_difference": 0.19583656111160863,
+      "donors_positive_difference": 35,
+      "donors_negative_difference": 18,
+      "donors_zero_difference": 1
+    },
+    "HPGD": {
+      "ensembl": "ENSG00000164120.14",
+      "status": "present",
+      "positive_counts_samples": 336,
+      "cpm_ge_1_samples": 194,
+      "median_cpm_all": 0.9727616468104897,
+      "paired_unstim_positive": 93,
+      "paired_lps_positive": 91,
+      "median_donor_mean_log2cpm_difference": 0.09858687283218132,
+      "donors_positive_difference": 29,
+      "donors_negative_difference": 22,
+      "donors_zero_difference": 3
+    },
+    "P2RY12": {
+      "ensembl": "ENSG00000169313.9",
+      "status": "present",
+      "positive_counts_samples": 397,
+      "cpm_ge_1_samples": 384,
+      "median_cpm_all": 11.464537417044493,
+      "paired_unstim_positive": 108,
+      "paired_lps_positive": 108,
+      "median_donor_mean_log2cpm_difference": -0.04186326225671927,
+      "donors_positive_difference": 26,
+      "donors_negative_difference": 28,
+      "donors_zero_difference": 0
+    },
+    "TMEM119": {
+      "ensembl": "ENSG00000183160.9",
+      "status": "present",
+      "positive_counts_samples": 397,
+      "cpm_ge_1_samples": 394,
+      "median_cpm_all": 15.094927785296166,
+      "paired_unstim_positive": 108,
+      "paired_lps_positive": 108,
+      "median_donor_mean_log2cpm_difference": -0.9510702271039013,
+      "donors_positive_difference": 9,
+      "donors_negative_difference": 45,
+      "donors_zero_difference": 0
+    }
+  }
+}
