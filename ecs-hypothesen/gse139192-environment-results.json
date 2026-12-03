@@ -1,0 +1,215 @@
+{
+  "accession": "GSE139192",
+  "scope": "Descriptive bulk RNA counts, one iPSC line, transplantation and culture confounded with selection and host context. No replicate pairing or biological generalization.",
+  "files_sha256": {
+    "counts.gz": "358002805ac4e6e83c485bc0719f96bc0188eef64fdd8147c1062884caba85e1",
+    "family.gz": "4759f0cbf59dcd9aeb15da1505a2bce837178cbc6dd26853f27dbe542c4d3f01"
+  },
+  "matrix_rows": 58336,
+  "group_sizes": {
+    "iMPs": 6,
+    "in_vivo.10d": 6,
+    "in_vivo.60d": 6,
+    "in_vitro.10d": 6,
+    "in_vitro.60d": 6
+  },
+  "genes": {
+    "PTGS2": {
+      "ensembl": "ENSG00000073756",
+      "groups": {
+        "iMPs": {
+          "positive_count_samples": 6,
+          "median_cpm": 1.5332519596978413
+        },
+        "in_vivo.10d": {
+          "positive_count_samples": 6,
+          "median_cpm": 1.148756492020889
+        },
+        "in_vivo.60d": {
+          "positive_count_samples": 6,
+          "median_cpm": 0.6813397377630864
+        },
+        "in_vitro.10d": {
+          "positive_count_samples": 6,
+          "median_cpm": 0.5962054191673251
+        },
+        "in_vitro.60d": {
+          "positive_count_samples": 6,
+          "median_cpm": 2.406739446388065
+        }
+      }
+    },
+    "GPR55": {
+      "ensembl": "ENSG00000135898",
+      "groups": {
+        "iMPs": {
+          "positive_count_samples": 2,
+          "median_cpm": 0.0
+        },
+        "in_vivo.10d": {
+          "positive_count_samples": 1,
+          "median_cpm": 0.0
+        },
+        "in_vivo.60d": {
+          "positive_count_samples": 6,
+          "median_cpm": 0.6753547870454429
+        },
+        "in_vitro.10d": {
+          "positive_count_samples": 0,
+          "median_cpm": 0.0
+        },
+        "in_vitro.60d": {
+          "positive_count_samples": 3,
+          "median_cpm": 0.014554157402339056
+        }
+      }
+    },
+    "PTGES": {
+      "ensembl": "ENSG00000148344",
+      "groups": {
+        "iMPs": {
+          "positive_count_samples": 6,
+          "median_cpm": 0.24300046696461292
+        },
+        "in_vivo.10d": {
+          "positive_count_samples": 2,
+          "median_cpm": 0.0
+        },
+        "in_vivo.60d": {
+          "positive_count_samples": 1,
+          "median_cpm": 0.0
+        },
+        "in_vitro.10d": {
+          "positive_count_samples": 3,
+          "median_cpm": 0.05584229955909154
+        },
+        "in_vitro.60d": {
+          "positive_count_samples": 5,
+          "median_cpm": 0.1949516491175309
+        }
+      }
+    },
+    "HPGD": {
+      "ensembl": "ENSG00000164120",
+      "groups": {
+        "iMPs": {
+          "positive_count_samples": 6,
+          "median_cpm": 0.6674514210807091
+        },
+        "in_vivo.10d": {
+          "positive_count_samples": 3,
+          "median_cpm": 0.027973078038342026
+        },
+        "in_vivo.60d": {
+          "positive_count_samples": 3,
+          "median_cpm": 0.01381231685731117
+        },
+        "in_vitro.10d": {
+          "positive_count_samples": 6,
+          "median_cpm": 0.6269617592574666
+        },
+        "in_vitro.60d": {
+          "positive_count_samples": 6,
+          "median_cpm": 76.5355923728971
+        }
+      }
+    },
+    "P2RY12": {
+      "ensembl": "ENSG00000169313",
+      "groups": {
+        "iMPs": {
+          "positive_count_samples": 6,
+          "median_cpm": 137.00900426288626
+        },
+        "in_vivo.10d": {
+          "positive_count_samples": 6,
+          "median_cpm": 1626.196649969407
+        },
+        "in_vivo.60d": {
+          "positive_count_samples": 6,
+          "median_cpm": 6799.645941462055
+        },
+        "in_vitro.10d": {
+          "positive_count_samples": 6,
+          "median_cpm": 18.945454497228244
+        },
+        "in_vitro.60d": {
+          "positive_count_samples": 6,
+          "median_cpm": 4.715566847012434
+        }
+      }
+    },
+    "TMEM119": {
+      "ensembl": "ENSG00000183160",
+      "groups": {
+        "iMPs": {
+          "positive_count_samples": 6,
+          "median_cpm": 16.57201778713735
+        },
+        "in_vivo.10d": {
+          "positive_count_samples": 6,
+          "median_cpm": 9.549066006593662
+        },
+        "in_vivo.60d": {
+          "positive_count_samples": 6,
+          "median_cpm": 688.9106277616451
+        },
+        "in_vitro.10d": {
+          "positive_count_samples": 6,
+          "median_cpm": 38.30438475105222
+        },
+        "in_vitro.60d": {
+          "positive_count_samples": 6,
+          "median_cpm": 216.37894155041562
+        }
+      }
+    },
+    "CNR2": {
+      "ensembl": "ENSG00000188822",
+      "groups": {
+        "iMPs": {
+          "positive_count_samples": 6,
+          "median_cpm": 5.342110174469237
+        },
+        "in_vivo.10d": {
+          "positive_count_samples": 6,
+          "median_cpm": 2.263191884898968
+        },
+        "in_vivo.60d": {
+          "positive_count_samples": 5,
+          "median_cpm": 0.14320362452212004
+        },
+        "in_vitro.10d": {
+          "positive_count_samples": 6,
+          "median_cpm": 1.4152815661633282
+        },
+        "in_vitro.60d": {
+          "positive_count_samples": 6,
+          "median_cpm": 0.5877462105877255
+        }
+      }
+    }
+  },
+  "bulk_codetection": {
+    "iMPs": {
+      "both_positive": 2,
+      "n": 6
+    },
+    "in_vivo.10d": {
+      "both_positive": 1,
+      "n": 6
+    },
+    "in_vivo.60d": {
+      "both_positive": 5,
+      "n": 6
+    },
+    "in_vitro.10d": {
+      "both_positive": 0,
+      "n": 6
+    },
+    "in_vitro.60d": {
+      "both_positive": 3,
+      "n": 6
+    }
+  }
+}
