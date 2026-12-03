@@ -307,6 +307,16 @@
       "code": [
         "/ecs-hypothesen/gse249315_triad_marker_context.py"
       ]
+    },
+    {
+      "title": "GSE249315 triad baseline transcriptional context",
+      "report": "/ecs-hypothesen/gse249315-triad-baseline-report.md",
+      "results": [
+        "/ecs-hypothesen/gse249315-triad-baseline-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse249315_triad_baseline.py"
+      ]
     }
   ],
   "reproducibility": {
