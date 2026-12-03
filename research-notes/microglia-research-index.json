@@ -277,6 +277,16 @@
       "code": [
         "/ecs-hypothesen/gse249315_ecs_regional_panel.py"
       ]
+    },
+    {
+      "title": "GSE255658 batch-matched metabolic panel transfer",
+      "report": "/ecs-hypothesen/gse255658-ecs-batch-panel-report.md",
+      "results": [
+        "/ecs-hypothesen/gse255658-ecs-batch-panel-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse255658_ecs_batch_panel.py"
+      ]
     }
   ],
   "reproducibility": {
