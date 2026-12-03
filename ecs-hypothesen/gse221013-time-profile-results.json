@@ -1,0 +1,308 @@
+{
+  "accession": "GSE221013",
+  "scope": "Descriptive independent dataset, not direct replication; human one iPSC line, mouse primary cells; 0h untreated versus 4h and 24h LPS; no assumed replicate pairing or inference.",
+  "files_sha256": {
+    "raw.tar": "c00da4e24c245b020f1c9fed8e466e0ad2c21e9bc1b1e4dc9553b60ff720ac0b",
+    "family.soft.gz": "3dc6ccf3682aacde6b4d810f12cc9255063aa0cd4ddf9a2cc06d845eb4950e20"
+  },
+  "models": {
+    "Mouse microglia": {
+      "group_sizes": {
+        "0h": 3,
+        "4h": 3,
+        "24h": 3
+      },
+      "genes": {
+        "GPR55": {
+          "gene_id": "ENSMUSG00000049608",
+          "groups": {
+            "0h": {
+              "positive_samples": 0,
+              "median_cpm": 0.0,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "4h": {
+              "positive_samples": 2,
+              "median_cpm": 0.04182792202020497,
+              "median_log2cpm_difference_vs_0h": 0.11590664697687769
+            },
+            "24h": {
+              "positive_samples": 2,
+              "median_cpm": 1.5491478697898367,
+              "median_log2cpm_difference_vs_0h": 2.035024095288718
+            }
+          }
+        },
+        "CNR2": {
+          "gene_id": "ENSMUSG00000062585",
+          "groups": {
+            "0h": {
+              "positive_samples": 3,
+              "median_cpm": 45.70669198535415,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "4h": {
+              "positive_samples": 1,
+              "median_cpm": 0.0,
+              "median_log2cpm_difference_vs_0h": -6.530029903128993
+            },
+            "24h": {
+              "positive_samples": 3,
+              "median_cpm": 4.119831457287178,
+              "median_log2cpm_difference_vs_0h": -3.322189683559385
+            }
+          }
+        },
+        "PTGS2": {
+          "gene_id": "ENSMUSG00000032487",
+          "groups": {
+            "0h": {
+              "positive_samples": 3,
+              "median_cpm": 3.625138048255112,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "4h": {
+              "positive_samples": 3,
+              "median_cpm": 385.78365940267,
+              "median_log2cpm_difference_vs_0h": 6.549074439518407
+            },
+            "24h": {
+              "positive_samples": 3,
+              "median_cpm": 2055.897310101378,
+              "median_log2cpm_difference_vs_0h": 8.961460914592882
+            }
+          }
+        },
+        "PTGES": {
+          "gene_id": "ENSMUSG00000050737",
+          "groups": {
+            "0h": {
+              "positive_samples": 3,
+              "median_cpm": 5.749269432120019,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "4h": {
+              "positive_samples": 3,
+              "median_cpm": 68.13856606790418,
+              "median_log2cpm_difference_vs_0h": 3.4572599665647665
+            },
+            "24h": {
+              "positive_samples": 3,
+              "median_cpm": 1064.6736668703484,
+              "median_log2cpm_difference_vs_0h": 7.4131854105316295
+            }
+          }
+        },
+        "HPGD": {
+          "gene_id": "ENSMUSG00000031613",
+          "groups": {
+            "0h": {
+              "positive_samples": 3,
+              "median_cpm": 13.764621912547605,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "4h": {
+              "positive_samples": 3,
+              "median_cpm": 2.214366591389314,
+              "median_log2cpm_difference_vs_0h": -2.3937540248316638
+            },
+            "24h": {
+              "positive_samples": 0,
+              "median_cpm": 0.0,
+              "median_log2cpm_difference_vs_0h": -4.834369603312682
+            }
+          }
+        },
+        "P2RY12": {
+          "gene_id": "ENSMUSG00000036353",
+          "groups": {
+            "0h": {
+              "positive_samples": 3,
+              "median_cpm": 5.872468062808305,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "4h": {
+              "positive_samples": 3,
+              "median_cpm": 2.3638704620261644,
+              "median_log2cpm_difference_vs_0h": -1.1538859994387989
+            },
+            "24h": {
+              "positive_samples": 3,
+              "median_cpm": 1.3460835454502662,
+              "median_log2cpm_difference_vs_0h": -1.7873843934850957
+            }
+          }
+        },
+        "TMEM119": {
+          "gene_id": "ENSMUSG00000054675",
+          "groups": {
+            "0h": {
+              "positive_samples": 3,
+              "median_cpm": 8.283027815560198,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "4h": {
+              "positive_samples": 2,
+              "median_cpm": 1.9206447503962587,
+              "median_log2cpm_difference_vs_0h": -1.8593270052672723
+            },
+            "24h": {
+              "positive_samples": 3,
+              "median_cpm": 0.7580936384077923,
+              "median_log2cpm_difference_vs_0h": -2.8034790684465323
+            }
+          }
+        }
+      }
+    },
+    "Human microglia-like cells": {
+      "group_sizes": {
+        "0h": 4,
+        "4h": 4,
+        "24h": 4
+      },
+      "genes": {
+        "GPR55": {
+          "gene_id": "ENSG00000135898",
+          "groups": {
+            "0h": {
+              "positive_samples": 0,
+              "median_cpm": 0.0,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "4h": {
+              "positive_samples": 0,
+              "median_cpm": 0.0,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "24h": {
+              "positive_samples": 0,
+              "median_cpm": 0.0,
+              "median_log2cpm_difference_vs_0h": 0.0
+            }
+          }
+        },
+        "CNR2": {
+          "gene_id": "ENSG00000188822",
+          "groups": {
+            "0h": {
+              "positive_samples": 4,
+              "median_cpm": 0.787717569195426,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "4h": {
+              "positive_samples": 4,
+              "median_cpm": 0.36778994517747654,
+              "median_log2cpm_difference_vs_0h": -0.5250436332352354
+            },
+            "24h": {
+              "positive_samples": 3,
+              "median_cpm": 0.3119379043531235,
+              "median_log2cpm_difference_vs_0h": -0.6519530568995747
+            }
+          }
+        },
+        "PTGS2": {
+          "gene_id": "ENSG00000073756",
+          "groups": {
+            "0h": {
+              "positive_samples": 4,
+              "median_cpm": 5.242276333673216,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "4h": {
+              "positive_samples": 4,
+              "median_cpm": 80.07982156395971,
+              "median_log2cpm_difference_vs_0h": 3.7682304408761698
+            },
+            "24h": {
+              "positive_samples": 4,
+              "median_cpm": 15.251660152519484,
+              "median_log2cpm_difference_vs_0h": 1.1807557816575351
+            }
+          }
+        },
+        "PTGES": {
+          "gene_id": "ENSG00000148344",
+          "groups": {
+            "0h": {
+              "positive_samples": 4,
+              "median_cpm": 4.479496261930757,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "4h": {
+              "positive_samples": 4,
+              "median_cpm": 6.169377428178527,
+              "median_log2cpm_difference_vs_0h": 0.28535299012881143
+            },
+            "24h": {
+              "positive_samples": 4,
+              "median_cpm": 9.479059018848542,
+              "median_log2cpm_difference_vs_0h": 1.055464529840724
+            }
+          }
+        },
+        "HPGD": {
+          "gene_id": "ENSG00000164120",
+          "groups": {
+            "0h": {
+              "positive_samples": 3,
+              "median_cpm": 1.026357278309741,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "4h": {
+              "positive_samples": 3,
+              "median_cpm": 0.7097989935641731,
+              "median_log2cpm_difference_vs_0h": -0.4610318685657635
+            },
+            "24h": {
+              "positive_samples": 3,
+              "median_cpm": 0.16743337247495588,
+              "median_log2cpm_difference_vs_0h": -1.1755410911677289
+            }
+          }
+        },
+        "P2RY12": {
+          "gene_id": "ENSG00000169313",
+          "groups": {
+            "0h": {
+              "positive_samples": 3,
+              "median_cpm": 0.8914812595824871,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "4h": {
+              "positive_samples": 3,
+              "median_cpm": 0.3477830130423698,
+              "median_log2cpm_difference_vs_0h": -0.5497785213275397
+            },
+            "24h": {
+              "positive_samples": 0,
+              "median_cpm": 0.0,
+              "median_log2cpm_difference_vs_0h": -1.307691793647215
+            }
+          }
+        },
+        "TMEM119": {
+          "gene_id": "ENSG00000183160",
+          "groups": {
+            "0h": {
+              "positive_samples": 4,
+              "median_cpm": 5.978763790395243,
+              "median_log2cpm_difference_vs_0h": 0.0
+            },
+            "4h": {
+              "positive_samples": 4,
+              "median_cpm": 3.3367222281893665,
+              "median_log2cpm_difference_vs_0h": -0.762018064409475
+            },
+            "24h": {
+              "positive_samples": 4,
+              "median_cpm": 10.161717406547526,
+              "median_log2cpm_difference_vs_0h": 0.6735323591914293
+            }
+          }
+        }
+      }
+    }
+  }
+}
