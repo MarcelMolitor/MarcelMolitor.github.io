@@ -174,6 +174,16 @@
       "code": [
         "/ecs-hypothesen/gse139193_depth_standardization.py"
       ]
+    },
+    {
+      "title": "GSE226705 cross-study normalization sensitivity",
+      "report": "/ecs-hypothesen/gse226705-normalization-report.md",
+      "results": [
+        "/ecs-hypothesen/gse226705-normalization-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse226705_normalization.py"
+      ]
     }
   ],
   "reproducibility": {
