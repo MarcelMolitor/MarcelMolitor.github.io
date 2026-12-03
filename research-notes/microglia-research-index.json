@@ -350,6 +350,16 @@
       "code": [
         "/ecs-hypothesen/gse255658_abhd6_baseline.py"
       ]
+    },
+    {
+      "title": "GSE241858 MGLL normalization and untreated-control sensitivity",
+      "report": "/ecs-hypothesen/gse241858-mgll-normalization-report.md",
+      "results": [
+        "/ecs-hypothesen/gse241858-mgll-normalization-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse241858_mgll_normalization.py"
+      ]
     }
   ],
   "reproducibility": {
