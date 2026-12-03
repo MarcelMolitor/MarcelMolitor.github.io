@@ -1,0 +1,326 @@
+{
+  "accession": "GSE139193",
+  "scope": "Post-result marker sensitivity on same dataset; marker counts are not definitive cell identity. No independent validation, inferential testing or functional claims. Human and mouse endogenous gene UMIs only, exclude eGFP.",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "samples": {
+    "GSM4133419": {
+      "condition": "transplanted",
+      "barcodes": 4701,
+      "human_features": 58825,
+      "mouse_features": 55450,
+      "thresholds": {
+        "0": {
+          "eligible_barcodes": 4076,
+          "GPR55_positive": 8,
+          "CNR2_positive": 89,
+          "both_positive": 1,
+          "expected_both_if_independent": 0.1746810598626104,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 3120.5,
+          "median_depth_GPR55_positive": 6996.5
+        },
+        "1": {
+          "eligible_barcodes": 4036,
+          "GPR55_positive": 8,
+          "CNR2_positive": 87,
+          "both_positive": 1,
+          "expected_both_if_independent": 0.17244796828543113,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 3148.0,
+          "median_depth_GPR55_positive": 6996.5
+        },
+        "2": {
+          "eligible_barcodes": 3744,
+          "GPR55_positive": 7,
+          "CNR2_positive": 82,
+          "both_positive": 1,
+          "expected_both_if_independent": 0.15331196581196582,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 3377.5,
+          "median_depth_GPR55_positive": 7051.0
+        },
+        "3": {
+          "eligible_barcodes": 2882,
+          "GPR55_positive": 6,
+          "CNR2_positive": 69,
+          "both_positive": 1,
+          "expected_both_if_independent": 0.1436502428868841,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 4143.0,
+          "median_depth_GPR55_positive": 7226.5
+        }
+      }
+    },
+    "GSM4133420": {
+      "condition": "transplanted",
+      "barcodes": 4577,
+      "human_features": 58825,
+      "mouse_features": 55450,
+      "thresholds": {
+        "0": {
+          "eligible_barcodes": 3953,
+          "GPR55_positive": 6,
+          "CNR2_positive": 61,
+          "both_positive": 1,
+          "expected_both_if_independent": 0.09258790791803694,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 3411.0,
+          "median_depth_GPR55_positive": 4298.0
+        },
+        "1": {
+          "eligible_barcodes": 3931,
+          "GPR55_positive": 6,
+          "CNR2_positive": 61,
+          "both_positive": 1,
+          "expected_both_if_independent": 0.09310607987789367,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 3424.0,
+          "median_depth_GPR55_positive": 4298.0
+        },
+        "2": {
+          "eligible_barcodes": 3699,
+          "GPR55_positive": 6,
+          "CNR2_positive": 58,
+          "both_positive": 1,
+          "expected_both_if_independent": 0.09407948094079481,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 3589.0,
+          "median_depth_GPR55_positive": 4298.0
+        },
+        "3": {
+          "eligible_barcodes": 2788,
+          "GPR55_positive": 6,
+          "CNR2_positive": 45,
+          "both_positive": 1,
+          "expected_both_if_independent": 0.09684361549497848,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 4341.5,
+          "median_depth_GPR55_positive": 4298.0
+        }
+      }
+    },
+    "GSM4133421": {
+      "condition": "transplanted",
+      "barcodes": 6240,
+      "human_features": 58825,
+      "mouse_features": 55450,
+      "thresholds": {
+        "0": {
+          "eligible_barcodes": 5512,
+          "GPR55_positive": 5,
+          "CNR2_positive": 7,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.00634978229317852,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 3101.0,
+          "median_depth_GPR55_positive": 3077.0
+        },
+        "1": {
+          "eligible_barcodes": 5491,
+          "GPR55_positive": 5,
+          "CNR2_positive": 7,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.006374066654525588,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 3107.0,
+          "median_depth_GPR55_positive": 3077.0
+        },
+        "2": {
+          "eligible_barcodes": 5256,
+          "GPR55_positive": 5,
+          "CNR2_positive": 7,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.006659056316590563,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 3182.5,
+          "median_depth_GPR55_positive": 3077.0
+        },
+        "3": {
+          "eligible_barcodes": 4407,
+          "GPR55_positive": 4,
+          "CNR2_positive": 6,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.005445881552076242,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 3430.0,
+          "median_depth_GPR55_positive": 3486.5
+        }
+      }
+    },
+    "GSM4133422": {
+      "condition": "transplanted",
+      "barcodes": 6921,
+      "human_features": 58825,
+      "mouse_features": 55450,
+      "thresholds": {
+        "0": {
+          "eligible_barcodes": 5549,
+          "GPR55_positive": 6,
+          "CNR2_positive": 0,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.0,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 2194.0,
+          "median_depth_GPR55_positive": 2184.0
+        },
+        "1": {
+          "eligible_barcodes": 5527,
+          "GPR55_positive": 6,
+          "CNR2_positive": 0,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.0,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 2200.0,
+          "median_depth_GPR55_positive": 2184.0
+        },
+        "2": {
+          "eligible_barcodes": 5234,
+          "GPR55_positive": 6,
+          "CNR2_positive": 0,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.0,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 2249.0,
+          "median_depth_GPR55_positive": 2184.0
+        },
+        "3": {
+          "eligible_barcodes": 4142,
+          "GPR55_positive": 5,
+          "CNR2_positive": 0,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.0,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 2383.5,
+          "median_depth_GPR55_positive": 2249.0
+        }
+      }
+    },
+    "GSM4133423": {
+      "condition": "in_vitro",
+      "barcodes": 6076,
+      "human_features": 58825,
+      "mouse_features": 0,
+      "thresholds": {
+        "0": {
+          "eligible_barcodes": 5947,
+          "GPR55_positive": 1,
+          "CNR2_positive": 38,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.006389776357827476,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 5653.0,
+          "median_depth_GPR55_positive": 5306.0
+        },
+        "1": {
+          "eligible_barcodes": 5736,
+          "GPR55_positive": 1,
+          "CNR2_positive": 37,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.006450488145048815,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 5742.0,
+          "median_depth_GPR55_positive": 5306.0
+        },
+        "2": {
+          "eligible_barcodes": 2601,
+          "GPR55_positive": 1,
+          "CNR2_positive": 19,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.007304882737408689,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 6501.0,
+          "median_depth_GPR55_positive": 5306.0
+        },
+        "3": {
+          "eligible_barcodes": 56,
+          "GPR55_positive": 0,
+          "CNR2_positive": 0,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.0,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 8055.0,
+          "median_depth_GPR55_positive": null
+        }
+      }
+    },
+    "GSM4133424": {
+      "condition": "in_vitro",
+      "barcodes": 7785,
+      "human_features": 58825,
+      "mouse_features": 0,
+      "thresholds": {
+        "0": {
+          "eligible_barcodes": 7587,
+          "GPR55_positive": 0,
+          "CNR2_positive": 19,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.0,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 3456.0,
+          "median_depth_GPR55_positive": null
+        },
+        "1": {
+          "eligible_barcodes": 7215,
+          "GPR55_positive": 0,
+          "CNR2_positive": 19,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.0,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 3531.0,
+          "median_depth_GPR55_positive": null
+        },
+        "2": {
+          "eligible_barcodes": 2460,
+          "GPR55_positive": 0,
+          "CNR2_positive": 6,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.0,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 3994.0,
+          "median_depth_GPR55_positive": null
+        },
+        "3": {
+          "eligible_barcodes": 56,
+          "GPR55_positive": 0,
+          "CNR2_positive": 0,
+          "both_positive": 0,
+          "expected_both_if_independent": 0.0,
+          "GPR55_positive_with_multiple_umis": 0,
+          "both_positive_with_multiple_umis_each": 0,
+          "median_depth_all": 4820.5,
+          "median_depth_GPR55_positive": null
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "raw.tar": "bc86898c96a3c995443364bc5cdec6d3d525fa35bd91b6e22aa1f2ca68d7263d",
+    "family.gz": "be3932873c3a473895fbf2ad8b884ecd801a1084b82a3c0ac2ceca6cdd978930"
+  }
+}
