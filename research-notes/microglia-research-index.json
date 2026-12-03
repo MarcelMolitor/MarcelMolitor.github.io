@@ -370,6 +370,16 @@
       "code": [
         "/ecs-hypothesen/gse241858_trem2_context.py"
       ]
+    },
+    {
+      "title": "GSE255658 PILRA genotype context",
+      "report": "/ecs-hypothesen/gse255658-pilra-mgll-report.md",
+      "results": [
+        "/ecs-hypothesen/gse255658-pilra-mgll-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse255658_pilra_mgll.py"
+      ]
     }
   ],
   "reproducibility": {
