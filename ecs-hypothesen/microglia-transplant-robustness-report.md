@@ -15,3 +15,10 @@ At ≥1 CPM all selected samples in both studies are below threshold for GPR55. 
 [Code](microglia_transplant_robustness.py) · [Aggregate JSON](microglia-transplant-robustness-results.json). Download exact count matrices per linked dataset reports, rename to counts.gz in separate folders; run `python3 microglia_transplant_robustness.py /path/to/GSE139192 /path/to/GSE133432`.
 
 Next: register a future independent matched-model analysis and verify target abundance and receptor function; retain negative and threshold-sensitive findings. Do not claim a discovery without stronger evidence.
+
+## Normalization sensitivity — 2026-12-03
+Post-result test on the same selected samples: unnormalized reported counts, library-sum adjustment, median-ratio size factors (all-positive reference genes), and positive-count upper quartile normalization. Each factor vector was geometrically centered within its comparison. This is a descriptive sensitivity calculation, not a fitted DESeq2 model or independent biological validation.
+
+All four methods in both datasets produced the same direction: GPR55 group median higher after transplantation and CNR2 group median lower. Median-ratio reference: 17,303 all-positive genes in GSE139192 and 13,950 in GSE133432. Within-sample log2((GPR55+p)/(CNR2+p)) group medians were higher in transplanted samples for p=0.1, 0.5 and 1; pseudocounts matter, especially at these low values, and this ratio is not receptor stoichiometry. At p=0.5 the medians were −4.094 → 2.345 (GSE139192) and −4.697 → −1.233 (GSE133432). No pooling, p-values or discovery claims. Cell composition and preparation remain potential explanations; normalization sensitivity does not solve these confounders.
+
+[Normalization code](microglia_normalization_screen.py) · [Aggregate results](microglia-normalization-results.json). Run with NumPy (2.3.5 used) and the count-file folders described above: `python3 microglia_normalization_screen.py /path/to/GSE139192 /path/to/GSE133432`.
