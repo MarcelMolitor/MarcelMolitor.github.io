@@ -227,6 +227,16 @@
       "code": [
         "/ecs-hypothesen/gse255658_mgll_transfer.py"
       ]
+    },
+    {
+      "title": "GSE249315 primary human MGLL stimulus response",
+      "report": "/ecs-hypothesen/gse249315-mgll-report.md",
+      "results": [
+        "/ecs-hypothesen/gse249315-mgll-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse249315_mgll_response.py"
+      ]
     }
   ],
   "reproducibility": {
