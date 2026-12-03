@@ -317,6 +317,16 @@
       "code": [
         "/ecs-hypothesen/gse249315_triad_baseline.py"
       ]
+    },
+    {
+      "title": "ABHD6 baseline component exclusion sensitivity",
+      "report": "/ecs-hypothesen/gse249315-abhd6-component-report.md",
+      "results": [
+        "/ecs-hypothesen/gse249315-abhd6-component-results.json"
+      ],
+      "code": [
+        "/ecs-hypothesen/gse249315_abhd6_component.py"
+      ]
     }
   ],
   "reproducibility": {
