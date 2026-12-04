@@ -1,0 +1,21 @@
+name: ECS prospective endpoint regression tests
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse204702-endpoint-tests.yml'
+      - 'ecs-hypothesen/gse204702_prospective_endpoints.py'
+      - 'ecs-hypothesen/test_gse204702_prospective_endpoints.py'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - run: python -m unittest -v test_gse204702_prospective_endpoints
+        working-directory: ecs-hypothesen
