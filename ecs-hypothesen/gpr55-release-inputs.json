@@ -1,0 +1,78 @@
+{
+  "status": "candidate package, not licensed or deposited",
+  "source_commit": "81b22bcc154f6a78fa0150ea8b4b9c8f948d206c",
+  "files": [
+    {
+      "path": "ecs-hypothesen/gpr55-integrated-research-report.md",
+      "blob": "b46e2b714f729499ff39ab5c50d46de970af17c4"
+    },
+    {
+      "path": "ecs-hypothesen/gse204702-prospective-results.json",
+      "blob": "56ab3cfccfdc73bb244b10cddf5f1d70fe9eb6aa"
+    },
+    {
+      "path": "ecs-hypothesen/gse204702-chemistry-depth-summary.json",
+      "blob": "00a76a22d9176c728066517f202e7a0367cffe05"
+    },
+    {
+      "path": "ecs-hypothesen/gse204702-donor-cluster-gpr55-summary.json",
+      "blob": "9d1bac0254ae0f7559e567a56f1123e9a192af76"
+    },
+    {
+      "path": "ecs-hypothesen/gse204702-rarefaction-results.json",
+      "blob": "4cf3a94ca00f55bff146f0832034604be757ac79"
+    },
+    {
+      "path": "ecs-hypothesen/gse204702-pathway-panel-results.json",
+      "blob": "9f1710a8b617171f2e1aca68a4451ac57b845807"
+    },
+    {
+      "path": "ecs-hypothesen/gse137444-matrix-audit-results.json",
+      "blob": "b33aae978e6df5723fa5ee03cd98744c53c0d3eb"
+    },
+    {
+      "path": "ecs-hypothesen/gse137444-expression-results.json",
+      "blob": "916b54099582b8054faec14301ffedb4f23098b6"
+    },
+    {
+      "path": "ecs-hypothesen/gse137444-marker-depth-results.json",
+      "blob": "69c843e1cd77b8e7d675d285f92da3ab17c278da"
+    },
+    {
+      "path": "ecs-hypothesen/gse137444-marker-depth-complete-audit.json",
+      "blob": "ad89ae06dfbe8e221c6c1e1aab892153ebe73199"
+    },
+    {
+      "path": "ecs-hypothesen/gse137444-endpoint-lock.md",
+      "blob": "18b5432e20986b344977be1e512bf9d03760797b"
+    },
+    {
+      "path": "ecs-hypothesen/gse137444-provenance-audit.md",
+      "blob": "c396c0b77b3041d9c7fe57d77c785fab891f7e0a"
+    },
+    {
+      "path": "ecs-hypothesen/gse137444-marker-interpretation-plan.md",
+      "blob": "2289a6f9c3be0b681d96df1d56daf3e869a6c6fe"
+    },
+    {
+      "path": ".github/workflows/ecs-gse137444-expression.yml",
+      "blob": "d625d9ca49a5f98fc7bc5fe793efab63bccd6aab"
+    },
+    {
+      "path": ".github/workflows/ecs-gse137444-marker-depth.yml",
+      "blob": "932612de54bb5316e22da4cc9c8e7f0cc0a01ddd"
+    },
+    {
+      "path": ".github/workflows/ecs-gse204702-donor-cluster.yml",
+      "blob": "15edde3ebb2bd779dcd7deb5e41bd46c9eab671d"
+    },
+    {
+      "path": "ecs-hypothesen/gse204702_prospective_endpoints.py",
+      "blob": "a4d9e69d3af15c346879ada5dda80a7dc46cdb64"
+    },
+    {
+      "path": "ecs-hypothesen/test_gse204702_prospective_endpoints.py",
+      "blob": "7d1f6777fc3e3f9ad2e27d45e4118c7c49b81630"
+    }
+  ]
+}
