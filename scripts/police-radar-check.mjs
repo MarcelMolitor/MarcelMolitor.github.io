@@ -606,6 +606,31 @@ try {
   });
 } catch (error) { errors.push('Regional comparison setup: ' + error.message); }
 
+
+try {
+  const { $, document } = fakePage();
+  document.createElementNS = (_, tag) => Object.assign(fakeNode(), { tag });
+  const source = extract('const data=[["Baden-Württemberg"', 'function render(){const y=Number(year.value),selected=land.value;');
+  const { statRecords, statComparisonRegion, statCompareRecords, renderTrend } = runInNewContext(source + ';({statRecords,statComparisonRegion,statCompareRecords,renderTrend})', { document });
+  test('Regional comparison: arbitrary state pair', () => {
+    const rows = statCompareRecords('Rheinland-Pfalz', 2025, 'Bayern');
+    assert.equal(rows.length, 10);
+    assert.equal(rows.filter(r => r[0] === 'Bayern').length, 5);
+  });
+  test('Regional comparison: Germany can be primary', () => assert.equal(statCompareRecords('Deutschland', 2025, 'Berlin').length, 10));
+  test('Regional comparison: same or unknown target rejected', () => {
+    assert.equal(statComparisonRegion('Bayern', 'Bayern'), '');
+    assert.equal(statComparisonRegion('Bayern', 'Unknown'), '');
+    assert.equal(statComparisonRegion('', 'Bayern'), '');
+  });
+  renderTrend('Rheinland-Pfalz', statRecords('Rheinland-Pfalz', 2025), 'Bayern');
+  test('Regional comparison: secondary region plotted', () => {
+    assert.equal($('stat-trend-svg').children.filter(node => node.tag === 'polyline').length, 2);
+    assert.match($('stat-trend-title').textContent, /Rheinland-Pfalz \/ Bayern/);
+    assert.match($('stat-trend-national').textContent, /2025: 4\.371/);
+  });
+} catch (error) { errors.push('Regional pair comparison setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
