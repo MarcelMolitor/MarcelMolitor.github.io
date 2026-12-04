@@ -1,0 +1,945 @@
+{
+  "source_blob": "916b54099582b8054faec14301ffedb4f23098b6",
+  "scope": "Post-outcome exploratory aggregate sensitivity; no inferential tests, no cell-type assignment, no depth matching",
+  "thresholds": [
+    {
+      "threshold": 0,
+      "n": 28062,
+      "positive": 173,
+      "loo": [
+        {
+          "excluded": "RM101",
+          "n": 22842,
+          "positive": 152,
+          "fraction": 0.006654408545661501,
+          "equal_prefix_mean": 0.005345167724911379
+        },
+        {
+          "excluded": "RM102",
+          "n": 22482,
+          "positive": 76,
+          "fraction": 0.0033804821635085845,
+          "equal_prefix_mean": 0.0031184137184020896
+        },
+        {
+          "excluded": "RM65",
+          "n": 23584,
+          "positive": 161,
+          "fraction": 0.006826662143826323,
+          "equal_prefix_mean": 0.005569037850292339
+        },
+        {
+          "excluded": "RM66",
+          "n": 24950,
+          "positive": 158,
+          "fraction": 0.0063326653306613225,
+          "equal_prefix_mean": 0.005212323906888943
+        },
+        {
+          "excluded": "RM67",
+          "n": 26142,
+          "positive": 173,
+          "fraction": 0.006617703312676918,
+          "equal_prefix_mean": 0.006015665809202566
+        },
+        {
+          "excluded": "RM77",
+          "n": 24424,
+          "positive": 161,
+          "fraction": 0.006591876842450049,
+          "equal_prefix_mean": 0.005465913197877662
+        },
+        {
+          "excluded": "RM95",
+          "n": 23948,
+          "positive": 157,
+          "fraction": 0.006555871053950226,
+          "equal_prefix_mean": 0.005367472647640421
+        }
+      ],
+      "markers": [
+        {
+          "gene": "P2RY12",
+          "codetection": 157,
+          "marker_positive": 21776,
+          "positive_fraction": 0.9075144508670521,
+          "negative_fraction": 0.7751801785650256,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0.7619047619047619,
+              "negative_marker_fraction": 0.7593768032313907
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 97,
+              "positive_marker_fraction": 0.9587628865979382,
+              "negative_marker_fraction": 0.8188947656392486
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 12,
+              "positive_marker_fraction": 0.75,
+              "negative_marker_fraction": 0.5638154948499776
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 15,
+              "positive_marker_fraction": 0.8666666666666667,
+              "negative_marker_fraction": 0.8766548272521796
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0.6666666666666666
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 1,
+              "negative_marker_fraction": 0.902095973524545
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0.875,
+              "negative_marker_fraction": 0.8289409468033186
+            }
+          ]
+        },
+        {
+          "gene": "TMEM119",
+          "codetection": 99,
+          "marker_positive": 9746,
+          "positive_fraction": 0.5722543352601156,
+          "negative_fraction": 0.34590698841837286,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0.6666666666666666,
+              "negative_marker_fraction": 0.3327562992883247
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 97,
+              "positive_marker_fraction": 0.6494845360824743,
+              "negative_marker_fraction": 0.5557176728068576
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 12,
+              "positive_marker_fraction": 0.25,
+              "negative_marker_fraction": 0.19793999104343932
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 15,
+              "positive_marker_fraction": 0.6,
+              "negative_marker_fraction": 0.4552793025508557
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0.29583333333333334
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 0.5,
+              "negative_marker_fraction": 0.25344732487589633
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0.25,
+              "negative_marker_fraction": 0.2657393850658858
+            }
+          ]
+        },
+        {
+          "gene": "AIF1",
+          "codetection": 161,
+          "marker_positive": 21285,
+          "positive_fraction": 0.930635838150289,
+          "negative_fraction": 0.7574312452938434,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0.9047619047619048,
+              "negative_marker_fraction": 0.7672629351798422
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 97,
+              "positive_marker_fraction": 1,
+              "negative_marker_fraction": 0.9208462520517965
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 12,
+              "positive_marker_fraction": 0.6666666666666666,
+              "negative_marker_fraction": 0.5575459023734886
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 15,
+              "positive_marker_fraction": 1,
+              "negative_marker_fraction": 0.8563125605424604
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0.8640625
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 0.9166666666666666,
+              "negative_marker_fraction": 0.6825703254274683
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0.6875,
+              "negative_marker_fraction": 0.6857003416300634
+            }
+          ]
+        },
+        {
+          "gene": "CNR1",
+          "codetection": 0,
+          "marker_positive": 30,
+          "positive_fraction": 0,
+          "negative_fraction": 0.001075692925526193,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 97,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.0023709648002918113
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 12,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 15,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.002206287920573635
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.0021961932650073207
+            }
+          ]
+        },
+        {
+          "gene": "CNR2",
+          "codetection": 5,
+          "marker_positive": 465,
+          "positive_fraction": 0.028901734104046242,
+          "negative_fraction": 0.016493958191401627,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0.047619047619047616,
+              "negative_marker_fraction": 0.0103866128101558
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 97,
+              "positive_marker_fraction": 0.020618556701030927,
+              "negative_marker_fraction": 0.015320080248039394
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 12,
+              "positive_marker_fraction": 0.08333333333333333,
+              "negative_marker_fraction": 0.019928347514554412
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 15,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.029060381013884404
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0.019791666666666666
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.009376723662437948
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0.0625,
+              "negative_marker_fraction": 0.017325524646168863
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 1000,
+      "n": 25689,
+      "positive": 172,
+      "loo": [
+        {
+          "excluded": "RM101",
+          "n": 20804,
+          "positive": 151,
+          "fraction": 0.007258219573159008,
+          "equal_prefix_mean": 0.00575459221834048
+        },
+        {
+          "excluded": "RM102",
+          "n": 20467,
+          "positive": 76,
+          "fraction": 0.0037132945717496457,
+          "equal_prefix_mean": 0.0034071110672228744
+        },
+        {
+          "excluded": "RM65",
+          "n": 21663,
+          "positive": 160,
+          "fraction": 0.007385865300281586,
+          "equal_prefix_mean": 0.005974300247166417
+        },
+        {
+          "excluded": "RM66",
+          "n": 22753,
+          "positive": 157,
+          "fraction": 0.0069001889860677715,
+          "equal_prefix_mean": 0.005619572598138505
+        },
+        {
+          "excluded": "RM67",
+          "n": 23989,
+          "positive": 172,
+          "fraction": 0.00716995289507691,
+          "equal_prefix_mean": 0.006471071235740685
+        },
+        {
+          "excluded": "RM77",
+          "n": 22546,
+          "positive": 160,
+          "fraction": 0.007096602501552382,
+          "equal_prefix_mean": 0.005834736523682142
+        },
+        {
+          "excluded": "RM95",
+          "n": 21912,
+          "positive": 156,
+          "fraction": 0.007119386637458927,
+          "equal_prefix_mean": 0.005765043524153004
+        }
+      ],
+      "markers": [
+        {
+          "gene": "P2RY12",
+          "codetection": 156,
+          "marker_positive": 20881,
+          "positive_fraction": 0.9069767441860465,
+          "negative_fraction": 0.8122036289532468,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0.7619047619047619,
+              "negative_marker_fraction": 0.7890625
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 96,
+              "positive_marker_fraction": 0.9583333333333334,
+              "negative_marker_fraction": 0.8609051892313695
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 12,
+              "positive_marker_fraction": 0.75,
+              "negative_marker_fraction": 0.5956651718983558
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 15,
+              "positive_marker_fraction": 0.8666666666666667,
+              "negative_marker_fraction": 0.906538856555974
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0.7211764705882353
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 1,
+              "negative_marker_fraction": 0.9450654742893644
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0.875,
+              "negative_marker_fraction": 0.864131879819197
+            }
+          ]
+        },
+        {
+          "gene": "TMEM119",
+          "codetection": 99,
+          "marker_positive": 9576,
+          "positive_fraction": 0.5755813953488372,
+          "negative_fraction": 0.37139945918407336,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0.6666666666666666,
+              "negative_marker_fraction": 0.35176809210526316
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 96,
+              "positive_marker_fraction": 0.65625,
+              "negative_marker_fraction": 0.5866172454155287
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 12,
+              "positive_marker_fraction": 0.25,
+              "negative_marker_fraction": 0.21524663677130046
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 15,
+              "positive_marker_fraction": 0.6,
+              "negative_marker_fraction": 0.47586442998972955
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0.3270588235294118
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 0.5,
+              "negative_marker_fraction": 0.28201852443308845
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0.25,
+              "negative_marker_fraction": 0.2834352565806966
+            }
+          ]
+        },
+        {
+          "gene": "AIF1",
+          "codetection": 160,
+          "marker_positive": 20449,
+          "positive_fraction": 0.9302325581395349,
+          "negative_fraction": 0.7951169808363052,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0.9047619047619048,
+              "negative_marker_fraction": 0.796875
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 96,
+              "positive_marker_fraction": 1,
+              "negative_marker_fraction": 0.9467420991026141
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 12,
+              "positive_marker_fraction": 0.6666666666666666,
+              "negative_marker_fraction": 0.5931738913801694
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 15,
+              "positive_marker_fraction": 1,
+              "negative_marker_fraction": 0.8801780212256076
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0.9058823529411765
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 0.9166666666666666,
+              "negative_marker_fraction": 0.7566272756307889
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0.6875,
+              "negative_marker_fraction": 0.7176282903483117
+            }
+          ]
+        },
+        {
+          "gene": "CNR1",
+          "codetection": 0,
+          "marker_positive": 28,
+          "positive_fraction": 0,
+          "negative_fraction": 0.0010973076772347846,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 96,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.002536090518923137
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 12,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 15,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.002235707441711913
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.002127093858016485
+            }
+          ]
+        },
+        {
+          "gene": "CNR2",
+          "codetection": 5,
+          "marker_positive": 460,
+          "positive_fraction": 0.029069767441860465,
+          "negative_fraction": 0.01783124975506525,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0.047619047619047616,
+              "negative_marker_fraction": 0.011101973684210526
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 96,
+              "positive_marker_fraction": 0.020833333333333332,
+              "negative_marker_fraction": 0.016387046429964885
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 12,
+              "positive_marker_fraction": 0.08333333333333333,
+              "negative_marker_fraction": 0.02142501245640259
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 15,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.030811365970558027
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0.02235294117647059
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.010220376876397317
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0.0625,
+              "negative_marker_fraction": 0.018877957989896305
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 2000,
+      "n": 22573,
+      "positive": 169,
+      "loo": [
+        {
+          "excluded": "RM101",
+          "n": 18228,
+          "positive": 148,
+          "fraction": 0.008119376782971253,
+          "equal_prefix_mean": 0.006263289973069204
+        },
+        {
+          "excluded": "RM102",
+          "n": 17687,
+          "positive": 73,
+          "fraction": 0.004127325154067959,
+          "equal_prefix_mean": 0.003794151262952655
+        },
+        {
+          "excluded": "RM65",
+          "n": 19138,
+          "positive": 159,
+          "fraction": 0.00830807816908768,
+          "equal_prefix_mean": 0.006583612204839117
+        },
+        {
+          "excluded": "RM66",
+          "n": 19851,
+          "positive": 155,
+          "fraction": 0.007808170873003879,
+          "equal_prefix_mean": 0.00621160072970221
+        },
+        {
+          "excluded": "RM67",
+          "n": 21065,
+          "positive": 169,
+          "fraction": 0.008022786612864942,
+          "equal_prefix_mean": 0.007068813563402921
+        },
+        {
+          "excluded": "RM77",
+          "n": 20164,
+          "positive": 157,
+          "fraction": 0.007786153540964094,
+          "equal_prefix_mean": 0.00623859355510072
+        },
+        {
+          "excluded": "RM95",
+          "n": 19305,
+          "positive": 153,
+          "fraction": 0.007925407925407926,
+          "equal_prefix_mean": 0.006252820091350697
+        }
+      ],
+      "markers": [
+        {
+          "gene": "P2RY12",
+          "codetection": 154,
+          "marker_positive": 18827,
+          "positive_fraction": 0.9112426035502958,
+          "negative_fraction": 0.8334672379932155,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0.7619047619047619,
+              "negative_marker_fraction": 0.81313598519889
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 96,
+              "positive_marker_fraction": 0.9583333333333334,
+              "negative_marker_fraction": 0.8866388308977036
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 10,
+              "positive_marker_fraction": 0.8,
+              "negative_marker_fraction": 0.6145985401459854
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 14,
+              "positive_marker_fraction": 0.8571428571428571,
+              "negative_marker_fraction": 0.922082717872969
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0.7493368700265252
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 1,
+              "negative_marker_fraction": 0.9620358781810596
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0.875,
+              "negative_marker_fraction": 0.8831488314883149
+            }
+          ]
+        },
+        {
+          "gene": "TMEM119",
+          "codetection": 98,
+          "marker_positive": 9177,
+          "positive_fraction": 0.5798816568047337,
+          "negative_fraction": 0.40524013569005535,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0.6666666666666666,
+              "negative_marker_fraction": 0.3808973172987974
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 96,
+              "positive_marker_fraction": 0.65625,
+              "negative_marker_fraction": 0.6152400835073069
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 10,
+              "positive_marker_fraction": 0.2,
+              "negative_marker_fraction": 0.23445255474452556
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 14,
+              "positive_marker_fraction": 0.6428571428571429,
+              "negative_marker_fraction": 0.4966765140324963
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0.3574270557029178
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 0.5,
+              "negative_marker_fraction": 0.3316645807259074
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0.25,
+              "negative_marker_fraction": 0.30842558425584254
+            }
+          ]
+        },
+        {
+          "gene": "AIF1",
+          "codetection": 158,
+          "marker_positive": 18842,
+          "positive_fraction": 0.9349112426035503,
+          "negative_fraction": 0.8339582217461168,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0.9047619047619048,
+              "negative_marker_fraction": 0.8283996299722479
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 96,
+              "positive_marker_fraction": 1,
+              "negative_marker_fraction": 0.9663883089770355
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 10,
+              "positive_marker_fraction": 0.7,
+              "negative_marker_fraction": 0.6262773722627737
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 14,
+              "positive_marker_fraction": 1,
+              "negative_marker_fraction": 0.9002954209748892
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0.9330238726790451
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 0.9166666666666666,
+              "negative_marker_fraction": 0.838130997079683
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0.6875,
+              "negative_marker_fraction": 0.7607626076260763
+            }
+          ]
+        },
+        {
+          "gene": "CNR1",
+          "codetection": 0,
+          "marker_positive": 27,
+          "positive_fraction": 0,
+          "negative_fraction": 0.001205141938939475,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 96,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.0027139874739039666
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 10,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 14,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.0025031289111389237
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.0024600246002460025
+            }
+          ]
+        },
+        {
+          "gene": "CNR2",
+          "codetection": 5,
+          "marker_positive": 440,
+          "positive_fraction": 0.029585798816568046,
+          "negative_fraction": 0.019416175682913765,
+          "within_prefix": [
+            {
+              "prefix": "RM101",
+              "positive_n": 21,
+              "positive_marker_fraction": 0.047619047619047616,
+              "negative_marker_fraction": 0.01179463459759482
+            },
+            {
+              "prefix": "RM102",
+              "positive_n": 96,
+              "positive_marker_fraction": 0.020833333333333332,
+              "negative_marker_fraction": 0.01753653444676409
+            },
+            {
+              "prefix": "RM65",
+              "positive_n": 10,
+              "positive_marker_fraction": 0.1,
+              "negative_marker_fraction": 0.022773722627737226
+            },
+            {
+              "prefix": "RM66",
+              "positive_n": 14,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.03249630723781388
+            },
+            {
+              "prefix": "RM67",
+              "positive_n": 0,
+              "positive_marker_fraction": null,
+              "negative_marker_fraction": 0.023872679045092837
+            },
+            {
+              "prefix": "RM77",
+              "positive_n": 12,
+              "positive_marker_fraction": 0,
+              "negative_marker_fraction": 0.012515644555694618
+            },
+            {
+              "prefix": "RM95",
+              "positive_n": 16,
+              "positive_marker_fraction": 0.0625,
+              "negative_marker_fraction": 0.020910209102091022
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
