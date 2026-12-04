@@ -105,3 +105,17 @@ Equal counts and zero top-level annotations outside the reconstructed QC set imp
 | PM057 | 2000 | 1004 | 3 | 0 | 4 | 0 |
 
 At the common >=1000 RNA UMI threshold, three of nine GPR55-positive barcodes from the earlier all-barcode pilot fall within the provisional microglia assignments. All three are in PM057, each with a single target UMI, and remain at >=2000. No double detection. These sparse transcript observations cannot establish receptor protein, disease differences, absence in PM051, or independent biological validation. The thresholds are depth sensitivity filters, not independent samples. No cluster-specific or donor-level conclusions. Next verify positional mapping independently and assess ambient RNA and cell-state labels before expansion.
+
+### Post-result population contrast (2026-12-04)
+[Successful workflow 47441593049](https://github.com/MarcelMolitor/marcelmolitor.github.io/actions/runs/47441593049); [aggregate JSON](gse204702-population-contrast-results.json). The same two matrices and provisional positional assignments were partitioned into microglia, other author-annotated cells and barcodes outside author QC. No additional RNA minimum in this table.
+
+| Library | Population | Barcodes | GPR55+ | CNR1+ | CNR2+ |
+|---|---|---:|---:|---:|---:|
+| PM051 | Microglia | 2459 | 0 | 4 | 4 |
+| PM051 | Other annotated | 176 | 2 | 18 | 3 |
+| PM051 | Outside author QC | 471 | 1 | 4 | 0 |
+| PM057 | Microglia | 1141 | 3 | 0 | 4 |
+| PM057 | Other annotated | 146 | 3 | 0 | 0 |
+| PM057 | Outside author QC | 347 | 0 | 0 | 2 |
+
+GPR55 detection fraction is descriptively higher in other annotated cells in each library at all three additional RNA minima (0, 1000, 2000). Pooled descriptive rates at minimum 0 are 3/3600 versus 5/322 (0.0833% versus 1.5528%; crude ratio 18.63). Pooling is not donor-level inference. Other annotated cells comprise heterogeneous populations; excluded barcodes are not an interpretable cell population. No GPR55/CNR2 double detection across these groups. Sparse counts, depth differences, ambient RNA, cell composition, provisional column mapping and post-result selection limit interpretation. No enrichment test, disease comparison, receptor protein claim or independent replication. Next resolve actual top-level cluster identities and verify the original reader ordering, then prespecify donor-stratified analysis in additional independent libraries.
