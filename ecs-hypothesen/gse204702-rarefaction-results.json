@@ -1,0 +1,1292 @@
+{
+  "run_id": 47446032625,
+  "summary": [
+    {
+      "depth": 1000,
+      "chemistry": "v2",
+      "libraries": 10,
+      "eligible": 11410,
+      "targets": {
+        "GPR55": {
+          "expected_positive": 0.7299270072992701,
+          "mean_donor_expected_fraction": 0.00009958076497943657,
+          "pooled_expected_fraction": 0.00006397256856260035
+        },
+        "CNR1": {
+          "expected_positive": 0.3395585738539898,
+          "mean_donor_expected_fraction": 0.000046324498479398335,
+          "pooled_expected_fraction": 0.00002975973478124363
+        },
+        "CNR2": {
+          "expected_positive": 11.257368436135371,
+          "mean_donor_expected_fraction": 0.0010792468743583488,
+          "pooled_expected_fraction": 0.0009866230005377188
+        }
+      }
+    },
+    {
+      "depth": 1000,
+      "chemistry": "v3",
+      "libraries": 8,
+      "eligible": 13263,
+      "targets": {
+        "GPR55": {
+          "expected_positive": 8.348669462008276,
+          "mean_donor_expected_fraction": 0.000834824140921142,
+          "pooled_expected_fraction": 0.0006294706674212679
+        },
+        "CNR1": {
+          "expected_positive": 3.181197403786706,
+          "mean_donor_expected_fraction": 0.00021796153650658498,
+          "pooled_expected_fraction": 0.0002398550406232908
+        },
+        "CNR2": {
+          "expected_positive": 5.423104551624056,
+          "mean_donor_expected_fraction": 0.000458235279514387,
+          "pooled_expected_fraction": 0.0004088897347224652
+        }
+      }
+    },
+    {
+      "depth": 2000,
+      "chemistry": "v2",
+      "libraries": 10,
+      "eligible": 5617,
+      "targets": {
+        "GPR55": {
+          "expected_positive": 0,
+          "mean_donor_expected_fraction": 0,
+          "pooled_expected_fraction": 0
+        },
+        "CNR1": {
+          "expected_positive": 0.6791171477079796,
+          "mean_donor_expected_fraction": 0.0010779637265206025,
+          "pooled_expected_fraction": 0.00012090388956880534
+        },
+        "CNR2": {
+          "expected_positive": 7.621370875275962,
+          "mean_donor_expected_fraction": 0.0016251277343741772,
+          "pooled_expected_fraction": 0.0013568401059775614
+        }
+      }
+    },
+    {
+      "depth": 2000,
+      "chemistry": "v3",
+      "libraries": 8,
+      "eligible": 10691,
+      "targets": {
+        "GPR55": {
+          "expected_positive": 11.77154650486426,
+          "mean_donor_expected_fraction": 0.0016030326178294336,
+          "pooled_expected_fraction": 0.001101070667371084
+        },
+        "CNR1": {
+          "expected_positive": 2.7038135670380177,
+          "mean_donor_expected_fraction": 0.00022398960369726117,
+          "pooled_expected_fraction": 0.0002529055810530369
+        },
+        "CNR2": {
+          "expected_positive": 9.555053519000209,
+          "mean_donor_expected_fraction": 0.001131057576562084,
+          "pooled_expected_fraction": 0.0008937474061360218
+        }
+      }
+    }
+  ],
+  "scope": "post-outcome exact UMI rarefaction expectations, not observed counts or causal chemistry inference",
+  "results": [
+    {
+      "accession": "GSM6186021",
+      "library": "DeJager_MO_LOAD11_G",
+      "filename": "GSM6186021_DeJager_MO_LOAD11_G_filtered_feature_bc_matrix.h5",
+      "donor_group": 1,
+      "chemistry": "v2",
+      "stage": "prospective",
+      "raw_columns": 1359,
+      "author_qc_pass": 1272,
+      "top_level": 1272,
+      "microglia": 1263,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 10,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 1118,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 1,
+              "expected_retained_positive": 0.423728813559322,
+              "expected_fraction": 0.00037900609441799825,
+              "expected_retained_umis": 0.423728813559322
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 748,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 1,
+              "expected_retained_positive": 0.847457627118644,
+              "expected_fraction": 0.0011329647421372247,
+              "expected_retained_umis": 0.847457627118644
+            }
+          }
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "accession": "GSM6186022",
+      "library": "MA001",
+      "filename": "GSM6186022_MA001_filtered_feature_bc_matrix.h5",
+      "donor_group": 2,
+      "chemistry": "v3",
+      "stage": "prospective",
+      "raw_columns": 2177,
+      "author_qc_pass": 1684,
+      "top_level": 1684,
+      "microglia": 1579,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 19.69236078997186,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 1468,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 9,
+              "expected_retained_positive": 2.7499708294367133,
+              "expected_fraction": 0.0018732771317688784,
+              "expected_retained_umis": 2.7499708294367133
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 3,
+              "expected_retained_positive": 0.8073680497070765,
+              "expected_fraction": 0.0005499782354952838,
+              "expected_retained_umis": 0.8073680497070768
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 1069,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 7,
+              "expected_retained_positive": 3.052227775748584,
+              "expected_fraction": 0.002855217750934129,
+              "expected_retained_umis": 3.052227775748584
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 3,
+              "expected_retained_positive": 1.614736099414153,
+              "expected_fraction": 0.0015105108507148298,
+              "expected_retained_umis": 1.6147360994141535
+            }
+          }
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "accession": "GSM6186026",
+      "library": "PM004",
+      "filename": "GSM6186026_PM004_filtered_feature_bc_matrix.h5",
+      "donor_group": 3,
+      "chemistry": "v2",
+      "stage": "prospective",
+      "raw_columns": 2438,
+      "author_qc_pass": 2108,
+      "top_level": 2108,
+      "microglia": 2102,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 10,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 1827,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 6,
+              "expected_retained_positive": 2.82340161118767,
+              "expected_fraction": 0.0015453758134579474,
+              "expected_retained_umis": 2.82340161118767
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 1085,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 4,
+              "expected_retained_positive": 2.9711880298531117,
+              "expected_fraction": 0.002738422147330057,
+              "expected_retained_umis": 2.9711880298531117
+            }
+          }
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "accession": "GSM6186028",
+      "library": "PM006",
+      "filename": "GSM6186028_PM006_filtered_feature_bc_matrix.h5",
+      "donor_group": 4,
+      "chemistry": "v2",
+      "stage": "prospective",
+      "raw_columns": 3516,
+      "author_qc_pass": 3209,
+      "top_level": 3209,
+      "microglia": 3181,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 10,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 2553,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 3,
+              "expected_retained_positive": 1.0749948279970876,
+              "expected_fraction": 0.000421071221307124,
+              "expected_retained_umis": 1.0749948279970878
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 1447,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 3,
+              "expected_retained_positive": 2.1499896559941756,
+              "expected_fraction": 0.0014858256088418629,
+              "expected_retained_umis": 2.1499896559941756
+            }
+          }
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "accession": "GSM6186030",
+      "library": "PM013",
+      "filename": "GSM6186030_PM013_filtered_feature_bc_matrix.h5",
+      "donor_group": 5,
+      "chemistry": "v2",
+      "stage": "prospective",
+      "raw_columns": 1294,
+      "author_qc_pass": 1169,
+      "top_level": 1169,
+      "microglia": 1133,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 10,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 948,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 607,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            }
+          }
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "accession": "GSM6186032",
+      "library": "PM016",
+      "filename": "GSM6186032_PM016_filtered_feature_bc_matrix.h5",
+      "donor_group": 6,
+      "chemistry": "v2",
+      "stage": "prospective",
+      "raw_columns": 1250,
+      "author_qc_pass": 1107,
+      "top_level": 1107,
+      "microglia": 1105,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 10,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 1002,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 3,
+              "expected_retained_positive": 1.6889960065881189,
+              "expected_fraction": 0.001685624757073971,
+              "expected_retained_umis": 1.6889960065881189
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 702,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 1,
+              "expected_retained_positive": 0.7598784194528876,
+              "expected_fraction": 0.0010824478909585292,
+              "expected_retained_umis": 0.7598784194528876
+            }
+          }
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "accession": "GSM6186035",
+      "library": "PM020",
+      "filename": "GSM6186035_PM020_filtered_feature_bc_matrix.h5",
+      "donor_group": 7,
+      "chemistry": "v2",
+      "stage": "prospective",
+      "raw_columns": 2577,
+      "author_qc_pass": 1176,
+      "top_level": 1176,
+      "microglia": 1167,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 10,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 652,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 4,
+              "expected_retained_positive": 2.4228401237737596,
+              "expected_fraction": 0.003716012459775705,
+              "expected_retained_umis": 2.4228401237737596
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 91,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 1,
+              "expected_retained_positive": 0.8928571428571429,
+              "expected_fraction": 0.009811616954474097,
+              "expected_retained_umis": 0.8928571428571429
+            }
+          }
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "accession": "GSM6186038",
+      "library": "PM023",
+      "filename": "GSM6186038_PM023_filtered_feature_bc_matrix.h5",
+      "donor_group": 8,
+      "chemistry": "v2",
+      "stage": "prospective",
+      "raw_columns": 11003,
+      "author_qc_pass": 1817,
+      "top_level": 1817,
+      "microglia": 1786,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 10,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 733,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 1,
+              "expected_retained_positive": 0.7299270072992701,
+              "expected_fraction": 0.0009958076497943657,
+              "expected_retained_umis": 0.7299270072992701
+            },
+            "CNR1": {
+              "observed_positive": 1,
+              "expected_retained_positive": 0.3395585738539898,
+              "expected_fraction": 0.00046324498479398337,
+              "expected_retained_umis": 0.3395585738539898
+            },
+            "CNR2": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 63,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 1,
+              "expected_retained_positive": 0.6791171477079796,
+              "expected_fraction": 0.010779637265206025,
+              "expected_retained_umis": 0.6791171477079796
+            },
+            "CNR2": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            }
+          }
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "accession": "GSM6186041",
+      "library": "PM026",
+      "filename": "GSM6186041_PM026_filtered_feature_bc_matrix.h5",
+      "donor_group": 9,
+      "chemistry": "v2",
+      "stage": "prospective",
+      "raw_columns": 2485,
+      "author_qc_pass": 1674,
+      "top_level": 1674,
+      "microglia": 1620,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 10,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 1063,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 3,
+              "expected_retained_positive": 2.112169499686597,
+              "expected_fraction": 0.0019869891812667895,
+              "expected_retained_umis": 2.112169499686597
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 417,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            }
+          }
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "accession": "GSM6186043",
+      "library": "PM029",
+      "filename": "GSM6186043_PM029_filtered_feature_bc_matrix.h5",
+      "donor_group": 10,
+      "chemistry": "v2",
+      "stage": "prospective",
+      "raw_columns": 1170,
+      "author_qc_pass": 971,
+      "top_level": 971,
+      "microglia": 969,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 10,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 672,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 1,
+              "expected_retained_positive": 0.7112375533428165,
+              "expected_fraction": 0.001058389216283953,
+              "expected_retained_umis": 0.7112375533428165
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 231,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            }
+          }
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "library": "PM030",
+      "accession": "GSM6186044",
+      "filename": "GSM6186044_PM030_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "pass",
+      "donor_group": 1,
+      "stage": "followup",
+      "raw_columns": 2097,
+      "author_qc_pass": 1441,
+      "top_level": 1441,
+      "microglia": 1417,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 12.295566683706092,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 842,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 226,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "library": "PM036",
+      "accession": "GSM6186046",
+      "filename": "GSM6186046_PM036_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "pass",
+      "donor_group": 2,
+      "stage": "followup",
+      "raw_columns": 2814,
+      "author_qc_pass": 2205,
+      "top_level": 2205,
+      "microglia": 1728,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 30.291082298899806,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 1566,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 6,
+              "expected_retained_positive": 1.98302954864515,
+              "expected_fraction": 0.0012663023937708492,
+              "expected_retained_umis": 1.98302954864515
+            },
+            "CNR1": {
+              "observed_positive": 4,
+              "expected_retained_positive": 1.8464105005815141,
+              "expected_fraction": 0.0011790616223381317,
+              "expected_retained_umis": 1.8464105005815141
+            },
+            "CNR2": {
+              "observed_positive": 1,
+              "expected_retained_positive": 0.27685492801771866,
+              "expected_fraction": 0.0001767911417737667,
+              "expected_retained_umis": 0.2768549280177187
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 1175,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 5,
+              "expected_retained_positive": 2.941468933355874,
+              "expected_fraction": 0.00250337781562202,
+              "expected_retained_umis": 2.941468933355874
+            },
+            "CNR1": {
+              "observed_positive": 2,
+              "expected_retained_positive": 1.1277334730387878,
+              "expected_fraction": 0.0009597731685436492,
+              "expected_retained_umis": 1.1277334730387876
+            },
+            "CNR2": {
+              "observed_positive": 1,
+              "expected_retained_positive": 0.5537098560354374,
+              "expected_fraction": 0.0004712424306684574,
+              "expected_retained_umis": 0.5537098560354374
+            }
+          }
+        }
+      ]
+    },
+    {
+      "library": "PM040",
+      "accession": "GSM6186050",
+      "filename": "GSM6186050_PM040_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "pass",
+      "donor_group": 3,
+      "stage": "followup",
+      "raw_columns": 1285,
+      "author_qc_pass": 962,
+      "top_level": 962,
+      "microglia": 857,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 32.494536274625034,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 816,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 5,
+              "expected_retained_positive": 1.0988934392968739,
+              "expected_fraction": 0.0013466831363932279,
+              "expected_retained_umis": 1.0988934392968739
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 3,
+              "expected_retained_positive": 0.651180334233937,
+              "expected_fraction": 0.0007980151154827658,
+              "expected_retained_umis": 0.6511803342339368
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 702,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 5,
+              "expected_retained_positive": 2.1977868785937478,
+              "expected_fraction": 0.003130750539307333,
+              "expected_retained_umis": 2.1977868785937478
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 3,
+              "expected_retained_positive": 1.3023606684678741,
+              "expected_fraction": 0.0018552146274471142,
+              "expected_retained_umis": 1.3023606684678737
+            }
+          }
+        }
+      ]
+    },
+    {
+      "library": "PM045",
+      "accession": "GSM6186054",
+      "filename": "GSM6186054_PM045_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "pass",
+      "donor_group": 4,
+      "stage": "followup",
+      "raw_columns": 6996,
+      "author_qc_pass": 4767,
+      "top_level": 4767,
+      "microglia": 3983,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 19.02154927025523,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 3820,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 5,
+              "expected_retained_positive": 0.6619584744277405,
+              "expected_fraction": 0.0001732875587507174,
+              "expected_retained_umis": 0.6619584744277406
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 3,
+              "expected_retained_positive": 1.1544376553597109,
+              "expected_fraction": 0.00030220881030358925,
+              "expected_retained_umis": 1.1544376553597109
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 3482,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 5,
+              "expected_retained_positive": 1.323916948855481,
+              "expected_fraction": 0.0003802173891026654,
+              "expected_retained_umis": 1.3239169488554812
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 2,
+              "expected_retained_positive": 1.0177197264715199,
+              "expected_fraction": 0.00029228022012392876,
+              "expected_retained_umis": 1.0177197264715199
+            }
+          }
+        }
+      ]
+    },
+    {
+      "library": "PM053",
+      "accession": "GSM6186060",
+      "filename": "GSM6186060_PM053_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "pass",
+      "donor_group": 5,
+      "stage": "followup",
+      "raw_columns": 1296,
+      "author_qc_pass": 1072,
+      "top_level": 1072,
+      "microglia": 1059,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 23.51583110953772,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 890,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 3,
+              "expected_retained_positive": 1.5670223159945031,
+              "expected_fraction": 0.0017606992314544978,
+              "expected_retained_umis": 1.5670223159945031
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 2,
+              "expected_retained_positive": 0.33643927520161376,
+              "expected_fraction": 0.0003780216575299031,
+              "expected_retained_umis": 0.33643927520161376
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 497,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 2,
+              "expected_retained_positive": 1.680556259895983,
+              "expected_fraction": 0.00338140092534403,
+              "expected_retained_umis": 1.6805562598959831
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 2,
+              "expected_retained_positive": 0.6728785504032275,
+              "expected_fraction": 0.0013538803831050856,
+              "expected_retained_umis": 0.6728785504032275
+            }
+          }
+        }
+      ]
+    },
+    {
+      "library": "PM075",
+      "accession": "GSM6186078",
+      "filename": "GSM6186078_PM075_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "pass",
+      "donor_group": 6,
+      "stage": "followup",
+      "raw_columns": 1629,
+      "author_qc_pass": 1374,
+      "top_level": 1374,
+      "microglia": 1350,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 12.97171097141073,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 1225,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 2,
+              "expected_retained_positive": 0.41737838598420146,
+              "expected_fraction": 0.0003407170497830216,
+              "expected_retained_umis": 0.4173783859842014
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 868,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 2,
+              "expected_retained_positive": 0.8347567719684028,
+              "expected_fraction": 0.0009617013501940125,
+              "expected_retained_umis": 0.8347567719684028
+            }
+          }
+        }
+      ]
+    },
+    {
+      "library": "PM051",
+      "accession": "GSM6186058",
+      "filename": "GSM6186058_PM051_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "stage": "pilot",
+      "raw_columns": 3106,
+      "author_qc_pass": 2635,
+      "top_level": 2635,
+      "microglia": 2459,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 19.37317103572746,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 2364,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 4,
+              "expected_retained_positive": 1.3347869032051918,
+              "expected_fraction": 0.0005646306697145481,
+              "expected_retained_umis": 1.3347869032051918
+            },
+            "CNR2": {
+              "observed_positive": 4,
+              "expected_retained_positive": 1.005359218681598,
+              "expected_fraction": 0.0004252788573103207,
+              "expected_retained_umis": 1.005359218681598
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 1894,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR1": {
+              "observed_positive": 3,
+              "expected_retained_positive": 1.5760800939992297,
+              "expected_fraction": 0.0008321436610344401,
+              "expected_retained_umis": 1.5760800939992297
+            },
+            "CNR2": {
+              "observed_positive": 4,
+              "expected_retained_positive": 2.0107184373631957,
+              "expected_fraction": 0.001061625362916154,
+              "expected_retained_umis": 2.010718437363196
+            }
+          }
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "library": "PM057",
+      "accession": "GSM6186064",
+      "filename": "GSM6186064_PM057_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "stage": "pilot",
+      "raw_columns": 1634,
+      "author_qc_pass": 1287,
+      "top_level": 1287,
+      "microglia": 1141,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 20.84390407097155,
+      "rarefaction": [
+        {
+          "depth": 1000,
+          "eligible": 1114,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 3,
+              "expected_retained_positive": 0.2877948542072955,
+              "expected_fraction": 0.00025834367523096545,
+              "expected_retained_umis": 0.2877948542072955
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 4,
+              "expected_retained_positive": 0.7740867044381996,
+              "expected_fraction": 0.0006948713684364449,
+              "expected_retained_umis": 0.7740867044381996
+            }
+          }
+        },
+        {
+          "depth": 2000,
+          "eligible": 1004,
+          "targets": {
+            "GPR55": {
+              "observed_positive": 3,
+              "expected_retained_positive": 0.575589708414591,
+              "expected_fraction": 0.0005732965223252898,
+              "expected_retained_umis": 0.575589708414591
+            },
+            "CNR1": {
+              "observed_positive": 0,
+              "expected_retained_positive": 0,
+              "expected_fraction": 0,
+              "expected_retained_umis": 0
+            },
+            "CNR2": {
+              "observed_positive": 4,
+              "expected_retained_positive": 1.5481734088763992,
+              "expected_fraction": 0.001542005387327091,
+              "expected_retained_umis": 1.5481734088763992
+            }
+          }
+        }
+      ],
+      "status": "pass"
+    }
+  ]
+}
