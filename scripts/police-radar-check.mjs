@@ -684,6 +684,30 @@ try {
   });
 } catch (error) { errors.push('Regional pair export setup: ' + error.message); }
 
+
+try {
+  const { $, document } = fakePage();
+  const definitions = extract('const data=[["Baden-Württemberg"', 'function render(){const y=Number(year.value),selected=land.value;');
+  const handler = extract("document.getElementById('stat-preview-pair').onclick=", ';render()})();');
+  $('stat-land').value = 'Rheinland-Pfalz';
+  $('stat-compare-germany').checked = true;
+  $('stat-compare-region').value = 'Bayern';
+  $('stat-pair-preview').hidden = true;
+  runInNewContext(definitions + ';' + handler, { document });
+  $('stat-preview-pair').onclick();
+  test('Regional CSV preview: opens with copyable data', () => {
+    assert.equal($('stat-pair-preview').hidden, false);
+    assert.equal($('stat-preview-pair').attributes['aria-expanded'], 'true');
+    assert.match($('stat-pair-text').value, /"2025";"Rheinland-Pfalz";"5427";"Bayern";"4371";"1056"/);
+    assert.notEqual($('stat-pair-text').value.charCodeAt(0), 0xFEFF);
+  });
+  $('stat-preview-pair').onclick();
+  test('Regional CSV preview: clears on collapse', () => {
+    assert.equal($('stat-pair-preview').hidden, true);
+    assert.equal($('stat-pair-text').value, '');
+  });
+} catch (error) { errors.push('Regional CSV preview setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
