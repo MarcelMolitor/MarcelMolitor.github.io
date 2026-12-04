@@ -1,0 +1,176 @@
+{
+  "run_id": 47444702243,
+  "rows": [
+    {
+      "library": "DeJager_MO_LOAD11_G",
+      "metadata_rows": 1,
+      "chemistry": "v2",
+      "sequencer": "HiSeq400",
+      "sample_type": "autopsy",
+      "gating_strategy": "CD45+/CD11b+/7AAD-",
+      "metric_match_counts": {
+        "library": 0,
+        "sample": 0,
+        "donor": 1
+      },
+      "metric_status": "unresolved_or_ambiguous",
+      "microglia_barcodes": 1118,
+      "GPR55_positive": 0,
+      "mean_RNA_UMI": 2699.25313059034
+    },
+    {
+      "library": "MA001",
+      "metadata_rows": 1,
+      "chemistry": "v3",
+      "sequencer": "NovaSeq600",
+      "sample_type": "autopsy",
+      "gating_strategy": "CD45+/7AAD-",
+      "metric_match_counts": {
+        "library": 0,
+        "sample": 0,
+        "donor": 4
+      },
+      "metric_status": "unresolved_or_ambiguous",
+      "microglia_barcodes": 1468,
+      "GPR55_positive": 9,
+      "mean_RNA_UMI": 3427.8262942779293
+    },
+    {
+      "library": "PM004",
+      "metadata_rows": 1,
+      "chemistry": "v2",
+      "sequencer": "NovaSeq600",
+      "sample_type": "autopsy",
+      "gating_strategy": "CD45+/7AAD-",
+      "metric_match_counts": {
+        "library": 0,
+        "sample": 0,
+        "donor": 2
+      },
+      "metric_status": "unresolved_or_ambiguous",
+      "microglia_barcodes": 1827,
+      "GPR55_positive": 0,
+      "mean_RNA_UMI": 2504.688560481664
+    },
+    {
+      "library": "PM006",
+      "metadata_rows": 1,
+      "chemistry": "v2",
+      "sequencer": "NovaSeq600",
+      "sample_type": "autopsy",
+      "gating_strategy": "CD45+/7AAD-",
+      "metric_match_counts": {
+        "library": 0,
+        "sample": 0,
+        "donor": 2
+      },
+      "metric_status": "unresolved_or_ambiguous",
+      "microglia_barcodes": 2553,
+      "GPR55_positive": 0,
+      "mean_RNA_UMI": 2756.8480219349785
+    },
+    {
+      "library": "PM013",
+      "metadata_rows": 1,
+      "chemistry": "v2",
+      "sequencer": "NovaSeq600",
+      "sample_type": "autopsy",
+      "gating_strategy": "CD45+/7AAD-",
+      "metric_match_counts": {
+        "library": 0,
+        "sample": 0,
+        "donor": 2
+      },
+      "metric_status": "unresolved_or_ambiguous",
+      "microglia_barcodes": 948,
+      "GPR55_positive": 0,
+      "mean_RNA_UMI": 2951.60970464135
+    },
+    {
+      "library": "PM016",
+      "metadata_rows": 1,
+      "chemistry": "v2",
+      "sequencer": "NovaSeq600",
+      "sample_type": "autopsy",
+      "gating_strategy": "CD45+/7AAD-",
+      "metric_match_counts": {
+        "library": 0,
+        "sample": 0,
+        "donor": 3
+      },
+      "metric_status": "unresolved_or_ambiguous",
+      "microglia_barcodes": 1002,
+      "GPR55_positive": 0,
+      "mean_RNA_UMI": 2993.1327345309383
+    },
+    {
+      "library": "PM020",
+      "metadata_rows": 1,
+      "chemistry": "v2",
+      "sequencer": "NovaSeq600",
+      "sample_type": "autopsy",
+      "gating_strategy": "CD45+/7AAD-",
+      "metric_match_counts": {
+        "library": 0,
+        "sample": 0,
+        "donor": 3
+      },
+      "metric_status": "unresolved_or_ambiguous",
+      "microglia_barcodes": 652,
+      "GPR55_positive": 0,
+      "mean_RNA_UMI": 1499.1349693251534
+    },
+    {
+      "library": "PM023",
+      "metadata_rows": 1,
+      "chemistry": "v2",
+      "sequencer": "NovaSeq600",
+      "sample_type": "autopsy",
+      "gating_strategy": "CD45+/7AAD-",
+      "metric_match_counts": {
+        "library": 0,
+        "sample": 0,
+        "donor": 3
+      },
+      "metric_status": "unresolved_or_ambiguous",
+      "microglia_barcodes": 733,
+      "GPR55_positive": 1,
+      "mean_RNA_UMI": 1446.2346521145976
+    },
+    {
+      "library": "PM026",
+      "metadata_rows": 1,
+      "chemistry": "v2",
+      "sequencer": "NovaSeq600",
+      "sample_type": "autopsy",
+      "gating_strategy": "CD45+/7AAD-",
+      "metric_match_counts": {
+        "library": 0,
+        "sample": 0,
+        "donor": 2
+      },
+      "metric_status": "unresolved_or_ambiguous",
+      "microglia_barcodes": 1063,
+      "GPR55_positive": 0,
+      "mean_RNA_UMI": 2015.7130761994356
+    },
+    {
+      "library": "PM029",
+      "metadata_rows": 1,
+      "chemistry": "v2",
+      "sequencer": "NovaSeq600",
+      "sample_type": "autopsy",
+      "gating_strategy": "CD45+/7AAD-",
+      "metric_match_counts": {
+        "library": 0,
+        "sample": 0,
+        "donor": 1
+      },
+      "metric_status": "unresolved_or_ambiguous",
+      "microglia_barcodes": 672,
+      "GPR55_positive": 0,
+      "mean_RNA_UMI": 1872.235119047619
+    }
+  ],
+  "scope": "post-outcome descriptive technical metadata audit; candidate metric joins require confirmation of key semantics; no causal or statistical model"
+}
