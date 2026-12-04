@@ -194,6 +194,86 @@ try {
   test('Incident Console: reset completed', () => assert.ok(e('reset').disabled));
 } catch (error) { errors.push('Incident Console setup: ' + error.message); }
 
+
+// Deterministic timer and image doubles: no real DWD connection.
+try {
+  const { $, document } = fakePage();
+  let now = 1000000, sequence = 0;
+  const timers = new Map(), images = [], handlers = {};
+  const setTimer = (fn, delay) => {
+    timers.set(++sequence, { fn, at: now + delay });
+    return sequence;
+  };
+  const clearTimer = id => timers.delete(id);
+  function advance(ms) {
+    const end = now + ms;
+    for (let i = 0; i < 1000; i++) {
+      const entry = [...timers].sort((a, b) => a[1].at - b[1].at)[0];
+      if (!entry || entry[1].at > end) { now = end; return; }
+      now = entry[1].at;
+      timers.delete(entry[0]);
+      entry[1].fn();
+    }
+    throw new Error('Unexpected timer loop');
+  }
+  class FakeDate extends Date { static now() { return now; } }
+  document.hidden = false;
+  document.addEventListener = (name, fn) => { handlers[name] = fn; };
+  document.createElement = () => {
+    const image = fakeNode();
+    image.removeAttribute = key => { delete image[key]; };
+    images.push(image);
+    return image;
+  };
+  const e = id => $('weather-' + id);
+  e('image-slot').hidden = true;
+  runInNewContext(extract("const slot=document.getElementById('weather-image-slot')", '})();'), {
+    document, Date: FakeDate, setTimeout: setTimer, clearTimeout: clearTimer
+  });
+  test('Weather radar: no initial request', () => assert.equal(images.length, 0));
+  advance(600000);
+  test('Weather radar: no idle polling', () => assert.equal(images.length, 0));
+  e('load').onclick();
+  test('Weather radar: load state', () => assert.ok(e('load').disabled));
+  images[0].onload();
+  test('Weather radar: successful response', () => {
+    assert.equal(e('image-slot').hidden, false);
+    assert.equal(e('load').disabled, false);
+  });
+  e('auto').checked = true;
+  e('auto').onchange();
+  document.hidden = true; handlers.visibilitychange();
+  advance(200000);
+  document.hidden = false; handlers.visibilitychange();
+  test('Weather radar: no early refresh on return', () => assert.equal(images.length, 1));
+  advance(100000);
+  test('Weather radar: scheduled refresh', () => assert.equal(images.length, 2));
+  advance(15000);
+  test('Weather radar: timeout', () => {
+    assert.equal(e('load').disabled, false);
+    assert.equal(e('image-slot').hidden, true);
+    assert.match(e('status').textContent, /Zeitüberschreitung/);
+  });
+  e('stop').onclick(); advance(600000);
+  test('Weather radar: stop cancels timer', () => assert.equal(images.length, 2));
+  e('load').onclick(); images[2].onload(); advance(360000);
+  test('Weather radar: stale image removed', () => {
+    assert.equal(e('image-slot').hidden, true);
+    assert.equal(e('image-slot').children.length, 0);
+  });
+  e('load').onclick(); const late = images[3].onload; e('stop').onclick(); late();
+  test('Weather radar: stale callback ignored after stop', () => {
+    assert.equal(e('image-slot').hidden, true);
+    assert.match(e('status').textContent, /geschlossen/);
+  });
+  e('load').onclick(); images[4].onerror();
+  test('Weather radar: network error', () => {
+    assert.equal(e('load').disabled, false);
+    assert.equal(e('image-slot').hidden, true);
+    assert.match(e('status').textContent, /fehlgeschlagen/);
+  });
+} catch (error) { errors.push('Weather radar setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
