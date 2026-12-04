@@ -931,6 +931,25 @@ try {
   test('Regional print: dedicated report control', () => assert.match(markup, /id="stat-print" type="button"/));
 } catch (error) { errors.push('Regional print setup: ' + error.message); }
 
+
+try {
+  const docs = readFileSync(resolve(dirname(file), 'daten.html'), 'utf8');
+  test('Dataset documentation: linked from main page', () => assert.match(markup, /href="daten\.html"/));
+  test('Dataset documentation: all static data files linked', () => {
+    for (const filename of ['regional-statistik.csv','regional-statistik.json','regional-statistik-manifest.json']) assert.ok(docs.includes('href="' + filename + '"'));
+  });
+  test('Dataset documentation: no scripts, source and verified date', () => {
+    assert.ok(!/<script\b/i.test(docs));
+    assert.match(docs, /statistikportal\.de/);
+    assert.match(docs, /04\.12\.2026/);
+    assert.match(docs, /rate_per_100000/);
+  });
+  test('Dataset documentation: integrity values match manifest', () => {
+    const manifest = JSON.parse(readFileSync(resolve(dirname(file), 'regional-statistik-manifest.json'), 'utf8'));
+    for (const entry of manifest.files) assert.ok(docs.includes(entry.sha256));
+  });
+} catch (error) { errors.push('Dataset documentation setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
