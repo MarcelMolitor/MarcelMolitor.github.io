@@ -1,0 +1,82 @@
+name: ECS GSE137444 marker depth sensitivity
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse137444-marker-depth.yml'
+permissions:
+  contents: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - name: Compute descriptive depth-stratified marker contrasts
+        run: |
+          curl --fail --location --retry 2 --max-time 180 --max-filesize 200000000 https://ftp.ncbi.nlm.nih.gov/geo/series/GSE137nnn/GSE137444/suppl/GSE137444_human_patient.tsv.gz -o matrix.tsv.gz
+          echo '1267549983737e83a7ad37c1ae5632b12380f88dd66e73984095e7a5b02548cd  matrix.tsv.gz' | sha256sum -c -
+          python - <<'PY'
+          import gzip, json, re
+          import numpy as np
+          from pathlib import Path
+          targets=("GPR55","TMEM119","P2RY12","AIF1","CNR1","CNR2")
+          with gzip.open("matrix.tsv.gz","rt") as f:
+              cells=f.readline().rstrip("\r\n").split("\t")[1:]
+              assert len(cells)==28062 and len(set(cells))==len(cells)
+              assert all(re.fullmatch(r"RM[0-9]+_[ACGT]+-[0-9]+",x) for x in cells)
+              groups=np.array([x.split("_",1)[0] for x in cells])
+              totals=np.zeros(len(cells),dtype=np.int64)
+              selected={}
+              genes=set()
+              for line in f:
+                  gene,sep,counts=line.rstrip("\r\n").partition("\t")
+                  assert sep and gene and gene not in genes
+                  genes.add(gene)
+                  values=np.fromstring(counts,sep="\t",dtype=np.float64)
+                  assert len(values)==len(cells) and counts.count("\t")==len(cells)-1
+                  assert np.all(np.isfinite(values)) and np.all(values>=0) and np.all(values==np.floor(values)) and np.all(values<1e9)
+                  v=values.astype(np.int64)
+                  totals+=v
+                  if gene in targets: selected[gene]=v
+          assert len(genes)==27891 and set(selected)==set(targets)
+          gp=selected["GPR55"]>0
+          assert int(gp.sum())==173 and int((gp&(totals>=1000)).sum())==172
+          assert int((totals>=1000).sum())==25689
+          output=[]
+          for marker in targets[1:]:
+              # Exclude both tested features from the depth covariate to avoid direct arithmetic coupling.
+              depth=totals-selected["GPR55"]-selected[marker]
+              mp=selected[marker]>0
+              for edges in ([1000,2000,4000,8000,16000],[1000,1500,2000,3000,4000,6000,8000,12000,16000]):
+                  strata=[]
+                  for p in sorted(set(groups)):
+                      for lo,hi in zip(edges,edges[1:]+[float("inf")]):
+                          m=(groups==p)&(depth>=lo)&(depth<hi)
+                          a=int((m&gp).sum()); b=int((m&~gp).sum())
+                          strata.append({"prefix":p,"lo":lo,"hi":None if np.isinf(hi) else hi,"positive_n":a,"negative_n":b,"positive_marker_n":int((m&gp&mp).sum()),"negative_marker_n":int((m&~gp&mp).sum())})
+                  summaries=[]
+                  for min_pos in (1,3,5):
+                      for excluded in [None]+sorted(set(groups)):
+                          kept=[s for s in strata if s["prefix"]!=excluded and s["positive_n"]>=min_pos and s["negative_n"]>=20]
+                          n=sum(s["positive_n"] for s in kept)
+                          eligible=sum(s["positive_n"] for s in strata if s["prefix"]!=excluded)
+                          if not n:
+                              summaries.append({"min_positive":min_pos,"excluded":excluded,"matched_positive_n":0,"eligible_positive_n":eligible,"difference":None})
+                              continue
+                          pos=sum(s["positive_marker_n"] for s in kept)/n
+                          neg=sum(s["positive_n"]*s["negative_marker_n"]/s["negative_n"] for s in kept)/n
+                          summaries.append({"min_positive":min_pos,"excluded":excluded,"matched_positive_n":n,"eligible_positive_n":eligible,"strata":len(kept),"prefixes":len(set(s["prefix"] for s in kept)),"positive_fraction":pos,"standardized_negative_fraction":neg,"difference":pos-neg,"ratio":pos/neg if neg else None})
+                  output.append({"marker":marker,"edges":edges,"strata":strata,"summaries":summaries})
+          out={"scope":"post-outcome descriptive common-support comparisons in microglia-enriched matrix; no causal or inferential claims","depth":"total matrix count minus GPR55 and compared marker counts","weighting":"negative rates standardized to positive barcode stratum distribution; not equal-donor weighting","results":output}
+          Path("marker-depth.json").write_text(json.dumps(out,indent=2))
+          print(json.dumps({"marker_depth_results":out},allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: marker-depth
+          path: marker-depth.json
