@@ -1,0 +1,48 @@
+name: ECS pilot preprocessing branch audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse204702-branch-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - name: Determine author preprocessing branch and annotation index range
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/jtuddenham/single-cell-microglia-v2.git
+          git -C upstream fetch --depth 1 origin d54e6fc33141b57896f000b7f7202cf540753f63
+          git -C upstream checkout --detach FETCH_HEAD
+          python - <<'PY'
+          import csv, hashlib, json, re
+          from pathlib import Path
+          from openpyxl import load_workbook
+          root = Path("upstream/intermediate_data")
+          p = next(root.glob("Table S1*.xlsx"))
+          assert hashlib.sha256(p.read_bytes()).hexdigest() == "51b9089bafbb17a5c176282250b8d5cd90fcdc103d16086b14d3fdfe4d90ee7f"
+          w = load_workbook(p, read_only=True, data_only=True)
+          rows = iter(w.worksheets[2].values)
+          header = next(rows)
+          assert "Sequencing ID" in header, "Unexpected hashing sheet header"
+          index = header.index("Sequencing ID")
+          hashed = {r[index] for r in rows if r[index] is not None}
+          assert hashed, "No hashing IDs found"
+          for lib, n in (("PM051",3106),("PM057",1634)):
+              out = {"library":lib,"branch":"hash" if lib in hashed else "nonhash","raw_columns":n}
+              for name in ("microglia_IDs.csv","top_level_IDs.csv"):
+                  with (root/name).open(newline="",encoding="utf-8-sig") as f:
+                      reader=csv.reader(f)
+                      next(reader)
+                      ids=[int(m.group(1)) for row in reader if (m:=re.fullmatch(re.escape(lib)+r"-(\d+)",row[0]))]
+                  out[name]={"count":len(ids),"min_index":min(ids,default=None),"max_index":max(ids,default=None),"outside_raw_range":sum(not 1<=i<=n for i in ids),"duplicate_indices":len(ids)-len(set(ids))}
+              print(json.dumps(out))
+          PY
