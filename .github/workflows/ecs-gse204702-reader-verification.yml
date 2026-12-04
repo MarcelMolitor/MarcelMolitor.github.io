@@ -1,0 +1,116 @@
+name: ECS prospective independent reader verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse204702-reader-verification.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install h5py==3.13.0 numpy==2.2.6
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4.3'
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::Seurat
+            any::hdf5r
+          cache-version: 1
+      - name: Fetch frozen selection and pilot matrices
+        run: |
+          mkdir -p reader-input
+          python - <<'PY'
+          import json,subprocess,hashlib
+          from pathlib import Path
+          p=Path("ecs-hypothesen/gse204702-prospective-selection.json")
+          manifest=json.loads(p.read_text())
+          assert manifest["run_id"]==47442801948 and len(manifest["selection"])==10
+          rows=manifest["selection"]+[
+              {"accession":"GSM6186058","library":"PM051","filename":"GSM6186058_PM051_filtered_feature_bc_matrix.h5"},
+              {"accession":"GSM6186064","library":"PM057","filename":"GSM6186064_PM057_filtered_feature_bc_matrix.h5"}]
+          assert len({r["filename"] for r in rows})==12
+          results=[]
+          for r in rows:
+              a=r["accession"]
+              f=r["filename"]
+              assert f.startswith(a+"_") and "/" not in f
+              dest=Path("reader-input")/f
+              try:
+                  subprocess.run(["curl","--fail","--location","--retry","2","--max-time","180","--max-filesize","250000000",f"https://ftp.ncbi.nlm.nih.gov/geo/samples/{a[:-3]}nnn/{a}/suppl/{f}","-o",str(dest)],check=True)
+                  digest=hashlib.sha256(dest.read_bytes()).hexdigest()
+                  expected={"PM051":"a5b6eecc0d18faa6b0bbabce440d0df95891c9947c67fdf0dbc5a58d8c1ff021","PM057":"cb380121cc2806698b79cb2bcce77d3e8f302c94ea1d93dd0e2135a7a453a712"}.get(r["library"])
+                  if expected and digest!=expected: raise ValueError("pilot checksum mismatch")
+                  results.append({**r,"sha256":digest,"download":"ok"})
+              except Exception as e:
+                  dest.unlink(missing_ok=True)
+                  results.append({**r,"download":"failed","error":str(e)})
+          Path("reader-input/downloads.json").write_text(json.dumps(results,indent=2))
+          PY
+      - name: Compare Seurat and direct H5 column order without target expression
+        run: |
+          Rscript - <<'RS'
+          library(Seurat)
+          cat("Seurat version:", as.character(packageVersion("Seurat")), "\n")
+          cat("hdf5r version:", as.character(packageVersion("hdf5r")), "\n")
+          for (p in list.files("reader-input", pattern="\\.h5$", full.names=TRUE)) {
+            tryCatch({
+              x <- Read10X_h5(p, use.names=TRUE, unique.features=TRUE)
+              modality <- "single_matrix"
+              if (is.list(x)) {
+                modality <- names(x)[1]
+                x <- x[[1]]
+              }
+              stopifnot(!anyDuplicated(colnames(x)))
+              writeLines(colnames(x), paste0(p,".seurat-barcodes"))
+              writeLines(modality, paste0(p,".modality"))
+            }, error=function(e) {
+              message(basename(p),": ",conditionMessage(e))
+            })
+          }
+          RS
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          import h5py,numpy as np
+          rows=json.loads(Path("reader-input/downloads.json").read_text())
+          for r in rows:
+              if r["download"]!="ok":
+                  r["reader_gate"]="fail_download"
+                  continue
+              p=Path("reader-input")/r["filename"]
+              b=Path(str(p)+".seurat-barcodes")
+              m=Path(str(p)+".modality")
+              if not b.exists() or not m.exists():
+                  r["reader_gate"]="fail_reader"
+                  continue
+              try:
+                  with h5py.File(p) as f:
+                      raw=f["matrix/barcodes"].asstr()[:].tolist()
+                      types=sorted(set(f["matrix/features/feature_type"].asstr()[:]))
+                  seurat=b.read_text().splitlines()
+                  modality=m.read_text().strip()
+                  r.update({"raw_columns":len(raw),"reader_columns":len(seurat),"feature_types":types,"reader_modality":modality,"order_equal":raw==seurat,"unique_barcodes":len(raw)==len(set(raw)),"barcode_order_sha256":hashlib.sha256(("\n".join(raw)+"\n").encode()).hexdigest()})
+                  modality_ok=(modality=="Gene Expression" or (modality=="single_matrix" and types==["Gene Expression"]))
+                  r["reader_gate"]="pass" if r["order_equal"] and r["unique_barcodes"] and modality_ok else "fail_mapping"
+              except Exception as e:
+                  r.update({"reader_gate":"fail_inspection","error":str(e)})
+          print(json.dumps({"reader_verification":rows,"scope":"column order and modality only; author QC gate still required; no target expression inspected"}))
+          Path("reader-verification.json").write_text(json.dumps(rows,indent=2))
+          assert all(r["reader_gate"]=="pass" for r in rows), "One or more frozen libraries failed; no replacement permitted"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reader-verification
+          path: reader-verification.json
+          if-no-files-found: warn
