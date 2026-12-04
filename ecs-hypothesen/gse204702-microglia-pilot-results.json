@@ -1,0 +1,180 @@
+{
+  "run_id": 47441343548,
+  "workflow_commit": "0ed5e4b4d7846a2787342288a727684b25f01325",
+  "results": [
+    {
+      "library": "PM051",
+      "raw_columns": 3106,
+      "author_qc_pass": 2635,
+      "mitochondrial_cutoff": 19.37317103572746,
+      "microglia_matches": 2459,
+      "top_level_matches": 2635,
+      "microglia_outside_qc": 0,
+      "top_level_outside_qc": 0,
+      "microglia_outside_top_level": 0,
+      "scope": "candidate positional join based on author nonhash code; QC concordance is necessary but does not independently prove matrix order"
+    },
+    {
+      "library": "PM051",
+      "threshold": 0,
+      "eligible": 2459,
+      "total_gene_umis": 9239487,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 4,
+          "positive": 4,
+          "cpm": 0.4329244686420361
+        },
+        "CNR2": {
+          "umis": 4,
+          "positive": 4,
+          "cpm": 0.4329244686420361
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "provisional author-annotated microglia positional join; not independently verified, no donor inference"
+    },
+    {
+      "library": "PM051",
+      "threshold": 1000,
+      "eligible": 2364,
+      "total_gene_umis": 9162696,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 4,
+          "positive": 4,
+          "cpm": 0.43655273513385146
+        },
+        "CNR2": {
+          "umis": 4,
+          "positive": 4,
+          "cpm": 0.43655273513385146
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "provisional author-annotated microglia positional join; not independently verified, no donor inference"
+    },
+    {
+      "library": "PM051",
+      "threshold": 2000,
+      "eligible": 1894,
+      "total_gene_umis": 8445216,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 3,
+          "positive": 3,
+          "cpm": 0.35523070102647464
+        },
+        "CNR2": {
+          "umis": 4,
+          "positive": 4,
+          "cpm": 0.47364093470196617
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "provisional author-annotated microglia positional join; not independently verified, no donor inference"
+    },
+    {
+      "library": "PM057",
+      "raw_columns": 1634,
+      "author_qc_pass": 1287,
+      "mitochondrial_cutoff": 20.84390407097155,
+      "microglia_matches": 1141,
+      "top_level_matches": 1287,
+      "microglia_outside_qc": 0,
+      "top_level_outside_qc": 0,
+      "microglia_outside_top_level": 0,
+      "scope": "candidate positional join based on author nonhash code; QC concordance is necessary but does not independently prove matrix order"
+    },
+    {
+      "library": "PM057",
+      "threshold": 0,
+      "eligible": 1141,
+      "total_gene_umis": 5823901,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 3,
+          "cpm": 0.5151186464192987
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 4,
+          "positive": 4,
+          "cpm": 0.6868248618923982
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "provisional author-annotated microglia positional join; not independently verified, no donor inference"
+    },
+    {
+      "library": "PM057",
+      "threshold": 1000,
+      "eligible": 1114,
+      "total_gene_umis": 5801054,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 3,
+          "cpm": 0.5171474011446885
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 4,
+          "positive": 4,
+          "cpm": 0.6895298681929181
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "provisional author-annotated microglia positional join; not independently verified, no donor inference"
+    },
+    {
+      "library": "PM057",
+      "threshold": 2000,
+      "eligible": 1004,
+      "total_gene_umis": 5637305,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 3,
+          "cpm": 0.5321691836790807
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 4,
+          "positive": 4,
+          "cpm": 0.7095589115721076
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "provisional author-annotated microglia positional join; not independently verified, no donor inference"
+    }
+  ]
+}
