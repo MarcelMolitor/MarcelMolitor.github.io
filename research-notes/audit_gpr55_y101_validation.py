@@ -16,7 +16,7 @@ def fetch(url):
 
 def polar_geometry(d, chain, mapping):
     import math
-    wanted = {101:{"OH"},277:{"OG"},278:{"OD1","ND2","CG"}}
+    wanted = {101:{"OH"},277:{"OG"},278:{"N","CA","CB","OD1","ND2","CG"}}
     coords = {}
     labels = set()
     keys = ["auth_asym_id","label_asym_id","label_seq_id","label_comp_id","label_atom_id",
@@ -41,7 +41,21 @@ def polar_geometry(d, chain, mapping):
     s = math.dist(y,coords[277,"OG"])
     o = math.dist(y,coords[278,"OD1"])
     n = math.dist(y,coords[278,"ND2"])
-    return {"Y101_OH_S277_OG_A":s,"Y101_OH_N278_OD1_A":o,
+    from Bio.PDB.vectors import Vector, calc_dihedral
+    def torsion(atoms):
+        angle = math.degrees(calc_dihedral(*(Vector(*coords[278,a]) for a in atoms)))
+        if not math.isfinite(angle):
+            raise ValueError("Invalid N278 torsion")
+        return angle
+    chi1 = torsion(("N","CA","CB","CG"))
+    chi2 = torsion(("CA","CB","CG","OD1"))
+    chi2_nd2 = torsion(("CA","CB","CG","ND2"))
+    ca_distance = math.dist(y,coords[278,"CA"])
+    cg_distance = math.dist(y,coords[278,"CG"])
+    return {"N278_chi1_deg":chi1,"N278_chi2_OD1_deg":chi2,
+            "N278_chi2_ND2_deg":chi2_nd2,
+            "Y101_OH_N278_CA_A":ca_distance,"Y101_OH_N278_CG_A":cg_distance,
+            "Y101_OH_S277_OG_A":s,"Y101_OH_N278_OD1_A":o,
             "Y101_OH_N278_ND2_A":n,"minimum_terminal_distance_A":min(o,n),
             "oxygen_only_contrast_A":o-s,"nitrogen_only_contrast_A":n-s,
             "terminal_identity_swap_changes_oxygen_distance_A":n-o,
