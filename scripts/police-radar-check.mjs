@@ -545,6 +545,39 @@ try {
   });
 } catch (error) { errors.push('Regional statistics setup: ' + error.message); }
 
+
+try {
+  const { $, document } = fakePage();
+  document.createElementNS = (_, tag) => Object.assign(fakeNode(), { tag });
+  const source = extract('const data=[["Baden-Württemberg"', 'function render(){const y=Number(year.value),selected=land.value;');
+  const { statRecords, statTrendPoints, renderTrend } = runInNewContext(source + ';({statRecords,statTrendPoints,renderTrend})', { document });
+  const records = statRecords('Rheinland-Pfalz', 2025);
+  const points = statTrendPoints(records);
+  test('Regional trend: all five points', () => assert.equal(points.length, 5));
+  test('Regional trend: proportional time spacing', () => {
+    assert.equal(points[0].x, 64);
+    assert.equal(points[4].x, 582);
+    assert.ok(Math.abs((points[1].x - points[0].x) / (points[4].x - points[3].x) - 15) < 1e-9);
+  });
+  test('Regional trend: zero-based ordinate', () => {
+    const endpoints = statTrendPoints([['X', 2000, 0], ['X', 2025, 18000]]);
+    assert.equal(endpoints[0].y, 182);
+    assert.equal(endpoints[1].y, 28);
+  });
+  renderTrend('Rheinland-Pfalz', records);
+  test('Regional trend: graphic rendered', () => {
+    const svg = $('stat-trend-svg');
+    assert.equal($('stat-trend').hidden, false);
+    assert.equal(svg.children.filter(node => node.tag === 'circle').length, 5);
+    assert.equal(svg.children.filter(node => node.tag === 'polyline').length, 1);
+  });
+  renderTrend('', []);
+  test('Regional trend: hidden for all-state view', () => {
+    assert.equal($('stat-trend').hidden, true);
+    assert.equal($('stat-trend-svg').children.length, 0);
+  });
+} catch (error) { errors.push('Regional trend setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
