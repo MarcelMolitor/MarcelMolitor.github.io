@@ -187,6 +187,54 @@ jobs:
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
               out.write('## Metadata review\n' + summary + '\n' + '\n'.join(notes) + '\n')
           PY
+      - name: Validate HTML and sitemap language links agree
+        run: |
+          python3 - <<'PY'
+          from collections import Counter
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, urljoin, unquote
+          import xml.etree.ElementTree as ET
+          class Languages(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.head, self.links = False, []
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'head':
+                      self.head = True
+                  if self.head and tag == 'link':
+                      a = dict(attrs)
+                      if 'alternate' in (a.get('rel') or '').lower().split() and 'hreflang' in a:
+                          self.links.append((a.get('hreflang') or '', a.get('href') or ''))
+              def handle_endtag(self, tag):
+                  if tag == 'head':
+                      self.head = False
+          root = ET.parse('sitemap.xml').getroot()
+          checked, skipped, errors = 0, 0, []
+          for entry in root.findall('{*}url'):
+              url = entry.find('{*}loc').text.strip()
+              expected = [(x.get('hreflang') or '', x.get('href') or '')
+                          for x in entry.findall('{http://www.w3.org/1999/xhtml}link')
+                          if x.get('rel') == 'alternate']
+              if not expected:
+                  continue
+              p = unquote(urlsplit(url).path)
+              file = Path(p.lstrip('/') + ('index.html' if p.endswith('/') else ''))
+              if not file.is_file():
+                  skipped += 1
+                  continue
+              checked += 1
+              parser = Languages()
+              parser.feed(file.read_text(encoding='utf-8'))
+              actual = [(lang, urljoin(url, href)) for lang, href in parser.links]
+              if Counter(actual) != Counter(expected):
+                  errors.append(f'{url}: HTML hreflang differs from sitemap, including duplicates')
+          print(f'HTML/sitemap hreflang agreement: {checked} local pages, {skipped} skipped, {len(errors)} mismatches.')
+          for error in errors:
+              print(error)
+          if errors:
+              raise SystemExit(1)
+          PY
       - name: Check sitemap and public pages
         run: |
           python3 - <<'PY'
