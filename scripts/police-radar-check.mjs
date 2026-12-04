@@ -781,6 +781,38 @@ try {
   });
 } catch (error) { errors.push('Dataset reference shortcut setup: ' + error.message); }
 
+
+try {
+  const { $, document } = fakePage();
+  const source = extract('const data=[["Baden-Württemberg"', 'function render(){const y=Number(year.value),selected=land.value;');
+  const { statAllChanges, renderAllChanges } = runInNewContext(source + ';({statAllChanges,renderAllChanges})', { document });
+  const rows = statAllChanges(2025);
+  test('All-region change: 17 entries in source order', () => {
+    assert.equal(rows.length, 17);
+    assert.equal(rows[0].region, 'Baden-Württemberg');
+    assert.equal(rows[16].region, 'Deutschland');
+  });
+  test('All-region change: exact national and state differences', () => {
+    assert.equal(rows[16].difference, -404);
+    assert.equal(rows.find(r => r.region === 'Rheinland-Pfalz').difference, -376);
+  });
+  test('All-region change: uses previous available year', () => {
+    assert.equal(statAllChanges(2015)[0].previousYear, 2000);
+    assert.equal(statAllChanges(2000).length, 0);
+  });
+  renderAllChanges('', 2025);
+  test('All-region change: table rendering', () => {
+    assert.equal($('stat-all-changes').hidden, false);
+    assert.equal($('stat-all-change-rows').children.length, 17);
+    assert.equal($('stat-all-previous').textContent, '2024');
+  });
+  renderAllChanges('Bayern', 2025);
+  test('All-region change: hides in single-region view', () => {
+    assert.equal($('stat-all-changes').hidden, true);
+    assert.equal($('stat-all-change-rows').children.length, 0);
+  });
+} catch (error) { errors.push('All-region change setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
