@@ -36,7 +36,7 @@ for pdb in IDS:
                     "R119_Y288": float(rows["R119–Y288 CA"][pdb])}
         errors = {k: abs(result["distances_A"][k]-v) for k,v in expected.items()}
         out.append({"pdb":pdb,"measurement":result,"expected_A":expected,
-                    "absolute_error_A":errors,"pass":all(v <= TOL for v in errors),
+                    "absolute_error_A":errors,"pass":all(v <= TOL for v in errors.values()),
                     "chain_source":"archived chain" if pdb in KNOWN else "unique accession mapping, provisional"})
     except Exception as exc:
         out.append({"pdb":pdb,"pass":False,"error":str(exc)})
