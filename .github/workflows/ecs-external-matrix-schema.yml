@@ -1,0 +1,68 @@
+name: ECS external matrix schema
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-external-matrix-schema.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect public file headers and sample provenance
+        run: |
+          python - <<'PY'
+          import urllib.request, gzip, io, json, hashlib, csv
+          from pathlib import Path
+          def fetch(url, limit):
+              with urllib.request.urlopen(url,timeout=60) as r:
+                  b=r.read(limit+1)
+                  if len(b)>limit: raise ValueError("size limit")
+                  return b
+          results=[]
+          for accession in ("GSE137444","GSE201048","GSE153807"):
+              base=f"https://ftp.ncbi.nlm.nih.gov/geo/series/{accession[:-3]}nnn/{accession}"
+              out={"accession":accession}
+              try:
+                  raw=fetch(base+"/soft/"+accession+"_family.soft.gz",20000000)
+                  out["soft_sha256"]=hashlib.sha256(raw).hexdigest()
+                  samples=[]
+                  current=None
+                  with gzip.GzipFile(fileobj=io.BytesIO(raw)) as f:
+                      for i,line in enumerate(f):
+                          if i>2000000 or len(line)>2000000: raise ValueError("metadata limit")
+                          if line.startswith(b"^SAMPLE = "):
+                              current={"sample":line.decode().strip().split(" = ",1)[1],"metadata":[]}
+                              samples.append(current)
+                          elif current is not None and line.startswith((b"!Sample_title =",b"!Sample_source_name_ch1 =",b"!Sample_characteristics_ch1 =",b"!Sample_supplementary_file =",b"!Sample_data_processing =",b"!Sample_library_strategy =")):
+                              current["metadata"].append(line.decode(errors="replace").strip())
+                  out["samples"]=samples
+                  if accession=="GSE137444":
+                      url=base+"/suppl/GSE137444_human_patient.tsv.gz"
+                      b=fetch(url,200000000)
+                      out["matrix_sha256"]=hashlib.sha256(b).hexdigest()
+                      with gzip.GzipFile(fileobj=io.BytesIO(b)) as f:
+                          header=f.readline(10000000).decode(errors="replace").rstrip("\r\n").split("\t")
+                      out["header_columns"]=len(header)
+                      out["first_header_fields"]=header[:12]
+                      out["last_header_fields"]=header[-5:]
+                  else:
+                      b=fetch(base+"/suppl/filelist.txt",2000000)
+                      out["filelist"]=b.decode(errors="replace")[:20000]
+                  out["status"]="pass"
+              except Exception as e: out.update(status="failed",error=str(e))
+              results.append(out)
+              print(json.dumps({"schema_result":out}),flush=True)
+          Path("external-schema.json").write_text(json.dumps(results,indent=2))
+          assert all(r["status"]=="pass" for r in results)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-schema
+          path: external-schema.json
