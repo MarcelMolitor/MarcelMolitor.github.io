@@ -1,0 +1,25 @@
+name: GPR55 polar contact quality
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - research-notes/audit_gpr55_y101_validation.py
+      - .github/workflows/gpr55-polar-quality.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research-notes/gpr55-raw-requirements.txt
+      - run: python research-notes/audit_gpr55_y101_validation.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gpr55-y101-validation
+          path: gpr55-y101-validation.json
