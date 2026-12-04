@@ -65,6 +65,61 @@ jobs:
           if errors:
               raise SystemExit(1)
           PY
+      - name: Validate JSON-LD syntax on repository sitemap pages
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          import xml.etree.ElementTree as ET
+          import json
+          class StructuredData(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.blocks, self.current = [], None
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'script' and (dict(attrs).get('type') or '').strip().lower() == 'application/ld+json':
+                      self.current = []
+              def handle_data(self, data):
+                  if self.current is not None:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag == 'script' and self.current is not None:
+                      self.blocks.append(''.join(self.current))
+                      self.current = None
+          def reject_constant(value):
+              raise ValueError(f'Invalid JSON numeric constant: {value}')
+          root = ET.parse('sitemap.xml').getroot()
+          errors = []
+          checked = blocks = external = with_data = 0
+          for loc in root.findall('{*}url/{*}loc'):
+              path = unquote(urlsplit(loc.text.strip()).path)
+              file = Path(path.lstrip('/') + ('index.html' if path.endswith('/') else ''))
+              if not file.is_file():
+                  external += 1
+                  continue
+              checked += 1
+              parser = StructuredData()
+              parser.feed(file.read_text(encoding='utf-8'))
+              parser.close()
+              if parser.current is not None:
+                  errors.append(f'{file}: unclosed JSON-LD script')
+              if parser.blocks:
+                  with_data += 1
+              for i, block in enumerate(parser.blocks, 1):
+                  blocks += 1
+                  try:
+                      value = json.loads(block, parse_constant=reject_constant)
+                      if not isinstance(value, (dict, list)):
+                          raise ValueError('Expected JSON object or array')
+                  except ValueError as exc:
+                      errors.append(f'{file}, block {i}: {exc}')
+          print(f'JSON-LD syntax: {checked} local pages, {with_data} with structured data, {blocks} blocks; {external} non-local URLs skipped.')
+          for error in errors:
+              print(error)
+          if errors:
+              raise SystemExit(1)
+          PY
       - name: Check sitemap and public pages
         run: |
           python3 - <<'PY'
