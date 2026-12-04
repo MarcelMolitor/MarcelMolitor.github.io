@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'sitemap.xml'
+      - 'downloads/**'
+      - 'hilfe/index.html'
       - '.github/workflows/sitemap-seo-audit.yml'
   workflow_dispatch:
 permissions:
@@ -16,6 +18,53 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Validate download portal internal links
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, urljoin, unquote
+          HOST = 'marcelmolitor.github.io'
+          # These public paths are hosted by their own GitHub Pages repositories.
+          SEPARATE = {'/ecs-food-atlas/', '/ecs-wissensatlas/', '/ecs-tonus-check/',
+                      '/sprachwerk-uebersetzer/', '/politik-trumpf/'}
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links, self.ids = [], set()
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if a.get('id'):
+                      self.ids.add(a['id'])
+                  if tag == 'a' and a.get('href'):
+                      self.links.append(a['href'])
+          def parse(path):
+              page = Page()
+              page.feed(path.read_text(encoding='utf-8'))
+              return page
+          errors, checked, separate = [], 0, set()
+          for source in ('downloads/index.html', 'downloads/en.html'):
+              for href in set(parse(Path(source)).links):
+                  u = urlsplit(urljoin(f'https://{HOST}/{source}', href))
+                  if u.scheme != 'https' or u.netloc != HOST:
+                      continue
+                  p = unquote(u.path)
+                  if p in SEPARATE:
+                      separate.add(p)
+                      continue
+                  target = Path(p.lstrip('/') + ('index.html' if p.endswith('/') else ''))
+                  checked += 1
+                  if not target.is_file():
+                      errors.append(f'{source}: missing {p}')
+                  elif u.fragment and target.suffix == '.html':
+                      if unquote(u.fragment) not in parse(target).ids:
+                          errors.append(f'{source}: missing anchor {p}#{u.fragment}')
+          print(f'Checked {checked} repository-local links; {len(separate)} separate project paths documented.')
+          for error in errors:
+              print(error)
+          if errors:
+              raise SystemExit(1)
+          PY
       - name: Check sitemap and public pages
         run: |
           python3 - <<'PY'
