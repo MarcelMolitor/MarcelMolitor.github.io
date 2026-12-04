@@ -14,6 +14,39 @@ def fetch(url):
     with urlopen(url, timeout=60) as response:
         return response.read()
 
+def polar_geometry(d, chain, mapping):
+    import math
+    wanted = {101:{"OH"},277:{"OG"},278:{"OD1","ND2","CG"}}
+    coords = {}
+    labels = set()
+    keys = ["auth_asym_id","label_asym_id","label_seq_id","label_comp_id","label_atom_id",
+            "pdbx_PDB_model_num","label_alt_id","occupancy","Cartn_x","Cartn_y","Cartn_z"]
+    for ch,label,seq,res,atom,model,alt,occ,x,y,z in zip(*(d["_atom_site."+k] for k in keys),strict=True):
+        if ch != chain or model != "1" or not seq.isdigit():
+            continue
+        pos = mapping.get(int(seq))
+        if pos not in wanted or atom not in wanted[pos]:
+            continue
+        key = (pos,atom)
+        xyz = tuple(map(float,(x,y,z)))
+        occupancy = float(occ)
+        if res != TARGETS[pos] or alt not in (".","?") or key in coords or not math.isfinite(occupancy) or occupancy <= 0 or not all(map(math.isfinite,xyz)):
+            raise ValueError(f"Ambiguous or invalid polar atom: {key}")
+        coords[key] = xyz
+        labels.add(label)
+    required = {(p,a) for p,atoms in wanted.items() for a in atoms}
+    if set(coords) != required or len(labels) != 1:
+        raise ValueError("Missing or ambiguous sidechain atoms")
+    y = coords[101,"OH"]
+    s = math.dist(y,coords[277,"OG"])
+    o = math.dist(y,coords[278,"OD1"])
+    n = math.dist(y,coords[278,"ND2"])
+    return {"Y101_OH_S277_OG_A":s,"Y101_OH_N278_OD1_A":o,
+            "Y101_OH_N278_ND2_A":n,"minimum_terminal_distance_A":min(o,n),
+            "oxygen_only_contrast_A":o-s,"nitrogen_only_contrast_A":n-s,
+            "terminal_identity_swap_changes_oxygen_distance_A":n-o,
+            "interpretation":"Hypothetical terminal atom identity swap at fixed coordinates only; not a physical rotation or refined model. Minimum distance is invariant under the swap. No hydrogen bond or donor angle inferred."}
+
 def audit(pdb, chain):
     path = Path(pdb+".cif")
     path.write_bytes(fetch(f"https://files.rcsb.org/download/{pdb}.cif"))
@@ -58,7 +91,8 @@ def audit(pdb, chain):
                        "status":"matched" if len(hits)==1 else "missing_or_ambiguous_validation",
                        "validation_attributes":hits})
     return {"pdb":pdb,"chain":chain,"coordinate_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
-            "validation_gzip_sha256":hashlib.sha256(raw).hexdigest(),"residues":result}
+            "validation_gzip_sha256":hashlib.sha256(raw).hexdigest(),"residues":result,
+            "polar_geometry":polar_geometry(d,chain,mapping)}
 
 if __name__=="__main__":
     results=[]
