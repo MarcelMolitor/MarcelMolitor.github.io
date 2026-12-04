@@ -1,0 +1,594 @@
+{
+  "run_id": 47444854068,
+  "rows": [
+    {
+      "library": "DeJager_MO_LOAD11_G",
+      "accession": "GSM6186021",
+      "filename": "GSM6186021_DeJager_MO_LOAD11_G_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "already_examined"
+    },
+    {
+      "library": "MA001",
+      "accession": "GSM6186022",
+      "filename": "GSM6186022_MA001_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "already_examined"
+    },
+    {
+      "library": "MA002",
+      "accession": "GSM6186023",
+      "filename": "GSM6186023_MA002_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "MA003",
+      "accession": "GSM6186024",
+      "filename": "GSM6186024_MA003_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "MA004",
+      "accession": "GSM6186025",
+      "filename": "GSM6186025_MA004_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "PM004",
+      "accession": "GSM6186026",
+      "filename": "GSM6186026_PM004_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "already_examined"
+    },
+    {
+      "library": "PM005",
+      "accession": "GSM6186027",
+      "filename": "GSM6186027_PM005_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "PM006",
+      "accession": "GSM6186028",
+      "filename": "GSM6186028_PM006_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "already_examined"
+    },
+    {
+      "library": "PM007",
+      "accession": "GSM6186029",
+      "filename": "GSM6186029_PM007_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "PM013",
+      "accession": "GSM6186030",
+      "filename": "GSM6186030_PM013_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "already_examined"
+    },
+    {
+      "library": "PM014",
+      "accession": "GSM6186031",
+      "filename": "GSM6186031_PM014_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "PM016",
+      "accession": "GSM6186032",
+      "filename": "GSM6186032_PM016_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "already_examined"
+    },
+    {
+      "library": "PM017",
+      "accession": "GSM6186033",
+      "filename": "GSM6186033_PM017_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "PM018",
+      "accession": "GSM6186034",
+      "filename": "GSM6186034_PM018_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "PM020",
+      "accession": "GSM6186035",
+      "filename": "GSM6186035_PM020_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "already_examined"
+    },
+    {
+      "library": "PM021",
+      "accession": "GSM6186036",
+      "filename": "GSM6186036_PM021_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "PM022",
+      "accession": "GSM6186037",
+      "filename": "GSM6186037_PM022_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "PM023",
+      "accession": "GSM6186038",
+      "filename": "GSM6186038_PM023_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "already_examined"
+    },
+    {
+      "library": "PM024",
+      "accession": "GSM6186039",
+      "filename": "GSM6186039_PM024_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "PM025",
+      "accession": "GSM6186040",
+      "filename": "GSM6186040_PM025_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "PM026",
+      "accession": "GSM6186041",
+      "filename": "GSM6186041_PM026_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "already_examined"
+    },
+    {
+      "library": "PM027",
+      "accession": "GSM6186042",
+      "filename": "GSM6186042_PM027_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "PM029",
+      "accession": "GSM6186043",
+      "filename": "GSM6186043_PM029_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "already_examined"
+    },
+    {
+      "library": "PM030",
+      "accession": "GSM6186044",
+      "filename": "GSM6186044_PM030_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "new_donor_candidate"
+    },
+    {
+      "library": "PM031",
+      "accession": "GSM6186045",
+      "filename": "GSM6186045_PM031_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "additional_library_same_new_donor"
+    },
+    {
+      "library": "PM036",
+      "accession": "GSM6186046",
+      "filename": "GSM6186046_PM036_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate"
+    },
+    {
+      "library": "PM037",
+      "accession": "GSM6186047",
+      "filename": "GSM6186047_PM037_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "additional_library_same_new_donor"
+    },
+    {
+      "library": "PM038",
+      "accession": "GSM6186048",
+      "filename": "GSM6186048_PM038_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "additional_library_same_new_donor"
+    },
+    {
+      "library": "PM039",
+      "accession": "GSM6186049",
+      "filename": "GSM6186049_PM039_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "additional_library_same_new_donor"
+    },
+    {
+      "library": "PM040",
+      "accession": "GSM6186050",
+      "filename": "GSM6186050_PM040_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate"
+    },
+    {
+      "library": "PM041",
+      "accession": "GSM6186051",
+      "filename": "GSM6186051_PM041_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "additional_library_same_new_donor"
+    },
+    {
+      "library": "PM042",
+      "accession": "GSM6186052",
+      "filename": "GSM6186052_PM042_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "additional_library_same_new_donor"
+    },
+    {
+      "library": "PM043",
+      "accession": "GSM6186053",
+      "filename": "GSM6186053_PM043_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "additional_library_same_new_donor"
+    },
+    {
+      "library": "PM045",
+      "accession": "GSM6186054",
+      "filename": "GSM6186054_PM045_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate"
+    },
+    {
+      "library": "PM046",
+      "accession": "GSM6186055",
+      "filename": "GSM6186055_PM046_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "additional_library_same_new_donor"
+    },
+    {
+      "library": "PM047",
+      "accession": "GSM6186056",
+      "filename": "GSM6186056_PM047_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "additional_library_same_new_donor"
+    },
+    {
+      "library": "PM048",
+      "accession": "GSM6186057",
+      "filename": "GSM6186057_PM048_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "additional_library_same_new_donor"
+    },
+    {
+      "library": "PM051",
+      "accession": "GSM6186058",
+      "filename": "GSM6186058_PM051_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "already_examined"
+    },
+    {
+      "library": "PM052",
+      "accession": "GSM6186059",
+      "filename": "GSM6186059_PM052_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "PM053",
+      "accession": "GSM6186060",
+      "filename": "GSM6186060_PM053_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate"
+    },
+    {
+      "library": "PM054",
+      "accession": "GSM6186061",
+      "filename": "GSM6186061_PM054_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "additional_library_same_new_donor"
+    },
+    {
+      "library": "PM055",
+      "accession": "GSM6186062",
+      "filename": "GSM6186062_PM055_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "PM056",
+      "accession": "GSM6186063",
+      "filename": "GSM6186063_PM056_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "previous_donor"
+    },
+    {
+      "library": "PM057",
+      "accession": "GSM6186064",
+      "filename": "GSM6186064_PM057_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "already_examined"
+    },
+    {
+      "library": "PM058",
+      "accession": "GSM6186065",
+      "filename": "GSM6186065_PM058_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM059",
+      "accession": "GSM6186066",
+      "filename": "GSM6186066_PM059_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM060",
+      "accession": "GSM6186067",
+      "filename": "GSM6186067_PM060_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM061",
+      "accession": "GSM6186068",
+      "filename": "GSM6186068_PM061_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM062",
+      "accession": "GSM6186069",
+      "filename": "GSM6186069_PM062_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM063",
+      "accession": "GSM6186070",
+      "filename": "GSM6186070_PM063_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM064",
+      "accession": "GSM6186071",
+      "filename": "GSM6186071_PM064_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM065",
+      "accession": "GSM6186072",
+      "filename": "GSM6186072_PM065_filtered_feature_bc_matrix.h5",
+      "chemistry": null,
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM066",
+      "accession": "GSM6186073",
+      "filename": "GSM6186073_PM066_filtered_feature_bc_matrix.h5",
+      "chemistry": null,
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM067",
+      "accession": "GSM6186074",
+      "filename": "GSM6186074_PM067_filtered_feature_bc_matrix.h5",
+      "chemistry": null,
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM068",
+      "accession": "GSM6186075",
+      "filename": "GSM6186075_PM068_filtered_feature_bc_matrix.h5",
+      "chemistry": null,
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM069",
+      "accession": "GSM6186076",
+      "filename": "GSM6186076_PM069_filtered_feature_bc_matrix.h5",
+      "chemistry": null,
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM073",
+      "accession": "GSM6186077",
+      "filename": "GSM6186077_PM073_filtered_feature_bc_matrix.h5",
+      "chemistry": null,
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM075",
+      "accession": "GSM6186078",
+      "filename": "GSM6186078_PM075_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate"
+    },
+    {
+      "library": "PM076",
+      "accession": "GSM6186079",
+      "filename": "GSM6186079_PM076_filtered_feature_bc_matrix.h5",
+      "chemistry": null,
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM077",
+      "accession": "GSM6186080",
+      "filename": "GSM6186080_PM077_filtered_feature_bc_matrix.h5",
+      "chemistry": null,
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM078",
+      "accession": "GSM6186081",
+      "filename": "GSM6186081_PM078_filtered_feature_bc_matrix.h5",
+      "chemistry": null,
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM080",
+      "accession": "GSM6186082",
+      "filename": "GSM6186082_PM080_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM082",
+      "accession": "GSM6186083",
+      "filename": "GSM6186083_PM082_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM083",
+      "accession": "GSM6186084",
+      "filename": "GSM6186084_PM083_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM084",
+      "accession": "GSM6186085",
+      "filename": "GSM6186085_PM084_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM085",
+      "accession": "GSM6186086",
+      "filename": "GSM6186086_PM085_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": true,
+      "status": "hash_excluded"
+    },
+    {
+      "library": "PM086",
+      "accession": "GSM6186087",
+      "filename": "GSM6186087_PM086_filtered_feature_bc_matrix.h5",
+      "chemistry": null,
+      "hash_library": true,
+      "status": "hash_excluded"
+    }
+  ],
+  "counts": [
+    {
+      "chemistry": "v2",
+      "status": "already_examined",
+      "count": 9
+    },
+    {
+      "chemistry": "v3",
+      "status": "already_examined",
+      "count": 3
+    },
+    {
+      "chemistry": "v3",
+      "status": "previous_donor",
+      "count": 6
+    },
+    {
+      "chemistry": "v2",
+      "status": "previous_donor",
+      "count": 10
+    },
+    {
+      "chemistry": "v2",
+      "status": "new_donor_candidate",
+      "count": 1
+    },
+    {
+      "chemistry": "v2",
+      "status": "additional_library_same_new_donor",
+      "count": 1
+    },
+    {
+      "chemistry": "v3",
+      "status": "new_donor_candidate",
+      "count": 5
+    },
+    {
+      "chemistry": "v3",
+      "status": "additional_library_same_new_donor",
+      "count": 10
+    },
+    {
+      "chemistry": "v3",
+      "status": "hash_excluded",
+      "count": 12
+    },
+    {
+      "chemistry": null,
+      "status": "hash_excluded",
+      "count": 10
+    }
+  ],
+  "scope": "post-outcome feasibility inventory only; no expression inspected; not a new validation cohort"
+}
