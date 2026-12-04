@@ -1,0 +1,94 @@
+name: ECS GSE137444 enriched matrix expression
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse137444-expression.yml'
+permissions:
+  contents: read
+jobs:
+  expression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - name: Compute prespecified descriptive endpoints
+        run: |
+          curl --fail --location --retry 2 --max-time 180 --max-filesize 200000000 https://ftp.ncbi.nlm.nih.gov/geo/series/GSE137nnn/GSE137444/suppl/GSE137444_human_patient.tsv.gz -o matrix.tsv.gz
+          echo '1267549983737e83a7ad37c1ae5632b12380f88dd66e73984095e7a5b02548cd  matrix.tsv.gz' | sha256sum -c -
+          python - <<'PY'
+          import gzip, json, re
+          import numpy as np
+          from pathlib import Path
+          targets=("GPR55","CNR1","CNR2","P2RY12","TMEM119","AIF1")
+          expected={"RM101":5220,"RM102":5580,"RM65":4478,"RM66":3112,"RM67":1920,"RM77":3638,"RM95":4114}
+          expected1000={"RM101":4885,"RM102":5222,"RM65":4026,"RM66":2936,"RM67":1700,"RM77":3143,"RM95":3777}
+          expected2000={"RM101":4345,"RM102":4886,"RM65":3435,"RM66":2722,"RM67":1508,"RM77":2409,"RM95":3268}
+          with gzip.open("matrix.tsv.gz","rt") as f:
+              cells=f.readline().rstrip("\r\n").split("\t")[1:]
+              assert len(cells)==28062 and len(set(cells))==len(cells)
+              assert all(re.fullmatch(r"RM[0-9]+_[ACGT]+-[0-9]+",x) for x in cells)
+              groups=np.array([x.split("_",1)[0] for x in cells])
+              assert set(groups)==set(expected)
+              totals=np.zeros(len(cells),dtype=np.int64)
+              genes=set()
+              selected={}
+              for line in f:
+                  gene,sep,counts=line.rstrip("\r\n").partition("\t")
+                  assert sep and gene and gene not in genes
+                  genes.add(gene)
+                  values=np.fromstring(counts,sep="\t",dtype=np.float64)
+                  assert len(values)==len(cells) and counts.count("\t")==len(cells)-1
+                  assert np.all(np.isfinite(values)) and np.all(values>=0) and np.all(values==np.floor(values)) and np.all(values<1e9)
+                  v=values.astype(np.int64)
+                  totals+=v
+                  if gene in targets: selected[gene]=v
+              assert len(genes)==27891 and np.all(totals>0)
+          for p,n in expected.items():
+              mask=groups==p
+              assert int(mask.sum())==n
+              assert int((mask&(totals>=1000)).sum())==expected1000[p]
+              assert int((mask&(totals>=2000)).sum())==expected2000[p]
+          results=[]
+          for depth in (0,1000,2000):
+              for p in sorted(expected):
+                  mask=(groups==p)&(totals>=max(1,depth))
+                  n=int(mask.sum())
+                  row={"prefix":p,"threshold":depth,"n":n,"total_counts":int(totals[mask].sum()),"genes":{}}
+                  for gene in targets:
+                      if gene not in selected:
+                          row["genes"][gene]={"status":"missing_exact_symbol"}
+                          continue
+                      v=selected[gene][mask]
+                      pos=int((v>0).sum())
+                      row["genes"][gene]={"positive":pos,"fraction":pos/n,"counts":int(v.sum()),"positive_count_histogram":{str(k):int((v==k).sum()) for k in np.unique(v[v>0])}}
+                  row["gpr55_codetection"]={}
+                  if "GPR55" in selected:
+                      gp=mask&(selected["GPR55"]>0)
+                      for gene in targets[1:]:
+                          if gene in selected:
+                              row["gpr55_codetection"][gene]=int((gp&(selected[gene]>0)).sum())
+                  results.append(row)
+          summaries=[]
+          for depth in (0,1000,2000):
+              rows=[r for r in results if r["threshold"]==depth]
+              summary={"threshold":depth,"n":sum(r["n"] for r in rows),"genes":{}}
+              for gene in targets:
+                  if gene in selected:
+                      pos=sum(r["genes"][gene]["positive"] for r in rows)
+                      summary["genes"][gene]={"positive":pos,"pooled_fraction":pos/summary["n"],"equal_prefix_mean_fraction":float(np.mean([r["genes"][gene]["fraction"] for r in rows])),"positive_prefixes":sum(r["genes"][gene]["positive"]>0 for r in rows)}
+                  else: summary["genes"][gene]={"status":"missing_exact_symbol"}
+              summaries.append(summary)
+          out={"accession":"GSE137444","scope":"microglia-enriched matrix feasibility, not cell-type-specific or independently validated","feature_matching":"exact unique symbols only; missing is not zero","count_unit":"matrix count units; rarefaction not performed pending UMI provenance gate","sample_unit":"RM prefix, not verified independent donor","results":results,"summaries":summaries}
+          print(json.dumps({"expression_summary":summaries}))
+          print(json.dumps({"expression_results":out}))
+          Path("expression-results.json").write_text(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expression-results
+          path: expression-results.json
