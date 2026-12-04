@@ -1,0 +1,330 @@
+{
+  "scope": "development-set regression only",
+  "tolerance_A": 0.000001,
+  "results": [
+    {
+      "pdb": "9TC7",
+      "measurement": {
+        "file": "9TC7.cif",
+        "sha256": "dea23daaf7459970520cd0e31b9a24f0797d80ad870b074b609cc16519cb8eca",
+        "auth_chain": "A",
+        "label_chain": "D",
+        "uniprot": "Q9Y2T6",
+        "distances_A": {
+          "M274_F239": 10.209830018173637,
+          "R119_Y288": 14.900979061793219,
+          "mean": 12.555404539983428
+        },
+        "thresholds_A": [
+          9.65,
+          14,
+          11.84
+        ],
+        "predictions": [
+          "inactive_reference",
+          "inactive_reference",
+          "inactive_reference"
+        ],
+        "warning": "Mapping must be reviewed against the source sequence. Predictions are geometric, not biological state labels."
+      },
+      "expected_A": {
+        "M274_F239": 10.209830018173637,
+        "R119_Y288": 14.900979061793219
+      },
+      "absolute_error_A": {
+        "M274_F239": 0,
+        "R119_Y288": 0
+      },
+      "pass": true,
+      "chain_source": "archived chain"
+    },
+    {
+      "pdb": "9TC8",
+      "measurement": {
+        "file": "9TC8.cif",
+        "sha256": "edccfce1fafba8df659423fa397373a2743244d301bfeb886402ba6ec4fe5d00",
+        "auth_chain": "A",
+        "label_chain": "A",
+        "uniprot": "Q9Y2T6",
+        "distances_A": {
+          "M274_F239": 10.221602075995717,
+          "R119_Y288": 14.739428618504842,
+          "mean": 12.480515347250279
+        },
+        "thresholds_A": [
+          9.65,
+          14,
+          11.84
+        ],
+        "predictions": [
+          "inactive_reference",
+          "inactive_reference",
+          "inactive_reference"
+        ],
+        "warning": "Mapping must be reviewed against the source sequence. Predictions are geometric, not biological state labels."
+      },
+      "expected_A": {
+        "M274_F239": 10.221602075995717,
+        "R119_Y288": 14.739428618504842
+      },
+      "absolute_error_A": {
+        "M274_F239": 0,
+        "R119_Y288": 0
+      },
+      "pass": true,
+      "chain_source": "archived chain"
+    },
+    {
+      "pdb": "9IYA",
+      "measurement": {
+        "file": "9IYA.cif",
+        "sha256": "d51dab48ea6ece286ac13ce905b17f775d7f7ee52c6bcba2120299ce1c381e69",
+        "auth_chain": "A",
+        "label_chain": "A",
+        "uniprot": "Q9Y2T6",
+        "distances_A": {
+          "M274_F239": 10.271629812254728,
+          "R119_Y288": 14.622335381189965,
+          "mean": 12.446982596722346
+        },
+        "thresholds_A": [
+          9.65,
+          14,
+          11.84
+        ],
+        "predictions": [
+          "inactive_reference",
+          "inactive_reference",
+          "inactive_reference"
+        ],
+        "warning": "Mapping must be reviewed against the source sequence. Predictions are geometric, not biological state labels."
+      },
+      "expected_A": {
+        "M274_F239": 10.271629812254728,
+        "R119_Y288": 14.622335381189965
+      },
+      "absolute_error_A": {
+        "M274_F239": 0,
+        "R119_Y288": 0
+      },
+      "pass": true,
+      "chain_source": "unique accession mapping, provisional"
+    },
+    {
+      "pdb": "9TC9",
+      "measurement": {
+        "file": "9TC9.cif",
+        "sha256": "f53ef71e348337b07e797fca765d1f76b400b5f78c5b245cf02af83676c0adda",
+        "auth_chain": "R",
+        "label_chain": "E",
+        "uniprot": "Q9Y2T6",
+        "distances_A": {
+          "M274_F239": 9.07993507686042,
+          "R119_Y288": 13.01640660858442,
+          "mean": 11.04817084272242
+        },
+        "thresholds_A": [
+          9.65,
+          14,
+          11.84
+        ],
+        "predictions": [
+          "comparison",
+          "comparison",
+          "comparison"
+        ],
+        "warning": "Mapping must be reviewed against the source sequence. Predictions are geometric, not biological state labels."
+      },
+      "expected_A": {
+        "M274_F239": 9.07993507686042,
+        "R119_Y288": 13.016406608584422
+      },
+      "absolute_error_A": {
+        "M274_F239": 0,
+        "R119_Y288": 1.7763568394002505e-15
+      },
+      "pass": true,
+      "chain_source": "archived chain"
+    },
+    {
+      "pdb": "9GE2",
+      "measurement": {
+        "file": "9GE2.cif",
+        "sha256": "cbf41ed367ed95d301f8c03a2aa74e7417d0c7446ab1a1010a7d491619cbb3b6",
+        "auth_chain": "R",
+        "label_chain": "E",
+        "uniprot": "Q9Y2T6",
+        "distances_A": {
+          "M274_F239": 8.805660338668527,
+          "R119_Y288": 12.213275768605255,
+          "mean": 10.50946805363689
+        },
+        "thresholds_A": [
+          9.65,
+          14,
+          11.84
+        ],
+        "predictions": [
+          "comparison",
+          "comparison",
+          "comparison"
+        ],
+        "warning": "Mapping must be reviewed against the source sequence. Predictions are geometric, not biological state labels."
+      },
+      "expected_A": {
+        "M274_F239": 8.80566033866853,
+        "R119_Y288": 12.213275768605255
+      },
+      "absolute_error_A": {
+        "M274_F239": 1.7763568394002505e-15,
+        "R119_Y288": 0
+      },
+      "pass": true,
+      "chain_source": "archived chain"
+    },
+    {
+      "pdb": "9GE3",
+      "measurement": {
+        "file": "9GE3.cif",
+        "sha256": "2c75858de3ff13758021ec12b1dd69b0d466208bbd946d6f092695d0f6cf03b7",
+        "auth_chain": "R",
+        "label_chain": "E",
+        "uniprot": "Q9Y2T6",
+        "distances_A": {
+          "M274_F239": 9.03856658989689,
+          "R119_Y288": 12.45947326334463,
+          "mean": 10.749019926620761
+        },
+        "thresholds_A": [
+          9.65,
+          14,
+          11.84
+        ],
+        "predictions": [
+          "comparison",
+          "comparison",
+          "comparison"
+        ],
+        "warning": "Mapping must be reviewed against the source sequence. Predictions are geometric, not biological state labels."
+      },
+      "expected_A": {
+        "M274_F239": 9.03856658989689,
+        "R119_Y288": 12.45947326334463
+      },
+      "absolute_error_A": {
+        "M274_F239": 0,
+        "R119_Y288": 0
+      },
+      "pass": true,
+      "chain_source": "archived chain"
+    },
+    {
+      "pdb": "8ZX4",
+      "measurement": {
+        "file": "8ZX4.cif",
+        "sha256": "2d75c071336009e5edca1b78dbe077cce29e3a4e028368a45dfd918bf138ff6c",
+        "auth_chain": "R",
+        "label_chain": "D",
+        "uniprot": "Q9Y2T6",
+        "distances_A": {
+          "M274_F239": 8.752676504932642,
+          "R119_Y288": 12.355785770237357,
+          "mean": 10.554231137584999
+        },
+        "thresholds_A": [
+          9.65,
+          14,
+          11.84
+        ],
+        "predictions": [
+          "comparison",
+          "comparison",
+          "comparison"
+        ],
+        "warning": "Mapping must be reviewed against the source sequence. Predictions are geometric, not biological state labels."
+      },
+      "expected_A": {
+        "M274_F239": 8.752676504932642,
+        "R119_Y288": 12.355785770237357
+      },
+      "absolute_error_A": {
+        "M274_F239": 0,
+        "R119_Y288": 0
+      },
+      "pass": true,
+      "chain_source": "archived chain"
+    },
+    {
+      "pdb": "8ZX5",
+      "measurement": {
+        "file": "8ZX5.cif",
+        "sha256": "7ae85993d3b5edba5e2fd2a00497ed9ca43e71c3bf0ba15c3523608427f8960d",
+        "auth_chain": "R",
+        "label_chain": "D",
+        "uniprot": "Q9Y2T6",
+        "distances_A": {
+          "M274_F239": 9.090468139760459,
+          "R119_Y288": 13.381363570279373,
+          "mean": 11.235915855019915
+        },
+        "thresholds_A": [
+          9.65,
+          14,
+          11.84
+        ],
+        "predictions": [
+          "comparison",
+          "comparison",
+          "comparison"
+        ],
+        "warning": "Mapping must be reviewed against the source sequence. Predictions are geometric, not biological state labels."
+      },
+      "expected_A": {
+        "M274_F239": 9.090468139760459,
+        "R119_Y288": 13.381363570279374
+      },
+      "absolute_error_A": {
+        "M274_F239": 0,
+        "R119_Y288": 1.7763568394002505e-15
+      },
+      "pass": true,
+      "chain_source": "unique accession mapping, provisional"
+    },
+    {
+      "pdb": "9IY8",
+      "measurement": {
+        "file": "9IY8.cif",
+        "sha256": "8f1da217d5104f771626d410d97146622d5e9da86db319e33b3bc50e5917c214",
+        "auth_chain": "R",
+        "label_chain": "C",
+        "uniprot": "Q9Y2T6",
+        "distances_A": {
+          "M274_F239": 9.028361811535916,
+          "R119_Y288": 12.258611911631757,
+          "mean": 10.643486861583837
+        },
+        "thresholds_A": [
+          9.65,
+          14,
+          11.84
+        ],
+        "predictions": [
+          "comparison",
+          "comparison",
+          "comparison"
+        ],
+        "warning": "Mapping must be reviewed against the source sequence. Predictions are geometric, not biological state labels."
+      },
+      "expected_A": {
+        "M274_F239": 9.028361811535918,
+        "R119_Y288": 12.258611911631757
+      },
+      "absolute_error_A": {
+        "M274_F239": 1.7763568394002505e-15,
+        "R119_Y288": 0
+      },
+      "pass": true,
+      "chain_source": "unique accession mapping, provisional"
+    }
+  ]
+}
