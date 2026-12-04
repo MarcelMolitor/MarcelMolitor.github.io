@@ -61,16 +61,27 @@ jobs:
               raise SystemExit(0)
           # Allow Pages deployment to finish before notifying search engines.
           time.sleep(90)
+          required = selected & current
+          removed = selected - current
+          def publication_ready(live):
+              return required <= live and not (removed & live)
           for attempt in range(12):
               try:
-                  with urllib.request.urlopen(key_url, timeout=15) as response:
-                      if response.read(256).decode().strip() == key:
-                          break
-              except (OSError, UnicodeError):
-                  pass
+                  request = urllib.request.Request(f'https://{host}/sitemap.xml',
+                      headers={'Cache-Control': 'no-cache', 'User-Agent': 'MOLITOR-IndexNow/1.1'})
+                  with urllib.request.urlopen(request, timeout=15) as response:
+                      live = urls(response.read(2_000_000))
+                  if not publication_ready(live):
+                      print('Waiting for published sitemap changes.')
+                  else:
+                      with urllib.request.urlopen(key_url, timeout=15) as response:
+                          if response.read(256).decode().strip() == key:
+                              break
+              except (OSError, UnicodeError, ET.ParseError) as exc:
+                  print(f'Waiting for publication: {exc}')
               time.sleep(20)
           else:
-              raise SystemExit('Public IndexNow verification file is not ready.')
+              raise SystemExit('Published sitemap changes or IndexNow verification file are not ready.')
           payload = json.dumps({'host': host, 'key': key, 'keyLocation': key_url,
                                 'urlList': sorted(selected)}).encode()
           request = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload,
