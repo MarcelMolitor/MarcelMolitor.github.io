@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "audit_date": "2026-12-04",
+  "title": "MOLITOR Safety — Behörden-Quellencheck",
+  "method": "Manueller Webabruf der 18 ursprünglich verzeichneten Behördenportaladressen; bestätigte Weiterleitungsziele wurden übernommen. Ein blockierter oder unbestätigter Abruf belegt keine Nichterreichbarkeit des Portals.",
+  "scope": "Einmaliger Quellencheck, keine Live-Verfügbarkeitsüberwachung",
+  "summary": {
+    "total": 18,
+    "directly_retrieved": 12,
+    "direct_retrieval_unconfirmed": 6,
+    "confirmed_redirects": 3
+  },
+  "entries": [
+    {
+      "region": "Bund",
+      "authority": "Bundespolizei",
+      "published_url": "https://bundespolizei.de/",
+      "status": "directly_retrieved",
+      "observation": "Portal beim Quellencheck abrufbar",
+      "checked_url": "https://www.bundespolizei.de/",
+      "confirmed_redirect": "https://bundespolizei.de/"
+    },
+    {
+      "region": "Bund",
+      "authority": "Bundeskriminalamt",
+      "published_url": "https://www.bka.de/",
+      "status": "direct_retrieval_unconfirmed",
+      "observation": "Direkter Abruf nicht bestätigt",
+      "checked_url": "https://www.bka.de/"
+    },
+    {
+      "region": "Baden-Württemberg",
+      "authority": "Polizei Baden-Württemberg",
+      "published_url": "https://www.polizei-bw.de/",
+      "status": "directly_retrieved",
+      "observation": "Portal beim Quellencheck abrufbar",
+      "checked_url": "https://www.polizei-bw.de/"
+    },
+    {
+      "region": "Bayern",
+      "authority": "Bayerische Polizei",
+      "published_url": "https://www.polizei.bayern.de/",
+      "status": "directly_retrieved",
+      "observation": "Portal beim Quellencheck abrufbar",
+      "checked_url": "https://www.polizei.bayern.de/"
+    },
+    {
+      "region": "Berlin",
+      "authority": "Polizei Berlin",
+      "published_url": "https://www.berlin.de/polizei/",
+      "status": "directly_retrieved",
+      "observation": "Portal beim Quellencheck abrufbar",
+      "checked_url": "https://www.berlin.de/polizei/"
+    },
+    {
+      "region": "Brandenburg",
+      "authority": "Polizei Brandenburg",
+      "published_url": "https://polizei.brandenburg.de/",
+      "status": "directly_retrieved",
+      "observation": "Portal beim Quellencheck abrufbar",
+      "checked_url": "https://polizei.brandenburg.de/"
+    },
+    {
+      "region": "Bremen",
+      "authority": "Polizei Bremen",
+      "published_url": "https://www.polizei.bremen.de/",
+      "status": "direct_retrieval_unconfirmed",
+      "observation": "Direkter Abruf nicht bestätigt",
+      "checked_url": "https://www.polizei.bremen.de/"
+    },
+    {
+      "region": "Hamburg",
+      "authority": "Polizei Hamburg",
+      "published_url": "https://www.polizei.hamburg/",
+      "status": "directly_retrieved",
+      "observation": "Portal beim Quellencheck abrufbar",
+      "checked_url": "https://www.polizei.hamburg/"
+    },
+    {
+      "region": "Hessen",
+      "authority": "Polizei Hessen",
+      "published_url": "https://www.polizei.hessen.de/",
+      "status": "directly_retrieved",
+      "observation": "Portal beim Quellencheck abrufbar",
+      "checked_url": "https://www.polizei.hessen.de/"
+    },
+    {
+      "region": "Mecklenburg-Vorpommern",
+      "authority": "Landespolizei",
+      "published_url": "https://www.polizei.mvnet.de/",
+      "status": "directly_retrieved",
+      "observation": "Portal beim Quellencheck abrufbar",
+      "checked_url": "https://www.polizei.mvnet.de/"
+    },
+    {
+      "region": "Niedersachsen",
+      "authority": "Polizei Niedersachsen",
+      "published_url": "https://www.polizei-nds.de/startseite/",
+      "status": "directly_retrieved",
+      "observation": "Portal beim Quellencheck abrufbar",
+      "checked_url": "https://www.polizei-nds.de/",
+      "confirmed_redirect": "https://www.polizei-nds.de/startseite/"
+    },
+    {
+      "region": "Nordrhein-Westfalen",
+      "authority": "Polizei NRW",
+      "published_url": "https://polizei.nrw/",
+      "status": "direct_retrieval_unconfirmed",
+      "observation": "Direkter Abruf nicht bestätigt",
+      "checked_url": "https://polizei.nrw/"
+    },
+    {
+      "region": "Rheinland-Pfalz",
+      "authority": "Polizei Rheinland-Pfalz",
+      "published_url": "https://www.polizei.rlp.de/",
+      "status": "directly_retrieved",
+      "observation": "Portal beim Quellencheck abrufbar",
+      "checked_url": "https://www.polizei.rlp.de/"
+    },
+    {
+      "region": "Saarland",
+      "authority": "Polizei Saarland",
+      "published_url": "https://www.saarland.de/polizei/",
+      "status": "direct_retrieval_unconfirmed",
+      "observation": "Direkter Abruf nicht bestätigt",
+      "checked_url": "https://www.saarland.de/polizei/"
+    },
+    {
+      "region": "Sachsen",
+      "authority": "Polizei Sachsen",
+      "published_url": "https://www.polizei.sachsen.de/de/",
+      "status": "directly_retrieved",
+      "observation": "Portal beim Quellencheck abrufbar",
+      "checked_url": "https://www.polizei.sachsen.de/",
+      "confirmed_redirect": "https://www.polizei.sachsen.de/de/"
+    },
+    {
+      "region": "Sachsen-Anhalt",
+      "authority": "Landespolizei",
+      "published_url": "https://polizei.sachsen-anhalt.de/",
+      "status": "directly_retrieved",
+      "observation": "Portal beim Quellencheck abrufbar",
+      "checked_url": "https://polizei.sachsen-anhalt.de/"
+    },
+    {
+      "region": "Schleswig-Holstein",
+      "authority": "Landespolizei",
+      "published_url": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/POLIZEI/polizei_node.html",
+      "status": "direct_retrieval_unconfirmed",
+      "observation": "Direkter Abruf nicht bestätigt",
+      "alternative_official_url": "https://www.schleswig-holstein.de/DE/landesregierung/themen/inneres-sicherheit-verwaltung/polizei/polizei.html",
+      "checked_url": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/POLIZEI/polizei_node.html"
+    },
+    {
+      "region": "Thüringen",
+      "authority": "Polizei Thüringen",
+      "published_url": "https://polizei.thueringen.de/",
+      "status": "direct_retrieval_unconfirmed",
+      "observation": "Automatischer Abruf durch CAPTCHA blockiert",
+      "checked_url": "https://polizei.thueringen.de/"
+    }
+  ]
+}
