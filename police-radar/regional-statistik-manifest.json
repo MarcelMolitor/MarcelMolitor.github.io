@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "molitor-regional-statistik",
+  "data_version": "2026-12-04",
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "file": "regional-statistik.csv",
+      "bytes": 14604,
+      "sha256": "c4bf26813c95e5fc6744b2e99a5b42fca9c7d9e72b31e2c022f051a5522b3571"
+    },
+    {
+      "file": "regional-statistik.json",
+      "bytes": 9087,
+      "sha256": "7f47b47b53c6bad959c6021bc68c9250606d5a544ba229ed9e0a023bb0696bde"
+    }
+  ],
+  "notes": "Prüfsummen beziehen sich auf die unveränderten veröffentlichten Dateibytes. Ein Treffer bestätigt die Byte-Übereinstimmung mit diesem Manifest, nicht die Richtigkeit oder Herkunft der Daten."
+}
