@@ -450,6 +450,68 @@ try {
   });
 } catch (error) { errors.push('Safety dashboard setup: ' + error.message); }
 
+
+try {
+  const source = extract("let fingerprint='',generation=0;", "$('pi-check').onclick");
+  const { $ } = fakePage();
+  const file = $('fp-file'), expected = $('fp-expected');
+  file.files = []; expected.value = '';
+  let resolveCopy, copied;
+  const navigator = { clipboard: { writeText(value) {
+    copied = value;
+    return new Promise(resolve => { resolveCopy = resolve; });
+  } } };
+  runInNewContext(source, { $, crypto: webcrypto, navigator });
+  const e = id => $('fp-' + id);
+  test('File fingerprint: no file', () => assert.ok(e('calc').disabled));
+  file.files = [{ name: 'too-large.bin', size: 65 * 1024 * 1024 }];
+  file.onchange();
+  test('File fingerprint: oversized file rejected', () => assert.ok(e('calc').disabled));
+  const abc = 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';
+  file.files = [{ name: 'abc.txt', size: 3, arrayBuffer: async () => Uint8Array.of(97, 98, 99).buffer }];
+  file.onchange();
+  await e('calc').onclick();
+  test('File fingerprint: known SHA-256 vector', () => assert.equal(e('output').value, abc));
+  test('File fingerprint: absent reference', () => assert.ok(e('compare').disabled));
+  expected.value = 'invalid'; expected.events.input();
+  test('File fingerprint: invalid reference', () => {
+    assert.ok(e('compare').disabled);
+    assert.equal(expected.attributes['aria-invalid'], 'true');
+  });
+  expected.value = abc.toUpperCase(); expected.events.input(); e('compare').onclick();
+  test('File fingerprint: uppercase reference matches', () => assert.match(e('status').textContent, /^Prüfsummen stimmen überein/));
+  expected.value = '0'.repeat(64); expected.events.input(); e('compare').onclick();
+  test('File fingerprint: mismatch', () => assert.match(e('status').textContent, /stimmen nicht überein/));
+  const pendingCopy = e('copy').onclick();
+  file.files = []; file.onchange(); resolveCopy(); await pendingCopy;
+  test('File fingerprint: stale clipboard completion ignored', () => {
+    assert.equal(copied, abc);
+    assert.equal(e('status').textContent, '');
+    assert.equal(e('output').value, '');
+  });
+  let releaseRead;
+  file.files = [{ name: 'delayed.txt', size: 3, arrayBuffer: () => new Promise(resolve => { releaseRead = resolve; }) }];
+  file.onchange();
+  const delayedHash = e('calc').onclick();
+  file.files = []; file.onchange();
+  releaseRead(Uint8Array.of(97, 98, 99).buffer); await delayedHash;
+  test('File fingerprint: stale file read ignored', () => {
+    assert.equal(e('output').value, '');
+    assert.ok(e('copy').disabled);
+  });
+  file.files = [{ name: 'empty.txt', size: 0, arrayBuffer: async () => new ArrayBuffer(0) }];
+  file.onchange(); await e('calc').onclick();
+  test('File fingerprint: empty file SHA-256', () =>
+    assert.equal(e('output').value, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'));
+  file.files = [{ name: 'unreadable.txt', size: 3, arrayBuffer: async () => { throw new Error('Read failed'); } }];
+  file.onchange(); await e('calc').onclick();
+  test('File fingerprint: file read failure', () => {
+    assert.match(e('status').textContent, /fehlgeschlagen/);
+    assert.equal(e('output').value, '');
+    assert.equal(e('calc').disabled, false);
+  });
+} catch (error) { errors.push('File fingerprint setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
