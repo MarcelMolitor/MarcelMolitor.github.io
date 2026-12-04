@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Static checks for MOLITOR Safety. No network access or dependencies.
 import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { Script, runInNewContext } from 'node:vm';
 import { webcrypto } from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -707,6 +708,16 @@ try {
     assert.equal($('stat-pair-text').value, '');
   });
 } catch (error) { errors.push('Regional CSV preview setup: ' + error.message); }
+
+
+try {
+  const { document } = fakePage();
+  const source = extract('const data=[["Baden-Württemberg"', 'function render(){const y=Number(year.value),selected=land.value;');
+  const { statRecords, statCSV } = runInNewContext(source + ';({statRecords,statCSV})', { document });
+  const staticCSV = readFileSync(resolve(dirname(file), 'regional-statistik.csv'), 'utf8');
+  test('Static regional CSV: identical to verified dynamic dataset', () => assert.equal(staticCSV, statCSV(statRecords('', 2025, true))));
+  test('Static regional CSV: direct download link present', () => assert.match(markup, /href="regional-statistik\.csv" download/));
+} catch (error) { errors.push('Static regional CSV setup: ' + error.message); }
 
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
