@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-04",
+  "scope": "Previously documented screening decisions; not a new raw-data appraisal. Candidates are study groups, not participant counts.",
+  "primary_endpoint": "Early 2-AG and PGE2 as predictors of later IL-6 protein.",
+  "candidates": [
+    {
+      "id": "USDA-EXERCISE",
+      "name": "Grapov et al. / USDA exercise",
+      "status": "unverified",
+      "source": "https://doi.org/10.15482/USDA.ADC/1518900",
+      "reason_en": "2-AG and PGE2 reported; later matched IL-6 unverified; workbook not inspected.",
+      "reason_de": "2-AG und PGE2 berichtet; späteres zugeordnetes IL-6 nicht verifiziert; Tabelle nicht eingesehen.",
+      "primary_eligible": false
+    },
+    {
+      "id": "ACTIBATE",
+      "name": "ACTIBATE / NCT02365129",
+      "status": "priority_pending_access",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/36374769/",
+      "reason_en": "Lipid and IL-6 companion studies; participant overlap and matching visits unverified.",
+      "reason_de": "Lipid- und IL-6-Begleitstudien; Personenüberlappung und Termine nicht bestätigt.",
+      "primary_eligible": false
+    },
+    {
+      "id": "ASTROCYTES",
+      "name": "Astrocytic CB1",
+      "status": "not_primary_eligible",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/40016352/",
+      "reason_en": "IL-6 is an experimental input, not a later outcome.",
+      "reason_de": "IL-6 ist experimenteller Input, keine spätere Zielgröße.",
+      "primary_eligible": false
+    },
+    {
+      "id": "MARATHON",
+      "name": "Marathon / ultramarathon",
+      "status": "unverified",
+      "source": "https://doi.org/10.5281/zenodo.20208759",
+      "reason_en": "PGE2 and later IL-6 are not documented in the public variable description.",
+      "reason_de": "PGE2 und späteres IL-6 nicht in öffentlicher Variablenbeschreibung dokumentiert.",
+      "primary_eligible": false
+    },
+    {
+      "id": "RACEWALK",
+      "name": "Race-walking / PR002083",
+      "status": "unverified",
+      "source": "https://doi.org/10.21228/M8C802",
+      "reason_en": "No exact named 2-AG or PGE2 match; later IL-6 unverified.",
+      "reason_de": "Keine eindeutigen 2-AG-/PGE2-Treffer; späteres IL-6 unbestätigt.",
+      "primary_eligible": false
+    },
+    {
+      "id": "NIEMAN-RUN",
+      "name": "Nieman et al. 2017",
+      "status": "unverified",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27996272/",
+      "reason_en": "Concurrent IL-6 changes; exact predictors and linked participant data unverified.",
+      "reason_de": "Zeitgleiche IL-6-Änderungen; exakte Prädiktoren und Personenverknüpfung unbestätigt.",
+      "primary_eligible": false
+    },
+    {
+      "id": "NIEMAN-CYCLE",
+      "name": "Nieman et al. 2018/2019",
+      "status": "not_primary_eligible",
+      "source": "https://doi.org/10.1371/journal.pone.0213676",
+      "reason_en": "Inspected supplements lack exact analytes or verified IL-6 join.",
+      "reason_de": "Geprüfte Supplemente ohne exakte Analyten bzw. verifizierte IL-6-Verknüpfung.",
+      "primary_eligible": false
+    },
+    {
+      "id": "NEB-ICU",
+      "name": "Neb et al. 2025",
+      "status": "feasibility_only",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/39959584/",
+      "reason_en": "Nine independent patients; low PGE2; raw data on request.",
+      "reason_de": "Neun unabhängige Personen; niedrige PGE2-Werte; Rohdaten auf Anfrage.",
+      "primary_eligible": false
+    },
+    {
+      "id": "PIRO-AD",
+      "name": "Piro et al. 2012",
+      "status": "not_primary_eligible",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/22813736/",
+      "reason_en": "Terminal brain measurements, no verified early-to-late pairing.",
+      "reason_de": "Terminale Gehirnmessungen; keine verifizierte frühe/spätere Paarung.",
+      "primary_eligible": false
+    },
+    {
+      "id": "MESSI-SEPSIS",
+      "name": "Meng, Sengupta et al. 2023",
+      "status": "priority_pending_access",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/37948331/",
+      "reason_en": "Serial sampling and targeted lipid assays; later IL-6 matched rows unverified.",
+      "reason_de": "Verlaufsmessungen und gezielte Lipidassays; gepaarte spätere IL-6-Werte unbestätigt.",
+      "primary_eligible": false
+    },
+    {
+      "id": "JING-PLCG2",
+      "name": "Jing et al. 2021",
+      "status": "not_primary_eligible",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/34607960/",
+      "reason_en": "Mechanistic resource; same-unit early lipid/later IL-6 pairing not verified.",
+      "reason_de": "Mechanistische Ressource; frühe Lipide/späteres IL-6 derselben Einheit unbestätigt.",
+      "primary_eligible": false
+    },
+    {
+      "id": "SCHUTZ-TKA",
+      "name": "Schutz et al. 2026",
+      "status": "not_primary_eligible",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/40924628/",
+      "reason_en": "Pain outcome and ex vivo tissue; later IL-6 target not confirmed.",
+      "reason_de": "Schmerzendpunkt und Ex-vivo-Gewebe; späteres IL-6 nicht bestätigt.",
+      "primary_eligible": false
+    }
+  ]
+}
