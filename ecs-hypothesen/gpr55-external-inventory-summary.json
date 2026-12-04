@@ -1,0 +1,36 @@
+{
+  "run_id": 47448273841,
+  "scope": "Directory and SOFT metadata retrieval verified; count matrices and donor independence not verified",
+  "datasets": [
+    {
+      "accession": "GSE137444",
+      "sample_count": 12,
+      "files": [
+        "GSE137444_chimera_human_h9.tsv.gz",
+        "GSE137444_chimera_mouse.tsv.gz",
+        "GSE137444_human_patient.tsv.gz",
+        "GSE137444_invitro_mh_mc.tsv.gz"
+      ]
+    },
+    {
+      "accession": "GSE201048",
+      "sample_count": 11,
+      "files": [
+        "GSE201048_RAW.tar",
+        "GSE201048_brain_imm_all_cells_25_cluster.rds.gz",
+        "filelist.txt"
+      ]
+    },
+    {
+      "accession": "GSE153807",
+      "sample_count": 8,
+      "files": [
+        "GSE153807_RAW.tar",
+        "filelist.txt"
+      ]
+    }
+  ],
+  "excluded_listing_links": [
+    "https://www.hhs.gov/vulnerability-disclosure-policy/index.html"
+  ]
+}
