@@ -1,0 +1,138 @@
+{
+  "run_id": 47450282189,
+  "conclusion": "success",
+  "source_blob": "69c843e1cd77b8e7d675d285f92da3ab17c278da",
+  "scope": "Descriptive dependent sensitivity variants; direction counts are not probabilities, p values or independent replication",
+  "summary": [
+    {
+      "marker": "TMEM119",
+      "n": 48,
+      "positive": 3,
+      "negative": 45,
+      "zero": 0,
+      "missing": 0,
+      "range": [
+        -0.057085938587061014,
+        0.04283445755147253
+      ]
+    },
+    {
+      "marker": "P2RY12",
+      "n": 48,
+      "positive": 41,
+      "negative": 7,
+      "zero": 0,
+      "missing": 0,
+      "range": [
+        -0.0427834722395215,
+        0.03834806093202492
+      ]
+    },
+    {
+      "marker": "AIF1",
+      "n": 48,
+      "positive": 35,
+      "negative": 13,
+      "zero": 0,
+      "missing": 0,
+      "range": [
+        -0.06447297809449237,
+        0.026335753126479067
+      ]
+    },
+    {
+      "marker": "CNR1",
+      "n": 48,
+      "positive": 0,
+      "negative": 48,
+      "zero": 0,
+      "missing": 0,
+      "range": [
+        -0.004215007801269926,
+        -0.0003467406380027739
+      ]
+    },
+    {
+      "marker": "CNR2",
+      "n": 48,
+      "positive": 18,
+      "negative": 30,
+      "zero": 0,
+      "missing": 0,
+      "range": [
+        -0.0111679764283379,
+        0.011548362063465198
+      ]
+    }
+  ],
+  "TMEM119_positive_exceptions": [
+    {
+      "min_positive": 3,
+      "excluded": "RM102",
+      "matched_positive_n": 62,
+      "eligible_positive_n": 76,
+      "strata": 12,
+      "prefixes": 5,
+      "positive_fraction": 0.5,
+      "standardized_negative_fraction": 0.4999609350720854,
+      "difference": 0.00003906492791461158,
+      "ratio": 1.0000781359605806,
+      "marker": "TMEM119",
+      "edges": [
+        1000,
+        2000,
+        4000,
+        8000,
+        16000
+      ]
+    },
+    {
+      "min_positive": 3,
+      "excluded": "RM102",
+      "matched_positive_n": 47,
+      "eligible_positive_n": 76,
+      "strata": 11,
+      "prefixes": 5,
+      "positive_fraction": 0.6170212765957447,
+      "standardized_negative_fraction": 0.5741868190442722,
+      "difference": 0.04283445755147253,
+      "ratio": 1.0746002104729084,
+      "marker": "TMEM119",
+      "edges": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        12000,
+        16000
+      ]
+    },
+    {
+      "min_positive": 5,
+      "excluded": "RM102",
+      "matched_positive_n": 28,
+      "eligible_positive_n": 76,
+      "strata": 5,
+      "prefixes": 3,
+      "positive_fraction": 0.5714285714285714,
+      "standardized_negative_fraction": 0.5587931660879569,
+      "difference": 0.01263540534061447,
+      "ratio": 1.0226119539526108,
+      "marker": "TMEM119",
+      "edges": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        12000,
+        16000
+      ]
+    }
+  ]
+}
