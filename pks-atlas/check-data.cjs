@@ -122,6 +122,24 @@ for(const [i,table] of tables.entries()){
   let prevented=false;
   hits[2].listeners.keydown({key:'Tab',preventDefault(){prevented=true;}});
   check(!prevented&&selected.length===before,'Tab must retain native navigation');
+  // Vorjahresvergleich: use the real renderer and inspect the appended comparison.
+  const compare=(years,values,metric='share',breaks=new Map())=>{
+    draw(years.map((year,i)=>({year,values:[values[i]],details:[]})),['Test'],metric,breaks,'Testbasis',years.at(-1),()=>{});
+    return elements['year-detail'].children.at(-1)?.textContent || '';
+  };
+  // The DOM double must mirror textContent replacing existing child nodes.
+  const detail=elements['year-detail'];
+  let detailText=detail.textContent;
+  Object.defineProperty(detail,'textContent',{get(){return detailText;},set(value){detailText=value;this.children=[];}});
+  check(compare([2024,2025],[10,11]).includes('1 Prozentpunkt mehr'),'Share delta must use percentage points');
+  check(compare([2024,2025],[11,10],'count').includes('1 Person weniger'),'Count delta must use singular person');
+  check(compare([2024,2025],[10,12],'rate').includes('2 je 100.000 mehr'),'Rate delta must retain denominator');
+  check(compare([2024,2025],[10,10]).includes('unverändert'),'Equal values must be unchanged');
+  check(compare([2024,2025],[null,10]).includes('ohne Vergleichswert'),'Missing prior value must not be zero');
+  check(compare([2024,2025],[10,null]).includes('ohne Vergleichswert'),'Missing current value must not be zero');
+  check(compare([2023,2025],[10,11])==='','Nonconsecutive years must not be compared');
+  check(compare([2024,2025],[10,10.005]).includes('unter 0,01 Prozentpunkte mehr'),'Small nonzero delta must not round to zero');
+  check(compare([2024,2025],[10,11],'share',new Map([[2025,['Methodenwechsel']]])).includes('Vergleich eingeschränkt (Methodenwechsel)'),'Methodological break must be disclosed');
   nodes=render([]);
   check(!nodes.some(n=>n.tag==='circle')&&elements['year-detail'].textContent.includes('Keine Jahreswerte'),'Empty chart must show an explicit message');
 }
