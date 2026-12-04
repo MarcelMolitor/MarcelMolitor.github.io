@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { Script, runInNewContext } from 'node:vm';
-import { webcrypto } from 'node:crypto';
+import { webcrypto, createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
 const file = process.argv[2] ?? 'police-radar/index.html';
@@ -735,6 +735,28 @@ try {
   });
   test('Static regional JSON: direct download link', () => assert.match(markup, /href="regional-statistik\.json" download/));
 } catch (error) { errors.push('Static regional JSON setup: ' + error.message); }
+
+
+try {
+  const dir = dirname(file);
+  const manifest = JSON.parse(readFileSync(resolve(dir, 'regional-statistik-manifest.json'), 'utf8'));
+  test('Regional manifest: expected filenames and algorithm', () => {
+    assert.equal(manifest.algorithm, 'SHA-256');
+    assert.equal(manifest.data_version, '2026-12-04');
+    assert.deepEqual(manifest.files.map(entry => entry.file), ['regional-statistik.csv', 'regional-statistik.json']);
+  });
+  for (const entry of manifest.files) {
+    test('Regional manifest: ' + entry.file + ' byte integrity', () => {
+      const bytes = readFileSync(resolve(dir, entry.file));
+      assert.equal(bytes.length, entry.bytes);
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), entry.sha256);
+    });
+  }
+  test('Regional manifest: direct download and integrity lab link', () => {
+    assert.match(markup, /href="regional-statistik-manifest\.json" download/);
+    assert.match(markup, /class="stat-integrity-note"[\s\S]*?href="#integrity-lab"/);
+  });
+} catch (error) { errors.push('Regional manifest setup: ' + error.message); }
 
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
