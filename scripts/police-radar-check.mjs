@@ -365,6 +365,91 @@ try {
   test('Command search: clear', () => { $('cmd-clear').events.click(); assert.equal(found().length, 25); });
 } catch (error) { errors.push('Command search setup: ' + error.message); }
 
+
+try {
+  const source = extract("const $=id=>document.getElementById(id),items=[...document.querySelectorAll('[data-sd]')]", 'const quiz=');
+  const key = 'molitor-safety-dashboard-v1';
+  function dashboard(seed = null, failWrite = false, failErase = false) {
+    const { $, document } = fakePage();
+    const data = new Map(seed === null ? [] : [[key, seed]]);
+    let writes = 0;
+    const items = [...markup.matchAll(/data-sd="([^"]+)"/g)].map(([, id]) =>
+      Object.assign(fakeNode(), { dataset: { sd: id } }));
+    document.querySelectorAll = () => items;
+    const localStorage = {
+      getItem(k) { return data.get(k) ?? null; },
+      setItem(k, v) {
+        if (failWrite) throw new Error('Blocked');
+        writes++;
+        data.set(k, v);
+      },
+      removeItem(k) {
+        if (failErase) throw new Error('Blocked');
+        data.delete(k);
+      }
+    };
+    runInNewContext(source, { document, localStorage });
+    return { $, items, data, writes: () => writes };
+  }
+  const d = dashboard();
+  const e = id => d.$('sd-' + id);
+  test('Safety dashboard: six initial tasks', () => {
+    assert.equal(e('progress').max, 6);
+    assert.equal(e('progress').value, 0);
+    assert.equal(e('next-links').children.length, 6);
+  });
+  d.items[0].checked = true; d.items[0].events.change();
+  test('Safety dashboard: progress and suggestions update', () => {
+    assert.equal(e('progress').value, 1);
+    assert.equal(e('next-links').children.length, 5);
+  });
+  test('Safety dashboard: no storage without consent', () => {
+    assert.equal(d.writes(), 0);
+    assert.equal(d.data.has(key), false);
+  });
+  e('remember').checked = true; e('remember').onchange();
+  test('Safety dashboard: opt-in stores task IDs only', () => {
+    assert.deepEqual(JSON.parse(d.data.get(key)), ['updates']);
+  });
+  d.items[1].checked = true; d.items[1].events.change();
+  test('Safety dashboard: opted-in changes stored', () => {
+    assert.deepEqual(JSON.parse(d.data.get(key)), ['updates', 'password']);
+  });
+  const restored = dashboard(d.data.get(key));
+  test('Safety dashboard: persisted state restored', () => {
+    assert.equal(restored.$('sd-progress').value, 2);
+    assert.equal(restored.$('sd-remember').checked, true);
+  });
+  e('remember').checked = false; e('remember').onchange();
+  test('Safety dashboard: opt-out erases persisted data', () => {
+    assert.equal(d.data.has(key), false);
+    assert.equal(e('progress').value, 2);
+  });
+  e('reset').onclick();
+  test('Safety dashboard: reset clears progress', () => {
+    assert.equal(e('progress').value, 0);
+    assert.equal(e('next-links').children.length, 6);
+    assert.equal(e('remember').checked, false);
+  });
+  const blocked = dashboard(null, true);
+  blocked.$('sd-remember').checked = true; blocked.$('sd-remember').onchange();
+  test('Safety dashboard: write failure disables persistence', () => {
+    assert.equal(blocked.$('sd-remember').checked, false);
+    assert.match(blocked.$('sd-status').textContent, /nicht verfügbar/);
+  });
+  const unavailable = dashboard('["updates"]', false, true);
+  unavailable.$('sd-reset').onclick();
+  test('Safety dashboard: erase failure disclosed', () => {
+    assert.match(unavailable.$('sd-status').textContent, /Lokale Kopie möglicherweise vorhanden/);
+    assert.equal(unavailable.$('sd-progress').value, 0);
+  });
+  const invalid = dashboard('{invalid');
+  test('Safety dashboard: invalid stored state ignored', () => {
+    assert.equal(invalid.$('sd-progress').value, 0);
+    assert.equal(invalid.$('sd-remember').checked, false);
+  });
+} catch (error) { errors.push('Safety dashboard setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
