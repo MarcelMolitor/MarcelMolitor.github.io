@@ -719,6 +719,23 @@ try {
   test('Static regional CSV: direct download link present', () => assert.match(markup, /href="regional-statistik\.csv" download/));
 } catch (error) { errors.push('Static regional CSV setup: ' + error.message); }
 
+
+try {
+  const { document } = fakePage();
+  const source = extract('const data=[["Baden-Württemberg"', 'function render(){const y=Number(year.value),selected=land.value;');
+  const { statRecords } = runInNewContext(source + ';({statRecords})', { document });
+  const json = JSON.parse(readFileSync(resolve(dirname(file), 'regional-statistik.json'), 'utf8'));
+  const expected = statRecords('', 2025, true).map(r => ({ region: r[0], year: r[1], rate_per_100000: r[2] }));
+  test('Static regional JSON: exact data parity', () => assert.equal(JSON.stringify(json.records), JSON.stringify(expected)));
+  test('Static regional JSON: metadata and source', () => {
+    assert.equal(json.schema_version, '1.0');
+    assert.equal(json.source.verified_on, '2026-12-04');
+    assert.match(json.source.url, /statistikportal\.de/);
+    assert.equal(new Set(json.records.map(r => r.region)).size, 17);
+  });
+  test('Static regional JSON: direct download link', () => assert.match(markup, /href="regional-statistik\.json" download/));
+} catch (error) { errors.push('Static regional JSON setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
