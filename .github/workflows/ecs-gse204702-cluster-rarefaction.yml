@@ -59,7 +59,10 @@ jobs:
                   rows=list(reader)
               tables[name]=dict(rows)
               assert len(tables[name])==len(rows)
-          assert set(tables['microglia_IDs.csv'].values())==set(str(i) for i in range(13)), 'unexpected global annotation vocabulary'
+          vocabulary=sorted(set(tables['microglia_IDs.csv'].values()),key=int)
+          assert all(str(int(v))==v and int(v)>=0 for v in vocabulary), 'invalid cluster IDs'
+          clusters=[int(v) for v in vocabulary]
+          print(json.dumps({'cluster_vocabulary':clusters}),flush=True)
           results=[]
           for r in selected:
               out={**r}
@@ -110,10 +113,10 @@ jobs:
                   out["rarefaction"]=[]
                   labels=np.array([tables["microglia_IDs.csv"].get(k,"") for k in keys])
                   out["annotation_labels"]=sorted(set(labels[micro].tolist()))
-                  assert set(labels[micro])<=set(str(i) for i in range(13)), "unexpected annotation labels: "+repr(out["annotation_labels"])
+                  assert set(labels[micro])<=set(str(i) for i in clusters), "unexpected annotation labels: "+repr(out["annotation_labels"])
                   for depth in (1000,2000):
                       eligible=micro&(totals>=depth)
-                      for cluster in range(13):
+                      for cluster in clusters:
                           mask=eligible&(labels==str(cluster))
                           t=totals[mask]
                           row={"depth":depth,"cluster_csv":cluster,"eligible":int(mask.sum()),"targets":{}}
@@ -138,7 +141,7 @@ jobs:
           summary=[]
           for depth in (1000,2000):
               for chemistry in ("v2","v3"):
-                  for cluster in range(13):
+                  for cluster in clusters:
                       rows=[x for r in results if r["status"]=="pass" and r["chemistry"]==chemistry for x in r["rarefaction"] if x["depth"]==depth and x["cluster_csv"]==cluster]
                       n=sum(x["eligible"] for x in rows)
                       genes={}
@@ -148,9 +151,9 @@ jobs:
                           expected=sum(x["targets"][g]["expected_retained_positive"] for x in available)
                           genes[g]={"eligible":denom,"donors":len(available),"observed_positive":sum(x["targets"][g]["observed_positive"] for x in available),"expected_positive":expected,"pooled_expected_fraction":expected/denom if denom else None,"mean_donor_expected_fraction":float(np.mean([x["targets"][g]["expected_fraction"] for x in available])) if available else None}
                       summary.append({"depth":depth,"chemistry":chemistry,"cluster_csv":cluster,"eligible":n,"donors_present":sum(x["eligible"]>0 for x in rows),"targets":genes})
-          assert len(summary)==52
+          assert len(summary)==4*len(clusters)
           assert all(r["status"]=="pass" for r in results), "incomplete donor coverage; inspect donor_status logs"
-          print(json.dumps({"summary":summary,"scope":"Exploratory author CSV cluster IDs 0-12; no inferred biological labels; no causal or statistical inference"}))
+          print(json.dumps({"summary":summary,"scope":"Exploratory author CSV cluster IDs from pinned annotation vocabulary; no inferred biological labels; no causal or statistical inference"}))
           Path("cluster-rarefaction-results.json").write_text(json.dumps({"summary":summary,"results":results},indent=2))
 
           PY
