@@ -1,0 +1,7 @@
+# GSE137444 external detection endpoint lock
+
+Matrix audit: run 47449436569; 28,062 unique barcodes, 27,891 unique feature rows, seven RM prefixes, all counts nonnegative integers. Input SHA256 1267549983737e83a7ad37c1ae5632b12380f88dd66e73984095e7a5b02548cd.
+
+Before target extraction: establish original paper/accession linkage, author cell-selection provenance and whether all supplied columns are annotated microglia or merely enriched cells. Verify feature identifiers using source annotation and exact unique mappings. Verify sample-prefix interpretation from original metadata without attempting participant reidentification. Confirm raw UMI provenance from study methods; integer values alone are insufficient. Until confirmed, refer to count units and sample-prefix groups, not independent donors.
+
+Primary endpoint: GPR55-positive fraction per eligible sample group (>=1000 total counts); report unweighted group mean and all denominators. Secondary: >=2000 and all nonzero columns, GPR55 counts per positive barcode, CNR1/CNR2 detection and co-detection, P2RY12/TMEM119/AIF1 marker context. Fixed-depth hypergeometric rarefaction only after raw UMI provenance confirmed. No significance testing, no chemistry effect inference from a single chemistry. If cell annotation cannot be verified, label results enriched-matrix feasibility rather than microglia-specific validation. Cohort independence unresolved. No external target outcomes inspected at this lock. Do not select or exclude samples by GPR55 outcome.
