@@ -1,0 +1,60 @@
+{
+  "run_id": 47449436569,
+  "accession": "GSE137444",
+  "unique_features": 27891,
+  "duplicate_feature_rows": 0,
+  "barcodes": 28062,
+  "integer_nonnegative_counts": true,
+  "sample_prefixes": [
+    {
+      "sample_prefix": "RM101",
+      "barcodes": 5220,
+      "nonzero": 5220,
+      "at_least_1000": 4885,
+      "at_least_2000": 4345
+    },
+    {
+      "sample_prefix": "RM102",
+      "barcodes": 5580,
+      "nonzero": 5580,
+      "at_least_1000": 5222,
+      "at_least_2000": 4886
+    },
+    {
+      "sample_prefix": "RM65",
+      "barcodes": 4478,
+      "nonzero": 4478,
+      "at_least_1000": 4026,
+      "at_least_2000": 3435
+    },
+    {
+      "sample_prefix": "RM66",
+      "barcodes": 3112,
+      "nonzero": 3112,
+      "at_least_1000": 2936,
+      "at_least_2000": 2722
+    },
+    {
+      "sample_prefix": "RM67",
+      "barcodes": 1920,
+      "nonzero": 1920,
+      "at_least_1000": 1700,
+      "at_least_2000": 1508
+    },
+    {
+      "sample_prefix": "RM77",
+      "barcodes": 3638,
+      "nonzero": 3638,
+      "at_least_1000": 3143,
+      "at_least_2000": 2409
+    },
+    {
+      "sample_prefix": "RM95",
+      "barcodes": 4114,
+      "nonzero": 4114,
+      "at_least_1000": 3777,
+      "at_least_2000": 3268
+    }
+  ],
+  "scope": "numeric integrity and prefix inventory only; integer counts do not by themselves establish raw UMI provenance, cell annotations or donor independence"
+}
