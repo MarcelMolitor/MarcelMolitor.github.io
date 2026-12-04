@@ -120,6 +120,73 @@ jobs:
           if errors:
               raise SystemExit(1)
           PY
+      - name: Report duplicate page titles and descriptions
+        run: |
+          python3 - <<'PY'
+          from collections import defaultdict
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          import xml.etree.ElementTree as ET
+          import os
+          class Metadata(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.head = self.in_title = False
+                  self.titles, self.descriptions = [], []
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'head':
+                      self.head = True
+                  if not self.head:
+                      return
+                  if tag == 'title':
+                      self.in_title = True
+                      self.titles.append('')
+                  if tag == 'meta':
+                      a = dict(attrs)
+                      if (a.get('name') or '').lower() == 'description':
+                          self.descriptions.append(a.get('content') or '')
+              def handle_endtag(self, tag):
+                  if tag == 'head':
+                      self.head = False
+                  if tag == 'title':
+                      self.in_title = False
+              def handle_data(self, data):
+                  if self.in_title and self.titles:
+                      self.titles[-1] += data
+          def normalize(value):
+              return ' '.join(value.split()).casefold()
+          root = ET.parse('sitemap.xml').getroot()
+          values = {'title': defaultdict(list), 'description': defaultdict(list)}
+          checked = 0
+          notes = []
+          for loc in root.findall('{*}url/{*}loc'):
+              url = loc.text.strip()
+              p = unquote(urlsplit(url).path)
+              file = Path(p.lstrip('/') + ('index.html' if p.endswith('/') else ''))
+              if not file.is_file():
+                  continue
+              checked += 1
+              parser = Metadata()
+              parser.feed(file.read_text(encoding='utf-8'))
+              for kind, data in [('title', parser.titles), ('description', parser.descriptions)]:
+                  if len(data) != 1:
+                      notes.append(f'- {url}: {len(data)} {kind} tags (expected one)')
+                  for k in {normalize(v) for v in data if normalize(v)}:
+                      values[kind][k].append(url)
+          groups = 0
+          for kind, entries in values.items():
+              for v, urls in sorted(entries.items()):
+                  if len(urls) > 1:
+                      groups += 1
+                      notes.append(f'- Duplicate {kind}: {v}')
+                      notes.extend('  - ' + u for u in sorted(urls))
+          summary = f'Metadata review: {checked} local pages, {groups} duplicate groups.'
+          print(summary)
+          print('\n'.join(notes))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+              out.write('## Metadata review\n' + summary + '\n' + '\n'.join(notes) + '\n')
+          PY
       - name: Check sitemap and public pages
         run: |
           python3 - <<'PY'
