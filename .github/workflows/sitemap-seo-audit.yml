@@ -65,7 +65,7 @@ jobs:
           if errors:
               raise SystemExit(1)
           PY
-      - name: Validate JSON-LD syntax on repository sitemap pages
+      - name: Validate local sitemap files and JSON-LD syntax
         run: |
           python3 - <<'PY'
           from html.parser import HTMLParser
@@ -96,7 +96,11 @@ jobs:
               path = unquote(urlsplit(loc.text.strip()).path)
               file = Path(path.lstrip('/') + ('index.html' if path.endswith('/') else ''))
               if not file.is_file():
-                  external += 1
+                  if path in {'/ecs-food-atlas/', '/ecs-wissensatlas/', '/ecs-tonus-check/',
+                              '/sprachwerk-uebersetzer/'}:
+                      external += 1
+                  else:
+                      errors.append(f'{loc.text.strip()}: missing local sitemap HTML file {file}')
                   continue
               checked += 1
               parser = StructuredData()
