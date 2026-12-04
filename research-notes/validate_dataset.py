@@ -64,6 +64,53 @@ def validate_register(hypotheses, errors):
         errors.append("Register validation failed: " + str(exc))
         return None
 
+def validate_literature_coverage(literature, errors):
+    """Verify documentation coverage, never scientific validity."""
+    try:
+        coverage = json.loads((ROOT / "literature-review-coverage-2026-12-04.json").read_text(encoding="utf-8"))
+        metadata = json.loads((ROOT / "literature-metadata-audit-2026-12-04.json").read_text(encoding="utf-8"))
+        records = coverage["records"]
+        known = {r["pmid"] for r in literature}
+        ids = [r["pmid"] for r in records]
+        meta = {r["pmid"]: r["doi"] for r in metadata["records"]}
+        if set(ids) != known or len(ids) != len(known):
+            errors.append("Literature coverage/JSON PMID mismatch")
+        if set(meta) != known:
+            errors.append("Metadata audit/JSON PMID mismatch")
+        candidate_ids = [r["pmid"] for r in coverage["candidates"]]
+        if set(candidate_ids) & known or len(candidate_ids) != len(set(candidate_ids)):
+            errors.append("Candidate duplicates registry PMID")
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for record in records + coverage["candidates"]:
+            pmid = record["pmid"]
+            if pmid in known:
+                if record["doi"] != meta.get(pmid):
+                    errors.append("Coverage/metadata DOI mismatch: " + pmid)
+                if record["full_text_appraisal"] != "pending" or record["independent_validation"] != "pending":
+                    errors.append("Unexpected scientific review status: " + pmid)
+            elif record["status"] != "candidate_only":
+                errors.append("Unexpected candidate status: " + pmid)
+            reports = record["abstract_reports"]
+            if not reports or len(reports) != len(set(reports)):
+                errors.append("Missing or duplicate abstract report: " + pmid)
+            for filename in reports:
+                if not re.fullmatch(r"ecs-abstract-comparison-[0-9]{3}-[a-z]\.md", filename):
+                    errors.append("Invalid abstract report path: " + filename)
+                    continue
+                report = ROOT / filename
+                if not report.is_file():
+                    errors.append("Missing abstract report: " + filename)
+                elif f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" not in report.read_text(encoding="utf-8"):
+                    errors.append("PMID absent from abstract report: " + pmid)
+                if f'href="{filename}"' not in html:
+                    errors.append("Abstract report not linked on website: " + filename)
+        return {"registry_records": len(records), "candidate_records": len(candidate_ids),
+                "abstract_report_associations": sum(len(r["abstract_reports"]) for r in records),
+                "scientific_validation": "not performed"}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        errors.append("Literature coverage validation failed: " + str(exc))
+        return None
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--online", action="store_true")
@@ -96,8 +143,10 @@ def main():
             actual = [r[key] for r in csv.DictReader(f)]
         if actual != expected: errors.append("CSV/JSON ID mismatch: " + filename)
     register = validate_register(hypotheses, errors)
+    coverage = validate_literature_coverage(literature, errors)
     report = {"hypotheses": len(ids), "literature": len(pmids), "errors": errors,
               "public_register": register,
+              "literature_coverage": coverage,
               "metadata_check": "not requested", "claim_validation": "not performed"}
     if args.online and not errors:
         query = urllib.parse.urlencode({"db":"pubmed", "id":",".join(pmids), "retmode":"json", "tool":"molitor_ecs_register"})

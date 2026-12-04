@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-04",
+  "scope": "Documentation coverage of AI-assisted targeted abstract comparisons, not independent validation or retraction screening.",
+  "records": [
+    {
+      "pmid": "25443294",
+      "doi": "10.1016/j.neurobiolaging.2014.09.019",
+      "abstract_reports": [
+        "ecs-abstract-comparison-001-a.md"
+      ],
+      "full_text_appraisal": "pending",
+      "independent_validation": "pending"
+    },
+    {
+      "pmid": "24722782",
+      "doi": "10.2119/molmed.2013.00140.revised",
+      "abstract_reports": [
+        "ecs-abstract-comparison-001-a.md"
+      ],
+      "full_text_appraisal": "pending",
+      "independent_validation": "pending"
+    },
+    {
+      "pmid": "35645832",
+      "doi": "10.3389/fphar.2022.841766",
+      "abstract_reports": [
+        "ecs-abstract-comparison-001-a.md"
+      ],
+      "full_text_appraisal": "pending",
+      "independent_validation": "pending"
+    },
+    {
+      "pmid": "39587077",
+      "doi": "10.1038/s41419-024-07249-6",
+      "abstract_reports": [
+        "ecs-abstract-comparison-001-a.md"
+      ],
+      "full_text_appraisal": "pending",
+      "independent_validation": "pending"
+    },
+    {
+      "pmid": "22021672",
+      "doi": "10.1126/science.1209200",
+      "abstract_reports": [
+        "ecs-abstract-comparison-001-a.md",
+        "ecs-abstract-comparison-002-a.md"
+      ],
+      "full_text_appraisal": "pending",
+      "independent_validation": "pending"
+    },
+    {
+      "pmid": "11470906",
+      "doi": "10.1073/pnas.161191698",
+      "abstract_reports": [
+        "ecs-abstract-comparison-002-a.md"
+      ],
+      "full_text_appraisal": "pending",
+      "independent_validation": "pending"
+    },
+    {
+      "pmid": "18096503",
+      "doi": "10.1016/j.chembiol.2007.11.006",
+      "abstract_reports": [
+        "ecs-abstract-comparison-002-a.md"
+      ],
+      "full_text_appraisal": "pending",
+      "independent_validation": "pending"
+    },
+    {
+      "pmid": "25368979",
+      "doi": "10.1210/jc.2014-3455",
+      "abstract_reports": [
+        "ecs-abstract-comparison-003-a.md"
+      ],
+      "full_text_appraisal": "pending",
+      "independent_validation": "pending"
+    },
+    {
+      "pmid": "27689899",
+      "doi": "10.1016/j.psyneuen.2016.09.014",
+      "abstract_reports": [
+        "ecs-abstract-comparison-003-a.md"
+      ],
+      "full_text_appraisal": "pending",
+      "independent_validation": "pending"
+    },
+    {
+      "pmid": "31610409",
+      "doi": "10.1016/j.psyneuen.2019.104471",
+      "abstract_reports": [
+        "ecs-abstract-comparison-003-a.md"
+      ],
+      "full_text_appraisal": "pending",
+      "independent_validation": "pending"
+    },
+    {
+      "pmid": "35090896",
+      "doi": "10.1016/j.biopsycho.2022.108281",
+      "abstract_reports": [
+        "ecs-abstract-comparison-003-a.md"
+      ],
+      "full_text_appraisal": "pending",
+      "independent_validation": "pending"
+    },
+    {
+      "pmid": "33460783",
+      "doi": "10.1016/j.biopsycho.2021.108022",
+      "abstract_reports": [
+        "ecs-abstract-comparison-003-a.md"
+      ],
+      "full_text_appraisal": "pending",
+      "independent_validation": "pending"
+    },
+    {
+      "pmid": "26780604",
+      "doi": "10.1016/j.pnpbp.2016.01.004",
+      "abstract_reports": [
+        "ecs-abstract-comparison-003-a.md"
+      ],
+      "full_text_appraisal": "pending",
+      "independent_validation": "pending"
+    }
+  ],
+  "candidates": [
+    {
+      "pmid": "40924628",
+      "status": "candidate_only",
+      "abstract_reports": [
+        "ecs-abstract-comparison-002-a.md"
+      ]
+    }
+  ]
+}
