@@ -38,19 +38,27 @@ jobs:
           set -euo pipefail
           curl --fail --location --retry 2 --max-time 120 https://ftp.ncbi.nlm.nih.gov/geo/series/GSE204nnn/GSE204702/soft/GSE204702_family.soft.gz -o family.soft.gz
           python - <<'PY'
-          import gzip,re,json
+          import gzip,re,json,collections
+          from urllib.parse import unquote
+          from pathlib import PurePosixPath
           rows=[]
+          examples=[]
+          fields=collections.Counter()
           accession=None
           with gzip.open("family.soft.gz","rt",errors="strict") as f:
               for line in f:
                   if line.startswith("^SAMPLE = "):
                       accession=line.strip().split(" = ",1)[1]
-                  elif accession and line.startswith("!Sample_supplementary_file = "):
-                      url=line.strip().split(" = ",1)[1]
-                      match=re.search(r"(GSM\d+)_(PM\d+)_filtered_feature_bc_matrix\.h5$",url)
-                      if match:
-                          assert match.group(1)==accession
-                          rows.append({"accession":accession,"library":match.group(2)})
-          print(json.dumps({"candidate_matrix_filenames":sorted(rows,key=lambda x:x["accession"]),"count":len(rows)}))
-          assert rows,"No matching GEO matrices; inspect metadata format before proceeding"
+                  elif " = " in line and line.startswith("!Sample_"):
+                      key,value=line.strip().split(" = ",1)
+                      fields[key]+=1
+                      if accession and key.startswith("!Sample_supplementary_file"):
+                          name=PurePosixPath(unquote(value)).name
+                          if len(examples)<12: examples.append({"accession":accession,"filename":name})
+                          match=re.search(r"(?:GSM\d+_)?(PM\d+)_filtered_feature_bc_matrix\.h5$",name,re.I)
+                          if match:
+                              rows.append({"accession":accession,"library":match.group(1).upper(),"filename":name})
+          print(json.dumps({"candidate_matrix_filenames":sorted(rows,key=lambda x:x["accession"]),"count":len(rows),"supplement_examples":examples,"metadata_field_counts":dict(fields)}))
+          assert rows,"No matching GEO matrices; inspect supplementary filename examples"
+
           PY
