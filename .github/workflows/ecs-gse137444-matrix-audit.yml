@@ -1,0 +1,56 @@
+name: ECS GSE137444 matrix audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse137444-matrix-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - name: Verify matrix provenance and numeric integrity
+        run: |
+          curl --fail --location --retry 2 --max-time 180 --max-filesize 200000000 https://ftp.ncbi.nlm.nih.gov/geo/series/GSE137nnn/GSE137444/suppl/GSE137444_human_patient.tsv.gz -o matrix.tsv.gz
+          echo '1267549983737e83a7ad37c1ae5632b12380f88dd66e73984095e7a5b02548cd  matrix.tsv.gz' | sha256sum -c -
+          python - <<'PY'
+          import gzip, json, collections, re
+          import numpy as np
+          from pathlib import Path
+          with gzip.open("matrix.tsv.gz","rt") as f:
+              header=f.readline().rstrip("\r\n").split("\t")
+              cells=header[1:]
+              assert len(cells)==28062 and len(set(cells))==len(cells)
+              assert all(re.fullmatch(r"RM[0-9]+_[ACGT]+-[0-9]+",x) for x in cells)
+              prefixes=[x.split("_",1)[0] for x in cells]
+              totals=np.zeros(len(cells),dtype=np.int64)
+              genes=set()
+              duplicates=0
+              for line in f:
+                  gene,sep,counts=line.rstrip("\r\n").partition("\t")
+                  assert sep and gene
+                  if gene in genes: duplicates+=1
+                  genes.add(gene)
+                  values=np.fromstring(counts,sep="\t",dtype=np.float64)
+                  assert len(values)==len(cells) and counts.count("\t")==len(cells)-1
+                  assert np.all(np.isfinite(values)) and np.all(values>=0) and np.all(values==np.floor(values)) and np.all(values<1e9)
+                  totals+=values.astype(np.int64)
+              samples=[]
+              for p in sorted(set(prefixes)):
+                  t=totals[np.array(prefixes)==p]
+                  samples.append({"sample_prefix":p,"barcodes":len(t),"nonzero":int((t>0).sum()),"at_least_1000":int((t>=1000).sum()),"at_least_2000":int((t>=2000).sum())})
+              out={"accession":"GSE137444","unique_features":len(genes),"duplicate_feature_rows":duplicates,"barcodes":len(cells),"integer_nonnegative_counts":True,"sample_prefixes":samples,"scope":"numeric integrity and prefix inventory only; integer counts do not by themselves establish raw UMI provenance, cell annotations or donor independence"}
+              print(json.dumps({"audit":out}))
+              Path("matrix-audit.json").write_text(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matrix-audit
+          path: matrix-audit.json
