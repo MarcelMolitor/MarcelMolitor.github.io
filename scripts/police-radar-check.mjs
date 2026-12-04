@@ -512,6 +512,39 @@ try {
   });
 } catch (error) { errors.push('File fingerprint setup: ' + error.message); }
 
+
+try {
+  const { document } = fakePage();
+  const source = extract('const data=[["Baden-Württemberg"', 'function render(){const y=Number(year.value),selected=land.value;');
+  const { statRecords, statCSV, statChange } = runInNewContext(source + ';({statRecords,statCSV,statChange})', { document });
+  test('Regional statistics: all 85 records', () => assert.equal(statRecords('', 2025, true).length, 85));
+  test('Regional statistics: 17 records by year', () => {
+    const rows = statRecords('', 2025);
+    assert.equal(rows.length, 17);
+    assert.ok(rows.every(r => r[1] === 2025));
+  });
+  test('Regional statistics: five years by region', () => {
+    const rows = statRecords('Rheinland-Pfalz', 2025);
+    assert.equal(rows.length, 5);
+    assert.equal(rows[4][2], 5427);
+  });
+  test('Regional statistics: national rate change', () => {
+    const result = statChange('', 2025);
+    assert.equal(result.delta, -404);
+    assert.equal(result.previousYear, 2024);
+  });
+  test('Regional statistics: no earlier year', () => assert.equal(statChange('', 2000), null));
+  test('Regional statistics: regional rate change', () => assert.equal(statChange('Rheinland-Pfalz', 2025).delta, -376));
+  test('Regional statistics: export contains provenance', () => {
+    const csv = statCSV(statRecords('Rheinland-Pfalz', 2025));
+    assert.equal(csv.charCodeAt(0), 0xFEFF);
+    assert.equal(csv.trim().split('\r\n').length, 6);
+    assert.equal(csv.includes('"Rheinland-Pfalz";"2025";"5427"'), true);
+    assert.match(csv, /statistikportal\.de/);
+    assert.match(csv, /2026-12-04/);
+  });
+} catch (error) { errors.push('Regional statistics setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
