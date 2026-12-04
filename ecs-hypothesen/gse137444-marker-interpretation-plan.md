@@ -1,0 +1,5 @@
+# GSE137444 marker interpretation plan
+
+Written after marker discovery but before inspection of depth-stratified output (run 47450282189 pending). Exploratory sensitivity, not prospective confirmation.
+
+Primary descriptive focus: TMEM119, coarse depth strata, at least one GPR55-positive and 20 negative barcodes per stratum. Compare with finer strata, minimum positive support 3 and 5, and leave-one-prefix-out results. Report support coverage and number of represented prefixes alongside every contrast. Depth excludes both tested genes to reduce arithmetic coupling. Compare P2RY12, AIF1, CNR1 and CNR2 as secondary endpoints; report negative results. No significance tests. A persistent positive contrast is compatible with marker enrichment but not evidence of regulation, receptor activity, or definitive microglial identity. A reduced or reversed contrast would weaken the initial descriptive association. Residual depth, cell state, ambient RNA and donor effects remain possible. No claim of independent replication. Subsequent validation requires independent annotated cells and preferably orthogonal measurement.
