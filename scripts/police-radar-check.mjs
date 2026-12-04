@@ -907,6 +907,30 @@ try {
   });
 } catch (error) { errors.push('Regional sharing setup: ' + error.message); }
 
+
+try {
+  const classNames = new Set();
+  let printed = false;
+  const body = { classList: { add: name => classNames.add(name), remove: name => classNames.delete(name) } };
+  const source = extract('function printStatReport()', 'function statShareQuery(state)');
+  const printReport = runInNewContext(source + ';printStatReport', {
+    document: { body }, window: { print() { assert.ok(classNames.has('print-stat')); printed = true; } }
+  });
+  printReport();
+  test('Regional print: print mode applied and cleared', () => {
+    assert.equal(printed, true);
+    assert.equal(classNames.has('print-stat'), false);
+  });
+  const failingPrint = runInNewContext(source + ';printStatReport', {
+    document: { body }, window: { print() { throw new Error('Print unavailable'); } }
+  });
+  test('Regional print: clears print mode on failure', () => {
+    assert.throws(() => failingPrint());
+    assert.equal(classNames.has('print-stat'), false);
+  });
+  test('Regional print: dedicated report control', () => assert.match(markup, /id="stat-print" type="button"/));
+} catch (error) { errors.push('Regional print setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
