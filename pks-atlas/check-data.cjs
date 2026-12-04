@@ -68,5 +68,37 @@ for(const [i,table] of tables.entries()){
     }
   }
 }
+
+// Exercise the real chart renderer with a minimal SVG/DOM double (no browser dependency).
+{
+  function node(tag) {
+    return {tag, attrs:{}, children:[], textContent:'', clientWidth:360,
+      setAttribute(k,v){this.attrs[k]=String(v);},
+      append(n){this.children.push(n);}, replaceChildren(){this.children=[];},
+      addEventListener(){}, style:{}};
+  }
+  const elements=Object.fromEntries(['year-chart','chart-legend','year-detail','chart-events'].map(id=>[id,node(id)]));
+  const chartContext=vm.createContext({document:{
+    getElementById:id=>elements[id], createElement:node, createElementNS:(_,tag)=>node(tag)
+  }});
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'diagramm.js'),'utf8'),chartContext,{filename:'diagramm.js'});
+  const draw=vm.runInContext('drawYearChart',chartContext);
+  const check=(ok,msg)=>{result.checks++;if(!ok)result.errors.push(msg);};
+  const render=values=>{
+    draw(values.map((v,i)=>({year:2020+i,values:[v],details:[]})),['Test'],'count',new Map(),'Testbasis',2020,()=>{});
+    return elements['year-chart'].children;
+  };
+  let nodes=render([10,NaN,20,Infinity,null,0]);
+  let curve=nodes.find(n=>n.tag==='path').attrs.d;
+  check((curve.match(/M/g)||[]).length===3&&!curve.includes('L'),'Chart must break lines at invalid or missing values');
+  check(nodes.filter(n=>n.tag==='circle').length===3,'Chart must retain zero and exclude invalid dots');
+  check(nodes.every(n=>Object.values(n.attrs).every(v=>!/(NaN|Infinity)/.test(v))),'Chart must emit finite SVG attributes');
+  nodes=render([7]);
+  const dot=nodes.find(n=>n.tag==='circle');
+  check(dot&&Number(dot.attrs.cx)===(64+338)/2,'Single year must be centered');
+  nodes=render([]);
+  check(!nodes.some(n=>n.tag==='circle')&&elements['year-detail'].textContent.includes('Keine Jahreswerte'),'Empty chart must show an explicit message');
+}
+
 console.log(JSON.stringify(result,null,2));
 if(result.errors.length) process.exitCode=1;
