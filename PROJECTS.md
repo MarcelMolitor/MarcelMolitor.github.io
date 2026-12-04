@@ -6,7 +6,7 @@ This repository publishes the public portfolio and its bundled applications thro
 | --- | --- |
 | Reading and personal software | `epub-leser/`, `digitalcare/`, `fotolimit/`, `displayfit/`, `qr-bruecke/` |
 | Tetherlume | `android-desk/` (existing Windows source, installer and download pages); `tetherlume/` (web, Android and backend-related files) |
-| Research | `ecs-evidenzatlas/`, `ecs-forschungslabor/`, `ecs-hypothesen/`, `ecs-lesereihe/`, `ecs-lipidnetz/`, `ecs-rezeptorenkarte/`, `ecs-signalwege/` |
+| Research | `ecs-evidenzatlas/`, `ecs-forschungslabor/`, `ecs-hypothesen/`, `ecs-lesereihe/`, `ecs-lipidnetz/`, `ecs-rezeptorenkarte/`, `ecs-signalwege/`, `ecs-bioinformatik/`, `research-notes/` |
 | Cultivar projects | `cannabis-sorten/` (atlas and catalogue), `strain-cards/` (game), `strain-collection/` (collection page) |
 | Civic data and safety | `pks-atlas/`, `police-radar/`, `buergerweb/` |
 | Portfolio and distribution | `global/`, `downloads/`, `hilfe/`, `social/`, `shop/`, `ueber-mich/`, `winget/` |
