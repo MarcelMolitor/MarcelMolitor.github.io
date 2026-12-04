@@ -990,6 +990,37 @@ test('Authority directory: confirmed canonical URLs and alternative link', () =>
   assert.match(directory,/class="source-fallback" href="https:\/\/www\.schleswig-holstein\.de\//);
 });
 
+
+try {
+  const { $, document } = fakePage();
+  const entries = [...directory.matchAll(/<article><small>([^<]+)<\/small><h3>([^<]+)<\/h3><a href="([^"]+)"[^>]*>[^<]+<\/a><span class="source-check source-check-(confirmed|unconfirmed)"/g)];
+  const cards = entries.map(([, region, name, href, status]) => Object.assign(fakeNode(), {
+    region, status, querySelector(selector) {
+      if (selector === 'small') return { textContent: region };
+      if (selector === 'h3') return { textContent: name };
+      if (selector === '.source-check') return { classList: { contains: value => value === 'source-check-' + status } };
+      return { href };
+    }
+  }));
+  document.querySelectorAll = () => cards;
+  $('q').value='';$('region').value='';$('source-status-filter').value='';
+  runInNewContext(extract("const q=document.getElementById('q')", ';(()=>{const data='), { document });
+  const found = () => cards.filter(c => !c.hidden);
+  test('Authority status filter: initial all sources', () => assert.equal(found().length,18));
+  $('source-status-filter').value='confirmed';$('source-status-filter').events.change();
+  test('Authority status filter: confirmed sources only', () => assert.equal(found().length,12));
+  $('source-status-filter').value='unconfirmed';$('source-status-filter').events.change();
+  test('Authority status filter: unconfirmed sources only', () => assert.equal(found().length,6));
+  $('region').value='Thüringen';$('region').events.change();
+  test('Authority status filter: combined region and status', () => {
+    assert.equal(found().length,1);assert.equal(found()[0].region,'Thüringen');
+  });
+  $('reset').events.click();
+  test('Authority status filter: reset clears status and region', () => {
+    assert.equal(found().length,18);assert.equal($('source-status-filter').value,'');
+  });
+} catch (error) { errors.push('Authority status filter setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
