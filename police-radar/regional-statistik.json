@@ -1,0 +1,453 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "molitor-regional-statistik",
+  "title": "Registrierte Straftaten je 100.000 Einwohner",
+  "language": "de",
+  "unit": "Fälle je 100000 Einwohner",
+  "geography": "Deutschland und 16 Bundesländer",
+  "years": [
+    2000,
+    2015,
+    2020,
+    2024,
+    2025
+  ],
+  "source": {
+    "publisher": "Statistische Ämter des Bundes und der Länder",
+    "url": "https://www.statistikportal.de/de/nachhaltigkeit/ergebnisse/ziel-16-frieden-gerechtigkeit-und-starke-institutionen/straftaten",
+    "underlying_data": "BKA Polizeiliche Kriminalstatistik und Bevölkerungsstatistik",
+    "verified_on": "2026-12-04"
+  },
+  "methodology": {
+    "scope": "Ausgewählte Jahreswerte der amtlichen Tabelle; keine Echtzeitdaten.",
+    "interpretation": "Registrierte Straftaten, keine individuelle Risikobewertung oder Sicherheitsrangliste.",
+    "limitations": "Anzeigeverhalten, Erfassung, Bevölkerungsbasis, Pendlerströme und Tourismus können Vergleiche beeinflussen."
+  },
+  "records": [
+    {
+      "region": "Baden-Württemberg",
+      "year": 2000,
+      "rate_per_100000": 5389
+    },
+    {
+      "region": "Baden-Württemberg",
+      "year": 2015,
+      "rate_per_100000": 5761
+    },
+    {
+      "region": "Baden-Württemberg",
+      "year": 2020,
+      "rate_per_100000": 4852
+    },
+    {
+      "region": "Baden-Württemberg",
+      "year": 2024,
+      "rate_per_100000": 5230
+    },
+    {
+      "region": "Baden-Württemberg",
+      "year": 2025,
+      "rate_per_100000": 4902
+    },
+    {
+      "region": "Bayern",
+      "year": 2000,
+      "rate_per_100000": 5620
+    },
+    {
+      "region": "Bayern",
+      "year": 2015,
+      "rate_per_100000": 6350
+    },
+    {
+      "region": "Bayern",
+      "year": 2020,
+      "rate_per_100000": 4528
+    },
+    {
+      "region": "Bayern",
+      "year": 2024,
+      "rate_per_100000": 4726
+    },
+    {
+      "region": "Bayern",
+      "year": 2025,
+      "rate_per_100000": 4371
+    },
+    {
+      "region": "Berlin",
+      "year": 2000,
+      "rate_per_100000": 16447
+    },
+    {
+      "region": "Berlin",
+      "year": 2015,
+      "rate_per_100000": 16414
+    },
+    {
+      "region": "Berlin",
+      "year": 2020,
+      "rate_per_100000": 13739
+    },
+    {
+      "region": "Berlin",
+      "year": 2024,
+      "rate_per_100000": 14719
+    },
+    {
+      "region": "Berlin",
+      "year": 2025,
+      "rate_per_100000": 13642
+    },
+    {
+      "region": "Brandenburg",
+      "year": 2000,
+      "rate_per_100000": 9849
+    },
+    {
+      "region": "Brandenburg",
+      "year": 2015,
+      "rate_per_100000": 7660
+    },
+    {
+      "region": "Brandenburg",
+      "year": 2020,
+      "rate_per_100000": 6461
+    },
+    {
+      "region": "Brandenburg",
+      "year": 2024,
+      "rate_per_100000": 6915
+    },
+    {
+      "region": "Brandenburg",
+      "year": 2025,
+      "rate_per_100000": 6512
+    },
+    {
+      "region": "Bremen",
+      "year": 2000,
+      "rate_per_100000": 13996
+    },
+    {
+      "region": "Bremen",
+      "year": 2015,
+      "rate_per_100000": 13784
+    },
+    {
+      "region": "Bremen",
+      "year": 2020,
+      "rate_per_100000": 11872
+    },
+    {
+      "region": "Bremen",
+      "year": 2024,
+      "rate_per_100000": 14998
+    },
+    {
+      "region": "Bremen",
+      "year": 2025,
+      "rate_per_100000": 13393
+    },
+    {
+      "region": "Hamburg",
+      "year": 2000,
+      "rate_per_100000": 16675
+    },
+    {
+      "region": "Hamburg",
+      "year": 2015,
+      "rate_per_100000": 13839
+    },
+    {
+      "region": "Hamburg",
+      "year": 2020,
+      "rate_per_100000": 11018
+    },
+    {
+      "region": "Hamburg",
+      "year": 2024,
+      "rate_per_100000": 12147
+    },
+    {
+      "region": "Hamburg",
+      "year": 2025,
+      "rate_per_100000": 11468
+    },
+    {
+      "region": "Hessen",
+      "year": 2000,
+      "rate_per_100000": 6936
+    },
+    {
+      "region": "Hessen",
+      "year": 2015,
+      "rate_per_100000": 6616
+    },
+    {
+      "region": "Hessen",
+      "year": 2020,
+      "rate_per_100000": 5446
+    },
+    {
+      "region": "Hessen",
+      "year": 2024,
+      "rate_per_100000": 6194
+    },
+    {
+      "region": "Hessen",
+      "year": 2025,
+      "rate_per_100000": 6002
+    },
+    {
+      "region": "Mecklenburg-Vorpommern",
+      "year": 2000,
+      "rate_per_100000": 10200
+    },
+    {
+      "region": "Mecklenburg-Vorpommern",
+      "year": 2015,
+      "rate_per_100000": 7333
+    },
+    {
+      "region": "Mecklenburg-Vorpommern",
+      "year": 2020,
+      "rate_per_100000": 6587
+    },
+    {
+      "region": "Mecklenburg-Vorpommern",
+      "year": 2024,
+      "rate_per_100000": 6878
+    },
+    {
+      "region": "Mecklenburg-Vorpommern",
+      "year": 2025,
+      "rate_per_100000": 6603
+    },
+    {
+      "region": "Niedersachsen",
+      "year": 2000,
+      "rate_per_100000": 7146
+    },
+    {
+      "region": "Niedersachsen",
+      "year": 2015,
+      "rate_per_100000": 7263
+    },
+    {
+      "region": "Niedersachsen",
+      "year": 2020,
+      "rate_per_100000": 6219
+    },
+    {
+      "region": "Niedersachsen",
+      "year": 2024,
+      "rate_per_100000": 6609
+    },
+    {
+      "region": "Niedersachsen",
+      "year": 2025,
+      "rate_per_100000": 6329
+    },
+    {
+      "region": "Nordrhein-Westfalen",
+      "year": 2000,
+      "rate_per_100000": 7377
+    },
+    {
+      "region": "Nordrhein-Westfalen",
+      "year": 2015,
+      "rate_per_100000": 8603
+    },
+    {
+      "region": "Nordrhein-Westfalen",
+      "year": 2020,
+      "rate_per_100000": 6774
+    },
+    {
+      "region": "Nordrhein-Westfalen",
+      "year": 2024,
+      "rate_per_100000": 7763
+    },
+    {
+      "region": "Nordrhein-Westfalen",
+      "year": 2025,
+      "rate_per_100000": 7524
+    },
+    {
+      "region": "Rheinland-Pfalz",
+      "year": 2000,
+      "rate_per_100000": 6703
+    },
+    {
+      "region": "Rheinland-Pfalz",
+      "year": 2015,
+      "rate_per_100000": 6818
+    },
+    {
+      "region": "Rheinland-Pfalz",
+      "year": 2020,
+      "rate_per_100000": 5626
+    },
+    {
+      "region": "Rheinland-Pfalz",
+      "year": 2024,
+      "rate_per_100000": 5803
+    },
+    {
+      "region": "Rheinland-Pfalz",
+      "year": 2025,
+      "rate_per_100000": 5427
+    },
+    {
+      "region": "Saarland",
+      "year": 2000,
+      "rate_per_100000": 6000
+    },
+    {
+      "region": "Saarland",
+      "year": 2015,
+      "rate_per_100000": 7886
+    },
+    {
+      "region": "Saarland",
+      "year": 2020,
+      "rate_per_100000": 6931
+    },
+    {
+      "region": "Saarland",
+      "year": 2024,
+      "rate_per_100000": 6470
+    },
+    {
+      "region": "Saarland",
+      "year": 2025,
+      "rate_per_100000": 6558
+    },
+    {
+      "region": "Sachsen",
+      "year": 2000,
+      "rate_per_100000": 7815
+    },
+    {
+      "region": "Sachsen",
+      "year": 2015,
+      "rate_per_100000": 7764
+    },
+    {
+      "region": "Sachsen",
+      "year": 2020,
+      "rate_per_100000": 6694
+    },
+    {
+      "region": "Sachsen",
+      "year": 2024,
+      "rate_per_100000": 7349
+    },
+    {
+      "region": "Sachsen",
+      "year": 2025,
+      "rate_per_100000": 6656
+    },
+    {
+      "region": "Sachsen-Anhalt",
+      "year": 2000,
+      "rate_per_100000": 9327
+    },
+    {
+      "region": "Sachsen-Anhalt",
+      "year": 2015,
+      "rate_per_100000": 8893
+    },
+    {
+      "region": "Sachsen-Anhalt",
+      "year": 2020,
+      "rate_per_100000": 8106
+    },
+    {
+      "region": "Sachsen-Anhalt",
+      "year": 2024,
+      "rate_per_100000": 8588
+    },
+    {
+      "region": "Sachsen-Anhalt",
+      "year": 2025,
+      "rate_per_100000": 8090
+    },
+    {
+      "region": "Schleswig-Holstein",
+      "year": 2000,
+      "rate_per_100000": 8864
+    },
+    {
+      "region": "Schleswig-Holstein",
+      "year": 2015,
+      "rate_per_100000": 7157
+    },
+    {
+      "region": "Schleswig-Holstein",
+      "year": 2020,
+      "rate_per_100000": 5990
+    },
+    {
+      "region": "Schleswig-Holstein",
+      "year": 2024,
+      "rate_per_100000": 7227
+    },
+    {
+      "region": "Schleswig-Holstein",
+      "year": 2025,
+      "rate_per_100000": 6046
+    },
+    {
+      "region": "Thüringen",
+      "year": 2000,
+      "rate_per_100000": 6367
+    },
+    {
+      "region": "Thüringen",
+      "year": 2015,
+      "rate_per_100000": 6502
+    },
+    {
+      "region": "Thüringen",
+      "year": 2020,
+      "rate_per_100000": 6653
+    },
+    {
+      "region": "Thüringen",
+      "year": 2024,
+      "rate_per_100000": 7381
+    },
+    {
+      "region": "Thüringen",
+      "year": 2025,
+      "rate_per_100000": 6912
+    },
+    {
+      "region": "Deutschland",
+      "year": 2000,
+      "rate_per_100000": 7625
+    },
+    {
+      "region": "Deutschland",
+      "year": 2015,
+      "rate_per_100000": 7797
+    },
+    {
+      "region": "Deutschland",
+      "year": 2020,
+      "rate_per_100000": 6386
+    },
+    {
+      "region": "Deutschland",
+      "year": 2024,
+      "rate_per_100000": 6995
+    },
+    {
+      "region": "Deutschland",
+      "year": 2025,
+      "rate_per_100000": 6591
+    }
+  ]
+}
