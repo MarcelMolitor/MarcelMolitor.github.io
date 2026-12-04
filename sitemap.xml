@@ -25,7 +25,8 @@
   <url><loc>https://marcelmolitor.github.io/epub-leser/</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/epub-leser/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/epub-leser/english.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/epub-leser/english.html"/></url>
 
   <url><loc>https://marcelmolitor.github.io/android-desk/press.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/downloads/</loc></url>
+  <url><loc>https://marcelmolitor.github.io/downloads/</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/downloads/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/downloads/en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/downloads/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/downloads/en.html</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/downloads/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/downloads/en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/downloads/en.html"/></url>
   <url><loc>https://marcelmolitor.github.io/ecs-signalwege/</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-signalwege/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-signalwege/en.html"/></url>
   <url><loc>https://marcelmolitor.github.io/ecs-rezeptorenkarte/</loc></url>
   <url><loc>https://marcelmolitor.github.io/ecs-lipidnetz/</loc></url>
