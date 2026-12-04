@@ -71,11 +71,12 @@ for(const [i,table] of tables.entries()){
 
 // Exercise the real chart renderer with a minimal SVG/DOM double (no browser dependency).
 {
+  let focused=null;
   function node(tag) {
     return {tag, attrs:{}, children:[], textContent:'', clientWidth:360,
       setAttribute(k,v){this.attrs[k]=String(v);},
       append(n){this.children.push(n);}, replaceChildren(){this.children=[];},
-      addEventListener(){}, style:{}};
+      listeners:{}, addEventListener(type,fn){this.listeners[type]=fn;}, focus(){focused=this;}, style:{}};
   }
   const elements=Object.fromEntries(['year-chart','chart-legend','year-detail','chart-events'].map(id=>[id,node(id)]));
   const chartContext=vm.createContext({document:{
@@ -96,6 +97,31 @@ for(const [i,table] of tables.entries()){
   nodes=render([7]);
   const dot=nodes.find(n=>n.tag==='circle');
   check(dot&&Number(dot.attrs.cx)===(64+338)/2,'Single year must be centered');
+  // Keyboard navigation regression: exercise actual registered event handlers.
+  const selected=[];
+  draw([2020,2021,2022].map(year=>({year,values:[year],details:[]})),['Test'],'count',new Map(),'Testbasis',2021,year=>selected.push(year));
+  const hits=elements['year-chart'].children.filter(n=>n.attrs.class==='year-hit');
+  const press=(i,key,target)=>{
+    let prevented=false;
+    hits[i].listeners.keydown({key,preventDefault(){prevented=true;}});
+    check(prevented&&selected.at(-1)===2020+target&&hits.every((h,j)=>h.attrs['aria-pressed']===String(j===target)),'Keyboard selection '+key);
+  };
+  check(hits[1].attrs['aria-pressed']==='true','Requested year must be selected initially');
+  press(1,'ArrowLeft',0);
+  check(focused===hits[0],'ArrowLeft must move focus');
+  press(0,'ArrowLeft',0);
+  press(0,'End',2);
+  check(focused===hits[2],'End must move focus');
+  press(2,'ArrowRight',2);
+  press(2,'Home',0);
+  press(0,'ArrowRight',1);
+  check(focused===hits[1],'ArrowRight must move focus');
+  press(1,'Enter',1);
+  press(2,' ',2);
+  const before=selected.length;
+  let prevented=false;
+  hits[2].listeners.keydown({key:'Tab',preventDefault(){prevented=true;}});
+  check(!prevented&&selected.length===before,'Tab must retain native navigation');
   nodes=render([]);
   check(!nodes.some(n=>n.tag==='circle')&&elements['year-detail'].textContent.includes('Keine Jahreswerte'),'Empty chart must show an explicit message');
 }
