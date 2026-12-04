@@ -631,6 +631,35 @@ try {
   });
 } catch (error) { errors.push('Regional pair comparison setup: ' + error.message); }
 
+
+try {
+  const { $, document } = fakePage();
+  const source = extract('const data=[["Baden-Württemberg"', 'function render(){const y=Number(year.value),selected=land.value;');
+  const { statPairRows, renderPairTable } = runInNewContext(source + ';({statPairRows,renderPairTable})', { document });
+  const rows = statPairRows('Rheinland-Pfalz', 'Bayern');
+  test('Regional comparison table: five years', () => assert.equal(rows.length, 5));
+  test('Regional comparison table: exact 2025 difference', () => {
+    assert.equal(rows[4].primary, 5427);
+    assert.equal(rows[4].secondary, 4371);
+    assert.equal(rows[4].difference, 1056);
+  });
+  test('Regional comparison table: reverse difference', () => assert.equal(statPairRows('Bayern', 'Rheinland-Pfalz')[4].difference, -1056));
+  renderPairTable('Rheinland-Pfalz', 'Bayern');
+  test('Regional comparison table: accessible rows and headers', () => {
+    assert.equal($('stat-pair-primary').textContent, 'Rheinland-Pfalz');
+    assert.equal($('stat-pair-secondary').textContent, 'Bayern');
+    const body = $('stat-pair-rows');
+    assert.equal(body.children.length, 5);
+    assert.equal(body.children[4].children[0].attributes.scope, 'row');
+    assert.equal(body.children[4].children[3].textContent, '+1.056');
+  });
+  renderPairTable('Bayern', 'Bayern');
+  test('Regional comparison table: clears duplicate selection', () => {
+    assert.equal($('stat-pair-table').hidden, true);
+    assert.equal($('stat-pair-rows').children.length, 0);
+  });
+} catch (error) { errors.push('Regional comparison table setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
