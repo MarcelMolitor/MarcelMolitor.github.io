@@ -59,3 +59,13 @@ GEO sample records [GSM6186064](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?a
 
 ### Synthetic technical test (2026-12-04)
 The pilot inspection function and seven assertions from its regression test were reconstructed locally from the displayed repository source because direct raw GitHub download failed (DNS). One unittest passed (0.018 s), using Python 3.13.5, h5py 3.15.1, NumPy 2.3.5 and SciPy 1.17.0. Assertions covered eligible barcode count, RNA-only denominator, GPR55 and CNR2 CPM, missing CNR1, double detection and detection fraction. This verifies the reconstructed counting logic on one synthetic matrix, not the exact repository checkout, CLI, real GEO data or biological validity.
+
+## External technical pilot results (2026-12-04)
+[Successful GitHub Actions run 47439971825](https://github.com/MarcelMolitor/marcelmolitor.github.io/actions/runs/47439971825), [aggregate JSON extracted from job log](gse204702-pilot-results.json). Original GEO filtered H5 matrices; >=1000 gene-expression UMIs per barcode; cell identities and donor mapping not verified.
+
+| GEO sample | Eligible barcodes | GPR55+ | CNR1+ | CNR2+ | GPR55/CNR2 both+ |
+|---|---:|---:|---:|---:|---:|
+| GSM6186058 | 2908 | 3 | 26 | 6 | 0 |
+| GSM6186064 | 1528 | 6 | 0 | 6 | 0 |
+
+GPR55 aggregate CPM: 0.3672 and 0.7483 respectively. All three target features present in both matrices. No GPR55/CNR2 double detection in these two pilot samples; sparse counts do not establish absence or refute co-expression. No disease comparison, microglia-specific inference or independent biological validation is supported. Next gate: author cell annotations and donor mapping before cohort-wide analysis.
