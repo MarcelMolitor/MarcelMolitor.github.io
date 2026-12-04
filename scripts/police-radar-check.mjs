@@ -842,6 +842,34 @@ try {
   });
 } catch (error) { errors.push('Regional baseline setup: ' + error.message); }
 
+
+try {
+  const { $, document } = fakePage();
+  const source = extract('const data=[["Baden-Württemberg"', 'function render(){const y=Number(year.value),selected=land.value;');
+  const { statAllChanges, statChangesCSV, renderAllChanges } = runInNewContext(source + ';({statAllChanges,statChangesCSV,renderAllChanges})', { document });
+  test('Regional changes: relative values use baseline denominator', () => {
+    const de = statAllChanges(2025,2024).find(r => r.region === 'Deutschland');
+    assert.ok(Math.abs(de.percent - (-404 / 6995 * 100)) < 1e-9);
+  });
+  $('stat-all-mode').value = 'relative'; renderAllChanges('',2025,2024);
+  test('Regional changes: relative table mode', () => {
+    assert.equal($('stat-all-diff-label').textContent, 'Änderung (%)');
+    assert.equal($('stat-all-change-rows').children[16].children[3].textContent, '-5,8 %');
+  });
+  $('stat-all-mode').value = 'absolute'; renderAllChanges('',2025,2024);
+  test('Regional changes: absolute table mode', () => {
+    assert.equal($('stat-all-diff-label').textContent, 'Differenz');
+    assert.equal($('stat-all-change-rows').children[16].children[3].textContent, '-404');
+  });
+  const csv = statChangesCSV(2025,2024);
+  test('Regional changes export: 17 rows and both types of difference', () => {
+    assert.equal(csv.trim().split('\r\n').length, 18);
+    assert.match(csv, /"Deutschland";"2024";"2025";"6995";"6591";"-404";"-5,78"/);
+    assert.match(csv, /statistikportal\.de/);
+  });
+  test('Regional changes export: invalid comparison rejected', () => assert.equal(statChangesCSV(2025,2025), ''));
+} catch (error) { errors.push('Regional changes export setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
