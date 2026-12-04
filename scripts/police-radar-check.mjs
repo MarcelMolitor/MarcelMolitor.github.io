@@ -1021,6 +1021,30 @@ try {
   });
 } catch (error) { errors.push('Authority status filter setup: ' + error.message); }
 
+
+try {
+  const report = JSON.parse(readFileSync(resolve(dirname(file),'behoerden-quellencheck.json'),'utf8'));
+  const actual = [...directory.matchAll(/<article><small>([^<]+)<\/small><h3>([^<]+)<\/h3><a href="([^"]+)"[^>]*>[^<]+<\/a><span class="source-check source-check-(confirmed|unconfirmed)">/g)];
+  test('Authority audit report: all directory URLs and status labels match', () => {
+    assert.equal(report.entries.length,18);
+    for (const [i,m] of actual.entries()) {
+      const row=report.entries[i];
+      assert.equal(row.region,m[1]);
+      assert.equal(row.authority,m[2]);
+      assert.equal(row.published_url,m[3]);
+      assert.equal(row.status,m[4]==='confirmed'?'directly_retrieved':'direct_retrieval_unconfirmed');
+    }
+  });
+  test('Authority audit report: exact summary counts and date', () => {
+    assert.equal(report.audit_date,'2026-12-04');
+    assert.equal(report.summary.directly_retrieved,12);
+    assert.equal(report.summary.direct_retrieval_unconfirmed,6);
+    assert.equal(report.entries.filter(e=>e.confirmed_redirect).length,3);
+    assert.equal(report.summary.confirmed_redirects,3);
+  });
+  test('Authority audit report: direct download link', () => assert.match(markup,/href="behoerden-quellencheck\.json" download/));
+} catch (error) { errors.push('Authority audit report setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
