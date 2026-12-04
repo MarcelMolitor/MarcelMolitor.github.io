@@ -1,0 +1,8 @@
+# GSE137444 marker-depth sensitivity report
+
+Exploratory analysis, run 47450282189. Result JSON retrieved and archived; final workflow conclusion had not yet been confirmed at retrieval. Source: gse137444-marker-depth-results.json.
+
+The crude TMEM119 detection contrast was +20.418 percentage points (57.558% vs 37.140%). Standardizing negative-barcode marker rates to the GPR55-positive barcode distribution within sample prefix and count-depth strata (excluding both tested genes from depth) reversed the descriptive contrast: coarse bins -2.857 pp, fine bins -3.087 pp, both retaining all 172 positive barcodes. Coarse and fine minimum-positive support thresholds of 1,3,5 all yielded negative full-sample contrasts. All 14 leave-one-prefix-out contrasts at minimum-positive support 1 were negative; excluding RM102 gave -0.906 pp (coarse) and -1.273 pp (fine). These are dependent sensitivity analyses, not independent tests. Other marker contrasts were much attenuated: coarse primary setting P2RY12 +1.340 pp, AIF1 +1.185 pp, CNR2 +0.0055 pp, CNR1 -0.309 pp.
+
+The crude positive TMEM119 association is not supported after this adjustment. This is compatible with confounding by count depth and sample composition but cannot establish causal attribution or a negative biological relationship. No significance testing, no cell-type-specific annotation, no confirmed independent replication. Positive-weighted standardization is not equal-donor weighting. Sparse counts, residual confounding and exploratory selection remain limitations. Include this negative result in the planned Zenodo report rather than promoting the crude positive association.
+
