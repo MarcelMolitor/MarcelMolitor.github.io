@@ -1,0 +1,912 @@
+{
+  "scope": "local validation extraction, not mechanistic inference",
+  "results": [
+    {
+      "pdb": "9TC7",
+      "chain": "A",
+      "coordinate_sha256": "dea23daaf7459970520cd0e31b9a24f0797d80ad870b074b609cc16519cb8eca",
+      "validation_gzip_sha256": "ded575e6ffb5220f08fcd4280029fb772f4e9f7136eb15a4dfc1d8cfd9f7acbd",
+      "residues": [
+        {
+          "position": 101,
+          "author_residue": "101",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.9167",
+              "Q_score": "0.586",
+              "phi": "-58.9",
+              "psi": "-52.4",
+              "rama": "Favored",
+              "rota": "t80",
+              "num-H-reduce": "9",
+              "model": "1",
+              "chain": "A",
+              "resnum": "101",
+              "said": "D",
+              "ent": "4",
+              "seq": "382",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 277,
+          "author_residue": "277",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.592",
+              "phi": "-71.2",
+              "psi": "0.8",
+              "rama": "Favored",
+              "rota": "p",
+              "num-H-reduce": "5",
+              "model": "1",
+              "chain": "A",
+              "resnum": "277",
+              "said": "D",
+              "ent": "4",
+              "seq": "661",
+              "icode": " ",
+              "resname": "SER",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 278,
+          "author_residue": "278",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.643",
+              "phi": "-86.8",
+              "psi": "-4.9",
+              "rama": "Favored",
+              "rota": "m-40",
+              "num-H-reduce": "6",
+              "model": "1",
+              "chain": "A",
+              "resnum": "278",
+              "said": "D",
+              "ent": "4",
+              "seq": "662",
+              "icode": " ",
+              "resname": "ASN",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "N278_chi1_deg": -74.15862618688635,
+        "N278_chi2_OD1_deg": -41.45940466894572,
+        "N278_chi2_ND2_deg": 138.428709599878,
+        "Y101_OH_N278_CA_A": 6.622097099861947,
+        "Y101_OH_N278_CG_A": 6.155672505908687,
+        "Y101_OH_S277_OG_A": 2.7275982108807684,
+        "Y101_OH_N278_OD1_A": 5.554323091070609,
+        "Y101_OH_N278_ND2_A": 6.410986273577565,
+        "minimum_terminal_distance_A": 5.554323091070609,
+        "oxygen_only_contrast_A": 2.8267248801898406,
+        "nitrogen_only_contrast_A": 3.683388062696797,
+        "terminal_identity_swap_changes_oxygen_distance_A": 0.8566631825069564,
+        "interpretation": "Hypothetical terminal atom identity swap at fixed coordinates only; not a physical rotation or refined model. Minimum distance is invariant under the swap. No hydrogen bond or donor angle inferred."
+      }
+    },
+    {
+      "pdb": "9TC8",
+      "chain": "A",
+      "coordinate_sha256": "edccfce1fafba8df659423fa397373a2743244d301bfeb886402ba6ec4fe5d00",
+      "validation_gzip_sha256": "c68bab073f15e6a7d2f133df0ecccee326004ab67318246245603c359cad9b1d",
+      "residues": [
+        {
+          "position": 101,
+          "author_residue": "101",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.593",
+              "num-H-reduce": "9",
+              "rota": "t80",
+              "phi": "-61.6",
+              "psi": "-49.0",
+              "rama": "Favored",
+              "model": "1",
+              "chain": "A",
+              "resnum": "101",
+              "said": "A",
+              "ent": "1",
+              "seq": "382",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 277,
+          "author_residue": "277",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.6667",
+              "Q_score": "0.594",
+              "num-H-reduce": "5",
+              "rota": "t",
+              "phi": "-69.3",
+              "psi": "-8.7",
+              "rama": "Favored",
+              "model": "1",
+              "chain": "A",
+              "resnum": "277",
+              "said": "A",
+              "ent": "1",
+              "seq": "661",
+              "icode": " ",
+              "resname": "SER",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 278,
+          "author_residue": "278",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.7500",
+              "Q_score": "0.596",
+              "num-H-reduce": "6",
+              "rota": "m-40",
+              "phi": "-75.4",
+              "psi": "-21.9",
+              "rama": "Favored",
+              "model": "1",
+              "chain": "A",
+              "resnum": "278",
+              "said": "A",
+              "ent": "1",
+              "seq": "662",
+              "icode": " ",
+              "resname": "ASN",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "N278_chi1_deg": -64.07123784710598,
+        "N278_chi2_OD1_deg": -51.04104715046889,
+        "N278_chi2_ND2_deg": 129.2440129410164,
+        "Y101_OH_N278_CA_A": 6.504032979621175,
+        "Y101_OH_N278_CG_A": 6.309070454512296,
+        "Y101_OH_S277_OG_A": 3.360705580677967,
+        "Y101_OH_N278_OD1_A": 5.719608203364978,
+        "Y101_OH_N278_ND2_A": 6.640349689587134,
+        "minimum_terminal_distance_A": 5.719608203364978,
+        "oxygen_only_contrast_A": 2.3589026226870113,
+        "nitrogen_only_contrast_A": 3.279644108909167,
+        "terminal_identity_swap_changes_oxygen_distance_A": 0.9207414862221555,
+        "interpretation": "Hypothetical terminal atom identity swap at fixed coordinates only; not a physical rotation or refined model. Minimum distance is invariant under the swap. No hydrogen bond or donor angle inferred."
+      }
+    },
+    {
+      "pdb": "9IYA",
+      "chain": "A",
+      "coordinate_sha256": "d51dab48ea6ece286ac13ce905b17f775d7f7ee52c6bcba2120299ce1c381e69",
+      "validation_gzip_sha256": "c293df690856ae16f3201bfabfae03973f97d10d744080af2a1a88fed8b43640",
+      "residues": [
+        {
+          "position": 101,
+          "author_residue": "101",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.7500",
+              "Q_score": "0.392",
+              "num-H-reduce": "9",
+              "rota": "t80",
+              "phi": "-62.0",
+              "psi": "-43.2",
+              "rama": "Favored",
+              "model": "1",
+              "chain": "A",
+              "resnum": "101",
+              "said": "A",
+              "ent": "1",
+              "seq": "95",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 277,
+          "author_residue": "277",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8333",
+              "Q_score": "0.49",
+              "num-H-reduce": "5",
+              "rota": "t",
+              "phi": "-78.3",
+              "psi": "-11.7",
+              "rama": "Favored",
+              "model": "1",
+              "chain": "A",
+              "resnum": "277",
+              "said": "A",
+              "ent": "1",
+              "seq": "271",
+              "icode": " ",
+              "resname": "SER",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 278,
+          "author_residue": "278",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.5000",
+              "Q_score": "0.34",
+              "num-H-reduce": "6",
+              "rota": "m-40",
+              "phi": "-73.6",
+              "psi": "-6.0",
+              "rama": "Favored",
+              "model": "1",
+              "chain": "A",
+              "resnum": "278",
+              "said": "A",
+              "ent": "1",
+              "seq": "272",
+              "icode": " ",
+              "resname": "ASN",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "N278_chi1_deg": -39.090799226861726,
+        "N278_chi2_OD1_deg": -97.74198644009222,
+        "N278_chi2_ND2_deg": 82.8895657125461,
+        "Y101_OH_N278_CA_A": 5.645367835668454,
+        "Y101_OH_N278_CG_A": 5.0093442684646705,
+        "Y101_OH_S277_OG_A": 3.427186747173258,
+        "Y101_OH_N278_OD1_A": 4.805500806367644,
+        "Y101_OH_N278_ND2_A": 4.851958882760633,
+        "minimum_terminal_distance_A": 4.805500806367644,
+        "oxygen_only_contrast_A": 1.3783140591943859,
+        "nitrogen_only_contrast_A": 1.424772135587375,
+        "terminal_identity_swap_changes_oxygen_distance_A": 0.046458076392989156,
+        "interpretation": "Hypothetical terminal atom identity swap at fixed coordinates only; not a physical rotation or refined model. Minimum distance is invariant under the swap. No hydrogen bond or donor angle inferred."
+      }
+    },
+    {
+      "pdb": "9TC9",
+      "chain": "R",
+      "coordinate_sha256": "f53ef71e348337b07e797fca765d1f76b400b5f78c5b245cf02af83676c0adda",
+      "validation_gzip_sha256": "cbb4f2315ab4f239f5e885d51b0191ff5293b3e56cb443863be5fd03f6f14662",
+      "residues": [
+        {
+          "position": 101,
+          "author_residue": "101",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.582",
+              "num-H-reduce": "9",
+              "phi": "-61.1",
+              "psi": "-42.2",
+              "rama": "Favored",
+              "rota": "t80",
+              "model": "1",
+              "chain": "R",
+              "resnum": "101",
+              "said": "E",
+              "ent": "5",
+              "seq": "382",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 277,
+          "author_residue": "277",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.609",
+              "num-H-reduce": "5",
+              "phi": "-69.6",
+              "psi": "-0.2",
+              "rama": "Favored",
+              "rota": "t",
+              "model": "1",
+              "chain": "R",
+              "resnum": "277",
+              "said": "E",
+              "ent": "5",
+              "seq": "558",
+              "icode": " ",
+              "resname": "SER",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 278,
+          "author_residue": "278",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.63",
+              "num-H-reduce": "6",
+              "phi": "-98.6",
+              "psi": "-8.8",
+              "rama": "Favored",
+              "rota": "m-40",
+              "model": "1",
+              "chain": "R",
+              "resnum": "278",
+              "said": "E",
+              "ent": "5",
+              "seq": "559",
+              "icode": " ",
+              "resname": "ASN",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "N278_chi1_deg": -64.85052909229992,
+        "N278_chi2_OD1_deg": -14.278572553697472,
+        "N278_chi2_ND2_deg": 165.9906719855483,
+        "Y101_OH_N278_CA_A": 6.051466020725898,
+        "Y101_OH_N278_CG_A": 3.663200103734448,
+        "Y101_OH_S277_OG_A": 7.031512070671575,
+        "Y101_OH_N278_OD1_A": 3.410784807049555,
+        "Y101_OH_N278_ND2_A": 3.0784190747849984,
+        "minimum_terminal_distance_A": 3.0784190747849984,
+        "oxygen_only_contrast_A": -3.62072726362202,
+        "nitrogen_only_contrast_A": -3.953092995886576,
+        "terminal_identity_swap_changes_oxygen_distance_A": -0.33236573226455635,
+        "interpretation": "Hypothetical terminal atom identity swap at fixed coordinates only; not a physical rotation or refined model. Minimum distance is invariant under the swap. No hydrogen bond or donor angle inferred."
+      }
+    },
+    {
+      "pdb": "9GE2",
+      "chain": "R",
+      "coordinate_sha256": "cbf41ed367ed95d301f8c03a2aa74e7417d0c7446ab1a1010a7d491619cbb3b6",
+      "validation_gzip_sha256": "54cc7aedac1eec0bf8e852b5d04043845ae553b4c39df16a5c3c8c3766b14db3",
+      "residues": [
+        {
+          "position": 101,
+          "author_residue": "101",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.651",
+              "phi": "-61.2",
+              "psi": "-51.2",
+              "rama": "Favored",
+              "num-H-reduce": "9",
+              "model": "1",
+              "chain": "R",
+              "resnum": "101",
+              "said": "E",
+              "ent": "5",
+              "seq": "382",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 277,
+          "author_residue": "277",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.649",
+              "phi": "-65.5",
+              "psi": "-36.5",
+              "rama": "Favored",
+              "num-H-reduce": "5",
+              "model": "1",
+              "chain": "R",
+              "resnum": "277",
+              "said": "E",
+              "ent": "5",
+              "seq": "558",
+              "icode": " ",
+              "resname": "SER",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 278,
+          "author_residue": "278",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8750",
+              "Q_score": "0.634",
+              "phi": "-71.0",
+              "psi": "-11.8",
+              "rama": "Favored",
+              "num-H-reduce": "6",
+              "model": "1",
+              "chain": "R",
+              "resnum": "278",
+              "said": "E",
+              "ent": "5",
+              "seq": "559",
+              "icode": " ",
+              "resname": "ASN",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "N278_chi1_deg": -55.83071982246878,
+        "N278_chi2_OD1_deg": -17.043792297478895,
+        "N278_chi2_ND2_deg": 162.59122019139377,
+        "Y101_OH_N278_CA_A": 5.411524923716039,
+        "Y101_OH_N278_CG_A": 3.047321774936135,
+        "Y101_OH_S277_OG_A": 6.692371851593427,
+        "Y101_OH_N278_OD1_A": 2.786881052359422,
+        "Y101_OH_N278_ND2_A": 2.5655042389362825,
+        "minimum_terminal_distance_A": 2.5655042389362825,
+        "oxygen_only_contrast_A": -3.9054907992340056,
+        "nitrogen_only_contrast_A": -4.126867612657145,
+        "terminal_identity_swap_changes_oxygen_distance_A": -0.2213768134231393,
+        "interpretation": "Hypothetical terminal atom identity swap at fixed coordinates only; not a physical rotation or refined model. Minimum distance is invariant under the swap. No hydrogen bond or donor angle inferred."
+      }
+    },
+    {
+      "pdb": "9GE3",
+      "chain": "R",
+      "coordinate_sha256": "2c75858de3ff13758021ec12b1dd69b0d466208bbd946d6f092695d0f6cf03b7",
+      "validation_gzip_sha256": "4f12b79e37e5a7b9e8e8f667da3c1432d1dac13a6642d4bf81b3410024f215ab",
+      "residues": [
+        {
+          "position": 101,
+          "author_residue": "101",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.9167",
+              "Q_score": "0.535",
+              "num-H-reduce": "9",
+              "phi": "-47.3",
+              "psi": "-62.1",
+              "rama": "Allowed",
+              "rota": "t80",
+              "model": "1",
+              "chain": "R",
+              "resnum": "101",
+              "said": "E",
+              "ent": "5",
+              "seq": "382",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 277,
+          "author_residue": "277",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8333",
+              "Q_score": "0.53",
+              "num-H-reduce": "5",
+              "phi": "-67.6",
+              "psi": "-20.0",
+              "rama": "Favored",
+              "rota": "t",
+              "model": "1",
+              "chain": "R",
+              "resnum": "277",
+              "said": "E",
+              "ent": "5",
+              "seq": "558",
+              "icode": " ",
+              "resname": "SER",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 278,
+          "author_residue": "278",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8750",
+              "Q_score": "0.533",
+              "num-H-reduce": "6",
+              "phi": "-76.5",
+              "psi": "-5.2",
+              "rama": "Favored",
+              "rota": "m110",
+              "model": "1",
+              "chain": "R",
+              "resnum": "278",
+              "said": "E",
+              "ent": "5",
+              "seq": "559",
+              "icode": " ",
+              "resname": "ASN",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "N278_chi1_deg": -60.766926494830145,
+        "N278_chi2_OD1_deg": 145.6860118689211,
+        "N278_chi2_ND2_deg": -34.001069324779394,
+        "Y101_OH_N278_CA_A": 5.473891759982105,
+        "Y101_OH_N278_CG_A": 2.988839908727145,
+        "Y101_OH_S277_OG_A": 7.127381216126997,
+        "Y101_OH_N278_OD1_A": 2.3597243483085237,
+        "Y101_OH_N278_ND2_A": 3.018853590355128,
+        "minimum_terminal_distance_A": 2.3597243483085237,
+        "oxygen_only_contrast_A": -4.767656867818474,
+        "nitrogen_only_contrast_A": -4.108527625771869,
+        "terminal_identity_swap_changes_oxygen_distance_A": 0.6591292420466042,
+        "interpretation": "Hypothetical terminal atom identity swap at fixed coordinates only; not a physical rotation or refined model. Minimum distance is invariant under the swap. No hydrogen bond or donor angle inferred."
+      }
+    },
+    {
+      "pdb": "8ZX4",
+      "chain": "R",
+      "coordinate_sha256": "2d75c071336009e5edca1b78dbe077cce29e3a4e028368a45dfd918bf138ff6c",
+      "validation_gzip_sha256": "56c7ea5c7facbaa56982adb6f88bf642d99cef4dbcee70d874e6e0702e93487a",
+      "residues": [
+        {
+          "position": 101,
+          "author_residue": "101",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.623",
+              "phi": "-61.0",
+              "psi": "-58.2",
+              "rama": "Favored",
+              "num-H-reduce": "9",
+              "rota": "t80",
+              "model": "1",
+              "chain": "R",
+              "resnum": "101",
+              "said": "D",
+              "ent": "4",
+              "seq": "101",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 277,
+          "author_residue": "277",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.616",
+              "rota": "m",
+              "phi": "-69.6",
+              "psi": "-12.8",
+              "rama": "Favored",
+              "num-H-reduce": "5",
+              "model": "1",
+              "chain": "R",
+              "resnum": "277",
+              "said": "D",
+              "ent": "4",
+              "seq": "277",
+              "icode": " ",
+              "resname": "SER",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 278,
+          "author_residue": "278",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.7500",
+              "Q_score": "0.561",
+              "phi": "-81.0",
+              "psi": "-9.3",
+              "rama": "Favored",
+              "num-H-reduce": "6",
+              "rota": "m110",
+              "model": "1",
+              "chain": "R",
+              "resnum": "278",
+              "said": "D",
+              "ent": "4",
+              "seq": "278",
+              "icode": " ",
+              "resname": "ASN",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "N278_chi1_deg": -56.0251314882574,
+        "N278_chi2_OD1_deg": 147.82015943007391,
+        "N278_chi2_ND2_deg": -31.55563740157454,
+        "Y101_OH_N278_CA_A": 5.689123218915187,
+        "Y101_OH_N278_CG_A": 3.3966144909306357,
+        "Y101_OH_S277_OG_A": 7.183947870078121,
+        "Y101_OH_N278_OD1_A": 2.825788031682487,
+        "Y101_OH_N278_ND2_A": 3.199294453469378,
+        "minimum_terminal_distance_A": 2.825788031682487,
+        "oxygen_only_contrast_A": -4.358159838395634,
+        "nitrogen_only_contrast_A": -3.9846534166087433,
+        "terminal_identity_swap_changes_oxygen_distance_A": 0.3735064217868911,
+        "interpretation": "Hypothetical terminal atom identity swap at fixed coordinates only; not a physical rotation or refined model. Minimum distance is invariant under the swap. No hydrogen bond or donor angle inferred."
+      }
+    },
+    {
+      "pdb": "8ZX5",
+      "chain": "R",
+      "coordinate_sha256": "7ae85993d3b5edba5e2fd2a00497ed9ca43e71c3bf0ba15c3523608427f8960d",
+      "validation_gzip_sha256": "b4578ea949667dc24848dece18a20eb175d3d889ae0fb7d46e46c6964454413d",
+      "residues": [
+        {
+          "position": 101,
+          "author_residue": "101",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8333",
+              "Q_score": "0.464",
+              "phi": "-60.0",
+              "psi": "-53.1",
+              "rama": "Favored",
+              "rota": "t80",
+              "num-H-reduce": "9",
+              "model": "1",
+              "chain": "R",
+              "resnum": "101",
+              "said": "D",
+              "ent": "4",
+              "seq": "101",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 277,
+          "author_residue": "277",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8333",
+              "Q_score": "0.527",
+              "phi": "-76.1",
+              "psi": "-29.1",
+              "rama": "Favored",
+              "rota": "m",
+              "num-H-reduce": "5",
+              "model": "1",
+              "chain": "R",
+              "resnum": "277",
+              "said": "D",
+              "ent": "4",
+              "seq": "277",
+              "icode": " ",
+              "resname": "SER",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 278,
+          "author_residue": "278",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.5000",
+              "Q_score": "0.235",
+              "phi": "-65.9",
+              "psi": "-32.0",
+              "rama": "Favored",
+              "rota": "p0",
+              "num-H-reduce": "6",
+              "model": "1",
+              "chain": "R",
+              "resnum": "278",
+              "said": "D",
+              "ent": "4",
+              "seq": "278",
+              "icode": " ",
+              "resname": "ASN",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "N278_chi1_deg": 67.21343024293566,
+        "N278_chi2_OD1_deg": -5.316905101872031,
+        "N278_chi2_ND2_deg": 174.50594213202808,
+        "Y101_OH_N278_CA_A": 5.712203077622515,
+        "Y101_OH_N278_CG_A": 5.978505331602547,
+        "Y101_OH_S277_OG_A": 6.659313628295341,
+        "Y101_OH_N278_OD1_A": 6.78883973886555,
+        "Y101_OH_N278_ND2_A": 6.111836876095436,
+        "minimum_terminal_distance_A": 6.111836876095436,
+        "oxygen_only_contrast_A": 0.12952611057020924,
+        "nitrogen_only_contrast_A": -0.5474767521999055,
+        "terminal_identity_swap_changes_oxygen_distance_A": -0.6770028627701148,
+        "interpretation": "Hypothetical terminal atom identity swap at fixed coordinates only; not a physical rotation or refined model. Minimum distance is invariant under the swap. No hydrogen bond or donor angle inferred."
+      }
+    },
+    {
+      "pdb": "9IY8",
+      "chain": "R",
+      "coordinate_sha256": "8f1da217d5104f771626d410d97146622d5e9da86db319e33b3bc50e5917c214",
+      "validation_gzip_sha256": "be7bacffe7748bc5724059ded731c11a1f9b821ce7e0da78b5c179b4825f67e1",
+      "residues": [
+        {
+          "position": 101,
+          "author_residue": "101",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.9167",
+              "Q_score": "0.46",
+              "phi": "-62.0",
+              "psi": "-45.6",
+              "rama": "Favored",
+              "num-H-reduce": "9",
+              "rota": "t80",
+              "model": "1",
+              "chain": "R",
+              "resnum": "101",
+              "said": "C",
+              "ent": "3",
+              "seq": "100",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 277,
+          "author_residue": "277",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8333",
+              "Q_score": "0.337",
+              "phi": "-73.0",
+              "psi": "-26.2",
+              "rama": "Favored",
+              "num-H-reduce": "5",
+              "rota": "p",
+              "model": "1",
+              "chain": "R",
+              "resnum": "277",
+              "said": "C",
+              "ent": "3",
+              "seq": "276",
+              "icode": " ",
+              "resname": "SER",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 278,
+          "author_residue": "278",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.5000",
+              "Q_score": "0.19",
+              "phi": "-76.3",
+              "psi": "-28.1",
+              "rama": "Favored",
+              "num-H-reduce": "6",
+              "flippable-sidechain": "1",
+              "rota": "m-40",
+              "model": "1",
+              "chain": "R",
+              "resnum": "278",
+              "said": "C",
+              "ent": "3",
+              "seq": "277",
+              "icode": " ",
+              "resname": "ASN",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "N278_chi1_deg": -57.139766405594244,
+        "N278_chi2_OD1_deg": -24.36838723996745,
+        "N278_chi2_ND2_deg": 155.81966354668683,
+        "Y101_OH_N278_CA_A": 6.704727138370354,
+        "Y101_OH_N278_CG_A": 5.366708674783826,
+        "Y101_OH_S277_OG_A": 4.081847865856834,
+        "Y101_OH_N278_OD1_A": 4.29084071016392,
+        "Y101_OH_N278_ND2_A": 5.70621608423656,
+        "minimum_terminal_distance_A": 4.29084071016392,
+        "oxygen_only_contrast_A": 0.20899284430708587,
+        "nitrogen_only_contrast_A": 1.6243682183797263,
+        "terminal_identity_swap_changes_oxygen_distance_A": 1.4153753740726405,
+        "interpretation": "Hypothetical terminal atom identity swap at fixed coordinates only; not a physical rotation or refined model. Minimum distance is invariant under the swap. No hydrogen bond or donor angle inferred."
+      }
+    }
+  ]
+}
