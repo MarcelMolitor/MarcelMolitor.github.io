@@ -1,0 +1,60 @@
+{
+  "inventory_run_id": 47444854068,
+  "selection": [
+    {
+      "library": "PM030",
+      "accession": "GSM6186044",
+      "filename": "GSM6186044_PM030_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "new_donor_candidate",
+      "donor_group": 1
+    },
+    {
+      "library": "PM036",
+      "accession": "GSM6186046",
+      "filename": "GSM6186046_PM036_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate",
+      "donor_group": 2
+    },
+    {
+      "library": "PM040",
+      "accession": "GSM6186050",
+      "filename": "GSM6186050_PM040_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate",
+      "donor_group": 3
+    },
+    {
+      "library": "PM045",
+      "accession": "GSM6186054",
+      "filename": "GSM6186054_PM045_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate",
+      "donor_group": 4
+    },
+    {
+      "library": "PM053",
+      "accession": "GSM6186060",
+      "filename": "GSM6186060_PM053_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate",
+      "donor_group": 5
+    },
+    {
+      "library": "PM075",
+      "accession": "GSM6186078",
+      "filename": "GSM6186078_PM075_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate",
+      "donor_group": 6
+    }
+  ],
+  "scope": "Post-outcome exploratory extension, frozen before new expression outcomes. All six remaining metadata-resolved nonhash donor candidates; no replacement. Same mapping gates and RNA thresholds as original prospective protocol. Compare donor-level detection descriptively by chemistry, no causal or confirmatory inference."
+}
