@@ -1,0 +1,552 @@
+{
+  "run_id": 47441593049,
+  "workflow_commit": "80eeaa413c2288e4a172940cff9debdd2da87577",
+  "results": [
+    {
+      "library": "PM051",
+      "raw_columns": 3106,
+      "author_qc_pass": 2635,
+      "mitochondrial_cutoff": 19.37317103572746,
+      "microglia_matches": 2459,
+      "top_level_matches": 2635,
+      "microglia_outside_qc": 0,
+      "top_level_outside_qc": 0,
+      "microglia_outside_top_level": 0,
+      "scope": "candidate positional join based on author nonhash code; QC concordance is necessary but does not independently prove matrix order"
+    },
+    {
+      "library": "PM051",
+      "group": "microglia",
+      "threshold": 0,
+      "eligible": 2459,
+      "total_gene_umis": 9239487,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 4,
+          "positive": 4,
+          "fraction": 0.0016266775111834079,
+          "cpm": 0.4329244686420361
+        },
+        "CNR2": {
+          "umis": 4,
+          "positive": 4,
+          "fraction": 0.0016266775111834079,
+          "cpm": 0.4329244686420361
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "group": "other_annotated",
+      "threshold": 0,
+      "eligible": 176,
+      "total_gene_umis": 766147,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 2,
+          "fraction": 0.011363636363636364,
+          "cpm": 3.915697640270079
+        },
+        "CNR1": {
+          "umis": 41,
+          "positive": 18,
+          "fraction": 0.10227272727272728,
+          "cpm": 53.51453441702441
+        },
+        "CNR2": {
+          "umis": 3,
+          "positive": 3,
+          "fraction": 0.017045454545454544,
+          "cpm": 3.915697640270079
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "group": "outside_author_qc",
+      "threshold": 0,
+      "eligible": 471,
+      "total_gene_umis": 1040350,
+      "targets": {
+        "GPR55": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.0021231422505307855,
+          "cpm": 0.9612149757293219
+        },
+        "CNR1": {
+          "umis": 6,
+          "positive": 4,
+          "fraction": 0.008492569002123142,
+          "cpm": 5.767289854375931
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "group": "microglia",
+      "threshold": 1000,
+      "eligible": 2364,
+      "total_gene_umis": 9162696,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 4,
+          "positive": 4,
+          "fraction": 0.001692047377326565,
+          "cpm": 0.43655273513385146
+        },
+        "CNR2": {
+          "umis": 4,
+          "positive": 4,
+          "fraction": 0.001692047377326565,
+          "cpm": 0.43655273513385146
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "group": "other_annotated",
+      "threshold": 1000,
+      "eligible": 151,
+      "total_gene_umis": 745724,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 2,
+          "fraction": 0.013245033112582781,
+          "cpm": 4.022936099682993
+        },
+        "CNR1": {
+          "umis": 41,
+          "positive": 18,
+          "fraction": 0.11920529801324503,
+          "cpm": 54.980126695667565
+        },
+        "CNR2": {
+          "umis": 2,
+          "positive": 2,
+          "fraction": 0.013245033112582781,
+          "cpm": 2.681957399788662
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "group": "outside_author_qc",
+      "threshold": 1000,
+      "eligible": 393,
+      "total_gene_umis": 983430,
+      "targets": {
+        "GPR55": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.002544529262086514,
+          "cpm": 1.0168491910964685
+        },
+        "CNR1": {
+          "umis": 6,
+          "positive": 4,
+          "fraction": 0.010178117048346057,
+          "cpm": 6.101095146578811
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "group": "microglia",
+      "threshold": 2000,
+      "eligible": 1894,
+      "total_gene_umis": 8445216,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 3,
+          "positive": 3,
+          "fraction": 0.0015839493136219642,
+          "cpm": 0.35523070102647464
+        },
+        "CNR2": {
+          "umis": 4,
+          "positive": 4,
+          "fraction": 0.0021119324181626186,
+          "cpm": 0.47364093470196617
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "group": "other_annotated",
+      "threshold": 2000,
+      "eligible": 138,
+      "total_gene_umis": 728784,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 2,
+          "fraction": 0.014492753623188406,
+          "cpm": 4.116446025159718
+        },
+        "CNR1": {
+          "umis": 40,
+          "positive": 17,
+          "fraction": 0.12318840579710146,
+          "cpm": 54.885947002129576
+        },
+        "CNR2": {
+          "umis": 2,
+          "positive": 2,
+          "fraction": 0.014492753623188406,
+          "cpm": 2.744297350106479
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "group": "outside_author_qc",
+      "threshold": 2000,
+      "eligible": 112,
+      "total_gene_umis": 572557,
+      "targets": {
+        "GPR55": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.008928571428571428,
+          "cpm": 1.7465509984158782
+        },
+        "CNR1": {
+          "umis": 5,
+          "positive": 3,
+          "fraction": 0.026785714285714284,
+          "cpm": 8.732754992079391
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "raw_columns": 1634,
+      "author_qc_pass": 1287,
+      "mitochondrial_cutoff": 20.84390407097155,
+      "microglia_matches": 1141,
+      "top_level_matches": 1287,
+      "microglia_outside_qc": 0,
+      "top_level_outside_qc": 0,
+      "microglia_outside_top_level": 0,
+      "scope": "candidate positional join based on author nonhash code; QC concordance is necessary but does not independently prove matrix order"
+    },
+    {
+      "library": "PM057",
+      "group": "microglia",
+      "threshold": 0,
+      "eligible": 1141,
+      "total_gene_umis": 5823901,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 3,
+          "fraction": 0.0026292725679228747,
+          "cpm": 0.5151186464192987
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 4,
+          "positive": 4,
+          "fraction": 0.0035056967572304996,
+          "cpm": 0.6868248618923982
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "group": "other_annotated",
+      "threshold": 0,
+      "eligible": 146,
+      "total_gene_umis": 588484,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 3,
+          "fraction": 0.02054794520547945,
+          "cpm": 5.097844631289891
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "group": "outside_author_qc",
+      "threshold": 0,
+      "eligible": 347,
+      "total_gene_umis": 1685154,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 2,
+          "positive": 2,
+          "fraction": 0.005763688760806916,
+          "cpm": 1.18683514978453
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "group": "microglia",
+      "threshold": 1000,
+      "eligible": 1114,
+      "total_gene_umis": 5801054,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 3,
+          "fraction": 0.0026929982046678637,
+          "cpm": 0.5171474011446885
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 4,
+          "positive": 4,
+          "fraction": 0.003590664272890485,
+          "cpm": 0.6895298681929181
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "group": "other_annotated",
+      "threshold": 1000,
+      "eligible": 144,
+      "total_gene_umis": 586842,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 3,
+          "fraction": 0.020833333333333332,
+          "cpm": 5.112108540288528
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "group": "outside_author_qc",
+      "threshold": 1000,
+      "eligible": 270,
+      "total_gene_umis": 1629746,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 2,
+          "positive": 2,
+          "fraction": 0.007407407407407408,
+          "cpm": 1.227185095100709
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "group": "microglia",
+      "threshold": 2000,
+      "eligible": 1004,
+      "total_gene_umis": 5637305,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 3,
+          "fraction": 0.00298804780876494,
+          "cpm": 0.5321691836790807
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 4,
+          "positive": 4,
+          "fraction": 0.00398406374501992,
+          "cpm": 0.7095589115721076
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "group": "other_annotated",
+      "threshold": 2000,
+      "eligible": 120,
+      "total_gene_umis": 550509,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 3,
+          "fraction": 0.025,
+          "cpm": 5.449502187975129
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "group": "outside_author_qc",
+      "threshold": 2000,
+      "eligible": 172,
+      "total_gene_umis": 1486865,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.005813953488372093,
+          "cpm": 0.6725560155091417
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive comparison; provisional positional mapping; no enrichment or disease inference"
+    }
+  ]
+}
