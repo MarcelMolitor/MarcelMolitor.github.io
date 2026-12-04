@@ -94,6 +94,106 @@ try {
   test('Password generator: upper bound', () => assert.throws(() => generate(65)));
 } catch (error) { errors.push('Password generator setup: ' + error.message); }
 
+
+// Minimal DOM doubles for interaction-state tests (not a browser/layout test).
+function fakeNode() {
+  return {
+    children: [], hidden: false, disabled: false, checked: false,
+    textContent: '', style: {}, attributes: {}, events: {},
+    append(...items) { this.children.push(...items); },
+    replaceChildren(...items) { this.children = items; },
+    querySelectorAll() { return this.children; },
+    setAttribute(key, value) { this.attributes[key] = value; },
+    addEventListener(key, fn) { this.events[key] = fn; },
+    focus() {}
+  };
+}
+function fakePage() {
+  const nodes = new Map();
+  const $ = id => {
+    if (!nodes.has(id)) nodes.set(id, fakeNode());
+    return nodes.get(id);
+  };
+  return { $, document: { getElementById: $, createElement: fakeNode, createTextNode: value => value } };
+}
+try {
+  const { $, document } = fakePage();
+  runInNewContext(extract('const quiz=', '})();'), { $, document });
+  const e = id => $('ca-' + id);
+  test('Cyber Academy: initial progress', () => {
+    assert.equal(e('progress').max, 10);
+    assert.ok(e('next').disabled);
+  });
+  const solutions = [1, 0, 1, 0, 0, 1, 0, 1, 0, 1];
+  for (let i = 0; i < solutions.length; i++) {
+    const option = e('options').children[i === 0 || i === 4 ? 1 - solutions[i] : solutions[i]];
+    option.onclick();
+    option.onclick(); // double activation must not count twice
+    e('next').onclick();
+  }
+  test('Cyber Academy: correct final score', () => assert.equal(e('question').textContent, 'Ergebnis: 8 von 10'));
+  test('Cyber Academy: review mistakes only', () => assert.equal(e('review').children[1].children.length, 2));
+  e('retry').onclick();
+  test('Cyber Academy: targeted repeat', () => {
+    assert.equal(e('progress').max, 2);
+    assert.equal(e('progress').value, 0);
+  });
+  e('options').children[1].onclick(); e('next').onclick();
+  e('options').children[0].onclick(); e('next').onclick();
+  test('Cyber Academy: completed repeat', () => {
+    assert.equal(e('question').textContent, 'Ergebnis: 2 von 2');
+    assert.ok(e('retry').hidden);
+  });
+  e('restart').onclick();
+  test('Cyber Academy: restart all', () => {
+    assert.equal(e('progress').max, 10);
+    assert.equal(e('progress').value, 0);
+  });
+} catch (error) { errors.push('Cyber Academy setup: ' + error.message); }
+try {
+  const { $, document } = fakePage();
+  runInNewContext(extract('const qs=', '})();'), { $, document });
+  const e = id => $('cy-' + id);
+  test('Phishing Academy: initial progress', () => assert.ok(e('next').disabled));
+  e('risk').onclick(); e('risk').onclick();
+  test('Phishing Academy: duplicate answer ignored', () => assert.equal(e('progress').value, 1));
+  e('next').onclick(); e('risk').onclick(); e('next').onclick();
+  e('risk').onclick(); e('next').onclick(); e('risk').onclick(); e('next').onclick();
+  test('Phishing Academy: final score', () => assert.equal(e('question').textContent, 'Dein Ergebnis: 3 von 4'));
+  test('Phishing Academy: one mistake in review', () => assert.equal(e('review').children[1].children.length, 1));
+  e('restart').onclick();
+  test('Phishing Academy: restart', () => assert.equal(e('progress').value, 0));
+} catch (error) { errors.push('Phishing Academy setup: ' + error.message); }
+try {
+  const { $, document } = fakePage();
+  const choices = Array.from({ length: 6 }, () => fakeNode());
+  $('incident-console').children = choices;
+  for (const id of ['guide-phone', 'guide-fraud', 'guide-power']) {
+    const article = new RegExp('<article id="' + id + '"[\\s\\S]*?<\\/article>').exec(markup)?.[0] ?? '';
+    $('' + id).children = [...article.matchAll(/<li>([\s\S]*?)<\/li>/g)]
+      .map(m => ({ textContent: m[1] }));
+  }
+  const source = extract("const root=document.getElementById('incident-console')", '})();');
+  runInNewContext('(()=>{' + source + '})()', { document });
+  const e = id => $('ic-' + id);
+  test('Incident Console: initial steps', () => assert.equal(e('steps').children.length, 3));
+  const mark = () => {
+    const box = e('steps').children[0].children[0];
+    box.checked = true;
+    box.events.change();
+  };
+  mark();
+  test('Incident Console: progress updated', () => assert.equal(e('count').textContent, '1 von 3 Schritten markiert'));
+  choices[3].events.click();
+  test('Incident Console: five guide steps', () => assert.equal(e('steps').children.length, 5));
+  mark(); choices[0].events.click();
+  test('Incident Console: separate state', () => assert.equal(e('count').textContent, '1 von 3 Schritten markiert'));
+  e('reset').events.click(); choices[3].events.click();
+  test('Incident Console: reset affects only selected scenario', () => assert.equal(e('count').textContent, '1 von 5 Schritten markiert'));
+  e('reset').events.click();
+  test('Incident Console: reset completed', () => assert.ok(e('reset').disabled));
+} catch (error) { errors.push('Incident Console setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
