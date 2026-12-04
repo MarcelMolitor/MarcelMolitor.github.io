@@ -1,0 +1,43 @@
+name: ECS annotation schema audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse204702-annotation-schema.yml'
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - name: Fetch pinned annotation tables and inspect schema without exposing records
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/jtuddenham/single-cell-microglia-v2.git
+          git -C upstream fetch --depth 1 origin d54e6fc33141b57896f000b7f7202cf540753f63
+          git -C upstream checkout --detach FETCH_HEAD
+          python - <<'PY'
+          import csv, hashlib, json
+          from pathlib import Path
+          from openpyxl import load_workbook
+          root = Path("upstream/intermediate_data")
+          for name in ("microglia_IDs.csv", "top_level_IDs.csv"):
+              p = root / name
+              with p.open(newline="", encoding="utf-8-sig") as f:
+                  reader = csv.reader(f)
+                  header = next(reader)
+                  widths = {}
+                  for row in reader:
+                      widths[len(row)] = widths.get(len(row), 0) + 1
+              print(json.dumps({"file": name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "header": header, "row_width_counts": widths}))
+          p = next(root.glob("Table S1*.xlsx"))
+          w = load_workbook(p, read_only=True, data_only=True)
+          print(json.dumps({"file": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "sheets": [{"name": s.title, "rows": s.max_row, "columns": s.max_column} for s in w]}))
+          PY
