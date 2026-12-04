@@ -1,0 +1,82 @@
+name: IndexNow URL notifications
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Notify IndexNow of changed sitemap URLs
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess, time, json, urllib.request, urllib.error
+          from urllib.parse import urlsplit, unquote
+          import xml.etree.ElementTree as ET
+
+          host = 'marcelmolitor.github.io'
+          key = '4712ad305a7e415db9c64b72ea5d8ba4'
+          key_url = f'https://{host}/{key}.txt'
+          def urls(xml):
+              return {u.text.strip() for u in ET.fromstring(xml).findall('{*}url/{*}loc')
+                      if u.text and urlsplit(u.text.strip()).netloc == host
+                      and urlsplit(u.text.strip()).scheme == 'https'}
+          def source(url):
+              path = unquote(urlsplit(url).path).lstrip('/')
+              return path + 'index.html' if not path or path.endswith('/') else path
+          current = urls(open('sitemap.xml', 'rb').read())
+          before = os.environ.get('BEFORE', '')
+          def git(*args):
+              return subprocess.check_output(['git', *args], stderr=subprocess.DEVNULL)
+          if os.environ['EVENT'] == 'workflow_dispatch':
+              selected = current
+          else:
+              try:
+                  old = urls(git('show', before + ':sitemap.xml'))
+              except subprocess.CalledProcessError:
+                  old = set()
+              changed = set(git('diff', '--name-only', '--no-renames', before, 'HEAD').decode().splitlines())
+              if '.github/workflows/indexnow.yml' in changed:
+                  try:
+                      git('cat-file', '-e', before + ':.github/workflows/indexnow.yml')
+                  except subprocess.CalledProcessError:
+                      old = set()
+              selected = (current ^ old) | {u for u in current & old if source(u) in changed}
+          if not selected:
+              print('No changed sitemap URLs.')
+              raise SystemExit(0)
+          # Allow Pages deployment to finish before notifying search engines.
+          time.sleep(90)
+          for attempt in range(12):
+              try:
+                  with urllib.request.urlopen(key_url, timeout=15) as response:
+                      if response.read(256).decode().strip() == key:
+                          break
+              except (OSError, UnicodeError):
+                  pass
+              time.sleep(20)
+          else:
+              raise SystemExit('Public IndexNow verification file is not ready.')
+          payload = json.dumps({'host': host, 'key': key, 'keyLocation': key_url,
+                                'urlList': sorted(selected)}).encode()
+          request = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload,
+              headers={'Content-Type': 'application/json; charset=utf-8'}, method='POST')
+          with urllib.request.urlopen(request, timeout=30) as response:
+              if response.status not in (200, 202):
+                  raise SystemExit(f'Unexpected IndexNow response: {response.status}')
+              print(f'IndexNow HTTP {response.status}: {len(selected)} URLs submitted.')
+          PY
