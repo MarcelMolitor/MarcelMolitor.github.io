@@ -977,6 +977,19 @@ try {
   });
 } catch (error) { errors.push('Dataset schema setup: ' + error.message); }
 
+
+test('Authority directory: all source check labels present', () => {
+  assert.equal([...directory.matchAll(/class="source-check source-check-(?:unconfirmed|confirmed)"/g)].length,18);
+  assert.equal([...directory.matchAll(/class="source-check source-check-confirmed"/g)].length,12);
+  assert.equal([...directory.matchAll(/class="source-check source-check-unconfirmed"/g)].length,6);
+});
+test('Authority directory: confirmed canonical URLs and alternative link', () => {
+  for (const url of ['https://bundespolizei.de/','https://www.polizei-nds.de/startseite/','https://www.polizei.sachsen.de/de/']) {
+    assert.ok(directory.includes('href="' + url + '"'));
+  }
+  assert.match(directory,/class="source-fallback" href="https:\/\/www\.schleswig-holstein\.de\//);
+});
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
