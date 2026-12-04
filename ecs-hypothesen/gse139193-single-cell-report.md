@@ -91,3 +91,17 @@ Pinned upstream commit `d54e6fc33141b57896f000b7f7202cf540753f63`, [functions](h
 | PM057 | 1287 | 1287 | 1141 | 0 | 0 | 0 |
 
 Equal counts and zero top-level annotations outside the reconstructed QC set imply exact set concordance for the candidate positional joins in these two libraries. Mitochondrial cutoffs were 19.373171% and 20.843904%, respectively. This is strong technical consistency evidence, not independent proof of matrix column ordering, cell identity or donor-level biological validity. Next compare raw H5 column order with the original Seurat Read10X_h5 implementation, and independently reproduce the join using the author reader before reporting cluster-specific target counts. No new target expression results calculated in this step.
+
+### Provisional annotated microglia expression pilot (2026-12-04)
+[Successful workflow 47441343548](https://github.com/MarcelMolitor/marcelmolitor.github.io/actions/runs/47441343548); [aggregate results](gse204702-microglia-pilot-results.json). The exact QC concordance gate passed for both libraries. Positional mapping remains provisional; independent reader/order verification pending.
+
+| Library | Additional RNA UMI minimum | Eligible annotated barcodes | GPR55+ | CNR1+ | CNR2+ | GPR55/CNR2 both+ |
+|---|---:|---:|---:|---:|---:|---:|
+| PM051 | 0 | 2459 | 0 | 4 | 4 | 0 |
+| PM051 | 1000 | 2364 | 0 | 4 | 4 | 0 |
+| PM051 | 2000 | 1894 | 0 | 3 | 4 | 0 |
+| PM057 | 0 | 1141 | 3 | 0 | 4 | 0 |
+| PM057 | 1000 | 1114 | 3 | 0 | 4 | 0 |
+| PM057 | 2000 | 1004 | 3 | 0 | 4 | 0 |
+
+At the common >=1000 RNA UMI threshold, three of nine GPR55-positive barcodes from the earlier all-barcode pilot fall within the provisional microglia assignments. All three are in PM057, each with a single target UMI, and remain at >=2000. No double detection. These sparse transcript observations cannot establish receptor protein, disease differences, absence in PM051, or independent biological validation. The thresholds are depth sensitivity filters, not independent samples. No cluster-specific or donor-level conclusions. Next verify positional mapping independently and assess ambient RNA and cell-state labels before expansion.
