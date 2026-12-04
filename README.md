@@ -4,7 +4,7 @@
 
 Independent software, scientific knowledge resources and practical digital tools developed by Marcel Molitor in Germany.
 
-**[Explore the portfolio (English)](https://marcelmolitor.github.io/)** · **[Deutsch](https://marcelmolitor.github.io/de.html)** · [Downloads](https://marcelmolitor.github.io/downloads/)
+**[Explore the portfolio (English)](https://marcelmolitor.github.io/)** · **[Deutsch](https://marcelmolitor.github.io/de.html)** · [English downloads](https://marcelmolitor.github.io/downloads/en.html) · [Deutsche Downloads](https://marcelmolitor.github.io/downloads/)
 
 ## Featured product — MOLITOR EPUB Reader
 
@@ -13,6 +13,14 @@ Independent software, scientific knowledge resources and practical digital tools
 Read DRM-free EPUB books directly in your browser, with bookmarks, notes, adjustable typography and reading statistics.
 
 **[Start reading](https://marcelmolitor.github.io/epub-leser/?lang=en)** · [English product page](https://marcelmolitor.github.io/epub-leser/english.html) · [Documentation](epub-leser/README.md)
+
+## Practical guides
+
+| Task | English | Deutsch |
+| --- | --- | --- |
+| Open an EPUB file | [EPUB guide](https://marcelmolitor.github.io/epub-leser/how-to-open-epub.html) | [EPUB-Anleitung](https://marcelmolitor.github.io/epub-leser/epub-datei-oeffnen.html) |
+| Compress images to a file-size limit | [FotoLimit guide](https://marcelmolitor.github.io/fotolimit/compress-image-online.html) | [Bilder verkleinern](https://marcelmolitor.github.io/fotolimit/bild-verkleinern.html) |
+| Compare files and backup copies | [DigitalCare guide](https://marcelmolitor.github.io/digitalcare/compare-files.html) | [Dateien vergleichen](https://marcelmolitor.github.io/digitalcare/dateien-vergleichen.html) |
 
 ## Featured software
 
@@ -28,6 +36,9 @@ Read DRM-free EPUB books directly in your browser, with bookmarks, notes, adjust
 
 Independent educational resources, not medical advice. Evidence from human studies, animal research and laboratory experiments should be interpreted separately.
 
+- [Open ECS research register](https://marcelmolitor.github.io/research-notes/)
+- [Research standards and limitations](https://marcelmolitor.github.io/research-notes/research-standards.html)
+- [ECS bioinformatics](https://marcelmolitor.github.io/ecs-bioinformatik/en.html)
 - [Endocannabinoid Food Atlas](https://marcelmolitor.github.io/ecs-food-atlas/)
 - [Endocannabinoid Knowledge Atlas](https://marcelmolitor.github.io/ecs-wissensatlas/)
 - [Endocannabinoid Hypothesis Atlas](https://marcelmolitor.github.io/ecs-hypothesen/)
@@ -42,9 +53,9 @@ Independent educational resources, not medical advice. Evidence from human studi
 
 ## More practical tools
 
-- [Photo Size Limiter](https://marcelmolitor.github.io/fotolimit/)
-- [QR Link Transfer](https://marcelmolitor.github.io/qr-bruecke/)
-- [Phone Wallpaper Fitter](https://marcelmolitor.github.io/displayfit/)
+- [Photo Size Limiter](https://marcelmolitor.github.io/fotolimit/) · [Browser image compressor](https://marcelmolitor.github.io/fotolimit/browser.html?lang=en)
+- [QR Link Transfer](https://marcelmolitor.github.io/qr-bruecke/) · [Browser QR generator](https://marcelmolitor.github.io/qr-bruecke/browser.html?lang=en)
+- [Phone Wallpaper Fitter](https://marcelmolitor.github.io/displayfit/) · [Browser wallpaper editor](https://marcelmolitor.github.io/displayfit/browser.html?lang=en)
 
 ## Repository structure
 
@@ -59,7 +70,7 @@ Independent educational resources, not medical advice. Evidence from human studi
 
 ## Downloads and feedback
 
-- [Available downloads](https://marcelmolitor.github.io/downloads/)
+- [Available downloads (English)](https://marcelmolitor.github.io/downloads/en.html)
 - [Releases](https://github.com/MarcelMolitor/MarcelMolitor.github.io/releases)
 - [Report an issue or suggest an improvement](https://github.com/MarcelMolitor/MarcelMolitor.github.io/issues)
 - [Security policy](https://github.com/MarcelMolitor/MarcelMolitor.github.io/security/policy)
@@ -70,7 +81,7 @@ Please include the affected project, browser or operating system, and steps to r
 
 MOLITOR is the project identity of independent developer and author Marcel Molitor. This repository hosts the public portfolio and web applications. Individual projects may have different maturity levels, dependencies and licensing terms.
 
-[German portfolio](https://marcelmolitor.github.io/de.html) · [Legal notice](https://marcelmolitor.github.io/impressum.html) · [Privacy](https://marcelmolitor.github.io/datenschutz.html)
+[English developer profile](https://marcelmolitor.github.io/ueber-mich/en.html) · [ORCID](https://orcid.org/0009-0001-4573-3131) · [German portfolio](https://marcelmolitor.github.io/de.html) · [Legal notice](https://marcelmolitor.github.io/impressum.html) · [Privacy](https://marcelmolitor.github.io/datenschutz.html)
 
 ---
 
