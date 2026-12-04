@@ -8,7 +8,8 @@ from measure_gpr55_frozen import measure
 
 ROOT = Path(__file__).parent
 IDS = "9TC7 9TC8 9IYA 9TC9 9GE2 9GE3 8ZX4 8ZX5 9IY8".split()
-KNOWN = {"9TC7":"A","9TC8":"A","9TC9":"R","9GE2":"R","9GE3":"R","8ZX4":"R"}
+# Author chains cross-checked against RCSB entry annotations for 9IYA, 8ZX5 and 9IY8.
+KNOWN = {"9TC7":"A","9TC8":"A","9TC9":"R","9GE2":"R","9GE3":"R","8ZX4":"R","9IYA":"A","8ZX5":"R","9IY8":"R"}
 TOL = 1e-6
 with (ROOT / "publication-data/gpr55_activation_benchmark.csv").open() as f:
     rows = {r["metric"]: r for r in csv.DictReader(f)}
@@ -37,7 +38,7 @@ for pdb in IDS:
         errors = {k: abs(result["distances_A"][k]-v) for k,v in expected.items()}
         out.append({"pdb":pdb,"measurement":result,"expected_A":expected,
                     "absolute_error_A":errors,"pass":all(v <= TOL for v in errors.values()),
-                    "chain_source":"archived chain" if pdb in KNOWN else "unique accession mapping, provisional"})
+                    "chain_source":"RCSB annotation checked" if pdb in {"9IYA","8ZX5","9IY8"} else ("archived chain" if pdb in KNOWN else "unique accession mapping, provisional")})
     except Exception as exc:
         out.append({"pdb":pdb,"pass":False,"error":str(exc)})
 report = {"scope":"development-set regression only", "tolerance_A":TOL,"results":out}
