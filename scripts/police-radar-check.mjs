@@ -660,6 +660,30 @@ try {
   });
 } catch (error) { errors.push('Regional comparison table setup: ' + error.message); }
 
+
+try {
+  const { document } = fakePage();
+  const source = extract('const data=[["Baden-Württemberg"', 'function render(){const y=Number(year.value),selected=land.value;');
+  const { statPairCSV } = runInNewContext(source + ';({statPairCSV})', { document });
+  const csv = statPairCSV('Rheinland-Pfalz', 'Bayern');
+  test('Regional pair export: UTF-8 BOM and five records', () => {
+    assert.equal(csv.charCodeAt(0), 0xFEFF);
+    assert.equal(csv.trim().split('\r\n').length, 6);
+  });
+  test('Regional pair export: exact difference and ordering', () =>
+    assert.match(csv, /"2025";"Rheinland-Pfalz";"5427";"Bayern";"4371";"1056"/));
+  test('Regional pair export: reversed difference', () =>
+    assert.match(statPairCSV('Bayern', 'Rheinland-Pfalz'), /"2025";"Bayern";"4371";"Rheinland-Pfalz";"5427";"-1056"/));
+  test('Regional pair export: source provenance', () => {
+    assert.match(csv, /statistikportal\.de/);
+    assert.match(csv, /2026-12-04/);
+  });
+  test('Regional pair export: invalid comparison rejected', () => {
+    assert.equal(statPairCSV('Bayern', 'Bayern'), '');
+    assert.equal(statPairCSV('Bayern', ''), '');
+  });
+} catch (error) { errors.push('Regional pair export setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
