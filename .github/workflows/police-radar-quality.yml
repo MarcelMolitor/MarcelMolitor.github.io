@@ -1,0 +1,25 @@
+name: Police Radar quality
+on:
+  push:
+    paths:
+      - 'police-radar/**'
+      - 'scripts/police-radar-check.mjs'
+      - '.github/workflows/police-radar-quality.yml'
+  pull_request:
+    paths:
+      - 'police-radar/**'
+      - 'scripts/police-radar-check.mjs'
+      - '.github/workflows/police-radar-quality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/police-radar-check.mjs
