@@ -1,0 +1,2640 @@
+{
+  "run_id": 47441796898,
+  "workflow_commit": "c6c7923f355b3c221a8051e4e49d927531d8afcb",
+  "results": [
+    {
+      "library": "PM051",
+      "raw_columns": 3106,
+      "author_qc_pass": 2635,
+      "mitochondrial_cutoff": 19.37317103572746,
+      "microglia_matches": 2459,
+      "top_level_matches": 2635,
+      "microglia_outside_qc": 0,
+      "top_level_outside_qc": 0,
+      "microglia_outside_top_level": 0,
+      "scope": "candidate positional join based on author nonhash code; QC concordance is necessary but does not independently prove matrix order"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:0",
+      "threshold": 0,
+      "eligible": 843,
+      "total_gene_umis": 1813024,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.0011862396204033216,
+          "cpm": 0.5515646786804808
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:1",
+      "threshold": 0,
+      "eligible": 498,
+      "total_gene_umis": 2768641,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.002008032128514056,
+          "cpm": 0.3611880341293797
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:10",
+      "threshold": 0,
+      "eligible": 30,
+      "total_gene_umis": 209356,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:2",
+      "threshold": 0,
+      "eligible": 121,
+      "total_gene_umis": 434387,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:3",
+      "threshold": 0,
+      "eligible": 185,
+      "total_gene_umis": 1382018,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.005405405405405406,
+          "cpm": 0.723579577111152
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:4",
+      "threshold": 0,
+      "eligible": 315,
+      "total_gene_umis": 1367163,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 2,
+          "positive": 2,
+          "fraction": 0.006349206349206349,
+          "cpm": 1.4628833577269134
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:5",
+      "threshold": 0,
+      "eligible": 223,
+      "total_gene_umis": 587851,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.004484304932735426,
+          "cpm": 1.7011113360358323
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:6",
+      "threshold": 0,
+      "eligible": 163,
+      "total_gene_umis": 364291,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.006134969325153374,
+          "cpm": 2.745058208959321
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.006134969325153374,
+          "cpm": 2.745058208959321
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:7",
+      "threshold": 0,
+      "eligible": 16,
+      "total_gene_umis": 100112,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:8",
+      "threshold": 0,
+      "eligible": 35,
+      "total_gene_umis": 118389,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:9",
+      "threshold": 0,
+      "eligible": 30,
+      "total_gene_umis": 94255,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "top_level_IDs.csv:14",
+      "threshold": 0,
+      "eligible": 166,
+      "total_gene_umis": 732742,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 2,
+          "fraction": 0.012048192771084338,
+          "cpm": 4.094210513386703
+        },
+        "CNR1": {
+          "umis": 41,
+          "positive": 18,
+          "fraction": 0.10843373493975904,
+          "cpm": 55.954210349618286
+        },
+        "CNR2": {
+          "umis": 3,
+          "positive": 3,
+          "fraction": 0.018072289156626505,
+          "cpm": 4.094210513386703
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "top_level_IDs.csv:16",
+      "threshold": 0,
+      "eligible": 1,
+      "total_gene_umis": 607,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "top_level_IDs.csv:18",
+      "threshold": 0,
+      "eligible": 7,
+      "total_gene_umis": 24236,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "top_level_IDs.csv:9",
+      "threshold": 0,
+      "eligible": 2,
+      "total_gene_umis": 8562,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:0",
+      "threshold": 1000,
+      "eligible": 753,
+      "total_gene_umis": 1740501,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.0013280212483399733,
+          "cpm": 0.5745472137045597
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:1",
+      "threshold": 1000,
+      "eligible": 498,
+      "total_gene_umis": 2768641,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.002008032128514056,
+          "cpm": 0.3611880341293797
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:10",
+      "threshold": 1000,
+      "eligible": 30,
+      "total_gene_umis": 209356,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:2",
+      "threshold": 1000,
+      "eligible": 121,
+      "total_gene_umis": 434387,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:3",
+      "threshold": 1000,
+      "eligible": 185,
+      "total_gene_umis": 1382018,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.005405405405405406,
+          "cpm": 0.723579577111152
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:4",
+      "threshold": 1000,
+      "eligible": 315,
+      "total_gene_umis": 1367163,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 2,
+          "positive": 2,
+          "fraction": 0.006349206349206349,
+          "cpm": 1.4628833577269134
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:5",
+      "threshold": 1000,
+      "eligible": 223,
+      "total_gene_umis": 587851,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.004484304932735426,
+          "cpm": 1.7011113360358323
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:6",
+      "threshold": 1000,
+      "eligible": 159,
+      "total_gene_umis": 360698,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.006289308176100629,
+          "cpm": 2.7724023975735936
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.006289308176100629,
+          "cpm": 2.7724023975735936
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:7",
+      "threshold": 1000,
+      "eligible": 16,
+      "total_gene_umis": 100112,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:8",
+      "threshold": 1000,
+      "eligible": 34,
+      "total_gene_umis": 117714,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:9",
+      "threshold": 1000,
+      "eligible": 30,
+      "total_gene_umis": 94255,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "top_level_IDs.csv:14",
+      "threshold": 1000,
+      "eligible": 142,
+      "total_gene_umis": 712926,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 2,
+          "fraction": 0.014084507042253521,
+          "cpm": 4.208010368537548
+        },
+        "CNR1": {
+          "umis": 41,
+          "positive": 18,
+          "fraction": 0.1267605633802817,
+          "cpm": 57.509475036679824
+        },
+        "CNR2": {
+          "umis": 2,
+          "positive": 2,
+          "fraction": 0.014084507042253521,
+          "cpm": 2.8053402456916987
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "top_level_IDs.csv:16",
+      "threshold": 1000,
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": null,
+          "cpm": null
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": null,
+          "cpm": null
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": null,
+          "cpm": null
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "top_level_IDs.csv:18",
+      "threshold": 1000,
+      "eligible": 7,
+      "total_gene_umis": 24236,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "top_level_IDs.csv:9",
+      "threshold": 1000,
+      "eligible": 2,
+      "total_gene_umis": 8562,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:0",
+      "threshold": 2000,
+      "eligible": 441,
+      "total_gene_umis": 1275457,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.0022675736961451248,
+          "cpm": 0.7840327035721314
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:1",
+      "threshold": 2000,
+      "eligible": 498,
+      "total_gene_umis": 2768641,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.002008032128514056,
+          "cpm": 0.3611880341293797
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:10",
+      "threshold": 2000,
+      "eligible": 30,
+      "total_gene_umis": 209356,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:2",
+      "threshold": 2000,
+      "eligible": 108,
+      "total_gene_umis": 413668,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:3",
+      "threshold": 2000,
+      "eligible": 185,
+      "total_gene_umis": 1382018,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.005405405405405406,
+          "cpm": 0.723579577111152
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:4",
+      "threshold": 2000,
+      "eligible": 315,
+      "total_gene_umis": 1367163,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 2,
+          "positive": 2,
+          "fraction": 0.006349206349206349,
+          "cpm": 1.4628833577269134
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:5",
+      "threshold": 2000,
+      "eligible": 160,
+      "total_gene_umis": 481247,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.00625,
+          "cpm": 2.077935031283312
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:6",
+      "threshold": 2000,
+      "eligible": 84,
+      "total_gene_umis": 245400,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.011904761904761904,
+          "cpm": 4.074979625101874
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:7",
+      "threshold": 2000,
+      "eligible": 16,
+      "total_gene_umis": 100112,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:8",
+      "threshold": 2000,
+      "eligible": 29,
+      "total_gene_umis": 110684,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "microglia_IDs.csv:9",
+      "threshold": 2000,
+      "eligible": 28,
+      "total_gene_umis": 91470,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "top_level_IDs.csv:14",
+      "threshold": 2000,
+      "eligible": 132,
+      "total_gene_umis": 699401,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 2,
+          "fraction": 0.015151515151515152,
+          "cpm": 4.289384773541931
+        },
+        "CNR1": {
+          "umis": 40,
+          "positive": 17,
+          "fraction": 0.12878787878787878,
+          "cpm": 57.191796980559076
+        },
+        "CNR2": {
+          "umis": 2,
+          "positive": 2,
+          "fraction": 0.015151515151515152,
+          "cpm": 2.859589849027954
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "top_level_IDs.csv:16",
+      "threshold": 2000,
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": null,
+          "cpm": null
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": null,
+          "cpm": null
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": null,
+          "cpm": null
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "top_level_IDs.csv:18",
+      "threshold": 2000,
+      "eligible": 4,
+      "total_gene_umis": 20821,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM051",
+      "cluster": "top_level_IDs.csv:9",
+      "threshold": 2000,
+      "eligible": 2,
+      "total_gene_umis": 8562,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "raw_columns": 1634,
+      "author_qc_pass": 1287,
+      "mitochondrial_cutoff": 20.84390407097155,
+      "microglia_matches": 1141,
+      "top_level_matches": 1287,
+      "microglia_outside_qc": 0,
+      "top_level_outside_qc": 0,
+      "microglia_outside_top_level": 0,
+      "scope": "candidate positional join based on author nonhash code; QC concordance is necessary but does not independently prove matrix order"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:0",
+      "threshold": 0,
+      "eligible": 267,
+      "total_gene_umis": 709113,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.003745318352059925,
+          "cpm": 1.4102124767138664
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:1",
+      "threshold": 0,
+      "eligible": 177,
+      "total_gene_umis": 1368212,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.005649717514124294,
+          "cpm": 0.7308808868801033
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:10",
+      "threshold": 0,
+      "eligible": 8,
+      "total_gene_umis": 66909,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:11",
+      "threshold": 0,
+      "eligible": 1,
+      "total_gene_umis": 7940,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:2",
+      "threshold": 0,
+      "eligible": 100,
+      "total_gene_umis": 476280,
+      "targets": {
+        "GPR55": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.01,
+          "cpm": 2.099605274208449
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.01,
+          "cpm": 2.099605274208449
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:3",
+      "threshold": 0,
+      "eligible": 75,
+      "total_gene_umis": 802002,
+      "targets": {
+        "GPR55": {
+          "umis": 2,
+          "positive": 2,
+          "fraction": 0.02666666666666667,
+          "cpm": 2.493759367183623
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:4",
+      "threshold": 0,
+      "eligible": 138,
+      "total_gene_umis": 814760,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:5",
+      "threshold": 0,
+      "eligible": 99,
+      "total_gene_umis": 377411,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:6",
+      "threshold": 0,
+      "eligible": 174,
+      "total_gene_umis": 618294,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.005747126436781609,
+          "cpm": 1.6173535567222066
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:7",
+      "threshold": 0,
+      "eligible": 37,
+      "total_gene_umis": 325237,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:8",
+      "threshold": 0,
+      "eligible": 40,
+      "total_gene_umis": 163460,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:9",
+      "threshold": 0,
+      "eligible": 25,
+      "total_gene_umis": 94283,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "top_level_IDs.csv:17",
+      "threshold": 0,
+      "eligible": 4,
+      "total_gene_umis": 22864,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "top_level_IDs.csv:18",
+      "threshold": 0,
+      "eligible": 9,
+      "total_gene_umis": 28836,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "top_level_IDs.csv:9",
+      "threshold": 0,
+      "eligible": 133,
+      "total_gene_umis": 536784,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 3,
+          "fraction": 0.022556390977443608,
+          "cpm": 5.58884020388089
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:0",
+      "threshold": 1000,
+      "eligible": 246,
+      "total_gene_umis": 691151,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.0040650406504065045,
+          "cpm": 1.4468618290359125
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:1",
+      "threshold": 1000,
+      "eligible": 177,
+      "total_gene_umis": 1368212,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.005649717514124294,
+          "cpm": 0.7308808868801033
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:10",
+      "threshold": 1000,
+      "eligible": 8,
+      "total_gene_umis": 66909,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:11",
+      "threshold": 1000,
+      "eligible": 1,
+      "total_gene_umis": 7940,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:2",
+      "threshold": 1000,
+      "eligible": 99,
+      "total_gene_umis": 475543,
+      "targets": {
+        "GPR55": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.010101010101010102,
+          "cpm": 2.102859257732739
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.010101010101010102,
+          "cpm": 2.102859257732739
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:3",
+      "threshold": 1000,
+      "eligible": 75,
+      "total_gene_umis": 802002,
+      "targets": {
+        "GPR55": {
+          "umis": 2,
+          "positive": 2,
+          "fraction": 0.02666666666666667,
+          "cpm": 2.493759367183623
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:4",
+      "threshold": 1000,
+      "eligible": 138,
+      "total_gene_umis": 814760,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:5",
+      "threshold": 1000,
+      "eligible": 99,
+      "total_gene_umis": 377411,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:6",
+      "threshold": 1000,
+      "eligible": 174,
+      "total_gene_umis": 618294,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.005747126436781609,
+          "cpm": 1.6173535567222066
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:7",
+      "threshold": 1000,
+      "eligible": 37,
+      "total_gene_umis": 325237,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:8",
+      "threshold": 1000,
+      "eligible": 36,
+      "total_gene_umis": 159869,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:9",
+      "threshold": 1000,
+      "eligible": 24,
+      "total_gene_umis": 93726,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "top_level_IDs.csv:17",
+      "threshold": 1000,
+      "eligible": 4,
+      "total_gene_umis": 22864,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "top_level_IDs.csv:18",
+      "threshold": 1000,
+      "eligible": 8,
+      "total_gene_umis": 27924,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "top_level_IDs.csv:9",
+      "threshold": 1000,
+      "eligible": 132,
+      "total_gene_umis": 536054,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 3,
+          "fraction": 0.022727272727272728,
+          "cpm": 5.596451103806706
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:0",
+      "threshold": 2000,
+      "eligible": 166,
+      "total_gene_umis": 574596,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.006024096385542169,
+          "cpm": 1.7403532220899554
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:1",
+      "threshold": 2000,
+      "eligible": 177,
+      "total_gene_umis": 1368212,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.005649717514124294,
+          "cpm": 0.7308808868801033
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:10",
+      "threshold": 2000,
+      "eligible": 8,
+      "total_gene_umis": 66909,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:11",
+      "threshold": 2000,
+      "eligible": 1,
+      "total_gene_umis": 7940,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:2",
+      "threshold": 2000,
+      "eligible": 93,
+      "total_gene_umis": 465838,
+      "targets": {
+        "GPR55": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.010752688172043012,
+          "cpm": 2.146669013691455
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.010752688172043012,
+          "cpm": 2.146669013691455
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:3",
+      "threshold": 2000,
+      "eligible": 75,
+      "total_gene_umis": 802002,
+      "targets": {
+        "GPR55": {
+          "umis": 2,
+          "positive": 2,
+          "fraction": 0.02666666666666667,
+          "cpm": 2.493759367183623
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:4",
+      "threshold": 2000,
+      "eligible": 138,
+      "total_gene_umis": 814760,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:5",
+      "threshold": 2000,
+      "eligible": 98,
+      "total_gene_umis": 375544,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:6",
+      "threshold": 2000,
+      "eligible": 157,
+      "total_gene_umis": 592081,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 1,
+          "positive": 1,
+          "fraction": 0.006369426751592357,
+          "cpm": 1.6889580986385309
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:7",
+      "threshold": 2000,
+      "eligible": 37,
+      "total_gene_umis": 325237,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:8",
+      "threshold": 2000,
+      "eligible": 30,
+      "total_gene_umis": 150460,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "microglia_IDs.csv:9",
+      "threshold": 2000,
+      "eligible": 24,
+      "total_gene_umis": 93726,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "top_level_IDs.csv:17",
+      "threshold": 2000,
+      "eligible": 4,
+      "total_gene_umis": 22864,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "top_level_IDs.csv:18",
+      "threshold": 2000,
+      "eligible": 6,
+      "total_gene_umis": 25028,
+      "targets": {
+        "GPR55": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    },
+    {
+      "library": "PM057",
+      "cluster": "top_level_IDs.csv:9",
+      "threshold": 2000,
+      "eligible": 110,
+      "total_gene_umis": 502617,
+      "targets": {
+        "GPR55": {
+          "umis": 3,
+          "positive": 3,
+          "fraction": 0.02727272727272727,
+          "cpm": 5.968759512710474
+        },
+        "CNR1": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        },
+        "CNR2": {
+          "umis": 0,
+          "positive": 0,
+          "fraction": 0,
+          "cpm": 0
+        }
+      },
+      "both_GPR55_CNR2": 0,
+      "scope": "post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"
+    }
+  ]
+}
