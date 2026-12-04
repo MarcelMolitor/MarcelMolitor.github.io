@@ -33,6 +33,18 @@ jobs:
           name: ecs-quality-report
           path: ecs-quality-report.json
           if-no-files-found: warn
+  model-prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install model test dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
+      - name: Test MOL-ECS-004 synthetic model comparison
+        run: python research-notes/test_mol_ecs_004.py
   metadata:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
