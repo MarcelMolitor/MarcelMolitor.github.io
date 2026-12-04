@@ -1,0 +1,51 @@
+name: BIO-004 UniProt reproduction
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/bio004-uniprot-reproduction.yml'
+      - 'research-notes/receptor_comparison_bio004.py'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch canonical sequences and align
+        working-directory: research-notes
+        run: python receptor_comparison_bio004.py
+      - name: Verify result coverage
+        working-directory: research-notes
+        run: |
+          python - <<'PY'
+          import json, itertools, hashlib
+          with open('receptor-comparison-bio004.json') as f:
+              d=json.load(f)
+          records=d['records']
+          assert set(records)=={'CB1','CB2','GPR55','GPR18','GPR119'}
+          expected=set(itertools.combinations(records,2))
+          assert len(d['comparisons'])==10
+          assert {(r['a'],r['b']) for r in d['comparisons']}==expected
+          for r in records.values():
+              assert len(r['sequence'])==r['length']
+              assert hashlib.sha256(r['sequence'].encode()).hexdigest()==r['sequence_sha256']
+          for r in d['comparisons']:
+              a,b=r['alignment_a'],r['alignment_b']
+              assert a.replace('-','')==records[r['a']]['sequence']
+              assert b.replace('-','')==records[r['b']]['sequence']
+              assert len(a)==len(b)==r['alignment_columns']
+              assert not any(x==y=='-' for x,y in zip(a,b))
+              assert sum(x==y for x,y in zip(a,b))==r['matches']
+              assert round(100*r['matches']/len(a),3)==r['identity_all_columns_percent']
+              assert sum(-2 if '-' in (x,y) else 2 if x==y else -1 for x,y in zip(a,b))==r['score']
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bio004-uniprot-results
+          path: research-notes/receptor-comparison-bio004.json
+          if-no-files-found: error
