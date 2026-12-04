@@ -13,6 +13,21 @@ KNOWN = {"9TC7":"A","9TC8":"A","9TC9":"R","9GE2":"R","9GE3":"R","8ZX4":"R","9IYA
 TOL = 1e-6
 with (ROOT / "publication-data/gpr55_activation_benchmark.csv").open() as f:
     rows = {r["metric"]: r for r in csv.DictReader(f)}
+# Verify the canonical reference independently of the archived residue labels.
+with urlopen("https://rest.uniprot.org/uniprotkb/Q9Y2T6.fasta", timeout=60) as response:
+    fasta = response.read().decode("utf-8")
+header, *sequence_lines = fasta.splitlines()
+if not header.startswith(">") or "|Q9Y2T6|" not in header:
+    raise ValueError("Unexpected UniProt accession")
+sequence = "".join(sequence_lines)
+expected_residues = {119:"R",239:"F",274:"M",288:"Y"}
+observed_residues = {p:sequence[p-1] for p in expected_residues}
+if observed_residues != expected_residues:
+    raise ValueError(f"Canonical residue mismatch: {observed_residues}")
+import hashlib
+reference = {"accession":"Q9Y2T6","header":header,"length":len(sequence),
+             "sequence_sha256":hashlib.sha256(sequence.encode()).hexdigest(),
+             "positions":observed_residues}
 out = []
 for pdb in IDS:
     try:
@@ -41,7 +56,7 @@ for pdb in IDS:
                     "chain_source":"RCSB annotation checked" if pdb in {"9IYA","8ZX5","9IY8"} else ("archived chain" if pdb in KNOWN else "unique accession mapping, provisional")})
     except Exception as exc:
         out.append({"pdb":pdb,"pass":False,"error":str(exc)})
-report = {"scope":"development-set regression only", "tolerance_A":TOL,"results":out}
+report = {"canonical_reference":reference,"scope":"development-set regression only", "tolerance_A":TOL,"results":out}
 Path("gpr55-regression.json").write_text(json.dumps(report,indent=2)+"\n")
 print(json.dumps(report,indent=2))
 raise SystemExit(0 if all(r["pass"] for r in out) else 1)
