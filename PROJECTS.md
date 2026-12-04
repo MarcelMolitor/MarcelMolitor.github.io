@@ -29,3 +29,10 @@ This repository publishes the public portfolio and its bundled applications thro
 - Do not remove domain verification files, legal pages, or distribution metadata during cleanup.
 - Before moving or deleting files, inspect references, CI, releases and deployed URLs. Prefer documentation and non-destructive changes first.
 - See [AGENTS.md](AGENTS.md) for development rules and [README.md](README.md) for public project links.
+
+## SEO and publishing checks
+
+- [Sitemap audit](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/workflows/sitemap-seo-audit.yml): local link and metadata checks, reciprocal language annotations, and public URL diagnostics.
+- [IndexNow notifications](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/workflows/indexnow.yml): notify participating search engines about changed public sitemap URLs and selected directly used assets after a publication check.
+
+A successful notification does not prove indexing or ranking. Follow the SEO section of [AGENTS.md](AGENTS.md) when adding or updating public pages.
