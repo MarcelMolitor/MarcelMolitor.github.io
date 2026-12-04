@@ -1,0 +1,421 @@
+{
+  "protocol_commit": "b887de6c77184a5f4f705cc6d58efdd513387502",
+  "selection_commit": "1c0201918f2ba16321f7e04841cdeca4c1c3498d",
+  "run_id": 47442801948,
+  "metadata_sha256": "51b9089bafbb17a5c176282250b8d5cd90fcdc103d16086b14d3fdfe4d90ee7f",
+  "selection": [
+    {
+      "accession": "GSM6186021",
+      "library": "DeJager_MO_LOAD11_G",
+      "filename": "GSM6186021_DeJager_MO_LOAD11_G_filtered_feature_bc_matrix.h5",
+      "donor_group": 1
+    },
+    {
+      "accession": "GSM6186022",
+      "library": "MA001",
+      "filename": "GSM6186022_MA001_filtered_feature_bc_matrix.h5",
+      "donor_group": 2
+    },
+    {
+      "accession": "GSM6186026",
+      "library": "PM004",
+      "filename": "GSM6186026_PM004_filtered_feature_bc_matrix.h5",
+      "donor_group": 3
+    },
+    {
+      "accession": "GSM6186028",
+      "library": "PM006",
+      "filename": "GSM6186028_PM006_filtered_feature_bc_matrix.h5",
+      "donor_group": 4
+    },
+    {
+      "accession": "GSM6186030",
+      "library": "PM013",
+      "filename": "GSM6186030_PM013_filtered_feature_bc_matrix.h5",
+      "donor_group": 5
+    },
+    {
+      "accession": "GSM6186032",
+      "library": "PM016",
+      "filename": "GSM6186032_PM016_filtered_feature_bc_matrix.h5",
+      "donor_group": 6
+    },
+    {
+      "accession": "GSM6186035",
+      "library": "PM020",
+      "filename": "GSM6186035_PM020_filtered_feature_bc_matrix.h5",
+      "donor_group": 7
+    },
+    {
+      "accession": "GSM6186038",
+      "library": "PM023",
+      "filename": "GSM6186038_PM023_filtered_feature_bc_matrix.h5",
+      "donor_group": 8
+    },
+    {
+      "accession": "GSM6186041",
+      "library": "PM026",
+      "filename": "GSM6186041_PM026_filtered_feature_bc_matrix.h5",
+      "donor_group": 9
+    },
+    {
+      "accession": "GSM6186043",
+      "library": "PM029",
+      "filename": "GSM6186043_PM029_filtered_feature_bc_matrix.h5",
+      "donor_group": 10
+    }
+  ],
+  "exclusions": [
+    {
+      "accession": "GSM6186023",
+      "library": "MA002",
+      "filename": "GSM6186023_MA002_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186024",
+      "library": "MA003",
+      "filename": "GSM6186024_MA003_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186025",
+      "library": "MA004",
+      "filename": "GSM6186025_MA004_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186027",
+      "library": "PM005",
+      "filename": "GSM6186027_PM005_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186029",
+      "library": "PM007",
+      "filename": "GSM6186029_PM007_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186031",
+      "library": "PM014",
+      "filename": "GSM6186031_PM014_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186033",
+      "library": "PM017",
+      "filename": "GSM6186033_PM017_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186034",
+      "library": "PM018",
+      "filename": "GSM6186034_PM018_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186036",
+      "library": "PM021",
+      "filename": "GSM6186036_PM021_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186037",
+      "library": "PM022",
+      "filename": "GSM6186037_PM022_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186039",
+      "library": "PM024",
+      "filename": "GSM6186039_PM024_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186040",
+      "library": "PM025",
+      "filename": "GSM6186040_PM025_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186042",
+      "library": "PM027",
+      "filename": "GSM6186042_PM027_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186044",
+      "library": "PM030",
+      "filename": "GSM6186044_PM030_filtered_feature_bc_matrix.h5",
+      "reason": "beyond_prespecified_first_ten"
+    },
+    {
+      "accession": "GSM6186045",
+      "library": "PM031",
+      "filename": "GSM6186045_PM031_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186046",
+      "library": "PM036",
+      "filename": "GSM6186046_PM036_filtered_feature_bc_matrix.h5",
+      "reason": "beyond_prespecified_first_ten"
+    },
+    {
+      "accession": "GSM6186047",
+      "library": "PM037",
+      "filename": "GSM6186047_PM037_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186048",
+      "library": "PM038",
+      "filename": "GSM6186048_PM038_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186049",
+      "library": "PM039",
+      "filename": "GSM6186049_PM039_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186050",
+      "library": "PM040",
+      "filename": "GSM6186050_PM040_filtered_feature_bc_matrix.h5",
+      "reason": "beyond_prespecified_first_ten"
+    },
+    {
+      "accession": "GSM6186051",
+      "library": "PM041",
+      "filename": "GSM6186051_PM041_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186052",
+      "library": "PM042",
+      "filename": "GSM6186052_PM042_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186053",
+      "library": "PM043",
+      "filename": "GSM6186053_PM043_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186054",
+      "library": "PM045",
+      "filename": "GSM6186054_PM045_filtered_feature_bc_matrix.h5",
+      "reason": "beyond_prespecified_first_ten"
+    },
+    {
+      "accession": "GSM6186055",
+      "library": "PM046",
+      "filename": "GSM6186055_PM046_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186056",
+      "library": "PM047",
+      "filename": "GSM6186056_PM047_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186057",
+      "library": "PM048",
+      "filename": "GSM6186057_PM048_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186058",
+      "library": "PM051",
+      "filename": "GSM6186058_PM051_filtered_feature_bc_matrix.h5",
+      "reason": "pilot_donor"
+    },
+    {
+      "accession": "GSM6186059",
+      "library": "PM052",
+      "filename": "GSM6186059_PM052_filtered_feature_bc_matrix.h5",
+      "reason": "pilot_donor"
+    },
+    {
+      "accession": "GSM6186060",
+      "library": "PM053",
+      "filename": "GSM6186060_PM053_filtered_feature_bc_matrix.h5",
+      "reason": "beyond_prespecified_first_ten"
+    },
+    {
+      "accession": "GSM6186061",
+      "library": "PM054",
+      "filename": "GSM6186061_PM054_filtered_feature_bc_matrix.h5",
+      "reason": "duplicate_donor"
+    },
+    {
+      "accession": "GSM6186062",
+      "library": "PM055",
+      "filename": "GSM6186062_PM055_filtered_feature_bc_matrix.h5",
+      "reason": "pilot_donor"
+    },
+    {
+      "accession": "GSM6186063",
+      "library": "PM056",
+      "filename": "GSM6186063_PM056_filtered_feature_bc_matrix.h5",
+      "reason": "pilot_donor"
+    },
+    {
+      "accession": "GSM6186064",
+      "library": "PM057",
+      "filename": "GSM6186064_PM057_filtered_feature_bc_matrix.h5",
+      "reason": "pilot_donor"
+    },
+    {
+      "accession": "GSM6186065",
+      "library": "PM058",
+      "filename": "GSM6186065_PM058_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186066",
+      "library": "PM059",
+      "filename": "GSM6186066_PM059_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186067",
+      "library": "PM060",
+      "filename": "GSM6186067_PM060_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186068",
+      "library": "PM061",
+      "filename": "GSM6186068_PM061_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186069",
+      "library": "PM062",
+      "filename": "GSM6186069_PM062_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186070",
+      "library": "PM063",
+      "filename": "GSM6186070_PM063_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186071",
+      "library": "PM064",
+      "filename": "GSM6186071_PM064_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186072",
+      "library": "PM065",
+      "filename": "GSM6186072_PM065_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186073",
+      "library": "PM066",
+      "filename": "GSM6186073_PM066_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186074",
+      "library": "PM067",
+      "filename": "GSM6186074_PM067_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186075",
+      "library": "PM068",
+      "filename": "GSM6186075_PM068_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186076",
+      "library": "PM069",
+      "filename": "GSM6186076_PM069_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186077",
+      "library": "PM073",
+      "filename": "GSM6186077_PM073_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186078",
+      "library": "PM075",
+      "filename": "GSM6186078_PM075_filtered_feature_bc_matrix.h5",
+      "reason": "beyond_prespecified_first_ten"
+    },
+    {
+      "accession": "GSM6186079",
+      "library": "PM076",
+      "filename": "GSM6186079_PM076_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186080",
+      "library": "PM077",
+      "filename": "GSM6186080_PM077_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186081",
+      "library": "PM078",
+      "filename": "GSM6186081_PM078_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186082",
+      "library": "PM080",
+      "filename": "GSM6186082_PM080_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186083",
+      "library": "PM082",
+      "filename": "GSM6186083_PM082_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186084",
+      "library": "PM083",
+      "filename": "GSM6186084_PM083_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186085",
+      "library": "PM084",
+      "filename": "GSM6186085_PM084_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186086",
+      "library": "PM085",
+      "filename": "GSM6186086_PM085_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    },
+    {
+      "accession": "GSM6186087",
+      "library": "PM086",
+      "filename": "GSM6186087_PM086_filtered_feature_bc_matrix.h5",
+      "reason": "hash_library"
+    }
+  ],
+  "distinct_eligible_donors": 16,
+  "pilot_donor_count": 2,
+  "scope": "metadata only; donor identifiers omitted from public output",
+  "exclusion_counts": {
+    "duplicate_donor": 24,
+    "beyond_prespecified_first_ten": 6,
+    "pilot_donor": 5,
+    "hash_library": 22
+  }
+}
