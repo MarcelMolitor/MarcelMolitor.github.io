@@ -1,0 +1,222 @@
+{
+  "run_id": 47443096392,
+  "seurat_version": "6.0.1",
+  "hdf5r_version": "1.3.16",
+  "reader_verification": [
+    {
+      "accession": "GSM6186021",
+      "library": "DeJager_MO_LOAD11_G",
+      "filename": "GSM6186021_DeJager_MO_LOAD11_G_filtered_feature_bc_matrix.h5",
+      "donor_group": 1,
+      "sha256": "0a855b65deeb8d8e56626f0b25f29aee49e504df2a32b231b1e5067216c09676",
+      "download": "ok",
+      "raw_columns": 1359,
+      "reader_columns": 1359,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "083d91918f1d611a3c45e90cbe8e7057fd33c4db291f65953c44132021a56977",
+      "reader_gate": "pass"
+    },
+    {
+      "accession": "GSM6186022",
+      "library": "MA001",
+      "filename": "GSM6186022_MA001_filtered_feature_bc_matrix.h5",
+      "donor_group": 2,
+      "sha256": "0749b94ebbb4fbb95c02226eda56f0641aa9b029fda9551a6dbd2b7982913519",
+      "download": "ok",
+      "raw_columns": 2177,
+      "reader_columns": 2177,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "5c3e3292c179b65bd0da509f65fbee95ef81ef9ab698b99f6c0884d174355604",
+      "reader_gate": "pass"
+    },
+    {
+      "accession": "GSM6186026",
+      "library": "PM004",
+      "filename": "GSM6186026_PM004_filtered_feature_bc_matrix.h5",
+      "donor_group": 3,
+      "sha256": "e066e92243dc5df3755e54572c5eae711f6710a68cee99448587bb6208a20970",
+      "download": "ok",
+      "raw_columns": 2438,
+      "reader_columns": 2438,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "807a0e9839d225a8307e5034be319c26c341bd9e731903bcee8a0eb4146b9f0a",
+      "reader_gate": "pass"
+    },
+    {
+      "accession": "GSM6186028",
+      "library": "PM006",
+      "filename": "GSM6186028_PM006_filtered_feature_bc_matrix.h5",
+      "donor_group": 4,
+      "sha256": "08ff5fadc2ae9eecd363f1059ab48d0e7195c6780cf8924be6aacaf7ee752c6b",
+      "download": "ok",
+      "raw_columns": 3516,
+      "reader_columns": 3516,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "9b5ece8d960857889e2ef2ff03e193c45fe779b0bdb52ab366721d2a0918e458",
+      "reader_gate": "pass"
+    },
+    {
+      "accession": "GSM6186030",
+      "library": "PM013",
+      "filename": "GSM6186030_PM013_filtered_feature_bc_matrix.h5",
+      "donor_group": 5,
+      "sha256": "69b89f76bb8ceaf99bce21de788abb7f641b8dfafdc15d5de53197f32a956610",
+      "download": "ok",
+      "raw_columns": 1294,
+      "reader_columns": 1294,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "1f0b4fa50907ca4be4311938846b6719ac23cb7601cb826875c582c0b7bc727c",
+      "reader_gate": "pass"
+    },
+    {
+      "accession": "GSM6186032",
+      "library": "PM016",
+      "filename": "GSM6186032_PM016_filtered_feature_bc_matrix.h5",
+      "donor_group": 6,
+      "sha256": "3b60104c5ee155400f9b097df190257b6bdb4d991ef2e9113383516c42fabaa6",
+      "download": "ok",
+      "raw_columns": 1250,
+      "reader_columns": 1250,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "840528c396592da70c9350837c7451f1ec46be73af798a79007a03db0846c26e",
+      "reader_gate": "pass"
+    },
+    {
+      "accession": "GSM6186035",
+      "library": "PM020",
+      "filename": "GSM6186035_PM020_filtered_feature_bc_matrix.h5",
+      "donor_group": 7,
+      "sha256": "a30f3c125fea1e3e8fe76d5229cbce91b43a63625f5baca54d54297104cfd439",
+      "download": "ok",
+      "raw_columns": 2577,
+      "reader_columns": 2577,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "df732f13253b8face42e15ac126476b42e3e7a127e9c3d00a3add039d0cc65ec",
+      "reader_gate": "pass"
+    },
+    {
+      "accession": "GSM6186038",
+      "library": "PM023",
+      "filename": "GSM6186038_PM023_filtered_feature_bc_matrix.h5",
+      "donor_group": 8,
+      "sha256": "a9fef6d1c4f3e7c6bd2257bab2cb063f68999cda63efafb5fb2e70583ba8f634",
+      "download": "ok",
+      "raw_columns": 11003,
+      "reader_columns": 11003,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "91765e6c13a984bc18143a3c9d962dfbceca59aff42bba84d4d15dae12cc8a5d",
+      "reader_gate": "pass"
+    },
+    {
+      "accession": "GSM6186041",
+      "library": "PM026",
+      "filename": "GSM6186041_PM026_filtered_feature_bc_matrix.h5",
+      "donor_group": 9,
+      "sha256": "f685e525c61135afeed743b86b7659a9bb60fcf619cb7a45eb60d12da43680cf",
+      "download": "ok",
+      "raw_columns": 2485,
+      "reader_columns": 2485,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "9cbf758c31dd472042ee918f694f8f2e758a1e45eebd1baccd157edc12540655",
+      "reader_gate": "pass"
+    },
+    {
+      "accession": "GSM6186043",
+      "library": "PM029",
+      "filename": "GSM6186043_PM029_filtered_feature_bc_matrix.h5",
+      "donor_group": 10,
+      "sha256": "192ae2f2e47aaa822788186867ad3424baef2c6a94c93990b4ac8c9295990696",
+      "download": "ok",
+      "raw_columns": 1170,
+      "reader_columns": 1170,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "ab5875c56f946ab1d31b7de8622a281f4483e8c0a11195d5d36f9b046a8ee4e0",
+      "reader_gate": "pass"
+    },
+    {
+      "accession": "GSM6186058",
+      "library": "PM051",
+      "filename": "GSM6186058_PM051_filtered_feature_bc_matrix.h5",
+      "sha256": "a5b6eecc0d18faa6b0bbabce440d0df95891c9947c67fdf0dbc5a58d8c1ff021",
+      "download": "ok",
+      "raw_columns": 3106,
+      "reader_columns": 3106,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "036e3cd5e27324e42aafaba8cc4f8650a2ffb94617b386b1620779ae6739e1ca",
+      "reader_gate": "pass"
+    },
+    {
+      "accession": "GSM6186064",
+      "library": "PM057",
+      "filename": "GSM6186064_PM057_filtered_feature_bc_matrix.h5",
+      "sha256": "cb380121cc2806698b79cb2bcce77d3e8f302c94ea1d93dd0e2135a7a453a712",
+      "download": "ok",
+      "raw_columns": 1634,
+      "reader_columns": 1634,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "7af5843bfe43d19e01f832b6fb6b4dda60f34e8ed083e533d73a147188526471",
+      "reader_gate": "pass"
+    }
+  ],
+  "scope": "column order and modality only; author QC gate still required; no target expression inspected"
+}
