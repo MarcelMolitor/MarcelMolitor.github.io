@@ -5,6 +5,26 @@ on:
     paths:
       - '**.html'
       - 'sitemap.xml'
+      - 'cannabis-sorten/atlas.js'
+      - 'cannabis-sorten/katalog.json.gz'
+      - 'digitalcare/app.js'
+      - 'digitalcare/offline.js'
+      - 'ecs-lesereihe/english-epub.js'
+      - 'epub-leser/app.js'
+      - 'pks-atlas/app.js'
+      - 'pks-atlas/data.js'
+      - 'pks-atlas/diagramm.js'
+      - 'pks-atlas/geschlecht.js'
+      - 'pks-atlas/laenderjahre.js'
+      - 'pks-atlas/nationalities.js'
+      - 'pks-atlas/zeitreihe.js'
+      - 'police-radar/behoerden-quellencheck.json'
+      - 'police-radar/regional-statistik-manifest.json'
+      - 'police-radar/regional-statistik-schema.json'
+      - 'police-radar/regional-statistik.csv'
+      - 'police-radar/regional-statistik.json'
+      - 'research-notes/bio-008-structure-register.json'
+      - 'research-notes/gpr55-quality-register.json'
       - '.github/workflows/indexnow.yml'
   workflow_dispatch:
 permissions:
@@ -38,6 +58,21 @@ jobs:
           def source(url):
               path = unquote(urlsplit(url).path).lstrip('/')
               return path + 'index.html' if not path or path.endswith('/') else path
+          # Only directly used public application/data assets are mapped.
+          dependencies = {
+              'digitalcare/': {'digitalcare/app.js', 'digitalcare/offline.js'},
+              'pks-atlas/': {'pks-atlas/app.js', 'pks-atlas/data.js', 'pks-atlas/diagramm.js', 'pks-atlas/geschlecht.js', 'pks-atlas/laenderjahre.js', 'pks-atlas/nationalities.js', 'pks-atlas/zeitreihe.js'},
+              'cannabis-sorten/': {'cannabis-sorten/atlas.js', 'cannabis-sorten/katalog.json.gz'},
+              'cannabis-sorten/en.html': {'cannabis-sorten/katalog.json.gz'},
+              'epub-leser/': {'epub-leser/app.js', 'ecs-lesereihe/english-epub.js'},
+              'research-notes/bio-008.html': {'research-notes/bio-008-structure-register.json'},
+              'research-notes/gpr55-quality-dashboard.html': {'research-notes/gpr55-quality-register.json'},
+              'police-radar/': {'police-radar/behoerden-quellencheck.json', 'police-radar/regional-statistik.csv', 'police-radar/regional-statistik.json', 'police-radar/regional-statistik-manifest.json'},
+              'police-radar/daten.html': {'police-radar/regional-statistik.csv', 'police-radar/regional-statistik.json', 'police-radar/regional-statistik-schema.json', 'police-radar/regional-statistik-manifest.json'},
+          }
+          def affected_assets(changed, current):
+              return {f'https://{host}/{path}' for path, assets in dependencies.items()
+                      if assets & changed and f'https://{host}/{path}' in current}
           current = urls(open('sitemap.xml', 'rb').read())
           before = os.environ.get('BEFORE', '')
           def git(*args):
@@ -56,6 +91,7 @@ jobs:
                   except subprocess.CalledProcessError:
                       old = set()
               selected = (current ^ old) | {u for u in current & old if source(u) in changed}
+              selected |= affected_assets(changed, current)
           if not selected:
               print('No changed sitemap URLs.')
               raise SystemExit(0)
