@@ -81,3 +81,13 @@ The [original authors' repository](https://github.com/jtuddenham/single-cell-mic
 
 ### Author identifier generation code inspected (2026-12-04)
 Pinned upstream commit `d54e6fc33141b57896f000b7f7202cf540753f63`, [functions](https://github.com/jtuddenham/single-cell-microglia-v2/blob/d54e6fc33141b57896f000b7f7202cf540753f63/Preprocessing%20and%20Clustering/clustering_diffex_functions.R) and corresponding pipeline. `aggfilter_nonhash` (lines 20–29) assigns library plus one-based matrix-column index before mitochondrial and UMI filtering, preserving original barcodes separately. `aggfilter_hash` (lines 91–134) intersects RNA/HTO barcodes, filters and constructs a Seurat object before assigning numeric IDs; reproducing this route requires exact preprocessing and ordering. The pipeline selects the hashing branch using sequencing IDs in Table S1 sheet 3. Thus numeric IDs are not universally raw matrix positions. Before attempting joins, establish PM051/PM057 branch membership from the workbook, verify the original input matrix and Read10X_h5 ordering, reproduce applicable preprocessing, and check annotation membership and consistency. No mapping or new expression estimates have yet been established.
+
+### Nonhash positional join QC concordance (2026-12-04)
+[Branch audit run 47440943340](https://github.com/MarcelMolitor/marcelmolitor.github.io/actions/runs/47440943340) established that PM051 and PM057 are nonhash libraries with unique annotation indices within the original matrix bounds. [QC concordance run 47441123577](https://github.com/MarcelMolitor/marcelmolitor.github.io/actions/runs/47441123577) verified pinned inputs and reconstructed author filters.
+
+| Library | Author QC reconstructed | Top-level annotations | Microglia annotations | Top-level outside QC | Microglia outside QC | Microglia outside top-level |
+|---|---:|---:|---:|---:|---:|---:|
+| PM051 | 2635 | 2635 | 2459 | 0 | 0 | 0 |
+| PM057 | 1287 | 1287 | 1141 | 0 | 0 | 0 |
+
+Equal counts and zero top-level annotations outside the reconstructed QC set imply exact set concordance for the candidate positional joins in these two libraries. Mitochondrial cutoffs were 19.373171% and 20.843904%, respectively. This is strong technical consistency evidence, not independent proof of matrix column ordering, cell identity or donor-level biological validity. Next compare raw H5 column order with the original Seurat Read10X_h5 implementation, and independently reproduce the join using the author reader before reporting cluster-specific target counts. No new target expression results calculated in this step.
