@@ -1,0 +1,132 @@
+{
+  "run_id": 47445055200,
+  "reader_verification": [
+    {
+      "library": "PM030",
+      "accession": "GSM6186044",
+      "filename": "GSM6186044_PM030_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "new_donor_candidate",
+      "donor_group": 1,
+      "sha256": "526d02a19bfe9577620e37793b346005df6e72e08b69f10794228699ab772add",
+      "download": "ok",
+      "raw_columns": 2097,
+      "reader_columns": 2097,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "d7cba0f7f52762bc802a352b6c172b0b541e57df7ac02191d5a6fc6ab3c8ad5b",
+      "reader_gate": "pass"
+    },
+    {
+      "library": "PM036",
+      "accession": "GSM6186046",
+      "filename": "GSM6186046_PM036_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate",
+      "donor_group": 2,
+      "sha256": "87c505095aceed65d283c59e206b15af2fee71d1bb114dcb7030844ae4702f5b",
+      "download": "ok",
+      "raw_columns": 2814,
+      "reader_columns": 2814,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "ee90ce2ba039156d7adbc1adb4da48827b40f472e69e5e2174e625e0706cfc29",
+      "reader_gate": "pass"
+    },
+    {
+      "library": "PM040",
+      "accession": "GSM6186050",
+      "filename": "GSM6186050_PM040_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate",
+      "donor_group": 3,
+      "sha256": "430c50979daf40f9d4b8f2c41717f94aa357aa5b74b6461140bf75de7e3e1b9a",
+      "download": "ok",
+      "raw_columns": 1285,
+      "reader_columns": 1285,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "6da36327c36f931ef7a035318bde9f896672422122541bc39809c82af9d7b150",
+      "reader_gate": "pass"
+    },
+    {
+      "library": "PM045",
+      "accession": "GSM6186054",
+      "filename": "GSM6186054_PM045_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate",
+      "donor_group": 4,
+      "sha256": "110190bd7c95603da7f744ddf4726c44796feba11597cf5f9dcc8a2c09d49532",
+      "download": "ok",
+      "raw_columns": 6996,
+      "reader_columns": 6996,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "31f20a84ea7e0b7f322c63ac32780c2570463c18c652af50f6d53773058335ef",
+      "reader_gate": "pass"
+    },
+    {
+      "library": "PM053",
+      "accession": "GSM6186060",
+      "filename": "GSM6186060_PM053_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate",
+      "donor_group": 5,
+      "sha256": "f0dd0ce6c25c58994c754278eb408b9081885b4a48228871a2f6f8b8d2949e94",
+      "download": "ok",
+      "raw_columns": 1296,
+      "reader_columns": 1296,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "e8ef7ae766d9631e5028e22d11a4b74fa3823294a940bef61f1598bbfce69a52",
+      "reader_gate": "pass"
+    },
+    {
+      "library": "PM075",
+      "accession": "GSM6186078",
+      "filename": "GSM6186078_PM075_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "new_donor_candidate",
+      "donor_group": 6,
+      "sha256": "820c12b79710567100d58e32b6327cd25cf8dab59c1b344e37ad701751d4033e",
+      "download": "ok",
+      "raw_columns": 1629,
+      "reader_columns": 1629,
+      "feature_types": [
+        "Gene Expression"
+      ],
+      "reader_modality": "single_matrix",
+      "order_equal": true,
+      "unique_barcodes": true,
+      "barcode_order_sha256": "32c51051fa5d6e33c5744dee2bfa65b40224fd31896136aa1349d4b749e122a7",
+      "reader_gate": "pass"
+    }
+  ],
+  "scope": "column order and modality only; author QC gate still required; no target expression inspected"
+}
