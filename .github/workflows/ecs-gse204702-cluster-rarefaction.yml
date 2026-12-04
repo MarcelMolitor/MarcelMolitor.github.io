@@ -108,7 +108,8 @@ jobs:
                   out["missing_or_ambiguous_genes"]=sorted(set(panel)-set(vectors))
                   out["rarefaction"]=[]
                   labels=np.array([tables["microglia_IDs.csv"].get(k,"") for k in keys])
-                  assert set(labels[micro])<=set(str(i) for i in range(12))
+                  out["annotation_labels"]=sorted(set(labels[micro].tolist()))
+                  assert set(labels[micro])<=set(str(i) for i in range(12)), "unexpected annotation labels: "+repr(out["annotation_labels"])
                   for depth in (1000,2000):
                       eligible=micro&(totals>=depth)
                       for cluster in range(12):
@@ -118,13 +119,14 @@ jobs:
                           for target,vv in vectors.items():
                               k=vv[mask]
                               prob=hypergeom.sf(0,t,k,depth)
-                              assert np.all(np.isfinite(prob)) and np.all((prob>=0)&(prob<=1))
+                              assert np.all(np.isfinite(prob)) and np.all((prob>=-1e-12)&(prob<=1+1e-12)), f"probability bound: {depth}/{cluster}/{target}"
+                              prob=np.clip(prob,0,1)
                               expected=float(prob.sum())
                               observed=int((k>0).sum())
-                              assert expected<=observed+1e-8
+                              assert expected<=observed+1e-8, f"expectation bound: {depth}/{cluster}/{target}"
                               row["targets"][target]={"observed_positive":observed,"expected_retained_positive":expected,"expected_fraction":expected/len(t) if len(t) else None}
                           out["rarefaction"].append(row)
-                      assert sum(y["eligible"] for y in out["rarefaction"] if y["depth"]==depth)==int(eligible.sum())
+                      assert sum(y["eligible"] for y in out["rarefaction"] if y["depth"]==depth)==int(eligible.sum()), "cluster denominator mismatch"
                   out["status"]="pass"
               except Exception as e:
                   out.update({"status":"failed","error":str(e) or type(e).__name__})
@@ -146,6 +148,7 @@ jobs:
                           genes[g]={"eligible":denom,"donors":len(available),"observed_positive":sum(x["targets"][g]["observed_positive"] for x in available),"expected_positive":expected,"pooled_expected_fraction":expected/denom if denom else None,"mean_donor_expected_fraction":float(np.mean([x["targets"][g]["expected_fraction"] for x in available])) if available else None}
                       summary.append({"depth":depth,"chemistry":chemistry,"cluster_csv":cluster,"eligible":n,"donors_present":sum(x["eligible"]>0 for x in rows),"targets":genes})
           assert len(summary)==48
+          assert all(r["status"]=="pass" for r in results), "incomplete donor coverage; inspect donor_status logs"
           print(json.dumps({"summary":summary,"scope":"Exploratory author CSV cluster IDs 0-11; no inferred biological labels; no causal or statistical inference"}))
           Path("cluster-rarefaction-results.json").write_text(json.dumps({"summary":summary,"results":results},indent=2))
 
