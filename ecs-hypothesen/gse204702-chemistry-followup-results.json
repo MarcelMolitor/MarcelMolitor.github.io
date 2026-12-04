@@ -1,0 +1,6453 @@
+{
+  "run_id": 47445701092,
+  "summary": {
+    "selected": 6,
+    "passed_mapping_and_analysis": 6,
+    "eligible_primary": 4,
+    "median_difference_pp": null,
+    "positive_direction": 3,
+    "negative_direction": 0,
+    "ties": 1,
+    "scope": "post-outcome exploratory chemistry extension; descriptive donor endpoints only; no significance or causal claim"
+  },
+  "results": [
+    {
+      "library": "PM030",
+      "accession": "GSM6186044",
+      "filename": "GSM6186044_PM030_filtered_feature_bc_matrix.h5",
+      "chemistry": "v2",
+      "hash_library": false,
+      "status": "pass",
+      "donor_group": 1,
+      "raw_columns": 2097,
+      "author_qc_pass": 1441,
+      "top_level": 1441,
+      "microglia": 1417,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 12.295566683706092,
+      "primary_eligible": false,
+      "primary_difference_pp": null,
+      "rows": [
+        {
+          "threshold": 0,
+          "group": "microglia",
+          "eligible": 1417,
+          "total_gene_umis": 1935000,
+          "targets": {
+            "GPR55": {
+              "positive": 2,
+              "umis": 3,
+              "fraction": 0.0014114326040931546,
+              "cpm": 1.550387596899225
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0007057163020465773,
+              "cpm": 0.5167958656330749
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "other_annotated",
+          "eligible": 24,
+          "total_gene_umis": 42510,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:0",
+          "eligible": 261,
+          "total_gene_umis": 194019,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0038314176245210726,
+              "cpm": 5.154134388900056
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:1",
+          "eligible": 435,
+          "total_gene_umis": 770901,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:10",
+          "eligible": 15,
+          "total_gene_umis": 39965,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:2",
+          "eligible": 373,
+          "total_gene_umis": 358507,
+          "targets": {
+            "GPR55": {
+              "positive": 2,
+              "umis": 3,
+              "fraction": 0.005361930294906166,
+              "cpm": 8.368037444178217
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:3",
+          "eligible": 112,
+          "total_gene_umis": 288005,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:4",
+          "eligible": 139,
+          "total_gene_umis": 166640,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:5",
+          "eligible": 3,
+          "total_gene_umis": 2377,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:6",
+          "eligible": 2,
+          "total_gene_umis": 2823,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:7",
+          "eligible": 18,
+          "total_gene_umis": 46538,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:8",
+          "eligible": 31,
+          "total_gene_umis": 31966,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:9",
+          "eligible": 28,
+          "total_gene_umis": 33259,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia",
+          "eligible": 842,
+          "total_gene_umis": 1485512,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "other_annotated",
+          "eligible": 18,
+          "total_gene_umis": 37226,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:0",
+          "eligible": 10,
+          "total_gene_umis": 10542,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:1",
+          "eligible": 425,
+          "total_gene_umis": 761508,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:10",
+          "eligible": 14,
+          "total_gene_umis": 38997,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:2",
+          "eligible": 139,
+          "total_gene_umis": 168194,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:3",
+          "eligible": 112,
+          "total_gene_umis": 288005,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:4",
+          "eligible": 97,
+          "total_gene_umis": 130843,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:5",
+          "eligible": 0,
+          "total_gene_umis": 0,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": null,
+              "cpm": null
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": null,
+              "cpm": null
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": null,
+              "cpm": null
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:6",
+          "eligible": 1,
+          "total_gene_umis": 2013,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:7",
+          "eligible": 17,
+          "total_gene_umis": 45617,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:8",
+          "eligible": 15,
+          "total_gene_umis": 19513,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:9",
+          "eligible": 12,
+          "total_gene_umis": 20280,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia",
+          "eligible": 226,
+          "total_gene_umis": 613909,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "other_annotated",
+          "eligible": 5,
+          "total_gene_umis": 19097,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:0",
+          "eligible": 0,
+          "total_gene_umis": 0,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": null,
+              "cpm": null
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": null,
+              "cpm": null
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": null,
+              "cpm": null
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:1",
+          "eligible": 111,
+          "total_gene_umis": 274705,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:10",
+          "eligible": 11,
+          "total_gene_umis": 34660,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:2",
+          "eligible": 3,
+          "total_gene_umis": 8048,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:3",
+          "eligible": 78,
+          "total_gene_umis": 229501,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:4",
+          "eligible": 8,
+          "total_gene_umis": 18819,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:5",
+          "eligible": 0,
+          "total_gene_umis": 0,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": null,
+              "cpm": null
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": null,
+              "cpm": null
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": null,
+              "cpm": null
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:6",
+          "eligible": 1,
+          "total_gene_umis": 2013,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:7",
+          "eligible": 11,
+          "total_gene_umis": 36731,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:8",
+          "eligible": 0,
+          "total_gene_umis": 0,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": null,
+              "cpm": null
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": null,
+              "cpm": null
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": null,
+              "cpm": null
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:9",
+          "eligible": 3,
+          "total_gene_umis": 9432,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        }
+      ]
+    },
+    {
+      "library": "PM036",
+      "accession": "GSM6186046",
+      "filename": "GSM6186046_PM036_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "pass",
+      "donor_group": 2,
+      "raw_columns": 2814,
+      "author_qc_pass": 2205,
+      "top_level": 2205,
+      "microglia": 1728,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 30.291082298899806,
+      "primary_eligible": true,
+      "primary_difference_pp": 2.2331373073153347,
+      "rows": [
+        {
+          "threshold": 0,
+          "group": "microglia",
+          "eligible": 1728,
+          "total_gene_umis": 5738272,
+          "targets": {
+            "GPR55": {
+              "positive": 8,
+              "umis": 8,
+              "fraction": 0.004629629629629629,
+              "cpm": 1.3941479246713993
+            },
+            "CNR1": {
+              "positive": 4,
+              "umis": 4,
+              "fraction": 0.0023148148148148147,
+              "cpm": 0.6970739623356996
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0005787037037037037,
+              "cpm": 0.1742684905839249
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "other_annotated",
+          "eligible": 477,
+          "total_gene_umis": 1462512,
+          "targets": {
+            "GPR55": {
+              "positive": 9,
+              "umis": 9,
+              "fraction": 0.018867924528301886,
+              "cpm": 6.153795661163806
+            },
+            "CNR1": {
+              "positive": 47,
+              "umis": 93,
+              "fraction": 0.09853249475890985,
+              "cpm": 63.58922183202599
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:0",
+          "eligible": 467,
+          "total_gene_umis": 799810,
+          "targets": {
+            "GPR55": {
+              "positive": 3,
+              "umis": 3,
+              "fraction": 0.006423982869379015,
+              "cpm": 3.7508908365736864
+            },
+            "CNR1": {
+              "positive": 3,
+              "umis": 3,
+              "fraction": 0.006423982869379015,
+              "cpm": 3.7508908365736864
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:1",
+          "eligible": 234,
+          "total_gene_umis": 1255484,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.004273504273504274,
+              "cpm": 0.7965055707599619
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:10",
+          "eligible": 21,
+          "total_gene_umis": 143688,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:2",
+          "eligible": 52,
+          "total_gene_umis": 130739,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:3",
+          "eligible": 87,
+          "total_gene_umis": 707315,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.011494252873563218,
+              "cpm": 1.4137972473367595
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:4",
+          "eligible": 283,
+          "total_gene_umis": 1202043,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0035335689045936395,
+              "cpm": 0.8319169946499418
+            },
+            "CNR1": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0035335689045936395,
+              "cpm": 0.8319169946499418
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:5",
+          "eligible": 391,
+          "total_gene_umis": 984095,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0025575447570332483,
+              "cpm": 1.0161620575249342
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0025575447570332483,
+              "cpm": 1.0161620575249342
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:6",
+          "eligible": 96,
+          "total_gene_umis": 204311,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.010416666666666666,
+              "cpm": 4.894499072492426
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:7",
+          "eligible": 14,
+          "total_gene_umis": 72348,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:8",
+          "eligible": 52,
+          "total_gene_umis": 140759,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:9",
+          "eligible": 31,
+          "total_gene_umis": 97680,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia",
+          "eligible": 1566,
+          "total_gene_umis": 5607683,
+          "targets": {
+            "GPR55": {
+              "positive": 6,
+              "umis": 6,
+              "fraction": 0.0038314176245210726,
+              "cpm": 1.0699606236657815
+            },
+            "CNR1": {
+              "positive": 4,
+              "umis": 4,
+              "fraction": 0.002554278416347382,
+              "cpm": 0.7133070824438542
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0006385696040868455,
+              "cpm": 0.17832677061096355
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "other_annotated",
+          "eligible": 344,
+          "total_gene_umis": 1355490,
+          "targets": {
+            "GPR55": {
+              "positive": 9,
+              "umis": 9,
+              "fraction": 0.02616279069767442,
+              "cpm": 6.639665360865813
+            },
+            "CNR1": {
+              "positive": 46,
+              "umis": 91,
+              "fraction": 0.13372093023255813,
+              "cpm": 67.13439420430988
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:0",
+          "eligible": 341,
+          "total_gene_umis": 698889,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.002932551319648094,
+              "cpm": 1.4308423798342798
+            },
+            "CNR1": {
+              "positive": 3,
+              "umis": 3,
+              "fraction": 0.008797653958944282,
+              "cpm": 4.292527139502839
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:1",
+          "eligible": 234,
+          "total_gene_umis": 1255484,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.004273504273504274,
+              "cpm": 0.7965055707599619
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:10",
+          "eligible": 21,
+          "total_gene_umis": 143688,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:2",
+          "eligible": 37,
+          "total_gene_umis": 118840,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:3",
+          "eligible": 87,
+          "total_gene_umis": 707315,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.011494252873563218,
+              "cpm": 1.4137972473367595
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:4",
+          "eligible": 283,
+          "total_gene_umis": 1202043,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0035335689045936395,
+              "cpm": 0.8319169946499418
+            },
+            "CNR1": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0035335689045936395,
+              "cpm": 0.8319169946499418
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:5",
+          "eligible": 385,
+          "total_gene_umis": 979136,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0025974025974025974,
+              "cpm": 1.0213085822602785
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0025974025974025974,
+              "cpm": 1.0213085822602785
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:6",
+          "eligible": 88,
+          "total_gene_umis": 197152,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.011363636363636364,
+              "cpm": 5.0722285343288425
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:7",
+          "eligible": 14,
+          "total_gene_umis": 72348,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:8",
+          "eligible": 45,
+          "total_gene_umis": 135108,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:9",
+          "eligible": 31,
+          "total_gene_umis": 97680,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia",
+          "eligible": 1175,
+          "total_gene_umis": 5019685,
+          "targets": {
+            "GPR55": {
+              "positive": 5,
+              "umis": 5,
+              "fraction": 0.00425531914893617,
+              "cpm": 0.9960784391849289
+            },
+            "CNR1": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.001702127659574468,
+              "cpm": 0.3984313756739716
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.000851063829787234,
+              "cpm": 0.1992156878369858
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "other_annotated",
+          "eligible": 222,
+          "total_gene_umis": 1182878,
+          "targets": {
+            "GPR55": {
+              "positive": 9,
+              "umis": 9,
+              "fraction": 0.04054054054054054,
+              "cpm": 7.608561491548579
+            },
+            "CNR1": {
+              "positive": 37,
+              "umis": 80,
+              "fraction": 0.16666666666666666,
+              "cpm": 67.63165770265404
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:0",
+          "eligible": 155,
+          "total_gene_umis": 431029,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0064516129032258064,
+              "cpm": 2.320029510775377
+            },
+            "CNR1": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0064516129032258064,
+              "cpm": 2.320029510775377
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:1",
+          "eligible": 234,
+          "total_gene_umis": 1255484,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.004273504273504274,
+              "cpm": 0.7965055707599619
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:10",
+          "eligible": 21,
+          "total_gene_umis": 143688,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:2",
+          "eligible": 33,
+          "total_gene_umis": 113446,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:3",
+          "eligible": 87,
+          "total_gene_umis": 707315,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.011494252873563218,
+              "cpm": 1.4137972473367595
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:4",
+          "eligible": 283,
+          "total_gene_umis": 1202043,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0035335689045936395,
+              "cpm": 0.8319169946499418
+            },
+            "CNR1": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0035335689045936395,
+              "cpm": 0.8319169946499418
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:5",
+          "eligible": 244,
+          "total_gene_umis": 756049,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.004098360655737705,
+              "cpm": 1.3226655944257582
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:6",
+          "eligible": 47,
+          "total_gene_umis": 133463,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.02127659574468085,
+              "cpm": 7.492713336280468
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:7",
+          "eligible": 14,
+          "total_gene_umis": 72348,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:8",
+          "eligible": 28,
+          "total_gene_umis": 110619,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:9",
+          "eligible": 29,
+          "total_gene_umis": 94201,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        }
+      ]
+    },
+    {
+      "library": "PM040",
+      "accession": "GSM6186050",
+      "filename": "GSM6186050_PM040_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "pass",
+      "donor_group": 3,
+      "raw_columns": 1285,
+      "author_qc_pass": 962,
+      "top_level": 962,
+      "microglia": 857,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 32.494536274625034,
+      "primary_eligible": true,
+      "primary_difference_pp": 3.4276589423648254,
+      "rows": [
+        {
+          "threshold": 0,
+          "group": "microglia",
+          "eligible": 857,
+          "total_gene_umis": 4774215,
+          "targets": {
+            "GPR55": {
+              "positive": 5,
+              "umis": 5,
+              "fraction": 0.005834305717619603,
+              "cpm": 1.0472925915569367
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 3,
+              "umis": 3,
+              "fraction": 0.003500583430571762,
+              "cpm": 0.628375554934162
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "other_annotated",
+          "eligible": 105,
+          "total_gene_umis": 403823,
+          "targets": {
+            "GPR55": {
+              "positive": 4,
+              "umis": 4,
+              "fraction": 0.0380952380952381,
+              "cpm": 9.905329810337697
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:0",
+          "eligible": 235,
+          "total_gene_umis": 484397,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:1",
+          "eligible": 105,
+          "total_gene_umis": 835494,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:10",
+          "eligible": 18,
+          "total_gene_umis": 152120,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:11",
+          "eligible": 1,
+          "total_gene_umis": 11560,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:2",
+          "eligible": 38,
+          "total_gene_umis": 159544,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:3",
+          "eligible": 145,
+          "total_gene_umis": 1624704,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.006896551724137931,
+              "cpm": 0.6154967304813677
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:4",
+          "eligible": 131,
+          "total_gene_umis": 782311,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.007633587786259542,
+              "cpm": 1.2782640152062288
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:5",
+          "eligible": 103,
+          "total_gene_umis": 405409,
+          "targets": {
+            "GPR55": {
+              "positive": 3,
+              "umis": 3,
+              "fraction": 0.02912621359223301,
+              "cpm": 7.399934387248433
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.019417475728155338,
+              "cpm": 4.933289591498955
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:6",
+          "eligible": 17,
+          "total_gene_umis": 65610,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.058823529411764705,
+              "cpm": 15.241579027587258
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:7",
+          "eligible": 12,
+          "total_gene_umis": 116170,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:8",
+          "eligible": 52,
+          "total_gene_umis": 136896,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia",
+          "eligible": 816,
+          "total_gene_umis": 4740092,
+          "targets": {
+            "GPR55": {
+              "positive": 5,
+              "umis": 5,
+              "fraction": 0.006127450980392157,
+              "cpm": 1.0548318471455829
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 3,
+              "umis": 3,
+              "fraction": 0.003676470588235294,
+              "cpm": 0.6328991082873497
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "other_annotated",
+          "eligible": 99,
+          "total_gene_umis": 398433,
+          "targets": {
+            "GPR55": {
+              "positive": 4,
+              "umis": 4,
+              "fraction": 0.04040404040404041,
+              "cpm": 10.039329071638143
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:0",
+          "eligible": 198,
+          "total_gene_umis": 453398,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:1",
+          "eligible": 105,
+          "total_gene_umis": 835494,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:10",
+          "eligible": 18,
+          "total_gene_umis": 152120,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:11",
+          "eligible": 1,
+          "total_gene_umis": 11560,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:2",
+          "eligible": 36,
+          "total_gene_umis": 158123,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:3",
+          "eligible": 145,
+          "total_gene_umis": 1624704,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.006896551724137931,
+              "cpm": 0.6154967304813677
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:4",
+          "eligible": 131,
+          "total_gene_umis": 782311,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.007633587786259542,
+              "cpm": 1.2782640152062288
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:5",
+          "eligible": 103,
+          "total_gene_umis": 405409,
+          "targets": {
+            "GPR55": {
+              "positive": 3,
+              "umis": 3,
+              "fraction": 0.02912621359223301,
+              "cpm": 7.399934387248433
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.019417475728155338,
+              "cpm": 4.933289591498955
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:6",
+          "eligible": 17,
+          "total_gene_umis": 65610,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.058823529411764705,
+              "cpm": 15.241579027587258
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:7",
+          "eligible": 12,
+          "total_gene_umis": 116170,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:8",
+          "eligible": 50,
+          "total_gene_umis": 135193,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia",
+          "eligible": 702,
+          "total_gene_umis": 4567535,
+          "targets": {
+            "GPR55": {
+              "positive": 5,
+              "umis": 5,
+              "fraction": 0.007122507122507123,
+              "cpm": 1.0946823614925776
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 3,
+              "umis": 3,
+              "fraction": 0.004273504273504274,
+              "cpm": 0.6568094168955465
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "other_annotated",
+          "eligible": 88,
+          "total_gene_umis": 381371,
+          "targets": {
+            "GPR55": {
+              "positive": 4,
+              "umis": 4,
+              "fraction": 0.045454545454545456,
+              "cpm": 10.488474477608419
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:0",
+          "eligible": 106,
+          "total_gene_umis": 317884,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:1",
+          "eligible": 105,
+          "total_gene_umis": 835494,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:10",
+          "eligible": 18,
+          "total_gene_umis": 152120,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:11",
+          "eligible": 1,
+          "total_gene_umis": 11560,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:2",
+          "eligible": 35,
+          "total_gene_umis": 156898,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:3",
+          "eligible": 145,
+          "total_gene_umis": 1624704,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.006896551724137931,
+              "cpm": 0.6154967304813677
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:4",
+          "eligible": 131,
+          "total_gene_umis": 782311,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.007633587786259542,
+              "cpm": 1.2782640152062288
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:5",
+          "eligible": 96,
+          "total_gene_umis": 393326,
+          "targets": {
+            "GPR55": {
+              "positive": 3,
+              "umis": 3,
+              "fraction": 0.03125,
+              "cpm": 7.627260847236135
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.020833333333333332,
+              "cpm": 5.0848405648240895
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:6",
+          "eligible": 17,
+          "total_gene_umis": 65610,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.058823529411764705,
+              "cpm": 15.241579027587258
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:7",
+          "eligible": 12,
+          "total_gene_umis": 116170,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:8",
+          "eligible": 36,
+          "total_gene_umis": 111458,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        }
+      ]
+    },
+    {
+      "library": "PM045",
+      "accession": "GSM6186054",
+      "filename": "GSM6186054_PM045_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "pass",
+      "donor_group": 4,
+      "raw_columns": 6996,
+      "author_qc_pass": 4767,
+      "top_level": 4767,
+      "microglia": 3983,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 19.02154927025523,
+      "primary_eligible": true,
+      "primary_difference_pp": 1.8988799070485798,
+      "rows": [
+        {
+          "threshold": 0,
+          "group": "microglia",
+          "eligible": 3983,
+          "total_gene_umis": 23826664,
+          "targets": {
+            "GPR55": {
+              "positive": 5,
+              "umis": 5,
+              "fraction": 0.0012553351744915891,
+              "cpm": 0.20984893227184467
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 3,
+              "umis": 3,
+              "fraction": 0.0007532011046949536,
+              "cpm": 0.12590935936310682
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "other_annotated",
+          "eligible": 784,
+          "total_gene_umis": 2876743,
+          "targets": {
+            "GPR55": {
+              "positive": 15,
+              "umis": 16,
+              "fraction": 0.01913265306122449,
+              "cpm": 5.5618454620381454
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 5,
+              "umis": 7,
+              "fraction": 0.006377551020408163,
+              "cpm": 2.4333073896416884
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:0",
+          "eligible": 841,
+          "total_gene_umis": 2235759,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0011890606420927466,
+              "cpm": 0.4472753995399325
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:1",
+          "eligible": 573,
+          "total_gene_umis": 4621268,
+          "targets": {
+            "GPR55": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.0034904013961605585,
+              "cpm": 0.4327816521353014
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0017452006980802793,
+              "cpm": 0.2163908260676507
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:10",
+          "eligible": 204,
+          "total_gene_umis": 1630096,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:11",
+          "eligible": 2,
+          "total_gene_umis": 21266,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.5,
+              "cpm": 47.02341766199567
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:2",
+          "eligible": 533,
+          "total_gene_umis": 1795317,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:3",
+          "eligible": 544,
+          "total_gene_umis": 5743380,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:4",
+          "eligible": 895,
+          "total_gene_umis": 5951539,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0011173184357541898,
+              "cpm": 0.16802376662574167
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:5",
+          "eligible": 39,
+          "total_gene_umis": 209320,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:6",
+          "eligible": 132,
+          "total_gene_umis": 488921,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.007575757575757576,
+              "cpm": 2.0453202051047104
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.007575757575757576,
+              "cpm": 2.0453202051047104
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:7",
+          "eligible": 109,
+          "total_gene_umis": 860375,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:8",
+          "eligible": 94,
+          "total_gene_umis": 187968,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:9",
+          "eligible": 17,
+          "total_gene_umis": 81455,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia",
+          "eligible": 3820,
+          "total_gene_umis": 23697309,
+          "targets": {
+            "GPR55": {
+              "positive": 5,
+              "umis": 5,
+              "fraction": 0.0013089005235602095,
+              "cpm": 0.2109944213496984
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 3,
+              "umis": 3,
+              "fraction": 0.0007853403141361257,
+              "cpm": 0.12659665280981905
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "other_annotated",
+          "eligible": 739,
+          "total_gene_umis": 2841682,
+          "targets": {
+            "GPR55": {
+              "positive": 15,
+              "umis": 16,
+              "fraction": 0.02029769959404601,
+              "cpm": 5.630468152312609
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 5,
+              "umis": 7,
+              "fraction": 0.006765899864682003,
+              "cpm": 2.4633298166367665
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:0",
+          "eligible": 773,
+          "total_gene_umis": 2181851,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.00129366106080207,
+              "cpm": 0.45832643933980827
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:1",
+          "eligible": 573,
+          "total_gene_umis": 4621268,
+          "targets": {
+            "GPR55": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.0034904013961605585,
+              "cpm": 0.4327816521353014
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0017452006980802793,
+              "cpm": 0.2163908260676507
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:10",
+          "eligible": 204,
+          "total_gene_umis": 1630096,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:11",
+          "eligible": 2,
+          "total_gene_umis": 21266,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.5,
+              "cpm": 47.02341766199567
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:2",
+          "eligible": 464,
+          "total_gene_umis": 1741624,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:3",
+          "eligible": 544,
+          "total_gene_umis": 5743380,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:4",
+          "eligible": 893,
+          "total_gene_umis": 5950176,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0011198208286674132,
+              "cpm": 0.1680622556374803
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:5",
+          "eligible": 39,
+          "total_gene_umis": 209320,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:6",
+          "eligible": 129,
+          "total_gene_umis": 486450,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.007751937984496124,
+              "cpm": 2.0557097337855894
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.007751937984496124,
+              "cpm": 2.0557097337855894
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:7",
+          "eligible": 109,
+          "total_gene_umis": 860375,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:8",
+          "eligible": 73,
+          "total_gene_umis": 170048,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:9",
+          "eligible": 17,
+          "total_gene_umis": 81455,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia",
+          "eligible": 3482,
+          "total_gene_umis": 23196891,
+          "targets": {
+            "GPR55": {
+              "positive": 5,
+              "umis": 5,
+              "fraction": 0.0014359563469270534,
+              "cpm": 0.21554612641840667
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.0005743825387708214,
+              "cpm": 0.08621845056736267
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "other_annotated",
+          "eligible": 603,
+          "total_gene_umis": 2629747,
+          "targets": {
+            "GPR55": {
+              "positive": 13,
+              "umis": 14,
+              "fraction": 0.02155887230514096,
+              "cpm": 5.323706044725975
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 4,
+              "umis": 6,
+              "fraction": 0.006633499170812604,
+              "cpm": 2.281588304882561
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:0",
+          "eligible": 567,
+          "total_gene_umis": 1875013,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:1",
+          "eligible": 573,
+          "total_gene_umis": 4621268,
+          "targets": {
+            "GPR55": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.0034904013961605585,
+              "cpm": 0.4327816521353014
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0017452006980802793,
+              "cpm": 0.2163908260676507
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:10",
+          "eligible": 204,
+          "total_gene_umis": 1630096,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:11",
+          "eligible": 2,
+          "total_gene_umis": 21266,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.5,
+              "cpm": 47.02341766199567
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:2",
+          "eligible": 386,
+          "total_gene_umis": 1625879,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:3",
+          "eligible": 544,
+          "total_gene_umis": 5743380,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:4",
+          "eligible": 892,
+          "total_gene_umis": 5949152,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0011210762331838565,
+              "cpm": 0.16809118341572044
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:5",
+          "eligible": 39,
+          "total_gene_umis": 209320,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:6",
+          "eligible": 117,
+          "total_gene_umis": 466752,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.008547008547008548,
+              "cpm": 2.1424653777594953
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.008547008547008548,
+              "cpm": 2.1424653777594953
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:7",
+          "eligible": 108,
+          "total_gene_umis": 858396,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:8",
+          "eligible": 34,
+          "total_gene_umis": 116375,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:9",
+          "eligible": 16,
+          "total_gene_umis": 79994,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        }
+      ]
+    },
+    {
+      "library": "PM053",
+      "accession": "GSM6186060",
+      "filename": "GSM6186060_PM053_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "pass",
+      "donor_group": 5,
+      "raw_columns": 1296,
+      "author_qc_pass": 1072,
+      "top_level": 1072,
+      "microglia": 1059,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 23.51583110953772,
+      "primary_eligible": false,
+      "primary_difference_pp": null,
+      "rows": [
+        {
+          "threshold": 0,
+          "group": "microglia",
+          "eligible": 1059,
+          "total_gene_umis": 2249283,
+          "targets": {
+            "GPR55": {
+              "positive": 3,
+              "umis": 3,
+              "fraction": 0.0028328611898017,
+              "cpm": 1.3337583576633087
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.0018885741265344666,
+              "cpm": 0.8891722384422058
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "other_annotated",
+          "eligible": 13,
+          "total_gene_umis": 26590,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:0",
+          "eligible": 350,
+          "total_gene_umis": 504174,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.002857142857142857,
+              "cpm": 1.983442224311448
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:1",
+          "eligible": 57,
+          "total_gene_umis": 233008,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:10",
+          "eligible": 4,
+          "total_gene_umis": 17221,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:2",
+          "eligible": 37,
+          "total_gene_umis": 112316,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:3",
+          "eligible": 20,
+          "total_gene_umis": 108653,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.05,
+              "cpm": 9.203611497151483
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:4",
+          "eligible": 192,
+          "total_gene_umis": 578844,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:5",
+          "eligible": 341,
+          "total_gene_umis": 590289,
+          "targets": {
+            "GPR55": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.005865102639296188,
+              "cpm": 3.388170879010112
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:6",
+          "eligible": 30,
+          "total_gene_umis": 44725,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:7",
+          "eligible": 1,
+          "total_gene_umis": 5537,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 1,
+              "cpm": 180.60321473722232
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:8",
+          "eligible": 21,
+          "total_gene_umis": 42530,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:9",
+          "eligible": 6,
+          "total_gene_umis": 11986,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia",
+          "eligible": 890,
+          "total_gene_umis": 2113712,
+          "targets": {
+            "GPR55": {
+              "positive": 3,
+              "umis": 3,
+              "fraction": 0.0033707865168539327,
+              "cpm": 1.419304048990591
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.0022471910112359553,
+              "cpm": 0.9462026993270607
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "other_annotated",
+          "eligible": 10,
+          "total_gene_umis": 24643,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:0",
+          "eligible": 246,
+          "total_gene_umis": 421541,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.0040650406504065045,
+              "cpm": 2.372248488284651
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:1",
+          "eligible": 57,
+          "total_gene_umis": 233008,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:10",
+          "eligible": 4,
+          "total_gene_umis": 17221,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:2",
+          "eligible": 36,
+          "total_gene_umis": 111474,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:3",
+          "eligible": 20,
+          "total_gene_umis": 108653,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.05,
+              "cpm": 9.203611497151483
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:4",
+          "eligible": 192,
+          "total_gene_umis": 578844,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:5",
+          "eligible": 290,
+          "total_gene_umis": 548499,
+          "targets": {
+            "GPR55": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.006896551724137931,
+              "cpm": 3.646314760829099
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:6",
+          "eligible": 22,
+          "total_gene_umis": 38409,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:7",
+          "eligible": 1,
+          "total_gene_umis": 5537,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 1,
+              "cpm": 180.60321473722232
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:8",
+          "eligible": 16,
+          "total_gene_umis": 38540,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:9",
+          "eligible": 6,
+          "total_gene_umis": 11986,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia",
+          "eligible": 497,
+          "total_gene_umis": 1541482,
+          "targets": {
+            "GPR55": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.004024144869215292,
+              "cpm": 1.2974527110923124
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.004024144869215292,
+              "cpm": 1.2974527110923124
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "other_annotated",
+          "eligible": 6,
+          "total_gene_umis": 18490,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:0",
+          "eligible": 69,
+          "total_gene_umis": 169547,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.014492753623188406,
+              "cpm": 5.898069561832412
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:1",
+          "eligible": 57,
+          "total_gene_umis": 233008,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:10",
+          "eligible": 4,
+          "total_gene_umis": 17221,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:2",
+          "eligible": 32,
+          "total_gene_umis": 105009,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:3",
+          "eligible": 20,
+          "total_gene_umis": 108653,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.05,
+              "cpm": 9.203611497151483
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:4",
+          "eligible": 185,
+          "total_gene_umis": 567522,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:5",
+          "eligible": 113,
+          "total_gene_umis": 285519,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.008849557522123894,
+              "cpm": 3.502393886221232
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:6",
+          "eligible": 4,
+          "total_gene_umis": 12545,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:7",
+          "eligible": 1,
+          "total_gene_umis": 5537,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 1,
+              "cpm": 180.60321473722232
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:8",
+          "eligible": 8,
+          "total_gene_umis": 28496,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:9",
+          "eligible": 4,
+          "total_gene_umis": 8425,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        }
+      ]
+    },
+    {
+      "library": "PM075",
+      "accession": "GSM6186078",
+      "filename": "GSM6186078_PM075_filtered_feature_bc_matrix.h5",
+      "chemistry": "v3",
+      "hash_library": false,
+      "status": "pass",
+      "donor_group": 6,
+      "raw_columns": 1629,
+      "author_qc_pass": 1374,
+      "top_level": 1374,
+      "microglia": 1350,
+      "qc_only": 0,
+      "annotation_only": 0,
+      "mitochondrial_cutoff": 12.97171097141073,
+      "primary_eligible": true,
+      "primary_difference_pp": 0,
+      "rows": [
+        {
+          "threshold": 0,
+          "group": "microglia",
+          "eligible": 1350,
+          "total_gene_umis": 3954215,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.0014814814814814814,
+              "cpm": 0.5057893918261905
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "other_annotated",
+          "eligible": 24,
+          "total_gene_umis": 48426,
+          "targets": {
+            "GPR55": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.041666666666666664,
+              "cpm": 20.650064015198446
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:0",
+          "eligible": 473,
+          "total_gene_umis": 1066417,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:1",
+          "eligible": 92,
+          "total_gene_umis": 499821,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:10",
+          "eligible": 1,
+          "total_gene_umis": 6288,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:2",
+          "eligible": 30,
+          "total_gene_umis": 145086,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.03333333333333333,
+              "cpm": 6.892463780102836
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:3",
+          "eligible": 21,
+          "total_gene_umis": 136859,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:4",
+          "eligible": 188,
+          "total_gene_umis": 816730,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.005319148936170213,
+              "cpm": 1.224394842848922
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:5",
+          "eligible": 332,
+          "total_gene_umis": 852311,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:6",
+          "eligible": 192,
+          "total_gene_umis": 336406,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:8",
+          "eligible": 8,
+          "total_gene_umis": 19570,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 0,
+          "group": "microglia_csv:9",
+          "eligible": 13,
+          "total_gene_umis": 74727,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia",
+          "eligible": 1225,
+          "total_gene_umis": 3855884,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.0016326530612244899,
+              "cpm": 0.5186878028488409
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "other_annotated",
+          "eligible": 21,
+          "total_gene_umis": 46036,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:0",
+          "eligible": 392,
+          "total_gene_umis": 1004209,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:1",
+          "eligible": 92,
+          "total_gene_umis": 499821,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:10",
+          "eligible": 1,
+          "total_gene_umis": 6288,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:2",
+          "eligible": 30,
+          "total_gene_umis": 145086,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.03333333333333333,
+              "cpm": 6.892463780102836
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:3",
+          "eligible": 21,
+          "total_gene_umis": 136859,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:4",
+          "eligible": 188,
+          "total_gene_umis": 816730,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.005319148936170213,
+              "cpm": 1.224394842848922
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:5",
+          "eligible": 324,
+          "total_gene_umis": 845658,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:6",
+          "eligible": 157,
+          "total_gene_umis": 307674,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:8",
+          "eligible": 7,
+          "total_gene_umis": 18832,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 1000,
+          "group": "microglia_csv:9",
+          "eligible": 13,
+          "total_gene_umis": 74727,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia",
+          "eligible": 868,
+          "total_gene_umis": 3323838,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 2,
+              "umis": 2,
+              "fraction": 0.002304147465437788,
+              "cpm": 0.6017140426218125
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "other_annotated",
+          "eligible": 11,
+          "total_gene_umis": 31271,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:0",
+          "eligible": 247,
+          "total_gene_umis": 792180,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:1",
+          "eligible": 92,
+          "total_gene_umis": 499821,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:10",
+          "eligible": 1,
+          "total_gene_umis": 6288,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:2",
+          "eligible": 30,
+          "total_gene_umis": 145086,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.03333333333333333,
+              "cpm": 6.892463780102836
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:3",
+          "eligible": 21,
+          "total_gene_umis": 136859,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:4",
+          "eligible": 188,
+          "total_gene_umis": 816730,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 1,
+              "umis": 1,
+              "fraction": 0.005319148936170213,
+              "cpm": 1.224394842848922
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:5",
+          "eligible": 213,
+          "total_gene_umis": 673029,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:6",
+          "eligible": 58,
+          "total_gene_umis": 163556,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:8",
+          "eligible": 5,
+          "total_gene_umis": 15562,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        },
+        {
+          "threshold": 2000,
+          "group": "microglia_csv:9",
+          "eligible": 13,
+          "total_gene_umis": 74727,
+          "targets": {
+            "GPR55": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR1": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            },
+            "CNR2": {
+              "positive": 0,
+              "umis": 0,
+              "fraction": 0,
+              "cpm": 0
+            }
+          },
+          "both_GPR55_CNR2": 0
+        }
+      ]
+    }
+  ]
+}
