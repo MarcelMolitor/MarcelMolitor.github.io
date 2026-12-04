@@ -1,0 +1,7 @@
+unit_id,time_hours,analyte,value,unit,status
+SYNTH-A,0,2-AG,1,nmol/L,quantified
+SYNTH-A,0,PGE2,2,nmol/L,quantified
+SYNTH-A,24,IL-6,3,pg/mL,quantified
+SYNTH-B,0,2-AG,1,nmol/L,quantified
+SYNTH-B,0,PGE2,,nmol/L,below_lloq
+SYNTH-B,24,IL-6,3,pg/mL,quantified
