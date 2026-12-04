@@ -274,6 +274,97 @@ try {
   });
 } catch (error) { errors.push('Weather radar setup: ' + error.message); }
 
+
+// Search filtering tests using the actual rendered directory and link entries.
+function searchLink(href, text, group) {
+  return Object.assign(fakeNode(), {
+    href, textContent: text, dataset: { coverageGroup: group },
+    getAttribute(name) { return name === 'href' ? href : null; },
+    click() { this.clicked = true; }
+  });
+}
+try {
+  const { $, document } = fakePage();
+  const entries = [...directory.matchAll(/<article><small>([^<]+)<\/small><h3>([^<]+)<\/h3><a href="([^"]+)"/g)];
+  const cards = entries.map(([, region, name, href]) => Object.assign(fakeNode(), {
+    region, name, querySelector(selector) {
+      return selector === 'small' ? { textContent: region } :
+        selector === 'h3' ? { textContent: name } : { href };
+    }
+  }));
+  document.querySelectorAll = () => cards;
+  $('q').value = ''; $('region').value = '';
+  runInNewContext(extract("const q=document.getElementById('q')", ';(()=>{const data='), { document });
+  const search = value => { $('q').value = value; $('q').events.input(); };
+  const found = () => cards.filter(card => !card.hidden);
+  test('Directory: initial sources', () => assert.equal(found().length, 18));
+  for (const [query, region] of [['RLP','Rheinland-Pfalz'], ['NRW','Nordrhein-Westfalen'], ['BW','Baden-Württemberg'], ['MV','Mecklenburg-Vorpommern'], ['Thueringen','Thüringen'], ['Baden Wuerttemberg','Baden-Württemberg']]) {
+    test('Directory: ' + query, () => {
+      search(query);
+      assert.equal(found().length, 1);
+      assert.equal(found()[0].region, region);
+    });
+  }
+  test('Directory: federal agency acronym', () => {
+    search('BKA'); assert.equal(found().length, 1); assert.equal(found()[0].name, 'Bundeskriminalamt');
+  });
+  test('Directory: combined region constraint', () => {
+    $('region').value = 'Bayern'; $('region').events.change();
+    assert.equal(found().length, 0); assert.equal($('empty').hidden, false);
+  });
+  test('Directory: reset', () => {
+    $('reset').events.click();
+    assert.equal(found().length, 18); assert.equal($('region').value, '');
+  });
+} catch (error) { errors.push('Directory setup: ' + error.message); }
+try {
+  const { $, document } = fakePage();
+  const links = [...tools.matchAll(/<a href="([^"]+)" data-coverage-group="([^"]+)">([^<]+)/g)]
+    .map(([, href, group, label]) => searchLink(href, label, group));
+  $('tool-links').children = links;
+  $('tool-filter').value = ''; $('tool-category').value = '';
+  runInNewContext(extract("const $=id=>document.getElementById(id),links=[...$('tool-links')", "$('offline-save').onclick"), { document });
+  const search = value => { $('tool-filter').value = value; $('tool-filter').events.input(); };
+  const found = () => links.filter(link => !link.hidden);
+  test('Toolkit: initial entries', () => assert.equal(found().length, 15));
+  test('Toolkit: category filter', () => {
+    $('tool-category').value = 'devices'; $('tool-category').events.change();
+    assert.equal(found().length, 3);
+  });
+  test('Toolkit: combined category and synonym', () => {
+    search('Backup'); assert.equal(found().length, 1); assert.equal(found()[0].href, '#backup-guardian');
+  });
+  test('Toolkit: empty result', () => { search('SHA 256'); assert.equal(found().length, 0); assert.equal($('tool-empty').hidden, false); });
+  test('Toolkit: reset and hash search', () => {
+    $('tool-reset').events.click(); search('SHA 256');
+    assert.equal(found().length, 1); assert.equal(found()[0].href, '#integrity-lab');
+  });
+  test('Toolkit: enter opens single result', () => {
+    $('tool-filter').events.keydown({ key:'Enter', preventDefault(){} });
+    assert.ok(found()[0].clicked);
+  });
+} catch (error) { errors.push('Toolkit setup: ' + error.message); }
+try {
+  const { $, document } = fakePage();
+  const command = /<div id="cmd-results"[\s\S]*?<\/div>/.exec(markup)?.[0] ?? '';
+  const links = [...command.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+    .map(([, href, label]) => searchLink(href, label.replace(/<[^>]+>/g, ' ')));
+  $('cmd-results').children = links;
+  $('cmd-query').value = '';
+  document.addEventListener = () => {};
+  runInNewContext(extract("const $=id=>document.getElementById(id),input=$('cmd-query')", '})();'), { document });
+  const found = () => links.filter(link => !link.hidden);
+  const search = value => { $('cmd-query').value = value; $('cmd-query').events.input(); };
+  test('Command search: initial six', () => assert.equal(found().length, 6));
+  test('Command search: expand', () => { $('cmd-more').onclick(); assert.equal(found().length, 25); });
+  test('Command search: singular label', () => {
+    search('Polizeipresse'); assert.equal(found().length, 1); assert.equal($('cmd-status').textContent, '1 passender Schnellzugriff');
+  });
+  test('Command search: aliases', () => { search('Polizeimeldungen'); assert.equal(found()[0].href, '#news'); });
+  test('Command search: empty result', () => { search('xyz123'); assert.equal(found().length, 0); assert.equal($('cmd-empty').hidden, false); });
+  test('Command search: clear', () => { $('cmd-clear').events.click(); assert.equal(found().length, 25); });
+} catch (error) { errors.push('Command search setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
