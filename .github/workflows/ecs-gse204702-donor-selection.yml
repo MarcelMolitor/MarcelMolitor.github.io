@@ -1,0 +1,105 @@
+name: ECS prospective donor selection
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse204702-donor-selection.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - name: Inspect metadata schema only
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/jtuddenham/single-cell-microglia-v2.git
+          git -C upstream fetch --depth 1 origin d54e6fc33141b57896f000b7f7202cf540753f63
+          git -C upstream checkout --detach FETCH_HEAD
+          python - <<'PY'
+          from pathlib import Path
+          from openpyxl import load_workbook
+          import hashlib,json
+          p=next(Path("upstream/intermediate_data").glob("Table S1*.xlsx"))
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="51b9089bafbb17a5c176282250b8d5cd90fcdc103d16086b14d3fdfe4d90ee7f"
+          w=load_workbook(p,read_only=True,data_only=True)
+          for sheet in w.worksheets[:4]:
+              rows=list(sheet.values)
+              print(json.dumps({"sheet":sheet.title,"rows":len(rows),"header":[str(x) if x is not None else None for x in rows[0]],"nonempty_by_column":[sum(r[i] is not None for r in rows[1:]) for i in range(len(rows[0]))],"pilot_exact_match_rows":{lib:sum(any(str(v).strip()==lib for v in r) for r in rows[1:]) for lib in ("PM051","PM057")}}))
+          PY
+      - name: Inventory public GEO supplementary filenames without expression
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --max-time 120 https://ftp.ncbi.nlm.nih.gov/geo/series/GSE204nnn/GSE204702/soft/GSE204702_family.soft.gz -o family.soft.gz
+          python - <<'PY'
+          import gzip,re,json,collections
+          from pathlib import Path
+          from openpyxl import load_workbook
+          import hashlib
+          from urllib.parse import unquote
+          from pathlib import PurePosixPath
+          rows=[]
+          examples=[]
+          fields=collections.Counter()
+          accession=None
+          with gzip.open("family.soft.gz","rt",errors="strict") as f:
+              for line in f:
+                  if line.startswith("^SAMPLE = "):
+                      accession=line.strip().split(" = ",1)[1]
+                  elif " = " in line and line.startswith("!Sample_"):
+                      key,value=line.strip().split(" = ",1)
+                      fields[key]+=1
+                      if accession and key.startswith("!Sample_supplementary_file"):
+                          name=PurePosixPath(unquote(value)).name
+                          if len(examples)<12: examples.append({"accession":accession,"filename":name})
+                          match=re.search(r"GSM\d+_(.+)_filtered_feature_bc_matrix\.h5$",name,re.I)
+                          if match:
+                              rows.append({"accession":accession,"library":match.group(1),"filename":name})
+          print(json.dumps({"candidate_matrix_filenames":sorted(rows,key=lambda x:x["accession"]),"count":len(rows),"supplement_examples":examples,"metadata_field_counts":dict(fields)}))
+          assert len(rows)==67 and len({r["accession"] for r in rows})==67
+          p=next(Path("upstream/intermediate_data").glob("Table S1*.xlsx"))
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="51b9089bafbb17a5c176282250b8d5cd90fcdc103d16086b14d3fdfe4d90ee7f"
+          w=load_workbook(p,read_only=True,data_only=True)
+          def records(sheet):
+              it=iter(sheet.values)
+              header=next(it)
+              return [dict(zip(header,r)) for r in it]
+          def clean(v):
+              return str(v).strip() if v is not None else ""
+          donors=collections.defaultdict(list)
+          for r in records(w.worksheets[0]):
+              lib=clean(r["Sequencing ID"])
+              if lib: donors[lib].append(clean(r["Donor ID"]))
+          hashed={clean(r["Sequencing ID"]) for r in records(w.worksheets[2])}
+          def resolved(lib):
+              vals=donors[lib]
+              return vals[0] if len(vals)==1 and vals[0] and vals[0].lower() not in {"na","n/a","none","unknown","nan","-"} else None
+          pilot={resolved(lib) for lib in ("PM051","PM057")}
+          assert None not in pilot
+          seen=set()
+          selected=[]
+          exclusions=[]
+          for r in sorted(rows,key=lambda x:x["accession"]):
+              lib=r["library"]
+              donor=resolved(lib)
+              reason=None
+              if lib in hashed: reason="hash_library"
+              elif donor is None: reason="unresolved_or_multiple_metadata_rows"
+              elif donor in pilot: reason="pilot_donor"
+              elif donor in seen: reason="duplicate_donor"
+              else:
+                  seen.add(donor)
+                  if len(selected)<10:
+                      selected.append({**r,"donor_group":len(selected)+1})
+                  else: reason="beyond_prespecified_first_ten"
+              if reason: exclusions.append({**r,"reason":reason})
+          print(json.dumps({"selection":selected,"exclusions":exclusions,"distinct_eligible_donors":len(seen),"pilot_donor_count":len(pilot),"scope":"metadata only; donor identifiers omitted from public output"}))
+          assert len(selected)>=5,"Fewer than five independent donor candidates; feasibility only"
+
+          PY
