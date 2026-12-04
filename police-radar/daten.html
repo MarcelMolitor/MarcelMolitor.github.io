@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Regional Data Hub · Datendokumentation | MOLITOR Safety</title>
+<meta name="description" content="Dokumentation der abgeglichenen regionalen Kriminalstatistik, Datenstruktur, Quellen und Prüfsummen.">
+<link rel="canonical" href="https://marcelmolitor.github.io/police-radar/daten.html">
+<style>
+:root{color-scheme:light dark;--bg:#f3f7fc;--surface:#fff;--ink:#13273b;--muted:#536577;--line:#d4dfea;--accent:#246b73}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}main,nav,footer{max-width:960px;margin:auto;padding:clamp(16px,4vw,32px)}nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}a{color:var(--accent);overflow-wrap:anywhere}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}header{background:#102338;color:#eef7ff;padding:clamp(24px,5vw,48px);border-radius:16px}header small{color:#a8e7d8;letter-spacing:.12em;font-weight:700}h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:10px 0}h2{font-size:1.5rem;margin:28px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.metric{font-size:2rem;font-weight:750;color:var(--accent);display:block;line-height:1.2}.card h3{margin:0 0 8px}.download{display:inline-flex;align-items:center;min-height:44px;font-weight:650}.muted,footer{color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:.9rem;table-layout:fixed}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th:first-child{width:38%}pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86rem}code{overflow-wrap:anywhere;font-size:.85rem}.hash{display:grid;gap:6px;overflow-wrap:anywhere}.note{border-left:4px solid var(--accent);padding:10px 14px;background:var(--surface)}footer{border-top:1px solid var(--line)}@media(prefers-color-scheme:dark){:root{--bg:#081321;--surface:#101e31;--ink:#e7f2ff;--muted:#a9bfd5;--line:#30465e;--accent:#8bdde7}}@media(max-width:420px){table{font-size:.79rem}}@media print{body{background:#fff;color:#111}nav,footer{display:none}header{background:#fff;color:#111;border:1px solid #aaa}}
+</style>
+</head>
+<body>
+<nav aria-label="Navigation"><a href="./">← MOLITOR Safety</a><a href="./#regional-statistics">Regionalmonitor öffnen</a></nav>
+<main>
+<header><small>MOLITOR / REGIONAL DATA HUB</small><h1>Datendokumentation</h1><p>Registrierte Straftaten pro 100.000 Einwohner. Dokumentierter, abgeglichener Datenstand vom 4. Dezember 2026.</p></header>
+<div class="grid" aria-label="Datensatzumfang"><div class="card"><span class="metric">85</span>Werte</div><div class="card"><span class="metric">17</span>Regionen inkl. Deutschland</div><div class="card"><span class="metric">5</span>Berichtsjahre</div></div>
+<section><h2>Downloadformate</h2><div class="grid"><article class="card"><h3>CSV</h3><p>Tabellarische Daten mit Semikolon als Trennzeichen und UTF-8-BOM.</p><a class="download" href="regional-statistik.csv" download>CSV herunterladen ↗</a></article><article class="card"><h3>JSON</h3><p>Strukturierte Daten mit Methoden- und Quelleninformationen. Schemaversion 1.0.</p><a class="download" href="regional-statistik.json" download>JSON herunterladen ↗</a></article><article class="card"><h3>Integrität</h3><p>Dateigröße und SHA-256-Referenzwerte.</p><a class="download" href="regional-statistik-manifest.json" download>Manifest herunterladen ↗</a></article></div></section>
+<section><h2>Datenstruktur</h2><p>Jede Beobachtung beschreibt genau eine Region und ein Berichtsjahr. Verfügbare Jahre: 2000, 2015, 2020, 2024 und 2025.</p>
+<table><thead><tr><th scope="col">JSON-Feld</th><th scope="col">Bedeutung</th></tr></thead><tbody><tr><th scope="row"><code>region</code></th><td>Bundesland oder Deutschland (Text)</td></tr><tr><th scope="row"><code>year</code></th><td>Berichtsjahr (Ganzzahl)</td></tr><tr><th scope="row"><code>rate_per_100000</code></th><td>Registrierte Straftaten je 100.000 Einwohner (Ganzzahl)</td></tr></tbody></table><h3>Beispiel eines Datensatzes</h3><pre>{
+  "region": "Rheinland-Pfalz",
+  "year": 2025,
+  "rate_per_100000": 5427
+}</pre></section>
+<section><h2>Quelle und Methoden</h2><p>Quelle: <a href="https://www.statistikportal.de/de/nachhaltigkeit/ergebnisse/ziel-16-frieden-gerechtigkeit-und-starke-institutionen/straftaten">Statistische Ämter des Bundes und der Länder – Indikator Straftaten</a>. Zugrunde liegen die Polizeiliche Kriminalstatistik des BKA und Bevölkerungsstatistiken. Der Quellenabgleich vom 04.12.2026 erfasste alle 85 Werte.</p><p class="note">Keine Einsatzdaten oder individuellen Sicherheitsprognosen. Erfassung, Anzeigeverhalten, Bevölkerungsbasis, Tourismus und Pendlerbewegungen können Vergleiche beeinflussen. Die ausgewählten Berichtsjahre bilden keine lückenlose jährliche Zeitreihe.</p><p>Die Zahlen werden als abgeglichene eigene Darstellung bereitgestellt. Bei Aktualisierungen und Korrekturen ist die amtliche Originalquelle maßgeblich.</p></section>
+<section><h2>SHA-256-Dateiintegrität</h2><div class="grid"><article class="card hash"><h3>regional-statistik.csv</h3><span class="muted">14.604 Byte</span><code>c4bf26813c95e5fc6744b2e99a5b42fca9c7d9e72b31e2c022f051a5522b3571</code></article><article class="card hash"><h3>regional-statistik.json</h3><span class="muted">9.087 Byte</span><code>7f47b47b53c6bad959c6021bc68c9250606d5a544ba229ed9e0a023bb0696bde</code></article></div><p>Eine Übereinstimmung mit dem Manifest bestätigt identische Dateibytes, nicht die Richtigkeit der Daten. <a href="./#integrity-lab">Lokal im Datei-Prüflabor prüfen</a>.</p></section>
+</main>
+<footer>MOLITOR Safety · Unabhängiges Informationsprojekt · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
+</body></html>
