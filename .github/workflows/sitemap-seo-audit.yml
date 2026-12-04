@@ -361,9 +361,17 @@ jobs:
           errors = sum(bool(e) for _, e, _ in results)
           warnings = sum(bool(w) for _, _, w in results)
           lines = ['## Sitemap SEO audit', f'URLs: {len(urls)} | Pages with errors: {errors} | Pages with warnings: {warnings}', '']
-          for url, e, w in results:
-              if e or w:
-                  lines.append(f'- {url}: ' + '; '.join(e + w))
+          separate_paths = {'/ecs-food-atlas/', '/ecs-wissensatlas/',
+                            '/ecs-tonus-check/', '/sprachwerk-uebersetzer/'}
+          for heading, subset in [
+              ('Main repository', [r for r in results if urlsplit(r[0]).path not in separate_paths]),
+              ('Separately hosted projects', [r for r in results if urlsplit(r[0]).path in separate_paths])
+          ]:
+              clean = sum(not e and not w for _, e, w in subset)
+              lines.extend(['', f'### {heading}', f'{clean} of {len(subset)} URLs without findings.'])
+              for url, e, w in subset:
+                  if e or w:
+                      lines.append(f'- {url}: ' + '; '.join(e + w))
           report = '\n'.join(lines) + '\n'
           print(report)
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
