@@ -578,6 +578,34 @@ try {
   });
 } catch (error) { errors.push('Regional trend setup: ' + error.message); }
 
+
+try {
+  const { $, document } = fakePage();
+  document.createElementNS = (_, tag) => Object.assign(fakeNode(), { tag });
+  const source = extract('const data=[["Baden-Württemberg"', 'function render(){const y=Number(year.value),selected=land.value;');
+  const { statRecords, statCompareRecords, renderTrend } = runInNewContext(source + ';({statRecords,statCompareRecords,renderTrend})', { document });
+  test('Regional comparison: both series exported', () => {
+    const rows = statCompareRecords('Rheinland-Pfalz', 2025, true);
+    assert.equal(rows.length, 10);
+    assert.equal(rows.filter(r => r[0] === 'Deutschland').length, 5);
+  });
+  test('Regional comparison: no duplicate national series', () => assert.equal(statCompareRecords('Deutschland', 2025, true).length, 5));
+  test('Regional comparison: disabled comparison exports selection', () => assert.equal(statCompareRecords('Rheinland-Pfalz', 2025, false).length, 5));
+  renderTrend('Rheinland-Pfalz', statRecords('Rheinland-Pfalz', 2025), true);
+  test('Regional comparison: two lines and ten points', () => {
+    const svg = $('stat-trend-svg');
+    assert.equal(svg.children.filter(node => node.tag === 'polyline').length, 2);
+    assert.equal(svg.children.filter(node => node.tag === 'circle').length, 10);
+    assert.equal($('stat-trend-legend').children.length, 2);
+    assert.match($('stat-trend-national').textContent, /2025: 6\.591/);
+  });
+  renderTrend('Deutschland', statRecords('Deutschland', 2025), true);
+  test('Regional comparison: benchmark omitted for Germany', () => {
+    assert.equal($('stat-trend-svg').children.filter(node => node.tag === 'polyline').length, 1);
+    assert.equal($('stat-trend-national').hidden, true);
+  });
+} catch (error) { errors.push('Regional comparison setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
