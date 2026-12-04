@@ -16,3 +16,11 @@
 - Social-Media-Beiträge zunächst als Entwurf zur Freigabe vorlegen. Keine fingierten Rezensionen, Besucherzahlen oder Forschungsergebnisse.
 - Vor Änderungen aktuelle Dateien und jüngste Commits prüfen; keine parallelen Änderungen überschreiben. Nach Änderungen Syntax, Links und wenn möglich mobile Darstellung testen. Nicht geprüfte Funktionen ausdrücklich kennzeichnen.
 - Änderungen mit nachvollziehbaren Commit-Nachrichten dokumentieren.
+
+## Technische SEO und Auffindbarkeit
+- Neue öffentliche, zur Indexierung vorgesehene Inhaltsseiten mit eindeutigem Titel, individueller Beschreibung, passender HTML-Sprache und selbstreferenzierendem Canonical versehen. Keine künstlichen oder nahezu identischen Seiten nur für Suchbegriffe erzeugen.
+- Nur verlinkte, veröffentlichte und zur Indexierung vorgesehene Seiten in sitemap.xml aufnehmen. Bestehende noindex-Kennzeichnungen, Kontoseiten, Verifikationsdateien und vorläufige Forschungsentwürfe nicht ohne ausdrückliche Freigabe umwidmen.
+- Deutsche und englische Sprachfassungen gegenseitig verlinken; hreflang-Angaben in HTML und Sitemap müssen übereinstimmen. Keine Sprachversion behaupten, die nur als unübersetzter Inhalt vorliegt.
+- Strukturierte Daten und Vorschaumetadaten aus dem tatsächlichen Seiteninhalt ableiten. Keine erfundenen Bewertungen, ISBNs, Begutachtungen, Besucherzahlen oder Veröffentlichungsangaben.
+- IndexNow nur für tatsächlich geänderte öffentliche Seiten beziehungsweise ausdrücklich zugeordnete Inhaltsdateien verwenden. Übermittlung, Indexierung, Suchplatzierung und Besucherzahlen getrennt ausweisen.
+- Nach relevanten Änderungen die GitHub-Workflows sitemap-seo-audit.yml und indexnow.yml prüfen. Lokale Tests, Live-Befunde und separat gehostete Projekte transparent unterscheiden; Fehler nicht ausblenden, um eine bessere Quote vorzutäuschen.
