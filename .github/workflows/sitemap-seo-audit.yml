@@ -104,8 +104,35 @@ jobs:
               except Exception as exc:
                   errors.append(type(exc).__name__ + ': ' + str(exc))
               return url, errors, warnings
-          if os.environ.get('GITHUB_EVENT_NAME') == 'push':
-              time.sleep(90)
+          # GitHub Pages may deploy asynchronously after a push. Do not report
+          # missing pages against a live sitemap that belongs to an older build.
+          def signature(tree):
+              return sorted((entry.find('{*}loc').text.strip(),
+                             sorted((link.get('hreflang', ''), link.get('href', ''))
+                                    for link in entry.findall('{http://www.w3.org/1999/xhtml}link')
+                                    if link.get('rel') == 'alternate'))
+                            for entry in tree.findall('{*}url'))
+          expected = signature(root)
+          for attempt in range(12):
+              try:
+                  request = Request(f'https://{HOST}/sitemap.xml',
+                                    headers={'User-Agent': 'MOLITOR-Sitemap-Audit/1.1',
+                                             'Cache-Control': 'no-cache'})
+                  with urlopen(request, timeout=10) as response:
+                      live = ET.fromstring(response.read(2_000_000))
+                  if signature(live) == expected:
+                      print('Live sitemap matches the checked-out sitemap.')
+                      break
+                  print('Waiting for the matching live sitemap.')
+              except (OSError, ET.ParseError, ValueError) as exc:
+                  print(f'Waiting for live sitemap: {exc}')
+              time.sleep(15)
+          else:
+              message = 'Live sitemap does not match this commit yet; deployment check inconclusive.'
+              print(message)
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+                  out.write(message + '\n')
+              raise SystemExit(1)
           with ThreadPoolExecutor(max_workers=4) as pool:
               results = list(pool.map(check, urls))
           errors = sum(bool(e) for _, e, _ in results)
