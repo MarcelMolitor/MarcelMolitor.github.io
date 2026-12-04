@@ -870,6 +870,43 @@ try {
   test('Regional changes export: invalid comparison rejected', () => assert.equal(statChangesCSV(2025,2025), ''));
 } catch (error) { errors.push('Regional changes export setup: ' + error.message); }
 
+
+try {
+  const { $, document } = fakePage();
+  const source = extract('const data=[["Baden-Württemberg"', 'function render(){const y=Number(year.value),selected=land.value;');
+  const { statShareQuery, statParseShare, restoreStatShare } = runInNewContext(source + ';({statShareQuery,statParseShare,restoreStatShare})', {
+    document, URLSearchParams, location: { search: '?statYear=2025&statRegion=Rheinland-Pfalz&statCompare=Bayern' }
+  });
+  test('Regional sharing: pair comparison round trip', () => {
+    const state = statParseShare(statShareQuery({year:2025,region:'Baden-Württemberg',compare:'Bayern'}));
+    assert.equal(state.region,'Baden-Württemberg');
+    assert.equal(state.compare,'Bayern');
+    assert.equal(state.year,2025);
+  });
+  test('Regional sharing: all-region baseline and mode round trip', () => {
+    const state = statParseShare(statShareQuery({year:2025,region:'',baseline:2000,mode:'relative'}));
+    assert.equal(state.baseline,2000);
+    assert.equal(state.mode,'relative');
+    assert.equal(state.region,'');
+  });
+  test('Regional sharing: invalid values safely ignored', () => {
+    const state = statParseShare('?statYear=9999&statRegion=unknown&statCompare=Bayern&statBaseline=2025&statMode=wrong');
+    assert.equal(state.year,2025);
+    assert.equal(state.region,'');
+    assert.equal(state.compare,'');
+    assert.equal(state.baseline,null);
+    assert.equal(state.mode,'absolute');
+  });
+  test('Regional sharing: no settings in unrelated query', () => assert.equal(statParseShare('?foo=bar'),null));
+  restoreStatShare();
+  test('Regional sharing: selected controls restored', () => {
+    assert.equal($('stat-year').value,'2025');
+    assert.equal($('stat-land').value,'Rheinland-Pfalz');
+    assert.equal($('stat-compare-germany').checked,true);
+    assert.equal($('stat-compare-region').value,'Bayern');
+  });
+} catch (error) { errors.push('Regional sharing setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
