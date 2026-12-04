@@ -1,6 +1,8 @@
 name: GPR55 external screening
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 5'
   push:
     paths:
       - research-notes/screen_gpr55_external.py
@@ -18,6 +20,19 @@ jobs:
         run: |
           set -o pipefail
           python3 research-notes/screen_gpr55_external.py | tee gpr55-screening.json
+      - name: Summarize screening
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          with open("gpr55-screening.json") as f:
+              data = json.load(f)
+          candidates = data["candidate_entries_not_in_development"]
+          print("## GPR55 experimental candidate screening")
+          print(f"Experimental entries: {len(data['experimental_entries'])}")
+          print(f"Additional candidates: {len(candidates)}")
+          print(", ".join(candidates) if candidates else "No additional candidates returned.")
+          print("Candidate eligibility and independent validation require review.")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: gpr55-external-screening
