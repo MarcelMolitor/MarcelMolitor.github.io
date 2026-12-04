@@ -1,0 +1,101 @@
+name: ECS pilot cluster expression contrast
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse204702-cluster-contrast.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install h5py==3.13.0 numpy==2.2.6 scipy==1.15.3
+      - name: Fetch verified public inputs
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/jtuddenham/single-cell-microglia-v2.git
+          git -C upstream fetch --depth 1 origin d54e6fc33141b57896f000b7f7202cf540753f63
+          git -C upstream checkout --detach FETCH_HEAD
+          for entry in GSM6186064_PM057 GSM6186058_PM051; do
+            accession="${entry%%_*}"
+            file="${entry}_filtered_feature_bc_matrix.h5"
+            curl --fail --location --retry 2 --max-time 120 --max-filesize 30000000 "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6186nnn/${accession}/suppl/${file}" -o "$file"
+          done
+      - name: Check candidate annotation join against author QC
+        run: |
+          python - <<'PY'
+          import csv, re, json, hashlib
+          from pathlib import Path
+          import h5py
+          import numpy as np
+          from scipy.sparse import csc_matrix
+          root=Path("upstream/intermediate_data")
+          tables={}
+          for name,expected in (("microglia_IDs.csv","1d52ba7ec158c6e5d03d61161f0c90c63233b5512b7faa93733e2683ad25df21"),("top_level_IDs.csv","572ed2e62887e64a482020368adc1806b21eae5b0253e9e2b8c5e0cb8bcd2d3d")):
+              p=root/name
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==expected
+              with p.open(newline="",encoding="utf-8-sig") as f:
+                  reader=csv.reader(f)
+                  next(reader)
+                  rows=list(reader)
+              tables[name]=dict(rows)
+              assert len(tables[name])==len(rows)
+          for lib,n,expected in (("PM051",3106,"a5b6eecc0d18faa6b0bbabce440d0df95891c9947c67fdf0dbc5a58d8c1ff021"),("PM057",1634,"cb380121cc2806698b79cb2bcce77d3e8f302c94ea1d93dd0e2135a7a453a712")):
+              p=next(Path(".").glob("*_"+lib+"_*.h5"))
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==expected
+              with h5py.File(p) as f:
+                  m=f["matrix"]
+                  names=m["features/name"].asstr()[:]
+                  gene=m["features/feature_type"].asstr()[:]=="Gene Expression"
+                  barcodes=m["barcodes"].asstr()[:]
+                  x=csc_matrix((m["data"][:].astype("int64"),m["indices"][:],m["indptr"][:]),shape=tuple(m["shape"][:]))
+              assert x.shape[1]==n and len(set(barcodes))==n
+              totals=np.asarray(x[gene].sum(axis=0)).ravel()
+              mt=gene & np.array([s.startswith("MT-") for s in names])
+              pct=np.divide(np.asarray(x[mt].sum(axis=0)).ravel()*100,totals,out=np.full(n,np.nan),where=totals>0)
+              finite=pct[np.isfinite(pct)]
+              med=np.median(finite)
+              mad=1.4826*np.median(np.abs(finite-med))
+              q1,q3=np.quantile(finite,[.25,.75])
+              cutoff=max(10,min(med+2*mad,q3+1.5*(q3-q1)))
+              keep=gene & np.array([not bool(re.search(r"^MT-|^RP[0-9]|^BC[0-9]|^RPL|^RPS|^MTRNR|-PS",s)) for s in names])
+              filtered=np.asarray(x[keep].sum(axis=0)).ravel()
+              qc=(pct<cutoff)&(filtered>500)&(filtered<10000)
+              keys=[f"{lib}-{i+1}" for i in range(n)]
+              micro=np.array([k in tables["microglia_IDs.csv"] for k in keys])
+              top=np.array([k in tables["top_level_IDs.csv"] for k in keys])
+              out={"library":lib,"raw_columns":n,"author_qc_pass":int(qc.sum()),"mitochondrial_cutoff":float(cutoff),"microglia_matches":int(micro.sum()),"top_level_matches":int(top.sum()),"microglia_outside_qc":int((micro&~qc).sum()),"top_level_outside_qc":int((top&~qc).sum()),"microglia_outside_top_level":int((micro&~top).sum()),"scope":"candidate positional join based on author nonhash code; QC concordance is necessary but does not independently prove matrix order"}
+              print(json.dumps(out))
+              assert np.array_equal(qc,top) and not np.any(micro&~top)
+              expected_micro={"PM051":2459,"PM057":1141}[lib]
+              assert micro.sum()==expected_micro
+              # Positional mapping remains provisional; no independent reader comparison.
+              vectors={}
+              for target in ("GPR55","CNR1","CNR2"):
+                  rows=np.flatnonzero(gene & (names==target))
+                  assert len(rows)==1
+                  vectors[target]=np.asarray(x[rows].sum(axis=0)).ravel()
+              # Keep the two annotation namespaces distinct; no inferred cell-type labels.
+              groups={}
+              for namespace,base in (("microglia_IDs.csv",micro),("top_level_IDs.csv",top&~micro)):
+                  labels=np.array([tables[namespace].get(k,"") for k in keys])
+                  assert np.all(labels[base]!="")
+                  for label in sorted(set(labels[base])):
+                      groups[namespace+":"+label]=base&(labels==label)
+              assert np.array_equal(sum(v.astype(int) for v in groups.values()),top.astype(int))
+              for threshold in (0,1000,2000):
+                  for group,base in groups.items():
+                      mask=base & (totals>=threshold)
+                      denominator=int(totals[mask].sum())
+                      results={}
+                      for target,v in vectors.items():
+                          results[target]={"umis":int(v[mask].sum()),"positive":int((v[mask]>0).sum()),"fraction":float((v[mask]>0).mean()) if mask.any() else None,"cpm":float(v[mask].sum()*1e6/denominator) if denominator else None}
+                      print(json.dumps({"library":lib,"cluster":group,"threshold":threshold,"eligible":int(mask.sum()),"total_gene_umis":denominator,"targets":results,"both_GPR55_CNR2":int((mask&(vectors["GPR55"]>0)&(vectors["CNR2"]>0)).sum()),"scope":"post-result descriptive cluster comparison; provisional positional mapping; no enrichment or disease inference"}))
+
+          PY
