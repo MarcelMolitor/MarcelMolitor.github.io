@@ -1,0 +1,72 @@
+[
+  {
+    "file": "GSM6186058_PM051_filtered_feature_bc_matrix.h5",
+    "sha256": "a5b6eecc0d18faa6b0bbabce440d0df95891c9947c67fdf0dbc5a58d8c1ff021",
+    "barcodes": 3106,
+    "eligible_barcodes": 2908,
+    "total_eligible_gene_umis": 10891850,
+    "targets": {
+      "GPR55": {
+        "status": "observed_feature",
+        "feature_id": "ENSG00000135898",
+        "umis": 4,
+        "positive_barcodes": 3,
+        "detection_fraction": 0.0010316368638239339,
+        "aggregate_cpm": 0.3672470700569692
+      },
+      "CNR1": {
+        "status": "observed_feature",
+        "feature_id": "ENSG00000118432",
+        "umis": 51,
+        "positive_barcodes": 26,
+        "detection_fraction": 0.008940852819807428,
+        "aggregate_cpm": 4.682400143226357
+      },
+      "CNR2": {
+        "status": "observed_feature",
+        "feature_id": "ENSG00000188822",
+        "umis": 6,
+        "positive_barcodes": 6,
+        "detection_fraction": 0.0020632737276478678,
+        "aggregate_cpm": 0.5508706050854538
+      }
+    },
+    "scope": "all eligible barcodes; cell type and donor identity unverified",
+    "gpr55_cnr2_double_detection": 0
+  },
+  {
+    "file": "GSM6186064_PM057_filtered_feature_bc_matrix.h5",
+    "sha256": "cb380121cc2806698b79cb2bcce77d3e8f302c94ea1d93dd0e2135a7a453a712",
+    "barcodes": 1634,
+    "eligible_barcodes": 1528,
+    "total_eligible_gene_umis": 8017642,
+    "targets": {
+      "GPR55": {
+        "status": "observed_feature",
+        "feature_id": "ENSG00000135898",
+        "umis": 6,
+        "positive_barcodes": 6,
+        "detection_fraction": 0.003926701570680628,
+        "aggregate_cpm": 0.7483497018200613
+      },
+      "CNR1": {
+        "status": "observed_feature",
+        "feature_id": "ENSG00000118432",
+        "umis": 0,
+        "positive_barcodes": 0,
+        "detection_fraction": 0,
+        "aggregate_cpm": 0
+      },
+      "CNR2": {
+        "status": "observed_feature",
+        "feature_id": "ENSG00000188822",
+        "umis": 6,
+        "positive_barcodes": 6,
+        "detection_fraction": 0.003926701570680628,
+        "aggregate_cpm": 0.7483497018200613
+      }
+    },
+    "scope": "all eligible barcodes; cell type and donor identity unverified",
+    "gpr55_cnr2_double_detection": 0
+  }
+]
