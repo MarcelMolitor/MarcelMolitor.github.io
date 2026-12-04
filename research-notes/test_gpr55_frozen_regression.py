@@ -6,6 +6,55 @@ from urllib.request import urlopen
 from Bio.PDB.MMCIF2Dict import MMCIF2Dict
 from measure_gpr55_frozen import measure
 
+def audit_construct(d, chain, label, reference):
+    # Compare declared polymer sequence, including residues without coordinates.
+    asym = dict(zip(d["_struct_asym.id"], d["_struct_asym.entity_id"], strict=True))
+    entity = asym[label]
+    from Bio.SeqUtils import seq1
+    monomers = {}
+    for ent, num, mon in zip(d["_entity_poly_seq.entity_id"],
+                             d["_entity_poly_seq.num"],
+                             d["_entity_poly_seq.mon_id"], strict=True):
+        if ent == entity:
+            monomers.setdefault(int(num), set()).add(mon)
+    mapping = {}
+    keys = ["pdbx_db_accession","pdbx_strand_id","seq_align_beg",
+            "seq_align_end","db_align_beg","db_align_end"]
+    for acc, strands, b,e,u,v in zip(*(d["_struct_ref_seq."+k] for k in keys), strict=True):
+        if acc != "Q9Y2T6" or chain not in [s.strip() for s in strands.split(",")]:
+            continue
+        b,e,u,v = map(int,(b,e,u,v))
+        if e-b != v-u or not (1 <= u <= v <= len(reference)):
+            raise ValueError("Alignment requires manual review")
+        for a,p in zip(range(b,e+1),range(u,v+1)):
+            if a in mapping and mapping[a] != p:
+                raise ValueError("Conflicting sequence mapping")
+            mapping[a] = p
+    if not mapping or len(set(mapping.values())) != len(mapping):
+        raise ValueError("Empty or nonunique reference mapping")
+    mismatches = []
+    uncertain = []
+    matched = 0
+    for a,p in sorted(mapping.items()):
+        mons = monomers.get(a,set())
+        if len(mons) != 1:
+            uncertain.append({"label_seq_id":a,"uniprot_position":p,"monomers":sorted(mons)})
+            continue
+        residue = seq1(next(iter(mons)), undef_code="X")
+        if residue == "X":
+            uncertain.append({"label_seq_id":a,"uniprot_position":p,"monomers":sorted(mons)})
+        elif residue != reference[p-1]:
+            mismatches.append({"label_seq_id":a,"uniprot_position":p,
+                               "reference":reference[p-1],"construct":residue})
+        else:
+            matched += 1
+    return {"entity":entity,"polymer_positions":len(monomers),
+            "mapped_positions":len(mapping),"identical_positions":matched,
+            "mismatches":mismatches,"uncertain_positions":uncertain,
+            "unmapped_construct_positions":sorted(set(monomers)-set(mapping)),
+            "unmapped_reference_positions":sorted(set(range(1,len(reference)+1))-set(mapping.values())),
+            "method":"Declared mmCIF linear alignment; differences require interpretation, not automatically mutations."}
+
 ROOT = Path(__file__).parent
 IDS = "9TC7 9TC8 9IYA 9TC9 9GE2 9GE3 8ZX4 8ZX5 9IY8".split()
 # Author chains cross-checked against RCSB entry annotations for 9IYA, 8ZX5 and 9IY8.
@@ -48,10 +97,11 @@ for pdb in IDS:
         else:
             raise ValueError("Ambiguous chain; manual review required")
         result = measure(path, chain)
+        construct_audit = audit_construct(d, chain, result['label_chain'], sequence)
         expected = {"M274_F239": float(rows["M274–F239 CA"][pdb]),
                     "R119_Y288": float(rows["R119–Y288 CA"][pdb])}
         errors = {k: abs(result["distances_A"][k]-v) for k,v in expected.items()}
-        out.append({"pdb":pdb,"measurement":result,"expected_A":expected,
+        out.append({"pdb":pdb,"measurement":result,"construct_sequence_audit":construct_audit,"expected_A":expected,
                     "absolute_error_A":errors,"pass":all(v <= TOL for v in errors.values()),
                     "chain_source":"RCSB annotation checked" if pdb in {"9IYA","8ZX5","9IY8"} else ("archived chain" if pdb in KNOWN else "unique accession mapping, provisional")})
     except Exception as exc:
