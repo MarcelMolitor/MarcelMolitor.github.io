@@ -1,0 +1,43 @@
+{
+  "status": "preliminary manifest, not final release or Zenodo deposit",
+  "source_repository": "https://github.com/MarcelMolitor/marcelmolitor.github.io",
+  "entries": [
+    {
+      "path": "ecs-hypothesen/gse204702-prospective-results.json",
+      "git_blob_sha": "56ab3cfccfdc73bb244b10cddf5f1d70fe9eb6aa"
+    },
+    {
+      "path": "ecs-hypothesen/gse204702-chemistry-depth-summary.json",
+      "git_blob_sha": "00a76a22d9176c728066517f202e7a0367cffe05"
+    },
+    {
+      "path": "ecs-hypothesen/gse204702-donor-cluster-gpr55-summary.json",
+      "git_blob_sha": "9d1bac0254ae0f7559e567a56f1123e9a192af76"
+    },
+    {
+      "path": "ecs-hypothesen/gse204702-rarefaction-results.json",
+      "git_blob_sha": "4cf3a94ca00f55bff146f0832034604be757ac79"
+    },
+    {
+      "path": "ecs-hypothesen/gse204702-pathway-panel-results.json",
+      "git_blob_sha": "9f1710a8b617171f2e1aca68a4451ac57b845807"
+    },
+    {
+      "path": "ecs-hypothesen/gse137444-matrix-audit-results.json",
+      "git_blob_sha": "b33aae978e6df5723fa5ee03cd98744c53c0d3eb"
+    },
+    {
+      "path": "ecs-hypothesen/gse137444-endpoint-lock.md",
+      "git_blob_sha": "18b5432e20986b344977be1e512bf9d03760797b"
+    },
+    {
+      "path": "ecs-hypothesen/gpr55-research-brief.md",
+      "git_blob_sha": "a8fd39a0ad91e98e5d9ec16150b05431a7f0c802"
+    }
+  ],
+  "limitations": [
+    "Git blob SHA identifiers are not SHA256 file checksums",
+    "External expression workflow pending",
+    "Third-party redistribution rights and final release commit require verification"
+  ]
+}
