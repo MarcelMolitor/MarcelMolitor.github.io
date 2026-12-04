@@ -1,0 +1,3296 @@
+{
+  "run_id": 47442097934,
+  "workflow_commit": "cd796bb3240e13a58c24a0e78d22bb593ebe86de",
+  "results": [
+    {
+      "library": "PM051",
+      "raw_columns": 3106,
+      "author_qc_pass": 2635,
+      "mitochondrial_cutoff": 19.37317103572746,
+      "microglia_matches": 2459,
+      "top_level_matches": 2635,
+      "microglia_outside_qc": 0,
+      "top_level_outside_qc": 0,
+      "microglia_outside_top_level": 0,
+      "scope": "candidate positional join based on author nonhash code; QC concordance is necessary but does not independently prove matrix order"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "0",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "0",
+      "status": "GPR55_not_detected",
+      "eligible": 753,
+      "total_gene_umis": 1740501,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 15,
+          "umis": 16,
+          "cpm": 9.192755419272956
+        },
+        "AIF1": {
+          "positive": 438,
+          "umis": 984,
+          "cpm": 565.3544582852868
+        },
+        "APOE": {
+          "positive": 560,
+          "umis": 2362,
+          "cpm": 1357.08051877017
+        },
+        "C1QA": {
+          "positive": 440,
+          "umis": 1028,
+          "cpm": 590.6345356882874
+        },
+        "CX3CR1": {
+          "positive": 334,
+          "umis": 572,
+          "cpm": 328.6410062390082
+        },
+        "HLA-DRA": {
+          "positive": 516,
+          "umis": 1336,
+          "cpm": 767.5950775092919
+        },
+        "IL1B": {
+          "positive": 417,
+          "umis": 1454,
+          "cpm": 835.3916487264299
+        },
+        "LPL": {
+          "positive": 10,
+          "umis": 12,
+          "cpm": 6.894566564454717
+        },
+        "P2RY12": {
+          "positive": 329,
+          "umis": 530,
+          "cpm": 304.51002326341666
+        },
+        "TMEM119": {
+          "positive": 145,
+          "umis": 186,
+          "cpm": 106.86578174904812
+        },
+        "TREM2": {
+          "positive": 263,
+          "umis": 409,
+          "cpm": 234.98981040516495
+        },
+        "TYROBP": {
+          "positive": 414,
+          "umis": 820,
+          "cpm": 471.128715237739
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "1",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "1",
+      "status": "GPR55_not_detected",
+      "eligible": 498,
+      "total_gene_umis": 2768641,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 31,
+          "umis": 34,
+          "cpm": 12.28039316039891
+        },
+        "AIF1": {
+          "positive": 488,
+          "umis": 3503,
+          "cpm": 1265.2416835552172
+        },
+        "APOE": {
+          "positive": 489,
+          "umis": 6934,
+          "cpm": 2504.477828653119
+        },
+        "C1QA": {
+          "positive": 494,
+          "umis": 4326,
+          "cpm": 1562.4994356436966
+        },
+        "CX3CR1": {
+          "positive": 372,
+          "umis": 1062,
+          "cpm": 383.58169224540126
+        },
+        "HLA-DRA": {
+          "positive": 495,
+          "umis": 7506,
+          "cpm": 2711.0773841751243
+        },
+        "IL1B": {
+          "positive": 430,
+          "umis": 2900,
+          "cpm": 1047.4452989752012
+        },
+        "LPL": {
+          "positive": 18,
+          "umis": 19,
+          "cpm": 6.862572648458214
+        },
+        "P2RY12": {
+          "positive": 287,
+          "umis": 560,
+          "cpm": 202.26529911245265
+        },
+        "TMEM119": {
+          "positive": 163,
+          "umis": 225,
+          "cpm": 81.26730767911043
+        },
+        "TREM2": {
+          "positive": 429,
+          "umis": 1352,
+          "cpm": 488.3262221429214
+        },
+        "TYROBP": {
+          "positive": 490,
+          "umis": 2910,
+          "cpm": 1051.057179316495
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "10",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "10",
+      "status": "GPR55_not_detected",
+      "eligible": 30,
+      "total_gene_umis": 209356,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 8,
+          "umis": 8,
+          "cpm": 38.21242285867135
+        },
+        "AIF1": {
+          "positive": 28,
+          "umis": 184,
+          "cpm": 878.8857257494411
+        },
+        "APOE": {
+          "positive": 30,
+          "umis": 798,
+          "cpm": 3811.6891801524675
+        },
+        "C1QA": {
+          "positive": 29,
+          "umis": 163,
+          "cpm": 778.5781157454288
+        },
+        "CX3CR1": {
+          "positive": 19,
+          "umis": 53,
+          "cpm": 253.15730143869771
+        },
+        "HLA-DRA": {
+          "positive": 29,
+          "umis": 370,
+          "cpm": 1767.3245572135502
+        },
+        "IL1B": {
+          "positive": 15,
+          "umis": 60,
+          "cpm": 286.5931714400352
+        },
+        "LPL": {
+          "positive": 10,
+          "umis": 20,
+          "cpm": 95.53105714667838
+        },
+        "P2RY12": {
+          "positive": 13,
+          "umis": 25,
+          "cpm": 119.41382143334798
+        },
+        "TMEM119": {
+          "positive": 9,
+          "umis": 11,
+          "cpm": 52.542081430673115
+        },
+        "TREM2": {
+          "positive": 29,
+          "umis": 156,
+          "cpm": 745.1422457440914
+        },
+        "TYROBP": {
+          "positive": 30,
+          "umis": 209,
+          "cpm": 998.2995471827891
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "2",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "2",
+      "status": "GPR55_not_detected",
+      "eligible": 121,
+      "total_gene_umis": 434387,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 4,
+          "umis": 5,
+          "cpm": 11.510473379728214
+        },
+        "AIF1": {
+          "positive": 112,
+          "umis": 488,
+          "cpm": 1123.4222018614737
+        },
+        "APOE": {
+          "positive": 116,
+          "umis": 1133,
+          "cpm": 2608.2732678464135
+        },
+        "C1QA": {
+          "positive": 114,
+          "umis": 634,
+          "cpm": 1459.5280245495376
+        },
+        "CX3CR1": {
+          "positive": 74,
+          "umis": 154,
+          "cpm": 354.522580095629
+        },
+        "HLA-DRA": {
+          "positive": 118,
+          "umis": 1068,
+          "cpm": 2458.6371139099465
+        },
+        "IL1B": {
+          "positive": 85,
+          "umis": 341,
+          "cpm": 785.0142844974642
+        },
+        "LPL": {
+          "positive": 3,
+          "umis": 4,
+          "cpm": 9.208378703782572
+        },
+        "P2RY12": {
+          "positive": 64,
+          "umis": 105,
+          "cpm": 241.7199409742925
+        },
+        "TMEM119": {
+          "positive": 32,
+          "umis": 44,
+          "cpm": 101.29216574160829
+        },
+        "TREM2": {
+          "positive": 81,
+          "umis": 188,
+          "cpm": 432.7937990777809
+        },
+        "TYROBP": {
+          "positive": 114,
+          "umis": 395,
+          "cpm": 909.3273969985289
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "3",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "3",
+      "status": "GPR55_not_detected",
+      "eligible": 185,
+      "total_gene_umis": 1382018,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 22,
+          "umis": 29,
+          "cpm": 20.983807736223408
+        },
+        "AIF1": {
+          "positive": 185,
+          "umis": 2193,
+          "cpm": 1586.8100126047561
+        },
+        "APOE": {
+          "positive": 185,
+          "umis": 4903,
+          "cpm": 3547.710666575978
+        },
+        "C1QA": {
+          "positive": 185,
+          "umis": 2280,
+          "cpm": 1649.7614358134265
+        },
+        "CX3CR1": {
+          "positive": 132,
+          "umis": 337,
+          "cpm": 243.84631748645822
+        },
+        "HLA-DRA": {
+          "positive": 185,
+          "umis": 4819,
+          "cpm": 3486.929982098641
+        },
+        "IL1B": {
+          "positive": 165,
+          "umis": 1418,
+          "cpm": 1026.0358403436135
+        },
+        "LPL": {
+          "positive": 3,
+          "umis": 4,
+          "cpm": 2.894318308444608
+        },
+        "P2RY12": {
+          "positive": 84,
+          "umis": 145,
+          "cpm": 104.91903868111703
+        },
+        "TMEM119": {
+          "positive": 54,
+          "umis": 71,
+          "cpm": 51.374149974891786
+        },
+        "TREM2": {
+          "positive": 176,
+          "umis": 778,
+          "cpm": 562.9449109924763
+        },
+        "TYROBP": {
+          "positive": 184,
+          "umis": 1760,
+          "cpm": 1273.5000557156275
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "4",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "4",
+      "status": "GPR55_not_detected",
+      "eligible": 315,
+      "total_gene_umis": 1367163,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 19,
+          "umis": 25,
+          "cpm": 18.286041971586418
+        },
+        "AIF1": {
+          "positive": 268,
+          "umis": 1013,
+          "cpm": 740.9504206886816
+        },
+        "APOE": {
+          "positive": 305,
+          "umis": 3164,
+          "cpm": 2314.281471923977
+        },
+        "C1QA": {
+          "positive": 298,
+          "umis": 1349,
+          "cpm": 986.7148247868031
+        },
+        "CX3CR1": {
+          "positive": 225,
+          "umis": 596,
+          "cpm": 435.93924060262015
+        },
+        "HLA-DRA": {
+          "positive": 305,
+          "umis": 2149,
+          "cpm": 1571.8681678775683
+        },
+        "IL1B": {
+          "positive": 240,
+          "umis": 1361,
+          "cpm": 995.4921249331645
+        },
+        "LPL": {
+          "positive": 11,
+          "umis": 20,
+          "cpm": 14.628833577269134
+        },
+        "P2RY12": {
+          "positive": 180,
+          "umis": 410,
+          "cpm": 299.89108833401724
+        },
+        "TMEM119": {
+          "positive": 107,
+          "umis": 154,
+          "cpm": 112.64201854497233
+        },
+        "TREM2": {
+          "positive": 244,
+          "umis": 589,
+          "cpm": 430.81914885057597
+        },
+        "TYROBP": {
+          "positive": 291,
+          "umis": 983,
+          "cpm": 719.0071703227779
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "5",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "5",
+      "status": "GPR55_not_detected",
+      "eligible": 223,
+      "total_gene_umis": 587851,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 13,
+          "umis": 19,
+          "cpm": 32.32111538468081
+        },
+        "AIF1": {
+          "positive": 88,
+          "umis": 138,
+          "cpm": 234.75336437294484
+        },
+        "APOE": {
+          "positive": 149,
+          "umis": 585,
+          "cpm": 995.1501315809619
+        },
+        "C1QA": {
+          "positive": 96,
+          "umis": 194,
+          "cpm": 330.01559919095143
+        },
+        "CX3CR1": {
+          "positive": 96,
+          "umis": 158,
+          "cpm": 268.7755910936615
+        },
+        "HLA-DRA": {
+          "positive": 131,
+          "umis": 290,
+          "cpm": 493.32228745039134
+        },
+        "IL1B": {
+          "positive": 111,
+          "umis": 438,
+          "cpm": 745.0867651836945
+        },
+        "LPL": {
+          "positive": 4,
+          "umis": 4,
+          "cpm": 6.804445344143329
+        },
+        "P2RY12": {
+          "positive": 75,
+          "umis": 114,
+          "cpm": 193.92669230808488
+        },
+        "TMEM119": {
+          "positive": 43,
+          "umis": 54,
+          "cpm": 91.86001214593495
+        },
+        "TREM2": {
+          "positive": 64,
+          "umis": 85,
+          "cpm": 144.59446356304574
+        },
+        "TYROBP": {
+          "positive": 86,
+          "umis": 131,
+          "cpm": 222.84558502069402
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "6",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "6",
+      "status": "GPR55_not_detected",
+      "eligible": 159,
+      "total_gene_umis": 360698,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 1,
+          "umis": 1,
+          "cpm": 2.7724023975735936
+        },
+        "AIF1": {
+          "positive": 69,
+          "umis": 186,
+          "cpm": 515.6668459486884
+        },
+        "APOE": {
+          "positive": 89,
+          "umis": 261,
+          "cpm": 723.5970257667079
+        },
+        "C1QA": {
+          "positive": 79,
+          "umis": 190,
+          "cpm": 526.7564555389828
+        },
+        "CX3CR1": {
+          "positive": 51,
+          "umis": 86,
+          "cpm": 238.42660619132903
+        },
+        "HLA-DRA": {
+          "positive": 95,
+          "umis": 277,
+          "cpm": 767.9554641278854
+        },
+        "IL1B": {
+          "positive": 85,
+          "umis": 311,
+          "cpm": 862.2171456453875
+        },
+        "LPL": {
+          "positive": 4,
+          "umis": 4,
+          "cpm": 11.089609590294375
+        },
+        "P2RY12": {
+          "positive": 61,
+          "umis": 97,
+          "cpm": 268.92303256463856
+        },
+        "TMEM119": {
+          "positive": 13,
+          "umis": 14,
+          "cpm": 38.813633566030305
+        },
+        "TREM2": {
+          "positive": 46,
+          "umis": 73,
+          "cpm": 202.38537502287232
+        },
+        "TYROBP": {
+          "positive": 57,
+          "umis": 93,
+          "cpm": 257.8334229743442
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "7",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "7",
+      "status": "GPR55_not_detected",
+      "eligible": 16,
+      "total_gene_umis": 100112,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "AIF1": {
+          "positive": 16,
+          "umis": 120,
+          "cpm": 1198.6575035959725
+        },
+        "APOE": {
+          "positive": 16,
+          "umis": 302,
+          "cpm": 3016.621384049864
+        },
+        "C1QA": {
+          "positive": 16,
+          "umis": 214,
+          "cpm": 2137.605881412818
+        },
+        "CX3CR1": {
+          "positive": 8,
+          "umis": 14,
+          "cpm": 139.84337541953013
+        },
+        "HLA-DRA": {
+          "positive": 16,
+          "umis": 398,
+          "cpm": 3975.547386926642
+        },
+        "IL1B": {
+          "positive": 14,
+          "umis": 175,
+          "cpm": 1748.0421927441266
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "P2RY12": {
+          "positive": 10,
+          "umis": 12,
+          "cpm": 119.86575035959726
+        },
+        "TMEM119": {
+          "positive": 3,
+          "umis": 4,
+          "cpm": 39.95525011986575
+        },
+        "TREM2": {
+          "positive": 15,
+          "umis": 52,
+          "cpm": 519.4182515582547
+        },
+        "TYROBP": {
+          "positive": 16,
+          "umis": 87,
+          "cpm": 869.0266901070801
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "8",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "8",
+      "status": "GPR55_not_detected",
+      "eligible": 34,
+      "total_gene_umis": 117714,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "AIF1": {
+          "positive": 32,
+          "umis": 233,
+          "cpm": 1979.3737363440202
+        },
+        "APOE": {
+          "positive": 32,
+          "umis": 522,
+          "cpm": 4434.476782710638
+        },
+        "C1QA": {
+          "positive": 30,
+          "umis": 182,
+          "cpm": 1546.1202575734408
+        },
+        "CX3CR1": {
+          "positive": 19,
+          "umis": 27,
+          "cpm": 229.36948876089505
+        },
+        "HLA-DRA": {
+          "positive": 27,
+          "umis": 312,
+          "cpm": 2650.4918701258985
+        },
+        "IL1B": {
+          "positive": 18,
+          "umis": 50,
+          "cpm": 424.75831252017605
+        },
+        "LPL": {
+          "positive": 2,
+          "umis": 5,
+          "cpm": 42.4758312520176
+        },
+        "P2RY12": {
+          "positive": 16,
+          "umis": 29,
+          "cpm": 246.35982126170208
+        },
+        "TMEM119": {
+          "positive": 9,
+          "umis": 12,
+          "cpm": 101.94199500484224
+        },
+        "TREM2": {
+          "positive": 22,
+          "umis": 59,
+          "cpm": 501.2148087738077
+        },
+        "TYROBP": {
+          "positive": 32,
+          "umis": 186,
+          "cpm": 1580.1009225750547
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "9",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM051",
+      "csv_cluster": "9",
+      "status": "GPR55_not_detected",
+      "eligible": 30,
+      "total_gene_umis": 94255,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 2,
+          "umis": 2,
+          "cpm": 21.219033473025302
+        },
+        "AIF1": {
+          "positive": 19,
+          "umis": 47,
+          "cpm": 498.6472866160946
+        },
+        "APOE": {
+          "positive": 27,
+          "umis": 240,
+          "cpm": 2546.2840167630366
+        },
+        "C1QA": {
+          "positive": 30,
+          "umis": 216,
+          "cpm": 2291.6556150867327
+        },
+        "CX3CR1": {
+          "positive": 17,
+          "umis": 33,
+          "cpm": 350.1140523049175
+        },
+        "HLA-DRA": {
+          "positive": 30,
+          "umis": 426,
+          "cpm": 4519.65412975439
+        },
+        "IL1B": {
+          "positive": 22,
+          "umis": 99,
+          "cpm": 1050.3421569147524
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "P2RY12": {
+          "positive": 11,
+          "umis": 18,
+          "cpm": 190.97130125722774
+        },
+        "TMEM119": {
+          "positive": 4,
+          "umis": 4,
+          "cpm": 42.438066946050604
+        },
+        "TREM2": {
+          "positive": 25,
+          "umis": 68,
+          "cpm": 721.4471380828603
+        },
+        "TYROBP": {
+          "positive": 24,
+          "umis": 62,
+          "cpm": 657.7900376637845
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "raw_columns": 1634,
+      "author_qc_pass": 1287,
+      "mitochondrial_cutoff": 20.84390407097155,
+      "microglia_matches": 1141,
+      "top_level_matches": 1287,
+      "microglia_outside_qc": 0,
+      "top_level_outside_qc": 0,
+      "microglia_outside_top_level": 0,
+      "scope": "candidate positional join based on author nonhash code; QC concordance is necessary but does not independently prove matrix order"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "0",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "0",
+      "status": "GPR55_not_detected",
+      "eligible": 246,
+      "total_gene_umis": 691151,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 65,
+          "umis": 85,
+          "cpm": 122.98325546805256
+        },
+        "AIF1": {
+          "positive": 141,
+          "umis": 383,
+          "cpm": 554.1480805207545
+        },
+        "APOE": {
+          "positive": 235,
+          "umis": 2468,
+          "cpm": 3570.854994060632
+        },
+        "C1QA": {
+          "positive": 170,
+          "umis": 512,
+          "cpm": 740.7932564663872
+        },
+        "CX3CR1": {
+          "positive": 108,
+          "umis": 214,
+          "cpm": 309.6284314136853
+        },
+        "HLA-DRA": {
+          "positive": 202,
+          "umis": 931,
+          "cpm": 1347.0283628324346
+        },
+        "IL1B": {
+          "positive": 5,
+          "umis": 6,
+          "cpm": 8.681170974215476
+        },
+        "LPL": {
+          "positive": 6,
+          "umis": 6,
+          "cpm": 8.681170974215476
+        },
+        "P2RY12": {
+          "positive": 105,
+          "umis": 183,
+          "cpm": 264.775714713572
+        },
+        "TMEM119": {
+          "positive": 92,
+          "umis": 127,
+          "cpm": 183.7514522875609
+        },
+        "TREM2": {
+          "positive": 105,
+          "umis": 180,
+          "cpm": 260.43512922646426
+        },
+        "TYROBP": {
+          "positive": 162,
+          "umis": 348,
+          "cpm": 503.5079165044976
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "1",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "1",
+      "status": "GPR55_not_detected",
+      "eligible": 177,
+      "total_gene_umis": 1368212,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 89,
+          "umis": 155,
+          "cpm": 113.28653746641602
+        },
+        "AIF1": {
+          "positive": 175,
+          "umis": 1594,
+          "cpm": 1165.0241336868849
+        },
+        "APOE": {
+          "positive": 177,
+          "umis": 6690,
+          "cpm": 4889.5931332278915
+        },
+        "C1QA": {
+          "positive": 177,
+          "umis": 2434,
+          "cpm": 1778.9640786661716
+        },
+        "CX3CR1": {
+          "positive": 130,
+          "umis": 452,
+          "cpm": 330.35816086980674
+        },
+        "HLA-DRA": {
+          "positive": 177,
+          "umis": 5092,
+          "cpm": 3721.6454759934863
+        },
+        "IL1B": {
+          "positive": 10,
+          "umis": 15,
+          "cpm": 10.96321330320155
+        },
+        "LPL": {
+          "positive": 17,
+          "umis": 18,
+          "cpm": 13.15585596384186
+        },
+        "P2RY12": {
+          "positive": 131,
+          "umis": 299,
+          "cpm": 218.5333851771509
+        },
+        "TMEM119": {
+          "positive": 107,
+          "umis": 197,
+          "cpm": 143.98353471538036
+        },
+        "TREM2": {
+          "positive": 168,
+          "umis": 774,
+          "cpm": 565.7018064452
+        },
+        "TYROBP": {
+          "positive": 176,
+          "umis": 1666,
+          "cpm": 1217.6475575422521
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "10",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "10",
+      "status": "GPR55_not_detected",
+      "eligible": 8,
+      "total_gene_umis": 66909,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 5,
+          "umis": 13,
+          "cpm": 194.2937422469324
+        },
+        "AIF1": {
+          "positive": 7,
+          "umis": 72,
+          "cpm": 1076.0884185983948
+        },
+        "APOE": {
+          "positive": 8,
+          "umis": 290,
+          "cpm": 4334.245019354646
+        },
+        "C1QA": {
+          "positive": 7,
+          "umis": 51,
+          "cpm": 762.2292965071963
+        },
+        "CX3CR1": {
+          "positive": 1,
+          "umis": 1,
+          "cpm": 14.945672480533261
+        },
+        "HLA-DRA": {
+          "positive": 8,
+          "umis": 127,
+          "cpm": 1898.1004050277243
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "LPL": {
+          "positive": 1,
+          "umis": 2,
+          "cpm": 29.891344961066523
+        },
+        "P2RY12": {
+          "positive": 2,
+          "umis": 7,
+          "cpm": 104.61970736373283
+        },
+        "TMEM119": {
+          "positive": 1,
+          "umis": 1,
+          "cpm": 14.945672480533261
+        },
+        "TREM2": {
+          "positive": 6,
+          "umis": 29,
+          "cpm": 433.4245019354646
+        },
+        "TYROBP": {
+          "positive": 8,
+          "umis": 69,
+          "cpm": 1031.251401156795
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "11",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "11",
+      "status": "GPR55_not_detected",
+      "eligible": 1,
+      "total_gene_umis": 7940,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 1,
+          "umis": 2,
+          "cpm": 251.88916876574308
+        },
+        "AIF1": {
+          "positive": 1,
+          "umis": 9,
+          "cpm": 1133.5012594458437
+        },
+        "APOE": {
+          "positive": 1,
+          "umis": 33,
+          "cpm": 4156.171284634761
+        },
+        "C1QA": {
+          "positive": 1,
+          "umis": 9,
+          "cpm": 1133.5012594458437
+        },
+        "CX3CR1": {
+          "positive": 1,
+          "umis": 1,
+          "cpm": 125.94458438287154
+        },
+        "HLA-DRA": {
+          "positive": 1,
+          "umis": 19,
+          "cpm": 2392.947103274559
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "P2RY12": {
+          "positive": 1,
+          "umis": 5,
+          "cpm": 629.7229219143577
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "TREM2": {
+          "positive": 1,
+          "umis": 2,
+          "cpm": 251.88916876574308
+        },
+        "TYROBP": {
+          "positive": 1,
+          "umis": 3,
+          "cpm": 377.8337531486146
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "2",
+      "status": "GPR55_detected",
+      "eligible": 1,
+      "total_gene_umis": 11036,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 1,
+          "umis": 3,
+          "cpm": 271.83762232693005
+        },
+        "AIF1": {
+          "positive": 1,
+          "umis": 25,
+          "cpm": 2265.313519391084
+        },
+        "APOE": {
+          "positive": 1,
+          "umis": 28,
+          "cpm": 2537.1511417180136
+        },
+        "C1QA": {
+          "positive": 1,
+          "umis": 21,
+          "cpm": 1902.8633562885104
+        },
+        "CX3CR1": {
+          "positive": 1,
+          "umis": 4,
+          "cpm": 362.4501631025734
+        },
+        "HLA-DRA": {
+          "positive": 1,
+          "umis": 48,
+          "cpm": 4349.401957230881
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "P2RY12": {
+          "positive": 1,
+          "umis": 4,
+          "cpm": 362.4501631025734
+        },
+        "TMEM119": {
+          "positive": 1,
+          "umis": 1,
+          "cpm": 90.61254077564335
+        },
+        "TREM2": {
+          "positive": 1,
+          "umis": 6,
+          "cpm": 543.6752446538601
+        },
+        "TYROBP": {
+          "positive": 1,
+          "umis": 9,
+          "cpm": 815.5128669807901
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "2",
+      "status": "GPR55_not_detected",
+      "eligible": 98,
+      "total_gene_umis": 464507,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 38,
+          "umis": 61,
+          "cpm": 131.32202528702473
+        },
+        "AIF1": {
+          "positive": 95,
+          "umis": 502,
+          "cpm": 1080.7156835096134
+        },
+        "APOE": {
+          "positive": 98,
+          "umis": 2075,
+          "cpm": 4467.101679845514
+        },
+        "C1QA": {
+          "positive": 95,
+          "umis": 639,
+          "cpm": 1375.652035383751
+        },
+        "CX3CR1": {
+          "positive": 61,
+          "umis": 134,
+          "cpm": 288.4778916141199
+        },
+        "HLA-DRA": {
+          "positive": 98,
+          "umis": 1285,
+          "cpm": 2766.3738113742097
+        },
+        "IL1B": {
+          "positive": 4,
+          "umis": 7,
+          "cpm": 15.069740606707757
+        },
+        "LPL": {
+          "positive": 3,
+          "umis": 3,
+          "cpm": 6.45846026001761
+        },
+        "P2RY12": {
+          "positive": 65,
+          "umis": 127,
+          "cpm": 273.4081510074122
+        },
+        "TMEM119": {
+          "positive": 42,
+          "umis": 67,
+          "cpm": 144.23894580705996
+        },
+        "TREM2": {
+          "positive": 73,
+          "umis": 192,
+          "cpm": 413.341456641127
+        },
+        "TYROBP": {
+          "positive": 97,
+          "umis": 491,
+          "cpm": 1057.0346625562156
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "3",
+      "status": "GPR55_detected",
+      "eligible": 2,
+      "total_gene_umis": 20289,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "AIF1": {
+          "positive": 2,
+          "umis": 25,
+          "cpm": 1232.1947853516683
+        },
+        "APOE": {
+          "positive": 2,
+          "umis": 227,
+          "cpm": 11188.32865099315
+        },
+        "C1QA": {
+          "positive": 2,
+          "umis": 58,
+          "cpm": 2858.6919020158707
+        },
+        "CX3CR1": {
+          "positive": 2,
+          "umis": 15,
+          "cpm": 739.3168712110011
+        },
+        "HLA-DRA": {
+          "positive": 2,
+          "umis": 113,
+          "cpm": 5569.520429789541
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "P2RY12": {
+          "positive": 1,
+          "umis": 5,
+          "cpm": 246.4389570703337
+        },
+        "TMEM119": {
+          "positive": 1,
+          "umis": 2,
+          "cpm": 98.57558282813348
+        },
+        "TREM2": {
+          "positive": 2,
+          "umis": 10,
+          "cpm": 492.8779141406674
+        },
+        "TYROBP": {
+          "positive": 2,
+          "umis": 30,
+          "cpm": 1478.6337424220021
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "3",
+      "status": "GPR55_not_detected",
+      "eligible": 73,
+      "total_gene_umis": 781713,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 42,
+          "umis": 75,
+          "cpm": 95.94314025735788
+        },
+        "AIF1": {
+          "positive": 73,
+          "umis": 1071,
+          "cpm": 1370.0680428750704
+        },
+        "APOE": {
+          "positive": 73,
+          "umis": 4043,
+          "cpm": 5171.974880806639
+        },
+        "C1QA": {
+          "positive": 73,
+          "umis": 1196,
+          "cpm": 1529.9732766373336
+        },
+        "CX3CR1": {
+          "positive": 55,
+          "umis": 206,
+          "cpm": 263.52382524020965
+        },
+        "HLA-DRA": {
+          "positive": 73,
+          "umis": 2992,
+          "cpm": 3827.49167533353
+        },
+        "IL1B": {
+          "positive": 4,
+          "umis": 6,
+          "cpm": 7.675451220588631
+        },
+        "LPL": {
+          "positive": 5,
+          "umis": 5,
+          "cpm": 6.396209350490525
+        },
+        "P2RY12": {
+          "positive": 52,
+          "umis": 147,
+          "cpm": 188.04855490442145
+        },
+        "TMEM119": {
+          "positive": 49,
+          "umis": 116,
+          "cpm": 148.39205693138018
+        },
+        "TREM2": {
+          "positive": 70,
+          "umis": 405,
+          "cpm": 518.0929573897325
+        },
+        "TYROBP": {
+          "positive": 73,
+          "umis": 1155,
+          "cpm": 1477.5243599633113
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "4",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "4",
+      "status": "GPR55_not_detected",
+      "eligible": 138,
+      "total_gene_umis": 814760,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 73,
+          "umis": 130,
+          "cpm": 159.55618832539645
+        },
+        "AIF1": {
+          "positive": 118,
+          "umis": 505,
+          "cpm": 619.8144238794246
+        },
+        "APOE": {
+          "positive": 138,
+          "umis": 4238,
+          "cpm": 5201.531739407924
+        },
+        "C1QA": {
+          "positive": 138,
+          "umis": 1147,
+          "cpm": 1407.776523147921
+        },
+        "CX3CR1": {
+          "positive": 104,
+          "umis": 286,
+          "cpm": 351.0236143158722
+        },
+        "HLA-DRA": {
+          "positive": 138,
+          "umis": 2307,
+          "cpm": 2831.5086651283814
+        },
+        "IL1B": {
+          "positive": 7,
+          "umis": 9,
+          "cpm": 11.046197653296677
+        },
+        "LPL": {
+          "positive": 10,
+          "umis": 11,
+          "cpm": 13.50090824291816
+        },
+        "P2RY12": {
+          "positive": 86,
+          "umis": 200,
+          "cpm": 245.47105896214836
+        },
+        "TMEM119": {
+          "positive": 85,
+          "umis": 155,
+          "cpm": 190.24007069566497
+        },
+        "TREM2": {
+          "positive": 118,
+          "umis": 352,
+          "cpm": 432.0290637733811
+        },
+        "TYROBP": {
+          "positive": 132,
+          "umis": 622,
+          "cpm": 763.4149933722814
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "5",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "5",
+      "status": "GPR55_not_detected",
+      "eligible": 99,
+      "total_gene_umis": 377411,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 51,
+          "umis": 73,
+          "cpm": 193.42308517769752
+        },
+        "AIF1": {
+          "positive": 49,
+          "umis": 98,
+          "cpm": 259.6638677727994
+        },
+        "APOE": {
+          "positive": 95,
+          "umis": 794,
+          "cpm": 2103.807255220436
+        },
+        "C1QA": {
+          "positive": 66,
+          "umis": 146,
+          "cpm": 386.84617035539503
+        },
+        "CX3CR1": {
+          "positive": 47,
+          "umis": 78,
+          "cpm": 206.6712416967179
+        },
+        "HLA-DRA": {
+          "positive": 73,
+          "umis": 227,
+          "cpm": 601.4663059635252
+        },
+        "IL1B": {
+          "positive": 5,
+          "umis": 12,
+          "cpm": 31.795575645648906
+        },
+        "LPL": {
+          "positive": 4,
+          "umis": 5,
+          "cpm": 13.248156519020378
+        },
+        "P2RY12": {
+          "positive": 36,
+          "umis": 85,
+          "cpm": 225.21866082334643
+        },
+        "TMEM119": {
+          "positive": 49,
+          "umis": 66,
+          "cpm": 174.875666051069
+        },
+        "TREM2": {
+          "positive": 35,
+          "umis": 62,
+          "cpm": 164.2771408358527
+        },
+        "TYROBP": {
+          "positive": 55,
+          "umis": 84,
+          "cpm": 222.56902951954237
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "6",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "6",
+      "status": "GPR55_not_detected",
+      "eligible": 174,
+      "total_gene_umis": 618294,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 53,
+          "umis": 64,
+          "cpm": 103.51062763022122
+        },
+        "AIF1": {
+          "positive": 106,
+          "umis": 264,
+          "cpm": 426.98133897466255
+        },
+        "APOE": {
+          "positive": 165,
+          "umis": 1438,
+          "cpm": 2325.754414566533
+        },
+        "C1QA": {
+          "positive": 109,
+          "umis": 307,
+          "cpm": 496.5275419137174
+        },
+        "CX3CR1": {
+          "positive": 50,
+          "umis": 87,
+          "cpm": 140.70975943483197
+        },
+        "HLA-DRA": {
+          "positive": 139,
+          "umis": 522,
+          "cpm": 844.2585566089919
+        },
+        "IL1B": {
+          "positive": 6,
+          "umis": 8,
+          "cpm": 12.938828453777653
+        },
+        "LPL": {
+          "positive": 4,
+          "umis": 5,
+          "cpm": 8.086767783611032
+        },
+        "P2RY12": {
+          "positive": 67,
+          "umis": 129,
+          "cpm": 208.63860881716465
+        },
+        "TMEM119": {
+          "positive": 44,
+          "umis": 57,
+          "cpm": 92.18915273316577
+        },
+        "TREM2": {
+          "positive": 64,
+          "umis": 92,
+          "cpm": 148.796527218443
+        },
+        "TYROBP": {
+          "positive": 89,
+          "umis": 171,
+          "cpm": 276.5674581994973
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "7",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "7",
+      "status": "GPR55_not_detected",
+      "eligible": 37,
+      "total_gene_umis": 325237,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 19,
+          "umis": 31,
+          "cpm": 95.3151086745973
+        },
+        "AIF1": {
+          "positive": 37,
+          "umis": 456,
+          "cpm": 1402.0545017940763
+        },
+        "APOE": {
+          "positive": 37,
+          "umis": 1423,
+          "cpm": 4375.270956256514
+        },
+        "C1QA": {
+          "positive": 37,
+          "umis": 492,
+          "cpm": 1512.7430150936086
+        },
+        "CX3CR1": {
+          "positive": 22,
+          "umis": 57,
+          "cpm": 175.25681272425953
+        },
+        "HLA-DRA": {
+          "positive": 37,
+          "umis": 1064,
+          "cpm": 3271.4605041861782
+        },
+        "IL1B": {
+          "positive": 1,
+          "umis": 2,
+          "cpm": 6.149361849974019
+        },
+        "LPL": {
+          "positive": 4,
+          "umis": 4,
+          "cpm": 12.298723699948038
+        },
+        "P2RY12": {
+          "positive": 25,
+          "umis": 51,
+          "cpm": 156.8087271743375
+        },
+        "TMEM119": {
+          "positive": 21,
+          "umis": 42,
+          "cpm": 129.1365988494544
+        },
+        "TREM2": {
+          "positive": 35,
+          "umis": 165,
+          "cpm": 507.32235262285656
+        },
+        "TYROBP": {
+          "positive": 37,
+          "umis": 417,
+          "cpm": 1282.141945719583
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "8",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "8",
+      "status": "GPR55_not_detected",
+      "eligible": 36,
+      "total_gene_umis": 159869,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 4,
+          "umis": 7,
+          "cpm": 43.78584966441274
+        },
+        "AIF1": {
+          "positive": 36,
+          "umis": 243,
+          "cpm": 1519.994495493185
+        },
+        "APOE": {
+          "positive": 36,
+          "umis": 1206,
+          "cpm": 7543.676385040251
+        },
+        "C1QA": {
+          "positive": 36,
+          "umis": 360,
+          "cpm": 2251.843697026941
+        },
+        "CX3CR1": {
+          "positive": 15,
+          "umis": 52,
+          "cpm": 325.26631179278036
+        },
+        "HLA-DRA": {
+          "positive": 36,
+          "umis": 762,
+          "cpm": 4766.402492040358
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "LPL": {
+          "positive": 3,
+          "umis": 4,
+          "cpm": 25.020485522521565
+        },
+        "P2RY12": {
+          "positive": 15,
+          "umis": 28,
+          "cpm": 175.14339865765095
+        },
+        "TMEM119": {
+          "positive": 18,
+          "umis": 23,
+          "cpm": 143.867791754499
+        },
+        "TREM2": {
+          "positive": 32,
+          "umis": 110,
+          "cpm": 688.063351869343
+        },
+        "TYROBP": {
+          "positive": 34,
+          "umis": 293,
+          "cpm": 1832.7505645247047
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "9",
+      "status": "GPR55_detected",
+      "eligible": 0,
+      "total_gene_umis": 0,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "AIF1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "APOE": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "C1QA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "CX3CR1": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "HLA-DRA": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "LPL": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "P2RY12": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TMEM119": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TREM2": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        },
+        "TYROBP": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": null
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    },
+    {
+      "library": "PM057",
+      "csv_cluster": "9",
+      "status": "GPR55_not_detected",
+      "eligible": 24,
+      "total_gene_umis": 93726,
+      "missing_or_ambiguous_markers": [],
+      "markers": {
+        "ABCA1": {
+          "positive": 8,
+          "umis": 11,
+          "cpm": 117.36337835819303
+        },
+        "AIF1": {
+          "positive": 13,
+          "umis": 33,
+          "cpm": 352.0901350745791
+        },
+        "APOE": {
+          "positive": 24,
+          "umis": 408,
+          "cpm": 4353.114397285705
+        },
+        "C1QA": {
+          "positive": 23,
+          "umis": 171,
+          "cpm": 1824.4670635682735
+        },
+        "CX3CR1": {
+          "positive": 14,
+          "umis": 32,
+          "cpm": 341.42073704201607
+        },
+        "HLA-DRA": {
+          "positive": 24,
+          "umis": 370,
+          "cpm": 3947.677272048311
+        },
+        "IL1B": {
+          "positive": 0,
+          "umis": 0,
+          "cpm": 0
+        },
+        "LPL": {
+          "positive": 2,
+          "umis": 2,
+          "cpm": 21.338796065126004
+        },
+        "P2RY12": {
+          "positive": 16,
+          "umis": 33,
+          "cpm": 352.0901350745791
+        },
+        "TMEM119": {
+          "positive": 11,
+          "umis": 20,
+          "cpm": 213.38796065126004
+        },
+        "TREM2": {
+          "positive": 18,
+          "umis": 41,
+          "cpm": 437.4453193350831
+        },
+        "TYROBP": {
+          "positive": 22,
+          "umis": 72,
+          "cpm": 768.1966583445362
+        }
+      },
+      "scope": "post-result marker context only; provisional positional mapping; no tests, no cell-state or receptor protein inference"
+    }
+  ]
+}
