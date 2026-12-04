@@ -33,6 +33,24 @@ jobs:
           assert len(urls) <= 500, 'Audit limit exceeded; review before increasing'
           assert all(urlsplit(u).scheme == 'https' and urlsplit(u).netloc == HOST
                      and not urlsplit(u).fragment for u in urls), 'Invalid sitemap URL'
+          # Validate all declared language clusters, including self references.
+          alternate = {}
+          for entry in root.findall('{*}url'):
+              loc = entry.find('{*}loc').text.strip()
+              links = [(x.get('hreflang'), x.get('href'))
+                       for x in entry.findall('{http://www.w3.org/1999/xhtml}link')
+                       if x.get('rel') == 'alternate']
+              if not links:
+                  continue
+              assert all(lang and href for lang, href in links), f'Invalid language link: {loc}'
+              assert len({lang for lang, _ in links}) == len(links), f'Duplicate language code: {loc}'
+              assert any(href == loc and lang != 'x-default' for lang, href in links), f'Missing self reference: {loc}'
+              alternate[loc] = dict(links)
+          for loc, links in alternate.items():
+              for lang, href in links.items():
+                  assert href in alternate, f'Alternate not in sitemap: {loc} -> {href}'
+                  assert alternate[href] == links, f'Inconsistent language cluster: {loc} -> {href}'
+          print(f'Validated language annotations on {len(alternate)} sitemap URLs.')
           class Head(HTMLParser):
               def __init__(self):
                   super().__init__()
