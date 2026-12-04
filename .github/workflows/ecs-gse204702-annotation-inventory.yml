@@ -1,0 +1,21 @@
+name: ECS annotation source inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse204702-annotation-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inventory public upstream repository without executing its code
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --filter=blob:none --no-checkout https://github.com/jtuddenham/single-cell-microglia-v2.git upstream
+          git -C upstream rev-parse HEAD
+          git -C upstream ls-tree -r -l HEAD intermediate_data
+          git -C upstream ls-tree -r HEAD
