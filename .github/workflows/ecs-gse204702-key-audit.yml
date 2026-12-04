@@ -1,0 +1,57 @@
+name: ECS annotation key audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse204702-key-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install h5py==3.13.0 numpy==2.2.6
+      - name: Fetch pinned annotations and pilot matrices
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/jtuddenham/single-cell-microglia-v2.git
+          git -C upstream fetch --depth 1 origin d54e6fc33141b57896f000b7f7202cf540753f63
+          git -C upstream checkout --detach FETCH_HEAD
+          for entry in GSM6186064_PM057 GSM6186058_PM051; do
+            accession="${entry%%_*}"
+            file="${entry}_filtered_feature_bc_matrix.h5"
+            curl --fail --location --retry 2 --max-time 120 --max-filesize 30000000 "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6186nnn/${accession}/suppl/${file}" -o "$file"
+          done
+      - name: Inspect identifier patterns and exact candidate joins
+        run: |
+          python - <<'PY'
+          import csv, re, json, hashlib
+          from collections import Counter
+          from pathlib import Path
+          import h5py
+          root = Path("upstream/intermediate_data")
+          tables = {}
+          for name, expected in (("microglia_IDs.csv","1d52ba7ec158c6e5d03d61161f0c90c63233b5512b7faa93733e2683ad25df21"),("top_level_IDs.csv","572ed2e62887e64a482020368adc1806b21eae5b0253e9e2b8c5e0cb8bcd2d3d")):
+              p = root / name
+              assert hashlib.sha256(p.read_bytes()).hexdigest() == expected
+              with p.open(newline="", encoding="utf-8-sig") as f:
+                  reader = csv.reader(f)
+                  next(reader)
+                  rows = list(reader)
+              tables[name] = Counter(r[0] for r in rows)
+              print(json.dumps({"table":name,"rows":len(rows),"unique_keys":len(tables[name]),"duplicate_keys":sum(v>1 for v in tables[name].values()),"key_shapes":Counter(re.sub(r"[ACGT]{12,}", "<DNA>", re.sub(r"[0-9]+", "<n>", r[0])) for r in rows).most_common(10)}))
+          for p in sorted(Path(".").glob("*.h5")):
+              library=p.name.split("_")[1]
+              with h5py.File(p) as f:
+                  barcodes=f["matrix/barcodes"].asstr()[:]
+              assert len(set(barcodes)) == len(barcodes)
+              for table, keys in tables.items():
+                  for label, fn in (("raw",lambda b:b),("prefix_underscore",lambda b:library+"_"+b),("suffix_underscore",lambda b:b+"_"+library),("prefix_colon",lambda b:library+":"+b),("suffix_colon",lambda b:b+":"+library)):
+                      counts=[keys[fn(b)] for b in barcodes]
+                      print(json.dumps({"library":library,"table":table,"candidate":label,"total":len(counts),"unique_matches":sum(v==1 for v in counts),"ambiguous":sum(v>1 for v in counts)}))
+          PY
