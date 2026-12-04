@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://marcelmolitor.github.io/police-radar/regional-statistik-schema.json",
+  "title": "MOLITOR Regionalstatistik – Datensatzschema",
+  "description": "Struktur des maschinenlesbaren regionalen Statistikdatensatzes (Schema 1.0).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "title",
+    "language",
+    "unit",
+    "geography",
+    "years",
+    "source",
+    "methodology",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "dataset_id": {
+      "const": "molitor-regional-statistik"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "const": "de"
+    },
+    "unit": {
+      "const": "Fälle je 100000 Einwohner"
+    },
+    "geography": {
+      "type": "string",
+      "minLength": 1
+    },
+    "years": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1900,
+        "maximum": 2100
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "url",
+        "underlying_data",
+        "verified_on"
+      ],
+      "properties": {
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "underlying_data": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified_on": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "methodology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "interpretation",
+        "limitations"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "region",
+          "year",
+          "rate_per_100000"
+        ],
+        "properties": {
+          "region": {
+            "enum": [
+              "Baden-Württemberg",
+              "Bayern",
+              "Berlin",
+              "Brandenburg",
+              "Bremen",
+              "Hamburg",
+              "Hessen",
+              "Mecklenburg-Vorpommern",
+              "Niedersachsen",
+              "Nordrhein-Westfalen",
+              "Rheinland-Pfalz",
+              "Saarland",
+              "Sachsen",
+              "Sachsen-Anhalt",
+              "Schleswig-Holstein",
+              "Thüringen",
+              "Deutschland"
+            ]
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "rate_per_100000": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}
