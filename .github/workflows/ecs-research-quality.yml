@@ -23,6 +23,9 @@ jobs:
         run: |
           set -o pipefail
           python3 research-notes/validate_dataset.py | tee ecs-quality-report.json
+      - name: Validate MOL-ECS-004 candidate register
+        if: always()
+        run: python3 research-notes/validate_mol_ecs_004_candidates.py
       - name: Validate microglia research index
         if: always()
         run: python3 research-notes/validate_microglia_index.py
