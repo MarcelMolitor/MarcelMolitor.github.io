@@ -32,3 +32,18 @@ The same matrices were screened for at least 0, 1, 2 or 3 detected markers among
 Both double-positive barcodes retain at least three markers, but there are no GPR55-positive barcodes with more than one GPR55 UMI. The sum of per-sample descriptive independent-detection expectations (GPR55+ × CNR2+ / eligible) for transplanted barcodes with >=2 markers is 0.254 versus 2 observed. This is **not** an enrichment test or evidence of receptor co-expression: sparse counts, variable cell depth, ambient RNA, doublets and marker-based selection violate a simple independence interpretation. The strongly differing marker-filter retention (5,061/13,534 vs 17,933/19,090 at >=2) prevents treating filtered groups as matched populations. No cell-level statistical tests.
 
 [Marker sensitivity code](gse139193_marker_screen.py) · [Aggregate JSON](gse139193-marker-results.json). Same inputs and dependencies as primary analysis. Run `python3 gse139193_marker_screen.py /path/to/files`. No barcode identities or individual expression records released.
+
+## Reporting standards self-audit (2026-12-04)
+Document review against [MOLITOR research standards](/research-notes/research-standards.html); not an independent reproduction or peer review.
+
+| Requirement | Assessment from this report |
+|---|---|
+| Exploratory versus confirmatory | Explicitly exploratory; marker sensitivity was post-result. |
+| Biological replication | Six samples from one iPSC line; no donor-level generalization or barcode-level inference. |
+| Effect size and uncertainty | Descriptive counts and median aggregate CPM reported; uncertainty intervals not provided. |
+| Sensitivity and exclusions | UMI and marker thresholds documented; ambient RNA and doublets remain unresolved. |
+| Multiple testing | No inferential tests reported; any future target panel requires a prespecified multiplicity strategy. |
+| Counter-evidence | CNR2 direction conflicts with the earlier bulk pattern; universal opposition not supported. |
+| Reproducibility | Code, inputs and aggregate outputs linked; independent rerun not verified in this audit. |
+
+**Next validation gate:** independently sourced donor-level data, predefined cell-type and ambient-RNA quality control, and sample-level analysis with uncertainty estimates. Until then, rare GPR55/CNR2 co-detection is a descriptive observation, not verified receptor co-expression.
