@@ -16,7 +16,7 @@ def fetch(url):
 
 def polar_geometry(d, chain, mapping):
     import math
-    wanted = {101:{"OH"},277:{"OG"},278:{"N","CA","CB","OD1","ND2","CG"}}
+    wanted = {101:{"N","CA","CB","CG","CD1","CD2","OH"},277:{"CA","OG"},278:{"N","CA","CB","OD1","ND2","CG"}}
     coords = {}
     labels = set()
     keys = ["auth_asym_id","label_asym_id","label_seq_id","label_comp_id","label_atom_id",
@@ -42,17 +42,27 @@ def polar_geometry(d, chain, mapping):
     o = math.dist(y,coords[278,"OD1"])
     n = math.dist(y,coords[278,"ND2"])
     from Bio.PDB.vectors import Vector, calc_dihedral
-    def torsion(atoms):
-        angle = math.degrees(calc_dihedral(*(Vector(*coords[278,a]) for a in atoms)))
+    def torsion(atoms, position=278):
+        angle = math.degrees(calc_dihedral(*(Vector(*coords[position,a]) for a in atoms)))
         if not math.isfinite(angle):
-            raise ValueError("Invalid N278 torsion")
+            raise ValueError("Invalid sidechain torsion")
         return angle
     chi1 = torsion(("N","CA","CB","CG"))
     chi2 = torsion(("CA","CB","CG","OD1"))
     chi2_nd2 = torsion(("CA","CB","CG","ND2"))
     ca_distance = math.dist(y,coords[278,"CA"])
     cg_distance = math.dist(y,coords[278,"CG"])
-    return {"N278_chi1_deg":chi1,"N278_chi2_OD1_deg":chi2,
+    ychi1 = torsion(("N","CA","CB","CG"),101)
+    ychi2 = torsion(("CA","CB","CG","CD1"),101)
+    ychi2_cd2 = torsion(("CA","CB","CG","CD2"),101)
+    return {"Y101_chi1_deg":ychi1,"Y101_chi2_CD1_deg":ychi2,
+            "Y101_chi2_CD2_deg":ychi2_cd2,
+            "Y101_CA_N278_CA_A":math.dist(coords[101,"CA"],coords[278,"CA"]),
+            "Y101_CA_S277_CA_A":math.dist(coords[101,"CA"],coords[277,"CA"]),
+            "Y101_CA_N278_CG_A":math.dist(coords[101,"CA"],coords[278,"CG"]),
+            "Y101_CG_N278_CA_A":math.dist(coords[101,"CG"],coords[278,"CA"]),
+            "Y101_CA_OH_A":math.dist(coords[101,"CA"],y),
+            "N278_chi1_deg":chi1,"N278_chi2_OD1_deg":chi2,
             "N278_chi2_ND2_deg":chi2_nd2,
             "Y101_OH_N278_CA_A":ca_distance,"Y101_OH_N278_CG_A":cg_distance,
             "Y101_OH_S277_OG_A":s,"Y101_OH_N278_OD1_A":o,
