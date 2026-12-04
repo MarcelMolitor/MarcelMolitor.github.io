@@ -1,0 +1,15 @@
+{
+  "run_id": 47450890362,
+  "conclusion": "success",
+  "source_commit": "81b22bcc154f6a78fa0150ea8b4b9c8f948d206c",
+  "source_files": 18,
+  "archive_sha256": "d24170fde8739b742712edf7df52af00f5c7819fe3f1980541362430d394f617",
+  "artifact_url": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/47450890362/artifacts/15902277142",
+  "status": "review package only",
+  "limitations": [
+    "Artifact retention is finite and download may require login",
+    "Not complete end-to-end reproduction bundle",
+    "Author review and third-party rights review pending",
+    "No Zenodo deposition or DOI"
+  ]
+}
