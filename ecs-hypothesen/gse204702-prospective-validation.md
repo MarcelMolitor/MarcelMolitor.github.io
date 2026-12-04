@@ -19,3 +19,6 @@ Repeat at additional minima 0 and 2000; report raw target UMI counts and CPM, CN
 
 ## Interpretation
 Detection is not receptor protein or activity. Sparse counts, sequencing depth, ambient RNA, doublets, tissue composition and donor dependence are limitations. Filtered matrices alone do not establish ambient contamination rates. No disease or causal comparisons. Report discordant and null observations. Preserve raw aggregate results, scripts, checksums and workflow logs. Amendments must be dated and distinguish pre-outcome decisions from post-outcome exploration.
+
+## Implementation audit
+The prospective endpoint module passed all six synthetic regression tests in [run 47443719566](https://github.com/MarcelMolitor/marcelmolitor.github.io/actions/runs/47443719566), workflow commit `a6e9d76b56769558adc9bcb73c54c639c85035d9`. Tested primary difference, minimum group size, zero-zero pairs, invalid annotation subset, invalid UMI counts and inconsistent array lengths. These tests validate selected software behavior only, not biological findings or the real-data mapping. The independent reader verification [run 47443096392](https://github.com/MarcelMolitor/marcelmolitor.github.io/actions/runs/47443096392) was still in progress at this audit; no prospective expression outcomes were examined. Frozen selection and endpoints remain unchanged.
