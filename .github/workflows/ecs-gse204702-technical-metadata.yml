@@ -1,0 +1,90 @@
+name: ECS post-outcome technical metadata audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse204702-technical-metadata.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - name: Fetch pinned author metadata
+        run: |
+          git init upstream
+          git -C upstream remote add origin https://github.com/jtuddenham/single-cell-microglia-v2.git
+          git -C upstream fetch --depth 1 origin d54e6fc33141b57896f000b7f7202cf540753f63
+          git -C upstream checkout --detach FETCH_HEAD
+      - name: Audit technical metadata join without individual demographic attributes
+        run: |
+          python - <<'PY'
+          import json,hashlib,collections
+          from pathlib import Path
+          from openpyxl import load_workbook
+          p=next(Path("upstream/intermediate_data").glob("Table S1*.xlsx"))
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="51b9089bafbb17a5c176282250b8d5cd90fcdc103d16086b14d3fdfe4d90ee7f"
+          w=load_workbook(p,read_only=True,data_only=True)
+          def records(sheet):
+              it=iter(sheet.values)
+              header=next(it)
+              return [dict(zip(header,r)) for r in it]
+          def clean(v):
+              return str(v).strip() if v is not None else ""
+          demo=records(w.worksheets[0])
+          metrics=records(w.worksheets[1])
+          by_id=collections.defaultdict(list)
+          for r in metrics:
+              if clean(r["Donor ID"]):
+                  by_id[clean(r["Donor ID"])].append(r)
+          manifest=json.loads(Path("ecs-hypothesen/gse204702-prospective-selection.json").read_text())
+          results=json.loads(Path("ecs-hypothesen/gse204702-prospective-results.json").read_text())
+          assert manifest["run_id"]==47442801948 and results["run_id"]==47444092765
+          outcome={r["library"]:r for r in results["results"]}
+          fields=["Estimated.Number.of.Cells","Mean.Reads.per.Cell","Median.Genes.per.Cell","Sequencing.Saturation","Median.UMI.Counts.per.Cell","Fraction.Reads.in.Cells","Reads.Mapped.Confidently.to.Transcriptome"]
+          assert all(k in metrics[0] for k in fields)
+          rows=[]
+          for r in manifest["selection"]:
+              lib=r["library"]
+              matches=[d for d in demo if clean(d["Sequencing ID"])==lib]
+              out={"library":lib,"metadata_rows":len(matches)}
+              if len(matches)==1:
+                  d=matches[0]
+                  out["chemistry"]=d.get("10x Chemistry Version")
+                  out["sequencer"]=d.get("Sequencer")
+                  out["sample_type"]=d.get("Sample type")
+                  out["gating_strategy"]=d.get("Gating strategy")
+                  # The metrics sheet labels its key Donor ID. Check exact
+                  # library and sample keys separately; never assume a donor-level
+                  # row is a unique library-specific measurement.
+                  keys={"library":lib,"sample":clean(d.get("Sample ID")),"donor":clean(d.get("Donor ID"))}
+                  out["metric_match_counts"]={k:len(by_id[v]) if v else 0 for k,v in keys.items()}
+                  candidate_keys={v for k,v in keys.items() if k in ("library","sample") and v and len(by_id[v])==1}
+                  # Require the key itself to be unique to this sequencing library.
+                  safe_keys={v for v in candidate_keys if {clean(a["Sequencing ID"]) for a in demo if v in {clean(a.get("Sequencing ID")),clean(a.get("Sample ID"))}}=={lib}}
+                  if len(safe_keys)==1:
+                      row=by_id[next(iter(safe_keys))][0]
+                      out["metrics"]={k:row[k] for k in fields}
+                      out["metric_status"]="candidate_library_or_sample_key"
+                  else:
+                      out["metric_status"]="unresolved_or_ambiguous"
+              x=outcome[lib]
+              m=next(y for y in x["rows"] if y["threshold"]==1000 and y["group"]=="microglia")
+              out["microglia_barcodes"]=m["eligible"]
+              out["GPR55_positive"]=m["targets"]["GPR55"]["positive"]
+              out["mean_RNA_UMI"]=m["total_gene_umis"]/m["eligible"] if m["eligible"] else None
+              rows.append(out)
+          result={"rows":rows,"scope":"post-outcome descriptive technical metadata audit; candidate metric joins require confirmation of key semantics; no causal or statistical model"}
+          print(json.dumps(result,default=str))
+          Path("technical-metadata.json").write_text(json.dumps(result,indent=2,default=str))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: technical-metadata
+          path: technical-metadata.json
