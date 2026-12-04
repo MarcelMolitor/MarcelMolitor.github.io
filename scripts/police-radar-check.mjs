@@ -950,6 +950,33 @@ try {
   });
 } catch (error) { errors.push('Dataset documentation setup: ' + error.message); }
 
+
+try {
+  const dir = dirname(file);
+  const schema = JSON.parse(readFileSync(resolve(dir,'regional-statistik-schema.json'),'utf8'));
+  const json = JSON.parse(readFileSync(resolve(dir,'regional-statistik.json'),'utf8'));
+  const docs = readFileSync(resolve(dir,'daten.html'),'utf8');
+  test('Dataset schema: required fields and version', () => {
+    assert.equal(schema.properties.schema_version.const,json.schema_version);
+    for (const key of schema.required) assert.ok(Object.hasOwn(json,key));
+    assert.ok(docs.includes('href="regional-statistik-schema.json" download'));
+  });
+  test('Dataset schema: record types and supported regions', () => {
+    const regions = schema.properties.records.items.properties.region.enum;
+    assert.equal(regions.length,17);
+    for (const row of json.records) {
+      assert.ok(regions.includes(row.region));
+      assert.ok(json.years.includes(row.year));
+      assert.ok(Number.isInteger(row.rate_per_100000) && row.rate_per_100000 >= 0);
+    }
+  });
+  test('Dataset schema: unique complete region-year coverage', () => {
+    const keys = new Set(json.records.map(row=>row.region+'|'+row.year));
+    assert.equal(keys.size,json.records.length);
+    assert.equal(keys.size,17*json.years.length);
+  });
+} catch (error) { errors.push('Dataset schema setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
