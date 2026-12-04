@@ -813,6 +813,35 @@ try {
   });
 } catch (error) { errors.push('All-region change setup: ' + error.message); }
 
+
+try {
+  const { $, document } = fakePage();
+  const source = extract('const data=[["Baden-Württemberg"', 'function render(){const y=Number(year.value),selected=land.value;');
+  const { statAllChanges, statBaselineYears, syncChangeBaseline, renderAllChanges } = runInNewContext(source + ';({statAllChanges,statBaselineYears,syncChangeBaseline,renderAllChanges})', { document });
+  test('Regional baseline: all earlier available years', () =>
+    assert.equal(JSON.stringify(statBaselineYears(2025)), JSON.stringify([2000,2015,2020,2024])));
+  test('Regional baseline: long-term difference', () => {
+    const de = statAllChanges(2025,2000).find(r => r.region === 'Deutschland');
+    assert.equal(de.previous, 7625); assert.equal(de.current, 6591); assert.equal(de.difference, -1034);
+  });
+  test('Regional baseline: invalid or later baseline rejected', () => {
+    assert.equal(statAllChanges(2025,2025).length, 0);
+    assert.equal(statAllChanges(2024,2025).length, 0);
+    assert.equal(statAllChanges(2025,2021).length, 0);
+  });
+  test('Regional baseline: initial default and retained selection', () => {
+    $('stat-all-baseline').value = '';
+    assert.equal(syncChangeBaseline('',2025),2024);
+    $('stat-all-baseline').value = '2000';
+    assert.equal(syncChangeBaseline('',2024),2000);
+  });
+  renderAllChanges('',2025,2000);
+  test('Regional baseline: custom header and rows', () => {
+    assert.equal($('stat-all-previous').textContent, '2000');
+    assert.equal($('stat-all-change-rows').children.length, 17);
+  });
+} catch (error) { errors.push('Regional baseline setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
