@@ -1,0 +1,81 @@
+name: ECS follow-up chemistry inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse204702-chemistry-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - name: Fetch pinned author metadata
+        run: |
+          git init upstream
+          git -C upstream remote add origin https://github.com/jtuddenham/single-cell-microglia-v2.git
+          git -C upstream fetch --depth 1 origin d54e6fc33141b57896f000b7f7202cf540753f63
+          git -C upstream checkout --detach FETCH_HEAD
+      - name: Inventory chemistry and donor overlap without expression outcomes
+        run: |
+          python - <<'PY'
+          import json,hashlib,collections
+          from pathlib import Path
+          from openpyxl import load_workbook
+          p=next(Path("upstream/intermediate_data").glob("Table S1*.xlsx"))
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="51b9089bafbb17a5c176282250b8d5cd90fcdc103d16086b14d3fdfe4d90ee7f"
+          w=load_workbook(p,read_only=True,data_only=True)
+          def records(sheet):
+              it=iter(sheet.values)
+              header=next(it)
+              return [dict(zip(header,r)) for r in it]
+          def clean(v):
+              return str(v).strip() if v is not None else ""
+          demo=records(w.worksheets[0])
+          manifest=json.loads(Path("ecs-hypothesen/gse204702-prospective-selection.json").read_text())
+          assert manifest["run_id"]==47442801948
+          candidates=manifest["selection"]+manifest["exclusions"]
+          assert len(candidates)==67 and len({r["library"] for r in candidates})==67
+          hashed={clean(r["Sequencing ID"]) for r in records(w.worksheets[2])}
+          def metadata(lib):
+              matches=[d for d in demo if clean(d["Sequencing ID"])==lib]
+              if len(matches)!=1: return None
+              d=matches[0]
+              donor=clean(d["Donor ID"])
+              if not donor or donor.lower() in {"na","n/a","none","unknown","nan","-"}: return None
+              return d
+          examined={r["library"] for r in manifest["selection"]}|{"PM051","PM057"}
+          assert all(metadata(lib) is not None for lib in examined)
+          examined_donors={clean(metadata(lib)["Donor ID"]) for lib in examined}
+          rows=[]
+          seen=set()
+          for r in sorted(candidates,key=lambda x:x["accession"]):
+              lib=r["library"]
+              d=metadata(lib)
+              out={"library":lib,"accession":r["accession"],"filename":r["filename"],"chemistry":clean(d["10x Chemistry Version"]) if d else None,"hash_library":lib in hashed}
+              if lib in examined: status="already_examined"
+              elif lib in hashed: status="hash_excluded"
+              elif d is None: status="unresolved_metadata"
+              elif clean(d["Donor ID"]) in examined_donors: status="previous_donor"
+              elif clean(d["Donor ID"]) in seen: status="additional_library_same_new_donor"
+              else:
+                  status="new_donor_candidate"
+                  seen.add(clean(d["Donor ID"]))
+              out["status"]=status
+              rows.append(out)
+          counts=collections.Counter((r["chemistry"],r["status"]) for r in rows)
+          result={"rows":rows,"counts":[{"chemistry":k[0],"status":k[1],"count":v} for k,v in counts.items()],"scope":"post-outcome feasibility inventory only; no expression inspected; not a new validation cohort"}
+          print(json.dumps(result))
+          Path("chemistry-inventory.json").write_text(json.dumps(result,indent=2))
+
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chemistry-inventory
+          path: chemistry-inventory.json
