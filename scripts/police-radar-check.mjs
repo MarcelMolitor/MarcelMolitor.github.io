@@ -758,6 +758,29 @@ try {
   });
 } catch (error) { errors.push('Regional manifest setup: ' + error.message); }
 
+
+try {
+  const manifest = JSON.parse(readFileSync(resolve(dirname(file), 'regional-statistik-manifest.json'), 'utf8'));
+  const references = [...markup.matchAll(/data-stat-ref="([^"]+)" data-stat-hash="([a-f0-9]{64})"/g)];
+  test('Dataset reference shortcuts: exact manifest hashes', () => {
+    assert.deepEqual(references.map(m => [m[1], m[2]]), manifest.files.map(f => [f.file, f.sha256]));
+  });
+  const { $, document } = fakePage();
+  const input = $('fp-expected');
+  let eventType, scrolled = false, focused = false;
+  input.dispatchEvent = e => { eventType = e.type; };
+  input.focus = () => { focused = true; };
+  $('integrity-lab').scrollIntoView = () => { scrolled = true; };
+  const useRef = runInNewContext(extract('function statUseReference(button)', "document.querySelectorAll('[data-stat-ref]')") + ';statUseReference', { document, Event });
+  useRef({ dataset: { statHash: references[0][2] } });
+  test('Dataset reference shortcuts: populate inspector and dispatch input', () => {
+    assert.equal(input.value, references[0][2]);
+    assert.equal(eventType, 'input');
+    assert.equal(scrolled, true);
+    assert.equal(focused, true);
+  });
+} catch (error) { errors.push('Dataset reference shortcut setup: ' + error.message); }
+
 if (errors.length) {
   console.error(errors.map(e => 'FAIL: ' + e).join('\n'));
   process.exitCode = 1;
