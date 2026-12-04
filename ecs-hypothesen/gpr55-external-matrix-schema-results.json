@@ -1,0 +1,525 @@
+{
+  "run_id": 47449212944,
+  "results": [
+    {
+      "accession": "GSE137444",
+      "soft_sha256": "8bb5aca390849a274e702f658dfca3df7ecec1a5e567dcc22a9c27fb41892d01",
+      "samples": [
+        {
+          "sample": "GSM4107622",
+          "metadata": [
+            "!Sample_title = Human Sample 1",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = cell type: Microglia",
+            "!Sample_characteristics_ch1 = human age: 45 years",
+            "!Sample_characteristics_ch1 = human gender: Male",
+            "!Sample_data_processing = Cellranger (version 2.1.1).",
+            "!Sample_data_processing = Genome_build: Human hg38 (GRCh38), Ensembl version 84; mouse mm10 (GRCm38), Ensembl version 84.",
+            "!Sample_data_processing = Supplementary_files_format_and_content: *.tsv.gz: Raw gene expression counts per cell in a gzipped tab-separated values file.",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4107623",
+          "metadata": [
+            "!Sample_title = Human Sample 2",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = cell type: Microglia",
+            "!Sample_characteristics_ch1 = human age: 38 years",
+            "!Sample_characteristics_ch1 = human gender: Male",
+            "!Sample_data_processing = Cellranger (version 2.1.1).",
+            "!Sample_data_processing = Genome_build: Human hg38 (GRCh38), Ensembl version 84; mouse mm10 (GRCm38), Ensembl version 84.",
+            "!Sample_data_processing = Supplementary_files_format_and_content: *.tsv.gz: Raw gene expression counts per cell in a gzipped tab-separated values file.",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4107624",
+          "metadata": [
+            "!Sample_title = Human Sample 3",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = cell type: Microglia",
+            "!Sample_characteristics_ch1 = human age: 48 years",
+            "!Sample_characteristics_ch1 = human gender: Female",
+            "!Sample_data_processing = Cellranger (version 2.1.1).",
+            "!Sample_data_processing = Genome_build: Human hg38 (GRCh38), Ensembl version 84; mouse mm10 (GRCm38), Ensembl version 84.",
+            "!Sample_data_processing = Supplementary_files_format_and_content: *.tsv.gz: Raw gene expression counts per cell in a gzipped tab-separated values file.",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4107625",
+          "metadata": [
+            "!Sample_title = Human Sample 4",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = cell type: Microglia",
+            "!Sample_characteristics_ch1 = human age: 7 years",
+            "!Sample_characteristics_ch1 = human gender: Male",
+            "!Sample_data_processing = Cellranger (version 2.1.1).",
+            "!Sample_data_processing = Genome_build: Human hg38 (GRCh38), Ensembl version 84; mouse mm10 (GRCm38), Ensembl version 84.",
+            "!Sample_data_processing = Supplementary_files_format_and_content: *.tsv.gz: Raw gene expression counts per cell in a gzipped tab-separated values file.",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4107626",
+          "metadata": [
+            "!Sample_title = Human Sample 5",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = cell type: Microglia",
+            "!Sample_characteristics_ch1 = human age: 24 years",
+            "!Sample_characteristics_ch1 = human gender: Female",
+            "!Sample_data_processing = Cellranger (version 2.1.1).",
+            "!Sample_data_processing = Genome_build: Human hg38 (GRCh38), Ensembl version 84; mouse mm10 (GRCm38), Ensembl version 84.",
+            "!Sample_data_processing = Supplementary_files_format_and_content: *.tsv.gz: Raw gene expression counts per cell in a gzipped tab-separated values file.",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4107627",
+          "metadata": [
+            "!Sample_title = Human Sample 6",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = cell type: Microglia",
+            "!Sample_characteristics_ch1 = human age: 50 years",
+            "!Sample_characteristics_ch1 = human gender: Female",
+            "!Sample_data_processing = Cellranger (version 2.1.1).",
+            "!Sample_data_processing = Genome_build: Human hg38 (GRCh38), Ensembl version 84; mouse mm10 (GRCm38), Ensembl version 84.",
+            "!Sample_data_processing = Supplementary_files_format_and_content: *.tsv.gz: Raw gene expression counts per cell in a gzipped tab-separated values file.",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4107628",
+          "metadata": [
+            "!Sample_title = Human Sample 7",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = cell type: Microglia",
+            "!Sample_characteristics_ch1 = human age: 20 years",
+            "!Sample_characteristics_ch1 = human gender: Female",
+            "!Sample_data_processing = Cellranger (version 2.1.1).",
+            "!Sample_data_processing = Genome_build: Human hg38 (GRCh38), Ensembl version 84; mouse mm10 (GRCm38), Ensembl version 84.",
+            "!Sample_data_processing = Supplementary_files_format_and_content: *.tsv.gz: Raw gene expression counts per cell in a gzipped tab-separated values file.",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4107629",
+          "metadata": [
+            "!Sample_title = In vitro monocytes",
+            "!Sample_source_name_ch1 = H9 (WiCell Research Institute WA09) ESC derived monocytes",
+            "!Sample_characteristics_ch1 = cell type: Monocytes",
+            "!Sample_characteristics_ch1 = human gender: Female",
+            "!Sample_data_processing = Cellranger (version 2.1.1).",
+            "!Sample_data_processing = Genome_build: Human hg38 (GRCh38), Ensembl version 84; mouse mm10 (GRCm38), Ensembl version 84.",
+            "!Sample_data_processing = Supplementary_files_format_and_content: *.tsv.gz: Raw gene expression counts per cell in a gzipped tab-separated values file.",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4107630",
+          "metadata": [
+            "!Sample_title = In vitro microglia",
+            "!Sample_source_name_ch1 = H9 (WiCell Research Institute WA09) ESC derived microglia",
+            "!Sample_characteristics_ch1 = cell type: Microglia",
+            "!Sample_characteristics_ch1 = human gender: Female",
+            "!Sample_data_processing = Cellranger (version 2.1.1).",
+            "!Sample_data_processing = Genome_build: Human hg38 (GRCh38), Ensembl version 84; mouse mm10 (GRCm38), Ensembl version 84.",
+            "!Sample_data_processing = Supplementary_files_format_and_content: *.tsv.gz: Raw gene expression counts per cell in a gzipped tab-separated values file.",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4107631",
+          "metadata": [
+            "!Sample_title = Mouse microglia + H9 human microglia + scrambled",
+            "!Sample_source_name_ch1 = Whole mouse brain microglia + H9 (WiCell Research Institute WA09) Transplanted ESC derived microglia",
+            "!Sample_characteristics_ch1 = cell type: Microglia",
+            "!Sample_characteristics_ch1 = treatment: Scrambled",
+            "!Sample_characteristics_ch1 = mouse strain: Rag2-/- IL2r<gamma>-/- hCSF1KI",
+            "!Sample_characteristics_ch1 = mouse age: 8-12 weeks",
+            "!Sample_characteristics_ch1 = mouse gender: Pooled male and female",
+            "!Sample_characteristics_ch1 = human gender: Female",
+            "!Sample_data_processing = Cellranger (version 2.1.1).",
+            "!Sample_data_processing = Genome_build: Human hg38 (GRCh38), Ensembl version 84; mouse mm10 (GRCm38), Ensembl version 84.",
+            "!Sample_data_processing = Supplementary_files_format_and_content: *.tsv.gz: Raw gene expression counts per cell in a gzipped tab-separated values file.",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4107632",
+          "metadata": [
+            "!Sample_title = Mouse microglia + H9 human microglia + abeta",
+            "!Sample_source_name_ch1 = Whole mouse brain microglia + H9 (WiCell Research Institute WA09) Transplanted ESC derived microglia",
+            "!Sample_characteristics_ch1 = cell type: Microglia",
+            "!Sample_characteristics_ch1 = treatment: Oligomeric amyloid beta",
+            "!Sample_characteristics_ch1 = mouse strain: Rag2-/- IL2r<gamma>-/- hCSF1KI",
+            "!Sample_characteristics_ch1 = mouse age: 8-12 weeks",
+            "!Sample_characteristics_ch1 = mouse gender: Pooled male and female",
+            "!Sample_characteristics_ch1 = human gender: Female",
+            "!Sample_data_processing = Cellranger (version 2.1.1).",
+            "!Sample_data_processing = Genome_build: Human hg38 (GRCh38), Ensembl version 84; mouse mm10 (GRCm38), Ensembl version 84.",
+            "!Sample_data_processing = Supplementary_files_format_and_content: *.tsv.gz: Raw gene expression counts per cell in a gzipped tab-separated values file.",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4107633",
+          "metadata": [
+            "!Sample_title = H9 microglia",
+            "!Sample_source_name_ch1 = H9 (WiCell Research Institute WA09) Transplanted ESC derived microglia",
+            "!Sample_characteristics_ch1 = cell type: Microglia",
+            "!Sample_characteristics_ch1 = human gender: Female",
+            "!Sample_data_processing = Cellranger (version 2.1.1).",
+            "!Sample_data_processing = Genome_build: Human hg38 (GRCh38), Ensembl version 84; mouse mm10 (GRCm38), Ensembl version 84.",
+            "!Sample_data_processing = Supplementary_files_format_and_content: *.tsv.gz: Raw gene expression counts per cell in a gzipped tab-separated values file.",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        }
+      ],
+      "matrix_sha256": "1267549983737e83a7ad37c1ae5632b12380f88dd66e73984095e7a5b02548cd",
+      "header_columns": 28063,
+      "first_header_fields": [
+        "",
+        "RM67_AAACCTGAGGAGTTGC-1",
+        "RM67_AAACCTGCACCCTATC-1",
+        "RM67_AAACCTGCACCTTGTC-1",
+        "RM67_AAACCTGGTACTCTCC-1",
+        "RM67_AAACCTGGTGGAAAGA-1",
+        "RM67_AAACCTGTCAGCATGT-1",
+        "RM67_AAACCTGTCATCGATG-1",
+        "RM67_AAACCTGTCCCTGACT-1",
+        "RM67_AAACGGGAGGCCATAG-1",
+        "RM67_AAACGGGCATTAGGCT-1",
+        "RM67_AAACGGGTCTCAACTT-1"
+      ],
+      "last_header_fields": [
+        "RM95_TTTGTCACACTCTGTC-1",
+        "RM95_TTTGTCAGTCCATCCT-1",
+        "RM95_TTTGTCATCAACACTG-1",
+        "RM95_TTTGTCATCAGCCTAA-1",
+        "RM95_TTTGTCATCCATTCTA-1"
+      ],
+      "status": "pass"
+    },
+    {
+      "accession": "GSE201048",
+      "soft_sha256": "7d996d35d5e93ec118f57daefb079f76d1199973b577b090e89b3b913d2d0ad5",
+      "samples": [
+        {
+          "sample": "GSM6049632",
+          "metadata": [
+            "!Sample_title = P1.A",
+            "!Sample_source_name_ch1 = Occipital Cortex",
+            "!Sample_characteristics_ch1 = tissue: Brain",
+            "!Sample_data_processing = The demultiplexing, barcoded processing, gene counting and aggregation were made using the Cell Ranger software v4.1.1",
+            "!Sample_data_processing = Aggregated Raw count matrix output files from CellRanger software were loaded in R software and Seurat package was used for analysis and to generate processed rds file",
+            "!Sample_data_processing = Assembly: Hg19",
+            "!Sample_data_processing = Supplementary files format and content: rds file with raw counts and clustering information",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM6049633",
+          "metadata": [
+            "!Sample_title = P1.B",
+            "!Sample_source_name_ch1 = Occipital Core",
+            "!Sample_characteristics_ch1 = tissue: Brain",
+            "!Sample_data_processing = The demultiplexing, barcoded processing, gene counting and aggregation were made using the Cell Ranger software v4.1.1",
+            "!Sample_data_processing = Aggregated Raw count matrix output files from CellRanger software were loaded in R software and Seurat package was used for analysis and to generate processed rds file",
+            "!Sample_data_processing = Assembly: Hg19",
+            "!Sample_data_processing = Supplementary files format and content: rds file with raw counts and clustering information",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM6049634",
+          "metadata": [
+            "!Sample_title = P2",
+            "!Sample_source_name_ch1 = Frontal Lobe",
+            "!Sample_characteristics_ch1 = tissue: Brain",
+            "!Sample_data_processing = The demultiplexing, barcoded processing, gene counting and aggregation were made using the Cell Ranger software v4.1.1",
+            "!Sample_data_processing = Aggregated Raw count matrix output files from CellRanger software were loaded in R software and Seurat package was used for analysis and to generate processed rds file",
+            "!Sample_data_processing = Assembly: Hg19",
+            "!Sample_data_processing = Supplementary files format and content: rds file with raw counts and clustering information",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM6049635",
+          "metadata": [
+            "!Sample_title = P3.A",
+            "!Sample_source_name_ch1 = Posteriar Mid Temporal Gyrus",
+            "!Sample_characteristics_ch1 = tissue: Brain",
+            "!Sample_data_processing = The demultiplexing, barcoded processing, gene counting and aggregation were made using the Cell Ranger software v4.1.1",
+            "!Sample_data_processing = Aggregated Raw count matrix output files from CellRanger software were loaded in R software and Seurat package was used for analysis and to generate processed rds file",
+            "!Sample_data_processing = Assembly: Hg19",
+            "!Sample_data_processing = Supplementary files format and content: rds file with raw counts and clustering information",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM6049636",
+          "metadata": [
+            "!Sample_title = P3.B",
+            "!Sample_source_name_ch1 = Superior frontal Gyrus",
+            "!Sample_characteristics_ch1 = tissue: Brain",
+            "!Sample_data_processing = The demultiplexing, barcoded processing, gene counting and aggregation were made using the Cell Ranger software v4.1.1",
+            "!Sample_data_processing = Aggregated Raw count matrix output files from CellRanger software were loaded in R software and Seurat package was used for analysis and to generate processed rds file",
+            "!Sample_data_processing = Assembly: Hg19",
+            "!Sample_data_processing = Supplementary files format and content: rds file with raw counts and clustering information",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM6049637",
+          "metadata": [
+            "!Sample_title = P4",
+            "!Sample_source_name_ch1 = Posteriar Mid Temporal Gyrus",
+            "!Sample_characteristics_ch1 = tissue: Brain",
+            "!Sample_data_processing = The demultiplexing, barcoded processing, gene counting and aggregation were made using the Cell Ranger software v4.1.1",
+            "!Sample_data_processing = Aggregated Raw count matrix output files from CellRanger software were loaded in R software and Seurat package was used for analysis and to generate processed rds file",
+            "!Sample_data_processing = Assembly: Hg19",
+            "!Sample_data_processing = Supplementary files format and content: rds file with raw counts and clustering information",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM6049638",
+          "metadata": [
+            "!Sample_title = P5.A",
+            "!Sample_source_name_ch1 = Posteriar Mid Temporal Gyrus",
+            "!Sample_characteristics_ch1 = tissue: Brain",
+            "!Sample_data_processing = The demultiplexing, barcoded processing, gene counting and aggregation were made using the Cell Ranger software v4.1.1",
+            "!Sample_data_processing = Aggregated Raw count matrix output files from CellRanger software were loaded in R software and Seurat package was used for analysis and to generate processed rds file",
+            "!Sample_data_processing = Assembly: Hg19",
+            "!Sample_data_processing = Supplementary files format and content: rds file with raw counts and clustering information",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM6049639",
+          "metadata": [
+            "!Sample_title = P5.B",
+            "!Sample_source_name_ch1 = Lateral Mid Temporal Gyrus",
+            "!Sample_characteristics_ch1 = tissue: Brain",
+            "!Sample_data_processing = The demultiplexing, barcoded processing, gene counting and aggregation were made using the Cell Ranger software v4.1.1",
+            "!Sample_data_processing = Aggregated Raw count matrix output files from CellRanger software were loaded in R software and Seurat package was used for analysis and to generate processed rds file",
+            "!Sample_data_processing = Assembly: Hg19",
+            "!Sample_data_processing = Supplementary files format and content: rds file with raw counts and clustering information",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM6049640",
+          "metadata": [
+            "!Sample_title = P6.A",
+            "!Sample_source_name_ch1 = Mid Temporal Gyrus",
+            "!Sample_characteristics_ch1 = tissue: Brain",
+            "!Sample_data_processing = The demultiplexing, barcoded processing, gene counting and aggregation were made using the Cell Ranger software v4.1.1",
+            "!Sample_data_processing = Aggregated Raw count matrix output files from CellRanger software were loaded in R software and Seurat package was used for analysis and to generate processed rds file",
+            "!Sample_data_processing = Assembly: Hg19",
+            "!Sample_data_processing = Supplementary files format and content: rds file with raw counts and clustering information",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM6049641",
+          "metadata": [
+            "!Sample_title = P6.B",
+            "!Sample_source_name_ch1 = Posteriar Temporal Gyrus",
+            "!Sample_characteristics_ch1 = tissue: Brain",
+            "!Sample_data_processing = The demultiplexing, barcoded processing, gene counting and aggregation were made using the Cell Ranger software v4.1.1",
+            "!Sample_data_processing = Aggregated Raw count matrix output files from CellRanger software were loaded in R software and Seurat package was used for analysis and to generate processed rds file",
+            "!Sample_data_processing = Assembly: Hg19",
+            "!Sample_data_processing = Supplementary files format and content: rds file with raw counts and clustering information",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM6049642",
+          "metadata": [
+            "!Sample_title = P6.C",
+            "!Sample_source_name_ch1 = Lateral Temporal Gyrus",
+            "!Sample_characteristics_ch1 = tissue: Brain",
+            "!Sample_data_processing = The demultiplexing, barcoded processing, gene counting and aggregation were made using the Cell Ranger software v4.1.1",
+            "!Sample_data_processing = Aggregated Raw count matrix output files from CellRanger software were loaded in R software and Seurat package was used for analysis and to generate processed rds file",
+            "!Sample_data_processing = Assembly: Hg19",
+            "!Sample_data_processing = Supplementary files format and content: rds file with raw counts and clustering information",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        }
+      ],
+      "filelist": "#Archive/File\tName\tTime\tSize\tType\nArchive\tGSE201048_RAW.tar\t04/22/2022 17:33:34\t636876800\tTAR\nFile\tGSM6049632_Sample1_barcodes.tsv.gz\t04/13/2022 02:38:19\t35229\tTSV\nFile\tGSM6049632_Sample1_features.tsv.gz\t04/13/2022 02:38:19\t310190\tTSV\nFile\tGSM6049632_Sample1_matrix.mtx.gz\t04/13/2022 02:38:20\t37320590\tMTX\nFile\tGSM6049633_Sample2_barcodes.tsv.gz\t04/13/2022 02:38:25\t27244\tTSV\nFile\tGSM6049633_Sample2_features.tsv.gz\t04/13/2022 02:38:25\t310190\tTSV\nFile\tGSM6049633_Sample2_matrix.mtx.gz\t04/13/2022 02:38:26\t37282332\tMTX\nFile\tGSM6049634_Sample3_barcodes.tsv.gz\t04/13/2022 02:38:30\t38012\tTSV\nFile\tGSM6049634_Sample3_features.tsv.gz\t04/13/2022 02:38:30\t310190\tTSV\nFile\tGSM6049634_Sample3_matrix.mtx.gz\t04/13/2022 02:38:30\t60988767\tMTX\nFile\tGSM6049635_Sample4_barcodes.tsv.gz\t04/13/2022 02:38:35\t42960\tTSV\nFile\tGSM6049635_Sample4_features.tsv.gz\t04/13/2022 02:38:35\t310190\tTSV\nFile\tGSM6049635_Sample4_matrix.mtx.gz\t04/13/2022 02:38:35\t53105780\tMTX\nFile\tGSM6049636_Sample5_barcodes.tsv.gz\t04/13/2022 02:38:40\t59085\tTSV\nFile\tGSM6049636_Sample5_features.tsv.gz\t04/13/2022 02:38:40\t310172\tTSV\nFile\tGSM6049636_Sample5_matrix.mtx.gz\t04/13/2022 02:38:40\t76009602\tMTX\nFile\tGSM6049637_Sample6_barcodes.tsv.gz\t04/13/2022 02:38:44\t27454\tTSV\nFile\tGSM6049637_Sample6_features.tsv.gz\t04/13/2022 02:38:44\t310172\tTSV\nFile\tGSM6049637_Sample6_matrix.mtx.gz\t04/13/2022 02:38:44\t28800055\tMTX\nFile\tGSM6049638_Sample7_barcodes.tsv.gz\t04/13/2022 02:38:48\t53645\tTSV\nFile\tGSM6049638_Sample7_features.tsv.gz\t04/13/2022 02:38:48\t310190\tTSV\nFile\tGSM6049638_Sample7_matrix.mtx.gz\t04/13/2022 02:38:49\t69360679\tMTX\nFile\tGSM6049639_Sample8_barcodes.tsv.gz\t04/13/2022 02:38:53\t39009\tTSV\nFile\tGSM6049639_Sample8_features.tsv.gz\t04/13/2022 02:38:53\t310190\tTSV\nFile\tGSM6049639_Sample8_matrix.mtx.gz\t04/13/2022 02:38:53\t54011551\tMTX\nFile\tGSM6049640_Sample9_barcodes.tsv.gz\t04/13/2022 02:38:58\t48324\tTSV\nFile\tGSM6049640_Sample9_features.tsv.gz\t04/13/2022 02:38:58\t310190\tTSV\nFile\tGSM6049640_Sample9_matrix.mtx.gz\t04/13/2022 02:38:58\t70643966\tMTX\nFile\tGSM6049641_Sample10_barcodes.tsv.gz\t04/13/2022 02:39:04\t45985\tTSV\nFile\tGSM6049641_Sample10_features.tsv.gz\t04/13/2022 02:39:04\t310190\tTSV\nFile\tGSM6049641_Sample10_matrix.mtx.gz\t04/13/2022 02:39:04\t71472935\tMTX\nFile\tGSM6049642_Sample11_barcodes.tsv.gz\t04/13/2022 02:39:09\t46840\tTSV\nFile\tGSM6049642_Sample11_features.tsv.gz\t04/13/2022 02:39:09\t310190\tTSV\nFile\tGSM6049642_Sample11_matrix.mtx.gz\t04/13/2022 02:39:09\t73976149\tMTX\n",
+      "status": "pass"
+    },
+    {
+      "accession": "GSE153807",
+      "soft_sha256": "8d2e290142ced6bb6e4446d970fb0400ce4b3c9edcd7d35db46445094af99ebb",
+      "samples": [
+        {
+          "sample": "GSM4654466",
+          "metadata": [
+            "!Sample_title = Nuc-RM101-1",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = age: 50",
+            "!Sample_characteristics_ch1 = Sex: Female",
+            "!Sample_characteristics_ch1 = sequencing_date: 201908",
+            "!Sample_characteristics_ch1 = sample: S1",
+            "!Sample_characteristics_ch1 = patient: RM101",
+            "!Sample_data_processing = Alignment. Cellranger v2.1.1 was used to demultiplex and align sequencing output to a human reference genome. We used a “pre-mRNA” database to align single nuclei to exons as well as introns. Following alignment, nuclei from one patient sample (RM101.1) were removed due to poor quality (low read and gene count).",
+            "!Sample_data_processing = Extraction of microglial nuclei. Data was processed using the Seurat v3.0.2 package (Butler et al., 2018; Stuart et al., 2019) in R v3.6.1. For each patient, the count matrix was filtered to exclude nuclei with fewer than 100 genes. Counts were normalised for library size, scaled by 10,000 and log-transformed using the natural log. FindVariableFeatures was run using a variance-stabilising transformation (“vst”) to identify the 2,000 most variable genes in each sample.",
+            "!Sample_data_processing = Data from the 4 patients was then integrated using Seurat’s FindIntegrationAnchors with default parameters, and IntegrateData using 40 principal components (PCs). The dataset consisted of 37,060 nuclei, with a mean read count of 4,305 counts per nucleus, and 1,791 genes per nucleus. Integrated data was scaled (default Seurat parameters). We ran a Principal Components Analysis (PCA), then calculated Uniform Manifold Approximation and Projection (UMAP) embeddings using 40 PCs. We identified clusters using Seurat’s FindNeighbours and FindClusters functions, again using 40 PCs.",
+            "!Sample_data_processing = Microglial clusters were identified using known markers including P2RY12, CSF1R, CX3CR1, and extracted for downstream analysis.",
+            "!Sample_data_processing = Pre-processing of microglial nuclei per patient. Microglia from each patient sample were analysed individually as described for all cell types above, with the following modifications: raw counts were filtered to remove genes and counts that were ± 3 standard deviations away from the median value. After normalization, doublets were identified using DoubletFinder v2.0.2 (McGinnis et al., 2019) using 40 PCs, assuming a 7.5% doublet rate. Following removal of doublets, filtering and Seurat normalization were performed again. Data from patients was then integrated and clusters were identified as above. We discarded small clusters than contained markers for microglia as well as other cell types.",
+            "!Sample_data_processing = Genome_build: hg38 build 95",
+            "!Sample_data_processing = Supplementary_files_format_and_content: count matrices for each sample",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4654467",
+          "metadata": [
+            "!Sample_title = Nuc-RM101-2",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = age: 50",
+            "!Sample_characteristics_ch1 = Sex: Female",
+            "!Sample_characteristics_ch1 = sequencing_date: 201908",
+            "!Sample_characteristics_ch1 = sample: S2",
+            "!Sample_characteristics_ch1 = patient: RM101",
+            "!Sample_data_processing = Alignment. Cellranger v2.1.1 was used to demultiplex and align sequencing output to a human reference genome. We used a “pre-mRNA” database to align single nuclei to exons as well as introns. Following alignment, nuclei from one patient sample (RM101.1) were removed due to poor quality (low read and gene count).",
+            "!Sample_data_processing = Extraction of microglial nuclei. Data was processed using the Seurat v3.0.2 package (Butler et al., 2018; Stuart et al., 2019) in R v3.6.1. For each patient, the count matrix was filtered to exclude nuclei with fewer than 100 genes. Counts were normalised for library size, scaled by 10,000 and log-transformed using the natural log. FindVariableFeatures was run using a variance-stabilising transformation (“vst”) to identify the 2,000 most variable genes in each sample.",
+            "!Sample_data_processing = Data from the 4 patients was then integrated using Seurat’s FindIntegrationAnchors with default parameters, and IntegrateData using 40 principal components (PCs). The dataset consisted of 37,060 nuclei, with a mean read count of 4,305 counts per nucleus, and 1,791 genes per nucleus. Integrated data was scaled (default Seurat parameters). We ran a Principal Components Analysis (PCA), then calculated Uniform Manifold Approximation and Projection (UMAP) embeddings using 40 PCs. We identified clusters using Seurat’s FindNeighbours and FindClusters functions, again using 40 PCs.",
+            "!Sample_data_processing = Microglial clusters were identified using known markers including P2RY12, CSF1R, CX3CR1, and extracted for downstream analysis.",
+            "!Sample_data_processing = Pre-processing of microglial nuclei per patient. Microglia from each patient sample were analysed individually as described for all cell types above, with the following modifications: raw counts were filtered to remove genes and counts that were ± 3 standard deviations away from the median value. After normalization, doublets were identified using DoubletFinder v2.0.2 (McGinnis et al., 2019) using 40 PCs, assuming a 7.5% doublet rate. Following removal of doublets, filtering and Seurat normalization were performed again. Data from patients was then integrated and clusters were identified as above. We discarded small clusters than contained markers for microglia as well as other cell types.",
+            "!Sample_data_processing = Genome_build: hg38 build 95",
+            "!Sample_data_processing = Supplementary_files_format_and_content: count matrices for each sample",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4654468",
+          "metadata": [
+            "!Sample_title = Nuc-RM102-1",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = age: 20",
+            "!Sample_characteristics_ch1 = Sex: Female",
+            "!Sample_characteristics_ch1 = sequencing_date: 201906",
+            "!Sample_characteristics_ch1 = sample: S1",
+            "!Sample_characteristics_ch1 = patient: RM102",
+            "!Sample_data_processing = Alignment. Cellranger v2.1.1 was used to demultiplex and align sequencing output to a human reference genome. We used a “pre-mRNA” database to align single nuclei to exons as well as introns. Following alignment, nuclei from one patient sample (RM101.1) were removed due to poor quality (low read and gene count).",
+            "!Sample_data_processing = Extraction of microglial nuclei. Data was processed using the Seurat v3.0.2 package (Butler et al., 2018; Stuart et al., 2019) in R v3.6.1. For each patient, the count matrix was filtered to exclude nuclei with fewer than 100 genes. Counts were normalised for library size, scaled by 10,000 and log-transformed using the natural log. FindVariableFeatures was run using a variance-stabilising transformation (“vst”) to identify the 2,000 most variable genes in each sample.",
+            "!Sample_data_processing = Data from the 4 patients was then integrated using Seurat’s FindIntegrationAnchors with default parameters, and IntegrateData using 40 principal components (PCs). The dataset consisted of 37,060 nuclei, with a mean read count of 4,305 counts per nucleus, and 1,791 genes per nucleus. Integrated data was scaled (default Seurat parameters). We ran a Principal Components Analysis (PCA), then calculated Uniform Manifold Approximation and Projection (UMAP) embeddings using 40 PCs. We identified clusters using Seurat’s FindNeighbours and FindClusters functions, again using 40 PCs.",
+            "!Sample_data_processing = Microglial clusters were identified using known markers including P2RY12, CSF1R, CX3CR1, and extracted for downstream analysis.",
+            "!Sample_data_processing = Pre-processing of microglial nuclei per patient. Microglia from each patient sample were analysed individually as described for all cell types above, with the following modifications: raw counts were filtered to remove genes and counts that were ± 3 standard deviations away from the median value. After normalization, doublets were identified using DoubletFinder v2.0.2 (McGinnis et al., 2019) using 40 PCs, assuming a 7.5% doublet rate. Following removal of doublets, filtering and Seurat normalization were performed again. Data from patients was then integrated and clusters were identified as above. We discarded small clusters than contained markers for microglia as well as other cell types.",
+            "!Sample_data_processing = Genome_build: hg38 build 95",
+            "!Sample_data_processing = Supplementary_files_format_and_content: count matrices for each sample",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4654469",
+          "metadata": [
+            "!Sample_title = Nuc-RM102-2",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = age: 20",
+            "!Sample_characteristics_ch1 = Sex: Female",
+            "!Sample_characteristics_ch1 = sequencing_date: 201906",
+            "!Sample_characteristics_ch1 = sample: S2",
+            "!Sample_characteristics_ch1 = patient: RM102",
+            "!Sample_data_processing = Alignment. Cellranger v2.1.1 was used to demultiplex and align sequencing output to a human reference genome. We used a “pre-mRNA” database to align single nuclei to exons as well as introns. Following alignment, nuclei from one patient sample (RM101.1) were removed due to poor quality (low read and gene count).",
+            "!Sample_data_processing = Extraction of microglial nuclei. Data was processed using the Seurat v3.0.2 package (Butler et al., 2018; Stuart et al., 2019) in R v3.6.1. For each patient, the count matrix was filtered to exclude nuclei with fewer than 100 genes. Counts were normalised for library size, scaled by 10,000 and log-transformed using the natural log. FindVariableFeatures was run using a variance-stabilising transformation (“vst”) to identify the 2,000 most variable genes in each sample.",
+            "!Sample_data_processing = Data from the 4 patients was then integrated using Seurat’s FindIntegrationAnchors with default parameters, and IntegrateData using 40 principal components (PCs). The dataset consisted of 37,060 nuclei, with a mean read count of 4,305 counts per nucleus, and 1,791 genes per nucleus. Integrated data was scaled (default Seurat parameters). We ran a Principal Components Analysis (PCA), then calculated Uniform Manifold Approximation and Projection (UMAP) embeddings using 40 PCs. We identified clusters using Seurat’s FindNeighbours and FindClusters functions, again using 40 PCs.",
+            "!Sample_data_processing = Microglial clusters were identified using known markers including P2RY12, CSF1R, CX3CR1, and extracted for downstream analysis.",
+            "!Sample_data_processing = Pre-processing of microglial nuclei per patient. Microglia from each patient sample were analysed individually as described for all cell types above, with the following modifications: raw counts were filtered to remove genes and counts that were ± 3 standard deviations away from the median value. After normalization, doublets were identified using DoubletFinder v2.0.2 (McGinnis et al., 2019) using 40 PCs, assuming a 7.5% doublet rate. Following removal of doublets, filtering and Seurat normalization were performed again. Data from patients was then integrated and clusters were identified as above. We discarded small clusters than contained markers for microglia as well as other cell types.",
+            "!Sample_data_processing = Genome_build: hg38 build 95",
+            "!Sample_data_processing = Supplementary_files_format_and_content: count matrices for each sample",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4654470",
+          "metadata": [
+            "!Sample_title = Nuc-RM77-1",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = age: 7",
+            "!Sample_characteristics_ch1 = Sex: Male",
+            "!Sample_characteristics_ch1 = sequencing_date: 201908",
+            "!Sample_characteristics_ch1 = sample: S3",
+            "!Sample_characteristics_ch1 = patient: RM77",
+            "!Sample_data_processing = Alignment. Cellranger v2.1.1 was used to demultiplex and align sequencing output to a human reference genome. We used a “pre-mRNA” database to align single nuclei to exons as well as introns. Following alignment, nuclei from one patient sample (RM101.1) were removed due to poor quality (low read and gene count).",
+            "!Sample_data_processing = Extraction of microglial nuclei. Data was processed using the Seurat v3.0.2 package (Butler et al., 2018; Stuart et al., 2019) in R v3.6.1. For each patient, the count matrix was filtered to exclude nuclei with fewer than 100 genes. Counts were normalised for library size, scaled by 10,000 and log-transformed using the natural log. FindVariableFeatures was run using a variance-stabilising transformation (“vst”) to identify the 2,000 most variable genes in each sample.",
+            "!Sample_data_processing = Data from the 4 patients was then integrated using Seurat’s FindIntegrationAnchors with default parameters, and IntegrateData using 40 principal components (PCs). The dataset consisted of 37,060 nuclei, with a mean read count of 4,305 counts per nucleus, and 1,791 genes per nucleus. Integrated data was scaled (default Seurat parameters). We ran a Principal Components Analysis (PCA), then calculated Uniform Manifold Approximation and Projection (UMAP) embeddings using 40 PCs. We identified clusters using Seurat’s FindNeighbours and FindClusters functions, again using 40 PCs.",
+            "!Sample_data_processing = Microglial clusters were identified using known markers including P2RY12, CSF1R, CX3CR1, and extracted for downstream analysis.",
+            "!Sample_data_processing = Pre-processing of microglial nuclei per patient. Microglia from each patient sample were analysed individually as described for all cell types above, with the following modifications: raw counts were filtered to remove genes and counts that were ± 3 standard deviations away from the median value. After normalization, doublets were identified using DoubletFinder v2.0.2 (McGinnis et al., 2019) using 40 PCs, assuming a 7.5% doublet rate. Following removal of doublets, filtering and Seurat normalization were performed again. Data from patients was then integrated and clusters were identified as above. We discarded small clusters than contained markers for microglia as well as other cell types.",
+            "!Sample_data_processing = Genome_build: hg38 build 95",
+            "!Sample_data_processing = Supplementary_files_format_and_content: count matrices for each sample",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4654471",
+          "metadata": [
+            "!Sample_title = Nuc-RM77-2",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = age: 7",
+            "!Sample_characteristics_ch1 = Sex: Male",
+            "!Sample_characteristics_ch1 = sequencing_date: 201908",
+            "!Sample_characteristics_ch1 = sample: S4",
+            "!Sample_characteristics_ch1 = patient: RM77",
+            "!Sample_data_processing = Alignment. Cellranger v2.1.1 was used to demultiplex and align sequencing output to a human reference genome. We used a “pre-mRNA” database to align single nuclei to exons as well as introns. Following alignment, nuclei from one patient sample (RM101.1) were removed due to poor quality (low read and gene count).",
+            "!Sample_data_processing = Extraction of microglial nuclei. Data was processed using the Seurat v3.0.2 package (Butler et al., 2018; Stuart et al., 2019) in R v3.6.1. For each patient, the count matrix was filtered to exclude nuclei with fewer than 100 genes. Counts were normalised for library size, scaled by 10,000 and log-transformed using the natural log. FindVariableFeatures was run using a variance-stabilising transformation (“vst”) to identify the 2,000 most variable genes in each sample.",
+            "!Sample_data_processing = Data from the 4 patients was then integrated using Seurat’s FindIntegrationAnchors with default parameters, and IntegrateData using 40 principal components (PCs). The dataset consisted of 37,060 nuclei, with a mean read count of 4,305 counts per nucleus, and 1,791 genes per nucleus. Integrated data was scaled (default Seurat parameters). We ran a Principal Components Analysis (PCA), then calculated Uniform Manifold Approximation and Projection (UMAP) embeddings using 40 PCs. We identified clusters using Seurat’s FindNeighbours and FindClusters functions, again using 40 PCs.",
+            "!Sample_data_processing = Microglial clusters were identified using known markers including P2RY12, CSF1R, CX3CR1, and extracted for downstream analysis.",
+            "!Sample_data_processing = Pre-processing of microglial nuclei per patient. Microglia from each patient sample were analysed individually as described for all cell types above, with the following modifications: raw counts were filtered to remove genes and counts that were ± 3 standard deviations away from the median value. After normalization, doublets were identified using DoubletFinder v2.0.2 (McGinnis et al., 2019) using 40 PCs, assuming a 7.5% doublet rate. Following removal of doublets, filtering and Seurat normalization were performed again. Data from patients was then integrated and clusters were identified as above. We discarded small clusters than contained markers for microglia as well as other cell types.",
+            "!Sample_data_processing = Genome_build: hg38 build 95",
+            "!Sample_data_processing = Supplementary_files_format_and_content: count matrices for each sample",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4654472",
+          "metadata": [
+            "!Sample_title = Nuc-RM95-1",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = age: 24",
+            "!Sample_characteristics_ch1 = Sex: Female",
+            "!Sample_characteristics_ch1 = sequencing_date: 201906",
+            "!Sample_characteristics_ch1 = sample: S3",
+            "!Sample_characteristics_ch1 = patient: RM95",
+            "!Sample_data_processing = Alignment. Cellranger v2.1.1 was used to demultiplex and align sequencing output to a human reference genome. We used a “pre-mRNA” database to align single nuclei to exons as well as introns. Following alignment, nuclei from one patient sample (RM101.1) were removed due to poor quality (low read and gene count).",
+            "!Sample_data_processing = Extraction of microglial nuclei. Data was processed using the Seurat v3.0.2 package (Butler et al., 2018; Stuart et al., 2019) in R v3.6.1. For each patient, the count matrix was filtered to exclude nuclei with fewer than 100 genes. Counts were normalised for library size, scaled by 10,000 and log-transformed using the natural log. FindVariableFeatures was run using a variance-stabilising transformation (“vst”) to identify the 2,000 most variable genes in each sample.",
+            "!Sample_data_processing = Data from the 4 patients was then integrated using Seurat’s FindIntegrationAnchors with default parameters, and IntegrateData using 40 principal components (PCs). The dataset consisted of 37,060 nuclei, with a mean read count of 4,305 counts per nucleus, and 1,791 genes per nucleus. Integrated data was scaled (default Seurat parameters). We ran a Principal Components Analysis (PCA), then calculated Uniform Manifold Approximation and Projection (UMAP) embeddings using 40 PCs. We identified clusters using Seurat’s FindNeighbours and FindClusters functions, again using 40 PCs.",
+            "!Sample_data_processing = Microglial clusters were identified using known markers including P2RY12, CSF1R, CX3CR1, and extracted for downstream analysis.",
+            "!Sample_data_processing = Pre-processing of microglial nuclei per patient. Microglia from each patient sample were analysed individually as described for all cell types above, with the following modifications: raw counts were filtered to remove genes and counts that were ± 3 standard deviations away from the median value. After normalization, doublets were identified using DoubletFinder v2.0.2 (McGinnis et al., 2019) using 40 PCs, assuming a 7.5% doublet rate. Following removal of doublets, filtering and Seurat normalization were performed again. Data from patients was then integrated and clusters were identified as above. We discarded small clusters than contained markers for microglia as well as other cell types.",
+            "!Sample_data_processing = Genome_build: hg38 build 95",
+            "!Sample_data_processing = Supplementary_files_format_and_content: count matrices for each sample",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        },
+        {
+          "sample": "GSM4654473",
+          "metadata": [
+            "!Sample_title = Nuc-RM95-2",
+            "!Sample_source_name_ch1 = Temporal cortex",
+            "!Sample_characteristics_ch1 = age: 24",
+            "!Sample_characteristics_ch1 = Sex: Female",
+            "!Sample_characteristics_ch1 = sequencing_date: 201906",
+            "!Sample_characteristics_ch1 = sample: S4",
+            "!Sample_characteristics_ch1 = patient: RM95",
+            "!Sample_data_processing = Alignment. Cellranger v2.1.1 was used to demultiplex and align sequencing output to a human reference genome. We used a “pre-mRNA” database to align single nuclei to exons as well as introns. Following alignment, nuclei from one patient sample (RM101.1) were removed due to poor quality (low read and gene count).",
+            "!Sample_data_processing = Extraction of microglial nuclei. Data was processed using the Seurat v3.0.2 package (Butler et al., 2018; Stuart et al., 2019) in R v3.6.1. For each patient, the count matrix was filtered to exclude nuclei with fewer than 100 genes. Counts were normalised for library size, scaled by 10,000 and log-transformed using the natural log. FindVariableFeatures was run using a variance-stabilising transformation (“vst”) to identify the 2,000 most variable genes in each sample.",
+            "!Sample_data_processing = Data from the 4 patients was then integrated using Seurat’s FindIntegrationAnchors with default parameters, and IntegrateData using 40 principal components (PCs). The dataset consisted of 37,060 nuclei, with a mean read count of 4,305 counts per nucleus, and 1,791 genes per nucleus. Integrated data was scaled (default Seurat parameters). We ran a Principal Components Analysis (PCA), then calculated Uniform Manifold Approximation and Projection (UMAP) embeddings using 40 PCs. We identified clusters using Seurat’s FindNeighbours and FindClusters functions, again using 40 PCs.",
+            "!Sample_data_processing = Microglial clusters were identified using known markers including P2RY12, CSF1R, CX3CR1, and extracted for downstream analysis.",
+            "!Sample_data_processing = Pre-processing of microglial nuclei per patient. Microglia from each patient sample were analysed individually as described for all cell types above, with the following modifications: raw counts were filtered to remove genes and counts that were ± 3 standard deviations away from the median value. After normalization, doublets were identified using DoubletFinder v2.0.2 (McGinnis et al., 2019) using 40 PCs, assuming a 7.5% doublet rate. Following removal of doublets, filtering and Seurat normalization were performed again. Data from patients was then integrated and clusters were identified as above. We discarded small clusters than contained markers for microglia as well as other cell types.",
+            "!Sample_data_processing = Genome_build: hg38 build 95",
+            "!Sample_data_processing = Supplementary_files_format_and_content: count matrices for each sample",
+            "!Sample_library_strategy = RNA-Seq"
+          ]
+        }
+      ],
+      "filelist": "#Archive/File\tName\tTime\tSize\tType\nArchive\tGSE153807_RAW.tar\t09/30/2020 14:53:44\t85555200\tTAR\nFile\tGSM4654467_Nuc-RM101-2.raw.tsv.gz\t07/04/2020 17:49:51\t11282623\tTSV\nFile\tGSM4654468_Nuc-RM102-1.raw.tsv.gz\t07/04/2020 17:49:59\t15826901\tTSV\nFile\tGSM4654469_Nuc-RM102-2.raw.tsv.gz\t07/04/2020 17:50:06\t12734841\tTSV\nFile\tGSM4654470_Nuc-RM77-1.raw.tsv.gz\t07/04/2020 17:50:12\t12043857\tTSV\nFile\tGSM4654471_Nuc-RM77-2.raw.tsv.gz\t07/04/2020 17:50:17\t12052874\tTSV\nFile\tGSM4654472_Nuc-RM95-1.raw.tsv.gz\t07/04/2020 17:50:21\t9153230\tTSV\nFile\tGSM4654473_Nuc-RM95-2.raw.tsv.gz\t07/04/2020 17:50:27\t12454347\tTSV\n",
+      "status": "pass"
+    }
+  ]
+}
