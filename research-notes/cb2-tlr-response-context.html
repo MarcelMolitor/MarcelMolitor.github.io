@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CB2 is required for full TLR-induced microglial transcriptional responses | MOLITOR Research</title>
+<meta name="description" content="Interpretive re-analysis of published GSE173337 results: stimulus-dependent loss of transcriptional responses after Cnr2 deletion and implications for CB2 biology.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/cb2-tlr-response-context.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · EVIDENCE INTERPRETATION · 5 DECEMBER 2026</p>
+<h1>CB2 is required for full TLR-induced microglial transcriptional responses</h1>
+<p>MOL-ECS-029 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Interpretive re-analysis of published results from GSE173337 and Reusch et al. (2021). No new differential-expression computation is claimed.</p></header>
+<section><h2>1. Main result</h2>
+<p>Reusch et al. compared primary neonatal mouse microglia from wild-type and Cnr2-knockout mice after stimulation with LPS/IFN-γ (TLR4), CpG (TLR9) or Poly(I:C) (TLR3). They reported that Cnr2 deletion markedly reduced the stimulus-associated transcriptional response.</p>
+<p class="notice"><strong>Key interpretation:</strong> In this experimental system, endogenous CB2 appears permissive or necessary for a full transcriptional response to several TLR stimuli. This does not support describing CB2 as universally anti-inflammatory. The direction of its effect depends on stimulus, cell state, time point and measured endpoint.</p></section>
+<section><h2>2. Published DEG response counts</h2>
+<table><thead><tr><th>Stimulus</th><th>WT stimulus vs baseline</th><th>Cnr2-KO stimulus vs baseline</th><th>KO/WT retained</th></tr></thead><tbody>
+<tr><td>LPS/IFN-γ (TLR4)</td><td>2,680</td><td>1,249</td><td>46.6%</td></tr>
+<tr><td>CpG (TLR9)</td><td>1,840</td><td>757</td><td>41.1%</td></tr>
+<tr><td>Poly(I:C) (TLR3)</td><td>2,740</td><td>195</td><td>7.1%</td></tr>
+</tbody></table>
+<p>Retained percentages are simple ratios of the published DEG counts. They are descriptive and are not estimates of effect size or pathway activity. The gene sets may overlap or differ in composition, so count ratios must not be interpreted as the percentage of signaling function preserved.</p></section>
+<section><h2>3. Genotype differences within each condition</h2>
+<p>The paper also reports WT-versus-knockout differential-expression comparisons within each condition: 206 DEGs unstimulated, 292 after LPS/IFN-γ, 813 after Poly(I:C), and 545 after CpG. Most genotype-associated changes were upregulated in knockout microglia under unstimulated and CpG conditions, whereas most were downregulated in knockout microglia after LPS/IFN-γ and Poly(I:C).</p>
+<p>This is consistent with context-dependent baseline priming and stimulus response rather than a single monotonic anti-inflammatory action.</p></section>
+<section><h2>4. Mechanistic clue: p38 MAPK</h2>
+<p>The authors report that the CB2-mediated modulation of TLR-induced microglial activation is p38-MAPK-dependent. The paper includes MAPK pathway expression and protein-level experiments, and reports altered microglial morphology and Iba1/CD68 readouts after stimulation. This strengthens the mechanistic case beyond RNA counts alone, but it does not establish a universal pathway across human microglia or neurodegenerative disease.</p></section>
+<section><h2>5. Design and limitations</h2><ul>
+<li>Primary neonatal mouse microglia, not adult human microglia or human iPSC-derived microglia.</li>
+<li>Bulk RNA-seq after 16-hour stimulation for the transcriptomic comparisons.</li>
+<li>WT group sizes: n=6 unstimulated and n=3 for each stimulus; Cnr2-knockout group sizes: n=3 per condition.</li>
+<li>Stimulus-specific DEG counts depend on the paper's significance and fold-change thresholds; counts alone do not quantify response magnitude.</li>
+<li>Constitutive knockout can involve developmental or compensatory effects; it is not equivalent to acute pharmacological blockade.</li>
+<li>CB2 effects on cytokine secretion, morphology, gene expression and p38 signaling are distinct endpoints and should not be collapsed into one label.</li>
+</ul></section>
+<section><h2>6. MOLITOR hypotheses to test next</h2><ol>
+<li><strong>Stimulus dependence:</strong> CNR2 loss has a larger effect on TLR3/TRIF-associated transcription than on some TLR4 or TLR9 responses in this dataset.</li>
+<li><strong>State dependence:</strong> CB2 may help maintain a response-competent microglial state, while its absence changes baseline interferon and activation programs.</li>
+<li><strong>Pathway specificity:</strong> p38-MAPK-associated effects should be tested separately from NF-κB, interferon and inflammasome readouts.</li>
+<li><strong>Human translation:</strong> test whether the same direction of response is present in human iPSC-derived microglia and independent human systems before generalizing.</li>
+</ol></section>
+<section><h2>Sources</h2><ul>
+<li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/glia.24089">Reusch et al. (2021), Cannabinoid receptor 2 is necessary to induce toll-like receptor-mediated microglial activation, GLIA</a>.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — 27 libraries, primary neonatal mouse microglia, WT and Cnr2 knockout.</li>
+<li><a href="https://pub.dzne.de/record/162605/files/DZNE-2021-01301.pdf">Full-text PDF and figures</a>.</li>
+<li><a href="/research-notes/cb2-perturbation-triangulation.html">MOL-ECS-028 CB2 perturbation triangulation</a>.</li>
+</ul><p><strong>Status:</strong> Published findings re-interpreted and limitations recorded. No raw matrix reanalysis, independent replication or new mechanistic experiment completed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
