@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Library preparation confounding in GSE173337: TruSeq versus SMART-Seq2 | MOLITOR Research</title>
+<meta name="description" content="Methods-level audit of RNA input and library preparation differences in GSE173337, clarifying why sequencing platform and library protocol must be modeled jointly.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-library-preparation-audit.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #bd7a28;padding:12px 16px;background:#fff5e8}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · LIBRARY PREPARATION AUDIT · 5 DECEMBER 2026</p>
+<h1>GSE173337: TruSeq versus SMART-Seq2 — a technical design audit</h1>
+<p>MOL-ECS-045 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Methods-level reconstruction from the original publication and GEO records. No sample-level count matrix has been reprocessed here.</p></header>
+<section><h2>1. The two sequencing workflows are biologically and technically distinct</h2>
+<table><thead><tr><th>Workflow</th><th>RNA input</th><th>Library preparation</th><th>Sequencing</th></tr></thead><tbody>
+<tr><td>Standard-input</td><td>More than 100 ng total RNA; 100 ng input</td><td>Illumina TruSeq RNA Library Prep Kit v2</td><td>HiSeq 1500; 75-bp single-end; Rapid v2 chemistry</td></tr>
+<tr><td>Low-input</td><td>5 ng total RNA</td><td>SMART-Seq2; cDNA pre-amplification; Nextera XT fragmentation/indexing</td><td>NextSeq 500; 75-bp single-end; High Output v2.5 chemistry</td></tr>
+</tbody></table>
+<p>These workflows differ in RNA input amount, reverse-transcription/amplification strategy, fragmentation and sequencing instrument/chemistry. Thus “platform” is a proxy for a bundle of technical differences, not a single isolated instrument variable.</p>
+<p class="notice"><strong>Interpretation:</strong> A simple model with only a HiSeq/NextSeq indicator may not capture all protocol-related variation. Conversely, adding both platform and library protocol as separate covariates may be impossible if they are perfectly linked. The actual sample-level mapping and design-matrix rank must decide.</p></section>
+<section><h2>2. What the GEO sample records show</h2>
+<p>GSE173337 contains 27 samples across eight genotype/condition groups: WT and Cnr2-KO, each unstimulated or stimulated with LPS/IFN-γ, Poly(I:C) or CpG. GEO lists two platforms, GPL18480 (HiSeq 1500) and GPL19057 (NextSeq 500). Two directly inspected baseline records, GSM5266049 (KO) and GSM5266059 (WT), are NextSeq 500 / GPL19057 and link to SRX10680874 and SRX10680884 respectively.</p>
+<p>These two records prove that the NextSeq workflow occurs in both genotypes at baseline. They do not establish its distribution across all stimulated groups. The complete 27-sample table must map every GSM to input amount, library protocol, platform, sequencing run and experiment day.</p></section>
+<section><h2>3. Analysis consequences</h2><ol>
+<li>Build one row per biological sample and separate columns for RNA input, library preparation, instrument, chemistry, run and experiment day.</li>
+<li>Tabulate these technical variables against genotype × stimulus. Do not infer the missing sample assignments from GSM accession order.</li>
+<li>Check whether the four cells required for each interaction contrast have technical overlap.</li>
+<li>Inspect model-matrix rank and aliasing before fitting genotype, stimulus, genotype × stimulus and technical terms.</li>
+<li>If library preparation is perfectly linked to platform, do not attempt to estimate both independent effects. Treat them as a combined protocol factor.</li>
+<li>If protocol is confounded with a required biological contrast, report that contrast as non-identifiable in this dataset; batch correction cannot recreate missing overlap.</li>
+<li>For an independent reprocessing, quantify all FASTQ libraries consistently where possible, but recognize that computational uniformity does not erase wet-lab library-preparation effects.</li>
+</ol></section>
+<section><h2>4. Implications for the lysosomal hypothesis</h2>
+<p>The primary estimand remains, for each stimulus separately: (Cnr2-KO stimulated − Cnr2-KO baseline) − (WT stimulated − WT baseline).</p>
+<p>Primary genes: Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb, Atp6v1a, Atp6v1b2, Atp6v0d1, Tfeb, Tfe3 and Mcoln1. Secondary genes: Sqstm1, Map1lc3b, Atg5, Atg7, Rab7a, Nfe2l2, Hmox1 and Nqo1.</p>
+<p>We have not yet measured a lysosomal expression effect. This audit strengthens the design requirements for testing one; it does not support a positive or negative biological conclusion.</p></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://pub.dzne.de/record/162605/files/DZNE-2021-01301.pdf">Reusch et al., GLIA 2022, DOI 10.1002/glia.24089</a> — Methods 2.5–2.7: RNA preparation, TruSeq/SMART-Seq2 library preparation and RNA-seq analysis.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — 27 samples and two sequencing platforms.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266049">GSM5266049</a> — Cnr2-KO baseline sample record.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266059">GSM5266059</a> — WT baseline sample record.</li>
+<li><a href="/research-notes/gse173337-platform-audit.html">MOL-ECS-034 platform audit</a>.</li>
+<li><a href="/research-notes/gse173337-contrast-identifiability.html">MOL-ECS-036 contrast identifiability gate</a>.</li>
+</ul><p><strong>Status:</strong> Two distinct library workflows established from the original methods. Full per-sample protocol assignment, run reconciliation and expression analysis remain pending. No new biological result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
