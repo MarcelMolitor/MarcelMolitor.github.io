@@ -1,0 +1,170 @@
+{
+  "scope": "Exploratory quality-stratified sensitivity analysis on nine previously analyzed development models; no independent validation",
+  "sources": [
+    {
+      "path": "research-notes/gpr55-backbone-descriptor-correlation-2026-12-05.json",
+      "blob": "0a70d1e2ad7fe2263095db183b9521cd036cdde7"
+    },
+    {
+      "path": "research-notes/publication-data/gpr55_local_validation.csv",
+      "blob": "662d5cb5f0e69042e8689ac946cf9466abcea6d9"
+    }
+  ],
+  "literature": [
+    "https://doi.org/10.1038/s41467-025-57204-y",
+    "https://doi.org/10.1038/s41422-024-01044-w",
+    "https://doi.org/10.1038/s41467-026-78538-1"
+  ],
+  "method": "Retain models with both residue Q scores at or above illustrative thresholds 0, 0.4, 0.5, 0.55, 0.6. Gap is minimum inactive minus maximum comparison distance. Thresholds are exploratory, not validated quality criteria; no models removed from primary analysis.",
+  "result": [
+    {
+      "pdb": "9TC7",
+      "group": "inactive",
+      "distance_A": 14.900979061793219,
+      "Q119": 0.608,
+      "Q288": 0.617,
+      "minQ": 0.608
+    },
+    {
+      "pdb": "9TC8",
+      "group": "inactive",
+      "distance_A": 14.739428618504842,
+      "Q119": 0.594,
+      "Q288": 0.573,
+      "minQ": 0.573
+    },
+    {
+      "pdb": "9IYA",
+      "group": "inactive",
+      "distance_A": 14.622335381189965,
+      "Q119": 0.459,
+      "Q288": 0.489,
+      "minQ": 0.459
+    },
+    {
+      "pdb": "9TC9",
+      "group": "comparison",
+      "distance_A": 13.01640660858442,
+      "Q119": 0.645,
+      "Q288": 0.646,
+      "minQ": 0.645
+    },
+    {
+      "pdb": "9GE2",
+      "group": "comparison",
+      "distance_A": 12.213275768605255,
+      "Q119": 0.676,
+      "Q288": 0.673,
+      "minQ": 0.673
+    },
+    {
+      "pdb": "9GE3",
+      "group": "comparison",
+      "distance_A": 12.45947326334463,
+      "Q119": 0.621,
+      "Q288": 0.547,
+      "minQ": 0.547
+    },
+    {
+      "pdb": "8ZX4",
+      "group": "comparison",
+      "distance_A": 12.355785770237357,
+      "Q119": 0.655,
+      "Q288": 0.547,
+      "minQ": 0.547
+    },
+    {
+      "pdb": "8ZX5",
+      "group": "comparison",
+      "distance_A": 13.381363570279373,
+      "Q119": 0.554,
+      "Q288": 0.542,
+      "minQ": 0.542
+    },
+    {
+      "pdb": "9IY8",
+      "group": "comparison",
+      "distance_A": 12.258611911631757,
+      "Q119": 0.625,
+      "Q288": 0.577,
+      "minQ": 0.577
+    }
+  ],
+  "scenarios": [
+    {
+      "threshold": 0,
+      "nInactive": 3,
+      "nComparison": 6,
+      "gap_A": 1.240971810910592,
+      "retained": [
+        "9TC7",
+        "9TC8",
+        "9IYA",
+        "9TC9",
+        "9GE2",
+        "9GE3",
+        "8ZX4",
+        "8ZX5",
+        "9IY8"
+      ]
+    },
+    {
+      "threshold": 0.4,
+      "nInactive": 3,
+      "nComparison": 6,
+      "gap_A": 1.240971810910592,
+      "retained": [
+        "9TC7",
+        "9TC8",
+        "9IYA",
+        "9TC9",
+        "9GE2",
+        "9GE3",
+        "8ZX4",
+        "8ZX5",
+        "9IY8"
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "nInactive": 2,
+      "nComparison": 6,
+      "gap_A": 1.3580650482254697,
+      "retained": [
+        "9TC7",
+        "9TC8",
+        "9TC9",
+        "9GE2",
+        "9GE3",
+        "8ZX4",
+        "8ZX5",
+        "9IY8"
+      ]
+    },
+    {
+      "threshold": 0.55,
+      "nInactive": 2,
+      "nComparison": 3,
+      "gap_A": 1.723022009920422,
+      "retained": [
+        "9TC7",
+        "9TC8",
+        "9TC9",
+        "9GE2",
+        "9IY8"
+      ]
+    },
+    {
+      "threshold": 0.6,
+      "nInactive": 1,
+      "nComparison": 2,
+      "gap_A": 1.8845724532087988,
+      "retained": [
+        "9TC7",
+        "9TC9",
+        "9GE2"
+      ]
+    }
+  ],
+  "limitations": "Residue Q is not C-alpha coordinate error. No functional response measurements or causal inference; small sample and shared provenance. Published R119/Y288 activation context is not novel."
+}
