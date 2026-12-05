@@ -1,0 +1,25 @@
+name: FAAH P129 structural audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - research-notes/audit_faah_p129_structure.py
+      - .github/workflows/faah-p129-structure.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research-notes/gpr55-raw-requirements.txt
+      - run: python research-notes/audit_faah_p129_structure.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: faah-p129-structure-audit
+          path: faah-p129-structure-audit.json
