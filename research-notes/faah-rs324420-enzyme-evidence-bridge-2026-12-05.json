@@ -1,0 +1,121 @@
+{
+  "status": "Literature-informed conditional sensitivity, not physiological calibration",
+  "input": "faah-rs324420-parallel-clearance-model-2026-12-05.json",
+  "sources": [
+    {
+      "pmid": 12060782,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12060782/",
+      "finding": "Similar catalytic properties of P129 and T129 for anandamide and oleamide, higher proteolysis sensitivity."
+    },
+    {
+      "pmid": 15254019,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15254019/",
+      "finding": "AA human T lymphocytes had less than half of CC FAAH protein and activity."
+    },
+    {
+      "pmid": 25731744,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25731744/",
+      "finding": "Knock-in mouse molecular evidence."
+    }
+  ],
+  "scenario": "If the T-cell activity reduction were transferable to the relevant lipid compartment as a 50–100% reduction in FAAH clearance, and synthesis were constant, f=(1-1/R)/d gives conditional baseline FAAH clearance fractions. The 50% boundary is an illustrative inclusive bound; the measured T-cell result was greater than 50% reduction.",
+  "rows": [
+    {
+      "lipid": "PEA",
+      "R": 1.223490172456105,
+      "conditional_fraction_lower": 0.18266609531277056,
+      "conditional_fraction_upper": 0.3653321906255411,
+      "scenarios": [
+        {
+          "d": 0.5,
+          "f": 0.3653321906255411
+        },
+        {
+          "d": 0.6,
+          "f": 0.30444349218795097
+        },
+        {
+          "d": 0.75,
+          "f": 0.24355479375036074
+        },
+        {
+          "d": 1,
+          "f": 0.18266609531277056
+        }
+      ]
+    },
+    {
+      "lipid": "VEA",
+      "R": 1.576074996699089,
+      "conditional_fraction_lower": 0.36551242669645356,
+      "conditional_fraction_upper": 0.7310248533929071,
+      "scenarios": [
+        {
+          "d": 0.5,
+          "f": 0.7310248533929071
+        },
+        {
+          "d": 0.6,
+          "f": 0.6091873778274226
+        },
+        {
+          "d": 0.75,
+          "f": 0.4873499022619381
+        },
+        {
+          "d": 1,
+          "f": 0.36551242669645356
+        }
+      ]
+    },
+    {
+      "lipid": "DHEA",
+      "R": 1.6167190955243407,
+      "conditional_fraction_lower": 0.3814633582492102,
+      "conditional_fraction_upper": 0.7629267164984204,
+      "scenarios": [
+        {
+          "d": 0.5,
+          "f": 0.7629267164984204
+        },
+        {
+          "d": 0.6,
+          "f": 0.6357722637486837
+        },
+        {
+          "d": 0.75,
+          "f": 0.5086178109989469
+        },
+        {
+          "d": 1,
+          "f": 0.3814633582492102
+        }
+      ]
+    },
+    {
+      "lipid": "LEA",
+      "R": 1.356834606295167,
+      "conditional_fraction_lower": 0.2629904961441859,
+      "conditional_fraction_upper": 0.5259809922883718,
+      "scenarios": [
+        {
+          "d": 0.5,
+          "f": 0.5259809922883718
+        },
+        {
+          "d": 0.6,
+          "f": 0.4383174935736432
+        },
+        {
+          "d": 0.75,
+          "f": 0.3506539948589145
+        },
+        {
+          "d": 1,
+          "f": 0.2629904961441859
+        }
+      ]
+    }
+  ],
+  "limitations": "T-cell assay activity is not in vivo plasma clearance. No direct transfer across substrates, tissues or species is established. The assumed interval is not a confidence interval. Archived group means reused. No identification of NAAA fraction, biological validation or new experiment."
+}
