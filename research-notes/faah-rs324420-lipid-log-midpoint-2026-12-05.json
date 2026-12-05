@@ -1,0 +1,45 @@
+{
+  "source": {
+    "doi": "10.1093/hmg/ddab002",
+    "pmid": 33437986,
+    "tables": [
+      "S9",
+      "S14"
+    ],
+    "url": "https://ora.ox.ac.uk/objects/uuid%3A411f8f53-5771-4738-a698-5cfe66876637/files/rxk81jk60q",
+    "verification": "Parsed PDF table text inspected; page screenshot unavailable."
+  },
+  "input": "faah-rs324420-lipid-genotype-2026-12-05.json",
+  "formula": "100*(AC/sqrt(CC*AA)-1); zero denotes geometric midpoint of unadjusted group means",
+  "rows": [
+    {
+      "lipid": "PEA",
+      "first_step_percent": 12.404903732458772,
+      "second_step_percent": 8.846690120228452,
+      "log_midpoint_deviation": 0.016083592258813617,
+      "multiplicative_midpoint_percent": 1.6213629448436073
+    },
+    {
+      "lipid": "VEA",
+      "first_step_percent": 25.971568152810185,
+      "second_step_percent": 25.113549018237723,
+      "log_midpoint_deviation": 0.0034172573990804977,
+      "multiplicative_midpoint_percent": 0.3423102879753559
+    },
+    {
+      "lipid": "DHEA",
+      "first_step_percent": 18.11442987510512,
+      "second_step_percent": 36.87735674920234,
+      "log_midpoint_deviation": -0.07371570970511598,
+      "multiplicative_midpoint_percent": -7.106425627738943
+    },
+    {
+      "lipid": "LEA",
+      "first_step_percent": 13.198273795252934,
+      "second_step_percent": 19.863542155186753,
+      "log_midpoint_deviation": -0.028606515268418953,
+      "multiplicative_midpoint_percent": -2.8201222774437373
+    }
+  ],
+  "limitations": "Descriptive comparison only; selected significant lipids, related individuals, no individual data or adjusted dominance test. No independent replication."
+}
