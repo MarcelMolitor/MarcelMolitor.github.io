@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSE243292 human microglia validation protocol for ECS genes | MOLITOR Research</title>
+<meta name="description" content="Pre-specified analysis protocol for CNR2, GPR55, FAAH, MGLL and ABHD12 in the GSE243292 human Alzheimer microglia single-nucleus dataset.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse243292-ecs-validation.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · ANALYSIS PROTOCOL · 5 DECEMBER 2026</p>
+<h1>GSE243292: human microglia validation of ECS-related genes</h1>
+<p>MOL-ECS-024 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Pre-specified secondary-analysis plan. No raw-data reprocessing or new expression result is claimed in this document.</p></header>
+<section><h2>1. Dataset suitability</h2>
+<p>GSE243292 contains single-nucleus RNA-seq from dorsolateral prefrontal cortex of 15 human brains: 2 normal, 5 pathological-aging and 8 Alzheimer disease samples. The GEO record provides a dedicated 7.2 MB microglia H5AD file, in addition to the full-brain and astrocyte objects. APOE and TREM2 genotype variation is part of the study design.</p>
+<p class="notice"><strong>Why this dataset matters:</strong> It provides a disease-relevant human microglia-enriched matrix with sample-level pathology groups, making it a useful independent test of whether candidate ECS genes are detectable and whether expression patterns vary across pathological-aging and Alzheimer groups. The small group sizes, especially normal n=2, limit inference.</p></section>
+<section><h2>2. Primary genes and secondary modules</h2>
+<table><thead><tr><th>Question</th><th>Genes</th><th>Interpretation</th></tr></thead><tbody>
+<tr><td>CB2 / cannabinoid signaling</td><td>CNR2, CNR1, GPR55, GPR18</td><td>Transcript detection and normalized expression; not receptor activity</td></tr>
+<tr><td>Anandamide metabolism</td><td>FAAH, NAPEPLD</td><td>Candidate synthesis/degradation transcript context</td></tr>
+<tr><td>2-AG metabolism</td><td>MGLL, DAGLA, DAGLB, ABHD6, ABHD12</td><td>Candidate synthesis/degradation transcript context; substrate specificity must be respected</td></tr>
+<tr><td>Homeostatic microglia</td><td>P2RY12, TMEM119, CX3CR1</td><td>Descriptive homeostatic module, not a definitive cell label</td></tr>
+<tr><td>Lipid-associated / DAM-like</td><td>APOE, TREM2, GPNMB, SPP1, LPL, APOC1</td><td>State-associated context; not assumed to be a single universal DAM program</td></tr>
+<tr><td>Interferon response</td><td>ISG15, IFIT1, IFIT3, STAT1</td><td>Interferon-associated context</td></tr>
+</tbody></table></section>
+<section><h2>3. Analysis sequence</h2><ol>
+<li>Download the dedicated microglia H5AD object and its processed-data README from the GEO supplementary files.</li>
+<li>Inspect AnnData structure, layers, raw counts, normalized values, feature identifiers, sample metadata, pathology labels, APOE/TREM2 genotypes and cell/nucleus QC fields.</li>
+<li>Verify that each of the 15 sample identifiers maps to exactly one biological sample and confirm group assignments from GEO metadata and the original paper.</li>
+<li>Report per-sample cell counts, detected genes, library-size distributions and CNR2/CNR1/GPR55 detection fractions before comparing groups.</li>
+<li>Use sample-level pseudobulk counts for differential expression; do not treat nuclei as independent biological replicates.</li>
+<li>Given normal n=2 and pathology-aging n=5, treat group comparisons as exploratory. Prefer effect sizes and uncertainty intervals over binary significance claims; adjust for multiple testing across the pre-specified gene set.</li>
+<li>Check whether any apparent CNR2 association is robust to APOE/TREM2 genotype, age, sex, post-mortem and technical covariates where available. Do not fit more covariates than the sample size can support.</li>
+<li>Compare directions with GSE137444 only as cross-cohort context; tissue region, single-cell versus single-nucleus capture, sample source and disease context differ.</li>
+</ol></section>
+<section><h2>4. Falsifiable questions</h2><ul>
+<li>Is CNR2 detected in microglial nuclei across multiple independent donors, or is detection driven by one or two samples?</li>
+<li>Does CNR2 show a consistent sample-level relationship with APOE/TREM2-associated lipid-state markers?</li>
+<li>Do FAAH, MGLL, ABHD6 and ABHD12 show different patterns from their substrate-related partners DAGLA/DAGLB?</li>
+<li>Are any ECS-gene patterns specific to Alzheimer pathology, or already present in pathological aging with amyloid but without tau?</li>
+<li>Do results persist when cell-level data are summarized at the biological-sample level?</li>
+</ul></section>
+<section><h2>5. Interpretation guardrails</h2><ul>
+<li>Single-nucleus RNA-seq has different transcript capture properties from whole-cell scRNA-seq. Low or absent nuclear counts do not prove biological absence.</li>
+<li>mRNA abundance does not measure protein abundance, enzyme activity, ligand concentration or receptor signaling.</li>
+<li>Bulk tissue findings from other studies cannot assign expression to microglia without cell-resolved evidence.</li>
+<li>Alzheimer pathology groups are observational; group differences do not establish that an ECS gene causes disease progression.</li>
+<li>With 15 samples and uneven group sizes, avoid overfitted multivariable models and strong claims of disease-specific signatures.</li>
+</ul></section>
+<section><h2>6. Source records</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE243292">NCBI GEO GSE243292</a> — 15 brains, pathology groups and supplementary H5AD objects</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE243292">GEO supplementary file: GSE243292_Microglia_GEO.h5ad.gz</a> — dedicated microglia matrix (7.2 MB)</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137444">NCBI GEO GSE137444</a> — human primary microglia comparator, different sampling and assay context</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153807">NCBI GEO GSE153807</a> — paired human single-cell/single-nucleus method comparison</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7527779/">Thrupp et al. (2020)</a> — limitations of single-nucleus detection of microglial activation genes</li>
+</ul><p><strong>Status:</strong> Dataset selected and analysis protocol defined. H5AD retrieval, raw-data processing, statistical testing and independent validation are still pending.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
