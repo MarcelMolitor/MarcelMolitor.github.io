@@ -1,0 +1,63 @@
+{
+  "source": "research-notes/gpr55-backbone-descriptor-correlation-2026-12-05.json",
+  "source_blob": "0a70d1e2ad7fe2263095db183b9521cd036cdde7",
+  "scope": "Post-hoc descriptive decomposition, same nine development models, not independent validation",
+  "method": "Subtract each original group mean from each descriptor, then correlate residuals. Total centered cross-product equals within-group plus between-group cross-product. No inferential tests.",
+  "n": 9,
+  "pairs": [
+    {
+      "a": "Y101_CA_N278_CA_A",
+      "b": "Y101_CA_S277_CA_A",
+      "pooled": 0.9242557249307345,
+      "centered": 0.658449333078197,
+      "within_crossproduct": 0.46747575645282874,
+      "between_crossproduct": 5.882898774632204,
+      "total_crossproduct": 6.350374531085032
+    },
+    {
+      "a": "Y101_CA_N278_CA_A",
+      "b": "M274_F239",
+      "pooled": -0.8505192455037764,
+      "centered": 0.1299928950129407,
+      "within_crossproduct": 0.04442211537148978,
+      "between_crossproduct": -3.35293424253413,
+      "total_crossproduct": -3.3085121271626403
+    },
+    {
+      "a": "Y101_CA_N278_CA_A",
+      "b": "R119_Y288",
+      "pooled": -0.8025723798835339,
+      "centered": 0.14265744028131452,
+      "within_crossproduct": 0.1580956566139451,
+      "between_crossproduct": -5.6571627161743505,
+      "total_crossproduct": -5.499067059560406
+    },
+    {
+      "a": "Y101_CA_S277_CA_A",
+      "b": "M274_F239",
+      "pooled": -0.9615205280594796,
+      "centered": -0.032690091251237556,
+      "within_crossproduct": -0.007538536308225145,
+      "between_crossproduct": -5.645665189663756,
+      "total_crossproduct": -5.653203725971981
+    },
+    {
+      "a": "Y101_CA_S277_CA_A",
+      "b": "R119_Y288",
+      "pooled": -0.899226597027449,
+      "centered": 0.2849824140618584,
+      "within_crossproduct": 0.21312522295252345,
+      "between_crossproduct": -9.525521322133145,
+      "total_crossproduct": -9.31239609918062
+    },
+    {
+      "a": "M274_F239",
+      "b": "R119_Y288",
+      "pooled": 0.9633030427900221,
+      "centered": 0.6083739186913039,
+      "within_crossproduct": 0.21899301657835557,
+      "between_crossproduct": 5.429032156169638,
+      "total_crossproduct": 5.648025172747994
+    }
+  ]
+}
