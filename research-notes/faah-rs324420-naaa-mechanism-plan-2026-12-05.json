@@ -1,0 +1,50 @@
+{
+  "status": "Exploratory mechanistic hypothesis, not a confirmed discovery or preregistered experiment",
+  "input": "faah-rs324420-lipid-genotype-2026-12-05.json",
+  "rows": [
+    {
+      "lipid": "PEA",
+      "AA_CC_ratio": 1.223490172456105,
+      "relative_to_PEA_ratio": 1
+    },
+    {
+      "lipid": "VEA",
+      "AA_CC_ratio": 1.576074996699089,
+      "relative_to_PEA_ratio": 1.2881795311319788
+    },
+    {
+      "lipid": "DHEA",
+      "AA_CC_ratio": 1.6167190955243407,
+      "relative_to_PEA_ratio": 1.3213993311273153
+    },
+    {
+      "lipid": "LEA",
+      "AA_CC_ratio": 1.356834606295167,
+      "relative_to_PEA_ratio": 1.1089869267779886
+    }
+  ],
+  "formula": "(AA_lipid/CC_lipid)/(AA_PEA/CC_PEA)",
+  "hypothesis": "Parallel NAAA-mediated PEA hydrolysis could attenuate PEA sensitivity to reduced FAAH abundance in some cellular contexts.",
+  "alternative_explanations": [
+    "different synthesis rates",
+    "FAAH substrate selectivity",
+    "FAAH2 and other pathways",
+    "tissue composition and plasma transport",
+    "linked genetic variants",
+    "sampling variability and selected significant lipids"
+  ],
+  "test_plan": [
+    "Measure PEA, VEA, DHEA, LEA and AEA turnover in isogenic P129/T129 cell models.",
+    "Compare FAAH and NAAA perturbations in factorial design, quantify enzyme protein abundance and use isotope-labelled substrates.",
+    "Test genotype-by-NAAA perturbation interaction on PEA turnover; retain null and opposite findings.",
+    "Measure synthesis and substrate availability; normalize enzyme kinetics to protein abundance."
+  ],
+  "falsifier": "No reproducible genotype-by-NAAA perturbation interaction on PEA turnover under conditions with verified NAAA activity and sufficient precision would weaken this specific explanation.",
+  "sources": [
+    "https://doi.org/10.1093/hmg/ddab002",
+    "https://doi.org/10.1021/acscatal.0c02903",
+    "https://doi.org/10.1080/14756366.2021.1912035",
+    "https://doi.org/10.1111/bph.16181"
+  ],
+  "limitations": "Ratios of archived group means, not individual ratios. No NAAA activity measurement, no causal estimate, no independent replication, novelty not assessed."
+}
