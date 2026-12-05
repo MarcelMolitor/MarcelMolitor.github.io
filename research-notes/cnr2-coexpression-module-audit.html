@@ -12,7 +12,7 @@
 <p>Figure-level re-analysis of published Reusch et al. results. This is not a new computation of the GEO expression matrix.</p></header>
 <section><h2>1. A specific finding in the published network analysis</h2>
 <p>Reusch et al. identified seven co-expression modules in primary neonatal mouse microglia across WT/CB2-knockout and unstimulated/TLR-stimulated conditions. The paper explicitly reports that the <strong>maroon module contains Cnr2</strong> among its co-expressed genes.</p>
-<p class="notice"><strong>Key observation:</strong> The maroon module was specific to CB2-deficient microglia and enriched for the KEGG lysosome pathway and the GO term response to oxidative stress. This links the Cnr2-containing co-expression module to lysosomal and oxidative-stress-associated transcriptional context. It does not show that CB2 directly controls lysosomal function or oxidative damage.</p></section>
+<p class="notice"><strong>Key observation:</strong> The maroon module was associated with CB2-deficient microglia and enriched for the KEGG lysosome pathway and the GO term response to oxidative stress. The paper also lists Cnr2 among genes assigned to this co-expression module. Crucially, module membership was derived from a network built across the dataset; it does not mean Cnr2 is expressed in Cnr2-knockout cells or upregulated in the knockout. Since the knockout disrupts Cnr2, the gene's membership must be interpreted as a feature of the cross-condition co-expression network, not as evidence of residual receptor expression in knockout cells. It does not show that CB2 directly controls lysosomal function or oxidative damage.</p></section>
 <section><h2>2. Seven modules and reported functions</h2>
 <table><thead><tr><th>Module</th><th>Reported context</th><th>Interpretive note</th></tr></thead><tbody>
 <tr><td>Dark green</td><td>PI3K–Akt and MAPK signaling; enriched in unstimulated and Poly(I:C)-stimulated CB2-KO contexts</td><td>Signaling-related co-expression; not kinase activity measurement</td></tr>
@@ -27,7 +27,7 @@
 <p>The result gives us a sharper question than a generic “CB2 regulates inflammation” hypothesis: does Cnr2 co-vary with a lysosomal/oxidative-stress gene program under receptor-deficient and TLR-stimulated conditions?</p>
 <ul>
 <li>The study reports module-level enrichment, not a direct CNR2-to-lysosome causal mechanism.</li>
-<li>Because the maroon module is described as CB2-knockout-specific while also containing Cnr2, the expression pattern should be checked carefully: gene membership in a co-expression module does not mean Cnr2 itself is upregulated in every knockout condition.</li>
+<li>Because the maroon module is associated with CB2-knockout samples while also containing Cnr2, distinguish network membership from within-genotype expression. The module was constructed from data spanning WT and knockout conditions; Cnr2 membership is not evidence that the knockout cells express functional Cnr2.</li>
 <li>Module enrichment may reflect coordinated response, genotype, stimulus or their interaction. These effects need to be separated.</li>
 <li>Oxidative-stress and lysosome annotations do not by themselves establish altered ROS, lysosomal pH, autophagic flux or phagolysosomal activity.</li>
 </ul></section>
