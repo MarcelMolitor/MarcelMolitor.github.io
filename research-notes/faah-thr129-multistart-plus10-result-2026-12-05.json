@@ -1,0 +1,42 @@
+{
+  "run_id": 47474769517,
+  "job_id": 145531494519,
+  "scope": "Multistart restrained minimization of predicted human FAAH THR129 monomer; not thermodynamic stability or mutation free energy",
+  "source_sha256": "f3ca34266be34ca587e5d93dfc6d1434f25d894cf925fea4fadd5135a37d96b5",
+  "forcefield": [
+    "amber14-all.xml",
+    "implicit/gbn2.xml"
+  ],
+  "pH": 7,
+  "CA_restraint_k_kJ_mol_nm2": 1000,
+  "cutoff_nm": 1.6,
+  "max_iterations": 150,
+  "limitations": "One common PDBFixer template rotated to specified start angle; deterministic initialization is attempted but not guaranteed; no membrane, dimer, explicit solvent, equilibration or unfolded reference. Different composition means absolute total energies cannot be subtracted as mutation stability. No convergence guarantee from iteration cap. Protonation/hydrogen placement may vary; versions logged by workflow.",
+  "results": [
+    {
+      "target_start_deg": 10,
+      "variant": "THR",
+      "atoms": 8884,
+      "before": {
+        "potential_kJ_mol": 136391.78536756634,
+        "CA_displacement_RMS_A": 0,
+        "sidechain_min_to_L176_O_A": 2.5108869342377016,
+        "OG1_L176_O_A": 2.5108869342377016,
+        "chi1_deg": 10.000000000000085,
+        "force_component_RMS_kJ_mol_nm": 2572.3396546720355,
+        "HG1_L176_O_A": 3.246699380525864,
+        "DHA_deg": 42.72643550723862
+      },
+      "after": {
+        "potential_kJ_mol": -90281.36235646802,
+        "CA_displacement_RMS_A": 0.15579796830961345,
+        "sidechain_min_to_L176_O_A": 3.474579713285272,
+        "OG1_L176_O_A": 3.5202343200614985,
+        "chi1_deg": -56.34587472145676,
+        "force_component_RMS_kJ_mol_nm": 8.776030466504702,
+        "HG1_L176_O_A": 4.34766036174048,
+        "DHA_deg": 27.59645362971838
+      }
+    }
+  ]
+}
