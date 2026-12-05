@@ -71,12 +71,24 @@ jobs:
                   await search.press('Escape');
                   const reset=await page.locator('#projekte article.card:visible').count();
                   const projectSearch=matched>0&&matched<22&&empty===0&&reset===22;
-                  results.push({expectedLang:lang,width,...state,errors,mobileMenu,sectionSwitch,projectSearch,matched,empty,reset});
+                  await page.locator('[data-project-filter="windows-apps"]').click();
+                  await search.fill('Tetherlume');
+                  const selectionCount=await page.locator('#projekte article.card:visible').count();
+                  const switchLink=page.locator('.molitor-lang a[hreflang="'+other+'"]');
+                  const selectedUrl=new URL(await switchLink.getAttribute('href'));
+                  const selectionLink=selectedUrl.searchParams.get('project-search')==='Tetherlume'&&selectedUrl.searchParams.get('project-category')==='windows-apps'&&selectedUrl.hash==='#project-finder';
+                  // Canonical public URL is mapped to the local checkout for this test.
+                  await page.goto('http://127.0.0.1:8765'+selectedUrl.pathname+selectedUrl.search+selectedUrl.hash,{waitUntil:'load'});
+                  const restoredSearch=await page.locator('#project-search').inputValue();
+                  const restoredCategory=await page.locator('[data-project-filter="windows-apps"]').getAttribute('aria-pressed');
+                  const restoredCount=await page.locator('#projekte article.card:visible').count();
+                  const selectionSwitch=selectionLink&&selectionCount>0&&restoredSearch==='Tetherlume'&&restoredCategory==='true'&&restoredCount===selectionCount&&await page.locator('html').getAttribute('lang')===other;
+                  results.push({expectedLang:lang,width,...state,errors,mobileMenu,sectionSwitch,projectSearch,selectionSwitch,matched,empty,reset,selectionCount,restoredCount});
                   await page.close();
                 }
               }
             }finally{await browser.close();fs.writeFileSync('browser-audit/results.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results));}
-            if(results.some(r=>r.lang!==r.expectedLang||r.overflow>1||r.duplicateIds.length||r.missingAnchors.length||r.errors.length||r.cards!==22||r.languageLinks!==2||r.mobileMenu===false||!r.sectionSwitch||!r.projectSearch))process.exitCode=1;
+            if(results.some(r=>r.lang!==r.expectedLang||r.overflow>1||r.duplicateIds.length||r.missingAnchors.length||r.errors.length||r.cards!==22||r.languageLinks!==2||r.mobileMenu===false||!r.sectionSwitch||!r.projectSearch||!r.selectionSwitch))process.exitCode=1;
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
           node /tmp/molitor-browser/audit.cjs
