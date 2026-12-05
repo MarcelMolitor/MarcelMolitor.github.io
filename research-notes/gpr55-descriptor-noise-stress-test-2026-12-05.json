@@ -1,0 +1,173 @@
+{
+  "scope": "Synthetic descriptor-level perturbation stress test, not coordinate simulation, experimental uncertainty estimation or independent validation",
+  "source": {
+    "path": "research-notes/gpr55-composite-rule-development-2026-12-05.json",
+    "blob": "e708f323fc282a31826d81bebeb8ac76741196f4"
+  },
+  "method": "For each of nine development models, 10000 draws per scenario; independent zero-mean Gaussian perturbations applied directly to two distances and one circular torsion. LCG seed 20261205, multiplier 1664525, increment 1013904223, modulus 2^32; Box-Muller cosine transform. Rules unchanged from source. Rates equally weight models, not independent biological observations.",
+  "limitations": "Noise scales illustrative; actual descriptors share atoms and errors may be correlated. No atomic coordinates perturbed, no physical structure constraints or calibrated uncertainty. Composite rule developed post hoc on same models. Simulated proportions cannot establish external accuracy.",
+  "scenarios": [
+    {
+      "distanceNoiseSD_A": 0,
+      "angleNoiseSD_deg": 0,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 80000,
+          "wrong": 0,
+          "abstain": 10000
+        },
+        "composite": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        }
+      }
+    },
+    {
+      "distanceNoiseSD_A": 0.1,
+      "angleNoiseSD_deg": 5,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 81704,
+          "wrong": 0,
+          "abstain": 8296
+        },
+        "composite": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        }
+      }
+    },
+    {
+      "distanceNoiseSD_A": 0.25,
+      "angleNoiseSD_deg": 10,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 89868,
+          "wrong": 132,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 78271,
+          "wrong": 0,
+          "abstain": 11729
+        },
+        "composite": {
+          "correct": 89868,
+          "wrong": 0,
+          "abstain": 132
+        }
+      }
+    },
+    {
+      "distanceNoiseSD_A": 0.5,
+      "angleNoiseSD_deg": 20,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 86446,
+          "wrong": 3554,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 66197,
+          "wrong": 0,
+          "abstain": 23803
+        },
+        "composite": {
+          "correct": 86446,
+          "wrong": 0,
+          "abstain": 3554
+        }
+      }
+    },
+    {
+      "distanceNoiseSD_A": 1,
+      "angleNoiseSD_deg": 40,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 76857,
+          "wrong": 13143,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 89989,
+          "wrong": 11,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 45673,
+          "wrong": 532,
+          "abstain": 43795
+        },
+        "composite": {
+          "correct": 76390,
+          "wrong": 0,
+          "abstain": 13610
+        }
+      }
+    },
+    {
+      "distanceNoiseSD_A": 2,
+      "angleNoiseSD_deg": 60,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 64285,
+          "wrong": 25715,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 87207,
+          "wrong": 2793,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 33300,
+          "wrong": 3639,
+          "abstain": 53061
+        },
+        "composite": {
+          "correct": 59726,
+          "wrong": 462,
+          "abstain": 29812
+        }
+      }
+    }
+  ]
+}
