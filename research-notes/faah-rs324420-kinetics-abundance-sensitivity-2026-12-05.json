@@ -1,0 +1,211 @@
+{
+  "status": "Conditional model calculation with illustrative first-order uncertainty, not physiological inference",
+  "input": "faah-rs324420-substrate-kinetics-audit-2026-12-05.json",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC123078/ Table 3",
+  "method": "v_T/v_W=(E_T/E_W)*(kcat_T/kcat_W)*(Km_W+S)/(Km_T+S). For log kinetic ratio, propagate reported SD/sqrt(3) assuming three independent observations per marginal mean and zero covariance. Upper bound sums absolute weighted marginal SE terms; unknown covariances not estimated.",
+  "rows": [
+    {
+      "substrate": "Oleamide",
+      "scenarios": [
+        {
+          "S": 0.1,
+          "ratio": 0.8023220898808925,
+          "illustrative_log_SE_zero_covariance": 0.16127025287894547,
+          "log_SE_upper_bound": 0.29055998245529313,
+          "abundance_scenarios": [
+            {
+              "relative_enzyme_abundance": 0.25,
+              "relative_velocity": 0.20058052247022312
+            },
+            {
+              "relative_enzyme_abundance": 0.5,
+              "relative_velocity": 0.40116104494044624
+            },
+            {
+              "relative_enzyme_abundance": 0.75,
+              "relative_velocity": 0.6017415674106694
+            },
+            {
+              "relative_enzyme_abundance": 1,
+              "relative_velocity": 0.8023220898808925
+            }
+          ]
+        },
+        {
+          "S": 1,
+          "ratio": 0.8052627717590666,
+          "illustrative_log_SE_zero_covariance": 0.15803297077491424,
+          "log_SE_upper_bound": 0.2856632190782236,
+          "abundance_scenarios": [
+            {
+              "relative_enzyme_abundance": 0.25,
+              "relative_velocity": 0.20131569293976664
+            },
+            {
+              "relative_enzyme_abundance": 0.5,
+              "relative_velocity": 0.4026313858795333
+            },
+            {
+              "relative_enzyme_abundance": 0.75,
+              "relative_velocity": 0.6039470788193
+            },
+            {
+              "relative_enzyme_abundance": 1,
+              "relative_velocity": 0.8052627717590666
+            }
+          ]
+        },
+        {
+          "S": 10,
+          "ratio": 0.82869161300612,
+          "illustrative_log_SE_zero_covariance": 0.13298086326246825,
+          "log_SE_upper_bound": 0.2471559395668685,
+          "abundance_scenarios": [
+            {
+              "relative_enzyme_abundance": 0.25,
+              "relative_velocity": 0.20717290325153
+            },
+            {
+              "relative_enzyme_abundance": 0.5,
+              "relative_velocity": 0.41434580650306
+            },
+            {
+              "relative_enzyme_abundance": 0.75,
+              "relative_velocity": 0.62151870975459
+            },
+            {
+              "relative_enzyme_abundance": 1,
+              "relative_velocity": 0.82869161300612
+            }
+          ]
+        },
+        {
+          "S": 100,
+          "ratio": 0.8957518147010033,
+          "illustrative_log_SE_zero_covariance": 0.07410658539443758,
+          "log_SE_upper_bound": 0.14138801105185106,
+          "abundance_scenarios": [
+            {
+              "relative_enzyme_abundance": 0.25,
+              "relative_velocity": 0.22393795367525082
+            },
+            {
+              "relative_enzyme_abundance": 0.5,
+              "relative_velocity": 0.44787590735050165
+            },
+            {
+              "relative_enzyme_abundance": 0.75,
+              "relative_velocity": 0.6718138610257525
+            },
+            {
+              "relative_enzyme_abundance": 1,
+              "relative_velocity": 0.8957518147010033
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "substrate": "AEA",
+      "scenarios": [
+        {
+          "S": 0.1,
+          "ratio": 0.9923975020363834,
+          "illustrative_log_SE_zero_covariance": 0.219129327795392,
+          "log_SE_upper_bound": 0.3940821487421652,
+          "abundance_scenarios": [
+            {
+              "relative_enzyme_abundance": 0.25,
+              "relative_velocity": 0.24809937550909586
+            },
+            {
+              "relative_enzyme_abundance": 0.5,
+              "relative_velocity": 0.4961987510181917
+            },
+            {
+              "relative_enzyme_abundance": 0.75,
+              "relative_velocity": 0.7442981265272876
+            },
+            {
+              "relative_enzyme_abundance": 1,
+              "relative_velocity": 0.9923975020363834
+            }
+          ]
+        },
+        {
+          "S": 1,
+          "ratio": 0.9757860040567952,
+          "illustrative_log_SE_zero_covariance": 0.2086799090019166,
+          "log_SE_upper_bound": 0.37855195072516656,
+          "abundance_scenarios": [
+            {
+              "relative_enzyme_abundance": 0.25,
+              "relative_velocity": 0.2439465010141988
+            },
+            {
+              "relative_enzyme_abundance": 0.5,
+              "relative_velocity": 0.4878930020283976
+            },
+            {
+              "relative_enzyme_abundance": 0.75,
+              "relative_velocity": 0.7318395030425964
+            },
+            {
+              "relative_enzyme_abundance": 1,
+              "relative_velocity": 0.9757860040567952
+            }
+          ]
+        },
+        {
+          "S": 10,
+          "ratio": 0.882438205675923,
+          "illustrative_log_SE_zero_covariance": 0.15365079050028063,
+          "log_SE_upper_bound": 0.28841079981969353,
+          "abundance_scenarios": [
+            {
+              "relative_enzyme_abundance": 0.25,
+              "relative_velocity": 0.22060955141898075
+            },
+            {
+              "relative_enzyme_abundance": 0.5,
+              "relative_velocity": 0.4412191028379615
+            },
+            {
+              "relative_enzyme_abundance": 0.75,
+              "relative_velocity": 0.6618286542569423
+            },
+            {
+              "relative_enzyme_abundance": 1,
+              "relative_velocity": 0.882438205675923
+            }
+          ]
+        },
+        {
+          "S": 100,
+          "ratio": 0.7696913088748699,
+          "illustrative_log_SE_zero_covariance": 0.10977920361296117,
+          "log_SE_upper_bound": 0.1711609043196116,
+          "abundance_scenarios": [
+            {
+              "relative_enzyme_abundance": 0.25,
+              "relative_velocity": 0.19242282721871748
+            },
+            {
+              "relative_enzyme_abundance": 0.5,
+              "relative_velocity": 0.38484565443743496
+            },
+            {
+              "relative_enzyme_abundance": 0.75,
+              "relative_velocity": 0.5772684816561524
+            },
+            {
+              "relative_enzyme_abundance": 1,
+              "relative_velocity": 0.7696913088748699
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": "Archived rat truncated FAAH table values not independently reverified in this pass. SD interpretation and effective n inherited from archive; kinetic fit parameters may be correlated. No confidence intervals, equivalence tests or actual human abundance estimate. Abundance multipliers hypothetical. No PEA/OEA/DHEA variant-specific kinetic data."
+}
