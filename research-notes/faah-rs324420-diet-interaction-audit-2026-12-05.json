@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-05",
+  "source": {
+    "pmid": 26806592,
+    "doi": "10.1017/S0007114515005425",
+    "table": "8(b)",
+    "verification": "Publisher full-text prose and table caption verified; table image cells not extracted."
+  },
+  "n": {
+    "participants": 130,
+    "genotyped": 129,
+    "genotype_lipid_analysis": 120
+  },
+  "design": "Five-period randomized double-blind dietary crossover, 30 days per treatment.",
+  "findings": {
+    "DHEA_genotype_p": 0.0002,
+    "DHEA_genotype_treatment_p_upper_bound": 0.0001,
+    "DHEA_DHA_correlation": 0.52,
+    "higher_DHEA_A_carriers_in": [
+      "Canola",
+      "CanolaDHA"
+    ],
+    "genotype_grouping": [
+      "CC",
+      "AC+AA"
+    ],
+    "corresponding_plasma_DHA": "No genotype difference reported in relevant comparison",
+    "NAPE_PLD_rs12540583_DHEA_interaction_p": 0.0004
+  },
+  "limitations": "No separate AC/AA means, no direct flux measurements, no new effect size estimate, no independent midpoint model validation or dietary advice."
+}
