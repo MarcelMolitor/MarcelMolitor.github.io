@@ -1,0 +1,152 @@
+{
+  "status": "Analytical design illustration, not experimental optimization",
+  "input": "faah-rs324420-dynamic-identifiability-2026-12-05.json",
+  "method": "For k_fast>k_slow>0, maximum absolute tracer separation occurs at t*=ln(k_fast/k_slow)/(k_fast-k_slow). Verified against grid 0 to 10, step 0.001. Concentration separation equals (R-1) times tracer separation under previous shared-endpoint switch model.",
+  "rows": [
+    {
+      "lipid": "PEA",
+      "R": 1.223490172456105,
+      "pairs": [
+        {
+          "pair": [
+            "synthesis_only",
+            "clearance_only"
+          ],
+          "optimal_dimensionless_time": 1.104241984275457,
+          "tracer_gap": 0.07407850858903153,
+          "concentration_gap": 0.016555818659853706,
+          "grid_max": 0.07407850681606837
+        },
+        {
+          "pair": [
+            "synthesis_only",
+            "mixed"
+          ],
+          "optimal_dimensionless_time": 1.0512743730706402,
+          "tracer_gap": 0.03708631739342838,
+          "concentration_gap": 0.008288427470019153,
+          "grid_max": 0.03708631613118807
+        },
+        {
+          "pair": [
+            "mixed",
+            "clearance_only"
+          ],
+          "optimal_dimensionless_time": 1.1628302482573836,
+          "tracer_gap": 0.037086317393428436,
+          "concentration_gap": 0.008288427470019165,
+          "grid_max": 0.03708631699863568
+        }
+      ]
+    },
+    {
+      "lipid": "VEA",
+      "R": 1.576074996699089,
+      "pairs": [
+        {
+          "pair": [
+            "synthesis_only",
+            "clearance_only"
+          ],
+          "optimal_dimensionless_time": 1.2446569358893134,
+          "tracer_gap": 0.16593247341396455,
+          "concentration_gap": 0.0955895490742213,
+          "grid_max": 0.1659324672196406
+        },
+        {
+          "pair": [
+            "synthesis_only",
+            "mixed"
+          ],
+          "optimal_dimensionless_time": 1.1180425179261009,
+          "tracer_gap": 0.08350110805622696,
+          "concentration_gap": 0.04810290054786122,
+          "grid_max": 0.0835011079961056
+        },
+        {
+          "pair": [
+            "mixed",
+            "clearance_only"
+          ],
+          "optimal_dimensionless_time": 1.4036109876328537,
+          "tracer_gap": 0.08350110805622696,
+          "concentration_gap": 0.04810290054786122,
+          "grid_max": 0.08350110486363693
+        }
+      ]
+    },
+    {
+      "lipid": "DHEA",
+      "R": 1.6167190955243407,
+      "pairs": [
+        {
+          "pair": [
+            "synthesis_only",
+            "clearance_only"
+          ],
+          "optimal_dimensionless_time": 1.2593577747061901,
+          "tracer_gap": 0.17504723833716618,
+          "concentration_gap": 0.10795497450133082,
+          "grid_max": 0.1750472314061997
+        },
+        {
+          "pair": [
+            "synthesis_only",
+            "mixed"
+          ],
+          "optimal_dimensionless_time": 1.1249030747350115,
+          "tracer_gap": 0.08815256261816379,
+          "concentration_gap": 0.054365368686026774,
+          "grid_max": 0.08815256229252466
+        },
+        {
+          "pair": [
+            "mixed",
+            "clearance_only"
+          ],
+          "optimal_dimensionless_time": 1.4303172876589645,
+          "tracer_gap": 0.08815256261816368,
+          "concentration_gap": 0.054365368686026705,
+          "grid_max": 0.08815256045930614
+        }
+      ]
+    },
+    {
+      "lipid": "LEA",
+      "R": 1.356834606295167,
+      "pairs": [
+        {
+          "pair": [
+            "synthesis_only",
+            "clearance_only"
+          ],
+          "optimal_dimensionless_time": 1.1603251677273263,
+          "tracer_gap": 0.111826349701665,
+          "concentration_gap": 0.0399035114692193,
+          "grid_max": 0.11182634534369856
+        },
+        {
+          "pair": [
+            "synthesis_only",
+            "mixed"
+          ],
+          "optimal_dimensionless_time": 1.0782278552568518,
+          "tracer_gap": 0.05607564424495187,
+          "concentration_gap": 0.020009730436895252,
+          "grid_max": 0.056075642995095154
+        },
+        {
+          "pair": [
+            "mixed",
+            "clearance_only"
+          ],
+          "optimal_dimensionless_time": 1.2559547802837363,
+          "tracer_gap": 0.05607564424495187,
+          "concentration_gap": 0.020009730436895252,
+          "grid_max": 0.056075644208677555
+        }
+      ]
+    }
+  ],
+  "limitations": "Assumes exact parameters, equal absolute measurement error, single compartment and no tracer input/recycling. Dimensionless time is k_CC times physical time. No measured rates, assay noise, sampling costs or biological validation. Maximum absolute separation is not necessarily maximum statistical information."
+}
