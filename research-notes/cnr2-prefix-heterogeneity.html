@@ -12,10 +12,10 @@
 <header><p>MOLITOR RESEARCH · EXPLORATORY REPORT · 5 DECEMBER 2026</p>
 <h1>CNR2 sample-prefix heterogeneity in GSE137444</h1>
 <p>Within-dataset descriptive audit of CNR2 and GPR55 detection · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
-<p>Exploratory secondary analysis; not peer-reviewed. Prefixes are technical/sample labels, not verified donor identities.</p></header>
+<p>Exploratory secondary analysis; not peer-reviewed. GEO sample metadata now map all seven prefixes to human temporal-cortex microglia samples.</p></header>
 <section><h2>Research question</h2>
 <p>Does CNR2 detection vary across the seven sample prefixes in the archived GSE137444 expression summary, and is the variation similar to GPR55?</p>
-<p class="notice"><strong>Main observation:</strong> At the ≥1,000 total-count threshold, CNR2 detection ranges from 1.02% to 3.07% across prefixes. This is roughly a threefold descriptive range. The current metadata do not establish whether prefixes represent independent donors, libraries, regions or technical partitions; therefore this must not be called donor-to-donor biological variability.</p></section>
+<p class="notice"><strong>Main observation:</strong> At the ≥1,000 total-count threshold, CNR2 detection ranges from 1.02% to 3.07% across prefixes. This is roughly a threefold descriptive range. GEO metadata identify these seven prefixes as seven distinct human sample accessions from temporal cortex. The descriptive variation is therefore sample-associated, but it is not evidence of a causal age, sex or disease effect.</p></section>
 <section><h2>1. Prefix-stratified results</h2>
 <table><thead><tr><th>Prefix</th><th>Eligible barcodes</th><th>CNR2 positive</th><th>CNR2 rate</th><th>GPR55 positive</th></tr></thead><tbody>
 <tr><td>RM101</td><td>4,885</td><td>55</td><td>1.126%</td><td>21</td></tr>
@@ -28,16 +28,29 @@
 <tr><td><strong>Total</strong><td><strong>25,689</strong></td><td><strong>460</strong></td><td><strong>1.791%</strong></td><td><strong>172</strong></td></tr>
 </tbody></table>
 <p>Rates are calculated as positive barcodes divided by eligible barcodes within each prefix. The aggregate rate is the pooled proportion, not the unweighted mean of prefix rates.</p></section>
-<section><h2>2. Interpretation and limits</h2>
+<section><h2>2. GEO sample identity and donor metadata</h2>
+<p>The seven RM prefixes map to the seven primary human microglia samples in GSE137444. All are temporal-cortex samples processed using 10x Genomics V2 chemistry and Cell Ranger 2.1.1.</p>
+<table><thead><tr><th>Prefix</th><th>GEO accession</th><th>Age</th><th>Sex</th></tr></thead><tbody>
+<tr><td>RM65</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4107622">GSM4107622</a></td><td>45</td><td>Male</td></tr>
+<tr><td>RM66</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4107623">GSM4107623</a></td><td>38</td><td>Male</td></tr>
+<tr><td>RM67</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4107624">GSM4107624</a></td><td>48</td><td>Female</td></tr>
+<tr><td>RM77</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4107625">GSM4107625</a></td><td>7</td><td>Male</td></tr>
+<tr><td>RM95</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4107626">GSM4107626</a></td><td>24</td><td>Female</td></tr>
+<tr><td>RM101</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4107627">GSM4107627</a></td><td>50</td><td>Female</td></tr>
+<tr><td>RM102</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4107628">GSM4107628</a></td><td>20</td><td>Female</td></tr>
+</tbody></table>
+<p>Age range: 7–50 years. Sex distribution: 3 male and 4 female samples. The GEO series describes primary human microglia obtained from cortical surgical resections; it also contains separate in-vitro and xenograft sample groups, which are not part of this seven-prefix patient matrix.</p>
+<p><strong>Important:</strong> The seven samples are independent sample accessions, but this alone does not establish that each is an independent donor under every aspect of the original experimental design. Sample-level metadata should be checked against the publication and supplementary records before formal donor-level inference.</p></section>
+<section><h2>3. Interpretation and limits</h2>
 <ul>
 <li>The prefix-specific CNR2 detection proportions are not uniform in this descriptive summary.</li>
 <li>Possible explanations include differences in cell composition, cell-state distribution, library preparation, sequencing depth, sample source, quality control or biological variation.</li>
-<li>The current aggregate file does not provide sufficient verified metadata to distinguish these explanations.</li>
+<li>The prefix-to-GEO sample mapping is now verified. However, the aggregate counts do not allow us to distinguish cell-composition, quality-control, sample-source and biological explanations.</li>
 <li>Positive-barcode detection is sparse; most positive CNR2 barcodes in the aggregate have exactly one count. A one-count detection is weak evidence for transcript presence in an individual cell and can be affected by ambient RNA and sampling noise.</li>
 <li>No inferential test is reported here. Cell barcodes are not independent biological replicates; valid inference requires donor/library-level replication and appropriate models.</li>
 <li>These counts do not measure CB2 protein, receptor localization, ligand binding or signaling activity.</li>
 </ul></section>
-<section><h2>3. Required next analysis</h2>
+<section><h2>4. Required next analysis</h2>
 <ol>
 <li>Recover original GEO sample metadata and map each prefix to its exact library, sample, donor, tissue region, condition and preparation batch.</li>
 <li>Check whether prefixes are nested within donors or technical libraries; do not treat them as independent biological replicates unless metadata support that.</li>
@@ -50,6 +63,6 @@
 <ul><li><a href="/ecs-hypothesen/gse137444-expression-results.json">Source aggregate JSON</a></li>
 <li><a href="/research-notes/cnr2-transcript-detection-report.html">Previous CNR2/GPR55 detection report</a></li>
 <li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137444">NCBI GEO: GSE137444</a></li></ul>
-<p><strong>Status:</strong> Exploratory descriptive stratification. Prefix-to-donor mapping, raw-data reproduction and independent review remain pending. No causal or clinical claim.</p></section>
+<p><strong>Status:</strong> Exploratory descriptive stratification. Raw-data reproduction, confirmation of donor independence against the source publication, and independent review remain pending. No causal or clinical claim.</p></section>
 <footer><a href="/research-notes/">Research register</a></footer>
 </main></body></html>
