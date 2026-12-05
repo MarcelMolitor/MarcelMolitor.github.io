@@ -1,0 +1,262 @@
+{
+  "scope": "Exploratory composite rule development on nine known structures; no independent validation",
+  "sources": [
+    {
+      "path": "research-notes/gpr55-y289-frozen-rule-2026-12-05.json",
+      "blob": "c065329a29a039d4e5aebab01aac5e287bab9714"
+    },
+    {
+      "path": "research-notes/gpr55-y289-descriptor-comparison-2026-12-05.json",
+      "blob": "75302cb8d34c524e1b7763bf5c07246de88c51d0"
+    },
+    {
+      "path": "research-notes/gpr55-construct-sequence-audit-2026-12-04.json",
+      "blob": "2d3cdb62cf2e277b0124bea717cb63b96f35740a"
+    }
+  ],
+  "rules": {
+    "backbone": "Previously frozen R119-Y288 CA >14 A inactive-like, otherwise comparison-like",
+    "sidechain": "New post-hoc round threshold 12.5 A for Y288-OH to Y289-OH, greater means inactive-like; chosen after seeing all development models",
+    "torsion": "Existing frozen Y289 chi1 rule unchanged",
+    "consensus": "All three agree; otherwise abstain",
+    "fallback": "At least two non-abstaining votes and no disagreement; otherwise abstain"
+  },
+  "rows": [
+    {
+      "pdb": "9TC7",
+      "group": "inactive",
+      "backbone": "inactive_like",
+      "sidechain": "inactive_like",
+      "torsion": "inactive_like",
+      "consensus": "inactive_like",
+      "fallback": "inactive_like",
+      "values": {
+        "R119_Y288": 14.900979061793219,
+        "Y288_OH_Y289_OH_A": 16.26806054820302,
+        "Y289chi1": 165.1210306079482
+      },
+      "sequenceDifferences": [
+        {
+          "label_seq_id": 389,
+          "uniprot_position": 108,
+          "reference": "S",
+          "construct": "K"
+        }
+      ]
+    },
+    {
+      "pdb": "9TC8",
+      "group": "inactive",
+      "backbone": "inactive_like",
+      "sidechain": "inactive_like",
+      "torsion": "inactive_like",
+      "consensus": "inactive_like",
+      "fallback": "inactive_like",
+      "values": {
+        "R119_Y288": 14.739428618504842,
+        "Y288_OH_Y289_OH_A": 16.179748143898905,
+        "Y289chi1": 170.63335358174476
+      },
+      "sequenceDifferences": [
+        {
+          "label_seq_id": 389,
+          "uniprot_position": 108,
+          "reference": "S",
+          "construct": "K"
+        }
+      ]
+    },
+    {
+      "pdb": "9IYA",
+      "group": "inactive",
+      "backbone": "inactive_like",
+      "sidechain": "inactive_like",
+      "torsion": "inactive_like",
+      "consensus": "inactive_like",
+      "fallback": "inactive_like",
+      "values": {
+        "R119_Y288": 14.622335381189965,
+        "Y288_OH_Y289_OH_A": 16.426541023599572,
+        "Y289chi1": 165.6428064564124
+      },
+      "sequenceDifferences": [
+        {
+          "label_seq_id": 38,
+          "uniprot_position": 44,
+          "reference": "G",
+          "construct": "V"
+        },
+        {
+          "label_seq_id": 104,
+          "uniprot_position": 110,
+          "reference": "F",
+          "construct": "W"
+        },
+        {
+          "label_seq_id": 132,
+          "uniprot_position": 138,
+          "reference": "I",
+          "construct": "A"
+        },
+        {
+          "label_seq_id": 221,
+          "uniprot_position": 227,
+          "reference": "S",
+          "construct": "T"
+        },
+        {
+          "label_seq_id": 281,
+          "uniprot_position": 287,
+          "reference": "C",
+          "construct": "I"
+        }
+      ]
+    },
+    {
+      "pdb": "9TC9",
+      "group": "comparison",
+      "backbone": "comparison_like",
+      "sidechain": "comparison_like",
+      "torsion": "comparison_like",
+      "consensus": "comparison_like",
+      "fallback": "comparison_like",
+      "values": {
+        "R119_Y288": 13.01640660858442,
+        "Y288_OH_Y289_OH_A": 8.440340395979293,
+        "Y289chi1": -38.15344524200663
+      },
+      "sequenceDifferences": [
+        {
+          "label_seq_id": 452,
+          "uniprot_position": 171,
+          "reference": "N",
+          "construct": "Q"
+        }
+      ]
+    },
+    {
+      "pdb": "9GE2",
+      "group": "comparison",
+      "backbone": "comparison_like",
+      "sidechain": "comparison_like",
+      "torsion": "comparison_like",
+      "consensus": "comparison_like",
+      "fallback": "comparison_like",
+      "values": {
+        "R119_Y288": 12.213275768605255,
+        "Y288_OH_Y289_OH_A": 8.590994063552836,
+        "Y289chi1": -41.681404026570334
+      },
+      "sequenceDifferences": []
+    },
+    {
+      "pdb": "9GE3",
+      "group": "comparison",
+      "backbone": "comparison_like",
+      "sidechain": "comparison_like",
+      "torsion": "comparison_like",
+      "consensus": "comparison_like",
+      "fallback": "comparison_like",
+      "values": {
+        "R119_Y288": 12.45947326334463,
+        "Y288_OH_Y289_OH_A": 9.118032134183359,
+        "Y289chi1": -49.734737932595245
+      },
+      "sequenceDifferences": []
+    },
+    {
+      "pdb": "8ZX4",
+      "group": "comparison",
+      "backbone": "comparison_like",
+      "sidechain": "comparison_like",
+      "torsion": "comparison_like",
+      "consensus": "comparison_like",
+      "fallback": "comparison_like",
+      "values": {
+        "R119_Y288": 12.355785770237357,
+        "Y288_OH_Y289_OH_A": 8.949704240923275,
+        "Y289chi1": -63.91867705308233
+      },
+      "sequenceDifferences": [
+        {
+          "label_seq_id": 287,
+          "uniprot_position": 287,
+          "reference": "C",
+          "construct": "V"
+        }
+      ]
+    },
+    {
+      "pdb": "8ZX5",
+      "group": "comparison",
+      "backbone": "comparison_like",
+      "sidechain": "comparison_like",
+      "torsion": "comparison_like",
+      "consensus": "comparison_like",
+      "fallback": "comparison_like",
+      "values": {
+        "R119_Y288": 13.381363570279373,
+        "Y288_OH_Y289_OH_A": 8.238727146835252,
+        "Y289chi1": -51.016127384451906
+      },
+      "sequenceDifferences": [
+        {
+          "label_seq_id": 287,
+          "uniprot_position": 287,
+          "reference": "C",
+          "construct": "V"
+        }
+      ]
+    },
+    {
+      "pdb": "9IY8",
+      "group": "comparison",
+      "backbone": "comparison_like",
+      "sidechain": "comparison_like",
+      "torsion": "unclassified",
+      "consensus": "unclassified",
+      "fallback": "comparison_like",
+      "values": {
+        "R119_Y288": 12.258611911631757,
+        "Y288_OH_Y289_OH_A": 9.072827839213083,
+        "Y289chi1": -26.42322642364911
+      },
+      "sequenceDifferences": [
+        {
+          "label_seq_id": 111,
+          "uniprot_position": 112,
+          "reference": "I",
+          "construct": "R"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "backbone": {
+      "correct": 9,
+      "wrong": 0,
+      "abstain": 0
+    },
+    "sidechain": {
+      "correct": 9,
+      "wrong": 0,
+      "abstain": 0
+    },
+    "torsion": {
+      "correct": 8,
+      "wrong": 0,
+      "abstain": 1
+    },
+    "consensus": {
+      "correct": 8,
+      "wrong": 0,
+      "abstain": 1
+    },
+    "fallback": {
+      "correct": 9,
+      "wrong": 0,
+      "abstain": 0
+    }
+  },
+  "limitations": "Fallback formulated after observing 9IY8 abstention; not evidence of generalization or improved performance. Correlated markers are not independent votes. Backbone alone already classifies all nine. Do not equate classes with functional signaling. Future tests must preserve rules, record missing atoms and provenance, and compare abstention and error rates on held-out data."
+}
