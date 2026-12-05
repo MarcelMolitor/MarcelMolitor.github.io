@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pre-registered contrasts for CB2–TLR–lysosome analysis of GSE173337 | MOLITOR Research</title>
+<meta name="description" content="Sample-aware contrast and pathway-testing specification for reanalysis of GSE173337 primary mouse microglia RNA-seq.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-analysis-specification.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · PRE-ANALYSIS SPECIFICATION · 5 DECEMBER 2026</p>
+<h1>Sample-aware analysis specification for GSE173337</h1>
+<p>MOL-ECS-033 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Pre-specified analysis plan based on GEO sample metadata and the published study. No reprocessed expression results are reported.</p></header>
+<section><h2>1. Verified experimental structure</h2>
+<p>GSE173337 is bulk RNA-seq from primary neonatal mouse microglia. GEO lists 27 libraries: WT and Cnr2-knockout cells, unstimulated or stimulated for 16 hours with LPS/IFN-γ, Poly(I:C) or CpG. Six WT unstimulated libraries are present; the other genotype/condition groups have three libraries each.</p>
+<p class="notice"><strong>Important design feature:</strong> The WT unstimulated group has six samples, not three. The GEO sample list includes an additional WT unstimulated set (GSM5266059–GSM5266061). These samples must be retained and their experiment-day/batch labels checked before fitting models. Do not silently downsample to balance group sizes.</p></section>
+<section><h2>2. Sample groups</h2>
+<table><thead><tr><th>Genotype</th><th>Condition</th><th>GEO samples</th><th>n</th></tr></thead><tbody>
+<tr><td>WT</td><td>Unstimulated</td><td>GSM5266035–6037 and GSM5266059–6061</td><td>6</td></tr>
+<tr><td>WT</td><td>LPS/IFN-γ</td><td>GSM5266038–6040</td><td>3</td></tr>
+<tr><td>WT</td><td>CpG</td><td>GSM5266041–6043</td><td>3</td></tr>
+<tr><td>WT</td><td>Poly(I:C)</td><td>GSM5266044–6046</td><td>3</td></tr>
+<tr><td>Cnr2-KO</td><td>Unstimulated</td><td>GSM5266047–6049</td><td>3</td></tr>
+<tr><td>Cnr2-KO</td><td>LPS/IFN-γ</td><td>GSM5266050–6052</td><td>3</td></tr>
+<tr><td>Cnr2-KO</td><td>CpG</td><td>GSM5266053–6055</td><td>3</td></tr>
+<tr><td>Cnr2-KO</td><td>Poly(I:C)</td><td>GSM5266056–6058</td><td>3</td></tr>
+</tbody></table>
+<p>Sample numbering is taken from the GEO record. Exact experimental-day mapping and whether the extra WT baseline samples are directly comparable must be confirmed from the full metadata before final model specification.</p></section>
+<section><h2>3. Primary contrasts</h2>
+<ol>
+<li>Within WT: each stimulus versus WT unstimulated baseline.</li>
+<li>Within Cnr2-KO: each stimulus versus KO unstimulated baseline.</li>
+<li>Genotype difference at baseline: KO unstimulated versus WT unstimulated.</li>
+<li>For each stimulus: KO versus WT under the same stimulus.</li>
+<li>Interaction: difference in stimulus response between genotypes, i.e. (KO stimulus − KO baseline) − (WT stimulus − WT baseline).</li>
+</ol>
+<p>The interaction contrasts are the most direct tests of whether Cnr2 genotype changes the response to a specific TLR stimulus. A comparison of DEG counts alone is not a formal interaction test.</p></section>
+<section><h2>4. Pre-specified gene sets</h2>
+<table><thead><tr><th>Module</th><th>Mouse genes</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>CB2 / kinase</td><td>Cnr2, Mapk11, Mapk14, Mapk1, Mapk3, Mapk8, Mapk9</td><td>Receptor and MAPK transcript context</td></tr>
+<tr><td>Endosomal TLR</td><td>Tlr3, Tlr9, Ticam1, Myd88, Unc93b1</td><td>Endosomal receptor/adaptor context</td></tr>
+<tr><td>Lysosome</td><td>Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb, Atp6v1a, Atp6v0d1</td><td>Lysosome-related expression program</td></tr>
+<tr><td>Autophagy / trafficking</td><td>Tfeb, Sqstm1, Map1lc3b, Atg5, Atg7, Rab7a</td><td>Trafficking and autophagy context</td></tr>
+<tr><td>Oxidative stress</td><td>Nfe2l2, Hmox1, Nqo1, Sod1, Sod2, Gclc, Gclm</td><td>Redox-response program</td></tr>
+<tr><td>ECS metabolism</td><td>Mgll, Faah, Abhd6, Abhd12, Dagla, Daglb</td><td>Endocannabinoid-related enzyme transcripts</td></tr>
+</tbody></table>
+<p>Gene symbols and annotation versions must be verified against the mm38 RefSeq transcript annotation reported by GEO. The gene sets are hypotheses for testing, not asserted differentially expressed genes.</p></section>
+<section><h2>5. Statistical and data handling rules</h2><ul>
+<li>Use raw integer counts for a new DESeq2 model. The GEO normalized matrix is appropriate for descriptive plots, not as input to DESeq2.</li>
+<li>Inspect sample-level library sizes, count distributions, outliers, and experiment-day metadata first.</li>
+<li>Include experiment day as a batch factor only if it is estimable and not confounded with genotype or stimulus.</li>
+<li>Do not use the batch-corrected expression matrix as raw counts or as DESeq2 input.</li>
+<li>Use interaction contrasts and report log2 fold changes, standard errors, adjusted p-values and confidence intervals where available.</li>
+<li>For pathway tests, use a pre-specified universe of genes actually tested, and correct for multiple comparisons.</li>
+<li>With n=3 in most groups, treat pathway and individual-gene results as exploratory; avoid overfitting.</li>
+</ul></section>
+<section><h2>6. Interpretation guardrails</h2><ul>
+<li>Bulk RNA-seq cannot assign a transcript change to a microglial subpopulation.</li>
+<li>mRNA abundance does not measure p38 phosphorylation, lysosomal acidification, ROS, autophagic flux or endocannabinoid concentrations.</li>
+<li>TLR3/TLR9 and TLR4 differ in localization and adaptor usage; a stimulus-specific effect is not by itself proof of endosomal trafficking changes.</li>
+<li>Constitutive Cnr2 knockout may include developmental compensation; acute drug perturbation and inducible knockout are separate tests.</li>
+<li>The maroon co-expression module is a network result across conditions; it is not proof of functional Cnr2 expression in knockout cells.</li>
+</ul></section>
+<section><h2>7. Sources and current status</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — 27 libraries, sample metadata, normalized and batch-corrected supplementary matrices.</li>
+<li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/glia.24089">Reusch et al., GLIA, DOI 10.1002/glia.24089</a> — TLR stimulation, p38 and co-expression network methods.</li>
+<li><a href="/research-notes/cb2-endosomal-tlr-lysosome-axis.html">MOL-ECS-032 CB2–endosomal TLR–lysosome hypothesis</a>.</li>
+<li><a href="/research-notes/cnr2-coexpression-module-audit.html">MOL-ECS-031 Cnr2 co-expression module audit</a>.</li>
+</ul><p><strong>Status:</strong> GEO design transcribed into an explicit contrast plan. Raw count retrieval, experiment-day mapping, model fitting and gene-level result extraction remain pending. No new biological finding is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
