@@ -1,0 +1,206 @@
+{
+  "source_blob": "9f1710a8b617171f2e1aca68a4451ac57b845807",
+  "scope": "Exploratory comparison of archived fixed-depth expected transcript detection; 18 selected libraries, no enzyme activity or causal inference; some contrasts repeat earlier audits.",
+  "results": [
+    {
+      "gene": "FAAH",
+      "depth": 1000,
+      "groups": [
+        {
+          "chemistry": "v2",
+          "pooled": 0.004182284458865028,
+          "equal": 0.003103586669721137
+        },
+        {
+          "chemistry": "v3",
+          "pooled": 0.0032773347038976236,
+          "equal": 0.0036497828826007384
+        }
+      ],
+      "difference_pp": {
+        "pooled": -0.09049497549674045,
+        "equal": 0.05461962128796016
+      },
+      "loo_positive": {
+        "pooled": 1,
+        "equal": 18
+      },
+      "loo_opposite": 17
+    },
+    {
+      "gene": "MGLL",
+      "depth": 1000,
+      "groups": [
+        {
+          "chemistry": "v2",
+          "pooled": 0.02034934412647056,
+          "equal": 0.018350687672856383
+        },
+        {
+          "chemistry": "v3",
+          "pooled": 0.029079101288275885,
+          "equal": 0.032040804318101
+        }
+      ],
+      "difference_pp": {
+        "pooled": 0.8729757161805324,
+        "equal": 1.369011664524462
+      },
+      "loo_positive": {
+        "pooled": 18,
+        "equal": 18
+      },
+      "loo_opposite": 0
+    },
+    {
+      "gene": "ABHD6",
+      "depth": 1000,
+      "groups": [
+        {
+          "chemistry": "v2",
+          "pooled": 0.008230002948672472,
+          "equal": 0.008397999643832416
+        },
+        {
+          "chemistry": "v3",
+          "pooled": 0.007891704104501844,
+          "equal": 0.00862355718296361
+        }
+      ],
+      "difference_pp": {
+        "pooled": -0.033829884417062826,
+        "equal": 0.022555753913119404
+      },
+      "loo_positive": {
+        "pooled": 3,
+        "equal": 12
+      },
+      "loo_opposite": 9
+    },
+    {
+      "gene": "ABHD12",
+      "depth": 1000,
+      "groups": [
+        {
+          "chemistry": "v2",
+          "pooled": 0.0749556695102276,
+          "equal": 0.07384784074505954
+        },
+        {
+          "chemistry": "v3",
+          "pooled": 0.07638693025608131,
+          "equal": 0.07914411087556317
+        }
+      ],
+      "difference_pp": {
+        "pooled": 0.14312607458537158,
+        "equal": 0.5296270130503627
+      },
+      "loo_positive": {
+        "pooled": 12,
+        "equal": 17
+      },
+      "loo_opposite": 5
+    },
+    {
+      "gene": "FAAH",
+      "depth": 2000,
+      "groups": [
+        {
+          "chemistry": "v2",
+          "pooled": 0.00778547313500889,
+          "equal": 0.004222853879022109
+        },
+        {
+          "chemistry": "v3",
+          "pooled": 0.0060731093907827145,
+          "equal": 0.006906859395786784
+        }
+      ],
+      "difference_pp": {
+        "pooled": -0.17123637442261752,
+        "equal": 0.2684005516764675
+      },
+      "loo_positive": {
+        "pooled": 1,
+        "equal": 18
+      },
+      "loo_opposite": 17
+    },
+    {
+      "gene": "MGLL",
+      "depth": 2000,
+      "groups": [
+        {
+          "chemistry": "v2",
+          "pooled": 0.036967426203968805,
+          "equal": 0.033131993879708097
+        },
+        {
+          "chemistry": "v3",
+          "pooled": 0.05495190392075305,
+          "equal": 0.06252090996604705
+        }
+      ],
+      "difference_pp": {
+        "pooled": 1.7984477716784242,
+        "equal": 2.938891608633895
+      },
+      "loo_positive": {
+        "pooled": 18,
+        "equal": 18
+      },
+      "loo_opposite": 0
+    },
+    {
+      "gene": "ABHD6",
+      "depth": 2000,
+      "groups": [
+        {
+          "chemistry": "v2",
+          "pooled": 0.015984176180685226,
+          "equal": 0.020165371739656508
+        },
+        {
+          "chemistry": "v3",
+          "pooled": 0.016162348782695377,
+          "equal": 0.01745720345091131
+        }
+      ],
+      "difference_pp": {
+        "pooled": 0.01781726020101508,
+        "equal": -0.27081682887451985
+      },
+      "loo_positive": {
+        "pooled": 12,
+        "equal": 0
+      },
+      "loo_opposite": 12
+    },
+    {
+      "gene": "ABHD12",
+      "depth": 2000,
+      "groups": [
+        {
+          "chemistry": "v2",
+          "pooled": 0.1402280355216898,
+          "equal": 0.1366568527395043
+        },
+        {
+          "chemistry": "v3",
+          "pooled": 0.15046299570373017,
+          "equal": 0.15380279717071715
+        }
+      ],
+      "difference_pp": {
+        "pooled": 1.0234960182040371,
+        "equal": 1.7145944431212867
+      },
+      "loo_positive": {
+        "pooled": 18,
+        "equal": 18
+      },
+      "loo_opposite": 0
+    }
+  ]
+}
