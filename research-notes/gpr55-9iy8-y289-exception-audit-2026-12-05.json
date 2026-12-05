@@ -1,0 +1,141 @@
+{
+  "scope": "Exploratory exception audit of known development model 9IY8, no independent validation",
+  "sources": [
+    {
+      "path": "research-notes/gpr55-y289-geometry-result-2026-12-05.json",
+      "blob": "8cddf320e8b3b21c72a3e46c368e98922a1fe37d"
+    },
+    {
+      "path": "research-notes/gpr55-y289-frozen-rule-2026-12-05.json",
+      "blob": "c065329a29a039d4e5aebab01aac5e287bab9714"
+    },
+    {
+      "path": "research-notes/gpr55-y289-descriptor-comparison-2026-12-05.json",
+      "blob": "75302cb8d34c524e1b7763bf5c07246de88c51d0"
+    },
+    {
+      "path": "research-notes/gpr55-construct-sequence-audit-2026-12-04.json",
+      "blob": "2d3cdb62cf2e277b0124bea717cb63b96f35740a"
+    }
+  ],
+  "frozenRuleResult": {
+    "pdb": "9IY8",
+    "group": "comparison",
+    "chi1": -26.42322642364911,
+    "prediction": "unclassified",
+    "margin_deg": -3.576773576350888
+  },
+  "comparisons": [
+    {
+      "descriptor": "Y101_CA_N278_CA_A",
+      "value": 9.339707757740603,
+      "otherComparisonMin": 9.249522203876271,
+      "otherComparisonMax": 10.376658662594636,
+      "insideOtherComparisonRange": true
+    },
+    {
+      "descriptor": "Y101_CA_S277_CA_A",
+      "value": 11.11633995521907,
+      "otherComparisonMin": 11.579284174766595,
+      "otherComparisonMax": 11.900415160825252,
+      "insideOtherComparisonRange": false
+    },
+    {
+      "descriptor": "M274_F239",
+      "value": 9.028361811535916,
+      "otherComparisonMin": 8.752676504932642,
+      "otherComparisonMax": 9.090468139760459,
+      "insideOtherComparisonRange": true
+    },
+    {
+      "descriptor": "R119_Y288",
+      "value": 12.258611911631757,
+      "otherComparisonMin": 12.213275768605255,
+      "otherComparisonMax": 13.381363570279373,
+      "insideOtherComparisonRange": true
+    },
+    {
+      "descriptor": "R119_CA_Y289_CA_A",
+      "value": 14.768325091221417,
+      "otherComparisonMin": 14.742057590445098,
+      "otherComparisonMax": 15.655433976737912,
+      "insideOtherComparisonRange": true
+    },
+    {
+      "descriptor": "R119_CZ_Y288_OH_A",
+      "value": 5.578975533196038,
+      "otherComparisonMin": 5.268498457815098,
+      "otherComparisonMax": 5.844572353902373,
+      "insideOtherComparisonRange": true
+    },
+    {
+      "descriptor": "R119_CZ_Y289_OH_A",
+      "value": 10.670649699057671,
+      "otherComparisonMin": 10.310678590665123,
+      "otherComparisonMax": 10.708204564725119,
+      "insideOtherComparisonRange": true
+    },
+    {
+      "descriptor": "Y288_OH_Y289_OH_A",
+      "value": 9.072827839213083,
+      "otherComparisonMin": 8.238727146835252,
+      "otherComparisonMax": 9.118032134183359,
+      "insideOtherComparisonRange": true
+    }
+  ],
+  "quality": [
+    {
+      "pdb": "9TC7",
+      "q289": 0.576,
+      "rotamer": "t80"
+    },
+    {
+      "pdb": "9TC8",
+      "q289": 0.54,
+      "rotamer": "t80"
+    },
+    {
+      "pdb": "9IYA",
+      "q289": 0.471,
+      "rotamer": "t80"
+    },
+    {
+      "pdb": "9TC9",
+      "q289": 0.53,
+      "rotamer": "m-10"
+    },
+    {
+      "pdb": "9GE2",
+      "q289": 0.634
+    },
+    {
+      "pdb": "9GE3",
+      "q289": 0.454,
+      "rotamer": "m-80"
+    },
+    {
+      "pdb": "8ZX4",
+      "q289": 0.404,
+      "rotamer": "m-80"
+    },
+    {
+      "pdb": "8ZX5",
+      "q289": 0.401,
+      "rotamer": "m-10"
+    },
+    {
+      "pdb": "9IY8",
+      "q289": 0.54,
+      "rotamer": "m-80"
+    }
+  ],
+  "constructDifferences": [
+    {
+      "label_seq_id": 111,
+      "uniprot_position": 112,
+      "reference": "I",
+      "construct": "R"
+    }
+  ],
+  "interpretation": "The fixed rotamer rule abstains. Comparison against other five comparison models is descriptive, not a held-out test; Q scores are residue-level, not torsion uncertainty. No threshold change, model exclusion or causal attribution."
+}
