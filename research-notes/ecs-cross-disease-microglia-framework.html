@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECS candidate genes within a cross-disease microglia framework | MOLITOR Research</title>
+<meta name="description" content="Evidence-informed analysis plan connecting ECS candidate genes with published cross-disease human microglia states and patient-level pseudobulk methods.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/ecs-cross-disease-microglia-framework.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · LITERATURE-TO-DATA ANALYSIS PLAN · 5 DECEMBER 2026</p>
+<h1>ECS candidate genes within a cross-disease microglia framework</h1>
+<p>MOL-ECS-025 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Evidence synthesis and pre-specified secondary-analysis plan. No new raw-data analysis is claimed here.</p></header>
+<section><h2>1. Why this update matters</h2>
+<p>A 2026 GLIA study integrated human single-nucleus microglia datasets from Alzheimer's disease, aging, ALS, frontotemporal lobar degeneration and Parkinson's disease. It used GSE243292, GSE219281, GSE174332 and a Parkinson's dataset deposited on Zenodo. The authors report nine transcriptionally distinct microglial clusters and a cross-disease program of 166 genes shared among the top variable genes across conditions.</p>
+<p class="notice"><strong>Key methodological value:</strong> The study performed differential-expression pseudobulk by aggregating raw single-nucleus counts at the patient level and using DESeq2. This is a more appropriate inferential unit than treating thousands of nuclei as independent replicates.</p></section>
+<section><h2>2. Findings that shape our analysis</h2><ul>
+<li>SPP1 was highlighted as a candidate marker of damage-associated microglia and was among the important features in the study's classification model.</li>
+<li>SPP1 was reported higher in aging and ALS relative to controls in the analyzed single-nucleus datasets.</li>
+<li>APOE was reported higher in AD, aging and FTLD; SPP1 and APOE showed different subpopulation patterns.</li>
+<li>Genes enriched in immune-engaged cells included GPNMB, LPL and CHI3L1, while homeostatic-score-high cells showed TMEM119, P2RY12, CX3CR1 and SALL1.</li>
+<li>Mouse NPC1 validation supported Spp1 expression in that model, but the authors explicitly note that not every computationally prioritized gene was validated in the mouse model.</li>
+</ul>
+<p>Crucially, this paper does not establish that CNR2, GPR55, FAAH, MGLL or ABHD12 form part of the 166-gene shared program. That membership must be checked directly in the underlying supplementary tables and expression matrices.</p></section>
+<section><h2>3. MOLITOR ECS candidate panel</h2>
+<table><thead><tr><th>Axis</th><th>Primary candidates</th><th>Analysis question</th></tr></thead><tbody>
+<tr><td>Cannabinoid receptors</td><td>CNR1, CNR2</td><td>Are transcripts detectable across donors and microglial states?</td></tr>
+<tr><td>Non-classical lipid receptors</td><td>GPR55, GPR18</td><td>Are sparse signals reproducible across cohorts and capture methods?</td></tr>
+<tr><td>Anandamide metabolism</td><td>FAAH, NAPEPLD</td><td>Do synthesis/degradation transcripts vary with pathology or state?</td></tr>
+<tr><td>2-AG metabolism</td><td>MGLL, DAGLA, DAGLB, ABHD6, ABHD12</td><td>Do candidate enzyme transcripts associate with lipid/lysosomal states?</td></tr>
+<tr><td>State context</td><td>SPP1, APOE, GPNMB, LPL, TREM2, P2RY12, TMEM119</td><td>Do ECS candidates associate with homeostatic or immune/lipid modules?</td></tr>
+</tbody></table>
+<p>These are candidate panels, not assumed pathways. Transcript co-variation cannot establish enzyme activity, substrate concentrations, receptor protein or signaling.</p></section>
+<section><h2>4. Proposed reproducible analysis</h2><ol>
+<li>Use the 7.2 MB GSE243292 microglia H5AD object as the primary human AD/pathological-aging dataset. Verify its layers, raw counts, metadata and sample identifiers before any computation.</li>
+<li>Use the published cross-disease study's dataset list to identify additional human cohorts; retrieve their original GEO sample metadata and avoid merging incompatible count matrices without documented harmonization.</li>
+<li>For each cohort, perform QC and gene-detection summaries at both nucleus and donor level. Report the fraction of nuclei with nonzero counts separately from normalized expression.</li>
+<li>Construct descriptive state scores for homeostatic (P2RY12, TMEM119, CX3CR1, SALL1) and immune/lipid-associated (SPP1, APOE, GPNMB, LPL, CHI3L1, TREM2) programs. Do not force a binary M1/M2 classification.</li>
+<li>Aggregate raw counts by biological donor and condition for pseudobulk inference. Use cohort-specific models first; only combine effect estimates after checking design compatibility.</li>
+<li>For low-detection genes such as CNR2 or GPR55, report detection prevalence and uncertainty; avoid interpreting zero counts as absence.</li>
+<li>Correct for multiple testing across the pre-specified ECS panel and report effect sizes, confidence intervals, donor counts and all exclusions.</li>
+<li>Validate any replicated signal using orthogonal spatial transcript or protein assays before making cell-localization or functional claims.</li>
+</ol></section>
+<section><h2>5. Falsifiable hypotheses</h2><ul>
+<li><strong>H1:</strong> One or more ECS candidate transcripts show reproducible donor-level associations with homeostatic versus immune/lipid-associated microglial programs in more than one human cohort.</li>
+<li><strong>H2:</strong> The apparent associations of low-abundance CNR2/GPR55 weaken after stringent QC and ambient-RNA assessment if they are driven mainly by sparse capture.</li>
+<li><strong>H3:</strong> ECS enzyme transcripts (FAAH, MGLL, ABHD6, ABHD12, DAGLA, DAGLB) show non-identical patterns, arguing against treating the endocannabinoid metabolic network as one uniform expression module.</li>
+<li><strong>H4:</strong> Cohort, brain region, disease stage and assay modality explain a meaningful fraction of between-study heterogeneity.</li>
+</ul></section>
+<section><h2>6. Limits and source records</h2><ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13097963/">Palma et al. (2026), A Cross-Disease Microglial Transcriptional Program Characterizes Neurodegeneration and Highlights SPP1 as a Biomarker</a>, GLIA 74:e70163, DOI: 10.1002/glia.70163.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE243292">GEO GSE243292</a> — 15 human DLPFC samples and dedicated microglia H5AD (7.2 MB).</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE219281">GEO GSE219281</a>.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE174332">GEO GSE174332</a>.</li>
+<li><a href="https://doi.org/10.5281/zenodo.7886802">Zenodo 10.5281/zenodo.7886802</a> — Parkinson's dataset used by the cross-disease study.</li>
+<li><a href="/research-notes/gse243292-ecs-validation.html">MOLITOR GSE243292 ECS validation protocol</a>.</li>
+</ul><p><strong>Limitations:</strong> This report is an analysis plan, not an independent replication of the GLIA paper. The cross-disease study's classifier and shared variable-gene set are not proof that any individual ECS gene is disease-specific. Raw-data retrieval, reproduction and candidate-level statistical tests remain pending.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
