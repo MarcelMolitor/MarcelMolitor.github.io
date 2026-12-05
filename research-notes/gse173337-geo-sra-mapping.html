@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEO-to-SRA experiment mapping for GSE173337 control samples | MOLITOR Research</title>
+<meta name="description" content="Verified GEO sample to SRA experiment accession mapping for two NextSeq 500 baseline samples, establishing precise targets for run-level metadata retrieval.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-geo-sra-mapping.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · GEO–SRA ACCESSION MAPPING · 5 DECEMBER 2026</p>
+<h1>GEO-to-SRA experiment mapping for GSE173337 control samples</h1>
+<p>MOL-ECS-038 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Accession-level provenance check. Run accessions (SRR) have not yet been verified and no FASTQ has been downloaded.</p></header>
+<section><h2>1. Verified sample-to-experiment links</h2>
+<table><thead><tr><th>GEO sample</th><th>Sample title</th><th>Genotype / condition</th><th>Platform</th><th>SRA experiment</th></tr></thead><tbody>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266049">GSM5266049</a></td><td>2050_Unstim_CB2_KO</td><td>Cnr2-KO, unstimulated</td><td>NextSeq 500 / GPL19057</td><td><a href="https://www.ncbi.nlm.nih.gov/sra?term=SRX10680874">SRX10680874</a></td></tr>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266059">GSM5266059</a></td><td>2186_Unstim_wt</td><td>WT, unstimulated</td><td>NextSeq 500 / GPL19057</td><td><a href="https://www.ncbi.nlm.nih.gov/sra?term=SRX10680884">SRX10680884</a></td></tr>
+</tbody></table>
+<p>These links are taken from the GEO sample records. They establish the GEO GSM to SRA SRX relationship for two control samples. The SRX accession identifies an SRA experiment, not necessarily a single FASTQ file; one or more SRR runs must be obtained from the experiment/run records.</p></section>
+<section><h2>2. Why these two samples are useful</h2>
+<p>They provide a matched platform category across WT and Cnr2-KO at baseline. This is a useful anchor for checking sample-level technical metadata, but it does not demonstrate that all baseline replicates or stimulated groups are platform-balanced. The sample records describe the library-preparation alternatives and instrument model; protocol/input amount must still be transcribed per GSM.</p>
+<p class="notice"><strong>Interpretation limit:</strong> Two matched-platform samples cannot validate a 27-sample genotype × stimulus design. They are starting points for the full run table, not a basis for a differential-expression result.</p></section>
+<section><h2>3. Immediate run-level retrieval</h2><ol>
+<li>Query SRA for SRX10680874 and SRX10680884 and capture every linked SRR run accession.</li>
+<li>For each SRR, record total spots, bases, run size, read layout, instrument, and FASTQ download locations/checksums.</li>
+<li>Verify that each SRR maps back to the intended GSM/SAMN sample and is not a technical re-run or duplicate library.</li>
+<li>Repeat the same procedure for all 27 GSM samples before downloading the complete dataset.</li>
+</ol>
+<p>NCBI's Run Selector accepts SRX experiment accessions and provides an accession list and RunInfo table. The SRA hierarchy is Study → Sample/Experiment → Run; SRR is the run-level identifier required for SRA Toolkit downloads.</p></section>
+<section><h2>4. Next biological analysis remains unchanged</h2>
+<p>Once run mapping and the complete sample sheet are available, the primary target remains the genotype-by-stimulus contrast:</p>
+<p><strong>(Cnr2-KO stimulated − Cnr2-KO baseline) − (WT stimulated − WT baseline).</strong></p>
+<p>Primary lysosome panel: Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb, Atp6v1a, Atp6v1b2, Atp6v0d1, Tfeb, Tfe3 and Mcoln1. No gene-level result is claimed in this accession-mapping note.</p></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266049">GEO GSM5266049</a> — sample, platform and SRX10680874.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266059">GEO GSM5266059</a> — sample, platform and SRX10680884.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/sra/docs/srasearch/">NCBI SRA search documentation</a> — Study, Sample, Experiment and Run accession hierarchy.</li>
+<li><a href="https://trace.ncbi.nlm.nih.gov/Traces/study1/?go=help">SRA Run Selector help</a> — RunInfo and accession-list export.</li>
+<li><a href="/research-notes/gse173337-raw-read-reprocessing.html">MOL-ECS-037 raw-read reprocessing plan</a>.</li>
+</ul><p><strong>Status:</strong> Two GSM-to-SRX links verified. Their SRR run IDs, full 27-sample mapping, FASTQ retrieval, QC and expression reanalysis remain pending. No new biological result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
