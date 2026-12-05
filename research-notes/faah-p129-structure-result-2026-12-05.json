@@ -1,0 +1,833 @@
+{
+  "run_id": 47467307980,
+  "job_id": 145507180359,
+  "commit": "cbf643576b0429c0508f2cea1d212d2d55b550ac",
+  "scope": "Predicted human and experimental homolog geometry; not matched P129T stability experiment",
+  "reference_url": "https://rest.uniprot.org/uniprotkb/O00519.fasta",
+  "reference_sha256": "2fefba5fb7b0df05fc1202ccabc9d7114457f6c44bc51c940af000a7c009d8ad",
+  "limitations": "SASA calculated in deposited first model, not biological assembly or membrane; predicted and experimental structures not equivalent. Contacts within mapped same-chain residues only; ambiguous neighbors reported. No mutant modeling or causal inference.",
+  "results": [
+    {
+      "source": "human_predicted",
+      "url": "https://alphafold.ebi.ac.uk/files/AF-O00519-F1-model_v6.cif",
+      "sha256": "f3ca34266be34ca587e5d93dfc6d1434f25d894cf925fea4fadd5135a37d96b5",
+      "chains": [
+        {
+          "chain": "A",
+          "status": "measured",
+          "identity": 1,
+          "mapped_count": 579,
+          "target_mapping": {
+            "129": {
+              "author_id": [
+                " ",
+                129,
+                " "
+              ],
+              "residue": "PRO"
+            },
+            "142": {
+              "author_id": [
+                " ",
+                142,
+                " "
+              ],
+              "residue": "LYS"
+            },
+            "217": {
+              "author_id": [
+                " ",
+                217,
+                " "
+              ],
+              "residue": "SER"
+            },
+            "241": {
+              "author_id": [
+                " ",
+                241,
+                " "
+              ],
+              "residue": "SER"
+            }
+          },
+          "distances": {
+            "142": {
+              "min_heavy_A": 19.88556671142578,
+              "CA_A": 23.1722469329834
+            },
+            "217": {
+              "min_heavy_A": 27.695058822631836,
+              "CA_A": 31.22132682800293
+            },
+            "241": {
+              "min_heavy_A": 27.401552200317383,
+              "CA_A": 30.76613998413086
+            }
+          },
+          "P129_SASA_A2": 45.91503113068432,
+          "P129_phi_deg": -58.308635776366636,
+          "P129_psi_deg": 117.90992516554363,
+          "P129_CA_pLDDT": 97.38,
+          "contacts": [
+            {
+              "canonical_position": 87,
+              "residue": "HIS",
+              "distance_A": 5.85144567489624
+            },
+            {
+              "canonical_position": 124,
+              "residue": "GLN",
+              "distance_A": 4.833725452423096
+            },
+            {
+              "canonical_position": 125,
+              "residue": "LEU",
+              "distance_A": 6.350625991821289
+            },
+            {
+              "canonical_position": 126,
+              "residue": "SER",
+              "distance_A": 6.859349250793457
+            },
+            {
+              "canonical_position": 132,
+              "residue": "GLY",
+              "distance_A": 3.0496418476104736
+            },
+            {
+              "canonical_position": 133,
+              "residue": "LEU",
+              "distance_A": 5.834613800048828
+            },
+            {
+              "canonical_position": 134,
+              "residue": "LEU",
+              "distance_A": 6.088957786560059
+            },
+            {
+              "canonical_position": 135,
+              "residue": "TYR",
+              "distance_A": 3.394655704498291
+            },
+            {
+              "canonical_position": 136,
+              "residue": "GLY",
+              "distance_A": 5.978727340698242
+            },
+            {
+              "canonical_position": 172,
+              "residue": "HIS",
+              "distance_A": 7.897483825683594
+            },
+            {
+              "canonical_position": 173,
+              "residue": "VAL",
+              "distance_A": 7.578542232513428
+            },
+            {
+              "canonical_position": 174,
+              "residue": "LEU",
+              "distance_A": 6.385926723480225
+            },
+            {
+              "canonical_position": 175,
+              "residue": "LYS",
+              "distance_A": 3.406126022338867
+            },
+            {
+              "canonical_position": 176,
+              "residue": "LEU",
+              "distance_A": 3.3991804122924805
+            },
+            {
+              "canonical_position": 177,
+              "residue": "GLN",
+              "distance_A": 4.608046531677246
+            },
+            {
+              "canonical_position": 178,
+              "residue": "GLY",
+              "distance_A": 3.794989824295044
+            },
+            {
+              "canonical_position": 179,
+              "residue": "ALA",
+              "distance_A": 5.884297847747803
+            },
+            {
+              "canonical_position": 180,
+              "residue": "VAL",
+              "distance_A": 7.941503047943115
+            },
+            {
+              "canonical_position": 301,
+              "residue": "ASP",
+              "distance_A": 7.79421329498291
+            }
+          ],
+          "contact_counts": {
+            "4": 5,
+            "6": 11,
+            "8": 19
+          }
+        }
+      ]
+    },
+    {
+      "source": "2VYA",
+      "url": "https://files.rcsb.org/download/2VYA.cif",
+      "sha256": "88a3ec06ffc225990d72a62aad71ebb226f6a4985b879f780fb7ecf2dbf325ec",
+      "chains": [
+        {
+          "chain": "A",
+          "status": "measured",
+          "identity": 0.85451197053407,
+          "mapped_count": 543,
+          "target_mapping": {
+            "129": {
+              "author_id": [
+                " ",
+                129,
+                " "
+              ],
+              "residue": "PRO"
+            },
+            "142": {
+              "author_id": [
+                " ",
+                142,
+                " "
+              ],
+              "residue": "LYS"
+            },
+            "217": {
+              "author_id": [
+                " ",
+                217,
+                " "
+              ],
+              "residue": "SER"
+            },
+            "241": {
+              "author_id": [
+                " ",
+                241,
+                " "
+              ],
+              "residue": "SER"
+            }
+          },
+          "distances": {
+            "142": {
+              "min_heavy_A": 19.77438735961914,
+              "CA_A": 22.975759506225586
+            },
+            "217": {
+              "min_heavy_A": 27.827302932739258,
+              "CA_A": 31.2193660736084
+            },
+            "241": {
+              "min_heavy_A": 27.62791633605957,
+              "CA_A": 30.851207733154297
+            }
+          },
+          "P129_SASA_A2": 44.02811204312195,
+          "P129_phi_deg": -43.78258894385351,
+          "P129_psi_deg": 119.22639695330014,
+          "P129_CA_pLDDT": null,
+          "contacts": [
+            {
+              "canonical_position": 87,
+              "residue": "GLN",
+              "distance_A": 6.403302192687988
+            },
+            {
+              "canonical_position": 124,
+              "residue": "GLN",
+              "distance_A": 4.174682140350342
+            },
+            {
+              "canonical_position": 125,
+              "residue": "LEU",
+              "distance_A": 6.248040676116943
+            },
+            {
+              "canonical_position": 126,
+              "residue": "SER",
+              "distance_A": 6.370614528656006
+            },
+            {
+              "canonical_position": 132,
+              "residue": "GLY",
+              "distance_A": 3.064030408859253
+            },
+            {
+              "canonical_position": 133,
+              "residue": "LEU",
+              "distance_A": 5.695194721221924
+            },
+            {
+              "canonical_position": 134,
+              "residue": "LEU",
+              "distance_A": 5.921098232269287
+            },
+            {
+              "canonical_position": 135,
+              "residue": "TYR",
+              "distance_A": 3.463878870010376
+            },
+            {
+              "canonical_position": 136,
+              "residue": "GLY",
+              "distance_A": 5.933345794677734
+            },
+            {
+              "canonical_position": 172,
+              "residue": "GLN",
+              "distance_A": 7.697813987731934
+            },
+            {
+              "canonical_position": 173,
+              "residue": "VAL",
+              "distance_A": 7.093931198120117
+            },
+            {
+              "canonical_position": 174,
+              "residue": "LEU",
+              "distance_A": 6.501544952392578
+            },
+            {
+              "canonical_position": 175,
+              "residue": "LYS",
+              "distance_A": 3.5009117126464844
+            },
+            {
+              "canonical_position": 176,
+              "residue": "LEU",
+              "distance_A": 3.408299207687378
+            },
+            {
+              "canonical_position": 177,
+              "residue": "GLN",
+              "distance_A": 4.749758243560791
+            },
+            {
+              "canonical_position": 178,
+              "residue": "GLY",
+              "distance_A": 3.7631964683532715
+            },
+            {
+              "canonical_position": 179,
+              "residue": "ALA",
+              "distance_A": 6.0521745681762695
+            },
+            {
+              "canonical_position": 180,
+              "residue": "VAL",
+              "distance_A": 7.912790775299072
+            },
+            {
+              "canonical_position": 301,
+              "residue": "HIS",
+              "distance_A": 7.101020812988281
+            }
+          ],
+          "contact_counts": {
+            "4": 5,
+            "6": 10,
+            "8": 19
+          }
+        },
+        {
+          "chain": "B",
+          "status": "measured",
+          "identity": 0.8558225508317929,
+          "mapped_count": 541,
+          "target_mapping": {
+            "129": {
+              "author_id": [
+                " ",
+                129,
+                " "
+              ],
+              "residue": "PRO"
+            },
+            "142": {
+              "author_id": [
+                " ",
+                142,
+                " "
+              ],
+              "residue": "LYS"
+            },
+            "217": {
+              "author_id": [
+                " ",
+                217,
+                " "
+              ],
+              "residue": "SER"
+            },
+            "241": {
+              "author_id": [
+                " ",
+                241,
+                " "
+              ],
+              "residue": "SER"
+            }
+          },
+          "distances": {
+            "142": {
+              "min_heavy_A": 20.057100296020508,
+              "CA_A": 23.514440536499023
+            },
+            "217": {
+              "min_heavy_A": 27.8082275390625,
+              "CA_A": 31.56934928894043
+            },
+            "241": {
+              "min_heavy_A": 27.442026138305664,
+              "CA_A": 31.217151641845703
+            }
+          },
+          "P129_SASA_A2": 53.84009129844626,
+          "P129_phi_deg": -61.16964838345367,
+          "P129_psi_deg": 138.62950375121702,
+          "P129_CA_pLDDT": null,
+          "contacts": [
+            {
+              "canonical_position": 87,
+              "residue": "GLN",
+              "distance_A": 6.087416172027588
+            },
+            {
+              "canonical_position": 124,
+              "residue": "GLN",
+              "distance_A": 4.9839186668396
+            },
+            {
+              "canonical_position": 125,
+              "residue": "LEU",
+              "distance_A": 6.594857215881348
+            },
+            {
+              "canonical_position": 126,
+              "residue": "SER",
+              "distance_A": 6.5524001121521
+            },
+            {
+              "canonical_position": 132,
+              "residue": "GLY",
+              "distance_A": 3.24194073677063
+            },
+            {
+              "canonical_position": 133,
+              "residue": "LEU",
+              "distance_A": 5.959134578704834
+            },
+            {
+              "canonical_position": 134,
+              "residue": "LEU",
+              "distance_A": 6.205231666564941
+            },
+            {
+              "canonical_position": 135,
+              "residue": "TYR",
+              "distance_A": 3.364105463027954
+            },
+            {
+              "canonical_position": 136,
+              "residue": "GLY",
+              "distance_A": 5.957650661468506
+            },
+            {
+              "canonical_position": 172,
+              "residue": "GLN",
+              "distance_A": 7.994917869567871
+            },
+            {
+              "canonical_position": 173,
+              "residue": "VAL",
+              "distance_A": 7.510194301605225
+            },
+            {
+              "canonical_position": 174,
+              "residue": "LEU",
+              "distance_A": 6.420095443725586
+            },
+            {
+              "canonical_position": 175,
+              "residue": "LYS",
+              "distance_A": 3.4757540225982666
+            },
+            {
+              "canonical_position": 176,
+              "residue": "LEU",
+              "distance_A": 3.955692768096924
+            },
+            {
+              "canonical_position": 177,
+              "residue": "GLN",
+              "distance_A": 4.889143466949463
+            },
+            {
+              "canonical_position": 178,
+              "residue": "GLY",
+              "distance_A": 3.877264976501465
+            },
+            {
+              "canonical_position": 179,
+              "residue": "ALA",
+              "distance_A": 5.941988945007324
+            },
+            {
+              "canonical_position": 301,
+              "residue": "HIS",
+              "distance_A": 7.271263122558594
+            }
+          ],
+          "contact_counts": {
+            "4": 5,
+            "6": 10,
+            "8": 18
+          }
+        }
+      ]
+    },
+    {
+      "source": "3QKV",
+      "url": "https://files.rcsb.org/download/3QKV.cif",
+      "sha256": "9e8069ffc137e86ba73e3040a095c1da95ced0ed7aa22ecc1f5e9fdf883c0e91",
+      "chains": [
+        {
+          "chain": "A",
+          "status": "measured",
+          "identity": 0.8378870673952641,
+          "mapped_count": 549,
+          "target_mapping": {
+            "129": {
+              "author_id": [
+                " ",
+                129,
+                " "
+              ],
+              "residue": "PRO"
+            },
+            "142": {
+              "author_id": [
+                " ",
+                142,
+                " "
+              ],
+              "residue": "LYS"
+            },
+            "217": {
+              "author_id": [
+                " ",
+                217,
+                " "
+              ],
+              "residue": "SER"
+            },
+            "241": {
+              "author_id": [
+                " ",
+                241,
+                " "
+              ],
+              "residue": "SER"
+            }
+          },
+          "distances": {
+            "142": {
+              "min_heavy_A": 19.607568740844727,
+              "CA_A": 23.12207794189453
+            },
+            "217": {
+              "min_heavy_A": 27.688396453857422,
+              "CA_A": 31.428356170654297
+            },
+            "241": {
+              "min_heavy_A": 27.405948638916016,
+              "CA_A": 30.879220962524414
+            }
+          },
+          "P129_SASA_A2": 46.1666203423593,
+          "P129_phi_deg": -61.350874314216824,
+          "P129_psi_deg": 124.93644674612648,
+          "P129_CA_pLDDT": null,
+          "contacts": [
+            {
+              "canonical_position": 87,
+              "residue": "GLN",
+              "distance_A": 6.180249214172363
+            },
+            {
+              "canonical_position": 124,
+              "residue": "GLN",
+              "distance_A": 4.9751200675964355
+            },
+            {
+              "canonical_position": 125,
+              "residue": "LEU",
+              "distance_A": 6.471307754516602
+            },
+            {
+              "canonical_position": 126,
+              "residue": "SER",
+              "distance_A": 6.133494853973389
+            },
+            {
+              "canonical_position": 132,
+              "residue": "GLY",
+              "distance_A": 3.156928539276123
+            },
+            {
+              "canonical_position": 133,
+              "residue": "LEU",
+              "distance_A": 5.806873798370361
+            },
+            {
+              "canonical_position": 134,
+              "residue": "LEU",
+              "distance_A": 6.169536590576172
+            },
+            {
+              "canonical_position": 135,
+              "residue": "TYR",
+              "distance_A": 3.102191925048828
+            },
+            {
+              "canonical_position": 136,
+              "residue": "GLY",
+              "distance_A": 5.96143913269043
+            },
+            {
+              "canonical_position": 173,
+              "residue": "VAL",
+              "distance_A": 7.690686225891113
+            },
+            {
+              "canonical_position": 174,
+              "residue": "LEU",
+              "distance_A": 6.23571252822876
+            },
+            {
+              "canonical_position": 175,
+              "residue": "LYS",
+              "distance_A": 3.3562417030334473
+            },
+            {
+              "canonical_position": 176,
+              "residue": "LEU",
+              "distance_A": 3.4085536003112793
+            },
+            {
+              "canonical_position": 177,
+              "residue": "GLN",
+              "distance_A": 4.749074935913086
+            },
+            {
+              "canonical_position": 178,
+              "residue": "GLY",
+              "distance_A": 3.768167734146118
+            },
+            {
+              "canonical_position": 179,
+              "residue": "ALA",
+              "distance_A": 5.815774440765381
+            },
+            {
+              "canonical_position": 180,
+              "residue": "VAL",
+              "distance_A": 7.795492172241211
+            },
+            {
+              "canonical_position": 301,
+              "residue": "HIS",
+              "distance_A": 7.25385046005249
+            },
+            {
+              "canonical_position": 456,
+              "status": "ambiguous"
+            }
+          ],
+          "contact_counts": {
+            "4": 5,
+            "6": 10,
+            "8": 18
+          }
+        },
+        {
+          "chain": "B",
+          "status": "measured",
+          "identity": 0.8434622467771639,
+          "mapped_count": 543,
+          "target_mapping": {
+            "129": {
+              "author_id": [
+                " ",
+                129,
+                " "
+              ],
+              "residue": "PRO"
+            },
+            "142": {
+              "author_id": [
+                " ",
+                142,
+                " "
+              ],
+              "residue": "LYS"
+            },
+            "217": {
+              "author_id": [
+                " ",
+                217,
+                " "
+              ],
+              "residue": "SER"
+            },
+            "241": {
+              "author_id": [
+                " ",
+                241,
+                " "
+              ],
+              "residue": "SER"
+            }
+          },
+          "distances": {
+            "142": {
+              "min_heavy_A": 19.73575782775879,
+              "CA_A": 23.248432159423828
+            },
+            "217": {
+              "min_heavy_A": 27.740503311157227,
+              "CA_A": 31.477994918823242
+            },
+            "241": {
+              "min_heavy_A": 27.729183197021484,
+              "CA_A": 31.10544204711914
+            }
+          },
+          "P129_SASA_A2": 47.13733974739507,
+          "P129_phi_deg": -64.86425570255683,
+          "P129_psi_deg": 124.24719946235749,
+          "P129_CA_pLDDT": null,
+          "contacts": [
+            {
+              "canonical_position": 87,
+              "residue": "GLN",
+              "distance_A": 6.739960670471191
+            },
+            {
+              "canonical_position": 124,
+              "residue": "GLN",
+              "distance_A": 5.062378406524658
+            },
+            {
+              "canonical_position": 125,
+              "residue": "LEU",
+              "distance_A": 6.5441765785217285
+            },
+            {
+              "canonical_position": 126,
+              "status": "ambiguous"
+            },
+            {
+              "canonical_position": 132,
+              "residue": "GLY",
+              "distance_A": 3.3702750205993652
+            },
+            {
+              "canonical_position": 133,
+              "residue": "LEU",
+              "distance_A": 5.966494083404541
+            },
+            {
+              "canonical_position": 134,
+              "residue": "LEU",
+              "distance_A": 6.15869665145874
+            },
+            {
+              "canonical_position": 135,
+              "residue": "TYR",
+              "distance_A": 3.160043716430664
+            },
+            {
+              "canonical_position": 136,
+              "residue": "GLY",
+              "distance_A": 5.9618916511535645
+            },
+            {
+              "canonical_position": 172,
+              "residue": "GLN",
+              "distance_A": 7.837862491607666
+            },
+            {
+              "canonical_position": 173,
+              "residue": "VAL",
+              "distance_A": 7.5275349617004395
+            },
+            {
+              "canonical_position": 174,
+              "residue": "LEU",
+              "distance_A": 6.210561275482178
+            },
+            {
+              "canonical_position": 175,
+              "residue": "LYS",
+              "distance_A": 3.3519909381866455
+            },
+            {
+              "canonical_position": 176,
+              "residue": "LEU",
+              "distance_A": 3.526376485824585
+            },
+            {
+              "canonical_position": 177,
+              "residue": "GLN",
+              "distance_A": 4.725399971008301
+            },
+            {
+              "canonical_position": 178,
+              "residue": "GLY",
+              "distance_A": 3.759477138519287
+            },
+            {
+              "canonical_position": 179,
+              "residue": "ALA",
+              "distance_A": 5.768964767456055
+            },
+            {
+              "canonical_position": 180,
+              "residue": "VAL",
+              "distance_A": 7.272036075592041
+            },
+            {
+              "canonical_position": 301,
+              "residue": "HIS",
+              "distance_A": 7.802384376525879
+            },
+            {
+              "canonical_position": 331,
+              "status": "ambiguous"
+            },
+            {
+              "canonical_position": 455,
+              "status": "ambiguous"
+            }
+          ],
+          "contact_counts": {
+            "4": 5,
+            "6": 10,
+            "8": 18
+          }
+        }
+      ]
+    }
+  ]
+}
