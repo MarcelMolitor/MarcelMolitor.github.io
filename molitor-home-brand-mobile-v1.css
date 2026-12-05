@@ -203,3 +203,20 @@ main.wrap>.home-intro .intro-heading h1{max-width:29ch;font-size:clamp(32px,4.2v
 #research-publications .publication-status{font-size:11px;font-weight:750;color:#176e68;letter-spacing:.04em}
 #research-publications .publication-links{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:auto;padding-top:8px}
 #research-publications .publication-links a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:650;color:#124e92;text-underline-offset:3px;overflow-wrap:anywhere}
+
+
+/* Brand 10: coherent research radar controls, responsive without altering data logic. */
+main.wrap #ecs-news .research-mast{background:linear-gradient(125deg,#142c46,#24558a);color:#fff;border-radius:14px;padding:clamp(18px,3vw,30px)}
+#ecs-news .research-mast h2{color:#fff;font-size:clamp(25px,3vw,36px);line-height:1.2}
+#ecs-news .research-mast p,#ecs-news .research-mast .research-kicker{color:#dce7f3}
+#ecs-news #radar-controls,#ecs-news #radar-extra{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px!important;align-items:end;padding:14px;background:#f5f8fc;border:1px solid #d5e0ed;border-radius:12px}
+#ecs-news #radar-controls label,#ecs-news #radar-extra label{min-width:0!important;font-size:13px;font-weight:650;color:#142c46}
+#ecs-news :is(#radar-controls,#radar-extra) select,#ecs-news #radar-keyword{display:block;width:100%;min-height:44px;background:white!important;color:#142c46!important;border:1px solid #b6c9df!important;border-radius:8px;font:inherit;padding:9px;margin-top:5px}
+#ecs-news #radar-refresh{background:#1767bd!important;color:#fff!important;border-color:#1767bd!important;min-height:44px;font-weight:700!important}
+#ecs-news :is(#radar-export,#radar-reset){min-height:44px;background:#fff;border-color:#b6c9df;color:#124e92;font-weight:650}
+#ecs-news .radar-metrics>div{min-width:0;border:1px solid #d5e0ed;border-radius:12px;background:#f5f8fc;padding:14px}
+#ecs-news .radar-metrics strong{color:#176e68;font-variant-numeric:tabular-nums}
+#ecs-news .radar-metrics span{overflow-wrap:anywhere}
+#ecs-news #ecs-status{color:#52647a;font-size:14px}
+#ecs-news #radar-library{background:#f5f8fc;border-color:#d5e0ed}
+@media(max-width:520px){#ecs-news #radar-controls,#ecs-news #radar-extra{grid-template-columns:1fr;padding:12px}#ecs-news .research-mast svg{max-width:70px}#ecs-news .radar-metrics>div{padding:9px}}
