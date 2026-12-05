@@ -1,0 +1,470 @@
+{
+  "status": "Illustrative hierarchical Gaussian precision scenarios, not biological sample size recommendations",
+  "input": "faah-rs324420-tracer-bias-design-2026-12-05.json",
+  "assumptions": [
+    "independent biological units with Gaussian random intercept SD tau",
+    "m conditionally independent technical repeats per unit with Gaussian SD sigma",
+    "common fixed bias bounded by B",
+    "three exact model means, no parameter uncertainty or group-specific variance"
+  ],
+  "method": "SE=sqrt((tau^2+sigma^2/m)/n); sufficient bound B+z*SE<=h, z=1.95996398454. n=ceil((tau^2+sigma^2/m)/((h-B)/z)^2) when h>B. Counts per hypothetical model class, not total cohort size.",
+  "rows": [
+    {
+      "lipid": "PEA",
+      "h": 0.01851947200866899,
+      "scenarios": [
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 1,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.004346749264715951,
+          "biological_units": 69,
+          "asymptotic_units": 22
+        },
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 2,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.004346749264715951,
+          "biological_units": 45,
+          "asymptotic_units": 22
+        },
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 4,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.004346749264715951,
+          "biological_units": 34,
+          "asymptotic_units": 22
+        },
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 8,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.004346749264715951,
+          "biological_units": 28,
+          "asymptotic_units": 22
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 1,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.004346749264715951,
+          "biological_units": 133,
+          "asymptotic_units": 85
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 2,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.004346749264715951,
+          "biological_units": 109,
+          "asymptotic_units": 85
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 4,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.004346749264715951,
+          "biological_units": 97,
+          "asymptotic_units": 85
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 8,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.004346749264715951,
+          "biological_units": 91,
+          "asymptotic_units": 85
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 1,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.004346749264715951,
+          "biological_units": 239,
+          "asymptotic_units": 191
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 2,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.004346749264715951,
+          "biological_units": 215,
+          "asymptotic_units": 191
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 4,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.004346749264715951,
+          "biological_units": 203,
+          "asymptotic_units": 191
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 8,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.004346749264715951,
+          "biological_units": 197,
+          "asymptotic_units": 191
+        }
+      ]
+    },
+    {
+      "lipid": "VEA",
+      "h": 0.04148258488268339,
+      "scenarios": [
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 1,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.016062838465918182,
+          "biological_units": 6,
+          "asymptotic_units": 2
+        },
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 2,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.016062838465918182,
+          "biological_units": 4,
+          "asymptotic_units": 2
+        },
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 4,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.016062838465918182,
+          "biological_units": 3,
+          "asymptotic_units": 2
+        },
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 8,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.016062838465918182,
+          "biological_units": 2,
+          "asymptotic_units": 2
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 1,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.016062838465918182,
+          "biological_units": 10,
+          "asymptotic_units": 7
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 2,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.016062838465918182,
+          "biological_units": 8,
+          "asymptotic_units": 7
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 4,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.016062838465918182,
+          "biological_units": 8,
+          "asymptotic_units": 7
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 8,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.016062838465918182,
+          "biological_units": 7,
+          "asymptotic_units": 7
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 1,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.016062838465918182,
+          "biological_units": 18,
+          "asymptotic_units": 14
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 2,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.016062838465918182,
+          "biological_units": 16,
+          "asymptotic_units": 14
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 4,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.016062838465918182,
+          "biological_units": 15,
+          "asymptotic_units": 14
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 8,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.016062838465918182,
+          "biological_units": 15,
+          "asymptotic_units": 14
+        }
+      ]
+    },
+    {
+      "lipid": "DHEA",
+      "h": 0.043759577409656525,
+      "scenarios": [
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 1,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.017224590694496784,
+          "biological_units": 5,
+          "asymptotic_units": 2
+        },
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 2,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.017224590694496784,
+          "biological_units": 3,
+          "asymptotic_units": 2
+        },
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 4,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.017224590694496784,
+          "biological_units": 3,
+          "asymptotic_units": 2
+        },
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 8,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.017224590694496784,
+          "biological_units": 2,
+          "asymptotic_units": 2
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 1,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.017224590694496784,
+          "biological_units": 9,
+          "asymptotic_units": 6
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 2,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.017224590694496784,
+          "biological_units": 7,
+          "asymptotic_units": 6
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 4,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.017224590694496784,
+          "biological_units": 7,
+          "asymptotic_units": 6
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 8,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.017224590694496784,
+          "biological_units": 6,
+          "asymptotic_units": 6
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 1,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.017224590694496784,
+          "biological_units": 16,
+          "asymptotic_units": 13
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 2,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.017224590694496784,
+          "biological_units": 14,
+          "asymptotic_units": 13
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 4,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.017224590694496784,
+          "biological_units": 13,
+          "asymptotic_units": 13
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 8,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.017224590694496784,
+          "biological_units": 13,
+          "asymptotic_units": 13
+        }
+      ]
+    },
+    {
+      "lipid": "LEA",
+      "h": 0.02795574424663455,
+      "scenarios": [
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 1,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.009161262343730632,
+          "biological_units": 16,
+          "asymptotic_units": 5
+        },
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 2,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.009161262343730632,
+          "biological_units": 11,
+          "asymptotic_units": 5
+        },
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 4,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.009161262343730632,
+          "biological_units": 8,
+          "asymptotic_units": 5
+        },
+        {
+          "biological_SD": 0.02,
+          "technical_repeats": 8,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.009161262343730632,
+          "biological_units": 7,
+          "asymptotic_units": 5
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 1,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.009161262343730632,
+          "biological_units": 30,
+          "asymptotic_units": 20
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 2,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.009161262343730632,
+          "biological_units": 25,
+          "asymptotic_units": 20
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 4,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.009161262343730632,
+          "biological_units": 22,
+          "asymptotic_units": 20
+        },
+        {
+          "biological_SD": 0.04,
+          "technical_repeats": 8,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.009161262343730632,
+          "biological_units": 21,
+          "asymptotic_units": 20
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 1,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.009161262343730632,
+          "biological_units": 54,
+          "asymptotic_units": 43
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 2,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.009161262343730632,
+          "biological_units": 49,
+          "asymptotic_units": 43
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 4,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.009161262343730632,
+          "biological_units": 46,
+          "asymptotic_units": 43
+        },
+        {
+          "biological_SD": 0.06,
+          "technical_repeats": 8,
+          "technical_SD": 0.03,
+          "bias_bound": 0.01,
+          "target_SE": 0.009161262343730632,
+          "biological_units": 45,
+          "asymptotic_units": 43
+        }
+      ]
+    }
+  ],
+  "limitations": "Assumed variances and bias not empirical. No estimation of variance components, between-batch covariance, actual genotype effect sizes, or parameter uncertainty. Biological units are hypothetical independent units, not patients or cells within one culture. No power analysis or experimental validation."
+}
