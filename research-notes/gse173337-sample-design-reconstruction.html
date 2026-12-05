@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSE173337 sample design and verified low-input examples | MOLITOR Research</title>
+<meta name="description" content="Reconstruction of the 27-sample genotype-stimulus design and direct GEO verification of NextSeq 500/SMART-Seq2 examples in WT baseline and Cnr2-knockout CpG samples.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-sample-design-reconstruction.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #bd7a28;padding:12px 16px;background:#fff5e8}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · SAMPLE DESIGN RECONSTRUCTION · 5 DECEMBER 2026</p>
+<h1>GSE173337: sample allocation and verified low-input workflow examples</h1>
+<p>MOL-ECS-046 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Series-level group reconstruction and targeted sample-record verification. This is not a complete 27-sample platform audit and contains no new expression analysis.</p></header>
+<section><h2>1. Reconstructed biological group sizes</h2>
+<p>The GEO Series page lists 27 GSM samples. Titles group them into four WT conditions and four Cnr2-knockout conditions. There are three samples in each of seven genotype-condition groups, plus three additional WT unstimulated samples, giving six WT baseline samples overall.</p>
+<table><thead><tr><th>Genotype</th><th>Unstimulated</th><th>LPS/IFN-γ</th><th>CpG</th><th>Poly(I:C)</th><th>Total</th></tr></thead><tbody>
+<tr><td>WT</td><td>6</td><td>3</td><td>3</td><td>3</td><td>15</td></tr>
+<tr><td>Cnr2-KO</td><td>3</td><td>3</td><td>3</td><td>3</td><td>12</td></tr>
+<tr><td>Total</td><td>9</td><td>6</td><td>6</td><td>6</td><td>27</td></tr>
+</tbody></table>
+<p class="notice"><strong>Important:</strong> The three additional WT baseline samples are not automatically interchangeable with the original WT baseline replicates. Their sequencing protocol, experiment day and biological provenance must be checked before pooling them in a genotype-by-stimulus model.</p></section>
+<section><h2>2. Directly inspected sample records</h2>
+<table><thead><tr><th>GSM</th><th>Biological group</th><th>Instrument / platform</th><th>Run-level evidence</th></tr></thead><tbody>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266059">GSM5266059</a></td><td>WT, unstimulated (2186)</td><td>NextSeq 500 / GPL19057</td><td>SRX10680884</td></tr>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266055">GSM5266055</a></td><td>Cnr2-KO, CpG (2056)</td><td>NextSeq 500 / GPL19057</td><td>SRX10680880</td></tr>
+</tbody></table>
+<p>Both inspected records include the same protocol description: high-input samples use 100 ng total RNA with TruSeq RNA Library Prep v2 and HiSeq 1500; low-input samples use 5 ng total RNA with SMART-Seq2, cDNA pre-amplification and Nextera XT, followed by NextSeq 500. The instrument field for these two samples is NextSeq 500. Their sample records do not state a separately measured numeric input amount for each individual library, so 5 ng is the described low-input protocol, not an independently verified per-sample measurement.</p>
+<p>The direct sample records show that NextSeq/SMART-Seq2 occurs in at least one WT baseline sample and at least one Cnr2-KO CpG sample. This is evidence against assuming that NextSeq is confined only to the extra WT baseline group. It is not evidence that the protocol is balanced across all eight biological groups.</p></section>
+<section><h2>3. Revised interpretation of the extra WT controls</h2>
+<p>The sample titles identify GSM5266059–GSM5266061 as additional WT unstimulated samples numbered 2186–2188, in addition to the three WT baseline samples 3012–3014 (GSM5266035–GSM5266037). The series-level title list establishes the grouping and sample count. Individual platform, library and experiment-day assignments for all six WT controls still require a complete GSM-level metadata export.</p>
+<p>Do not pool the six WT controls into one baseline group until their experiment-day and protocol relationships are reconciled. A larger control group can improve precision only if the samples are genuinely exchangeable for the intended contrast or if the relevant design variables are measured and estimable.</p></section>
+<section><h2>4. Updated analysis requirements</h2><ol>
+<li>Retrieve all 27 GSM records in SOFT or MINiML format and extract per-sample platform, instrument, SRA experiment, sample characteristics and protocol text.</li>
+<li>Retrieve SRA RunInfo and join SRR → SRX → BioSample → GSM; retain multiple SRRs as technical runs nested within one biological sample.</li>
+<li>Extract experiment-day labels from the publication supplement or source records; do not infer them from sample numbering.</li>
+<li>Construct a sample-level table with genotype, stimulus, day, RNA input (if individually available), library protocol and instrument.</li>
+<li>Check group overlap and model-matrix rank before estimating any genotype-by-stimulus interaction.</li>
+<li>Run a sensitivity analysis excluding the three additional WT baseline samples if their provenance differs from the original WT controls.</li>
+</ol></section>
+<section><h2>5. Biological target remains unchanged</h2>
+<p>For each stimulus, the target remains (Cnr2-KO stimulated − Cnr2-KO baseline) − (WT stimulated − WT baseline). The contrast is only interpretable if the baseline groups and stimulated groups are technically comparable and the design matrix is identifiable.</p>
+<p>Primary lysosomal panel: Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb, Atp6v1a, Atp6v1b2, Atp6v0d1, Tfeb, Tfe3 and Mcoln1. No expression effects are claimed in this report.</p></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — all 27 sample titles and group allocation.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266059">GEO GSM5266059</a> — WT baseline, NextSeq 500, SRX10680884.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266055">GEO GSM5266055</a> — Cnr2-KO CpG, NextSeq 500, SRX10680880.</li>
+<li><a href="/research-notes/gse173337-library-preparation-audit.html">MOL-ECS-045 library preparation audit</a>.</li>
+<li><a href="/research-notes/gse173337-run-table-reconciliation.html">MOL-ECS-041 run-table reconciliation</a>.</li>
+</ul><p><strong>Status:</strong> Eight group sizes reconstructed; two additional sample-level NextSeq assignments directly verified. Full 27-sample platform/protocol/day table, SRA run reconciliation and expression analysis remain pending. No new biological result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
