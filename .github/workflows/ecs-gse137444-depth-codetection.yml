@@ -1,0 +1,105 @@
+name: ECS GSE137444 depth stratified codetection
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse137444-depth-codetection.yml'
+permissions:
+  contents: read
+jobs:
+  expression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - name: Compute depth-stratified descriptive co-detection
+        run: |
+          curl --fail --location --retry 2 --max-time 180 --max-filesize 200000000 https://ftp.ncbi.nlm.nih.gov/geo/series/GSE137nnn/GSE137444/suppl/GSE137444_human_patient.tsv.gz -o matrix.tsv.gz
+          echo '1267549983737e83a7ad37c1ae5632b12380f88dd66e73984095e7a5b02548cd  matrix.tsv.gz' | sha256sum -c -
+          python - <<'PY'
+          import gzip, json, re
+          import numpy as np
+          from pathlib import Path
+          targets=("GPR55","CNR1","CNR2","DAGLA","DAGLB","NAPEPLD","FAAH","MGLL","ABHD6","ABHD12","P2RY12","TMEM119")
+          expected={"RM101":5220,"RM102":5580,"RM65":4478,"RM66":3112,"RM67":1920,"RM77":3638,"RM95":4114}
+          expected1000={"RM101":4885,"RM102":5222,"RM65":4026,"RM66":2936,"RM67":1700,"RM77":3143,"RM95":3777}
+          expected2000={"RM101":4345,"RM102":4886,"RM65":3435,"RM66":2722,"RM67":1508,"RM77":2409,"RM95":3268}
+          with gzip.open("matrix.tsv.gz","rt") as f:
+              cells=f.readline().rstrip("\r\n").split("\t")[1:]
+              assert len(cells)==28062 and len(set(cells))==len(cells)
+              assert all(re.fullmatch(r"RM[0-9]+_[ACGT]+-[0-9]+",x) for x in cells)
+              groups=np.array([x.split("_",1)[0] for x in cells])
+              assert set(groups)==set(expected)
+              totals=np.zeros(len(cells),dtype=np.int64)
+              genes=set()
+              selected={}
+              for line in f:
+                  gene,sep,counts=line.rstrip("\r\n").partition("\t")
+                  assert sep and gene and gene not in genes
+                  genes.add(gene)
+                  values=np.fromstring(counts,sep="\t",dtype=np.float64)
+                  assert len(values)==len(cells) and counts.count("\t")==len(cells)-1
+                  assert np.all(np.isfinite(values)) and np.all(values>=0) and np.all(values==np.floor(values)) and np.all(values<1e9)
+                  v=values.astype(np.int64)
+                  totals+=v
+                  if gene in targets: selected[gene]=v
+              assert len(genes)==27891 and np.all(totals>0)
+          for p,n in expected.items():
+              mask=groups==p
+              assert int(mask.sum())==n
+              assert int((mask&(totals>=1000)).sum())==expected1000[p]
+              assert int((mask&(totals>=2000)).sum())==expected2000[p]
+          from itertools import combinations
+          assert set(selected)==set(targets), "Missing exact target symbol"
+          results=[]
+          grids={"coarse":[0,1000,2000,4000,8000,16000],"fine":[0,1000,1500,2000,3000,4000,6000,8000,12000,16000]}
+          for depth in (1000,2000):
+              for a,b in combinations(targets,2):
+                  eligible=totals>=depth
+                  adjusted_depth=totals-selected[a]-selected[b]
+                  assert np.all(adjusted_depth>=0)
+                  x=selected[a]>0
+                  y=selected[b]>0
+                  n=int(eligible.sum())
+                  na=int((eligible&x).sum())
+                  nb=int((eligible&y).sum())
+                  both=int((eligible&x&y).sum())
+                  prefix_expected=sum(int((eligible&(groups==p)&x).sum())*int((eligible&(groups==p)&y).sum())/int((eligible&(groups==p)).sum()) for p in sorted(expected))
+                  for grid,edges in grids.items():
+                      bins=np.searchsorted(edges,adjusted_depth,side="right")-1
+                      strata=[]
+                      for p in sorted(expected):
+                          for k in range(len(edges)):
+                              m=eligible&(groups==p)&(bins==k)
+                              ns=int(m.sum())
+                              if ns==0: continue
+                              ap=int((m&x).sum())
+                              bp=int((m&y).sum())
+                              obs=int((m&x&y).sum())
+                              assert max(0,ap+bp-ns)<=obs<=min(ap,bp)
+                              strata.append((p,ns,ap,bp,obs))
+                      assert sum(s[1] for s in strata)==n
+                      assert sum(s[2] for s in strata)==na
+                      assert sum(s[3] for s in strata)==nb
+                      assert sum(s[4] for s in strata)==both
+                      def summarize(ss):
+                          e=sum(s[2]*s[3]/s[1] for s in ss)
+                          o=sum(s[4] for s in ss)
+                          return {"n":sum(s[1] for s in ss),"observed":o,"expected":e,"excess":o-e,"ratio":o/e if e>0 else None,"strata":len(ss),"informative_strata":sum(s[2]>0 and s[3]>0 and s[2]<s[1] and s[3]<s[1] for s in ss)}
+                      full=summarize(strata)
+                      loo=[summarize([s for s in strata if s[0]!=p]) for p in sorted(expected)]
+                      supported=summarize([s for s in strata if s[1]>=20])
+                      results.append({"depth":depth,"gene_a":a,"gene_b":b,"grid":grid,"n":n,"a_positive":na,"b_positive":nb,"both":both,"prefix_expected":prefix_expected,"adjusted":full,"min20_strata_sensitivity":supported,"leave_one_prefix_out":{"positive_excess":sum(r["excess"]>1e-10 for r in loo),"negative_excess":sum(r["excess"]< -1e-10 for r in loo),"min_excess":min(r["excess"] for r in loo),"max_excess":max(r["excess"] for r in loo)}})
+          assert len(results)==264
+          out={"scope":"Post hoc exploratory co-detection in a microglia-enriched matrix. Conditional independence expectation within sample-prefix and pair-excluded count-depth bins; not a significance test, causal adjustment, verified pure microglia, or biological replication.","accession":"GSE137444","count_unit":"matrix count units, not verified UMI","grids":grids,"results":results}
+          print(json.dumps({"depth_codetection":out}))
+          Path("depth-codetection-results.json").write_text(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: depth-codetection-results
+          path: depth-codetection-results.json
