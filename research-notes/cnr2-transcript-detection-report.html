@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNR2 transcript detection in human microglia-enriched datasets | MOLITOR Research</title>
+<meta name="description" content="Exploratory comparison of CNR2 and GPR55 detection in public human microglia-enriched single-cell datasets, with technical and annotation limitations.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/cnr2-transcript-detection-report.html">
+<link rel="stylesheet" href="/molitor-identity.css">
+<style>
+body{margin:0;background:#f5f8fc;color:#142c46;font:16px/1.7 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:24px}
+header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}
+header{background:linear-gradient(125deg,#142c46,#24558a);color:#fff}
+header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed;white-space:nowrap}
+.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}
+small{color:#52647a}
+@media(prefers-color-scheme:dark){body{background:#101c2c;color:#e3edf8}section{background:#19283b;border-color:#394b60}a{color:#a7cef5}}
+</style>
+<meta name="citation_title" content="CNR2 transcript detection in human microglia-enriched single-cell datasets: descriptive comparison with GPR55">
+<meta name="citation_author" content="Molitor, Marcel"><meta name="citation_publication_date" content="2026/12/05">
+</head>
+<body><main>
+<nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · EXPLORATORY REPORT · 5 DECEMBER 2026</p>
+<h1>CNR2 transcript detection in human microglia-enriched single-cell datasets</h1>
+<p>Descriptive comparison with GPR55 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>AI-assisted secondary analysis. Exploratory, not peer-reviewed. No receptor protein or function inference.</p></header>
+<section><h2>Research question</h2>
+<p>Is CNR2 transcript detection more stable across the selected sequencing-chemistry groups than the rare GPR55 signal in the same public single-cell dataset?</p>
+<p class="notice"><strong>Short answer:</strong> In the currently archived aggregates, CNR2 detection frequencies are descriptively similar between the selected 10x v2 and v3 groups, whereas GPR55 detection differs substantially. This is not a causal chemistry comparison: donor, library selection and chemistry are confounded.</p></section>
+<section><h2>1. GSE204702: detection by chemistry and count threshold</h2>
+<table><thead><tr><th>Minimum count threshold</th><th>v2 CNR2</th><th>v2 rate</th><th>v3 CNR2</th><th>v3 rate</th></tr></thead><tbody>
+<tr><td>All eligible barcodes</td><td>26 / 15,743</td><td>0.1652%</td><td>22 / 14,156</td><td>0.1554%</td></tr>
+<tr><td>≥1,000</td><td>21 / 11,410</td><td>0.1840%</td><td>22 / 13,263</td><td>0.1659%</td></tr>
+<tr><td>≥2,000</td><td>10 / 5,617</td><td>0.1780%</td><td>21 / 10,691</td><td>0.1964%</td></tr>
+</tbody></table>
+<p>Across these descriptive thresholds, CNR2 rates are close in the selected v2 and v3 groups. At the ≥1,000 threshold, the corresponding archived GPR55 counts were 1/11,410 (v2) and 31/13,263 (v3). The contrast suggests that the pronounced GPR55 detection difference is not mirrored by CNR2 in these aggregates.</p>
+</section>
+<section><h2>2. GSE137444: CNR2 and GPR55 in the microglia-enriched matrix</h2>
+<table><thead><tr><th>Gene</th><th>Positive barcodes</th><th>Eligible barcodes</th><th>Detection rate</th></tr></thead><tbody>
+<tr><td>CNR2</td><td>460</td><td>25,689</td><td>1.791%</td></tr>
+<tr><td>GPR55</td><td>172</td><td>25,689</td><td>0.670%</td></tr>
+<tr><td>CNR1</td><td>28</td><td>25,689</td><td>0.109%</td></tr>
+</tbody></table>
+<p>For CNR2, 449 of 460 positive barcodes (97.6%) had exactly one count in the archived per-prefix histograms. GPR55 was similarly sparse: 169 of 172 positives (98.3%) had exactly one count. Thus, a positive barcode should not be interpreted as robust receptor expression in that cell.</p>
+</section>
+<section><h2>3. Interpretation</h2>
+<ul>
+<li>CNR2 is detected more often than CNR1 and, in this matrix, more often than GPR55.</li>
+<li>CNR2 detection rates are descriptively similar across the selected GSE204702 v2/v3 groups at the reported thresholds.</li>
+<li>Most positive CNR2 and GPR55 barcodes have a count of one, making ambient RNA, sampling noise and sparse-transcript effects important alternatives.</li>
+<li>GSE137444 is described as microglia-enriched, not exclusively cell-type annotated; sample prefixes are not verified independent donors.</li>
+<li>These results do not establish CNR2 protein abundance, receptor localization, signaling competence, or a biological difference between chemistry groups.</li>
+</ul></section>
+<section><h2>4. Next validation steps</h2>
+<ol>
+<li>Reanalyse raw data with documented cell-level QC, ambient-RNA assessment and donor/library-level pseudobulk or detection models.</li>
+<li>Verify sample and donor independence and the provenance of count units before cross-study pooling.</li>
+<li>Validate CNR2 transcript localization with an orthogonal method such as RNAscope or targeted digital PCR, with appropriate negative and positive controls.</li>
+<li>Only after transcript validation, investigate CB2 protein and receptor-dependent functional responses using validated assays.</li>
+</ol></section>
+<section><h2>Data provenance and reproducibility</h2>
+<p>Derived from the archived MOLITOR aggregate and expression outputs for GSE204702 and GSE137444. The source files report exploratory descriptive comparisons, not inferential tests or independent replication.</p>
+<ul>
+<li><a href="/ecs-hypothesen/gpr55-public-aggregate-results.json">Public aggregate results and arithmetic audit</a></li>
+<li><a href="/ecs-hypothesen/gse204702-chemistry-depth-summary.json">GSE204702 chemistry/depth summary</a></li>
+<li><a href="/ecs-hypothesen/gse137444-expression-results.json">GSE137444 expression results</a></li>
+<li><a href="/ecs-hypothesen/gpr55-integrated-research-report.md">GPR55 integrated research report</a></li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE204702">GEO: GSE204702</a> · <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137444">GEO: GSE137444</a></li>
+</ul>
+<p><strong>Status:</strong> Exploratory descriptive report. No claim of novelty, causal effect, independent replication, clinical relevance or peer review. Raw-data reproduction and independent author review remain pending.</p>
+</section>
+<footer><a href="/research-notes/research-standards.html">MOLITOR Research standards</a> · <a href="/research-notes/">Research register</a></footer>
+</main></body></html>
