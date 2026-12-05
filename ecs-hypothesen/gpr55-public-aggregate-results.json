@@ -1,0 +1,300 @@
+{
+  "status": "candidate for author and rights review; not deposited",
+  "scope": "Aggregate derived descriptive results, no individual-level data, no raw matrices, no causal or clinical claims.",
+  "sources": [
+    {
+      "accession": "GSE204702",
+      "doi": "10.1038/s41593-024-01764-7",
+      "population": "selected author-annotated microglia"
+    },
+    {
+      "accession": "GSE137444",
+      "doi": "10.1038/s41593-019-0525-x",
+      "population": "microglia-enriched matrix; annotation and independence unresolved"
+    }
+  ],
+  "gse204702": [
+    {
+      "threshold": 0,
+      "chemistry": "v2",
+      "libraries": 10,
+      "barcodes": 15743,
+      "GPR55": 4,
+      "CNR1": 1,
+      "CNR2": 26
+    },
+    {
+      "threshold": 0,
+      "chemistry": "v3",
+      "libraries": 8,
+      "barcodes": 14156,
+      "GPR55": 33,
+      "CNR1": 8,
+      "CNR2": 22
+    },
+    {
+      "threshold": 1000,
+      "chemistry": "v2",
+      "libraries": 10,
+      "barcodes": 11410,
+      "GPR55": 1,
+      "CNR1": 1,
+      "CNR2": 21
+    },
+    {
+      "threshold": 1000,
+      "chemistry": "v3",
+      "libraries": 8,
+      "barcodes": 13263,
+      "GPR55": 31,
+      "CNR1": 8,
+      "CNR2": 22
+    },
+    {
+      "threshold": 2000,
+      "chemistry": "v2",
+      "libraries": 10,
+      "barcodes": 5617,
+      "GPR55": 0,
+      "CNR1": 1,
+      "CNR2": 10
+    },
+    {
+      "threshold": 2000,
+      "chemistry": "v3",
+      "libraries": 8,
+      "barcodes": 10691,
+      "GPR55": 27,
+      "CNR1": 5,
+      "CNR2": 21
+    }
+  ],
+  "gse137444": [
+    {
+      "threshold": 0,
+      "barcodes": 28062,
+      "GPR55": 173,
+      "CNR1": 30,
+      "CNR2": 465
+    },
+    {
+      "threshold": 1000,
+      "barcodes": 25689,
+      "GPR55": 172,
+      "CNR1": 28,
+      "CNR2": 460
+    },
+    {
+      "threshold": 2000,
+      "barcodes": 22573,
+      "GPR55": 169,
+      "CNR1": 27,
+      "CNR2": 440
+    }
+  ],
+  "crude_marker_contrasts": [
+    {
+      "marker": "P2RY12",
+      "positive_fraction": 0.9069767441860465,
+      "negative_fraction": 0.8122036289532468,
+      "difference_percentage_points": 9.477311523279964
+    },
+    {
+      "marker": "TMEM119",
+      "positive_fraction": 0.5755813953488372,
+      "negative_fraction": 0.37139945918407336,
+      "difference_percentage_points": 20.418193616476387
+    },
+    {
+      "marker": "AIF1",
+      "positive_fraction": 0.9302325581395349,
+      "negative_fraction": 0.7951169808363052,
+      "difference_percentage_points": 13.511557730322965
+    },
+    {
+      "marker": "CNR1",
+      "positive_fraction": 0,
+      "negative_fraction": 0.0010973076772347846,
+      "difference_percentage_points": -0.10973076772347846
+    },
+    {
+      "marker": "CNR2",
+      "positive_fraction": 0.029069767441860465,
+      "negative_fraction": 0.01783124975506525,
+      "difference_percentage_points": 1.1238517686795215
+    }
+  ],
+  "standardized_marker_contrasts": [
+    {
+      "marker": "TMEM119",
+      "depth_bins": [
+        1000,
+        2000,
+        4000,
+        8000,
+        16000
+      ],
+      "positive_barcodes": 172,
+      "positive_fraction": 0.5755813953488372,
+      "standardized_negative_fraction": 0.6041481750522075,
+      "difference_percentage_points": -2.8566779703370293
+    },
+    {
+      "marker": "TMEM119",
+      "depth_bins": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        12000,
+        16000
+      ],
+      "positive_barcodes": 172,
+      "positive_fraction": 0.5755813953488372,
+      "standardized_negative_fraction": 0.6064484565349725,
+      "difference_percentage_points": -3.0867061186135247
+    },
+    {
+      "marker": "P2RY12",
+      "depth_bins": [
+        1000,
+        2000,
+        4000,
+        8000,
+        16000
+      ],
+      "positive_barcodes": 172,
+      "positive_fraction": 0.9069767441860465,
+      "standardized_negative_fraction": 0.8935790626517544,
+      "difference_percentage_points": 1.3397681534292105
+    },
+    {
+      "marker": "P2RY12",
+      "depth_bins": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        12000,
+        16000
+      ],
+      "positive_barcodes": 172,
+      "positive_fraction": 0.9069767441860465,
+      "standardized_negative_fraction": 0.8982974260262605,
+      "difference_percentage_points": 0.8679318159785954
+    },
+    {
+      "marker": "AIF1",
+      "depth_bins": [
+        1000,
+        2000,
+        4000,
+        8000,
+        16000
+      ],
+      "positive_barcodes": 172,
+      "positive_fraction": 0.9302325581395349,
+      "standardized_negative_fraction": 0.9183875305443864,
+      "difference_percentage_points": 1.1845027595148494
+    },
+    {
+      "marker": "AIF1",
+      "depth_bins": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        12000,
+        16000
+      ],
+      "positive_barcodes": 172,
+      "positive_fraction": 0.9302325581395349,
+      "standardized_negative_fraction": 0.9206258646484875,
+      "difference_percentage_points": 0.9606693491047369
+    },
+    {
+      "marker": "CNR1",
+      "depth_bins": [
+        1000,
+        2000,
+        4000,
+        8000,
+        16000
+      ],
+      "positive_barcodes": 172,
+      "positive_fraction": 0,
+      "standardized_negative_fraction": 0.003091822957666899,
+      "difference_percentage_points": -0.30918229576668993
+    },
+    {
+      "marker": "CNR1",
+      "depth_bins": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        12000,
+        16000
+      ],
+      "positive_barcodes": 172,
+      "positive_fraction": 0,
+      "standardized_negative_fraction": 0.0030195493296347334,
+      "difference_percentage_points": -0.30195493296347337
+    },
+    {
+      "marker": "CNR2",
+      "depth_bins": [
+        1000,
+        2000,
+        4000,
+        8000,
+        16000
+      ],
+      "positive_barcodes": 172,
+      "positive_fraction": 0.029069767441860465,
+      "standardized_negative_fraction": 0.029014937078728268,
+      "difference_percentage_points": 0.005483036313219669
+    },
+    {
+      "marker": "CNR2",
+      "depth_bins": [
+        1000,
+        1500,
+        2000,
+        3000,
+        4000,
+        6000,
+        8000,
+        12000,
+        16000
+      ],
+      "positive_barcodes": 172,
+      "positive_fraction": 0.029069767441860465,
+      "standardized_negative_fraction": 0.027971432891633282,
+      "difference_percentage_points": 0.10983345502271827
+    }
+  ],
+  "arithmetic_audit": {
+    "checks": 270,
+    "passed": 270,
+    "run_id": 47451352303
+  },
+  "limitations": [
+    "Different populations and count provenance; no pooled cross-study estimate",
+    "Dependent exploratory contrasts, not independent experiments",
+    "No receptor protein or function inference",
+    "No peer review or confirmed independent replication"
+  ]
+}
