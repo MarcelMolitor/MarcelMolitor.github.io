@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-05",
+  "status": "Targeted literature evidence, not a systematic review",
+  "sources": [
+    {
+      "pmid": 16605240,
+      "model": "mouse FAAH knockout versus FAAH/NAPE-PLD double knockout",
+      "finding": "Similar brain levels of polyunsaturated NAEs including C22:6",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1538545/"
+    },
+    {
+      "pmid": 30290332,
+      "model": "dietary intervention in NAPE-PLD knockout mice",
+      "finding": "Brain DHEA increased after fish oil feeding even in knockout animals (p<0.01)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30290332/"
+    },
+    {
+      "pmid": 33233525,
+      "model": "neuronal cells, pharmacological inhibition",
+      "finding": "NAPE-PLD inhibitors decreased synaptamide production; supports a contribution, not exclusive necessity",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7699583/"
+    }
+  ],
+  "alternative_pathways": {
+    "general_NAE": [
+      "ABHD4 / cPLA2gamma and glycerophosphodiesterases",
+      "PLC and phosphatases"
+    ],
+    "review": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11989323/",
+    "caveat": "General NAE pathways do not establish quantitative DHEA-specific flux."
+  },
+  "proposed_model": "dL/dt = J_PLD + J_alt - (k_FAAH + k_other)*L",
+  "test": "Compare isotope-labelled DHEA formation and disappearance in isogenic FAAH P129/T129 cells, with NAPE-PLD perturbation and verified precursor pools. Measure residual synthesis after perturbation; investigate alternative enzymes only when residual flux is detected.",
+  "limitations": "Species, cell context, chronic knockout compensation and inhibitor specificity differ. No new laboratory data, human genotype interaction, or pathway fraction estimated. Novelty not established."
+}
