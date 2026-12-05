@@ -1,0 +1,18 @@
+/* Evidence Atlas palette for research tools and documentation. */
+:root{color-scheme:light;--bg:#f5f8fc;--paper:#f5f8fc;--panel:#fff;--card:#fff;--ink:#142c46;--line:#d5e0ed;--accent:#17588b}
+html{color-scheme:light;background:#f5f8fc}
+body{background:#f5f8fc;color:#173354;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7}
+body section,body article{background:#fff;color:#173354;border-color:#d5e0ed}
+body>header{background:linear-gradient(125deg,#142c46,#24558a);color:#fff;border:1px solid #315c85;border-radius:22px;padding:clamp(20px,4vw,36px);margin-bottom:20px}
+body>header :is(h1,h2,p,small,a,nav,span,strong){color:inherit}
+body>header a{text-decoration:underline;text-underline-offset:4px}
+body a{color:#17588b}
+body>header a{color:#fff}
+h1,h2,h3{line-height:1.25;overflow-wrap:anywhere}
+body :is(button,input,select){background:#fff;color:#173354;border:1px solid #8799ad;border-radius:9px;min-height:44px;font:inherit}
+body button{cursor:pointer}
+body :is(a,button,input,select,summary):focus-visible{outline:3px solid #347ff5;outline-offset:3px}
+body .scroll{overflow-x:auto}
+body :is(p,li,a){overflow-wrap:anywhere}
+@media(max-width:600px){body{font-size:16px}body>header{padding:18px}body>header #lang{float:none}h1{font-size:clamp(27px,6.8vw,40px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
