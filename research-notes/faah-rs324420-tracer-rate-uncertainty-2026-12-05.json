@@ -1,0 +1,254 @@
+{
+  "status": "Illustrative worst-case interval analysis, not empirical kinetic estimation",
+  "input": "faah-rs324420-tracer-three-model-design-2026-12-05.json",
+  "assumptions": [
+    "Each model rate independently lies within nominal k*(1±u)",
+    "Single-compartment exponential decay; no tracer recycling",
+    "Same dimensionless time and initial tracer fraction",
+    "Intervals are deterministic bounds, not confidence intervals"
+  ],
+  "method": "For adjacent nominal rates a<b, guaranteed tracer gap at t>0 is exp(-a*(1+u)*t)-exp(-b*(1-u)*t). Positive separation for all adjacent pairs requires u<min((b-a)/(b+a)). Optimize smallest signed gap on grid t=0.001..10; report zero guaranteed positive separation and null time if intervals overlap.",
+  "rows": [
+    {
+      "lipid": "PEA",
+      "ks": [
+        0.8173339046872294,
+        0.904065210417495,
+        1
+      ],
+      "critical_relative_rate_uncertainty": 0.05038419328163128,
+      "scenarios": [
+        {
+          "relative_rate_uncertainty": 0,
+          "robust_time": 1.105,
+          "robust_min_gap": 0.03703894401733798,
+          "nominal_time_signed_gap": 0.03703894401733798,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.025,
+          "robust_time": 1.106,
+          "robust_min_gap": 0.018678349219078794,
+          "nominal_time_signed_gap": 0.01867772256538336,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.05,
+          "robust_time": 1.107,
+          "robust_min_gap": 0.0002830271183045796,
+          "nominal_time_signed_gap": 0.000283001291478846,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.075,
+          "robust_time": null,
+          "robust_min_gap": 0,
+          "nominal_time_signed_gap": -0.018161724633027232,
+          "ordered_nonoverlapping": false
+        },
+        {
+          "relative_rate_uncertainty": 0.1,
+          "robust_time": null,
+          "robust_min_gap": 0,
+          "nominal_time_signed_gap": -0.036667997717652334,
+          "ordered_nonoverlapping": false
+        },
+        {
+          "relative_rate_uncertainty": 0.125,
+          "robust_time": null,
+          "robust_min_gap": 0,
+          "nominal_time_signed_gap": -0.05524871446776425,
+          "ordered_nonoverlapping": false
+        },
+        {
+          "relative_rate_uncertainty": 0.15,
+          "robust_time": null,
+          "robust_min_gap": 0,
+          "nominal_time_signed_gap": -0.07391690954878699,
+          "ordered_nonoverlapping": false
+        }
+      ]
+    },
+    {
+      "lipid": "VEA",
+      "ks": [
+        0.6344875733035464,
+        0.7965472825285053,
+        1
+      ],
+      "critical_relative_rate_uncertainty": 0.11324651427217114,
+      "scenarios": [
+        {
+          "relative_rate_uncertainty": 0,
+          "robust_time": 1.25,
+          "robust_min_gap": 0.08296516976536678,
+          "nominal_time_signed_gap": 0.08296516976536678,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.025,
+          "robust_time": 1.251,
+          "robust_min_gap": 0.06477611203129285,
+          "nominal_time_signed_gap": 0.06477042172102704,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.05,
+          "robust_time": 1.253,
+          "robust_min_gap": 0.04652768685692937,
+          "nominal_time_signed_gap": 0.04651534520021283,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.075,
+          "robust_time": 1.256,
+          "robust_min_gap": 0.028205369978705375,
+          "nominal_time_signed_gap": 0.028190600810737487,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.1,
+          "robust_time": 1.259,
+          "robust_min_gap": 0.00979465749764069,
+          "nominal_time_signed_gap": 0.009786767268852081,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.125,
+          "robust_time": null,
+          "robust_min_gap": 0,
+          "nominal_time_signed_gap": -0.008725430187500605,
+          "ordered_nonoverlapping": false
+        },
+        {
+          "relative_rate_uncertainty": 0.15,
+          "robust_time": null,
+          "robust_min_gap": 0,
+          "nominal_time_signed_gap": -0.027378519319832595,
+          "ordered_nonoverlapping": false
+        }
+      ]
+    },
+    {
+      "lipid": "DHEA",
+      "ks": [
+        0.6185366417507898,
+        0.7864710050286594,
+        1
+      ],
+      "critical_relative_rate_uncertainty": 0.1195255866847471,
+      "scenarios": [
+        {
+          "relative_rate_uncertainty": 0,
+          "robust_time": 1.265,
+          "robust_min_gap": 0.08751915481931305,
+          "nominal_time_signed_gap": 0.08751915481931305,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.025,
+          "robust_time": 1.267,
+          "robust_min_gap": 0.06936092321520698,
+          "nominal_time_signed_gap": 0.06934883330924335,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.05,
+          "robust_time": 1.269,
+          "robust_min_gap": 0.0511343928068666,
+          "nominal_time_signed_gap": 0.05111558527129878,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.075,
+          "robust_time": 1.272,
+          "robust_min_gap": 0.032829021647943324,
+          "nominal_time_signed_gap": 0.03281018064557184,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.1,
+          "robust_time": 1.275,
+          "robust_min_gap": 0.014436124514192072,
+          "nominal_time_signed_gap": 0.01442330502047623,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.125,
+          "robust_time": null,
+          "robust_min_gap": 0,
+          "nominal_time_signed_gap": -0.004064720594483151,
+          "ordered_nonoverlapping": false
+        },
+        {
+          "relative_rate_uncertainty": 0.15,
+          "robust_time": null,
+          "robust_min_gap": 0,
+          "nominal_time_signed_gap": -0.02270794764980577,
+          "ordered_nonoverlapping": false
+        }
+      ]
+    },
+    {
+      "lipid": "LEA",
+      "ks": [
+        0.7370095038558141,
+        0.8584925764709991,
+        1
+      ],
+      "critical_relative_rate_uncertainty": 0.07614096785777992,
+      "scenarios": [
+        {
+          "relative_rate_uncertainty": 0,
+          "robust_time": 1.163,
+          "robust_min_gap": 0.0559114884932691,
+          "nominal_time_signed_gap": 0.0559114884932691,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.025,
+          "robust_time": 1.164,
+          "robust_min_gap": 0.037605117461808946,
+          "nominal_time_signed_gap": 0.03760488745027546,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.05,
+          "robust_time": 1.165,
+          "robust_min_gap": 0.01925305781122366,
+          "nominal_time_signed_gap": 0.019250571958849105,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.075,
+          "robust_time": 1.167,
+          "robust_min_gap": 0.0008418457513886257,
+          "nominal_time_signed_gap": 0.0008416274273180813,
+          "ordered_nonoverlapping": true
+        },
+        {
+          "relative_rate_uncertainty": 0.1,
+          "robust_time": null,
+          "robust_min_gap": 0,
+          "nominal_time_signed_gap": -0.017646853082177505,
+          "ordered_nonoverlapping": false
+        },
+        {
+          "relative_rate_uncertainty": 0.125,
+          "robust_time": null,
+          "robust_min_gap": 0,
+          "nominal_time_signed_gap": -0.036224832966116616,
+          "ordered_nonoverlapping": false
+        },
+        {
+          "relative_rate_uncertainty": 0.15,
+          "robust_time": null,
+          "robust_min_gap": 0,
+          "nominal_time_signed_gap": -0.05490575146896892,
+          "ordered_nonoverlapping": false
+        }
+      ]
+    }
+  ],
+  "limitations": "Relative bounds are assumed; no empirical rate uncertainty or probability distributions. Independent variation permits combinations that may not hold in biological systems; shared parameter errors can behave differently. No statistical power, no biological validation."
+}
