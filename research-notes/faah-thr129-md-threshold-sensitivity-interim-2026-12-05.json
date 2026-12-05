@@ -1,0 +1,57 @@
+{
+  "scope": "Interim threshold sensitivity analysis; descriptive, correlated frames; not independent samples",
+  "source_blob": "bc0ab81576d556217b42ffdc3e8c87c994aebff5",
+  "thresholds": [
+    {
+      "oo": 3.3,
+      "ho": 2.4,
+      "dha": 160,
+      "coa": 100
+    },
+    {
+      "oo": 3.5,
+      "ho": 2.6,
+      "dha": 150,
+      "coa": 90
+    },
+    {
+      "oo": 3.7,
+      "ho": 2.8,
+      "dha": 140,
+      "coa": 80
+    }
+  ],
+  "rows": [
+    {
+      "start": 60,
+      "seed": 324420,
+      "n": 101,
+      "counts": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "start": 60,
+      "seed": 324421,
+      "n": 101,
+      "counts": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "start": -60,
+      "seed": 324420,
+      "n": 101,
+      "counts": [
+        25,
+        44,
+        64
+      ]
+    }
+  ],
+  "limitations": "Three completed runs only; fourth retry pending. Lower OO bound 2.5 A fixed; thresholds illustrative, not calibrated; no significance test or equilibrium inference."
+}
