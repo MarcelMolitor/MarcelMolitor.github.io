@@ -1,0 +1,498 @@
+{
+  "status": "Illustrative normalized analytical simulation, not observed kinetics",
+  "input": "faah-rs324420-lipid-genotype-2026-12-05.json",
+  "assumptions": [
+    "CC steady state normalized to 1; CC clearance k=1; time in units of inverse CC clearance",
+    "instantaneous parameter switch at t=0",
+    "constant first-order clearance and synthesis within each scenario",
+    "single well-mixed compartment; tracer has no further input or recycling"
+  ],
+  "equations": {
+    "dynamics": "dL/dt=J-kL",
+    "solution": "L(t)=J/k+(1-J/k)*exp(-kt)",
+    "tracer": "T(t)/T(0)=exp(-kt)"
+  },
+  "rows": [
+    {
+      "lipid": "PEA",
+      "target_ratio": 1.223490172456105,
+      "scenarios": [
+        {
+          "name": "synthesis_only",
+          "J": 1.223490172456105,
+          "k": 1,
+          "half_life_relative_to_CC": 1,
+          "timecourse": [
+            {
+              "t": 0,
+              "concentration": 1,
+              "tracer_remaining": 1
+            },
+            {
+              "t": 0.5,
+              "concentration": 1.0879365307170135,
+              "tracer_remaining": 0.6065306597126334
+            },
+            {
+              "t": 1,
+              "concentration": 1.1412727327056438,
+              "tracer_remaining": 0.36787944117144233
+            },
+            {
+              "t": 2,
+              "concentration": 1.1932440666661586,
+              "tracer_remaining": 0.1353352832366127
+            },
+            {
+              "t": 4,
+              "concentration": 1.2193968071622179,
+              "tracer_remaining": 0.01831563888873418
+            },
+            {
+              "t": 8,
+              "concentration": 1.2234151998555425,
+              "tracer_remaining": 0.00033546262790251185
+            }
+          ]
+        },
+        {
+          "name": "clearance_only",
+          "J": 1,
+          "k": 0.8173339046872294,
+          "half_life_relative_to_CC": 1.223490172456105,
+          "timecourse": [
+            {
+              "t": 0,
+              "concentration": 1,
+              "tracer_remaining": 1
+            },
+            {
+              "t": 0.5,
+              "concentration": 1.0749730150540642,
+              "tracer_remaining": 0.6645355174675992
+            },
+            {
+              "t": 1,
+              "concentration": 1.1247952464091229,
+              "tracer_remaining": 0.4416074539759298
+            },
+            {
+              "t": 2,
+              "concentration": 1.1799057574441545,
+              "tracer_remaining": 0.195017143407103
+            },
+            {
+              "t": 4,
+              "concentration": 1.2149904643434046,
+              "tracer_remaining": 0.03803168622266657
+            },
+            {
+              "t": 8,
+              "concentration": 1.2231669142241786,
+              "tracer_remaining": 0.0014464091569393663
+            }
+          ]
+        },
+        {
+          "name": "mixed",
+          "J": 1.1061149002052657,
+          "k": 0.904065210417495,
+          "half_life_relative_to_CC": 1.1061149002052657,
+          "timecourse": [
+            {
+              "t": 0,
+              "concentration": 1,
+              "tracer_remaining": 1
+            },
+            {
+              "t": 0.5,
+              "concentration": 1.0812759063225128,
+              "tracer_remaining": 0.636333421602796
+            },
+            {
+              "t": 1,
+              "concentration": 1.1329944818865856,
+              "tracer_remaining": 0.4049202234487218
+            },
+            {
+              "t": 2,
+              "concentration": 1.1868466372095487,
+              "tracer_remaining": 0.1639603873577628
+            },
+            {
+              "t": 4,
+              "concentration": 1.2174820842229217,
+              "tracer_remaining": 0.026883008622507625
+            },
+            {
+              "t": 8,
+              "concentration": 1.2233286569683275,
+              "tracer_remaining": 0.0007226961525978194
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lipid": "VEA",
+      "target_ratio": 1.576074996699089,
+      "scenarios": [
+        {
+          "name": "synthesis_only",
+          "J": 1.576074996699089,
+          "k": 1,
+          "half_life_relative_to_CC": 1,
+          "timecourse": [
+            {
+              "t": 0,
+              "concentration": 1,
+              "tracer_remaining": 1
+            },
+            {
+              "t": 0.5,
+              "concentration": 1.2266678489072373,
+              "tracer_remaining": 0.6065306597126334
+            },
+            {
+              "t": 1,
+              "concentration": 1.3641488488405877,
+              "tracer_remaining": 0.36787944117144233
+            },
+            {
+              "t": 2,
+              "concentration": 1.498111723855287,
+              "tracer_remaining": 0.1353352832366127
+            },
+            {
+              "t": 4,
+              "concentration": 1.5655238150867197,
+              "tracer_remaining": 0.01831563888873418
+            },
+            {
+              "t": 8,
+              "concentration": 1.5758817450668274,
+              "tracer_remaining": 0.00033546262790251185
+            }
+          ]
+        },
+        {
+          "name": "clearance_only",
+          "J": 1,
+          "k": 0.6344875733035464,
+          "half_life_relative_to_CC": 1.576074996699089,
+          "timecourse": [
+            {
+              "t": 0,
+              "concentration": 1,
+              "tracer_remaining": 1
+            },
+            {
+              "t": 0.5,
+              "concentration": 1.1566041332075272,
+              "tracer_remaining": 0.7281532194508193
+            },
+            {
+              "t": 1,
+              "concentration": 1.2706359369818931,
+              "tracer_remaining": 0.530207110996593
+            },
+            {
+              "t": 2,
+              "concentration": 1.4141290352609188,
+              "tracer_remaining": 0.2811195805513535
+            },
+            {
+              "t": 4,
+              "concentration": 1.5305488159476048,
+              "tracer_remaining": 0.07902821856936894
+            },
+            {
+              "t": 8,
+              "concentration": 1.572477143736032,
+              "tracer_remaining": 0.00624545933024795
+            }
+          ]
+        },
+        {
+          "name": "mixed",
+          "J": 1.2554182556817823,
+          "k": 0.7965472825285053,
+          "half_life_relative_to_CC": 1.2554182556817823,
+          "timecourse": [
+            {
+              "t": 0,
+              "concentration": 1,
+              "tracer_remaining": 1
+            },
+            {
+              "t": 0.5,
+              "concentration": 1.1892531612307333,
+              "tracer_remaining": 0.6714782583601886
+            },
+            {
+              "t": 1,
+              "concentration": 1.3163325443231062,
+              "tracer_remaining": 0.4508830514504322
+            },
+            {
+              "t": 2,
+              "concentration": 1.4589615271805874,
+              "tracer_remaining": 0.2032955260852531
+            },
+            {
+              "t": 4,
+              "concentration": 1.552266352301656,
+              "tracer_remaining": 0.04132907092627982
+            },
+            {
+              "t": 8,
+              "concentration": 1.5750910075461289,
+              "tracer_remaining": 0.0017080921036294679
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lipid": "DHEA",
+      "target_ratio": 1.6167190955243407,
+      "scenarios": [
+        {
+          "name": "synthesis_only",
+          "J": 1.6167190955243407,
+          "k": 1,
+          "half_life_relative_to_CC": 1,
+          "timecourse": [
+            {
+              "t": 0,
+              "concentration": 1,
+              "tracer_remaining": 1
+            },
+            {
+              "t": 0.5,
+              "concentration": 1.2426600556585838,
+              "tracer_remaining": 0.6065306597126334
+            },
+            {
+              "t": 1,
+              "concentration": 1.389840819303089,
+              "tracer_remaining": 0.36787944117144233
+            },
+            {
+              "t": 2,
+              "concentration": 1.5332552420541263,
+              "tracer_remaining": 0.1353352832366127
+            },
+            {
+              "t": 4,
+              "concentration": 1.6054234912749301,
+              "tracer_remaining": 0.01831563888873418
+            },
+            {
+              "t": 8,
+              "concentration": 1.6165122093158784,
+              "tracer_remaining": 0.00033546262790251185
+            }
+          ]
+        },
+        {
+          "name": "clearance_only",
+          "J": 1,
+          "k": 0.6185366417507898,
+          "half_life_relative_to_CC": 1.6167190955243407,
+          "timecourse": [
+            {
+              "t": 0,
+              "concentration": 1,
+              "tracer_remaining": 1
+            },
+            {
+              "t": 0.5,
+              "concentration": 1.1640572699960618,
+              "tracer_remaining": 0.7339838004260614
+            },
+            {
+              "t": 1,
+              "concentration": 1.284472648515296,
+              "tracer_remaining": 0.5387322192878843
+            },
+            {
+              "t": 2,
+              "concentration": 1.4377272297766435,
+              "tracer_remaining": 0.29023240409884904
+            },
+            {
+              "t": 4,
+              "concentration": 1.564769856014248,
+              "tracer_remaining": 0.0842348483889976
+            },
+            {
+              "t": 8,
+              "concentration": 1.6123431592102844,
+              "tracer_remaining": 0.007095509683117412
+            }
+          ]
+        },
+        {
+          "name": "mixed",
+          "J": 1.2715026919060537,
+          "k": 0.7864710050286594,
+          "half_life_relative_to_CC": 1.2715026919060537,
+          "timecourse": [
+            {
+              "t": 0,
+              "concentration": 1,
+              "tracer_remaining": 1
+            },
+            {
+              "t": 0.5,
+              "concentration": 1.2005140057477832,
+              "tracer_remaining": 0.6748697953363937
+            },
+            {
+              "t": 1,
+              "concentration": 1.33583485176887,
+              "tracer_remaining": 0.45544924065738596
+            },
+            {
+              "t": 2,
+              "concentration": 1.4887905799932877,
+              "tracer_remaining": 0.20743401081538945
+            },
+            {
+              "t": 4,
+              "concentration": 1.590182370450076,
+              "tracer_remaining": 0.04302886884295911
+            },
+            {
+              "t": 8,
+              "concentration": 1.6155772502615988,
+              "tracer_remaining": 0.0018514835539045775
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lipid": "LEA",
+      "target_ratio": 1.356834606295167,
+      "scenarios": [
+        {
+          "name": "synthesis_only",
+          "J": 1.356834606295167,
+          "k": 1,
+          "half_life_relative_to_CC": 1,
+          "timecourse": [
+            {
+              "t": 0,
+              "concentration": 1,
+              "tracer_remaining": 1
+            },
+            {
+              "t": 0.5,
+              "concentration": 1.1404034771306615,
+              "tracer_remaining": 0.6065306597126334
+            },
+            {
+              "t": 1,
+              "concentration": 1.2255624907406695,
+              "tracer_remaining": 0.36787944117144233
+            },
+            {
+              "t": 2,
+              "concentration": 1.3085422937835856,
+              "tracer_remaining": 0.1353352832366127
+            },
+            {
+              "t": 4,
+              "concentration": 1.3502989525032612,
+              "tracer_remaining": 0.01831563888873418
+            },
+            {
+              "t": 8,
+              "concentration": 1.3567149016204127,
+              "tracer_remaining": 0.00033546262790251185
+            }
+          ]
+        },
+        {
+          "name": "clearance_only",
+          "J": 1,
+          "k": 0.7370095038558141,
+          "half_life_relative_to_CC": 1.356834606295167,
+          "timecourse": [
+            {
+              "t": 0,
+              "concentration": 1,
+              "tracer_remaining": 1
+            },
+            {
+              "t": 0.5,
+              "concentration": 1.1099878720725638,
+              "tracer_remaining": 0.6917679223590106
+            },
+            {
+              "t": 1,
+              "concentration": 1.18607395382089,
+              "tracer_remaining": 0.4785428584049022
+            },
+            {
+              "t": 2,
+              "concentration": 1.2751183155570402,
+              "tracer_remaining": 0.22900326733033427
+            },
+            {
+              "t": 4,
+              "concentration": 1.3381213087220205,
+              "tracer_remaining": 0.05244249644796854
+            },
+            {
+              "t": 8,
+              "concentration": 1.3558532342536576,
+              "tracer_remaining": 0.002750215433695193
+            }
+          ]
+        },
+        {
+          "name": "mixed",
+          "J": 1.1648324370033516,
+          "k": 0.8584925764709991,
+          "half_life_relative_to_CC": 1.1648324370033516,
+          "timecourse": [
+            {
+              "t": 0,
+              "concentration": 1,
+              "tracer_remaining": 1
+            },
+            {
+              "t": 0.5,
+              "concentration": 1.1245354289311333,
+              "tracer_remaining": 0.6509995758984206
+            },
+            {
+              "t": 1,
+              "concentration": 1.2056079403496291,
+              "tracer_remaining": 0.4238004478199235
+            },
+            {
+              "t": 2,
+              "concentration": 1.2927446775451341,
+              "tracer_remaining": 0.17960681957236768
+            },
+            {
+              "t": 4,
+              "concentration": 1.345323618025754,
+              "tracer_remaining": 0.03225860963690103
+            },
+            {
+              "t": 8,
+              "concentration": 1.3564632778180492,
+              "tracer_remaining": 0.0010406178957059642
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": "Same archived AA/CC means define all three scenarios; no independent fit or physical time calibration. Actual genotype is not an acute switch. Tracer model assumes no recycling, transport or ongoing labelled synthesis. No enzyme-specific attribution, experimental validation or novelty assessment."
+}
