@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSE173337 run-table retrieval: exact accession query and sample reconciliation | MOLITOR Research</title>
+<meta name="description" content="Next reproducibility step for GSE173337: export SRA RunInfo for the complete BioProject, resolve SRX to SRR, and reconcile run-level rows to the 27 GEO GSM samples.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-run-table-reconciliation.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;border-radius:10px;padding:14px;font-size:13px}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #bd7a28;padding:12px 16px;background:#fff5e8}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · RUN-TABLE RECONCILIATION · 5 DECEMBER 2026</p>
+<h1>GSE173337: complete SRA run-table retrieval and GEO reconciliation</h1>
+<p>MOL-ECS-041 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Retrieval protocol and validation specification. No SRR identifiers are fabricated; the live RunInfo export has not yet been executed in this environment.</p></header>
+<section><h2>1. Use the complete BioProject, not only two SRX records</h2>
+<p>The GEO series page lists 27 GSM samples and links to BioProject PRJNA725205 and SRA study SRP316379. The two already verified experiment links (SRX10680874 and SRX10680884) are useful spot checks, but they are not a substitute for exporting all runs.</p>
+<p><a href="https://trace.ncbi.nlm.nih.gov/Traces/study1/?acc=PRJNA725205">Open NCBI SRA Run Selector for PRJNA725205</a>. Select the RunInfo table and export the complete metadata. NCBI documents that the Run Selector accepts BioProject, SRA study, GEO series and experiment accessions.</p></section>
+<section><h2>2. Command-line export</h2>
+<p>With NCBI Entrez Direct installed in Linux or WSL2:</p>
+<pre>esearch -db sra -query 'PRJNA725205' \
+  | efetch -format runinfo \
+  > PRJNA725205_RunInfo.csv</pre>
+<p>For a focused check of the two known experiments:</p>
+<pre>esearch -db sra -query 'SRX10680874 OR SRX10680884' \
+  | efetch -format runinfo \
+  > pilot_RunInfo.csv</pre>
+<p>Keep the original exports, record retrieval date and tool version, and inspect the CSV header before parsing. The returned rows, not a guessed accession pattern, determine the SRR list.</p></section>
+<section><h2>3. Reconcile runs to GEO samples</h2>
+<p>Create a joined table with one row per SRR run. Required fields:</p>
+<table><thead><tr><th>Field</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Run, Experiment, BioSample</td><td>SRR → SRX → SAMN mapping</td></tr>
+<tr><td>GEO accession (GSM)</td><td>Map run to the published biological sample</td></tr>
+<tr><td>LibraryLayout, LibraryStrategy, LibrarySource, LibrarySelection</td><td>Paired/single-end and library type</td></tr>
+<tr><td>Platform, Model</td><td>Instrument and sequencing platform</td></tr>
+<tr><td>spots, bases, avgLength, size_MB</td><td>Sequencing depth and download planning</td></tr>
+<tr><td>Experiment day, genotype, stimulus</td><td>Biological design variables from GEO/publication</td></tr>
+<tr><td>fastq_ftp, fastq_md5</td><td>FASTQ locations and integrity checks where available</td></tr>
+</tbody></table>
+<p>One GSM can map to multiple SRR runs. Those runs may be technical sequencing runs from one library and must not be counted as independent biological replicates. The analysis unit remains the biological sample, after run-level data are combined according to a documented workflow.</p></section>
+<section><h2>4. Validation gates</h2><ol>
+<li>Confirm that the union of GSM mappings covers all 27 GEO samples.</li>
+<li>Explain every SRR row that has no GSM mapping and every GSM with no SRA run.</li>
+<li>Check whether any GSM has multiple SRRs and determine whether they are technical runs or distinct libraries.</li>
+<li>Tabulate instrument and library protocol by genotype × stimulus, not only by genotype.</li>
+<li>Check experiment-day and sequencing-batch overlap; do not infer missing values from accession order.</li>
+<li>Inspect the model matrix for rank deficiency before any genotype-by-stimulus contrast.</li>
+<li>Only after these checks, select the pilot FASTQ and estimate full download requirements.</li>
+</ol>
+<p class="notice"><strong>Stop rule:</strong> If a technical variable is perfectly confounded with a required biological contrast, report that contrast as non-identifiable in this dataset. Batch correction cannot mathematically recover a contrast that the design does not contain.</p></section>
+<section><h2>5. Biological target remains pre-specified</h2>
+<p>For each TLR stimulus, estimate (Cnr2-KO stimulated − Cnr2-KO baseline) − (WT stimulated − WT baseline), only where the technical design supports all four groups.</p>
+<p>Primary lysosomal panel: Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb, Atp6v1a, Atp6v1b2, Atp6v0d1, Tfeb, Tfe3 and Mcoln1. Secondary oxidative-stress panel: Nfe2l2, Hmox1, Nqo1, Sod1, Sod2, Gclc and Gclm. No expression results are asserted in this protocol.</p></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — 27 GSM samples, BioProject and SRA links.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA725205">NCBI BioProject PRJNA725205</a>.</li>
+<li><a href="https://trace.ncbi.nlm.nih.gov/Traces/study1/?go=help">NCBI SRA Run Selector help</a> — supported accession types and RunInfo export.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/">NCBI SRA download and metadata guidance</a>.</li>
+<li><a href="/research-notes/gse173337-run-table-retrieval.html">MOL-ECS-040 run-table retrieval workflow</a>.</li>
+</ul><p><strong>Status:</strong> Complete-project retrieval and reconciliation protocol published. The RunInfo export, SRR mapping, FASTQ download, QC and expression modeling remain unexecuted. No new biological result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
