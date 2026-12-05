@@ -177,3 +177,19 @@ main.wrap>#molitor-quick-access{width:100%;padding-inline:clamp(16px,3vw,28px);b
 #molitor-quick-access .quick-access-arrow{color:#1767bd;flex:none}
 @media(max-width:850px){#molitor-quick-access .quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#molitor-quick-access .quick-access-grid{grid-template-columns:1fr}#molitor-quick-access .quick-access-grid>a{min-height:64px}}
+
+
+/* Brand 8: focused editorial introduction, with visible primary actions. */
+main.wrap>.home-intro{row-gap:12px}
+main.wrap>.home-intro .intro-heading h1{max-width:29ch;font-size:clamp(32px,4.2vw,58px);text-wrap:balance}
+.home-intro .molitor-hero-lead{max-width:68ch;color:#344e69;font-size:clamp(16px,1.55vw,19px);font-weight:500;line-height:1.55;margin:14px 0 0}
+.home-intro .molitor-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 20px}
+.home-intro .molitor-hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;font-size:14px;font-weight:700;border-radius:10px;text-decoration:none;background:#176e68;border:1px solid #176e68;color:white}
+.home-intro .molitor-hero-actions a+ a{background:#fff;color:#124e92;border-color:#b6cee7}
+.home-intro .molitor-hero-actions a:hover{background:#142c46;color:white;border-color:#142c46}
+.home-intro .molitor-path-label{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#52647a;margin:0 0 8px}
+.home-intro .molitor-intro-paths{margin-block:0 18px}
+.home-intro .molitor-intro-paths>a:first-child{background:#e5f4f1;border-color:#a9d1c7}
+.home-intro .molitor-intro-paths>a:first-child span{color:#176e68}
+@media(min-width:1050px){main.wrap>.home-intro .molitor-intro-paths{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:520px){.home-intro .molitor-hero-actions{display:grid;grid-template-columns:1fr}.home-intro .molitor-hero-actions a{width:100%}.home-intro .molitor-hero-lead{font-size:16px}}
