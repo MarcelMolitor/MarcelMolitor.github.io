@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CB2–p38 MAPK mechanistic evidence audit in microglia | MOLITOR Research</title>
+<meta name="description" content="Mechanistic audit of MAPK11, MAPK14 and p38 phosphorylation in CB2-deficient mouse microglia after TLR3, TLR4 and TLR9 stimulation.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/cb2-p38-mechanistic-audit.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · MECHANISTIC EVIDENCE AUDIT · 5 DECEMBER 2026</p>
+<h1>CB2–p38 MAPK signaling in TLR-stimulated microglia</h1>
+<p>MOL-ECS-030 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Figure-level interpretation of Reusch et al. (2021/2022) and GSE173337. No new wet-lab experiment or raw-count reanalysis is claimed.</p></header>
+<section><h2>1. Mechanistic question</h2>
+<p>Does CB2 support TLR-induced p38 MAPK activation in primary mouse microglia, and does this differ between TLR3, TLR4 and TLR9 stimulation?</p>
+<p class="notice"><strong>Evidence-supported conclusion:</strong> In the published neonatal mouse microglia model, Cnr2 deletion reduced stimulus-associated p38 phosphorylation and dampened transcriptional and morphological activation. The authors identify p38 MAPK as a connecting mediator, but explicitly state that the exact mediator linking CB2 to p38 phosphorylation remains unresolved.</p></section>
+<section><h2>2. Gene expression and protein activation are different readouts</h2>
+<table><thead><tr><th>Readout</th><th>Published observation</th><th>Interpretation</th></tr></thead><tbody>
+<tr><td>Mapk11 (p38β) mRNA</td><td>Increased after 16 h stimulation in WT; this increase was not observed in Cnr2-KO microglia</td><td>Stimulus-associated transcription depends on Cnr2 in this model</td></tr>
+<tr><td>Mapk14 (p38α) mRNA</td><td>Reduced after stimulation in WT and also significantly downregulated in KO; KO showed a trend toward lower expression across stimuli</td><td>mRNA abundance alone does not report kinase activity</td></tr>
+<tr><td>p38 phosphorylation at 30 min</td><td>TLR stimulation increased phosphorylation in WT; response was lower in KO. Reported reductions versus WT included about 70% after LPS/IFN-γ and nearly 90% after Poly(I:C)</td><td>Early post-translational signaling differs by genotype</td></tr>
+<tr><td>p38 phosphorylation at 16 h</td><td>Phosphorylation remained elevated in WT after LPS/IFN-γ and Poly(I:C), but not significantly after CpG. KO values were about 85% lower after LPS/IFN-γ and 80% lower after Poly(I:C)</td><td>Sustained response is especially evident for TLR4 and TLR3 in this setup</td></tr>
+</tbody></table>
+<p>MAPK12 and MAPK13 expression was below detection in the study. Do not treat this as proof that p38γ or p38δ protein is absent from all microglia.</p></section>
+<section><h2>3. What is and is not established</h2>
+<ul>
+<li>Supported: Cnr2 deletion is associated with reduced p38 phosphorylation following the tested TLR stimuli.</li>
+<li>Supported: the response magnitude differs by stimulus; TLR3 and TLR4 show particularly clear sustained p38 differences.</li>
+<li>Supported: MAPK pathway expression profiles differ between WT and Cnr2-KO conditions.</li>
+<li>Not established: direct physical interaction between CB2 and a p38 isoform.</li>
+<li>Not established: the exact intermediary molecule or whether the effect is entirely cell-autonomous.</li>
+<li>Not established: that acute pharmacological CB2 antagonism reproduces a constitutive knockout, or that the mouse neonatal result generalizes to adult human microglia.</li>
+</ul></section>
+<section><h2>4. Critical caveats from the authors</h2>
+<p>The study notes that constitutive CB2 deletion may produce developmental or compensatory effects. It also discusses that pharmacological CB2 activation and genetic receptor deletion can produce apparently different outcomes. The authors suggest that endogenous ligand production during TLR stimulation, including 2-AG and anandamide, had not been adequately characterized in that context.</p>
+<p>Therefore, a simple statement such as “CB2 is anti-inflammatory” or “CB2 is pro-inflammatory” is not justified. The receptor's role depends on stimulus, cell origin, duration, genetic context and endpoint.</p></section>
+<section><h2>5. MOLITOR next-step experimental design</h2><ol>
+<li>Reproduce the published expression summaries from GSE173337 and map Mapk11, Mapk14, Mapk12 and Mapk13 with verified gene identifiers.</li>
+<li>Separate genotype main effects, stimulus main effects and genotype-by-stimulus interactions; verify biological replicate and batch structure before modeling.</li>
+<li>In human iPSC-derived microglia, compare vehicle, selective CB2 agonism and selective CB2 blockade under matched TLR3, TLR4 and TLR9 stimulation.</li>
+<li>Measure early and late p38 phosphorylation (e.g. 30 min and 16 h) separately from MAPK11/MAPK14 mRNA.</li>
+<li>Use an inducible or cell-type-specific CNR2 loss-of-function model to reduce developmental confounding.</li>
+<li>Measure cytokine secretion and morphology as distinct endpoints; include viability and baseline-state controls.</li>
+<li>Measure 2-AG and anandamide where feasible, since endogenous ligand changes may modify CB2 signaling.</li>
+</ol></section>
+<section><h2>6. Testable MOLITOR hypotheses</h2>
+<ul>
+<li><strong>H1:</strong> CNR2 loss reduces p38 phosphorylation more strongly under TLR3 and TLR4 than under TLR9 stimulation in the Reusch experimental context.</li>
+<li><strong>H2:</strong> MAPK11 transcription and p38 phosphorylation are partly dissociable; mRNA changes alone will not predict phospho-p38 magnitude.</li>
+<li><strong>H3:</strong> The apparent CB2 effect will differ between constitutive receptor deletion and acute pharmacological modulation.</li>
+<li><strong>H4:</strong> The size and direction of the CB2 effect will depend on microglial origin and baseline state.</li>
+</ul></section>
+<section><h2>Sources</h2><ul>
+<li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/glia.24089">Reusch et al., GLIA 70:71–88, DOI 10.1002/glia.24089</a> — especially Results section 3.5 and Figure 5.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — processed expression data and sample design.</li>
+<li><a href="/research-notes/cb2-tlr-response-context.html">MOL-ECS-029 CB2 TLR response context</a>.</li>
+<li><a href="/research-notes/cb2-perturbation-triangulation.html">MOL-ECS-028 CB2 perturbation triangulation</a>.</li>
+</ul><p><strong>Status:</strong> Figure-level evidence audit complete. No new count-matrix analysis, independent replication or new experiment has been performed for this report.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
