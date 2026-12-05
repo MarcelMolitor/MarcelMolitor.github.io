@@ -1,0 +1,446 @@
+{
+  "scope": "Exploratory cross-dataset corroboration, not independent replication. Conditional independence within library and pair-excluded UMI depth strata. No statistical significance or enzyme activity inference.",
+  "summary": [
+    {
+      "depth": 1000,
+      "pair": "NAPEPLD:FAAH",
+      "grid": "coarse",
+      "full": {
+        "n": 24673,
+        "observed": 14,
+        "expected": 15.072354298045887,
+        "excess": -1.0723542980458873,
+        "ratio": 0.9288529000287025,
+        "strata": 67,
+        "informative_strata": 44
+      },
+      "min20": {
+        "n": 24618,
+        "observed": 14,
+        "expected": 15.072354298045887,
+        "excess": -1.0723542980458873,
+        "ratio": 0.9288529000287025,
+        "strata": 57,
+        "informative_strata": 44
+      },
+      "chemistry": {
+        "v2": {
+          "n": 11410,
+          "observed": 2,
+          "expected": 4.391162582053975,
+          "excess": -2.3911625820539752,
+          "ratio": 0.45546024831184817,
+          "strata": 34,
+          "informative_strata": 17
+        },
+        "v3": {
+          "n": 13263,
+          "observed": 12,
+          "expected": 10.681191715991913,
+          "excess": 1.318808284008087,
+          "ratio": 1.1234701444440476,
+          "strata": 33,
+          "informative_strata": 27
+        }
+      },
+      "library_directions": {
+        "positive": 3,
+        "negative": 14,
+        "zero": 1
+      },
+      "loo_directions": {
+        "positive": 2,
+        "negative": 16,
+        "zero": 0
+      },
+      "loo_min_excess": -3.349456710816419,
+      "loo_max_excess": 0.5428643022587281
+    },
+    {
+      "depth": 1000,
+      "pair": "NAPEPLD:FAAH",
+      "grid": "fine",
+      "full": {
+        "n": 24673,
+        "observed": 14,
+        "expected": 14.813645674144023,
+        "excess": -0.8136456741440234,
+        "ratio": 0.9450745824463607,
+        "strata": 125,
+        "informative_strata": 66
+      },
+      "min20": {
+        "n": 24564,
+        "observed": 14,
+        "expected": 14.813645674144023,
+        "excess": -0.8136456741440234,
+        "ratio": 0.9450745824463607,
+        "strata": 105,
+        "informative_strata": 66
+      },
+      "chemistry": {
+        "v2": {
+          "n": 11410,
+          "observed": 2,
+          "expected": 4.192475231239471,
+          "excess": -2.192475231239471,
+          "ratio": 0.47704515582998835,
+          "strata": 63,
+          "informative_strata": 22
+        },
+        "v3": {
+          "n": 13263,
+          "observed": 12,
+          "expected": 10.621170442904551,
+          "excess": 1.3788295570954485,
+          "ratio": 1.1298189841230326,
+          "strata": 62,
+          "informative_strata": 44
+        }
+      },
+      "library_directions": {
+        "positive": 3,
+        "negative": 14,
+        "zero": 1
+      },
+      "loo_directions": {
+        "positive": 2,
+        "negative": 16,
+        "zero": 0
+      },
+      "loo_min_excess": -3.0609726003301265,
+      "loo_max_excess": 0.6937053360173397
+    },
+    {
+      "depth": 1000,
+      "pair": "DAGLB:MGLL",
+      "grid": "coarse",
+      "full": {
+        "n": 24673,
+        "observed": 468,
+        "expected": 474.1746609227899,
+        "excess": -6.174660922789883,
+        "ratio": 0.9869780875452657,
+        "strata": 68,
+        "informative_strata": 59
+      },
+      "min20": {
+        "n": 24617,
+        "observed": 467,
+        "expected": 473.1889466370756,
+        "excess": -6.188946637075617,
+        "ratio": 0.9869207709075623,
+        "strata": 57,
+        "informative_strata": 56
+      },
+      "chemistry": {
+        "v2": {
+          "n": 11410,
+          "observed": 61,
+          "expected": 64.86066981791436,
+          "excess": -3.8606698179143564,
+          "ratio": 0.9404774907697908,
+          "strata": 34,
+          "informative_strata": 28
+        },
+        "v3": {
+          "n": 13263,
+          "observed": 407,
+          "expected": 409.3139911048755,
+          "excess": -2.3139911048755266,
+          "ratio": 0.9943466601309442,
+          "strata": 34,
+          "informative_strata": 31
+        }
+      },
+      "library_directions": {
+        "positive": 8,
+        "negative": 10,
+        "zero": 0
+      },
+      "loo_directions": {
+        "positive": 2,
+        "negative": 16,
+        "zero": 0
+      },
+      "loo_min_excess": -16.358162610956413,
+      "loo_max_excess": 11.936450047496407
+    },
+    {
+      "depth": 1000,
+      "pair": "DAGLB:MGLL",
+      "grid": "fine",
+      "full": {
+        "n": 24673,
+        "observed": 468,
+        "expected": 477.62695445788125,
+        "excess": -9.626954457881254,
+        "ratio": 0.9798441977195192,
+        "strata": 126,
+        "informative_strata": 107
+      },
+      "min20": {
+        "n": 24563,
+        "observed": 465,
+        "expected": 474.7245735055003,
+        "excess": -9.724573505500302,
+        "ratio": 0.9795153357373281,
+        "strata": 105,
+        "informative_strata": 99
+      },
+      "chemistry": {
+        "v2": {
+          "n": 11410,
+          "observed": 61,
+          "expected": 65.45877201493508,
+          "excess": -4.458772014935079,
+          "ratio": 0.9318842703936187,
+          "strata": 63,
+          "informative_strata": 51
+        },
+        "v3": {
+          "n": 13263,
+          "observed": 407,
+          "expected": 412.16818244294615,
+          "excess": -5.168182442946147,
+          "ratio": 0.9874609864053212,
+          "strata": 63,
+          "informative_strata": 56
+        }
+      },
+      "library_directions": {
+        "positive": 7,
+        "negative": 11,
+        "zero": 0
+      },
+      "loo_directions": {
+        "positive": 2,
+        "negative": 16,
+        "zero": 0
+      },
+      "loo_min_excess": -19.19404812495651,
+      "loo_max_excess": 9.551617820563706
+    },
+    {
+      "depth": 2000,
+      "pair": "NAPEPLD:FAAH",
+      "grid": "coarse",
+      "full": {
+        "n": 16308,
+        "observed": 13,
+        "expected": 13.310835425919569,
+        "excess": -0.3108354259195689,
+        "ratio": 0.9766479401199497,
+        "strata": 49,
+        "informative_strata": 30
+      },
+      "min20": {
+        "n": 16253,
+        "observed": 13,
+        "expected": 13.310835425919569,
+        "excess": -0.3108354259195689,
+        "ratio": 0.9766479401199497,
+        "strata": 39,
+        "informative_strata": 30
+      },
+      "chemistry": {
+        "v2": {
+          "n": 5617,
+          "observed": 1,
+          "expected": 3.172497914611053,
+          "excess": -2.172497914611053,
+          "ratio": 0.3152090330444235,
+          "strata": 24,
+          "informative_strata": 9
+        },
+        "v3": {
+          "n": 10691,
+          "observed": 12,
+          "expected": 10.138337511308515,
+          "excess": 1.8616624886914845,
+          "ratio": 1.1836260123136508,
+          "strata": 25,
+          "informative_strata": 21
+        }
+      },
+      "library_directions": {
+        "positive": 3,
+        "negative": 10,
+        "zero": 5
+      },
+      "loo_directions": {
+        "positive": 4,
+        "negative": 14,
+        "zero": 0
+      },
+      "loo_min_excess": -2.6061196568719183,
+      "loo_max_excess": 1.2599087808540492
+    },
+    {
+      "depth": 2000,
+      "pair": "NAPEPLD:FAAH",
+      "grid": "fine",
+      "full": {
+        "n": 16308,
+        "observed": 13,
+        "expected": 13.057416108395186,
+        "excess": -0.05741610839518607,
+        "ratio": 0.9956027970680761,
+        "strata": 89,
+        "informative_strata": 48
+      },
+      "min20": {
+        "n": 16199,
+        "observed": 13,
+        "expected": 13.057416108395186,
+        "excess": -0.05741610839518607,
+        "ratio": 0.9956027970680761,
+        "strata": 69,
+        "informative_strata": 48
+      },
+      "chemistry": {
+        "v2": {
+          "n": 5617,
+          "observed": 1,
+          "expected": 3.0177901486745125,
+          "excess": -2.0177901486745125,
+          "ratio": 0.33136830287527597,
+          "strata": 43,
+          "informative_strata": 13
+        },
+        "v3": {
+          "n": 10691,
+          "observed": 12,
+          "expected": 10.039625959720674,
+          "excess": 1.9603740402793264,
+          "ratio": 1.1952636530628147,
+          "strata": 46,
+          "informative_strata": 35
+        }
+      },
+      "library_directions": {
+        "positive": 3,
+        "negative": 10,
+        "zero": 5
+      },
+      "loo_directions": {
+        "positive": 10,
+        "negative": 8,
+        "zero": 0
+      },
+      "loo_min_excess": -2.3392257932019778,
+      "loo_max_excess": 1.4499349017661771
+    },
+    {
+      "depth": 2000,
+      "pair": "DAGLB:MGLL",
+      "grid": "coarse",
+      "full": {
+        "n": 16308,
+        "observed": 428,
+        "expected": 435.4020699979271,
+        "excess": -7.402069997927072,
+        "ratio": 0.982999460710046,
+        "strata": 49,
+        "informative_strata": 41
+      },
+      "min20": {
+        "n": 16253,
+        "observed": 427,
+        "expected": 434.4163557122128,
+        "excess": -7.416355712212805,
+        "ratio": 0.98292800071937,
+        "strata": 39,
+        "informative_strata": 38
+      },
+      "chemistry": {
+        "v2": {
+          "n": 5617,
+          "observed": 43,
+          "expected": 47.58429096779931,
+          "excess": -4.584290967799312,
+          "ratio": 0.9036595717922635,
+          "strata": 24,
+          "informative_strata": 18
+        },
+        "v3": {
+          "n": 10691,
+          "observed": 385,
+          "expected": 387.8177790301278,
+          "excess": -2.817779030127781,
+          "ratio": 0.9927342706227275,
+          "strata": 25,
+          "informative_strata": 23
+        }
+      },
+      "library_directions": {
+        "positive": 6,
+        "negative": 11,
+        "zero": 1
+      },
+      "loo_directions": {
+        "positive": 2,
+        "negative": 16,
+        "zero": 0
+      },
+      "loo_min_excess": -14.505684455758399,
+      "loo_max_excess": 10.507857540406576
+    },
+    {
+      "depth": 2000,
+      "pair": "DAGLB:MGLL",
+      "grid": "fine",
+      "full": {
+        "n": 16308,
+        "observed": 428,
+        "expected": 438.48838197112667,
+        "excess": -10.488381971126671,
+        "ratio": 0.9760805932326451,
+        "strata": 89,
+        "informative_strata": 73
+      },
+      "min20": {
+        "n": 16199,
+        "observed": 425,
+        "expected": 435.58600101874566,
+        "excess": -10.586001018745662,
+        "ratio": 0.9756971046039423,
+        "strata": 69,
+        "informative_strata": 65
+      },
+      "chemistry": {
+        "v2": {
+          "n": 5617,
+          "observed": 43,
+          "expected": 48.38215128627063,
+          "excess": -5.382151286270627,
+          "ratio": 0.888757503683018,
+          "strata": 43,
+          "informative_strata": 32
+        },
+        "v3": {
+          "n": 10691,
+          "observed": 385,
+          "expected": 390.10623068485603,
+          "excess": -5.10623068485603,
+          "ratio": 0.9869106661642094,
+          "strata": 46,
+          "informative_strata": 41
+        }
+      },
+      "library_directions": {
+        "positive": 5,
+        "negative": 12,
+        "zero": 1
+      },
+      "loo_directions": {
+        "positive": 1,
+        "negative": 17,
+        "zero": 0
+      },
+      "loo_min_excess": -17.00734063567353,
+      "loo_max_excess": 8.340541430913845
+    }
+  ],
+  "run_id": 47455751425
+}
