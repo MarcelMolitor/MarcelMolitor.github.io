@@ -1,0 +1,69 @@
+name: ECS GSE201048 RDS annotation audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse201048-rds-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4.3'
+          use-public-rspm: true
+      - name: Install inspection dependencies
+        run: Rscript -e 'install.packages(c("SeuratObject","jsonlite"), repos=Sys.getenv("RSPM", unset="https://cloud.r-project.org"))'
+      - name: Download public processed object
+        run: |
+          curl --fail --location --retry 2 --max-time 600 --max-filesize 5000000000 https://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201048/suppl/GSE201048_brain_imm_all_cells_25_cluster.rds.gz -o cohort.rds.gz
+          sha256sum cohort.rds.gz | cut -d ' ' -f1 > digest.txt
+      - name: Inspect assay and annotation schema
+        run: |
+          Rscript - <<'RS'
+          library(SeuratObject)
+          library(jsonlite)
+          con <- gzfile("cohort.rds.gz","rb")
+          obj <- readRDS(con)
+          close(con)
+          stopifnot(inherits(obj,"Seurat"))
+          md <- obj@meta.data
+          stopifnot(!anyDuplicated(rownames(md)))
+          assays <- lapply(names(obj@assays),function(nm){
+            a <- obj@assays[[nm]]
+            list(name=nm, class=class(a), dimensions=dim(a), slots=slotNames(a), layers=tryCatch(Layers(a),error=function(e) NULL))
+          })
+          fields <- lapply(names(md),function(nm){
+            x <- md[[nm]]
+            list(name=nm,class=class(x),missing=sum(is.na(x)),distinct=length(unique(x)))
+          })
+          # Only export category counts for explicitly relevant non-demographic labels.
+          relevant <- grep("cluster|cell.?type|annotation|ident|orig.ident|sample",names(md),ignore.case=TRUE,value=TRUE)
+          categories <- lapply(relevant,function(nm){
+            x <- md[[nm]]
+            if(length(unique(x))>100) return(list(name=nm,status="too_many_categories"))
+            tab <- table(x,useNA="ifany")
+            list(name=nm,counts=as.list(setNames(as.integer(tab),names(tab))))
+          })
+          rna <- NULL
+          if("RNA" %in% names(obj@assays)){
+            a <- obj@assays[["RNA"]]
+            counts <- tryCatch(GetAssayData(a,layer="counts"),error=function(e) NULL)
+            if(is.null(counts) && "counts" %in% slotNames(a)) counts <- slot(a,"counts")
+            if(!is.null(counts)){
+              vals <- if(inherits(counts,"sparseMatrix")) counts@x else as.vector(counts)
+              rna <- list(dimensions=dim(counts),unique_features=!anyDuplicated(rownames(counts)),unique_barcodes=!anyDuplicated(colnames(counts)),barcode_set_matches_metadata=setequal(colnames(counts),rownames(md)),nonnegative_integer=all(is.finite(vals)&vals>=0&vals==floor(vals)),nonzero=length(vals[vals>0]))
+            }
+          }
+          out <- list(accession="GSE201048",sha256=readLines("digest.txt"),object_class=class(obj),cells=nrow(md),assays=assays,metadata_fields=fields,annotation_candidates=categories,rna_counts=rna,scope="Schema inspection only; no target expression or biological conclusions. Original matrix concordance and author cell-type mapping remain to be verified.")
+          write_json(out,"rds-audit.json",pretty=TRUE,auto_unbox=TRUE)
+          cat(toJSON(list(rds_audit=out),auto_unbox=TRUE),"\n",sep="")
+          RS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rds-audit
+          path: rds-audit.json
