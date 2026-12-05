@@ -1,0 +1,896 @@
+{
+  "run_id": 47465749574,
+  "job_id": 145501981655,
+  "commit": "1db957479addd93eaeaa7bf533543294d8e64afc",
+  "scope": "Exploratory coordinate geometry, no functional inference; chi2 aromatic symmetry must be respected",
+  "results": [
+    {
+      "pdb": "9TC7",
+      "chain": "A",
+      "coordinate_sha256": "dea23daaf7459970520cd0e31b9a24f0797d80ad870b074b609cc16519cb8eca",
+      "validation_gzip_sha256": "ded575e6ffb5220f08fcd4280029fb772f4e9f7136eb15a4dfc1d8cfd9f7acbd",
+      "residues": [
+        {
+          "position": 119,
+          "author_residue": "119",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8182",
+              "Q_score": "0.608",
+              "phi": "-61.5",
+              "psi": "-46.5",
+              "rama": "Favored",
+              "rota": "mtt90",
+              "num-H-reduce": "13",
+              "model": "1",
+              "chain": "A",
+              "resnum": "119",
+              "said": "D",
+              "ent": "4",
+              "seq": "400",
+              "icode": " ",
+              "resname": "ARG",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 288,
+          "author_residue": "288",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.9167",
+              "Q_score": "0.617",
+              "phi": "-55.0",
+              "psi": "-51.4",
+              "rama": "Favored",
+              "rota": "m-10",
+              "num-H-reduce": "9",
+              "model": "1",
+              "chain": "A",
+              "resnum": "288",
+              "said": "D",
+              "ent": "4",
+              "seq": "672",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 289,
+          "author_residue": "289",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8333",
+              "Q_score": "0.576",
+              "phi": "-63.3",
+              "psi": "-44.3",
+              "rama": "Favored",
+              "rota": "t80",
+              "num-H-reduce": "9",
+              "model": "1",
+              "chain": "A",
+              "resnum": "289",
+              "said": "D",
+              "ent": "4",
+              "seq": "673",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "R119_CA_Y288_CA_A": 14.900979061793219,
+        "R119_CZ_Y288_OH_A": 12.759588864849832,
+        "Y288_chi1_deg": -67.11686028430528,
+        "Y288_chi2_CD1_deg": -32.882526452985715,
+        "Y288_chi2_CD2_deg": 147.40323963394874,
+        "R119_CA_Y289_CA_A": 16.636252973551468,
+        "R119_CZ_Y289_OH_A": 15.510999258590655,
+        "Y289_chi1_deg": 165.1210306079482,
+        "Y289_chi2_CD1_deg": 81.22894252443663,
+        "Y289_chi2_CD2_deg": -99.47068106024251,
+        "Y288_OH_Y289_OH_A": 16.26806054820302
+      }
+    },
+    {
+      "pdb": "9TC8",
+      "chain": "A",
+      "coordinate_sha256": "edccfce1fafba8df659423fa397373a2743244d301bfeb886402ba6ec4fe5d00",
+      "validation_gzip_sha256": "c68bab073f15e6a7d2f133df0ecccee326004ab67318246245603c359cad9b1d",
+      "residues": [
+        {
+          "position": 119,
+          "author_residue": "119",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.9091",
+              "Q_score": "0.594",
+              "num-H-reduce": "13",
+              "rota": "mtm-85",
+              "phi": "-61.1",
+              "psi": "-44.4",
+              "rama": "Favored",
+              "model": "1",
+              "chain": "A",
+              "resnum": "119",
+              "said": "A",
+              "ent": "1",
+              "seq": "400",
+              "icode": " ",
+              "resname": "ARG",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 288,
+          "author_residue": "288",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8333",
+              "Q_score": "0.573",
+              "num-H-reduce": "9",
+              "rota": "m-10",
+              "phi": "-55.7",
+              "psi": "-50.7",
+              "rama": "Favored",
+              "model": "1",
+              "chain": "A",
+              "resnum": "288",
+              "said": "A",
+              "ent": "1",
+              "seq": "672",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 289,
+          "author_residue": "289",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8333",
+              "Q_score": "0.54",
+              "num-H-reduce": "9",
+              "rota": "t80",
+              "phi": "-63.9",
+              "psi": "-49.6",
+              "rama": "Favored",
+              "model": "1",
+              "chain": "A",
+              "resnum": "289",
+              "said": "A",
+              "ent": "1",
+              "seq": "673",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "R119_CA_Y288_CA_A": 14.739428618504842,
+        "R119_CZ_Y288_OH_A": 12.310092850990198,
+        "Y288_chi1_deg": -60.44355462907079,
+        "Y288_chi2_CD1_deg": -36.727324952114046,
+        "Y288_chi2_CD2_deg": 143.5690162523865,
+        "R119_CA_Y289_CA_A": 16.478099556684302,
+        "R119_CZ_Y289_OH_A": 15.480734349506804,
+        "Y289_chi1_deg": 170.63335358174476,
+        "Y289_chi2_CD1_deg": 80.21483178380025,
+        "Y289_chi2_CD2_deg": -99.53088572799206,
+        "Y288_OH_Y289_OH_A": 16.179748143898905
+      }
+    },
+    {
+      "pdb": "9IYA",
+      "chain": "A",
+      "coordinate_sha256": "d51dab48ea6ece286ac13ce905b17f775d7f7ee52c6bcba2120299ce1c381e69",
+      "validation_gzip_sha256": "c293df690856ae16f3201bfabfae03973f97d10d744080af2a1a88fed8b43640",
+      "residues": [
+        {
+          "position": 119,
+          "author_residue": "119",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.6364",
+              "Q_score": "0.459",
+              "num-H-reduce": "13",
+              "rota": "ttm-80",
+              "phi": "-63.8",
+              "psi": "-43.2",
+              "rama": "Favored",
+              "model": "1",
+              "chain": "A",
+              "resnum": "119",
+              "said": "A",
+              "ent": "1",
+              "seq": "113",
+              "icode": " ",
+              "resname": "ARG",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 288,
+          "author_residue": "288",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8333",
+              "Q_score": "0.489",
+              "num-H-reduce": "9",
+              "rota": "m-10",
+              "phi": "-60.7",
+              "psi": "-47.4",
+              "rama": "Favored",
+              "model": "1",
+              "chain": "A",
+              "resnum": "288",
+              "said": "A",
+              "ent": "1",
+              "seq": "282",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 289,
+          "author_residue": "289",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8333",
+              "Q_score": "0.471",
+              "num-H-reduce": "9",
+              "rota": "t80",
+              "phi": "-63.5",
+              "psi": "-42.3",
+              "rama": "Favored",
+              "model": "1",
+              "chain": "A",
+              "resnum": "289",
+              "said": "A",
+              "ent": "1",
+              "seq": "283",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "R119_CA_Y288_CA_A": 14.622335381189965,
+        "R119_CZ_Y288_OH_A": 12.556987895192075,
+        "Y288_chi1_deg": -78.94765743103551,
+        "Y288_chi2_CD1_deg": -32.924871704829435,
+        "Y288_chi2_CD2_deg": 146.89397428177745,
+        "R119_CA_Y289_CA_A": 16.34983947933434,
+        "R119_CZ_Y289_OH_A": 15.820371835073903,
+        "Y289_chi1_deg": 165.6428064564124,
+        "Y289_chi2_CD1_deg": 55.45171071630029,
+        "Y289_chi2_CD2_deg": -124.8537644060443,
+        "Y288_OH_Y289_OH_A": 16.426541023599572
+      }
+    },
+    {
+      "pdb": "9TC9",
+      "chain": "R",
+      "coordinate_sha256": "f53ef71e348337b07e797fca765d1f76b400b5f78c5b245cf02af83676c0adda",
+      "validation_gzip_sha256": "cbb4f2315ab4f239f5e885d51b0191ff5293b3e56cb443863be5fd03f6f14662",
+      "residues": [
+        {
+          "position": 119,
+          "author_residue": "119",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.645",
+              "num-H-reduce": "13",
+              "phi": "-61.1",
+              "psi": "-43.0",
+              "rama": "Favored",
+              "rota": "mtt180",
+              "model": "1",
+              "chain": "R",
+              "resnum": "119",
+              "said": "E",
+              "ent": "5",
+              "seq": "400",
+              "icode": " ",
+              "resname": "ARG",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 288,
+          "author_residue": "288",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.646",
+              "num-H-reduce": "9",
+              "phi": "-113.7",
+              "psi": "-42.4",
+              "rama": "Favored",
+              "rota": "m-80",
+              "model": "1",
+              "chain": "R",
+              "resnum": "288",
+              "said": "E",
+              "ent": "5",
+              "seq": "569",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 289,
+          "author_residue": "289",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.9167",
+              "Q_score": "0.53",
+              "num-H-reduce": "9",
+              "phi": "-96.2",
+              "psi": "-38.4",
+              "rama": "Favored",
+              "rota": "m-10",
+              "model": "1",
+              "chain": "R",
+              "resnum": "289",
+              "said": "E",
+              "ent": "5",
+              "seq": "570",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "R119_CA_Y288_CA_A": 13.01640660858442,
+        "R119_CZ_Y288_OH_A": 5.769490532100729,
+        "Y288_chi1_deg": -70.41839861087317,
+        "Y288_chi2_CD1_deg": -81.5771947020453,
+        "Y288_chi2_CD2_deg": 98.48195869055147,
+        "R119_CA_Y289_CA_A": 15.575796769346997,
+        "R119_CZ_Y289_OH_A": 10.708204564725119,
+        "Y289_chi1_deg": -38.15344524200663,
+        "Y289_chi2_CD1_deg": -39.174595274604044,
+        "Y289_chi2_CD2_deg": 140.8550356573476,
+        "Y288_OH_Y289_OH_A": 8.440340395979293
+      }
+    },
+    {
+      "pdb": "9GE2",
+      "chain": "R",
+      "coordinate_sha256": "cbf41ed367ed95d301f8c03a2aa74e7417d0c7446ab1a1010a7d491619cbb3b6",
+      "validation_gzip_sha256": "54cc7aedac1eec0bf8e852b5d04043845ae553b4c39df16a5c3c8c3766b14db3",
+      "residues": [
+        {
+          "position": 119,
+          "author_residue": "119",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.676",
+              "phi": "-61.4",
+              "psi": "-44.9",
+              "rama": "Favored",
+              "num-H-reduce": "13",
+              "model": "1",
+              "chain": "R",
+              "resnum": "119",
+              "said": "E",
+              "ent": "5",
+              "seq": "400",
+              "icode": " ",
+              "resname": "ARG",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 288,
+          "author_residue": "288",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.673",
+              "phi": "-108.8",
+              "psi": "-35.4",
+              "rama": "Favored",
+              "num-H-reduce": "9",
+              "model": "1",
+              "chain": "R",
+              "resnum": "288",
+              "said": "E",
+              "ent": "5",
+              "seq": "569",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 289,
+          "author_residue": "289",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8333",
+              "Q_score": "0.634",
+              "phi": "-100.1",
+              "psi": "-39.7",
+              "rama": "Favored",
+              "num-H-reduce": "9",
+              "model": "1",
+              "chain": "R",
+              "resnum": "289",
+              "said": "E",
+              "ent": "5",
+              "seq": "570",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "R119_CA_Y288_CA_A": 12.213275768605255,
+        "R119_CZ_Y288_OH_A": 5.697023433337805,
+        "Y288_chi1_deg": -69.91993034838242,
+        "Y288_chi2_CD1_deg": -79.19962238286793,
+        "Y288_chi2_CD2_deg": 99.95707446342293,
+        "R119_CA_Y289_CA_A": 14.757242086514694,
+        "R119_CZ_Y289_OH_A": 10.38048915032429,
+        "Y289_chi1_deg": -41.681404026570334,
+        "Y289_chi2_CD1_deg": -30.067257789432023,
+        "Y289_chi2_CD2_deg": 149.8339772844377,
+        "Y288_OH_Y289_OH_A": 8.590994063552836
+      }
+    },
+    {
+      "pdb": "9GE3",
+      "chain": "R",
+      "coordinate_sha256": "2c75858de3ff13758021ec12b1dd69b0d466208bbd946d6f092695d0f6cf03b7",
+      "validation_gzip_sha256": "4f12b79e37e5a7b9e8e8f667da3c1432d1dac13a6642d4bf81b3410024f215ab",
+      "residues": [
+        {
+          "position": 119,
+          "author_residue": "119",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.621",
+              "num-H-reduce": "13",
+              "phi": "-62.8",
+              "psi": "-45.0",
+              "rama": "Favored",
+              "rota": "mtt180",
+              "model": "1",
+              "chain": "R",
+              "resnum": "119",
+              "said": "E",
+              "ent": "5",
+              "seq": "400",
+              "icode": " ",
+              "resname": "ARG",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 288,
+          "author_residue": "288",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.9167",
+              "Q_score": "0.547",
+              "num-H-reduce": "9",
+              "phi": "-102.7",
+              "psi": "-51.6",
+              "rama": "Favored",
+              "rota": "m-80",
+              "model": "1",
+              "chain": "R",
+              "resnum": "288",
+              "said": "E",
+              "ent": "5",
+              "seq": "569",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 289,
+          "author_residue": "289",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.6667",
+              "Q_score": "0.454",
+              "num-H-reduce": "9",
+              "phi": "-77.2",
+              "psi": "-30.8",
+              "rama": "Favored",
+              "rota": "m-80",
+              "model": "1",
+              "chain": "R",
+              "resnum": "289",
+              "said": "E",
+              "ent": "5",
+              "seq": "570",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "R119_CA_Y288_CA_A": 12.45947326334463,
+        "R119_CZ_Y288_OH_A": 5.844572353902373,
+        "Y288_chi1_deg": -64.67791371642515,
+        "Y288_chi2_CD1_deg": -65.90917744389965,
+        "Y288_chi2_CD2_deg": 114.1371299000915,
+        "R119_CA_Y289_CA_A": 15.09064826308,
+        "R119_CZ_Y289_OH_A": 10.66939257877411,
+        "Y289_chi1_deg": -49.734737932595245,
+        "Y289_chi2_CD1_deg": -40.734294179430144,
+        "Y289_chi2_CD2_deg": 140.02874192287163,
+        "Y288_OH_Y289_OH_A": 9.118032134183359
+      }
+    },
+    {
+      "pdb": "8ZX4",
+      "chain": "R",
+      "coordinate_sha256": "2d75c071336009e5edca1b78dbe077cce29e3a4e028368a45dfd918bf138ff6c",
+      "validation_gzip_sha256": "56c7ea5c7facbaa56982adb6f88bf642d99cef4dbcee70d874e6e0702e93487a",
+      "residues": [
+        {
+          "position": 119,
+          "author_residue": "119",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.655",
+              "phi": "-62.8",
+              "psi": "-45.1",
+              "rama": "Favored",
+              "num-H-reduce": "13",
+              "rota": "mtt180",
+              "model": "1",
+              "chain": "R",
+              "resnum": "119",
+              "said": "D",
+              "ent": "4",
+              "seq": "119",
+              "icode": " ",
+              "resname": "ARG",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 288,
+          "author_residue": "288",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.9167",
+              "Q_score": "0.547",
+              "phi": "-100.8",
+              "psi": "177.8",
+              "rama": "Favored",
+              "num-H-reduce": "9",
+              "rota": "m-80",
+              "model": "1",
+              "chain": "R",
+              "resnum": "288",
+              "said": "D",
+              "ent": "4",
+              "seq": "288",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 289,
+          "author_residue": "289",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.7500",
+              "Q_score": "0.404",
+              "rota": "m-80",
+              "phi": "71.0",
+              "psi": "-14.9",
+              "rama": "Allowed",
+              "num-H-reduce": "9",
+              "model": "1",
+              "chain": "R",
+              "resnum": "289",
+              "said": "D",
+              "ent": "4",
+              "seq": "289",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "R119_CA_Y288_CA_A": 12.355785770237357,
+        "R119_CZ_Y288_OH_A": 5.3284268785449305,
+        "Y288_chi1_deg": -39.97788228449677,
+        "Y288_chi2_CD1_deg": 88.79590914380418,
+        "Y288_chi2_CD2_deg": -91.26062592681309,
+        "R119_CA_Y289_CA_A": 14.742057590445098,
+        "R119_CZ_Y289_OH_A": 10.511679456680557,
+        "Y289_chi1_deg": -63.91867705308233,
+        "Y289_chi2_CD1_deg": -81.48617340105243,
+        "Y289_chi2_CD2_deg": 99.457322687235,
+        "Y288_OH_Y289_OH_A": 8.949704240923275
+      }
+    },
+    {
+      "pdb": "8ZX5",
+      "chain": "R",
+      "coordinate_sha256": "7ae85993d3b5edba5e2fd2a00497ed9ca43e71c3bf0ba15c3523608427f8960d",
+      "validation_gzip_sha256": "b4578ea949667dc24848dece18a20eb175d3d889ae0fb7d46e46c6964454413d",
+      "residues": [
+        {
+          "position": 119,
+          "author_residue": "119",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.8182",
+              "Q_score": "0.554",
+              "phi": "-66.6",
+              "psi": "-43.8",
+              "rama": "Favored",
+              "rota": "mtt180",
+              "num-H-reduce": "13",
+              "model": "1",
+              "chain": "R",
+              "resnum": "119",
+              "said": "D",
+              "ent": "4",
+              "seq": "119",
+              "icode": " ",
+              "resname": "ARG",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 288,
+          "author_residue": "288",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.542",
+              "phi": "-110.1",
+              "psi": "162.3",
+              "rama": "Favored",
+              "rota": "m-80",
+              "num-H-reduce": "9",
+              "model": "1",
+              "chain": "R",
+              "resnum": "288",
+              "said": "D",
+              "ent": "4",
+              "seq": "288",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 289,
+          "author_residue": "289",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.5000",
+              "Q_score": "0.401",
+              "phi": "72.5",
+              "psi": "3.9",
+              "rama": "Favored",
+              "rota": "m-10",
+              "num-H-reduce": "9",
+              "model": "1",
+              "chain": "R",
+              "resnum": "289",
+              "said": "D",
+              "ent": "4",
+              "seq": "289",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "R119_CA_Y288_CA_A": 13.381363570279373,
+        "R119_CZ_Y288_OH_A": 5.268498457815098,
+        "Y288_chi1_deg": -51.45643117832712,
+        "Y288_chi2_CD1_deg": 83.2063639142994,
+        "Y288_chi2_CD2_deg": -97.18845296849224,
+        "R119_CA_Y289_CA_A": 15.655433976737912,
+        "R119_CZ_Y289_OH_A": 10.310678590665123,
+        "Y289_chi1_deg": -51.016127384451906,
+        "Y289_chi2_CD1_deg": -20.669671449681484,
+        "Y289_chi2_CD2_deg": 157.23374821769275,
+        "Y288_OH_Y289_OH_A": 8.238727146835252
+      }
+    },
+    {
+      "pdb": "9IY8",
+      "chain": "R",
+      "coordinate_sha256": "8f1da217d5104f771626d410d97146622d5e9da86db319e33b3bc50e5917c214",
+      "validation_gzip_sha256": "be7bacffe7748bc5724059ded731c11a1f9b821ce7e0da78b5c179b4825f67e1",
+      "residues": [
+        {
+          "position": 119,
+          "author_residue": "119",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.625",
+              "phi": "-64.8",
+              "psi": "-44.2",
+              "rama": "Favored",
+              "num-H-reduce": "13",
+              "rota": "mtt180",
+              "model": "1",
+              "chain": "R",
+              "resnum": "119",
+              "said": "C",
+              "ent": "3",
+              "seq": "118",
+              "icode": " ",
+              "resname": "ARG",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 288,
+          "author_residue": "288",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "1.0000",
+              "Q_score": "0.577",
+              "phi": "-73.9",
+              "psi": "-36.6",
+              "rama": "Favored",
+              "num-H-reduce": "9",
+              "rota": "m-80",
+              "model": "1",
+              "chain": "R",
+              "resnum": "288",
+              "said": "C",
+              "ent": "3",
+              "seq": "287",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        },
+        {
+          "position": 289,
+          "author_residue": "289",
+          "insertion": "",
+          "status": "matched",
+          "validation_attributes": [
+            {
+              "residue_inclusion": "0.9167",
+              "Q_score": "0.54",
+              "phi": "-100.7",
+              "psi": "-38.8",
+              "rama": "Favored",
+              "num-H-reduce": "9",
+              "rota": "m-80",
+              "model": "1",
+              "chain": "R",
+              "resnum": "289",
+              "said": "C",
+              "ent": "3",
+              "seq": "288",
+              "icode": " ",
+              "resname": "TYR",
+              "altcode": " "
+            }
+          ]
+        }
+      ],
+      "polar_geometry": {
+        "R119_CA_Y288_CA_A": 12.258611911631757,
+        "R119_CZ_Y288_OH_A": 5.578975533196038,
+        "Y288_chi1_deg": -73.73913840487005,
+        "Y288_chi2_CD1_deg": -86.26570510388244,
+        "Y288_chi2_CD2_deg": 93.5174109806936,
+        "R119_CA_Y289_CA_A": 14.768325091221417,
+        "R119_CZ_Y289_OH_A": 10.670649699057671,
+        "Y289_chi1_deg": -26.42322642364911,
+        "Y289_chi2_CD1_deg": -70.19853314160001,
+        "Y289_chi2_CD2_deg": 113.00075788111478,
+        "Y288_OH_Y289_OH_A": 9.072827839213083
+      }
+    }
+  ]
+}
