@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSE173337 contrast identifiability gate for lysosomal gene analysis | MOLITOR Research</title>
+<meta name="description" content="Decision rules for testing genotype-by-TLR effects on lysosomal genes in GSE173337 without assuming platform confounding or balance.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-contrast-identifiability.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · INFERENCE QUALITY CONTROL · 5 DECEMBER 2026</p>
+<h1>GSE173337: contrast identifiability gate for lysosomal gene analysis</h1>
+<p>MOL-ECS-036 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Pre-analysis decision framework. This report does not contain newly calculated gene-expression statistics.</p></header>
+<section><h2>1. What is known and what is not</h2>
+<p>GSE173337 contains 27 bulk RNA-seq samples from primary neonatal mouse microglia, across WT and Cnr2-knockout genotypes and four conditions (unstimulated, LPS/IFN-γ, CpG and Poly(I:C)). GEO lists two sequencing platforms: HiSeq 1500 (GPL18480) and NextSeq 500 (GPL19057). The series record also lists a DESeq2-normalized count matrix and a separate log-transformed matrix corrected for experimental day.</p>
+<p>Two inspected sample records confirm NextSeq 500 / GPL19057 in both a WT baseline sample (GSM5266059) and a Cnr2-KO baseline sample (GSM5266049). This establishes platform presence in both genotypes at baseline, but does not establish balanced platform representation across all stimulus groups.</p>
+<p class="notice"><strong>Current evidence boundary:</strong> We cannot yet claim that platform is fully confounded with genotype or stimulus, and we cannot claim it is balanced. The complete sample-level metadata matrix is required to decide.</p></section>
+<section><h2>2. Decision gate before any inferential model</h2>
+<table><thead><tr><th>Metadata pattern after full audit</th><th>Permitted action</th><th>Not permitted</th></tr></thead><tbody>
+<tr><td>Platform and library protocol represented across all relevant genotype × stimulus groups</td><td>Fit a model including technical covariates if estimable; inspect collinearity and residual degrees of freedom</td><td>Assume adjustment automatically removes all technical effects</td></tr>
+<tr><td>Platform appears in WT and KO but only in baseline, not stimulated groups</td><td>Restrict primary genotype-by-stimulus inference to a technically comparable subset or mark the interaction non-identifiable</td><td>Infer interaction from a platform-imbalanced baseline</td></tr>
+<tr><td>Platform perfectly aliased with a genotype or stimulus contrast</td><td>Declare that contrast non-identifiable in this dataset; seek independent data</td><td>Fit a model with aliased terms and interpret unstable coefficients</td></tr>
+<tr><td>Library protocol differs within the same platform</td><td>Record protocol separately and assess its overlap with biological groups</td><td>Use instrument name alone as the complete batch variable</td></tr>
+<tr><td>Only normalized or day-corrected processed matrices are available</td><td>Use for descriptive plots with explicit provenance; seek raw counts/FASTQ for new inferential model</td><td>Feed normalized or log-corrected values to DESeq2 as if raw integer counts</td></tr>
+</tbody></table></section>
+<section><h2>3. Primary biological estimand</h2>
+<p>For each stimulus separately, the target is the genotype-by-stimulus interaction for a lysosomal gene:</p>
+<p><strong>(KO stimulated − KO unstimulated) − (WT stimulated − WT unstimulated).</strong></p>
+<p>This is not equivalent to comparing KO-stimulated with WT-stimulated alone, nor to comparing the number of significant genes in two separate within-genotype analyses. The contrast is only interpretable if the technical design supports all four component groups.</p></section>
+<section><h2>4. Pre-specified lysosome panel</h2>
+<table><thead><tr><th>Subprocess</th><th>Mouse gene symbols</th><th>Readout limitation</th></tr></thead><tbody>
+<tr><td>Lysosome membrane</td><td> Lamp1, Lamp2</td><td>Transcript abundance does not measure membrane integrity or lysosomal mass</td></tr>
+<tr><td>Proteolysis</td><td>Ctsb, Ctsd, Ctsl, Hexb</td><td>mRNA does not measure enzyme maturation or activity</td></tr>
+<tr><td>Acidification</td><td>Atp6v1a, Atp6v1b2, Atp6v0d1</td><td>Expression does not establish lysosomal pH</td></tr>
+<tr><td>Biogenesis / regulation</td><td>Tfeb, Tfe3, Mcoln1</td><td>Transcript level does not establish TFEB nuclear localization</td></tr>
+<tr><td>Autophagy interface</td><td>Sqstm1, Map1lc3b, Atg5, Atg7, Rab7a</td><td>Static RNA cannot measure autophagic flux</td></tr>
+</tbody></table>
+<p>Symbols must be checked against the exact mm38/RefSeq annotation used by the GEO processing pipeline before any extraction. The panel is pre-specified, not a list of observed hits.</p></section>
+<section><h2>5. Required sample sheet fields</h2>
+<p>One row per GSM is required: GSM accession; sample title; genotype; stimulus; time after stimulation; platform accession; instrument; RNA input; library preparation; sequencing run; experiment day; biological replicate identity; raw-file/SRA run accession; processing batch. Missing metadata must remain explicitly missing, not inferred from sample order.</p></section>
+<section><h2>6. Reproducible workflow</h2><ol>
+<li>Obtain the complete GEO SOFT/MINiML family record and extract all 27 GSM records.</li>
+<li>Cross-check platform and library protocol against SRA run metadata and the publication supplement.</li>
+<li>Build platform × genotype × stimulus contingency tables and inspect design-matrix rank/aliasing.</li>
+<li>Identify the largest technically comparable subset that preserves the required four groups for each interaction contrast.</li>
+<li>Retrieve raw integer counts or quantify raw FASTQ consistently; preserve a sample sheet and software versions.</li>
+<li>Fit a count model with only estimable covariates, and report effect sizes, standard errors, adjusted p-values and uncertainty.</li>
+<li>Run sensitivity analyses on alternative defensible subsets; do not treat batch-corrected values as raw counts.</li>
+<li>Validate any lysosomal expression signature in an independent dataset or functional assay.</li>
+</ol></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — 27 samples, two platforms and processed matrix descriptions.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266049">GSM5266049</a> — Cnr2-KO unstimulated sample assigned to NextSeq 500.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266059">GSM5266059</a> — WT unstimulated sample assigned to NextSeq 500.</li>
+<li><a href="/research-notes/gse173337-sample-workflow-clarification.html">MOL-ECS-035 sample workflow clarification</a>.</li>
+<li><a href="/research-notes/gse173337-platform-audit.html">MOL-ECS-034 platform audit</a>.</li>
+</ul><p><strong>Status:</strong> Inference gate and target estimand specified. Full 27-sample metadata extraction, raw-count acquisition and statistical modeling remain pending. No new biological result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
