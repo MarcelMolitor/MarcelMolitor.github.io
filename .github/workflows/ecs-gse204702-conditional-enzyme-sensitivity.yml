@@ -1,0 +1,207 @@
+name: ECS GSE204702 conditional enzyme sensitivity
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse204702-conditional-enzyme-sensitivity.yml'
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install h5py==3.13.0 numpy==2.2.6 scipy==1.15.3
+      - run: python -m unittest -v test_gse204702_prospective_endpoints
+        working-directory: ecs-hypothesen
+      - name: Fetch pinned annotations
+        run: |
+          git init upstream
+          git -C upstream remote add origin https://github.com/jtuddenham/single-cell-microglia-v2.git
+          git -C upstream fetch --depth 1 origin d54e6fc33141b57896f000b7f7202cf540753f63
+          git -C upstream checkout --detach FETCH_HEAD
+      - name: Apply frozen donor gates and endpoints
+        run: |
+          PYTHONPATH=ecs-hypothesen python - <<'PY'
+          import csv,json,hashlib,re,subprocess
+          from pathlib import Path
+          import h5py,numpy as np
+          from scipy.sparse import csc_matrix
+          from gse204702_prospective_endpoints import endpoints
+          root=Path("ecs-hypothesen")
+          manifest=json.loads((root/"gse204702-prospective-selection.json").read_text())
+          verification=json.loads((root/"gse204702-reader-verification.json").read_text())
+          assert manifest["run_id"]==47442801948 and verification["run_id"]==47443096392
+          extension=json.loads((root/"gse204702-chemistry-followup-selection.json").read_text())
+          ext_ver=json.loads((root/"gse204702-chemistry-reader-results.json").read_text())
+          assert extension["inventory_run_id"]==47444854068 and ext_ver["run_id"]==47445055200
+          tech=json.loads((root/"gse204702-technical-metadata-results.json").read_text())
+          chemistry={r["library"]:r["chemistry"] for r in tech["rows"]}
+          selected=[{**r,"chemistry":chemistry[r["library"]],"stage":"prospective"} for r in manifest["selection"]]+[{**r,"stage":"followup"} for r in extension["selection"]]+[{"library":r["library"],"accession":r["accession"],"filename":r["filename"],"chemistry":"v3","stage":"pilot"} for r in verification["reader_verification"] if r["library"] in ("PM051","PM057")]
+          assert len(selected)==18 and len({r["library"] for r in selected})==18
+          verified={r["accession"]:r for r in verification["reader_verification"]+ext_ver["reader_verification"]}
+          from scipy.stats import hypergeom
+          assert np.isclose(hypergeom.sf(0,2000,1,1000),.5)
+          assert hypergeom.sf(0,2000,0,1000)==0
+          assert hypergeom.sf(0,1000,1,1000)==1
+          panel=["NAPEPLD","FAAH","DAGLB","MGLL"]
+          tables={}
+          for name,digest in (("microglia_IDs.csv","1d52ba7ec158c6e5d03d61161f0c90c63233b5512b7faa93733e2683ad25df21"),("top_level_IDs.csv","572ed2e62887e64a482020368adc1806b21eae5b0253e9e2b8c5e0cb8bcd2d3d")):
+              p=Path("upstream/intermediate_data")/name
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==digest
+              with p.open(newline="",encoding="utf-8-sig") as f:
+                  reader=csv.reader(f)
+                  next(reader)
+                  rows=list(reader)
+              tables[name]=dict(rows)
+              assert len(tables[name])==len(rows)
+          vocabulary=sorted(set(tables['microglia_IDs.csv'].values()),key=int)
+          assert all(str(int(v))==v and int(v)>=0 for v in vocabulary), 'invalid cluster IDs'
+          clusters=[int(v) for v in vocabulary]
+          print(json.dumps({'cluster_vocabulary':clusters}),flush=True)
+          results=[]
+          for r in selected:
+              out={**r}
+              p=Path(r["filename"])
+              try:
+                  a=r["accession"]
+                  v=verified[a]
+                  assert v["reader_gate"]=="pass" and v["library"]==r["library"] and v["filename"]==p.name
+                  subprocess.run(["curl","--fail","--location","--retry","2","--max-time","180","--max-filesize","250000000",f"https://ftp.ncbi.nlm.nih.gov/geo/samples/{a[:-3]}nnn/{a}/suppl/{p.name}","-o",str(p)],check=True)
+                  digest=hashlib.sha256(p.read_bytes()).hexdigest()
+                  assert digest==v["sha256"]
+                  with h5py.File(p) as f:
+                      m=f["matrix"]
+                      names=m["features/name"].asstr()[:]
+                      assert set(m["features/feature_type"].asstr()[:])=={"Gene Expression"}
+                      raw=m["barcodes"].asstr()[:].tolist()
+                      x=csc_matrix((m["data"][:].astype("int64"),m["indices"][:],m["indptr"][:]),shape=tuple(m["shape"][:]))
+                  n=len(raw)
+                  assert n==v["raw_columns"]==x.shape[1] and len(set(raw))==n
+                  assert hashlib.sha256(("\n".join(raw)+"\n").encode()).hexdigest()==v["barcode_order_sha256"]
+                  totals=np.asarray(x.sum(axis=0)).ravel()
+                  mt=np.array([s.startswith("MT-") for s in names])
+                  pct=np.divide(np.asarray(x[mt].sum(axis=0)).ravel()*100,totals,out=np.full(n,np.nan),where=totals>0)
+                  assert np.all(np.isfinite(pct))
+                  med=np.median(pct)
+                  mad=1.4826*np.median(np.abs(pct-med))
+                  q1,q3=np.quantile(pct,[.25,.75])
+                  cutoff=max(10,min(med+2*mad,q3+1.5*(q3-q1)))
+                  keep=np.array([not bool(re.search(r"^MT-|^RP[0-9]|^BC[0-9]|^RPL|^RPS|^MTRNR|-PS",s)) for s in names])
+                  filtered=np.asarray(x[keep].sum(axis=0)).ravel()
+                  qc=(pct<cutoff)&(filtered>500)&(filtered<10000)
+                  lib=r["library"]
+                  keys=[f"{lib}-{i+1}" for i in range(n)]
+                  micro=np.array([k in tables["microglia_IDs.csv"] for k in keys])
+                  top=np.array([k in tables["top_level_IDs.csv"] for k in keys])
+                  for table,mask in ((tables["microglia_IDs.csv"],micro),(tables["top_level_IDs.csv"],top)):
+                      assert sum(k.startswith(lib+"-") for k in table)==int(mask.sum()),"annotation outside matrix"
+                  out.update({"raw_columns":n,"author_qc_pass":int(qc.sum()),"top_level":int(top.sum()),"microglia":int(micro.sum()),"qc_only":int((qc&~top).sum()),"annotation_only":int((top&~qc).sum()),"mitochondrial_cutoff":float(cutoff)})
+                  assert np.array_equal(qc,top) and not np.any(micro&~top),"author QC mapping gate failed"
+                  vectors={}
+                  for target in panel:
+                      idx=np.flatnonzero(names==target)
+                      if len(idx)!=1: continue
+                      vectors[target]=np.asarray(x[idx].sum(axis=0)).ravel()
+                  out["missing_or_ambiguous_genes"]=sorted(set(panel)-set(vectors))
+                  assert not out["missing_or_ambiguous_genes"]
+                  out["codetection"]=[]
+                  grids={"coarse":[0,1000,2000,4000,8000,16000],"fine":[0,1000,1500,2000,3000,4000,6000,8000,12000,16000]}
+                  for depth in (1000,2000):
+                      eligible=micro&(totals>=depth)
+                      for a,b in (("NAPEPLD","FAAH"),("DAGLB","MGLL")):
+                          av,bv=vectors[a],vectors[b]
+                          adjusted=totals-av-bv
+                          assert np.all(adjusted>=0)
+                          for grid,edges in grids.items():
+                              bins=np.searchsorted(edges,adjusted,side="right")-1
+                              strata=[]
+                              for k in range(len(edges)):
+                                  mask=eligible&(bins==k)
+                                  ns=int(mask.sum())
+                                  if not ns: continue
+                                  ap=int((mask&(av>0)).sum())
+                                  bp=int((mask&(bv>0)).sum())
+                                  both=int((mask&(av>0)&(bv>0)).sum())
+                                  assert max(0,ap+bp-ns)<=both<=min(ap,bp)
+                                  strata.append({"n":ns,"a":ap,"b":bp,"both":both})
+                              assert sum(s["n"] for s in strata)==int(eligible.sum())
+                              assert sum(s["both"] for s in strata)==int((eligible&(av>0)&(bv>0)).sum())
+                              out["codetection"].append({"depth":depth,"pair":a+":"+b,"grid":grid,"strata":strata})
+                  out["status"]="pass"
+              except Exception as e:
+                  out.update({"status":"failed","error":str(e) or type(e).__name__})
+              finally:
+                  p.unlink(missing_ok=True)
+              results.append(out)
+              print(json.dumps({"donor_status":out["status"],"library":out["library"],"error":out.get("error")}),flush=True)
+          assert all(r["status"]=="pass" and not r["missing_or_ambiguous_genes"] for r in results)
+          def summarize(ss):
+              n=sum(s["n"] for s in ss)
+              obs=sum(s["both"] for s in ss)
+              exp=sum(s["a"]*s["b"]/s["n"] for s in ss)
+              return {"n":n,"observed":obs,"expected":exp,"excess":obs-exp,"ratio":obs/exp if exp>0 else None,"strata":len(ss),"informative_strata":sum(0<s["a"]<s["n"] and 0<s["b"]<s["n"] for s in ss)}
+          summary=[]
+          for depth in (1000,2000):
+              for pair in ("NAPEPLD:FAAH","DAGLB:MGLL"):
+                  for grid in ("coarse","fine"):
+                      rows=[(r["chemistry"],next(x["strata"] for x in r["codetection"] if x["depth"]==depth and x["pair"]==pair and x["grid"]==grid)) for r in results]
+                      assert len(rows)==18
+                      all_strata=[s for _,ss in rows for s in ss]
+                      full=summarize(all_strata)
+                      assert full["n"]=={1000:24673,2000:16308}[depth]
+                      libs=[summarize(ss) for _,ss in rows]
+                      loo=[summarize([s for j,(_,ss) in enumerate(rows) if j!=i for s in ss]) for i in range(len(rows))]
+                      def directions(v):
+                          return {"positive":sum(x["excess"]>1e-10 for x in v),"negative":sum(x["excess"]< -1e-10 for x in v),"zero":sum(abs(x["excess"])<=1e-10 for x in v)}
+                      summary.append({"depth":depth,"pair":pair,"grid":grid,"full":full,"min20":summarize([s for s in all_strata if s["n"]>=20]),"chemistry":{c:summarize([s for cc,ss in rows if cc==c for s in ss]) for c in ("v2","v3")},"library_directions":directions(libs),"loo_directions":directions(loo),"loo_min_excess":min(x["excess"] for x in loo),"loo_max_excess":max(x["excess"] for x in loo)})
+          assert len(summary)==8
+          # Exact conditional null for fixed margins, independent within-stratum random assignments.
+          # Fisher noncentral hypergeometric alternative uses a common odds ratio, not a count multiplier.
+          from scipy.stats import hypergeom, nchypergeom_fisher
+          def distribution(strata, odds=1.0):
+              pmf=np.array([1.0])
+              offset=0
+              for s in strata:
+                  n,a,b=s["n"],s["a"],s["b"]
+                  lower=max(0,a+b-n); upper=min(a,b)
+                  offset+=lower
+                  if upper==lower: continue
+                  k=np.arange(lower,upper+1)
+                  p=hypergeom.pmf(k,n,a,b) if odds==1 else nchypergeom_fisher.pmf(k,n,a,b,odds)
+                  assert np.all(np.isfinite(p)) and abs(p.sum()-1)<1e-8
+                  pmf=np.convolve(pmf,p/p.sum())
+              assert abs(pmf.sum()-1)<1e-8
+              return np.arange(offset,offset+len(pmf)),pmf/pmf.sum()
+          k,p=distribution([{"n":4,"a":2,"b":2}])
+          assert np.allclose(p,[1/6,4/6,1/6])
+          sensitivity=[]
+          for depth in (1000,2000):
+              for grid in ("coarse","fine"):
+                  rr=[next(x["strata"] for x in r["codetection"] if x["depth"]==depth and x["pair"]=="NAPEPLD:FAAH" and x["grid"]==grid) for r in results]
+                  ss=[s for strata in rr for s in strata]
+                  k,p=distribution(ss)
+                  expected=sum(s["a"]*s["b"]/s["n"] for s in ss)
+                  assert abs(float(k@p)-expected)<1e-7
+                  obs=sum(s["both"] for s in ss)
+                  tails=np.cumsum(p[::-1])[::-1]
+                  valid=np.flatnonzero(tails<=0.05)
+                  critical=int(k[valid[0]]) if len(valid) else int(k[-1])+1
+                  def power(odds):
+                      v,q=distribution(ss,odds)
+                      return float(q[v>=critical].sum())
+                  sensitivity.append({"depth":depth,"grid":grid,"observed":obs,"expected":expected,"conditional_null_variance":float(((k-expected)**2)@p),"critical_count":critical,"model_alpha":float(p[k>=critical].sum()),"model_power_by_common_odds_ratio":[{"odds_ratio":o,"power":power(o)} for o in (1.25,1.5,2.0,2.5,3.0)],"library_count":len(rr)})
+          out={"scope":"Illustrative fixed-margin conditional randomization model with independent strata and common Fisher noncentral hypergeometric odds ratio alternatives. No donor-level population inference: within-donor dependence, heterogeneity, selection and uncertain biological effect remain unresolved. Odds ratios are not observed/expected count ratios. No confirmatory significance claim.","results":sensitivity}
+          print(json.dumps({"conditional_sensitivity":out}))
+          Path("enzyme-conditional-sensitivity.json").write_text(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: enzyme-conditional-sensitivity
+          path: enzyme-conditional-sensitivity.json
+          if-no-files-found: warn
