@@ -11,7 +11,7 @@
 <p>MOL-ECS-033 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
 <p>Pre-specified analysis plan based on GEO sample metadata and the published study. No reprocessed expression results are reported.</p></header>
 <section><h2>1. Verified experimental structure</h2>
-<p>GSE173337 is bulk RNA-seq from primary neonatal mouse microglia. GEO lists 27 libraries: WT and Cnr2-knockout cells, unstimulated or stimulated for 16 hours with LPS/IFN-γ, Poly(I:C) or CpG. Six WT unstimulated libraries are present; the other genotype/condition groups have three libraries each.</p>
+<p>GSE173337 is bulk RNA-seq from primary neonatal mouse microglia. GEO lists 27 libraries: WT and Cnr2-knockout cells, unstimulated or stimulated for 16 hours with LPS/IFN-γ, Poly(I:C) or CpG. Six WT unstimulated libraries are present; the other genotype/condition groups have three libraries each. However, the three additional WT controls GSM5266059–GSM5266061 were sequenced on Illumina NextSeq 500 and their sample record documents a SMART-Seq2 low-input workflow, whereas the series contains a second platform (HiSeq 1500). This technical difference must be treated as a potential confound, not merely an unequal group size.</p>
 <p class="notice"><strong>Important design feature:</strong> The WT unstimulated group has six samples, not three. The GEO sample list includes an additional WT unstimulated set (GSM5266059–GSM5266061). These samples must be retained and their experiment-day/batch labels checked before fitting models. Do not silently downsample to balance group sizes.</p></section>
 <section><h2>2. Sample groups</h2>
 <table><thead><tr><th>Genotype</th><th>Condition</th><th>GEO samples</th><th>n</th></tr></thead><tbody>
@@ -24,7 +24,7 @@
 <tr><td>Cnr2-KO</td><td>CpG</td><td>GSM5266053–6055</td><td>3</td></tr>
 <tr><td>Cnr2-KO</td><td>Poly(I:C)</td><td>GSM5266056–6058</td><td>3</td></tr>
 </tbody></table>
-<p>Sample numbering is taken from the GEO record. Exact experimental-day mapping and whether the extra WT baseline samples are directly comparable must be confirmed from the full metadata before final model specification.</p></section>
+<p>Sample numbering is taken from the GEO record. The three extra WT controls (GSM5266059–GSM5266061) have a documented NextSeq 500 / SMART-Seq2 workflow (GSM5266059 record). Their platform/library-preparation difference means they must not be pooled with the original WT controls without a defensible harmonization strategy. Check platform, protocol and experiment day for every sample before modeling; if genotype/stimulus contrasts are confounded with platform, the affected contrast is not identifiable from this dataset alone.</p></section>
 <section><h2>3. Primary contrasts</h2>
 <ol>
 <li>Within WT: each stimulus versus WT unstimulated baseline.</li>
