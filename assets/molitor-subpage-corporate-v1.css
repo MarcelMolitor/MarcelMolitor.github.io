@@ -1,0 +1,12 @@
+/* Homepage-aligned corporate layer, opt-in for selected subpages. */
+:root{--molitor-navy:#142c46;--molitor-blue:#1767bd;--molitor-paper:#f5f8fc;--molitor-font:system-ui,-apple-system,"Segoe UI",sans-serif;--orbit-space:#142c46;--orbit-blue:#1767bd;--orbit-cloud:#f5f8fc;--orbit-line:#d5e0ed;--orbit-gradient:linear-gradient(90deg,#1767bd,#31827e)}
+.molitor-identity{background:linear-gradient(115deg,#142c46,#24558a);border-color:#315c85;border-radius:14px;font-family:var(--molitor-font)}
+.molitor-identity:after{background:linear-gradient(90deg,#1767bd,#31827e)}
+.molitor-identity .mi-download{background:#1767bd}
+.molitor-identity a{min-height:44px}
+body{font-family:var(--molitor-font)}
+h1,h2{letter-spacing:-.025em;overflow-wrap:anywhere}
+:where(main,header,nav) :is(a,button,input,select,summary):focus-visible{outline:3px solid #347ff5;outline-offset:3px}
+@media(prefers-color-scheme:light){body:not(.molitor-research-brand){background-color:#f5f8fc}body.orbit-product main>header,body.orbit-downloads .hero{background:linear-gradient(125deg,#142c46,#24558a);border-color:#315c85}}
+@media(max-width:600px){.molitor-identity .mi-links{gap:4px 12px}.molitor-identity .mi-links a{min-height:44px}h1{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
