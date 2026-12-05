@@ -69,3 +69,28 @@ main.wrap :is(.portal-grid,.editorial-grid,.quick-access-grid,.projects)>*{min-w
 main.wrap :is(.section-top,.editorial-top) h2{line-height:1.16;letter-spacing:-.035em}
 @media(max-width:760px){main.wrap>.home-intro{padding:22px 18px;margin-block:12px 20px}.home-intro h1{font-size:clamp(29px,7vw,43px);max-width:100%}.molitor-intro-paths{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.molitor-intro-paths>a{padding:12px 25px 12px 12px;min-height:86px}.molitor-intro-paths>a strong{font-size:14px}.nav .navlinks a{font-size:14px;min-height:44px}}
 @media(max-width:380px){.molitor-intro-paths{grid-template-columns:1fr}.molitor-intro-paths>a{min-height:64px}.nav .molitor-brand-lockup strong{font-size:18px}}
+
+
+/* Accessible bilingual header: visible language switch and predictable menu layout. */
+body>header .nav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px 16px}
+body>header .nav>.logo{grid-column:1;grid-row:1;justify-self:start;min-width:0}
+body>header .nav>.molitor-lang{grid-column:2;grid-row:1;justify-self:end}
+body>header .nav>.support-link{grid-column:3;grid-row:1;justify-self:end}
+body>header .nav>.navlinks{grid-column:1/-1;grid-row:2;display:flex;justify-content:flex-start;align-items:center;gap:4px 12px;width:100%;margin:0;padding:4px 0 0;border-top:1px solid var(--line)}
+body>header .nav:has(>.molitor-lang) a[data-language-fallback]{display:none}
+body>header .nav>.molitor-lang a[aria-current="page"]{color:#124e92!important}
+body>header #molitor-mobile-menu{min-height:44px;padding:8px 12px;border:1px solid #c4d7ed;border-radius:10px;background:#fff;color:#142c46;font:650 14px system-ui;cursor:pointer}
+body>header #molitor-mobile-menu[hidden]{display:none!important}
+@media(min-width:701px){body>header .nav>.navlinks[data-collapsed]{display:flex!important}}
+@media(max-width:700px){
+ body>header .nav{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}
+ body>header .nav>.logo{grid-column:1;grid-row:1}
+ body>header .nav>.molitor-lang{grid-column:2;grid-row:1}
+ body>header #molitor-mobile-menu{grid-column:1;grid-row:2;justify-self:start}
+ body>header .nav>.support-link{grid-column:2;grid-row:2;justify-self:end;font-size:13px;padding:8px 12px!important}
+ body>header .nav>.navlinks{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;padding:10px 0 0}
+ body>header .nav>.navlinks[data-collapsed="true"]{display:none!important}
+ body>header .nav>.navlinks a{white-space:normal;overflow-wrap:anywhere;min-height:44px;padding:8px;background:#f4f8fc}
+ body>header .nav>.molitor-lang{max-width:100%}
+}
+@media(max-width:380px){body>header .nav>.logo img{width:30px;height:30px}body>header .nav .molitor-brand-lockup small{font-size:10px}body>header .molitor-lang .ml-globe{display:none}}
