@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Processed expression matrix suitability audit for GSE173337 | MOLITOR Research</title>
+<meta name="description" content="Data provenance audit distinguishing submitter-provided DESeq2-normalized counts and experiment-day-corrected log values from raw integer counts for GSE173337.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-expression-matrix-audit.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #bd7a28;padding:12px 16px;background:#fff5e8}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · EXPRESSION MATRIX PROVENANCE AUDIT · 5 DECEMBER 2026</p>
+<h1>GSE173337: suitability of processed expression matrices for lysosomal reanalysis</h1>
+<p>MOL-ECS-042 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>File-provenance and statistical-use audit based on GEO annotations. Matrix files have not yet been downloaded, parsed or reanalysed in this report.</p></header>
+<section><h2>1. What GEO actually provides</h2>
+<p>The GSE173337 series record lists two supplementary files: <strong>GSE173337_norm_count.txt.gz</strong> (approximately 4.2 MB) and <strong>GSE173337_batch_corrected.txt.gz</strong> (approximately 5.2 MB). The GEO sample annotation describes the first as DESeq2-normalized counts and the second as log-transformed counts corrected for experimental day.</p>
+<p class="notice"><strong>Critical distinction:</strong> Neither description identifies the normalized matrix as raw integer counts. The day-corrected log matrix is also not a raw count matrix. Do not feed either file into DESeq2 as if it were unnormalized integer counts.</p></section>
+<section><h2>2. Permitted and prohibited uses</h2>
+<table><thead><tr><th>File / data type</th><th>Reasonable use</th><th>Not justified without further provenance</th></tr></thead><tbody>
+<tr><td>GSE173337_norm_count.txt.gz</td><td>Descriptive plots, rank-based screening, exploratory comparisons after verifying sample columns and transformation</td><td>DESeq2 or edgeR count-likelihood model as raw counts; assuming values are integer counts</td></tr>
+<tr><td>GSE173337_batch_corrected.txt.gz</td><td>Descriptive visualization of the submitter's day-corrected log expression, with method caveats</td><td>Re-applying batch correction blindly; treating corrected log values as raw counts; claiming an independent inferential test</td></tr>
+<tr><td>SRA FASTQ</td><td>Independent, reproducible read QC and uniform quantification after run-to-sample reconciliation</td><td>Assuming a successful download or known SRR mapping before verifying the RunInfo table</td></tr>
+<tr><td>Original raw integer count matrix, if separately located</td><td>Count-based differential expression if sample identity, feature definition, library sizes and processing provenance are documented</td><td>Assuming such a matrix exists merely because a normalized file is named “norm_count”</td></tr>
+</tbody></table>
+<p>NCBI separately documents its own generated RNA-seq raw-count matrices, which are distinct from submitter-provided supplementary files. Availability must be checked on the actual series record; it must not be inferred from a general GEO capability page.</p></section>
+<section><h2>3. What we can do now without overclaiming</h2><ol>
+<li>Download both supplementary matrices and preserve the original compressed files and checksums.</li>
+<li>Inspect headers, dimensions, sample column names, missing values, numeric types, zero fractions and whether the normalized matrix contains non-integer values.</li>
+<li>Reconcile every matrix column against the 27 GSM sample records; document any absent or extra columns.</li>
+<li>Use the normalized matrix for exploratory lysosome-panel plots only after confirming transformation and sample mapping.</li>
+<li>Use the day-corrected matrix only as a separate sensitivity visualization; do not combine it with the normalized matrix as if both were on the same scale.</li>
+<li>For formal differential expression, obtain raw FASTQ and reprocess uniformly, or locate a genuinely raw integer count matrix with sufficient provenance.</li>
+</ol></section>
+<section><h2>4. Pre-specified lysosome panel</h2>
+<p>Primary genes: Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb, Atp6v1a, Atp6v1b2, Atp6v0d1, Tfeb, Tfe3 and Mcoln1. Secondary genes: Sqstm1, Map1lc3b, Atg5, Atg7, Rab7a, Nfe2l2, Hmox1 and Nqo1.</p>
+<p>Exploratory plots can show sample-level expression distributions and group patterns, but should not label a gene “differentially expressed” without a valid model, uncertainty estimates and multiple-testing correction. RNA abundance does not measure lysosomal pH, enzyme activity, autophagic flux or TFEB nuclear localization.</p></section>
+<section><h2>5. Why this matters for our central contrast</h2>
+<p>The target remains (Cnr2-KO stimulated − Cnr2-KO baseline) − (WT stimulated − WT baseline), separately for LPS/IFN-γ, Poly(I:C) and CpG. A valid estimate requires that the four component groups be represented in a technically comparable and identifiable design. The two processed matrices do not resolve the previously identified platform/library-protocol questions by themselves.</p></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — supplementary filenames, sample count and experimental design.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266049">GEO GSM5266049</a> — submitter processing notes: Kallisto, RefSeq mm38, DESeq2 normalization and day-corrected log matrix description.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/info/rnaseqcounts.html">NCBI GEO RNA-seq count data documentation</a> — distinction between raw-count and normalized matrices.</li>
+<li><a href="https://www.bioconductor.org/packages/release/bioc/vignettes/GEOquery/inst/doc/rnaseq.html">Bioconductor GEOquery RNA-seq vignette</a> — submitter-provided versus NCBI-computed count data.</li>
+<li><a href="/research-notes/gse173337-raw-read-reprocessing.html">MOL-ECS-037 raw-read reprocessing plan</a>.</li>
+<li><a href="/research-notes/gse173337-run-table-reconciliation.html">MOL-ECS-041 run-table reconciliation</a>.</li>
+</ul><p><strong>Status:</strong> GEO file descriptions and statistical-use boundaries documented. Supplementary matrices have not yet been downloaded or parsed; no gene-level expression result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
