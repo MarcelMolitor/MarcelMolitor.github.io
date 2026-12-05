@@ -1,0 +1,134 @@
+{
+  "scope": "Illustrative fixed-margin conditional randomization model with independent strata and common Fisher noncentral hypergeometric odds ratio alternatives. No donor-level population inference: within-donor dependence, heterogeneity, selection and uncertain biological effect remain unresolved. Odds ratios are not observed/expected count ratios. No confirmatory significance claim.",
+  "results": [
+    {
+      "depth": 1000,
+      "grid": "coarse",
+      "observed": 14,
+      "expected": 15.072354298045887,
+      "conditional_null_variance": 13.667869390192662,
+      "critical_count": 22,
+      "model_alpha": 0.04666000766977235,
+      "model_power_by_common_odds_ratio": [
+        {
+          "odds_ratio": 1.25,
+          "power": 0.21847656224524467
+        },
+        {
+          "odds_ratio": 1.5,
+          "power": 0.4987879275035722
+        },
+        {
+          "odds_ratio": 2,
+          "power": 0.9018109734277088
+        },
+        {
+          "odds_ratio": 2.5,
+          "power": 0.9908637974327874
+        },
+        {
+          "odds_ratio": 3,
+          "power": 0.9994711812399464
+        }
+      ],
+      "library_count": 18
+    },
+    {
+      "depth": 1000,
+      "grid": "fine",
+      "observed": 14,
+      "expected": 14.813645674144023,
+      "conditional_null_variance": 13.420705736333101,
+      "critical_count": 22,
+      "model_alpha": 0.03960822965788162,
+      "model_power_by_common_odds_ratio": [
+        {
+          "odds_ratio": 1.25,
+          "power": 0.19482120395660268
+        },
+        {
+          "odds_ratio": 1.5,
+          "power": 0.4636648530630715
+        },
+        {
+          "odds_ratio": 2,
+          "power": 0.8838500409498866
+        },
+        {
+          "odds_ratio": 2.5,
+          "power": 0.9879136045160267
+        },
+        {
+          "odds_ratio": 3,
+          "power": 0.999215644112293
+        }
+      ],
+      "library_count": 18
+    },
+    {
+      "depth": 2000,
+      "grid": "coarse",
+      "observed": 13,
+      "expected": 13.310835425919569,
+      "conditional_null_variance": 12.010927880021239,
+      "critical_count": 20,
+      "model_alpha": 0.042925961060773586,
+      "model_power_by_common_odds_ratio": [
+        {
+          "odds_ratio": 1.25,
+          "power": 0.19216297505237998
+        },
+        {
+          "odds_ratio": 1.5,
+          "power": 0.44353115192989
+        },
+        {
+          "odds_ratio": 2,
+          "power": 0.8585118813879987
+        },
+        {
+          "odds_ratio": 2.5,
+          "power": 0.9809888191470164
+        },
+        {
+          "odds_ratio": 3,
+          "power": 0.9983075617512305
+        }
+      ],
+      "library_count": 18
+    },
+    {
+      "depth": 2000,
+      "grid": "fine",
+      "observed": 13,
+      "expected": 13.057416108395186,
+      "conditional_null_variance": 11.771959682752914,
+      "critical_count": 20,
+      "model_alpha": 0.036020146680998615,
+      "model_power_by_common_odds_ratio": [
+        {
+          "odds_ratio": 1.25,
+          "power": 0.16925922184234754
+        },
+        {
+          "odds_ratio": 1.5,
+          "power": 0.4072790056730416
+        },
+        {
+          "odds_ratio": 2,
+          "power": 0.8343805075548805
+        },
+        {
+          "odds_ratio": 2.5,
+          "power": 0.9752503849990911
+        },
+        {
+          "odds_ratio": 3,
+          "power": 0.9975431659263545
+        }
+      ],
+      "library_count": 18
+    }
+  ],
+  "run_id": 47456288277
+}
