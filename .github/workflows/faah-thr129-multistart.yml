@@ -1,0 +1,31 @@
+name: FAAH Thr129 multistart relaxation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - research-notes/faah_thr129_multistart.py
+      - .github/workflows/faah-thr129-multistart.yml
+permissions:
+  contents: read
+jobs:
+  relax:
+    strategy:
+      fail-fast: false
+      matrix:
+        angle: [-180, -60, 10, 60]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openmm==8.4.0 pdbfixer==1.12 biopython==1.86 numpy==2.3.5
+      - run: python research-notes/faah_thr129_multistart.py ${{ matrix.angle }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: faah-multistart-${{ matrix.angle }}
+          path: |
+            faah-multistart-result.json
+            FAAH-*-relaxed.pdb
