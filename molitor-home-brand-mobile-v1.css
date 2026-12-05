@@ -242,3 +242,25 @@ main.wrap #ecs-news .research-mast{background:linear-gradient(125deg,#142c46,#24
  #ecs-news .research-mast{gap:8px}
  #ecs-news .research-mast svg{max-width:50px;flex-shrink:0}
 }
+
+/* Brand 12: keyboard accessibility and resilient reading layouts. */
+main.wrap :is(a,button,input,select,summary):focus-visible,
+header .nav :is(a,button):focus-visible{outline:3px solid #1767bd;outline-offset:3px}
+#research-publications .publication-entry:focus-within,
+#molitor-quick-access .quick-access-grid>a:focus-visible{border-color:#1767bd}
+#research-publications .publication-links a{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#research-projects .ecs-learning-grid>*{min-width:0}
+#ecs-news .radar-abstract{overflow-wrap:anywhere}
+@media(max-width:520px){
+ #research-projects .ecs-learning-grid a{min-height:64px}
+ #ecs-news .radar-paper-actions{gap:8px}
+ #ecs-news .radar-paper-actions button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ #ecs-news #radar-library li{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+ main.wrap :is(a,button),header .nav :is(a,button){transition:none!important}
+}
+@media(forced-colors:active){
+ main.wrap :is(a,button,input,select,summary):focus-visible,
+ header .nav :is(a,button):focus-visible{outline:3px solid Highlight}
+}
