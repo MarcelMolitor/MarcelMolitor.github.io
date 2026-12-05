@@ -1,0 +1,52 @@
+{
+  "accession": "GSE201048",
+  "soft_sha256": "7d996d35d5e93ec118f57daefb079f76d1199973b577b090e89b3b913d2d0ad5",
+  "series_fields": [
+    "!Series_title = Single cell transcriptomics of human brain epileptic lesions identifies pro-inflammatory immune mechanisms based on interlacing cellular immune networks",
+    "!Series_pubmed_id = 35739273",
+    "!Series_overall_design = Immune cells Isolated from human brain tissue from epilepsy Patients analyzed",
+    "!Series_overall_design = ----------------------------------------------------------------",
+    "!Series_overall_design = Authors state \"We are not allowed to deposit Human Patients sequence data to archives.\"",
+    "!Series_supplementary_file = ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201048/suppl/GSE201048_RAW.tar",
+    "!Series_supplementary_file = ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201048/suppl/GSE201048_brain_imm_all_cells_25_cluster.rds.gz"
+  ],
+  "supplementary_urls": [
+    "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201048/suppl/GSE201048_RAW.tar",
+    "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201048/suppl/GSE201048_brain_imm_all_cells_25_cluster.rds.gz"
+  ],
+  "directory_links": [
+    "/geo/series/GSE201nnn/GSE201048/",
+    "GSE201048_RAW.tar",
+    "GSE201048_brain_imm_all_cells_25_cluster.rds.gz",
+    "filelist.txt",
+    "https://www.hhs.gov/vulnerability-disclosure-policy/index.html"
+  ],
+  "pilot_schema": {
+    "features": {
+      "sha256": "131706dfaca4864744f4c1a85de7b36189a0f8559922fc2a3162dad774b6e37b",
+      "rows": 32756,
+      "columns": [
+        3
+      ],
+      "exact_symbol_matches": {
+        "NAPEPLD": 1,
+        "FAAH": 1,
+        "DAGLB": 1,
+        "MGLL": 1
+      },
+      "feature_types": [
+        "Antibody Capture",
+        "Gene Expression"
+      ]
+    },
+    "barcodes": {
+      "sha256": "a0a270ec32c288885739eb7298f0e290c677b49faf94c0d9e31d2d7fa299dfe2",
+      "rows": 6777,
+      "columns": [
+        1
+      ]
+    }
+  },
+  "scope": "Source inventory only. No target expression or cell identity extraction; annotation and count provenance gates remain open.",
+  "run_id": 47456662742
+}
