@@ -94,3 +94,19 @@ body>header #molitor-mobile-menu[hidden]{display:none!important}
  body>header .nav>.molitor-lang{max-width:100%}
 }
 @media(max-width:380px){body>header .nav>.logo img{width:30px;height:30px}body>header .nav .molitor-brand-lockup small{font-size:10px}body>header .molitor-lang .ml-globe{display:none}}
+
+
+/* Research update: matched bilingual editorial component */
+main.wrap>.molitor-research-update{margin:22px 0 30px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:center;background:#fff;border:1px solid #cbdced;border-radius:var(--molitor-radius);box-shadow:var(--molitor-shadow)}
+.molitor-research-update .mru-kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#176e68}
+.molitor-research-update h2{font-size:clamp(23px,3vw,32px);line-height:1.2;letter-spacing:-.03em;margin:8px 0;color:#142c46}
+.molitor-research-update p{font-size:15px;line-height:1.65;color:#52647a;margin:8px 0}
+.molitor-research-update .mru-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.molitor-research-update .mru-metrics div{background:#f1f6fc;border:1px solid #d5e0ed;padding:14px;border-radius:12px;min-width:0}
+.molitor-research-update .mru-metrics strong{display:block;color:#142c46;font-size:clamp(23px,3vw,32px);line-height:1.2;font-variant-numeric:tabular-nums}
+.molitor-research-update .mru-metrics span{display:block;font-size:12px;color:#52647a;margin-top:6px;overflow-wrap:anywhere}
+.molitor-research-update .mru-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;align-items:center}
+.molitor-research-update .mru-links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:650;color:#124e92;text-underline-offset:3px}
+.molitor-research-update .mru-links a:first-child{padding:9px 15px;border-radius:10px;background:#1767bd;color:#fff;text-decoration:none}
+.molitor-research-update .mru-note{font-size:12px}
+@media(max-width:700px){main.wrap>.molitor-research-update{grid-template-columns:1fr;gap:12px}.molitor-research-update .mru-links a{max-width:100%;overflow-wrap:anywhere}}
