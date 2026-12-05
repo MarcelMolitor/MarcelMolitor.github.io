@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CB2 perturbation triangulation in human and mouse microglia | MOLITOR Research</title>
+<meta name="description" content="Cross-dataset evidence and design audit of CB2 perturbation studies GSE250616, GSE173337 and GSE252964, with human-cell-type and species limitations.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/cb2-perturbation-triangulation.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · FUNCTIONAL EVIDENCE TRIANGULATION · 5 DECEMBER 2026</p>
+<h1>CB2 perturbation in microglia: human–mouse evidence triangulation</h1>
+<p>MOL-ECS-028 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Public-dataset design audit and analysis plan. No new count-matrix reanalysis is claimed in this report.</p></header>
+<section><h2>1. A more direct route to CB2 function</h2>
+<p>Instead of relying only on sparse CNR2 transcript detection in observational human tissue, three public GEO studies provide perturbation-oriented evidence:</p>
+<table><thead><tr><th>Dataset</th><th>Model and perturbation</th><th>What it can test</th></tr></thead><tbody>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE250616">GSE250616</a></td><td>Human iPSC-derived microglia (iMg) and primary monocyte-derived macrophages; HIV or mock; vehicle or CB2 agonist JWH-133</td><td>Cell-type-specific transcriptional response to CB2 agonism during HIV infection</td></tr>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GSE173337</a></td><td>Primary mouse microglia, WT versus Cnr2 knockout; unstimulated, LPS/IFN-γ, CpG or Poly(I:C)</td><td>Whether Cnr2 loss changes TLR-driven transcriptional responses</td></tr>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252964">GSE252964</a></td><td>Mouse GVHD model; sorted microglia from WT versus Cnr2-deficient recipients</td><td>CB2-dependent microglial transcription in immune-mediated neuroinflammation</td></tr>
+</tbody></table>
+<p class="notice"><strong>Key distinction:</strong> These datasets examine perturbation and function more directly than observational snRNA-seq. However, the human GSE250616 design has very small matched donor counts, while the two knockout studies are mouse models with different inflammatory contexts. They are complementary, not interchangeable replications.</p></section>
+<section><h2>2. GSE250616: human iPSC-microglia design audit</h2>
+<p>GEO lists 16 libraries: eight MDM and eight iMg samples. In the iMg arm, the HIV + JWH-133 condition is present for WT10 and WT14, each with a corresponding HIV + vehicle sample. WT6 contributes HIV + vehicle and mock + vehicle but no HIV + JWH-133 sample. Thus, the directly matched HIV-infected iMg agonist-versus-vehicle comparison has only two donor lines (WT10 and WT14), not three.</p>
+<p>In the MDM arm, HIV + JWH-133 and HIV + vehicle samples are available for ND410 and ND607; ND224 has HIV + vehicle and mock + vehicle but no agonist-treated sample. The matched MDM agonist-versus-vehicle comparison also has two donor lines.</p>
+<p>The GEO summary reports that JWH-133 broadly reduced cytokine release in HIV-infected MDMs, but not iMg; RNA-seq responses differed by cell type. In iMg, CB2 agonism altered homeostatic pathways including synapse maintenance and phagocytosis, and follow-up work reported reduced NLRP3 inflammasome activation but not priming. These are findings reported by the study, not results newly calculated by MOLITOR.</p></section>
+<section><h2>3. GSE173337: receptor-loss and stimulus interaction</h2>
+<p>GEO describes primary neonatal mouse microglia from WT and Cnr2-knockout animals exposed for 16 hours to LPS/IFN-γ, CpG or Poly(I:C), alongside unstimulated conditions. The study reports that Cnr2 deletion dampened transcriptional responses to prototypic TLR ligands and implicated p38 MAPK-dependent signaling.</p>
+<p>This design is useful for asking whether Cnr2 effects depend on stimulus class. It should be analyzed with a genotype-by-stimulus model and the replicate structure verified from the sample metadata. It does not establish that the same direction or magnitude occurs in adult human microglia.</p></section>
+<section><h2>4. GSE252964: immune-mediated neuroinflammation</h2>
+<p>GEO lists four libraries: brain immune cells from BM-only and GVHD mice, plus sorted microglia from WT and Cnr2-deficient GVHD recipients. The study reports a role for microglial CB2 in an inflammatory phenotype and T-cell recruitment in this GVHD context.</p>
+<p>The four-library design is not a broad replicated human disease cohort. Use it as a targeted mechanistic case study and inspect the underlying sample-level and cell-level replication before any differential-expression testing.</p></section>
+<section><h2>5. MOLITOR analysis panel</h2>
+<table><thead><tr><th>Question</th><th>Candidate readouts</th><th>Interpretation guardrail</th></tr></thead><tbody>
+<tr><td>CB2 response</td><td>CNR2, MAPK/p38 pathway genes, immediate-early response genes</td><td>Expression changes do not alone prove receptor engagement</td></tr>
+<tr><td>Inflammation / interferon</td><td>TNF, IL1B, IL6, CXCL10, ISG15, IFIT1, STAT1</td><td>Keep cytokine secretion results distinct from RNA abundance</td></tr>
+<tr><td>Inflammasome</td><td>NLRP3, PYCARD, CASP1, IL1B</td><td>Priming and activation are different biological steps</td></tr>
+<tr><td>Homeostasis / phagocytosis</td><td>P2RY12, TMEM119, CX3CR1, C1QA, C1QB, FCER1G</td><td>Do not assume a single activation axis</td></tr>
+<tr><td>ECS metabolism</td><td>FAAH, MGLL, ABHD6, ABHD12, DAGLA, DAGLB</td><td>RNA is not enzyme activity or lipid flux</td></tr>
+<tr><td>Other lipid receptor</td><td>GPR55</td><td>Do not attribute JWH-133 effects to GPR55; JWH-133 is used as a CB2 agonist</td></tr>
+</tbody></table></section>
+<section><h2>6. Reproducible analysis sequence</h2><ol>
+<li>Retrieve the GEO processed count tables and full sample metadata for all three series.</li>
+<li>Build an explicit design matrix including species, cell type, genotype, infection/stimulus, drug and donor line; never pool human and mouse counts into one model.</li>
+<li>For GSE250616, prioritize within-donor HIV + JWH-133 versus HIV + vehicle contrasts separately in iMg and MDM, transparently reporting n=2 matched donor lines per arm and avoiding overconfident p-values.</li>
+<li>For GSE173337, model genotype, stimulus and genotype-by-stimulus interaction after verifying biological replicate structure and batch/platform effects.</li>
+<li>For GSE252964, inspect whether cell-level libraries have biological replicate identities; do not infer replicate n from the number of GEO accessions alone.</li>
+<li>Extract effect sizes and confidence intervals for the pre-specified ECS panel and inflammatory/homeostatic modules; correct for multiple testing.</li>
+<li>Compare direction and pathway-level convergence across datasets only after respecting model, species and stimulus differences.</li>
+</ol></section>
+<section><h2>7. Research conclusions</h2><ul>
+<li>There is public human iPSC-microglia perturbation data for CB2 agonism, but only two matched donor lines in the HIV-infected iMg agonist-versus-vehicle contrast.</li>
+<li>There is mouse knockout evidence in TLR and GVHD inflammatory contexts, supporting mechanistic study of CB2-dependent microglial responses.</li>
+<li>Differences between iMg and MDM responses caution against generalizing from macrophages to microglia.</li>
+<li>None of these studies directly proves a CNR2–GPR55 interaction or establishes a universal CB2 response in human neurodegenerative disease.</li>
+</ul></section>
+<section><h2>Sources</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE250616">GEO GSE250616</a> — human iMg and MDM, HIV infection and JWH-133; PMID 41075102.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — WT and Cnr2-knockout primary mouse microglia under TLR stimulation.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252964">GEO GSE252964</a> — CB2 in microglia during GVHD neuroinflammation; PMID 38662453.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11589152/">CB2 stimulation in an Alzheimer mouse model</a> — complementary disease-context evidence.</li>
+<li><a href="/research-notes/ecs-cross-disease-candidate-audit.html">MOL-ECS-026 ECS candidate audit</a>.</li>
+</ul><p><strong>Status:</strong> GEO designs and published findings audited. Raw count matrices have not yet been reprocessed in this report; no new differential-expression result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
