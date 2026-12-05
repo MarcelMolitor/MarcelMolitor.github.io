@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raw-read reprocessing plan for CB2 knockout microglia RNA-seq GSE173337 | MOLITOR Research</title>
+<meta name="description" content="Raw-data provenance and reproducible reprocessing plan for the 27 RNA-seq experiments in PRJNA725205 / SRP316379, to test lysosomal gene responses to TLR stimulation after Cnr2 loss.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-raw-read-reprocessing.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}code{overflow-wrap:anywhere}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · RAW-DATA PROVENANCE & REPROCESSING · 5 DECEMBER 2026</p>
+<h1>Reprocessing the raw reads of CB2-knockout microglia RNA-seq</h1>
+<p>MOL-ECS-037 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Data-accession verification and reproducible workflow specification. FASTQ files have not been downloaded or reprocessed in this report.</p></header>
+<section><h2>1. Raw sequencing data are available</h2>
+<p>GEO GSE173337 links to BioProject <strong>PRJNA725205</strong> and SRA study <strong>SRP316379</strong>. NCBI reports 27 SRA experiments and 27 BioSamples for this project, with approximately 35 billion bases and 17,945 MB of SRA data. This establishes that the study's raw sequencing archive exists and is not limited to GEO's processed supplementary matrices.</p>
+<p class="notice"><strong>Research opportunity:</strong> A consistent reprocessing of the raw reads can avoid treating the GEO-provided DESeq2-normalized or experimental-day-corrected matrices as raw counts. It does not by itself solve confounding from library preparation, platform or experiment day; those sample-level covariates must still be audited.</p></section>
+<section><h2>2. Accession chain</h2>
+<table><thead><tr><th>Archive layer</th><th>Accession</th><th>Role</th></tr></thead><tbody>
+<tr><td>GEO Series</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GSE173337</a></td><td>27 biological sample records and processed supplementary matrices</td></tr>
+<tr><td>BioProject</td><td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA725205">PRJNA725205</a></td><td>Project-level raw-read archive and BioSample links</td></tr>
+<tr><td>SRA Study</td><td><a href="https://www.ncbi.nlm.nih.gov/sra?term=SRP316379">SRP316379</a></td><td>Sequencing study with 27 experiments</td></tr>
+<tr><td>Run accessions</td><td>27 SRA runs, individual SRR IDs to be exported</td><td>FASTQ/SRA download units; map each run back to GSM before processing</td></tr>
+</tbody></table>
+<p>NCBI's SRA Run Selector accepts BioProject and GEO accessions and can export run metadata. ENA's file-report API can return run accessions, sample accessions, instrument model, library layout, FASTQ locations, sizes and checksums for a project accession.</p></section>
+<section><h2>3. Published processing versus independent reprocessing</h2>
+<p>The GEO sample records describe transcript quantification using Kallisto against the RefSeq mm38 transcript annotation downloaded in March 2018, followed by DESeq2 normalization. GEO also describes a log-transformed matrix corrected for experimental day. Those are processed outputs, not raw integer counts.</p>
+<table><thead><tr><th>Route</th><th>Use</th><th>Constraint</th></tr></thead><tbody>
+<tr><td>Reproduce original workflow</td><td>Use the exact original Kallisto index, software version, options and transcript-to-gene map if obtainable</td><td>Exact historical index and parameters must be recovered; do not assume defaults are identical</td></tr>
+<tr><td>Independent current workflow</td><td>Run read QC, quantify all FASTQs consistently with a documented mm39 or mm10 reference/index, then aggregate transcript estimates with tximport</td><td>Reference annotation changes may alter gene-level estimates; label as an independent reanalysis, not exact reproduction</td></tr>
+<tr><td>GEO processed matrix</td><td>Descriptive plots and comparison with published values</td><td>Do not feed normalized or log-transformed corrected values to DESeq2 as raw counts</td></tr>
+</tbody></table></section>
+<section><h2>4. Proposed reproducible pipeline</h2><ol>
+<li>Export the complete SRA Run Selector metadata for PRJNA725205, retaining SRR, SRX, SAMN, GSM mapping where available, instrument, layout, library strategy, library source, library selection and read length.</li>
+<li>Download FASTQ files from NCBI or the ENA mirror; verify file sizes and MD5 checksums before processing.</li>
+<li>Run FastQC and MultiQC; inspect read quality, adapter content, sequence duplication, read length and strandedness. Do not remove reads solely because a QC plot differs without a documented criterion.</li>
+<li>Quantify all libraries with one fixed reference and one pinned software version. Preserve the exact transcriptome index and annotation release.</li>
+<li>Aggregate transcript-level abundance to gene-level counts with a documented transcript-to-gene map; record all filtering and sample exclusions.</li>
+<li>Build the 27-sample metadata table and inspect platform, library protocol, experiment day and genotype × stimulus overlap before fitting any model.</li>
+<li>Fit genotype × stimulus models only where the design matrix is full-rank and the contrast is supported by technically comparable samples.</li>
+<li>Report gene-level log2 fold changes, standard errors, adjusted p-values, confidence intervals, sample counts and sensitivity analyses.</li>
+<li>Archive code, environment lockfile, reference checksums, sample sheet and output tables in a versioned repository release.</li>
+</ol></section>
+<section><h2>5. Primary biological analysis</h2>
+<p>For each of LPS/IFN-γ, CpG and Poly(I:C), the target contrast remains:</p>
+<p><strong>(Cnr2-KO stimulated − Cnr2-KO unstimulated) − (WT stimulated − WT unstimulated).</strong></p>
+<p>Pre-specified lysosomal genes: Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb, Atp6v1a, Atp6v1b2, Atp6v0d1, Tfeb, Tfe3, Mcoln1, Sqstm1, Map1lc3b, Atg5, Atg7 and Rab7a. Secondary panels: Nfe2l2, Hmox1, Nqo1, Sod1, Sod2, Gclc, Gclm; and ECS genes Cnr2, Mgll, Faah, Abhd6, Abhd12, Dagla and Daglb.</p>
+<p>Bulk RNA-seq measures average transcript abundance across the culture. It cannot establish lysosomal pH, protease activity, autophagic flux, ROS, p38 phosphorylation or endocannabinoid concentrations. These require orthogonal assays.</p></section>
+<section><h2>6. Practical scale and limits</h2>
+<p>NCBI reports approximately 17.9 GB of SRA data for the project. This is feasible to stage on a workstation with adequate disk space, but FASTQ expansion, temporary files and quantification outputs require additional storage. Before downloading all runs, export the run table and estimate total FASTQ size; a one-sample pilot should verify download, read layout and quantification settings.</p>
+<p>The user's Windows 11 / GTX 1070 desktop is not required for this bulk RNA-seq workflow; CPU, RAM and disk throughput matter more than GPU. A Linux environment or WSL2 with adequate storage is preferable. No local computation has been run as part of this report.</p></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — sample design and processed matrices.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA725205">NCBI BioProject PRJNA725205</a> — 27 experiments, 27 BioSamples, raw-read archive size.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/sra?term=SRP316379">NCBI SRA SRP316379</a> — sequencing study.</li>
+<li><a href="https://trace.ncbi.nlm.nih.gov/Traces/study1/?acc=PRJNA725205">NCBI SRA Run Selector</a> — export run metadata and accession list.</li>
+<li><a href="https://ena-docs.readthedocs.io/en/latest/retrieval/programmatic-access/file-reports.html">ENA file-report API documentation</a> — run metadata and FASTQ checksums.</li>
+<li><a href="/research-notes/gse173337-contrast-identifiability.html">MOL-ECS-036 contrast identifiability gate</a>.</li>
+</ul><p><strong>Status:</strong> Raw-data accession chain and archive scale verified. Run-level SRR-to-GSM mapping, FASTQ download, QC, quantification and differential-expression reanalysis remain pending. No new biological result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
