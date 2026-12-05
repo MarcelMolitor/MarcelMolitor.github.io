@@ -1,0 +1,17 @@
+/* Shared MOLITOR global landing design. */
+:root{color-scheme:light;--ink:#142c46;--blue:#1767bd;--line:#d5e0ed}
+body{background:#f5f8fc;color:var(--ink);font-size:17px}
+body>header{letter-spacing:.08em}
+.hero{background:linear-gradient(125deg,#142c46,#24558a);color:#fff;border:1px solid #315c85}
+.hero small{color:#e1ebf8}
+h1,h2{overflow-wrap:anywhere;line-height:1.2}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:#0754a0;border-color:var(--line)}
+nav a[aria-current]{background:#142c46;color:#fff}
+article{border-color:var(--line);border-radius:16px;box-shadow:0 5px 20px #142c4609}
+article svg{color:var(--blue)}
+article a{background:var(--blue);color:#fff;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+article a:hover{background:#0754a0}
+footer a{color:#0754a0}
+a:focus-visible{outline:3px solid #347ff5;outline-offset:3px}
+[dir=rtl] header{letter-spacing:normal}
+@media(max-width:600px){header,main,footer{padding:16px}article{padding:18px}body{font-size:16px}}
