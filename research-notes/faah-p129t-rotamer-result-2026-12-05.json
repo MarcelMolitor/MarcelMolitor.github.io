@@ -1,0 +1,4692 @@
+{
+  "run_id": 47467536148,
+  "job_id": 145507949937,
+  "commit": "1e92f4e51a0239f99af6d2a098a04a789d612868",
+  "scope": "Idealized fixed-backbone Thr129 geometric scan; no energy, relaxation or stability prediction",
+  "method": "Retain N CA CB and remove proline ring CG CD; place idealized OG1 CG2 at CB with L-threonine 3R stereochemistry; scan chi1 every 10 degrees. Compare new atoms to resolved undisordered heavy atoms of other same-chain protein residues within 8 A of CB. Distance cutoffs are descriptive, not van der Waals clash scores.",
+  "limitations": "No local relaxation, solvent, membrane, other chains, ligands, hydrogen atoms or intrarezidue clashes evaluated. Proline backbone retained and may not represent threonine equilibrium geometry. No mutant experimental coordinates.",
+  "results": [
+    {
+      "source": "human_predicted",
+      "chain": "A",
+      "rows": [
+        {
+          "chi1_deg": -180,
+          "min_environment_distance_A": 2.4430279397321955,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 1,
+          "OG1_xyz": [
+            -17.44550210239094,
+            19.043355632565046,
+            14.191182206165385
+          ],
+          "CG2_xyz": [
+            -15.74295384819176,
+            17.365023566379364,
+            13.83501175351134
+          ],
+          "CB_chirality_determinant": -7.754621201439003
+        },
+        {
+          "chi1_deg": -170,
+          "min_environment_distance_A": 2.5110725624768957,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -17.397810674233032,
+            19.2061924774019,
+            14.353723334303817
+          ],
+          "CG2_xyz": [
+            -15.95948802546475,
+            17.374226613767412,
+            13.707615366448824
+          ],
+          "CB_chirality_determinant": -7.754621201439003
+        },
+        {
+          "chi1_deg": -160,
+          "min_environment_distance_A": 2.610614536518896,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -17.31504525864701,
+            19.348505413789194,
+            14.521374289601944
+          ],
+          "CG2_xyz": [
+            -16.184209967970855,
+            17.41914645335009,
+            13.604252694205641
+          ],
+          "CB_chirality_determinant": -7.754621201438992
+        },
+        {
+          "chi1_deg": -150,
+          "min_environment_distance_A": 2.7353908930810187,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -17.19972064090414,
+            19.46597033516863,
+            14.689041082618507
+          ],
+          "CG2_xyz": [
+            -16.410291613201807,
+            17.498418218532212,
+            13.52806435927387
+          ],
+          "CB_chirality_determinant": -7.754621201438999
+        },
+        {
+          "chi1_deg": -140,
+          "min_environment_distance_A": 2.878607740206221,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -17.05534090115746,
+            19.55501812934421,
+            14.851629242691192
+          ],
+          "CG2_xyz": [
+            -16.6308635847701,
+            17.609633276842168,
+            13.481365305657249
+          ],
+          "CB_chirality_determinant": -7.754621201439003
+        },
+        {
+          "chi1_deg": -130,
+          "min_environment_distance_A": 3.033634139823773,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -16.886292944739502,
+            19.612943124150263,
+            15.004198610849768
+          ],
+          "CG2_xyz": [
+            -16.83922391493444,
+            17.74941241501075,
+            13.465574460469064
+          ],
+          "CB_chirality_determinant": -7.7546212014389955
+        },
+        {
+          "chi1_deg": -120,
+          "min_environment_distance_A": 3.1320274037147677,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -16.697713208263632,
+            19.63798529793107,
+            15.142113444046561
+          ],
+          "CG2_xyz": [
+            -17.029041680498192,
+            17.913508514656353,
+            13.481171620549798
+          ],
+          "CB_chirality_determinant": -7.754621201439003
+        },
+        {
+          "chi1_deg": -110,
+          "min_environment_distance_A": 3.168178572941672,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -16.49533159159672,
+            19.629383756908254,
+            15.261183269863162
+          ],
+          "CG2_xyz": [
+            -17.19454936470713,
+            18.096935598827887,
+            13.527682874082945
+          ],
+          "CB_chirality_determinant": -7.754621201439003
+        },
+        {
+          "chi1_deg": -100,
+          "min_environment_distance_A": 3.264434103364879,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -16.285297357751148,
+            19.587399854553205,
+            15.357790211894372
+          ],
+          "CG2_xyz": [
+            -17.330718100327488,
+            18.29412032839138,
+            13.603695000165732
+          ],
+          "CB_chirality_determinant": -7.754621201439006
+        },
+        {
+          "chi1_deg": -90,
+          "min_environment_distance_A": 3.412961468853354,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -16.073992290639865,
+            19.513309250494096,
+            15.428998917092041
+          ],
+          "CG2_xyz": [
+            -17.43341046923215,
+            18.49907134511933,
+            13.706898408811123
+          ],
+          "CB_chirality_determinant": -7.754621201439003
+        },
+        {
+          "chi1_deg": -80,
+          "min_environment_distance_A": 3.5011738539163866,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -15.867836787801522,
+            19.409363150243614,
+            15.472645744982085
+          ],
+          "CG2_xyz": [
+            -17.499506215756796,
+            18.705561316078683,
+            13.834157316670872
+          ],
+          "CB_chirality_determinant": -7.754621201439003
+        },
+        {
+          "chi1_deg": -70,
+          "min_environment_distance_A": 3.531040411887855,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -15.673094779870148,
+            19.2787199034586,
+            15.487404508785422
+          ],
+          "CG2_xyz": [
+            -17.526997054089335,
+            18.907316147990798,
+            13.981605026225777
+          ],
+          "CB_chirality_determinant": -7.7546212014389955
+        },
+        {
+          "chi1_deg": -60,
+          "min_environment_distance_A": 3.5839702842592787,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -15.495683404212523,
+            19.12534903908395,
+            15.472826770932187
+          ],
+          "CG2_xyz": [
+            -17.515047689018065,
+            19.098205622380906,
+            14.144761413433152
+          ],
+          "CB_chirality_determinant": -7.754621201438999
+        },
+        {
+          "chi1_deg": -50,
+          "min_environment_distance_A": 3.5446671551904245,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -15.340993215703516,
+            18.95391065322428,
+            15.429355468610355
+          ],
+          "CG2_xyz": [
+            -17.46402119595401,
+            19.27242965916439,
+            14.318669054028817
+          ],
+          "CB_chirality_determinant": -7.754621201438999
+        },
+        {
+          "chi1_deg": -40,
+          "min_environment_distance_A": 3.399618843332692,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -15.213724397443967,
+            18.769613814481932,
+            15.358311455343438
+          ],
+          "CG2_xyz": [
+            -17.37546798906827,
+            19.424694549145208,
+            14.498043852354783
+          ],
+          "CB_chirality_determinant": -7.754621201439006
+        },
+        {
+          "chi1_deg": -30,
+          "min_environment_distance_A": 3.2496175863618837,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -15.117743948075555,
+            18.57805828904339,
+            15.261853367524543
+          ],
+          "CG2_xyz": [
+            -17.25207871274198,
+            19.550373800691037,
+            14.677435595931946
+          ],
+          "CB_chirality_determinant": -7.754621201439009
+        },
+        {
+          "chi1_deg": -20,
+          "min_environment_distance_A": 3.0988367302298236,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -15.055968184983893,
+            18.38506439461733,
+            15.142912035341901
+          ],
+          "CG2_xyz": [
+            -17.097602487698328,
+            19.64564871334043,
+            14.851393557408317
+          ],
+          "CB_chirality_determinant": -7.754621201439006
+        },
+        {
+          "chi1_deg": -10,
+          "min_environment_distance_A": 2.9520868818057564,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -15.030274133470474,
+            18.196496153026263,
+            15.005101430986663
+          ],
+          "CG2_xyz": [
+            -16.91673299586653,
+            19.70762440708397,
+            15.014632112151407
+          ],
+          "CB_chirality_determinant": -7.754621201439003
+        },
+        {
+          "chi1_deg": 0,
+          "min_environment_distance_A": 2.814796382073747,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -15.04144249428872,
+            18.018083114870805,
+            14.852608859936634
+          ],
+          "CG2_xyz": [
+            -16.714965865231505,
+            19.73441778182847,
+            15.162191339278047
+          ],
+          "CB_chirality_determinant": -7.7546212014389955
+        },
+        {
+          "chi1_deg": 10,
+          "min_environment_distance_A": 2.692885217047995,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -15.089133922446628,
+            17.855246270033955,
+            14.690067731798202
+          ],
+          "CG2_xyz": [
+            -16.498431687958515,
+            19.725214734440424,
+            15.289587726340564
+          ],
+          "CB_chirality_determinant": -7.754621201439006
+        },
+        {
+          "chi1_deg": 20,
+          "min_environment_distance_A": 2.5924650278808543,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -15.171899338032649,
+            17.712933333646657,
+            14.522416776500076
+          ],
+          "CG2_xyz": [
+            -16.273709745452415,
+            19.680294894857745,
+            15.392950398583745
+          ],
+          "CB_chirality_determinant": -7.7546212014389955
+        },
+        {
+          "chi1_deg": 30,
+          "min_environment_distance_A": 2.519312963266326,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -15.28722395577552,
+            17.59546841226722,
+            14.354749983483511
+          ],
+          "CG2_xyz": [
+            -16.04762810022146,
+            19.601023129675625,
+            15.469138733515518
+          ],
+          "CB_chirality_determinant": -7.754621201439009
+        },
+        {
+          "chi1_deg": 40,
+          "min_environment_distance_A": 2.4781407023148883,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 1,
+          "OG1_xyz": [
+            -15.4316036955222,
+            17.506420618091642,
+            14.192161823410826
+          ],
+          "CG2_xyz": [
+            -15.827056128653163,
+            19.489808071365665,
+            15.515837787132137
+          ],
+          "CB_chirality_determinant": -7.7546212014389955
+        },
+        {
+          "chi1_deg": 50,
+          "min_environment_distance_A": 2.4718125591685394,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 1,
+          "OG1_xyz": [
+            -15.600651651940158,
+            17.448495623285588,
+            14.03959245525225
+          ],
+          "CG2_xyz": [
+            -15.618695798488826,
+            19.350028933197088,
+            15.531628632320324
+          ],
+          "CB_chirality_determinant": -7.754621201439003
+        },
+        {
+          "chi1_deg": 60,
+          "min_environment_distance_A": 2.5007833838101505,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -15.789231388416027,
+            17.42345344950478,
+            13.901677622055457
+          ],
+          "CG2_xyz": [
+            -15.428878032925073,
+            19.185932833551483,
+            15.51603147223959
+          ],
+          "CB_chirality_determinant": -7.754621201439006
+        },
+        {
+          "chi1_deg": 70,
+          "min_environment_distance_A": 2.563003074377651,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -15.99161300508294,
+            17.432054990527597,
+            13.782607796238857
+          ],
+          "CG2_xyz": [
+            -15.263370348716137,
+            19.00250574937995,
+            15.46952021870644
+          ],
+          "CB_chirality_determinant": -7.754621201439009
+        },
+        {
+          "chi1_deg": 80,
+          "min_environment_distance_A": 2.6543334095403335,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -16.201647238928512,
+            17.47403889288265,
+            13.686000854207649
+          ],
+          "CG2_xyz": [
+            -15.127201613095778,
+            18.805321019816457,
+            15.393508092623655
+          ],
+          "CB_chirality_determinant": -7.754621201438999
+        },
+        {
+          "chi1_deg": 90,
+          "min_environment_distance_A": 2.769285568056997,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -16.412952306039795,
+            17.548129496941755,
+            13.614792149009979
+          ],
+          "CG2_xyz": [
+            -15.024509244191115,
+            18.600370003088504,
+            15.290304683978265
+          ],
+          "CB_chirality_determinant": -7.754621201438999
+        },
+        {
+          "chi1_deg": 100,
+          "min_environment_distance_A": 2.901794525463116,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -16.619107808878137,
+            17.652075597192237,
+            13.571145321119936
+          ],
+          "CG2_xyz": [
+            -14.95841349766647,
+            18.393880032129154,
+            15.163045776118516
+          ],
+          "CB_chirality_determinant": -7.754621201439003
+        },
+        {
+          "chi1_deg": 110,
+          "min_environment_distance_A": 2.9328102236900975,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -16.813849816809512,
+            17.78271884397725,
+            13.556386557316596
+          ],
+          "CG2_xyz": [
+            -14.930922659333932,
+            18.192125200217035,
+            15.01559806656361
+          ],
+          "CB_chirality_determinant": -7.754621201439003
+        },
+        {
+          "chi1_deg": 120,
+          "min_environment_distance_A": 2.7846492075909732,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -16.99126119246714,
+            17.9360897083519,
+            13.570964295169833
+          ],
+          "CG2_xyz": [
+            -14.942872024405201,
+            18.00123572582693,
+            14.852441679356236
+          ],
+          "CB_chirality_determinant": -7.754621201438999
+        },
+        {
+          "chi1_deg": 130,
+          "min_environment_distance_A": 2.6525212405880265,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -17.145951380976143,
+            18.10752809421157,
+            13.614435597491664
+          ],
+          "CG2_xyz": [
+            -14.993898517469255,
+            17.827011689043445,
+            14.67853403876057
+          ],
+          "CB_chirality_determinant": -7.754621201439003
+        },
+        {
+          "chi1_deg": 140,
+          "min_environment_distance_A": 2.5432257597698187,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            -17.273220199235695,
+            18.29182493295392,
+            13.685479610758582
+          ],
+          "CG2_xyz": [
+            -15.082451724354998,
+            17.67474679906263,
+            14.499159240434604
+          ],
+          "CB_chirality_determinant": -7.754621201438999
+        },
+        {
+          "chi1_deg": 150,
+          "min_environment_distance_A": 2.463312952657159,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 1,
+          "OG1_xyz": [
+            -17.369200648604107,
+            18.48338045839246,
+            13.781937698577476
+          ],
+          "CG2_xyz": [
+            -15.205841000681287,
+            17.5490675475168,
+            14.319767496857441
+          ],
+          "CB_chirality_determinant": -7.754621201439003
+        },
+        {
+          "chi1_deg": 160,
+          "min_environment_distance_A": 2.418215389958417,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 1,
+          "OG1_xyz": [
+            -17.430976411695767,
+            18.67637435281852,
+            13.900879030760118
+          ],
+          "CG2_xyz": [
+            -15.360317225724938,
+            17.453792634867405,
+            14.14580953538107
+          ],
+          "CB_chirality_determinant": -7.754621201438999
+        },
+        {
+          "chi1_deg": 170,
+          "min_environment_distance_A": 2.411275838434768,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 1,
+          "OG1_xyz": [
+            -17.456670463209186,
+            18.864942594409587,
+            14.038689635115356
+          ],
+          "CG2_xyz": [
+            -15.541186717556739,
+            17.391816941123867,
+            13.98257098063798
+          ],
+          "CB_chirality_determinant": -7.7546212014389955
+        }
+      ]
+    },
+    {
+      "source": "2VYA",
+      "chain": "A",
+      "rows": [
+        {
+          "chi1_deg": -180,
+          "min_environment_distance_A": 2.66957698047166,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            81.61833832514077,
+            -5.2748756694812045,
+            -33.92208987795084
+          ],
+          "CG2_xyz": [
+            79.65884121778417,
+            -5.848473350459972,
+            -35.21579898754404
+          ],
+          "CB_chirality_determinant": -7.7474453955616855
+        },
+        {
+          "chi1_deg": -170,
+          "min_environment_distance_A": 2.703134476145936,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            81.66449086550499,
+            -5.045502815775897,
+            -33.90045736321749
+          ],
+          "CG2_xyz": [
+            79.80786710313197,
+            -6.017707036217121,
+            -35.104655699188626
+          ],
+          "CB_chirality_determinant": -7.747445395561678
+        },
+        {
+          "chi1_deg": -160,
+          "min_environment_distance_A": 2.7579542660305107,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            81.67738679322792,
+            -4.810895154897041,
+            -33.90215123387147
+          ],
+          "CG2_xyz": [
+            79.97947092621047,
+            -6.15212819753292,
+            -34.979417267625244
+          ],
+          "CB_chirality_determinant": -7.747445395561682
+        },
+        {
+          "chi1_deg": -150,
+          "min_environment_distance_A": 2.8311962288998034,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            81.65663427207137,
+            -4.578181121903236,
+            -33.9271200225101
+          ],
+          "CG2_xyz": [
+            80.16843859169114,
+            -6.247652515441176,
+            -34.843888999223246
+          ],
+          "CB_chirality_determinant": -7.747445395561706
+        },
+        {
+          "chi1_deg": -140,
+          "min_environment_distance_A": 2.9193456198282473,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            81.60286385688939,
+            -4.354431614928014,
+            -33.974605065125424
+          ],
+          "CG2_xyz": [
+            80.36902841268063,
+            -6.3013775318798855,
+            -34.70218885183741
+          ],
+          "CB_chirality_determinant": -7.747445395561682
+        },
+        {
+          "chi1_deg": -130,
+          "min_environment_distance_A": 3.0185476495323647,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            81.51770933453814,
+            -4.146445149518106,
+            -34.04316355272614
+          ],
+          "CG2_xyz": [
+            80.57514556897151,
+            -6.311670839410729,
+            -34.55862231274234
+          ],
+          "CB_chirality_determinant": -7.74744539556172
+        },
+        {
+          "chi1_deg": -120,
+          "min_environment_distance_A": 3.1027968895481863,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            81.40375808208898,
+            -3.9605412891787606,
+            -34.13071237035879
+          ],
+          "CG2_xyz": [
+            80.78052729507019,
+            -6.278219681093045,
+            -34.417551578580245
+          ],
+          "CB_chirality_determinant": -7.747445395561706
+        },
+        {
+          "chi1_deg": -110,
+          "min_environment_distance_A": 3.0897206853771557,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            81.26447245068549,
+            -3.8023686286344978,
+            -34.23459139150144
+          ],
+          "CG2_xyz": [
+            80.97893317115732,
+            -6.202040453445215,
+            -34.28326301222341
+          ],
+          "CB_chirality_determinant": -7.7474453955617095
+        },
+        {
+          "chi1_deg": -100,
+          "min_environment_distance_A": 3.1397453894795437,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            81.1040845637559,
+            -3.676733164136726,
+            -34.35164430466199
+          ],
+          "CG2_xyz": [
+            81.16433473508624,
+            -6.085447823750768,
+            -34.159836903807296
+          ],
+          "CB_chirality_determinant": -7.747445395561693
+        },
+        {
+          "chi1_deg": -90,
+          "min_environment_distance_A": 3.2485014228761555,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            80.92746772608442,
+            -3.5874522656995973,
+            -34.47831451630568
+          ],
+          "CG2_xyz": [
+            81.33109865415467,
+            -5.931984400064254,
+            -34.0510234931795
+          ],
+          "CB_chirality_determinant": -7.747445395561713
+        },
+        {
+          "chi1_deg": -80,
+          "min_environment_distance_A": 3.4072782571968556,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            80.73998835091125,
+            -3.53723868824381,
+            -34.61075321614995
+          ],
+          "CG2_xyz": [
+            81.47415789106833,
+            -5.746313090858146,
+            -33.96012902075971
+          ],
+          "CB_chirality_determinant": -7.747445395561713
+        },
+        {
+          "chi1_deg": -70,
+          "min_environment_distance_A": 3.5099555634755735,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            80.54734290418186,
+            -3.527618145911061,
+            -34.74493632131725
+          ],
+          "CG2_xyz": [
+            81.58916566330505,
+            -5.534075424908457,
+            -33.88991526909757
+          ],
+          "CB_chirality_determinant": -7.747445395561693
+        },
+        {
+          "chi1_deg": -60,
+          "min_environment_distance_A": 3.5365716906772273,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            80.35538482031185,
+            -3.558882954011903,
+            -34.876786746056986
+          ],
+          "CG2_xyz": [
+            81.6726275179022,
+            -5.301720136297628,
+            -33.84251564750747
+          ],
+          "CB_chirality_determinant": -7.747445395561713
+        },
+        {
+          "chi1_deg": -50,
+          "min_environment_distance_A": 3.4431448826791713,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            80.16994664854413,
+            -3.6300831471729467,
+            -35.00229828193298
+          ],
+          "CG2_xyz": [
+            81.72200750864154,
+            -5.0563072228926496,
+            -33.81937036950605
+          ],
+          "CB_chirality_determinant": -7.747445395561713
+        },
+        {
+          "chi1_deg": -40,
+          "min_environment_distance_A": 3.3438709729146616,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            79.99666283389162,
+            -3.739055343554031,
+            -35.11765732443954
+          ],
+          "CG2_xyz": [
+            81.73580524949196,
+            -4.805293431882404,
+            -33.82118269265332
+          ],
+          "CB_chirality_determinant": -7.747445395561706
+        },
+        {
+          "chi1_deg": -30,
+          "min_environment_distance_A": 3.2413717457771587,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            79.84079851737668,
+            -3.882488478110708,
+            -35.21935874744461
+          ],
+          "CG2_xyz": [
+            81.7136015030797,
+            -4.556305690287633,
+            -33.847897550427525
+          ],
+          "CB_chirality_determinant": -7.747445395561706
+        },
+        {
+          "chi1_deg": -20,
+          "min_environment_distance_A": 3.1385998169378992,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            79.70708955738549,
+            -4.056024407630142,
+            -35.30431240467357
+          ],
+          "CG2_xyz": [
+            81.65607091900387,
+            -4.316909364642816,
+            -33.89870322539356
+          ],
+          "CB_chirality_determinant": -7.747445395561702
+        },
+        {
+          "chi1_deg": -10,
+          "min_environment_distance_A": 3.0388072822173835,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            79.59959863300736,
+            -4.254390330707301,
+            -35.36993702224014
+          ],
+          "CG2_xyz": [
+            81.56496153494973,
+            -4.094378391162285,
+            -33.9720560128265
+          ],
+          "CB_chirality_determinant": -7.747445395561726
+        },
+        {
+          "chi1_deg": 0,
+          "min_environment_distance_A": 2.9454786122520993,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            79.52159180158651,
+            -4.471558999147488,
+            -35.414238629347224
+          ],
+          "CG2_xyz": [
+            81.44304166344818,
+            -3.8954742608691393,
+            -34.065727125398496
+          ],
+          "CB_chirality_determinant": -7.747445395561702
+        },
+        {
+          "chi1_deg": 10,
+          "min_environment_distance_A": 2.862212847865962,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            79.47543926122229,
+            -4.700931852852795,
+            -35.43587114408057
+          ],
+          "CG2_xyz": [
+            81.29401577810039,
+            -3.7262405751119907,
+            -34.17687041375392
+          ],
+          "CB_chirality_determinant": -7.747445395561678
+        },
+        {
+          "chi1_deg": 20,
+          "min_environment_distance_A": 2.7925431926110376,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            79.46254333349934,
+            -4.935539513731651,
+            -35.43417727342659
+          ],
+          "CG2_xyz": [
+            81.12241195502189,
+            -3.591819413796193,
+            -34.3021088453173
+          ],
+          "CB_chirality_determinant": -7.7474453955617335
+        },
+        {
+          "chi1_deg": 30,
+          "min_environment_distance_A": 2.739693407629993,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            79.48329585465589,
+            -5.168253546725457,
+            -35.40920848478795
+          ],
+          "CG2_xyz": [
+            80.93344428954121,
+            -3.496295095887936,
+            -34.4376371137193
+          ],
+          "CB_chirality_determinant": -7.74744539556173
+        },
+        {
+          "chi1_deg": 40,
+          "min_environment_distance_A": 2.706291481892637,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            79.53706626983788,
+            -5.3920030537006784,
+            -35.36172344217264
+          ],
+          "CG2_xyz": [
+            80.73285446855172,
+            -3.4425700794492267,
+            -34.579337261105124
+          ],
+          "CB_chirality_determinant": -7.7474453955617335
+        },
+        {
+          "chi1_deg": 50,
+          "min_environment_distance_A": 2.6940871306348204,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            79.62222079218914,
+            -5.599989519110587,
+            -35.29316495457192
+          ],
+          "CG2_xyz": [
+            80.52673731226085,
+            -3.4322767719183833,
+            -34.7229038002002
+          ],
+          "CB_chirality_determinant": -7.747445395561723
+        },
+        {
+          "chi1_deg": 60,
+          "min_environment_distance_A": 2.703737820143301,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            79.7361720446383,
+            -5.785893379449932,
+            -35.20561613693927
+          ],
+          "CG2_xyz": [
+            80.32135558616217,
+            -3.465727930236067,
+            -34.8639745343623
+          ],
+          "CB_chirality_determinant": -7.747445395561706
+        },
+        {
+          "chi1_deg": 70,
+          "min_environment_distance_A": 2.7347228326664923,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            79.87545767604179,
+            -5.944066039994195,
+            -35.101737115796624
+          ],
+          "CG2_xyz": [
+            80.12294971007502,
+            -3.541907157883897,
+            -34.99826310071913
+          ],
+          "CB_chirality_determinant": -7.747445395561726
+        },
+        {
+          "chi1_deg": 80,
+          "min_environment_distance_A": 2.7854115795040593,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            80.03584556297137,
+            -6.069701504491967,
+            -34.984684202636075
+          ],
+          "CG2_xyz": [
+            79.93754814614611,
+            -3.6584997875783443,
+            -35.12168920913525
+          ],
+          "CB_chirality_determinant": -7.7474453955616855
+        },
+        {
+          "chi1_deg": 90,
+          "min_environment_distance_A": 2.8532652245501247,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            80.21246240064285,
+            -6.158982402929096,
+            -34.85801399099238
+          ],
+          "CG2_xyz": [
+            79.77078422707768,
+            -3.8119632112648594,
+            -35.230502619763044
+          ],
+          "CB_chirality_determinant": -7.7474453955617335
+        },
+        {
+          "chi1_deg": 100,
+          "min_environment_distance_A": 2.935114655719658,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            80.39994177581603,
+            -6.209195980384884,
+            -34.72557529114811
+          ],
+          "CG2_xyz": [
+            79.62772499016403,
+            -3.9976345204709665,
+            -35.321397092182835
+          ],
+          "CB_chirality_determinant": -7.74744539556173
+        },
+        {
+          "chi1_deg": 110,
+          "min_environment_distance_A": 3.027449262520024,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            80.59258722254542,
+            -6.218816522717632,
+            -34.591392185980816
+          ],
+          "CG2_xyz": [
+            79.51271721792729,
+            -4.209872186420655,
+            -35.39161084384497
+          ],
+          "CB_chirality_determinant": -7.74744539556173
+        },
+        {
+          "chi1_deg": 120,
+          "min_environment_distance_A": 2.9304926264985913,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            80.78454530641542,
+            -6.18755171461679,
+            -34.45954176124108
+          ],
+          "CG2_xyz": [
+            79.42925536333016,
+            -4.442227475031484,
+            -35.43901046543507
+          ],
+          "CB_chirality_determinant": -7.747445395561706
+        },
+        {
+          "chi1_deg": 130,
+          "min_environment_distance_A": 2.84084287691501,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            80.96998347818315,
+            -6.116351521455746,
+            -34.33403022536508
+          ],
+          "CG2_xyz": [
+            79.37987537259082,
+            -4.687640388436463,
+            -35.46215574343648
+          ],
+          "CB_chirality_determinant": -7.7474453955616855
+        },
+        {
+          "chi1_deg": 140,
+          "min_environment_distance_A": 2.765659659854948,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            81.14326729283566,
+            -6.0073793250746625,
+            -34.218671182858515
+          ],
+          "CG2_xyz": [
+            79.3660776317404,
+            -4.938654179446708,
+            -35.46034342028922
+          ],
+          "CB_chirality_determinant": -7.747445395561717
+        },
+        {
+          "chi1_deg": 150,
+          "min_environment_distance_A": 2.708514326952505,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            81.2991316093506,
+            -5.863946190517985,
+            -34.116969759853454
+          ],
+          "CG2_xyz": [
+            79.38828137815266,
+            -5.187641921041479,
+            -35.43362856251502
+          ],
+          "CB_chirality_determinant": -7.747445395561702
+        },
+        {
+          "chi1_deg": 160,
+          "min_environment_distance_A": 2.672344055391665,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            81.43284056934179,
+            -5.690410260998552,
+            -34.032016102624496
+          ],
+          "CG2_xyz": [
+            79.44581196222849,
+            -5.427038246686296,
+            -35.382822887548976
+          ],
+          "CB_chirality_determinant": -7.747445395561693
+        },
+        {
+          "chi1_deg": 170,
+          "min_environment_distance_A": 2.6591174614161073,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            81.54033149371992,
+            -5.492044337921391,
+            -33.966391485057926
+          ],
+          "CG2_xyz": [
+            79.53692134628263,
+            -5.6495692201668275,
+            -35.30947010011604
+          ],
+          "CB_chirality_determinant": -7.747445395561717
+        }
+      ]
+    },
+    {
+      "source": "2VYA",
+      "chain": "B",
+      "rows": [
+        {
+          "chi1_deg": -180,
+          "min_environment_distance_A": 3.1982723420296275,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            69.72258757180688,
+            -28.417053688622392,
+            3.6047307561843946
+          ],
+          "CG2_xyz": [
+            68.3838837322502,
+            -26.4223933701601,
+            3.8721792886456177
+          ],
+          "CB_chirality_determinant": -7.749321262007935
+        },
+        {
+          "chi1_deg": -170,
+          "min_environment_distance_A": 3.27998873669857,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            69.60758570056694,
+            -28.621464855539305,
+            3.6188931409996075
+          ],
+          "CG2_xyz": [
+            68.63136833221544,
+            -26.420196351830246,
+            3.8280416478432833
+          ],
+          "CB_chirality_determinant": -7.749321262007938
+        },
+        {
+          "chi1_deg": -160,
+          "min_environment_distance_A": 3.394705302459248,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            69.45948039813523,
+            -28.802688883025372,
+            3.6396921781412273
+          ],
+          "CG2_xyz": [
+            68.87523311028288,
+            -26.46166547757771,
+            3.783187806614618
+          ],
+          "CB_chirality_determinant": -7.749321262007914
+        },
+        {
+          "chi1_deg": -150,
+          "min_environment_distance_A": 3.4222304444089735,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            69.28277176918125,
+            -28.95521937070921,
+            3.6664958993905263
+          ],
+          "CG2_xyz": [
+            69.10806835857242,
+            -26.54554072900105,
+            3.738980626228217
+          ],
+          "CB_chirality_determinant": -7.749321262007931
+        },
+        {
+          "chi1_deg": -140,
+          "min_environment_distance_A": 3.3262889362917427,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            69.08282901597687,
+            -29.074421756906695,
+            3.698489887240682
+          ],
+          "CG2_xyz": [
+            69.32279949588514,
+            -26.669273599028692,
+            3.696763319490208
+          ],
+          "CB_chirality_determinant": -7.749321262007893
+        },
+        {
+          "chi1_deg": -130,
+          "min_environment_distance_A": 3.289510431443244,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            68.86572729790231,
+            -29.15667413743254,
+            3.7347020205606074
+          ],
+          "CG2_xyz": [
+            69.51290202527298,
+            -26.829104527016696,
+            3.657818637902837
+          ],
+          "CB_chirality_determinant": -7.7493212620079275
+        },
+        {
+          "chi1_deg": -120,
+          "min_environment_distance_A": 3.3149806512730597,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            68.63806314080247,
+            -29.199477315326178,
+            3.774032012003599
+          ],
+          "CG2_xyz": [
+            69.67259977757699,
+            -27.020177131096503,
+            3.6233298959091766
+          ],
+          "CB_chirality_determinant": -7.7493212620079035
+        },
+        {
+          "chi1_deg": -110,
+          "min_environment_distance_A": 3.2420458196838267,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            68.40675400488725,
+            -29.20153073768676,
+            3.815284839681598
+          ],
+          "CG2_xyz": [
+            69.79704041740442,
+            -27.236685766880548,
+            3.5943450164825594
+          ],
+          "CB_chirality_determinant": -7.749321262007938
+        },
+        {
+          "chi1_deg": -100,
+          "min_environment_distance_A": 3.193676125288637,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            68.17882810120331,
+            -29.162772012314946,
+            3.8572070573005464
+          ],
+          "CG2_xyz": [
+            69.88244287888406,
+            -27.47205192902919,
+            3.571744690517306
+          ],
+          "CB_chirality_determinant": -7.749321262007907
+        },
+        {
+          "chi1_deg": -90,
+          "min_environment_distance_A": 3.17423326276222,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            67.96121084299804,
+            -29.084378803468294,
+            3.8985248794917577
+          ],
+          "CG2_xyz": [
+            69.92621225143964,
+            -27.719124135806563,
+            3.5562156174815533
+          ],
+          "CB_chirality_determinant": -7.74932126200792
+        },
+        {
+          "chi1_deg": -80,
+          "min_environment_distance_A": 3.18483780630097,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            67.76051442054236,
+            -28.968733049128733,
+            3.9379828851357797
+          ],
+          "CG2_xyz": [
+            69.92701862483439,
+            -27.970395223234313,
+            3.5482296404014035
+          ],
+          "CB_chirality_determinant": -7.749321262007942
+        },
+        {
+          "chi1_deg": -70,
+          "min_environment_distance_A": 3.2248757110224977,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            67.58283689307531,
+            -28.8193485870223,
+            3.974382162697832
+          ],
+          "CG2_xyz": [
+            69.88483749782075,
+            -28.218230446470248,
+            3.548029409149337
+          ],
+          "CB_chirality_determinant": -7.7493212620079
+        },
+        {
+          "chi1_deg": -60,
+          "min_environment_distance_A": 3.292089562190612,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            67.43357690235979,
+            -28.640764388437905,
+            4.006616738548116
+          ],
+          "CG2_xyz": [
+            69.80095052259838,
+            -28.45509945766702,
+            3.5556210076506263
+          ],
+          "CB_chirality_determinant": -7.749321262007883
+        },
+        {
+          "chi1_deg": -50,
+          "min_environment_distance_A": 3.3828942525928536,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            67.31726963768449,
+            -28.438406643881578,
+            4.033707181410902
+          ],
+          "CG2_xyz": [
+            69.67790656246055,
+            -28.673805111780922,
+            3.570773769026343
+          ],
+          "CB_chirality_determinant": -7.749321262007914
+        },
+        {
+          "chi1_deg": -40,
+          "min_environment_distance_A": 3.4928163740996063,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            67.23744903643227,
+            -28.218423891023697,
+            4.05483036188823
+          ],
+          "CG2_xyz": [
+            69.51944424587278,
+            -28.867702148182097,
+            3.5930272842897546
+          ],
+          "CB_chirality_determinant": -7.749321262007887
+        },
+        {
+          "chi1_deg": -30,
+          "min_environment_distance_A": 3.616941719689978,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            67.19654040718098,
+            -27.987500194493208,
+            4.069344462830143
+          ],
+          "CG2_xyz": [
+            69.3303783701388,
+            -29.030899103536132,
+            3.621705391640403
+          ],
+          "CB_chirality_determinant": -7.749321262007935
+        },
+        {
+          "chi1_deg": -20,
+          "min_environment_distance_A": 3.7270484938891304,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            128,
+            "ALA",
+            "C",
+            "C"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            67.19578673792968,
+            -27.75265205395616,
+            4.076808480624009
+          ],
+          "CG2_xyz": [
+            69.11645360622083,
+            -29.158437320936244,
+            3.6559367212982625
+          ],
+          "CB_chirality_determinant": -7.749321262007911
+        },
+        {
+          "chi1_deg": -10,
+          "min_environment_distance_A": 3.696711471170255,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            128,
+            "ALA",
+            "C",
+            "C"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            67.23521092853719,
+            -27.52101521132388,
+            4.076995624866136
+          ],
+          "CG2_xyz": [
+            68.88416994981938,
+            -29.246441616184175,
+            3.694681171633567
+          ],
+          "CB_chirality_determinant": -7.749321262007914
+        },
+        {
+          "chi1_deg": 0,
+          "min_environment_distance_A": 3.5630984799200385,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            67.31361509492149,
+            -27.29962783484585,
+            4.0699002092734275
+          ],
+          "CG2_xyz": [
+            68.64058522229298,
+            -29.29223802330114,
+            3.736761512128516
+          ],
+          "CB_chirality_determinant": -7.74932126200792
+        },
+        {
+          "chi1_deg": 10,
+          "min_environment_distance_A": 3.4356992717515253,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            67.42861696616143,
+            -27.095216667928938,
+            4.055737824458215
+          ],
+          "CG2_xyz": [
+            68.39310062232772,
+            -29.294435041630997,
+            3.7808991529308504
+          ],
+          "CB_chirality_determinant": -7.749321262007935
+        },
+        {
+          "chi1_deg": 20,
+          "min_environment_distance_A": 3.3338469726554676,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            67.57672226859313,
+            -26.913992640442874,
+            4.034938787316595
+          ],
+          "CG2_xyz": [
+            68.1492358442603,
+            -29.25296591588353,
+            3.8257529941595156
+          ],
+          "CB_chirality_determinant": -7.7493212620079275
+        },
+        {
+          "chi1_deg": 30,
+          "min_environment_distance_A": 3.263148656254362,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            67.75343089754712,
+            -26.761462152759034,
+            4.008135066067297
+          ],
+          "CG2_xyz": [
+            67.91640059597076,
+            -29.169090664460192,
+            3.8699601745459167
+          ],
+          "CB_chirality_determinant": -7.74932126200792
+        },
+        {
+          "chi1_deg": 40,
+          "min_environment_distance_A": 3.2278493233532974,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            67.95337365075149,
+            -26.642259766561548,
+            3.97614107821714
+          ],
+          "CG2_xyz": [
+            67.70166945865803,
+            -29.04535779443255,
+            3.912177481283926
+          ],
+          "CB_chirality_determinant": -7.749321262007948
+        },
+        {
+          "chi1_deg": 50,
+          "min_environment_distance_A": 3.2301879011460057,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            68.17047536882606,
+            -26.560007386035704,
+            3.9399289448972152
+          ],
+          "CG2_xyz": [
+            67.5115669292702,
+            -28.885526866444547,
+            3.9511221628712967
+          ],
+          "CB_chirality_determinant": -7.749321262007924
+        },
+        {
+          "chi1_deg": 60,
+          "min_environment_distance_A": 3.270013476208805,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            68.39813952592588,
+            -26.517204208142065,
+            3.9005989534542236
+          ],
+          "CG2_xyz": [
+            67.35186917696618,
+            -28.69445426236474,
+            3.985610904864957
+          ],
+          "CB_chirality_determinant": -7.7493212620079515
+        },
+        {
+          "chi1_deg": 70,
+          "min_environment_distance_A": 3.3448121418960093,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            68.62944866184112,
+            -26.515150785781483,
+            3.8593461257762245
+          ],
+          "CG2_xyz": [
+            67.22742853713876,
+            -28.477945626580695,
+            4.014595784291575
+          ],
+          "CB_chirality_determinant": -7.749321262007931
+        },
+        {
+          "chi1_deg": 80,
+          "min_environment_distance_A": 3.450133421013528,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            68.85737456552506,
+            -26.553909511153297,
+            3.8174239081572763
+          ],
+          "CG2_xyz": [
+            67.14202607565912,
+            -28.242579464432055,
+            4.037196110256828
+          ],
+          "CB_chirality_determinant": -7.7493212620079
+        },
+        {
+          "chi1_deg": 90,
+          "min_environment_distance_A": 3.4992419290974563,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            69.07499182373033,
+            -26.63230271999995,
+            3.776106085966065
+          ],
+          "CG2_xyz": [
+            67.09825670310354,
+            -27.99550725765468,
+            4.052725183292581
+          ],
+          "CB_chirality_determinant": -7.74932126200792
+        },
+        {
+          "chi1_deg": 100,
+          "min_environment_distance_A": 3.411678297091494,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            69.275688246186,
+            -26.74794847433951,
+            3.736648080322043
+          ],
+          "CG2_xyz": [
+            67.09745032970879,
+            -27.74423617022693,
+            4.060711160372731
+          ],
+          "CB_chirality_determinant": -7.749321262007914
+        },
+        {
+          "chi1_deg": 110,
+          "min_environment_distance_A": 3.378184839526211,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            69.45336577365306,
+            -26.897332936445945,
+            3.7002488027599902
+          ],
+          "CG2_xyz": [
+            67.13963145672243,
+            -27.496400946990992,
+            4.0609113916247965
+          ],
+          "CB_chirality_determinant": -7.749321262007896
+        },
+        {
+          "chi1_deg": 120,
+          "min_environment_distance_A": 3.2989688844779055,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            69.60262576436858,
+            -27.075917135030338,
+            3.668014226909707
+          ],
+          "CG2_xyz": [
+            67.2235184319448,
+            -27.259531935794218,
+            4.053319793123508
+          ],
+          "CB_chirality_determinant": -7.749321262007893
+        },
+        {
+          "chi1_deg": 130,
+          "min_environment_distance_A": 3.2289097875622246,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            69.71893302904388,
+            -27.278274879586665,
+            3.6409237840469206
+          ],
+          "CG2_xyz": [
+            67.34656239208263,
+            -27.04082628168032,
+            4.038167031747791
+          ],
+          "CB_chirality_determinant": -7.749321262007917
+        },
+        {
+          "chi1_deg": 140,
+          "min_environment_distance_A": 3.18353742231838,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            69.7987536302961,
+            -27.498257632444545,
+            3.619800603569592
+          ],
+          "CG2_xyz": [
+            67.5050247086704,
+            -26.846929245279146,
+            4.015913516484379
+          ],
+          "CB_chirality_determinant": -7.749321262007893
+        },
+        {
+          "chi1_deg": 150,
+          "min_environment_distance_A": 3.1653107769433317,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            69.8396622595474,
+            -27.729181328975034,
+            3.60528650262768
+          ],
+          "CG2_xyz": [
+            67.69409058440438,
+            -26.683732289925107,
+            3.9872354091337305
+          ],
+          "CB_chirality_determinant": -7.7493212620079515
+        },
+        {
+          "chi1_deg": 160,
+          "min_environment_distance_A": 3.152111969946053,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            69.84041592879869,
+            -27.96402946951208,
+            3.597822484833814
+          ],
+          "CG2_xyz": [
+            67.90801534832235,
+            -26.556194072525,
+            3.953004079475871
+          ],
+          "CB_chirality_determinant": -7.749321262007917
+        },
+        {
+          "chi1_deg": 170,
+          "min_environment_distance_A": 3.1546740910842193,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            69.80099173819119,
+            -28.19566631214436,
+            3.5976353405916868
+          ],
+          "CG2_xyz": [
+            68.1402990047238,
+            -26.46818977727707,
+            3.914259629140567
+          ],
+          "CB_chirality_determinant": -7.749321262007924
+        }
+      ]
+    },
+    {
+      "source": "3QKV",
+      "chain": "A",
+      "rows": [
+        {
+          "chi1_deg": -180,
+          "min_environment_distance_A": 2.8810905247265497,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            13.837072629449906,
+            -30.967468615405902,
+            5.429166043336584
+          ],
+          "CG2_xyz": [
+            12.119646080120301,
+            -29.304640716424796,
+            5.786623592753916
+          ],
+          "CB_chirality_determinant": -7.758170720963501
+        },
+        {
+          "chi1_deg": -170,
+          "min_environment_distance_A": 2.9731804001199826,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            13.762245947868431,
+            -31.186997773160815,
+            5.391511756573996
+          ],
+          "CG2_xyz": [
+            12.365819401108974,
+            -29.25368323180669,
+            5.784721951382961
+          ],
+          "CB_chirality_determinant": -7.758170720963498
+        },
+        {
+          "chi1_deg": -160,
+          "min_environment_distance_A": 3.088348826646149,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            13.649923428974848,
+            -31.390732467598045,
+            5.358560964100291
+          ],
+          "CG2_xyz": [
+            12.616880279663489,
+            -29.24548746622153,
+            5.774580446020923
+          ],
+          "CB_chirality_determinant": -7.758170720963512
+        },
+        {
+          "chi1_deg": -150,
+          "min_environment_distance_A": 3.1479278979230574,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            13.503517935667805,
+            -31.57248232312185,
+            5.331314859070878
+          ],
+          "CG2_xyz": [
+            12.865200358031904,
+            -29.280302443859373,
+            5.756507221176377
+          ],
+          "CB_chirality_determinant": -7.758170720963508
+        },
+        {
+          "chi1_deg": -140,
+          "min_environment_distance_A": 3.0034799139358426,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            13.32747792477668,
+            -31.726724962342,
+            5.310601300599881
+          ],
+          "CG2_xyz": [
+            13.103234556289015,
+            -29.357070329241914,
+            5.731051422640733
+          ],
+          "CB_chirality_determinant": -7.758170720963512
+        },
+        {
+          "chi1_deg": -130,
+          "min_environment_distance_A": 2.9138881622663275,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            13.127152282951858,
+            -31.848773800716334,
+            5.297049659679875
+          ],
+          "CG2_xyz": [
+            13.323750325771897,
+            -29.473458569018234,
+            5.69898651197124
+          ],
+          "CB_chirality_determinant": -7.758170720963498
+        },
+        {
+          "chi1_deg": -120,
+          "min_environment_distance_A": 2.887060130386724,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            12.90862780345052,
+            -31.93492044605054,
+            5.291071696062752
+          ],
+          "CG2_xyz": [
+            13.520047406411177,
+            -29.62593076541802,
+            5.661286765252964
+          ],
+          "CB_chirality_determinant": -7.758170720963501
+        },
+        {
+          "chi1_deg": -110,
+          "min_environment_distance_A": 2.9255317798725944,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            12.678544242003591,
+            -31.982547376118447,
+            5.292849047148024
+          ],
+          "CG2_xyz": [
+            13.686161410742745,
+            -29.809854127908313,
+            5.619097670212946
+          ],
+          "CB_chirality_determinant": -7.758170720963512
+        },
+        {
+          "chi1_deg": -100,
+          "min_environment_distance_A": 3.0256915965484663,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            12.443892571197738,
+            -31.990207470750324,
+            5.3023277090223475
+          ],
+          "CG2_xyz": [
+            13.817045048802727,
+            -30.019640238189563,
+            5.573701121155265
+          ],
+          "CB_chirality_determinant": -7.758170720963505
+        },
+        {
+          "chi1_deg": -90,
+          "min_environment_distance_A": 3.1788716761908016,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            12.211802563310918,
+            -31.95766798184698,
+            5.319219677341105
+          ],
+          "CG2_xyz": [
+            13.90872148747899,
+            -30.24891485145777,
+            5.5264764692512784
+          ],
+          "CB_chirality_determinant": -7.758170720963501
+        },
+        {
+          "chi1_deg": -80,
+          "min_environment_distance_A": 3.373589303681804,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            11.989326155789566,
+            -31.885917605312972,
+            5.343011698194681
+          ],
+          "CG2_xyz": [
+            13.958405184572872,
+            -30.490711574607325,
+            5.478858611652259
+          ],
+          "CB_chirality_determinant": -7.758170720963508
+        },
+        {
+          "chi1_deg": -70,
+          "min_environment_distance_A": 3.4446144132838263,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            11.783223181697721,
+            -31.777136440031835,
+            5.372980863068783
+          ],
+          "CG2_xyz": [
+            13.964586526089334,
+            -30.73768353656038,
+            5.432294392865557
+          ],
+          "CB_chirality_determinant": -7.758170720963498
+        },
+        {
+          "chi1_deg": -60,
+          "min_environment_distance_A": 3.504531817567205,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            11.59975597561003,
+            -31.634629746664718,
+            5.408216574053839
+          ],
+          "CG2_xyz": [
+            13.927077695094315,
+            -30.982326619226832,
+            5.388198643116373
+          ],
+          "CB_chirality_determinant": -7.758170720963498
+        },
+        {
+          "chi1_deg": -50,
+          "min_environment_distance_A": 3.5854570054989945,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            11.444499095744577,
+            -31.46272751897771,
+            5.447648211901698
+          ],
+          "CG2_xyz": [
+            13.84701837843721,
+            -31.217207466335235,
+            5.34791118944731
+          ],
+          "CB_chirality_determinant": -7.758170720963505
+        },
+        {
+          "chi1_deg": -40,
+          "min_environment_distance_A": 3.5401571741475015,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            11.322169943832305,
+            -31.26665291917236,
+            5.490077666249726
+          ],
+          "CG2_xyz": [
+            13.72684113794268,
+            -31.435189342201642,
+            5.312656145751669
+          ],
+          "CB_chirality_determinant": -7.758170720963505
+        },
+        {
+          "chi1_deg": -30,
+          "min_environment_distance_A": 3.3998708041414827,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            11.23648542925253,
+            -31.052363574745215,
+            5.534215739597897
+          ],
+          "CG2_xyz": [
+            13.570197498250527,
+            -31.629648977832005,
+            5.283504718692226
+          ],
+          "CB_chirality_determinant": -7.758170720963501
+        },
+        {
+          "chi1_deg": -20,
+          "min_environment_distance_A": 3.2648673821631995,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            11.190049032622301,
+            -30.82637055899105,
+            5.5787213189224705
+          ],
+          "CG2_xyz": [
+            13.381846997087298,
+            -31.79467781559902,
+            5.261342659628852
+          ],
+          "CB_chirality_determinant": -7.758170720963501
+        },
+        {
+          "chi1_deg": -10,
+          "min_environment_distance_A": 3.1401853861746525,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            11.18427170035528,
+            -30.59554055533558,
+            5.6222421247165775
+          ],
+          "CG2_xyz": [
+            13.167512569120879,
+            -31.925261537775757,
+            5.246843351511642
+          ],
+          "CB_chirality_determinant": -7.758170720963505
+        },
+        {
+          "chi1_deg": 0,
+          "min_environment_distance_A": 3.0311057539998885,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            11.219328973768926,
+            -30.366887216634257,
+            5.663455799318756
+          ],
+          "CG2_xyz": [
+            12.93370665748658,
+            -32.017432424042426,
+            5.240447348480735
+          ],
+          "CB_chirality_determinant": -7.758170720963508
+        },
+        {
+          "chi1_deg": 10,
+          "min_environment_distance_A": 2.9428432190823157,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            11.294155655350401,
+            -30.147358058879345,
+            5.701110086081345
+          ],
+          "CG2_xyz": [
+            12.687533336497909,
+            -32.068389908660535,
+            5.24234898985169
+          ],
+          "CB_chirality_determinant": -7.758170720963519
+        },
+        {
+          "chi1_deg": 20,
+          "min_environment_distance_A": 2.8800968092829264,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            11.406478174243984,
+            -29.943623364442114,
+            5.734060878555049
+          ],
+          "CG2_xyz": [
+            12.436472457943394,
+            -32.07658567424569,
+            5.252490495213729
+          ],
+          "CB_chirality_determinant": -7.758170720963515
+        },
+        {
+          "chi1_deg": 30,
+          "min_environment_distance_A": 2.8465062598940625,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            11.552883667551027,
+            -29.76187350891831,
+            5.761306983584461
+          ],
+          "CG2_xyz": [
+            12.188152379574978,
+            -32.04177069660785,
+            5.270563720058274
+          ],
+          "CB_chirality_determinant": -7.758170720963512
+        },
+        {
+          "chi1_deg": 40,
+          "min_environment_distance_A": 2.8441328618545816,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            11.728923678442152,
+            -29.607630869698163,
+            5.7820205420554585
+          ],
+          "CG2_xyz": [
+            11.950118181317867,
+            -31.965002811225304,
+            5.296019518593918
+          ],
+          "CB_chirality_determinant": -7.758170720963491
+        },
+        {
+          "chi1_deg": 50,
+          "min_environment_distance_A": 2.8731253981027085,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            11.929249320266974,
+            -29.485582031323826,
+            5.795572182975465
+          ],
+          "CG2_xyz": [
+            11.729602411834986,
+            -31.848614571448987,
+            5.328084429263411
+          ],
+          "CB_chirality_determinant": -7.758170720963505
+        },
+        {
+          "chi1_deg": 60,
+          "min_environment_distance_A": 2.9316948804810536,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            12.147773799768313,
+            -29.39943538598962,
+            5.8015501465925885
+          ],
+          "CG2_xyz": [
+            11.533305331195706,
+            -31.696142375049202,
+            5.3657841759816876
+          ],
+          "CB_chirality_determinant": -7.758170720963505
+        },
+        {
+          "chi1_deg": 70,
+          "min_environment_distance_A": 3.0164080312602946,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            12.377857361215241,
+            -29.351808455921717,
+            5.799772795507316
+          ],
+          "CG2_xyz": [
+            11.367191326864138,
+            -31.51221901255891,
+            5.407973271021705
+          ],
+          "CB_chirality_determinant": -7.758170720963501
+        },
+        {
+          "chi1_deg": 80,
+          "min_environment_distance_A": 3.1226890581190196,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            12.612509032021094,
+            -29.344148361289836,
+            5.790294133632993
+          ],
+          "CG2_xyz": [
+            11.236307688804155,
+            -31.30243290227766,
+            5.453369820079385
+          ],
+          "CB_chirality_determinant": -7.758170720963508
+        },
+        {
+          "chi1_deg": 90,
+          "min_environment_distance_A": 3.217851966757681,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            12.844599039907914,
+            -29.37668785019318,
+            5.773402165314234
+          ],
+          "CG2_xyz": [
+            11.144631250127892,
+            -31.073158289009452,
+            5.500594471983373
+          ],
+          "CB_chirality_determinant": -7.758170720963505
+        },
+        {
+          "chi1_deg": 100,
+          "min_environment_distance_A": 3.0861122045400085,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            13.067075447429266,
+            -29.448438226727188,
+            5.749610144460658
+          ],
+          "CG2_xyz": [
+            11.094947553034011,
+            -30.831361565859897,
+            5.548212329582392
+          ],
+          "CB_chirality_determinant": -7.758170720963508
+        },
+        {
+          "chi1_deg": 110,
+          "min_environment_distance_A": 3.004761441907207,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            13.273178421521111,
+            -29.557219392008324,
+            5.719640979586558
+          ],
+          "CG2_xyz": [
+            11.088766211517546,
+            -30.58438960390684,
+            5.594776548369094
+          ],
+          "CB_chirality_determinant": -7.758170720963505
+        },
+        {
+          "chi1_deg": 120,
+          "min_environment_distance_A": 2.9804588679316564,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            13.456645627608802,
+            -29.699726085375442,
+            5.684405268601502
+          ],
+          "CG2_xyz": [
+            11.126275042512566,
+            -30.33974652124039,
+            5.638872298118278
+          ],
+          "CB_chirality_determinant": -7.758170720963505
+        },
+        {
+          "chi1_deg": 130,
+          "min_environment_distance_A": 2.8932254951014937,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            13.611902507474255,
+            -29.87162831306245,
+            5.644973630753642
+          ],
+          "CG2_xyz": [
+            11.20633435916967,
+            -30.104865674131986,
+            5.67915975178734
+          ],
+          "CB_chirality_determinant": -7.758170720963508
+        },
+        {
+          "chi1_deg": 140,
+          "min_environment_distance_A": 2.8248601618152103,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            13.734231659386527,
+            -30.0677029128678,
+            5.602544176405614
+          ],
+          "CG2_xyz": [
+            11.326511599664203,
+            -29.88688379826558,
+            5.714414795482982
+          ],
+          "CB_chirality_determinant": -7.758170720963501
+        },
+        {
+          "chi1_deg": 150,
+          "min_environment_distance_A": 2.7881935837185954,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            13.819916173966302,
+            -30.28199225729495,
+            5.558406103057442
+          ],
+          "CG2_xyz": [
+            11.483155239356353,
+            -29.692424162635213,
+            5.743566222542424
+          ],
+          "CB_chirality_determinant": -7.758170720963505
+        },
+        {
+          "chi1_deg": 160,
+          "min_environment_distance_A": 2.785600980474281,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            13.866352570596531,
+            -30.50798527304911,
+            5.51390052373287
+          ],
+          "CG2_xyz": [
+            11.671505740519585,
+            -29.5273953248682,
+            5.765728281605798
+          ],
+          "CB_chirality_determinant": -7.758170720963512
+        },
+        {
+          "chi1_deg": 170,
+          "min_environment_distance_A": 2.81725435406872,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            13.872129902863552,
+            -30.738815276704578,
+            5.470379717938762
+          ],
+          "CG2_xyz": [
+            11.885840168486002,
+            -29.396811602691464,
+            5.780227589723009
+          ],
+          "CB_chirality_determinant": -7.758170720963498
+        }
+      ]
+    },
+    {
+      "source": "3QKV",
+      "chain": "B",
+      "rows": [
+        {
+          "chi1_deg": -180,
+          "min_environment_distance_A": 2.8792434130216042,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            28.073007471907264,
+            -5.220521430875092,
+            -29.451560219473944
+          ],
+          "CG2_xyz": [
+            26.46075414950609,
+            -6.072429464327304,
+            -31.038134642737322
+          ],
+          "CB_chirality_determinant": -7.7647403268765744
+        },
+        {
+          "chi1_deg": -170,
+          "min_environment_distance_A": 2.904588965577782,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            28.082121277554585,
+            -4.986843012038153,
+            -29.42872901693954
+          ],
+          "CG2_xyz": [
+            26.611146989698522,
+            -6.218266967103235,
+            -30.899156220498348
+          ],
+          "CB_chirality_determinant": -7.764740326876577
+        },
+        {
+          "chi1_deg": -160,
+          "min_environment_distance_A": 2.9525078562910556,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            28.061998345005236,
+            -4.752811447482701,
+            -29.434579065658802
+          ],
+          "CG2_xyz": [
+            26.776287998606684,
+            -6.326378094780718,
+            -30.743457740434483
+          ],
+          "CB_chirality_determinant": -7.764740326876564
+        },
+        {
+          "chi1_deg": -150,
+          "min_environment_distance_A": 3.0205151046204177,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            28.013250099382038,
+            -4.525537667872068,
+            -29.46893261486166
+          ],
+          "CG2_xyz": [
+            26.95115945024028,
+            -6.393477945452146,
+            -30.575770022075233
+          ],
+          "CB_chirality_determinant": -7.7647403268765744
+        },
+        {
+          "chi1_deg": -140,
+          "min_environment_distance_A": 3.1053053273010063,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            27.93735773146044,
+            -4.31192727199364,
+            -29.530745849339326
+          ],
+          "CG2_xyz": [
+            27.130447964030648,
+            -6.4175277241090285,
+            -30.40118817188886
+          ],
+          "CB_chirality_determinant": -7.764740326876577
+        },
+        {
+          "chi1_deg": -130,
+          "min_environment_distance_A": 3.203084400509015,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            27.83662719243636,
+            -4.1184707036341095,
+            -29.6181406052412
+          ],
+          "CG2_xyz": [
+            27.308705949210633,
+            -6.397796690396651,
+            -30.22501677105061
+          ],
+          "CB_chirality_determinant": -7.764740326876567
+        },
+        {
+          "chi1_deg": -120,
+          "min_environment_distance_A": 3.1887196712793306,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            27.714119128765923,
+            -3.9510460427293315,
+            -29.72846143713308
+          ],
+          "CG2_xyz": [
+            27.480517127103436,
+            -6.334884361789981,
+            -30.052608698427907
+          ],
+          "CB_chirality_determinant": -7.7647403268765744
+        },
+        {
+          "chi1_deg": -110,
+          "min_environment_distance_A": 3.2020092904523434,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            27.57355588597169,
+            -3.8147404028799325,
+            -29.85835630236297
+          ],
+          "CG2_xyz": [
+            27.640661102009435,
+            -6.230702297558556,
+            -29.88920248606471
+          ],
+          "CB_chirality_determinant": -7.7647403268765744
+        },
+        {
+          "chi1_deg": -100,
+          "min_environment_distance_A": 3.277149914942725,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            27.41920840705753,
+            -3.713695361978755,
+            -30.003878411180835
+          ],
+          "CG2_xyz": [
+            27.784271980287873,
+            -6.088416017005382,
+            -29.73976314903614
+          ],
+          "CB_chirality_determinant": -7.764740326876567
+        },
+        {
+          "chi1_deg": -90,
+          "min_environment_distance_A": 3.407885666566036,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            132,
+            "GLY",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            27.25576646206665,
+            -3.650981122462323,
+            -30.160606147947977
+          ],
+          "CG2_xyz": [
+            27.90698621807287,
+            -5.912348816764733,
+            -29.60883132597785
+          ],
+          "CB_chirality_determinant": -7.764740326876577
+        },
+        {
+          "chi1_deg": -80,
+          "min_environment_distance_A": 3.4257639162621722,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            27.088196151791994,
+            -3.6285032247634073,
+            -30.323777419690792
+          ],
+          "CG2_xyz": [
+            28.005075205345726,
+            -5.707850409621619,
+            -29.500385314078773
+          ],
+          "CB_chirality_determinant": -7.764740326876571
+        },
+        {
+          "chi1_deg": -70,
+          "min_environment_distance_A": 3.4637985637733473,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.92158901531658,
+            -3.6469446484292236,
+            -30.488434349886024
+          ],
+          "CG2_xyz": [
+            28.075558557863584,
+            -5.481134376195898,
+            -29.41772019053413
+          ],
+          "CB_chirality_determinant": -7.7647403268765744
+        },
+        {
+          "chi1_deg": -60,
+          "min_environment_distance_A": 3.525404101956891,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.76100732617494,
+            -3.7057450601334967,
+            -30.649573921030115
+          ],
+          "CG2_xyz": [
+            28.11629467462648,
+            -5.239089368439361,
+            -29.363347693292255
+          ],
+          "CB_chirality_determinant": -7.764740326876581
+        },
+        {
+          "chi1_deg": -50,
+          "min_environment_distance_A": 3.607561007709983,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.611330277733387,
+            -3.803117839121037,
+            -30.802299988794413
+          ],
+          "CG2_xyz": [
+            28.12604580934005,
+            -4.989069801432007,
+            -29.338919903168033
+          ],
+          "CB_chirality_determinant": -7.764740326876571
+        },
+        {
+          "chi1_deg": -40,
+          "min_environment_distance_A": 3.620631194862779,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.47710573136857,
+            -3.936104362775312,
+            -30.94197204889301
+          ],
+          "CG2_xyz": [
+            28.104515678710325,
+            -4.738672393201347,
+            -29.345179046203327
+          ],
+          "CB_chirality_determinant": -7.764740326876571
+        },
+        {
+          "chi1_deg": -30,
+          "min_environment_distance_A": 3.5160651750587073,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.362412032000897,
+            -4.100663902869513,
+            -31.064346236457293
+          ],
+          "CG2_xyz": [
+            28.052358464861726,
+            -4.495505342289271,
+            -29.38193494150429
+          ],
+          "CB_chirality_determinant": -7.764740326876564
+        },
+        {
+          "chi1_deg": -20,
+          "min_environment_distance_A": 3.410147399387132,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.27073408964783,
+            -4.291796401049025,
+            -31.165704273722444
+          ],
+          "CG2_xyz": [
+            27.971158938344217,
+            -4.266957156489275,
+            -29.448070779791582
+          ],
+          "CB_chirality_determinant": -7.764740326876577
+        },
+        {
+          "chi1_deg": -10,
+          "min_environment_distance_A": 3.306120611716381,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.204857492196503,
+            -4.503694393074372,
+            -31.242966448015803
+          ],
+          "CG2_xyz": [
+            27.863384305682086,
+            -4.059972156775931,
+            -29.541577057085195
+          ],
+          "CB_chirality_determinant": -7.7647403268765744
+        },
+        {
+          "chi1_deg": 0,
+          "min_environment_distance_A": 3.207479967973378,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.166783866725297,
+            -4.729919465683423,
+            -31.293785187268014
+          ],
+          "CG2_xyz": [
+            27.73230924455218,
+            -3.880839477626064,
+            -29.65961263246602
+          ],
+          "CB_chirality_determinant": -7.764740326876584
+        },
+        {
+          "chi1_deg": 10,
+          "min_environment_distance_A": 3.1178695025562573,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.157670061077976,
+            -4.963597884520362,
+            -31.31661638980242
+          ],
+          "CG2_xyz": [
+            27.58191640435975,
+            -3.735001974850134,
+            -29.798591054704993
+          ],
+          "CB_chirality_determinant": -7.764740326876581
+        },
+        {
+          "chi1_deg": 20,
+          "min_environment_distance_A": 3.0409214775282885,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.177792993627325,
+            -5.197629449075814,
+            -31.310766341083156
+          ],
+          "CG2_xyz": [
+            27.416775395451587,
+            -3.62689084717265,
+            -29.954289534768858
+          ],
+          "CB_chirality_determinant": -7.7647403268765744
+        },
+        {
+          "chi1_deg": 30,
+          "min_environment_distance_A": 2.9800346903857795,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.226541239250526,
+            -5.424903228686447,
+            -31.276412791880293
+          ],
+          "CG2_xyz": [
+            27.24190394381799,
+            -3.559790996501223,
+            -30.12197725312811
+          ],
+          "CB_chirality_determinant": -7.764740326876567
+        },
+        {
+          "chi1_deg": 40,
+          "min_environment_distance_A": 2.938104671333415,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.30243360717212,
+            -5.638513624564875,
+            -31.21459955740263
+          ],
+          "CG2_xyz": [
+            27.062615430027623,
+            -3.5357412178443406,
+            -30.29655910331448
+          ],
+          "CB_chirality_determinant": -7.764740326876577
+        },
+        {
+          "chi1_deg": 50,
+          "min_environment_distance_A": 2.9172418799438837,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.403164146196204,
+            -5.831970192924405,
+            -31.127204801500756
+          ],
+          "CG2_xyz": [
+            26.884357444847637,
+            -3.5554722515567176,
+            -30.472730504152736
+          ],
+          "CB_chirality_determinant": -7.764740326876571
+        },
+        {
+          "chi1_deg": 60,
+          "min_environment_distance_A": 2.9185341989813773,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.525672209866638,
+            -5.999394853829184,
+            -31.016883969608877
+          ],
+          "CG2_xyz": [
+            26.712546266954835,
+            -3.618384580163388,
+            -30.645138576775434
+          ],
+          "CB_chirality_determinant": -7.7647403268765744
+        },
+        {
+          "chi1_deg": 70,
+          "min_environment_distance_A": 2.941913486664629,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.66623545266087,
+            -6.135700493678582,
+            -30.886989104378983
+          ],
+          "CG2_xyz": [
+            26.552402292048836,
+            -3.7225666443948118,
+            -30.80854478913863
+          ],
+          "CB_chirality_determinant": -7.7647403268765744
+        },
+        {
+          "chi1_deg": 80,
+          "min_environment_distance_A": 2.9861641598887667,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.820582931575032,
+            -6.23674553457976,
+            -30.741466995561122
+          ],
+          "CG2_xyz": [
+            26.4087914137704,
+            -3.8648529249479875,
+            -30.957984126167204
+          ],
+          "CB_chirality_determinant": -7.7647403268765744
+        },
+        {
+          "chi1_deg": 90,
+          "min_environment_distance_A": 3.0490712761703214,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            26.98402487656591,
+            -6.299459774096192,
+            -30.58473925879398
+          ],
+          "CG2_xyz": [
+            26.2860771759854,
+            -4.040920125188636,
+            -31.08891594922549
+          ],
+          "CB_chirality_determinant": -7.764740326876571
+        },
+        {
+          "chi1_deg": 100,
+          "min_environment_distance_A": 3.1276663793776445,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            27.15159518684057,
+            -6.321937671795109,
+            -30.421567987051162
+          ],
+          "CG2_xyz": [
+            26.187988188712545,
+            -4.245418532331749,
+            -31.197361961124567
+          ],
+          "CB_chirality_determinant": -7.764740326876567
+        },
+        {
+          "chi1_deg": 110,
+          "min_environment_distance_A": 3.2185105085128214,
+          "nearest_mutant_atom": "OG1",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            27.31820232331598,
+            -6.303496248129292,
+            -30.25691105685593
+          ],
+          "CG2_xyz": [
+            26.117504836194687,
+            -4.472134565757471,
+            -31.28002708466921
+          ],
+          "CB_chirality_determinant": -7.7647403268765744
+        },
+        {
+          "chi1_deg": 120,
+          "min_environment_distance_A": 3.1912240182614613,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            27.47878401245762,
+            -6.244695836425018,
+            -30.09577148571184
+          ],
+          "CG2_xyz": [
+            26.07676871943179,
+            -4.714179573514008,
+            -31.334399581911086
+          ],
+          "CB_chirality_determinant": -7.7647403268765744
+        },
+        {
+          "chi1_deg": 130,
+          "min_environment_distance_A": 3.094746457569381,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            27.628461060899177,
+            -6.147323057437478,
+            -29.943045417947545
+          ],
+          "CG2_xyz": [
+            26.067017584718222,
+            -4.964199140521362,
+            -31.35882737203531
+          ],
+          "CB_chirality_determinant": -7.764740326876577
+        },
+        {
+          "chi1_deg": 140,
+          "min_environment_distance_A": 3.0117118883324596,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            27.76268560726399,
+            -6.0143365337832035,
+            -29.803373357848944
+          ],
+          "CG2_xyz": [
+            26.088547715347943,
+            -5.214596548752021,
+            -31.352568229000017
+          ],
+          "CB_chirality_determinant": -7.764740326876581
+        },
+        {
+          "chi1_deg": 150,
+          "min_environment_distance_A": 2.9458743507663114,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            27.877379306631667,
+            -5.849776993689002,
+            -29.68099917028466
+          ],
+          "CG2_xyz": [
+            26.140704929196545,
+            -5.457763599664098,
+            -31.315812333699053
+          ],
+          "CB_chirality_determinant": -7.7647403268765744
+        },
+        {
+          "chi1_deg": 160,
+          "min_environment_distance_A": 2.9004611717042064,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            27.96905724898473,
+            -5.658644495509491,
+            -29.57964113301951
+          ],
+          "CG2_xyz": [
+            26.221904455714053,
+            -5.686311785464093,
+            -31.24967649541176
+          ],
+          "CB_chirality_determinant": -7.7647403268765744
+        },
+        {
+          "chi1_deg": 170,
+          "min_environment_distance_A": 2.8778418226818365,
+          "nearest_mutant_atom": "CG2",
+          "nearest_environment_atom": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ],
+          "pairs_below_2A": 0,
+          "pairs_below_2_5A": 0,
+          "OG1_xyz": [
+            28.034933846436058,
+            -5.446746503484143,
+            -29.502378958726155
+          ],
+          "CG2_xyz": [
+            26.329679088376185,
+            -5.893296785177437,
+            -31.15617021811815
+          ],
+          "CB_chirality_determinant": -7.764740326876564
+        }
+      ]
+    }
+  ],
+  "summaries": [
+    {
+      "source": "human_predicted",
+      "chain": "A",
+      "n": 36,
+      "below2": 0,
+      "below25": 6,
+      "best": {
+        "chi1_deg": -60,
+        "min_environment_distance_A": 3.5839702842592787,
+        "nearest_mutant_atom": "CG2",
+        "nearest_environment_atom": [
+          130,
+          "ARG",
+          "N",
+          "N"
+        ],
+        "pairs_below_2A": 0,
+        "pairs_below_2_5A": 0,
+        "OG1_xyz": [
+          -15.495683404212523,
+          19.12534903908395,
+          15.472826770932187
+        ],
+        "CG2_xyz": [
+          -17.515047689018065,
+          19.098205622380906,
+          14.144761413433152
+        ],
+        "CB_chirality_determinant": -7.754621201438999
+      },
+      "rotamers": [
+        {
+          "chi": -180,
+          "min": 2.4430279397321955,
+          "pairs": 1,
+          "nearest": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ]
+        },
+        {
+          "chi": -60,
+          "min": 3.5839702842592787,
+          "pairs": 0,
+          "nearest": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ]
+        },
+        {
+          "chi": 60,
+          "min": 2.5007833838101505,
+          "pairs": 0,
+          "nearest": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "2VYA",
+      "chain": "A",
+      "n": 36,
+      "below2": 0,
+      "below25": 0,
+      "best": {
+        "chi1_deg": -60,
+        "min_environment_distance_A": 3.5365716906772273,
+        "nearest_mutant_atom": "OG1",
+        "nearest_environment_atom": [
+          176,
+          "LEU",
+          "O",
+          "O"
+        ],
+        "pairs_below_2A": 0,
+        "pairs_below_2_5A": 0,
+        "OG1_xyz": [
+          80.35538482031185,
+          -3.558882954011903,
+          -34.876786746056986
+        ],
+        "CG2_xyz": [
+          81.6726275179022,
+          -5.301720136297628,
+          -33.84251564750747
+        ],
+        "CB_chirality_determinant": -7.747445395561713
+      },
+      "rotamers": [
+        {
+          "chi": -180,
+          "min": 2.66957698047166,
+          "pairs": 0,
+          "nearest": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ]
+        },
+        {
+          "chi": -60,
+          "min": 3.5365716906772273,
+          "pairs": 0,
+          "nearest": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ]
+        },
+        {
+          "chi": 60,
+          "min": 2.703737820143301,
+          "pairs": 0,
+          "nearest": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "2VYA",
+      "chain": "B",
+      "n": 36,
+      "below2": 0,
+      "below25": 0,
+      "best": {
+        "chi1_deg": -20,
+        "min_environment_distance_A": 3.7270484938891304,
+        "nearest_mutant_atom": "OG1",
+        "nearest_environment_atom": [
+          128,
+          "ALA",
+          "C",
+          "C"
+        ],
+        "pairs_below_2A": 0,
+        "pairs_below_2_5A": 0,
+        "OG1_xyz": [
+          67.19578673792968,
+          -27.75265205395616,
+          4.076808480624009
+        ],
+        "CG2_xyz": [
+          69.11645360622083,
+          -29.158437320936244,
+          3.6559367212982625
+        ],
+        "CB_chirality_determinant": -7.749321262007911
+      },
+      "rotamers": [
+        {
+          "chi": -180,
+          "min": 3.1982723420296275,
+          "pairs": 0,
+          "nearest": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ]
+        },
+        {
+          "chi": -60,
+          "min": 3.292089562190612,
+          "pairs": 0,
+          "nearest": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ]
+        },
+        {
+          "chi": 60,
+          "min": 3.270013476208805,
+          "pairs": 0,
+          "nearest": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "3QKV",
+      "chain": "A",
+      "n": 36,
+      "below2": 0,
+      "below25": 0,
+      "best": {
+        "chi1_deg": -50,
+        "min_environment_distance_A": 3.5854570054989945,
+        "nearest_mutant_atom": "CG2",
+        "nearest_environment_atom": [
+          130,
+          "ARG",
+          "N",
+          "N"
+        ],
+        "pairs_below_2A": 0,
+        "pairs_below_2_5A": 0,
+        "OG1_xyz": [
+          11.444499095744577,
+          -31.46272751897771,
+          5.447648211901698
+        ],
+        "CG2_xyz": [
+          13.84701837843721,
+          -31.217207466335235,
+          5.34791118944731
+        ],
+        "CB_chirality_determinant": -7.758170720963505
+      },
+      "rotamers": [
+        {
+          "chi": -180,
+          "min": 2.8810905247265497,
+          "pairs": 0,
+          "nearest": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ]
+        },
+        {
+          "chi": -60,
+          "min": 3.504531817567205,
+          "pairs": 0,
+          "nearest": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ]
+        },
+        {
+          "chi": 60,
+          "min": 2.9316948804810536,
+          "pairs": 0,
+          "nearest": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "3QKV",
+      "chain": "B",
+      "n": 36,
+      "below2": 0,
+      "below25": 0,
+      "best": {
+        "chi1_deg": -40,
+        "min_environment_distance_A": 3.620631194862779,
+        "nearest_mutant_atom": "OG1",
+        "nearest_environment_atom": [
+          176,
+          "LEU",
+          "O",
+          "O"
+        ],
+        "pairs_below_2A": 0,
+        "pairs_below_2_5A": 0,
+        "OG1_xyz": [
+          26.47710573136857,
+          -3.936104362775312,
+          -30.94197204889301
+        ],
+        "CG2_xyz": [
+          28.104515678710325,
+          -4.738672393201347,
+          -29.345179046203327
+        ],
+        "CB_chirality_determinant": -7.764740326876571
+      },
+      "rotamers": [
+        {
+          "chi": -180,
+          "min": 2.8792434130216042,
+          "pairs": 0,
+          "nearest": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ]
+        },
+        {
+          "chi": -60,
+          "min": 3.525404101956891,
+          "pairs": 0,
+          "nearest": [
+            130,
+            "ARG",
+            "N",
+            "N"
+          ]
+        },
+        {
+          "chi": 60,
+          "min": 2.9185341989813773,
+          "pairs": 0,
+          "nearest": [
+            176,
+            "LEU",
+            "O",
+            "O"
+          ]
+        }
+      ]
+    }
+  ]
+}
