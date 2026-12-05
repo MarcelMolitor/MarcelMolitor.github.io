@@ -1,0 +1,145 @@
+{
+  "scope": "Descriptive failure decomposition and two-ps block summaries for three short MD trajectories",
+  "source_blob": "bc0ab81576d556217b42ffdc3e8c87c994aebff5",
+  "rows": [
+    {
+      "start": 60,
+      "seed": 324420,
+      "n": 101,
+      "counts": {
+        "OO_min": 0,
+        "OO_max": 93,
+        "HO_max": 96,
+        "DHA_min": 101,
+        "COA_min": 0
+      },
+      "sole_failure": {
+        "OO_min": 0,
+        "OO_max": 0,
+        "HO_max": 0,
+        "DHA_min": 5,
+        "COA_min": 0
+      },
+      "blocks": [
+        {
+          "start_ps": 0,
+          "n": 20,
+          "pass": 0
+        },
+        {
+          "start_ps": 2,
+          "n": 20,
+          "pass": 0
+        },
+        {
+          "start_ps": 4,
+          "n": 20,
+          "pass": 0
+        },
+        {
+          "start_ps": 6,
+          "n": 20,
+          "pass": 0
+        },
+        {
+          "start_ps": 8,
+          "n": 21,
+          "pass": 0
+        }
+      ]
+    },
+    {
+      "start": 60,
+      "seed": 324421,
+      "n": 101,
+      "counts": {
+        "OO_min": 0,
+        "OO_max": 92,
+        "HO_max": 94,
+        "DHA_min": 96,
+        "COA_min": 0
+      },
+      "sole_failure": {
+        "OO_min": 0,
+        "OO_max": 0,
+        "HO_max": 0,
+        "DHA_min": 2,
+        "COA_min": 0
+      },
+      "blocks": [
+        {
+          "start_ps": 0,
+          "n": 20,
+          "pass": 0
+        },
+        {
+          "start_ps": 2,
+          "n": 20,
+          "pass": 4
+        },
+        {
+          "start_ps": 4,
+          "n": 20,
+          "pass": 1
+        },
+        {
+          "start_ps": 6,
+          "n": 20,
+          "pass": 0
+        },
+        {
+          "start_ps": 8,
+          "n": 21,
+          "pass": 0
+        }
+      ]
+    },
+    {
+      "start": -60,
+      "seed": 324420,
+      "n": 101,
+      "counts": {
+        "OO_min": 1,
+        "OO_max": 13,
+        "HO_max": 19,
+        "DHA_min": 54,
+        "COA_min": 0
+      },
+      "sole_failure": {
+        "OO_min": 1,
+        "OO_max": 0,
+        "HO_max": 0,
+        "DHA_min": 37,
+        "COA_min": 0
+      },
+      "blocks": [
+        {
+          "start_ps": 0,
+          "n": 20,
+          "pass": 4
+        },
+        {
+          "start_ps": 2,
+          "n": 20,
+          "pass": 9
+        },
+        {
+          "start_ps": 4,
+          "n": 20,
+          "pass": 11
+        },
+        {
+          "start_ps": 6,
+          "n": 20,
+          "pass": 13
+        },
+        {
+          "start_ps": 8,
+          "n": 21,
+          "pass": 7
+        }
+      ]
+    }
+  ],
+  "limitations": "Failures overlap; blocks and frames not independent; no statistical inference, fourth run pending. Final block includes endpoint at 10 ps."
+}
