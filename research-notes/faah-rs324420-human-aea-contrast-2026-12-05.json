@@ -1,0 +1,101 @@
+{
+  "scope": "Descriptive comparison of previously curated peripheral AEA study records, not newly verified primary literature or systematic review",
+  "source": {
+    "path": "ecs-bioinformatik/bio005_variants.json",
+    "blob": "eb8dd5b75774e61d69f8674d0993d6b293e94c8c"
+  },
+  "records": [
+    {
+      "pmid": "20098695",
+      "year": 2010,
+      "doi": "10.1371/journal.pone.0008792",
+      "matrix": "plasma",
+      "comparison": "AC/AA versus CC",
+      "geometric_means_pmol_ml": {
+        "A_carriers": 15.1,
+        "CC": 13.3
+      },
+      "p": 0.04,
+      "limitation": "Obesity-related cohort; peripheral measurements; not brain concentrations.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/20098695/"
+    },
+    {
+      "pmid": "26561012",
+      "year": 2015,
+      "n": 200,
+      "matrix": "fasting plasma",
+      "finding": "Positive association of AA genotype with AEA concentration.",
+      "limitation": "Observational metabolic cohort; no causal individual prediction.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/26561012/"
+    },
+    {
+      "pmid": "27716956",
+      "year": 2016,
+      "matrix": "serum",
+      "finding": "Higher AEA in A carriers during stress challenge in PTSD and comorbid alcohol dependence cohort.",
+      "limitation": "Clinical cohort and stress paradigm limit generalization.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27716956/"
+    },
+    {
+      "pmid": "36932421",
+      "year": 2023,
+      "n": 59,
+      "matrix": "plasma",
+      "finding": "No significant FAAH genotype-dependent difference confirmed.",
+      "limitation": "Small healthy volunteer cohort; null result does not prove equivalence.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/36932421/",
+      "result_annotation": {
+        "status": "null_reported",
+        "note": "No significant genotype-dependent difference reported in this cohort; not evidence of equivalence.",
+        "basis": "Existing catalog summary only; primary publication not independently checked in this annotation pass."
+      }
+    },
+    {
+      "pmcid": "PMC10743563",
+      "year": 2023,
+      "matrix": "plasma",
+      "comparison": "A carriers versus CC within healthy controls",
+      "means_pmol_ml": {
+        "A_carriers": 0.85,
+        "CC": 0.56
+      },
+      "sd_pmol_ml": {
+        "A_carriers": 0.35,
+        "CC": 0.16
+      },
+      "p": 0.002,
+      "limitation": "Subgroup finding; expected contrast not observed in patient group. No diagnostic interpretation.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10743563/",
+      "result_annotation": {
+        "status": "mixed_reported",
+        "note": "Contrast reported in healthy controls but not in patient group; subgroup differences require formal interaction testing.",
+        "basis": "Existing catalog summary only; primary publication not independently checked in this annotation pass."
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "id": "20098695",
+      "mean_type": "geometric",
+      "comparison": "AC/AA versus CC",
+      "carrier": 15.1,
+      "CC": 13.3,
+      "ratio": 1.1353383458646615,
+      "relative_percent": 13.533834586466153,
+      "p": 0.04,
+      "limitation": "Obesity-related cohort; peripheral measurements; not brain concentrations."
+    },
+    {
+      "id": "PMC10743563",
+      "mean_type": "arithmetic",
+      "comparison": "A carriers versus CC within healthy controls",
+      "carrier": 0.85,
+      "CC": 0.56,
+      "ratio": 1.5178571428571426,
+      "relative_percent": 51.785714285714256,
+      "p": 0.002,
+      "limitation": "Subgroup finding; expected contrast not observed in patient group. No diagnostic interpretation."
+    }
+  ],
+  "limitations": "Different cohorts, matrices, assays, sample conditions, means, subgroup definitions and reporting; no pooling, no inference of brain AEA or individual genotype effect. No separation of AC and AA in pooled contrasts. Null results do not prove equivalence. No formal genotype-by-cohort interaction established."
+}
