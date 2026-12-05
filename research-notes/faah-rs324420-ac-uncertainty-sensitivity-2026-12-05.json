@@ -1,0 +1,146 @@
+{
+  "status": "Illustrative first-order uncertainty propagation, not inference",
+  "input": "faah-rs324420-lipid-genotype-2026-12-05.json",
+  "source": {
+    "doi": "10.1093/hmg/ddab002",
+    "pmid": 33437986,
+    "tables": [
+      "S9",
+      "S14"
+    ],
+    "url": "https://ora.ox.ac.uk/objects/uuid%3A411f8f53-5771-4738-a698-5cfe66876637/files/rxk81jk60q",
+    "verification": "Parsed PDF table text inspected; page screenshot unavailable."
+  },
+  "method": "Residual AC - prediction(CC,AA); delta-method derivatives. Zero covariance is an illustrative scenario only; unknown correlation bounds use triangle inequality on weighted marginal SE terms.",
+  "rows": [
+    {
+      "lipid": "PEA",
+      "models": [
+        {
+          "model": "arithmetic",
+          "prediction": 1993.27,
+          "residual": 22.059999999999945,
+          "zero_covariance_delta_se": 139.17096078205392,
+          "absolute_residual_over_se": 0.15851007908572676,
+          "maximum_linearized_se": 216.945,
+          "minimum_linearized_se": 2.444999999999993
+        },
+        {
+          "model": "geometric",
+          "prediction": 1983.1755268760253,
+          "residual": 32.15447312397464,
+          "zero_covariance_delta_se": 131.5888790447627,
+          "absolute_residual_over_se": 0.24435555160430103,
+          "maximum_linearized_se": 209.12524091397728,
+          "minimum_linearized_se": 0
+        },
+        {
+          "model": "harmonic",
+          "prediction": 1973.13217496877,
+          "residual": 42.19782503122997,
+          "zero_covariance_delta_se": 124.5612309142966,
+          "absolute_residual_over_se": 0.3387717407855728,
+          "maximum_linearized_se": 201.38121787243904,
+          "minimum_linearized_se": 0
+        }
+      ]
+    },
+    {
+      "lipid": "VEA",
+      "models": [
+        {
+          "model": "arithmetic",
+          "prediction": 292.65500000000003,
+          "residual": -6.435000000000002,
+          "zero_covariance_delta_se": 30.866151768563572,
+          "absolute_residual_over_se": 0.20848079955836588,
+          "maximum_linearized_se": 46.795,
+          "minimum_linearized_se": 3.7749999999999986
+        },
+        {
+          "model": "geometric",
+          "prediction": 285.2435818734578,
+          "residual": 0.976418126542228,
+          "zero_covariance_delta_se": 27.01733881440717,
+          "absolute_residual_over_se": 0.03614042571881827,
+          "maximum_linearized_se": 42.76176745094901,
+          "minimum_linearized_se": 0
+        },
+        {
+          "model": "harmonic",
+          "prediction": 278.01985614460716,
+          "residual": 8.200143855392866,
+          "zero_covariance_delta_se": 23.85719533447681,
+          "absolute_residual_over_se": 0.3437178486585375,
+          "maximum_linearized_se": 38.913809991814816,
+          "minimum_linearized_se": 0
+        }
+      ]
+    },
+    {
+      "lipid": "DHEA",
+      "models": [
+        {
+          "model": "arithmetic",
+          "prediction": 420.07500000000005,
+          "residual": -40.84500000000003,
+          "zero_covariance_delta_se": 40.1725385058002,
+          "absolute_residual_over_se": 1.0167393328679675,
+          "maximum_linearized_se": 58.06999999999999,
+          "minimum_linearized_se": 14
+        },
+        {
+          "model": "geometric",
+          "prediction": 408.2413692902766,
+          "residual": -29.011369290276605,
+          "zero_covariance_delta_se": 33.67316052295851,
+          "absolute_residual_over_se": 0.8615576571880303,
+          "maximum_linearized_se": 51.73163861227849,
+          "minimum_linearized_se": 4.949326720137002
+        },
+        {
+          "model": "harmonic",
+          "prediction": 396.74109528060467,
+          "residual": -17.51109528060465,
+          "zero_covariance_delta_se": 28.13665752081002,
+          "absolute_residual_over_se": 0.6223587598368198,
+          "maximum_linearized_se": 45.71782410435467,
+          "minimum_linearized_se": 0
+        }
+      ]
+    },
+    {
+      "lipid": "LEA",
+      "models": [
+        {
+          "model": "arithmetic",
+          "prediction": 688.125,
+          "residual": -27.11500000000001,
+          "zero_covariance_delta_se": 54.69548358868399,
+          "absolute_residual_over_se": 0.4957447712485325,
+          "maximum_linearized_se": 84.515,
+          "minimum_linearized_se": 3.614999999999995
+        },
+        {
+          "model": "geometric",
+          "prediction": 680.1922532637371,
+          "residual": -19.182253263737152,
+          "zero_covariance_delta_se": 50.128580745367096,
+          "absolute_residual_over_se": 0.38266100852077256,
+          "maximum_linearized_se": 79.83879023624627,
+          "minimum_linearized_se": 0
+        },
+        {
+          "model": "harmonic",
+          "prediction": 672.3509557129883,
+          "residual": -11.340955712988261,
+          "zero_covariance_delta_se": 46.0931489698713,
+          "absolute_residual_over_se": 0.24604428133997214,
+          "maximum_linearized_se": 75.2632824638871,
+          "minimum_linearized_se": 0
+        }
+      ]
+    }
+  ],
+  "limitations": "Reported marginal SEs reused without primary-source reinspection. Family dependence, cross-genotype and cross-lipid covariance unknown. Delta approximation, not confidence intervals or hypothesis tests. Selected four lipids, no external validation."
+}
