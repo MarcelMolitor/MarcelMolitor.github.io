@@ -1,0 +1,155 @@
+{
+  "status": "Illustrative classification of three exact fixed model predictions, not experimental power analysis",
+  "input": "faah-rs324420-tracer-three-model-design-2026-12-05.json",
+  "assumptions": [
+    "Gaussian additive error on normalized tracer fraction",
+    "same known SD across classes",
+    "nearest predicted mean classifier",
+    "equal priors for average accuracy",
+    "independent repeats with unchanged prediction and no systematic error"
+  ],
+  "method": "For adjacent mean gaps g1,g2 and measurement SD sigma, middle-class accuracy=Phi(g1/(2sigma))+Phi(g2/(2sigma))-1. Conservative sufficient SE for 95% accuracy in every class=min(g1,g2)/(2*1.95996398454). Independent repeats illustrative n=ceil((sigma/SE_target)^2).",
+  "rows": [
+    {
+      "lipid": "PEA",
+      "t": 1.105,
+      "gaps": [
+        0.03703894401733798,
+        0.03703954718492952
+      ],
+      "conservative_SE_for_95pct_each_class": 0.009448883833962632,
+      "scenarios": [
+        {
+          "sigma": 0.01,
+          "mean_accuracy_equal_priors": 0.9573125893881637,
+          "worst_class_accuracy": 0.9359688840822455,
+          "conservative_independent_repeats_for_95pct": 2
+        },
+        {
+          "sigma": 0.02,
+          "mean_accuracy_equal_priors": 0.7636961773497616,
+          "worst_class_accuracy": 0.6455442660246424,
+          "conservative_independent_repeats_for_95pct": 5
+        },
+        {
+          "sigma": 0.03,
+          "mean_accuracy_equal_priors": 0.6419846277185058,
+          "worst_class_accuracy": 0.4629769415777587,
+          "conservative_independent_repeats_for_95pct": 11
+        },
+        {
+          "sigma": 0.05,
+          "mean_accuracy_equal_priors": 0.5259398634814997,
+          "worst_class_accuracy": 0.28890979522224947,
+          "conservative_independent_repeats_for_95pct": 29
+        }
+      ]
+    },
+    {
+      "lipid": "VEA",
+      "t": 1.25,
+      "gaps": [
+        0.08296516976536678,
+        0.08296580520192803
+      ],
+      "conservative_SE_for_95pct_each_class": 0.021164973035164864,
+      "scenarios": [
+        {
+          "sigma": 0.01,
+          "mean_accuracy_equal_priors": 0.9999776542907622,
+          "worst_class_accuracy": 0.9999664814361433,
+          "conservative_independent_repeats_for_95pct": 1
+        },
+        {
+          "sigma": 0.02,
+          "mean_accuracy_equal_priors": 0.9746223731442051,
+          "worst_class_accuracy": 0.9619335597163077,
+          "conservative_independent_repeats_for_95pct": 1
+        },
+        {
+          "sigma": 0.03,
+          "mean_accuracy_equal_priors": 0.8888405645731557,
+          "worst_class_accuracy": 0.8332608468597336,
+          "conservative_independent_repeats_for_95pct": 3
+        },
+        {
+          "sigma": 0.05,
+          "mean_accuracy_equal_priors": 0.7288441155276518,
+          "worst_class_accuracy": 0.5932661732914777,
+          "conservative_independent_repeats_for_95pct": 6
+        }
+      ]
+    },
+    {
+      "lipid": "DHEA",
+      "t": 1.265,
+      "gaps": [
+        0.08751915481931305,
+        0.08752636533323604
+      ],
+      "conservative_SE_for_95pct_each_class": 0.022326725263743463,
+      "scenarios": [
+        {
+          "sigma": 0.01,
+          "mean_accuracy_equal_priors": 0.9999919402622194,
+          "worst_class_accuracy": 0.9999879103933291,
+          "conservative_independent_repeats_for_95pct": 1
+        },
+        {
+          "sigma": 0.02,
+          "mean_accuracy_equal_priors": 0.9808903494947444,
+          "worst_class_accuracy": 0.9713355242421167,
+          "conservative_independent_repeats_for_95pct": 1
+        },
+        {
+          "sigma": 0.03,
+          "mean_accuracy_equal_priors": 0.9035704761074514,
+          "worst_class_accuracy": 0.8553557141611772,
+          "conservative_independent_repeats_for_95pct": 2
+        },
+        {
+          "sigma": 0.05,
+          "mean_accuracy_equal_priors": 0.745700004846413,
+          "worst_class_accuracy": 0.6185500072696195,
+          "conservative_independent_repeats_for_95pct": 6
+        }
+      ]
+    },
+    {
+      "lipid": "LEA",
+      "t": 1.163,
+      "gaps": [
+        0.05591456682872731,
+        0.0559114884932691
+      ],
+      "conservative_SE_for_95pct_each_class": 0.014263396912977313,
+      "scenarios": [
+        {
+          "sigma": 0.01,
+          "mean_accuracy_equal_priors": 0.9965469041471678,
+          "worst_class_accuracy": 0.9948203562207518,
+          "conservative_independent_repeats_for_95pct": 1
+        },
+        {
+          "sigma": 0.02,
+          "mean_accuracy_equal_priors": 0.8918896517506161,
+          "worst_class_accuracy": 0.8378344776259241,
+          "conservative_independent_repeats_for_95pct": 2
+        },
+        {
+          "sigma": 0.03,
+          "mean_accuracy_equal_priors": 0.7657356395390229,
+          "worst_class_accuracy": 0.6486034593085344,
+          "conservative_independent_repeats_for_95pct": 5
+        },
+        {
+          "sigma": 0.05,
+          "mean_accuracy_equal_priors": 0.6159515064559917,
+          "worst_class_accuracy": 0.4239272596839876,
+          "conservative_independent_repeats_for_95pct": 13
+        }
+      ]
+    }
+  ],
+  "limitations": "No empirical assay noise, parameter uncertainty, biological variance, baseline normalization uncertainty or physical time calibration. Repeats are hypothetical independent measurements, not required biological sample sizes. No inferential power or experimental validation."
+}
