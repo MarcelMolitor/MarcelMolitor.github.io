@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSE173337 sample-level library workflow clarification | MOLITOR Research</title>
+<meta name="description" content="Sample record review confirms NextSeq 500 and SMART-Seq2 low-input workflow metadata in a Cnr2 knockout baseline sample as well as a WT baseline sample.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-sample-workflow-clarification.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · SAMPLE WORKFLOW CLARIFICATION · 5 DECEMBER 2026</p>
+<h1>GSE173337: sample-level sequencing workflow clarification</h1>
+<p>MOL-ECS-035 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Targeted GEO sample-record audit. No expression matrix reprocessing or differential-expression calculation is claimed.</p></header>
+<section><h2>1. A concrete correction to the platform audit</h2>
+<p>The sample record for <strong>GSM5266049 (2050_Unstim_CB2_KO)</strong> identifies the instrument as Illumina NextSeq 500 and platform GPL19057. Its extraction-protocol description distinguishes standard-input TruSeq RNA libraries sequenced on HiSeq 1500 from low-input SMART-Seq2 libraries sequenced on NextSeq 500. The same record therefore confirms that a NextSeq 500 sample occurs in the Cnr2-knockout baseline group, not only among the additional WT controls.</p>
+<p>The record for <strong>GSM5266059 (2186_Unstim_wt)</strong> also identifies NextSeq 500 / GPL19057 and documents the low-input SMART-Seq2 workflow. Thus the presence of NextSeq samples in both WT and KO baseline groups is directly supported by sample records.</p>
+<p class="notice"><strong>Interpretation:</strong> This rules out the earlier simplistic statement that the NextSeq workflow is confined to the three additional WT controls. It does not yet demonstrate that platform and library protocol are balanced across all eight genotype/condition groups. Nor does it prove that the two baseline samples are matched biological replicates.</p></section>
+<section><h2>2. Confirmed records and remaining metadata gaps</h2>
+<table><thead><tr><th>GEO sample</th><th>Biological group</th><th>Instrument/platform</th><th>Protocol evidence</th></tr></thead><tbody>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266049">GSM5266049</a></td><td>CB2-KO, unstimulated</td><td>NextSeq 500 / GPL19057</td><td>Sample record describes low-input SMART-Seq2 route for NextSeq 500</td></tr>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266059">GSM5266059</a></td><td>WT, unstimulated</td><td>NextSeq 500 / GPL19057</td><td>Low-input SMART-Seq2 route documented</td></tr>
+<tr><td>Other 25 samples</td><td>All remaining groups</td><td>Not transcribed here</td><td>Must inspect individual GEO records before complete sample sheet is called verified</td></tr>
+</tbody></table>
+<p>GSE173337 lists 27 samples and two platforms overall: HiSeq 1500 (GPL18480) and NextSeq 500 (GPL19057). The series-level listing alone does not provide a complete platform-by-condition contingency table.</p></section>
+<section><h2>3. Analysis implications</h2><ul>
+<li>Do not assume that the platform factor is perfectly confounded with genotype: NextSeq occurs in at least one WT and one KO baseline sample.</li>
+<li>Do not assume that the platform factor is balanced: the remaining sample records and experimental-day labels have not yet been exhaustively reconciled.</li>
+<li>Library preparation and input amount may matter in addition to instrument model; record both separately.</li>
+<li>Check whether platform, library protocol and experiment day are aliased with stimulus or genotype before fitting the interaction model.</li>
+<li>If a technical factor is perfectly confounded with a contrast, that contrast is not identifiable from these samples without external assumptions.</li>
+<li>Use raw integer counts for a new count model; use the provided normalized matrix only for descriptive exploration unless its processing and sample alignment are independently validated.</li>
+</ul></section>
+<section><h2>4. Immediate next action</h2><ol>
+<li>Export all 27 GSM records and create a sample sheet with accession, genotype, stimulus, platform, instrument, input amount, library preparation, sequencing chemistry and experiment day.</li>
+<li>Cross-check the sample sheet against the paper's methods and supplementary material.</li>
+<li>Tabulate platform/protocol by genotype × stimulus, then inspect rank and aliasing of the proposed design matrix.</li>
+<li>Only after that, select the defensible subset or model for LAMP1, LAMP2, CTSB, CTSD, HEXB, TFEB, NFE2L2 and HMOX1.</li>
+</ol></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266049">GEO GSM5266049</a> — Cnr2-KO unstimulated sample; NextSeq 500 / GPL19057.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266059">GEO GSM5266059</a> — WT unstimulated sample; NextSeq 500 / GPL19057.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — 27 samples; two platforms.</li>
+<li><a href="/research-notes/gse173337-platform-audit.html">MOL-ECS-034 platform audit</a>.</li>
+<li><a href="/research-notes/gse173337-analysis-specification.html">MOL-ECS-033 analysis specification</a>.</li>
+</ul><p><strong>Status:</strong> Two sample-level records independently confirm NextSeq 500 in WT and Cnr2-KO baseline groups. Complete 27-sample metadata table and expression analysis remain pending. No new biological result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
