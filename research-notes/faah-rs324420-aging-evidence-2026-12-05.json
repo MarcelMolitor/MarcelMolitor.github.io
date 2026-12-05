@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-05",
+  "variant": {
+    "rsid": "rs324420",
+    "transcript": "NM_001441.3:c.385C>A",
+    "protein": "NP_001432.2:p.Pro129Thr",
+    "GRCh38": "NC_000001.11:g.46405089C>A",
+    "GRCh37": "NC_000001.10:g.46870761C>A",
+    "source": "https://www.ncbi.nlm.nih.gov/clinvar/RCV003974803.2/",
+    "condition_specific_classification": "Benign; one submission, no assertion criteria provided; not a global assessment of complex trait effects"
+  },
+  "aging": {
+    "pmid": 42127232,
+    "doi": "10.1097/WAD.0000000000000723",
+    "n": 1507,
+    "cognitively_normal": 631,
+    "AD_or_MCI": 876,
+    "followup_months": 48,
+    "amyloid_pet_suvr_threshold": 1.11,
+    "design": "observational cross-sectional and longitudinal interaction models",
+    "finding": "Abstract reports amyloid-dependent associations with brain volume and cognitive decline.",
+    "verification": "Abstract/search record only; full text, effect sizes, multiplicity and replication not assessed."
+  }
+}
