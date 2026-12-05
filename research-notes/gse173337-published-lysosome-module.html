@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Published lysosome co-expression signal in CB2-deficient microglia | MOLITOR Research</title>
+<meta name="description" content="Critical update to the GSE173337 research program: the original Reusch et al. study already reports a CB2-deficient co-expression module enriched for lysosome and oxidative-stress pathways.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-published-lysosome-module.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · LITERATURE FINDING / HYPOTHESIS REFINEMENT · 5 DECEMBER 2026</p>
+<h1>GSE173337: the published CB2-deficient lysosome co-expression signal</h1>
+<p>MOL-ECS-049 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Critical literature correction and secondary-analysis specification. No new gene-level reanalysis is claimed.</p></header>
+<section><h2>1. A relevant lysosome signal is already reported in the original paper</h2>
+<p>Reusch et al. (Glia, 2022; DOI 10.1002/glia.24089) performed co-expression network analysis on the GSE173337 bulk RNA-seq data. They report seven co-expression modules. The <strong>maroon module</strong> is described as specific for CB2-deficient microglia and enriched for the KEGG pathway <strong>“lysosome”</strong> and the GO term <strong>“response to oxidative stress”</strong>. The module includes <em>Cnr2</em> among its co-expressed genes.</p>
+<p class="notice"><strong>Correction to our earlier framing:</strong> It is inaccurate to say that the original study did not report a lysosome-related signal. It did report a lysosome-enriched co-expression module associated with CB2 deficiency. What remains unestablished is the precise contribution and direction of individual lysosomal genes, whether the signal is driven by baseline or particular stimuli, and whether transcript changes correspond to lysosomal function.</p></section>
+<section><h2>2. What the published module does and does not establish</h2>
+<table><thead><tr><th>Published observation</th><th>What can be concluded</th><th>What cannot yet be concluded</th></tr></thead><tbody>
+<tr><td>Maroon module associated with CB2-deficient microglia</td><td>A coordinated expression module differs with Cnr2 loss in the analyzed dataset.</td><td>That every lysosomal gene is up- or down-regulated, or that CB2 directly controls them.</td></tr>
+<tr><td>KEGG “lysosome” enrichment</td><td>Module genes are over-represented in a lysosome pathway annotation.</td><td>Increased lysosome number, improved/decreased degradation, acidification or lysosomal flux.</td></tr>
+<tr><td>GO “response to oxidative stress” enrichment</td><td>The module overlaps oxidative-stress response annotations.</td><td>Measured ROS concentration, redox state or oxidative damage.</td></tr>
+<tr><td>Cnr2 occurs within the module</td><td>Cnr2 expression covaries with module membership in this network.</td><td>Direction of causality or a receptor-to-lysosome molecular mechanism.</td></tr>
+</tbody></table></section>
+<section><h2>3. The next question is now more specific</h2>
+<p>Rather than asking only whether a lysosomal signal exists, ask:</p>
+<p><strong>Which genes drive the published maroon-module lysosome enrichment, and is their expression pattern stable across unstimulated, LPS/IFN-γ, Poly(I:C) and CpG conditions?</strong></p>
+<p>This is a targeted follow-up to the original network analysis, not an independent replication unless the original module membership is reconstructed from the data.</p></section>
+<section><h2>4. Reanalysis plan</h2><ol>
+<li>Obtain Appendix S1 (supporting information) and identify the complete maroon-module gene membership and pathway enrichment table, if provided.</li>
+<li>Recover the original CoCena2 settings from the paper: top 15,000 variable genes; Pearson correlation p &lt; 0.05; correlation coefficient threshold 0.888; R² threshold 0.832; Louvain community detection; 20 clustering repetitions.</li>
+<li>Determine whether the original module membership file is available. If not, reconstruct the network from a correctly mapped expression matrix and clearly label it as a reconstruction.</li>
+<li>Map maroon-module genes to current mouse gene symbols and identify the exact KEGG lysosome and oxidative-stress members.</li>
+<li>Plot module score and individual lysosomal genes across all eight genotype × stimulus groups, keeping the six WT controls and experiment-day structure explicit.</li>
+<li>Test genotype × stimulus interactions only after library protocol/platform/day confounding and model rank have been resolved.</li>
+<li>Use leave-one-sample-out and WT-baseline sensitivity analyses to assess whether the module pattern depends on individual controls.</li>
+<li>Validate any coherent gene-level pattern independently; functional lysosome claims require assays such as lysosomal pH, cathepsin activity, TFEB localization or autophagic flux.</li>
+</ol></section>
+<section><h2>5. Priority genes for the targeted follow-up</h2>
+<p>Retain the pre-specified panel: Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb, Atp6v1a, Atp6v1b2, Atp6v0d1, Tfeb, Tfe3, Mcoln1, Sqstm1, Map1lc3b, Atg5, Atg7 and Rab7a. Do not assume all these genes belong to the maroon module; verify membership against the original supplementary material or a transparent reconstruction.</p></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/glia.24089">Reusch et al., Glia 2022, DOI 10.1002/glia.24089</a> — section 3.2 and co-expression module enrichment; maroon module, KEGG lysosome and GO oxidative stress.</li>
+<li><a href="https://pub.dzne.de/record/162605/files/DZNE-2021-01301.pdf">Open full-text PDF</a> — published methods and results.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — source RNA-seq series.</li>
+<li><a href="/research-notes/cb2-p38-endosomal-tlr-lysosome-framework.html">MOL-ECS-048 CB2–p38–TLR–lysosome framework</a>.</li>
+<li><a href="/research-notes/gse173337-expression-matrix-audit.html">MOL-ECS-042 expression matrix provenance audit</a>.</li>
+</ul><p><strong>Status:</strong> Previously published lysosome/oxidative-stress module identified and research question refined. Supplementary module gene list extraction, matrix reanalysis and stimulus-specific tests remain pending. No new biological result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
