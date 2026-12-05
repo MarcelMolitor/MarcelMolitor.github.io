@@ -1,0 +1,55 @@
+{
+  "scope": "Exploratory comparison of four previously analyzed development models; no held-out validation or ligand-specific causal inference",
+  "source": {
+    "path": "research-notes/gpr55-backbone-descriptor-correlation-2026-12-05.json",
+    "blob": "0a70d1e2ad7fe2263095db183b9521cd036cdde7"
+  },
+  "literature": [
+    "https://doi.org/10.1038/s41422-024-01044-w",
+    "https://doi.org/10.1038/s41467-025-57204-y"
+  ],
+  "method": "Compare same-ligand cross-study distances and within-publication contrasts. Synthetic ligands differ between studies, so contrasts are not replicates of a common treatment.",
+  "results": [
+    {
+      "descriptor": "Y101_CA_N278_CA_A",
+      "LPI_8ZX4": 9.551049680532504,
+      "LPI_9GE3": 9.958492004314701,
+      "AM251_8ZX5": 9.249522203876271,
+      "ML184_9GE2": 9.611488854490744,
+      "LPI_cross_study": 0.40744232378219714,
+      "AM251_minus_LPI": -0.3015274766562328,
+      "ML184_minus_LPI": -0.34700314982395675
+    },
+    {
+      "descriptor": "Y101_CA_S277_CA_A",
+      "LPI_8ZX4": 11.579284174766595,
+      "LPI_9GE3": 11.900415160825252,
+      "AM251_8ZX5": 11.620922209532251,
+      "ML184_9GE2": 11.811577921683453,
+      "LPI_cross_study": 0.3211309860586571,
+      "AM251_minus_LPI": 0.041638034765655974,
+      "ML184_minus_LPI": -0.08883723914179953
+    },
+    {
+      "descriptor": "M274_F239",
+      "LPI_8ZX4": 8.752676504932642,
+      "LPI_9GE3": 9.03856658989689,
+      "AM251_8ZX5": 9.090468139760459,
+      "ML184_9GE2": 8.805660338668527,
+      "LPI_cross_study": 0.2858900849642474,
+      "AM251_minus_LPI": 0.33779163482781627,
+      "ML184_minus_LPI": -0.2329062512283624
+    },
+    {
+      "descriptor": "R119_Y288",
+      "LPI_8ZX4": 12.355785770237357,
+      "LPI_9GE3": 12.45947326334463,
+      "AM251_8ZX5": 13.381363570279373,
+      "ML184_9GE2": 12.213275768605255,
+      "LPI_cross_study": 0.1036874931072731,
+      "AM251_minus_LPI": 1.025577800042015,
+      "ML184_minus_LPI": -0.24619749473937524
+    }
+  ],
+  "limitations": "One model per condition per study. Constructs, map quality and experimental protocols differ. No coordinate recalculation, statistical tests or thresholds."
+}
