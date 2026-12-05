@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Platform and library-preparation audit of GSE173337 | MOLITOR Research</title>
+<meta name="description" content="Sample metadata audit identifies a distinct NextSeq 500 and SMART-Seq2 workflow among three additional WT controls in GSE173337, with implications for genotype-by-stimulus inference.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-platform-audit.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #bd7a28;padding:12px 16px;background:#fff5e8}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · SAMPLE METADATA AUDIT · 5 DECEMBER 2026</p>
+<h1>Platform and library-preparation audit of GSE173337</h1>
+<p>MOL-ECS-034 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Metadata-based technical audit. No expression matrix was reprocessed and no gene-level differential-expression result is claimed.</p></header>
+<section><h2>1. Finding</h2>
+<p>GEO lists 27 samples in GSE173337. The three additional WT unstimulated samples GSM5266059, GSM5266060 and GSM5266061 are not simply three interchangeable extra biological replicates. The GSM5266059 sample record documents Illumina NextSeq 500 sequencing and a SMART-Seq2 low-input library workflow, and is assigned to GPL19057. The series also lists Illumina HiSeq 1500 (GPL18480) as its other platform.</p>
+<p class="notice"><strong>Analysis consequence:</strong> Platform and library-preparation differences are plausible technical confounders. Until all 27 sample records and the authors' design are reconciled, the six WT baseline samples must not be blindly pooled as a homogeneous control group. This may limit identifiability of genotype-by-stimulus contrasts if platform/protocol is confounded with condition.</p></section>
+<section><h2>2. GEO sample layout</h2>
+<table><thead><tr><th>Group</th><th>GEO accessions</th><th>n</th><th>Metadata note</th></tr></thead><tbody>
+<tr><td>WT unstimulated, original set</td><td>GSM5266035–GSM5266037</td><td>3</td><td>Must inspect individual records for platform/protocol/day</td></tr>
+<tr><td>WT unstimulated, additional set</td><td>GSM5266059–GSM5266061</td><td>3</td><td>GSM5266059 documents NextSeq 500 and SMART-Seq2 low-input workflow</td></tr>
+<tr><td>WT LPS/IFN-γ</td><td>GSM5266038–GSM5266040</td><td>3</td><td>Sample-level platform and day still to be verified</td></tr>
+<tr><td>WT CpG</td><td>GSM5266041–GSM5266043</td><td>3</td><td>Sample-level platform and day still to be verified</td></tr>
+<tr><td>WT Poly(I:C)</td><td>GSM5266044–GSM5266046</td><td>3</td><td>Sample-level platform and day still to be verified</td></tr>
+<tr><td>Cnr2-KO unstimulated</td><td>GSM5266047–GSM5266049</td><td>3</td><td>Sample-level platform and day still to be verified</td></tr>
+<tr><td>Cnr2-KO LPS/IFN-γ</td><td>GSM5266050–GSM5266052</td><td>3</td><td>Sample-level platform and day still to be verified</td></tr>
+<tr><td>Cnr2-KO CpG</td><td>GSM5266053–GSM5266055</td><td>3</td><td>Sample-level platform and day still to be verified</td></tr>
+<tr><td>Cnr2-KO Poly(I:C)</td><td>GSM5266056–GSM5266058</td><td>3</td><td>Sample-level platform and day still to be verified</td></tr>
+</tbody></table>
+<p>The GEO series page lists 27 samples and two sequencing platforms. The directly inspected GSM5266059 record reports NextSeq 500, with the low-input SMART-Seq2 protocol described in its sample metadata. This report does not assume the remaining sample records share the same or different protocol until they are individually checked.</p></section>
+<section><h2>3. What this means for our lysosome hypothesis</h2>
+<ul>
+<li>A naive comparison of all six WT controls against three KO controls could mix biological genotype effects with technical differences.</li>
+<li>Genotype-by-stimulus interaction tests require condition groups that are comparable across platform, library preparation and experiment day.</li>
+<li>Batch correction cannot recover a biological contrast that is perfectly confounded with a technical batch.</li>
+<li>Do not use the already batch-corrected expression matrix as raw counts for DESeq2.</li>
+<li>The normalized GEO matrix can support descriptive plots, but it does not by itself establish the validity of inferential contrasts.</li>
+</ul></section>
+<section><h2>4. Revised analysis decision tree</h2><ol>
+<li>Retrieve all 27 GSM sample records and build a sample sheet containing genotype, stimulus, platform, library protocol, sequencing run, experiment day and any available biological replicate identifier.</li>
+<li>Compare the sample sheet with the publication's original methods and supplement to establish which samples entered each published analysis.</li>
+<li>Inspect whether the three additional WT controls were generated as a separate technical set and whether any matched samples exist across batches.</li>
+<li>If a platform/protocol factor is fully confounded with the relevant contrast, exclude the affected cross-platform inference or report it as non-identifiable.</li>
+<li>For a valid subset, use raw integer counts and a design that reflects the true experimental structure; do not insert a batch term that is perfectly aliased with genotype or stimulus.</li>
+<li>Perform sensitivity analyses with and without the additional WT controls only if the design supports both comparisons.</li>
+<li>Report sample-level plots and uncertainty; keep lysosome, oxidative-stress, p38 and cytokine endpoints separate.</li>
+</ol></section>
+<section><h2>5. What remains testable</h2>
+<p>The published study's reported CB2-dependent p38 and TLR-response findings remain literature findings. Our own reanalysis of lysosome-associated genes is still pending. If the technical design prevents a clean interaction estimate, the correct conclusion is that this dataset cannot resolve that contrast—not that CB2 has no effect.</p>
+<p>Independent perturbation data, such as a separate human iPSC-microglia CB2 agonist study, can provide complementary evidence but cannot erase the platform limitation in GSE173337.</p></section>
+<section><h2>Sources</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — series page, 27 samples and two platforms.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266059">GEO GSM5266059</a> — inspected sample record, NextSeq 500 / SMART-Seq2 low-input workflow.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266060">GEO GSM5266060</a> and <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266061">GEO GSM5266061</a> — additional WT baseline samples requiring individual metadata verification.</li>
+<li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/glia.24089">Reusch et al., GLIA, DOI 10.1002/glia.24089</a>.</li>
+<li><a href="/research-notes/gse173337-analysis-specification.html">MOL-ECS-033 sample-aware analysis specification</a>.</li>
+</ul><p><strong>Status:</strong> Technical difference documented for GSM5266059; complete sample-by-sample platform/protocol reconciliation remains open. No new expression result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
