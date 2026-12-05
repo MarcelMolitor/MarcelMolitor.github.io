@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Endosomal TLR–lysosome axis as a candidate link between CB2 and microglial activation | MOLITOR Research</title>
+<meta name="description" content="Testable mechanistic framework linking CB2-dependent p38 responses with endosomal TLR3/TLR9 and lysosome-associated gene programs in microglia.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/cb2-endosomal-tlr-lysosome-axis.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · MECHANISTIC HYPOTHESIS · 5 DECEMBER 2026</p>
+<h1>CB2, endosomal TLRs and lysosome-associated microglial programs</h1>
+<p>MOL-ECS-032 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Evidence synthesis and falsifiable analysis plan. No new expression-matrix analysis is claimed.</p></header>
+<section><h2>1. Why connect CB2 to endosomal TLRs?</h2>
+<p>In GSE173337, primary neonatal mouse microglia were stimulated with LPS/IFN-γ (TLR4), Poly(I:C) (TLR3) or CpG (TLR9). The study reports a dampened TLR-induced transcriptional response in Cnr2-knockout cells and identifies p38 MAPK as a major mediator. TLR3 and TLR9 are endosomal receptors, whereas TLR4 is predominantly at the cell surface but can also signal after internalization.</p>
+<p class="notice"><strong>New hypothesis:</strong> CB2-dependent signaling may intersect with the endosomal TLR response at more than one level: downstream p38 signaling and, potentially, the cellular trafficking/lysosome context required for endosomal receptor signaling. The existing study does not demonstrate that CB2 changes endosomal acidification, TLR trafficking or lysosomal function; those are testable possibilities, not findings.</p></section>
+<section><h2>2. Evidence layers to keep separate</h2>
+<table><thead><tr><th>Evidence</th><th>What is reported</th><th>What is not established</th></tr></thead><tbody>
+<tr><td>TLR response</td><td>Cnr2 deletion dampens transcriptional and phenotypic responses to TLR3/4/9 ligands</td><td>Direct CB2–TLR physical interaction</td></tr>
+<tr><td>p38 MAPK</td><td>Reduced p38 phosphorylation in knockout microglia after stimulation</td><td>Exact intermediary between CB2 and p38</td></tr>
+<tr><td>Co-expression network</td><td>Seven modules; maroon module associated with CB2-KO samples and enriched for lysosome and oxidative-stress terms; Cnr2 listed among module genes</td><td>Proof of lysosomal dysfunction or residual Cnr2 expression in knockout cells</td></tr>
+<tr><td>Endosomal biology</td><td>TLR3 and TLR9 signal from endosomal compartments; TLR4 can also signal after internalization</td><td>Evidence that CB2 directly controls endosomal maturation or pH in this model</td></tr>
+</tbody></table></section>
+<section><h2>3. Critical correction: Cnr2 module membership</h2>
+<p>The paper's co-expression network was built across the full experimental dataset, including WT and Cnr2-knockout samples. It reports Cnr2 as a member of the maroon module. That network assignment does not imply Cnr2 is expressed in knockout cells. Because Cnr2 is genetically disrupted in the knockout animals, its module membership must be interpreted as a cross-condition network feature and not as evidence of functional receptor expression in knockout cells.</p>
+<p>Likewise, the maroon module's enrichment for lysosome and oxidative-stress annotations is a statistical property of its gene set, not a direct measurement of lysosomal pH, acidification, autophagic flux, ROS or phagolysosome activity.</p></section>
+<section><h2>4. Candidate genes for a focused re-analysis</h2>
+<table><thead><tr><th>Biological layer</th><th>Candidate genes</th><th>Question</th></tr></thead><tbody>
+<tr><td>Endosomal TLR signaling</td><td>Tlr3, Tlr9, Ticam1, Myd88, Unc93b1</td><td>Are receptor/adaptor transcripts altered by genotype or stimulus?</td></tr>
+<tr><td>Lysosome / acidification</td><td>Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb, Atp6v1a, Atp6v0d1</td><td>Is the enrichment supported by coherent expression changes?</td></tr>
+<tr><td>Autophagy / trafficking</td><td>Tfeb, Sqstm1, Map1lc3b, Atg5, Atg7, Rab7a</td><td>Are trafficking and autophagy-associated programs implicated?</td></tr>
+<tr><td>Oxidative stress</td><td>Nfe2l2, Hmox1, Nqo1, Sod1, Sod2, Gclc, Gclm</td><td>Is there a coherent redox-response signature?</td></tr>
+<tr><td>CB2 / kinase response</td><td>Cnr2, Mapk11, Mapk14, Mapk1, Mapk3, Mapk8, Mapk9</td><td>Separate receptor genotype, kinase mRNA and kinase phosphorylation</td></tr>
+<tr><td>ECS lipid metabolism</td><td>Mgll, Faah, Abhd6, Abhd12, Dagla, Daglb</td><td>Do lipid-metabolism transcripts co-vary with the response?</td></tr>
+</tbody></table>
+<p>These are pre-specified candidates, not claimed hits from GSE173337. Feature identifiers and species-specific symbols must be verified before extraction.</p></section>
+<section><h2>5. Analysis plan using GSE173337</h2><ol>
+<li>Obtain the sample metadata and normalized matrix; retain the raw count matrix if available for differential-expression modeling.</li>
+<li>Verify sample identities, genotype, stimulus, experimental day and sequencing batch; preserve the published day/batch factor.</li>
+<li>Plot each candidate across biological replicates and conditions, showing individual samples rather than only group means.</li>
+<li>For each gene, estimate genotype, stimulus and genotype-by-stimulus effects. Use a design appropriate to the replicate structure; do not model batch-corrected values as raw counts.</li>
+<li>Test the pre-specified lysosome, endosomal-trafficking and oxidative-stress gene sets as modules with appropriate multiple-testing control.</li>
+<li>Compare the response to TLR3 and TLR9 against TLR4, while acknowledging different adaptor pathways and ligand-specific kinetics.</li>
+<li>Keep gene-expression results separate from phospho-p38, cytokine secretion and morphology endpoints reported in the paper.</li>
+</ol></section>
+<section><h2>6. Falsifiable predictions</h2><ul>
+<li><strong>H1:</strong> If lysosome-associated transcription is part of the CB2-dependent response, a coherent subset of lysosomal genes will show genotype-by-stimulus effects across replicate samples.</li>
+<li><strong>H2:</strong> If the maroon enrichment is driven by only a few genes, the pathway-level signal will weaken when tested with a pre-specified gene set and independent enrichment method.</li>
+<li><strong>H3:</strong> If the effect is specific to endosomal TLR context, TLR3/TLR9 responses will differ from TLR4 after accounting for stimulus and batch.</li>
+<li><strong>H4:</strong> If kinase signaling is the primary downstream effect, p38 phosphorylation may change even where Mapk11/Mapk14 mRNA changes are modest.</li>
+</ul></section>
+<section><h2>7. Experiments needed for mechanism</h2><ul>
+<li>Measure lysosomal pH and acidification directly.</li>
+<li>Measure lysosomal proteolysis and phagolysosomal flux, not only LAMP/CTSD transcript abundance.</li>
+<li>Track TLR3/TLR9 trafficking and receptor localization.</li>
+<li>Use inducible or cell-type-specific Cnr2 loss to limit developmental compensation.</li>
+<li>Compare acute CB2 agonism/antagonism with genetic loss, with target-engagement and viability controls.</li>
+</ul></section>
+<section><h2>Sources</h2><ul>
+<li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/glia.24089">Reusch et al. (2022), GLIA 70:71–88</a> — TLR response, co-expression modules and p38 MAPK.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — 27 primary mouse microglia RNA-seq libraries.</li>
+<li><a href="/research-notes/cnr2-coexpression-module-audit.html">MOL-ECS-031 Cnr2 co-expression module audit</a>.</li>
+<li><a href="/research-notes/cb2-p38-mechanistic-audit.html">MOL-ECS-030 CB2–p38 mechanistic audit</a>.</li>
+</ul><p><strong>Status:</strong> Mechanistic hypothesis and candidate analysis plan defined. No raw-data reanalysis or functional lysosome experiment has been completed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
