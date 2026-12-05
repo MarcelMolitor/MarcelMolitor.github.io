@@ -1,0 +1,76 @@
+{
+  "scope": "Descriptive matched-substitution comparison, not matched experimental conditions; no exclusion or causal inference",
+  "sources": [
+    {
+      "path": "research-notes/gpr55-backbone-descriptor-correlation-2026-12-05.json",
+      "blob": "0a70d1e2ad7fe2263095db183b9521cd036cdde7"
+    },
+    {
+      "path": "research-notes/gpr55-y101-validation-result-2026-12-04.json",
+      "blob": "edf34c75f6021103dbed8a45a2456e226a53cdef"
+    },
+    {
+      "path": "research-notes/gpr55-construct-sequence-audit-2026-12-04.json",
+      "blob": "2d3cdb62cf2e277b0124bea717cb63b96f35740a"
+    },
+    {
+      "path": "research-notes/publication-data/gpr55_local_validation.csv",
+      "blob": "662d5cb5f0e69042e8689ac946cf9466abcea6d9"
+    }
+  ],
+  "comparison": [
+    {
+      "descriptor": "Y101_CA_N278_CA_A",
+      "model8ZX5": 9.249522203876271,
+      "model8ZX4": 9.551049680532504,
+      "difference": -0.3015274766562328,
+      "rankAscending": 1,
+      "n": 6
+    },
+    {
+      "descriptor": "Y101_CA_S277_CA_A",
+      "model8ZX5": 11.620922209532251,
+      "model8ZX4": 11.579284174766595,
+      "difference": 0.041638034765655974,
+      "rankAscending": 3,
+      "n": 6
+    },
+    {
+      "descriptor": "M274_F239",
+      "model8ZX5": 9.090468139760459,
+      "model8ZX4": 8.752676504932642,
+      "difference": 0.33779163482781627,
+      "rankAscending": 6,
+      "n": 6
+    },
+    {
+      "descriptor": "R119_Y288",
+      "model8ZX5": 13.381363570279373,
+      "model8ZX4": 12.355785770237357,
+      "difference": 1.025577800042015,
+      "rankAscending": 6,
+      "n": 6
+    }
+  ],
+  "local_Q": [
+    {
+      "position": 101,
+      "model8ZX5": 0.464,
+      "model8ZX4": 0.623,
+      "difference": -0.15899999999999997
+    },
+    {
+      "position": 277,
+      "model8ZX5": 0.527,
+      "model8ZX4": 0.616,
+      "difference": -0.08899999999999997
+    },
+    {
+      "position": 278,
+      "model8ZX5": 0.235,
+      "model8ZX4": 0.561,
+      "difference": -0.32600000000000007
+    }
+  ],
+  "interpretation": "8ZX5 has lowest Y101-N278 and highest R119-Y288 distance among six comparison models. Both 8ZX4 and 8ZX5 have mapped C287V substitution; this alone cannot distinguish their geometry. Local residue Q scores are lower in 8ZX5 at all three Y101-region positions. Q scores are not atom-level coordinate errors."
+}
