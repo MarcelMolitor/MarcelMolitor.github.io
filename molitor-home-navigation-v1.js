@@ -18,3 +18,24 @@
     btn.focus();
   }
 });document.addEventListener("keydown",e=>{if(e.key==="Escape"&&mobile.matches&&open){open=false;render();btn.focus()}});const change=()=>{open=false;render()};if(mobile.addEventListener)mobile.addEventListener("change",change);else if(mobile.addListener)mobile.addListener(change);render()})();
+
+/* Preserve shared homepage section when switching language. No automatic redirect. */
+(()=>{
+  const shared=new Set(["ueber","latest-research-update","molitor-quick-access","projekte","project-finder","android-apps","windows-apps","research-projects","research-publications","ecs-research-frontier","microglia-research","research-project-catalog","digital-tools","editorial-title","bibliothek","ecs-news","unterstuetzen","molitor-safety-spotlight","molitor-dual"]);
+  function sync(){
+    const hash=location.hash.slice(1);
+    const target=shared.has(hash)?hash:"";
+    document.querySelectorAll(".molitor-lang a[hreflang],a[data-language-fallback]").forEach(a=>{
+      const lang=a.hreflang;
+      if(lang!=="de"&&lang!=="en")return;
+      const alternate=document.querySelector('link[rel="alternate"][hreflang="'+lang+'"]');
+      if(!alternate)return;
+      const url=new URL(alternate.href);
+      url.hash=target;
+      a.href=url.href;
+    });
+  }
+  window.addEventListener("hashchange",sync);
+  window.addEventListener("pageshow",sync);
+  sync();
+})();
