@@ -1,0 +1,3892 @@
+{
+  "run_id": 47466584809,
+  "job_id": 145504793865,
+  "commit": "daee8c87892c1021ce010dacf2081afa26b3e1bf",
+  "scope": "Synthetic Cartesian stress test; not molecular dynamics, actual coordinate uncertainty or external validation",
+  "seed": 20261205,
+  "numpy_version": "2.3.5",
+  "limitations": "Independent atom jitter distorts bonds; rigid residue translations preserve internal residue geometry but distort inter-residue bonds. Neither model is physically calibrated. All nine development structures retained.",
+  "results": [
+    {
+      "pdb": "9TC7",
+      "coordinate_sha256": "dea23daaf7459970520cd0e31b9a24f0797d80ad870b074b609cc16519cb8eca",
+      "baseline": [
+        14.900979061793219,
+        16.26806054820302,
+        165.12103060794823
+      ],
+      "scenarios": [
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 9998,
+              "wrong": 0,
+              "abstain": 2
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 9626,
+              "wrong": 0,
+              "abstain": 374
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9956,
+              "wrong": 44,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 7302,
+              "wrong": 8,
+              "abstain": 2690
+            },
+            "composite": {
+              "correct": 9948,
+              "wrong": 0,
+              "abstain": 52
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9027,
+              "wrong": 973,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 4669,
+              "wrong": 300,
+              "abstain": 5031
+            },
+            "composite": {
+              "correct": 8766,
+              "wrong": 0,
+              "abstain": 1234
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 7691,
+              "wrong": 2309,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9968,
+              "wrong": 32,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2431,
+              "wrong": 1130,
+              "abstain": 6439
+            },
+            "composite": {
+              "correct": 6797,
+              "wrong": 5,
+              "abstain": 3198
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 7027,
+              "wrong": 2973,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9416,
+              "wrong": 584,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 1338,
+              "wrong": 1880,
+              "abstain": 6782
+            },
+            "composite": {
+              "correct": 5383,
+              "wrong": 147,
+              "abstain": 4470
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9950,
+              "wrong": 50,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 9950,
+              "wrong": 0,
+              "abstain": 50
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9103,
+              "wrong": 897,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 9103,
+              "wrong": 0,
+              "abstain": 897
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 7702,
+              "wrong": 2298,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9979,
+              "wrong": 21,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 7685,
+              "wrong": 0,
+              "abstain": 2315
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 7012,
+              "wrong": 2988,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9359,
+              "wrong": 641,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 6528,
+              "wrong": 0,
+              "abstain": 3472
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pdb": "9TC8",
+      "coordinate_sha256": "edccfce1fafba8df659423fa397373a2743244d301bfeb886402ba6ec4fe5d00",
+      "baseline": [
+        14.739428618504842,
+        16.179748143898905,
+        170.6333535817447
+      ],
+      "scenarios": [
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 9928,
+              "wrong": 0,
+              "abstain": 72
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9804,
+              "wrong": 196,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 7918,
+              "wrong": 14,
+              "abstain": 2068
+            },
+            "composite": {
+              "correct": 9790,
+              "wrong": 0,
+              "abstain": 210
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 8591,
+              "wrong": 1409,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 4727,
+              "wrong": 333,
+              "abstain": 4940
+            },
+            "composite": {
+              "correct": 8311,
+              "wrong": 0,
+              "abstain": 1689
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 7288,
+              "wrong": 2712,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9968,
+              "wrong": 32,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2507,
+              "wrong": 1163,
+              "abstain": 6330
+            },
+            "composite": {
+              "correct": 6414,
+              "wrong": 6,
+              "abstain": 3580
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6725,
+              "wrong": 3275,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9287,
+              "wrong": 713,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 1388,
+              "wrong": 1789,
+              "abstain": 6823
+            },
+            "composite": {
+              "correct": 5126,
+              "wrong": 231,
+              "abstain": 4643
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9816,
+              "wrong": 184,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 9816,
+              "wrong": 0,
+              "abstain": 184
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 8592,
+              "wrong": 1408,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 8592,
+              "wrong": 0,
+              "abstain": 1408
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 7369,
+              "wrong": 2631,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9964,
+              "wrong": 36,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 7338,
+              "wrong": 0,
+              "abstain": 2662
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6756,
+              "wrong": 3244,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9353,
+              "wrong": 647,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 6283,
+              "wrong": 0,
+              "abstain": 3717
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pdb": "9IYA",
+      "coordinate_sha256": "d51dab48ea6ece286ac13ce905b17f775d7f7ee52c6bcba2120299ce1c381e69",
+      "baseline": [
+        14.622335381189965,
+        16.42654102359957,
+        165.64280645641236
+      ],
+      "scenarios": [
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 9999,
+              "wrong": 0,
+              "abstain": 1
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 9637,
+              "wrong": 0,
+              "abstain": 363
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9611,
+              "wrong": 389,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 7405,
+              "wrong": 11,
+              "abstain": 2584
+            },
+            "composite": {
+              "correct": 9600,
+              "wrong": 0,
+              "abstain": 400
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 8277,
+              "wrong": 1723,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 4726,
+              "wrong": 337,
+              "abstain": 4937
+            },
+            "composite": {
+              "correct": 8003,
+              "wrong": 0,
+              "abstain": 1997
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6978,
+              "wrong": 3022,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9979,
+              "wrong": 21,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2534,
+              "wrong": 1174,
+              "abstain": 6292
+            },
+            "composite": {
+              "correct": 6157,
+              "wrong": 5,
+              "abstain": 3838
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6708,
+              "wrong": 3292,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9441,
+              "wrong": 559,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 1391,
+              "wrong": 1728,
+              "abstain": 6881
+            },
+            "composite": {
+              "correct": 5234,
+              "wrong": 169,
+              "abstain": 4597
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9600,
+              "wrong": 400,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 9600,
+              "wrong": 0,
+              "abstain": 400
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 8294,
+              "wrong": 1706,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 8294,
+              "wrong": 0,
+              "abstain": 1706
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 7139,
+              "wrong": 2861,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9978,
+              "wrong": 22,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 7120,
+              "wrong": 0,
+              "abstain": 2880
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6674,
+              "wrong": 3326,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9436,
+              "wrong": 564,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 6259,
+              "wrong": 0,
+              "abstain": 3741
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pdb": "9TC9",
+      "coordinate_sha256": "f53ef71e348337b07e797fca765d1f76b400b5f78c5b245cf02af83676c0adda",
+      "baseline": [
+        13.016406608584422,
+        8.440340395979293,
+        -38.153445242006654
+      ],
+      "scenarios": [
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 9207,
+              "wrong": 0,
+              "abstain": 793
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 7593,
+              "wrong": 0,
+              "abstain": 2407
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9973,
+              "wrong": 27,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 5831,
+              "wrong": 11,
+              "abstain": 4158
+            },
+            "composite": {
+              "correct": 9962,
+              "wrong": 0,
+              "abstain": 38
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9080,
+              "wrong": 920,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 3684,
+              "wrong": 525,
+              "abstain": 5791
+            },
+            "composite": {
+              "correct": 8609,
+              "wrong": 0,
+              "abstain": 1391
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 7246,
+              "wrong": 2754,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9977,
+              "wrong": 23,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2343,
+              "wrong": 1105,
+              "abstain": 6552
+            },
+            "composite": {
+              "correct": 6416,
+              "wrong": 5,
+              "abstain": 3579
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 5561,
+              "wrong": 4439,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 8730,
+              "wrong": 1270,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2022,
+              "wrong": 1028,
+              "abstain": 6950
+            },
+            "composite": {
+              "correct": 4343,
+              "wrong": 452,
+              "abstain": 5205
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9976,
+              "wrong": 24,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 9976,
+              "wrong": 0,
+              "abstain": 24
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9067,
+              "wrong": 933,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 9067,
+              "wrong": 0,
+              "abstain": 933
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 7260,
+              "wrong": 2740,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9965,
+              "wrong": 35,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 7226,
+              "wrong": 0,
+              "abstain": 2774
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 5511,
+              "wrong": 4489,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 8786,
+              "wrong": 1214,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 4661,
+              "wrong": 0,
+              "abstain": 5339
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pdb": "9GE2",
+      "coordinate_sha256": "cbf41ed367ed95d301f8c03a2aa74e7417d0c7446ab1a1010a7d491619cbb3b6",
+      "baseline": [
+        12.213275768605255,
+        8.590994063552836,
+        -41.681404026570334
+      ],
+      "scenarios": [
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 9782,
+              "wrong": 0,
+              "abstain": 218
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 8425,
+              "wrong": 0,
+              "abstain": 1575
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 6174,
+              "wrong": 13,
+              "abstain": 3813
+            },
+            "composite": {
+              "correct": 9987,
+              "wrong": 0,
+              "abstain": 13
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9935,
+              "wrong": 65,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 3682,
+              "wrong": 513,
+              "abstain": 5805
+            },
+            "composite": {
+              "correct": 9429,
+              "wrong": 0,
+              "abstain": 571
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 8781,
+              "wrong": 1219,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9951,
+              "wrong": 49,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2409,
+              "wrong": 1089,
+              "abstain": 6502
+            },
+            "composite": {
+              "correct": 7791,
+              "wrong": 4,
+              "abstain": 2205
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6634,
+              "wrong": 3366,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 8671,
+              "wrong": 1329,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2008,
+              "wrong": 1091,
+              "abstain": 6901
+            },
+            "composite": {
+              "correct": 5084,
+              "wrong": 324,
+              "abstain": 4592
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9936,
+              "wrong": 64,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 9936,
+              "wrong": 0,
+              "abstain": 64
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 8804,
+              "wrong": 1196,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9971,
+              "wrong": 29,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 8775,
+              "wrong": 0,
+              "abstain": 1225
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6530,
+              "wrong": 3470,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 8649,
+              "wrong": 1351,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 5496,
+              "wrong": 0,
+              "abstain": 4504
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pdb": "9GE3",
+      "coordinate_sha256": "2c75858de3ff13758021ec12b1dd69b0d466208bbd946d6f092695d0f6cf03b7",
+      "baseline": [
+        12.45947326334463,
+        9.118032134183359,
+        -49.734737932595245
+      ],
+      "scenarios": [
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 9993,
+              "wrong": 0,
+              "abstain": 7
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 9524,
+              "wrong": 0,
+              "abstain": 476
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 6705,
+              "wrong": 16,
+              "abstain": 3279
+            },
+            "composite": {
+              "correct": 9984,
+              "wrong": 0,
+              "abstain": 16
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9820,
+              "wrong": 180,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 3792,
+              "wrong": 581,
+              "abstain": 5627
+            },
+            "composite": {
+              "correct": 9251,
+              "wrong": 0,
+              "abstain": 749
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 8358,
+              "wrong": 1642,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9869,
+              "wrong": 131,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2357,
+              "wrong": 1174,
+              "abstain": 6469
+            },
+            "composite": {
+              "correct": 7274,
+              "wrong": 14,
+              "abstain": 2712
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6392,
+              "wrong": 3608,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 8229,
+              "wrong": 1771,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2025,
+              "wrong": 1095,
+              "abstain": 6880
+            },
+            "composite": {
+              "correct": 4655,
+              "wrong": 473,
+              "abstain": 4872
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9833,
+              "wrong": 167,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 9833,
+              "wrong": 0,
+              "abstain": 167
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 8390,
+              "wrong": 1610,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9897,
+              "wrong": 103,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 8291,
+              "wrong": 0,
+              "abstain": 1709
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6251,
+              "wrong": 3749,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 8295,
+              "wrong": 1705,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 4980,
+              "wrong": 0,
+              "abstain": 5020
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pdb": "8ZX4",
+      "coordinate_sha256": "2d75c071336009e5edca1b78dbe077cce29e3a4e028368a45dfd918bf138ff6c",
+      "baseline": [
+        12.355785770237357,
+        8.949704240923275,
+        -63.91867705308233
+      ],
+      "scenarios": [
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 9899,
+              "wrong": 0,
+              "abstain": 101
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 6729,
+              "wrong": 36,
+              "abstain": 3235
+            },
+            "composite": {
+              "correct": 9964,
+              "wrong": 0,
+              "abstain": 36
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9902,
+              "wrong": 98,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 3529,
+              "wrong": 781,
+              "abstain": 5690
+            },
+            "composite": {
+              "correct": 9125,
+              "wrong": 0,
+              "abstain": 875
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 8551,
+              "wrong": 1449,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9902,
+              "wrong": 98,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2344,
+              "wrong": 1255,
+              "abstain": 6401
+            },
+            "composite": {
+              "correct": 7408,
+              "wrong": 18,
+              "abstain": 2574
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6379,
+              "wrong": 3621,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 8367,
+              "wrong": 1633,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2037,
+              "wrong": 1120,
+              "abstain": 6843
+            },
+            "composite": {
+              "correct": 4753,
+              "wrong": 493,
+              "abstain": 4754
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9877,
+              "wrong": 123,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 9877,
+              "wrong": 0,
+              "abstain": 123
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 8497,
+              "wrong": 1503,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9907,
+              "wrong": 93,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 8407,
+              "wrong": 0,
+              "abstain": 1593
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6346,
+              "wrong": 3654,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 8397,
+              "wrong": 1603,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 5142,
+              "wrong": 0,
+              "abstain": 4858
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pdb": "8ZX5",
+      "coordinate_sha256": "7ae85993d3b5edba5e2fd2a00497ed9ca43e71c3bf0ba15c3523608427f8960d",
+      "baseline": [
+        13.381363570279374,
+        8.238727146835252,
+        -51.016127384451906
+      ],
+      "scenarios": [
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 9993,
+              "wrong": 0,
+              "abstain": 7
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9999,
+              "wrong": 1,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 9571,
+              "wrong": 0,
+              "abstain": 429
+            },
+            "composite": {
+              "correct": 9999,
+              "wrong": 0,
+              "abstain": 1
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9549,
+              "wrong": 451,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 6679,
+              "wrong": 27,
+              "abstain": 3294
+            },
+            "composite": {
+              "correct": 9522,
+              "wrong": 0,
+              "abstain": 478
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 7994,
+              "wrong": 2006,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 3678,
+              "wrong": 652,
+              "abstain": 5670
+            },
+            "composite": {
+              "correct": 7474,
+              "wrong": 0,
+              "abstain": 2526
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6237,
+              "wrong": 3763,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9981,
+              "wrong": 19,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2373,
+              "wrong": 1218,
+              "abstain": 6409
+            },
+            "composite": {
+              "correct": 5485,
+              "wrong": 3,
+              "abstain": 4512
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 5065,
+              "wrong": 4935,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 8859,
+              "wrong": 1141,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2063,
+              "wrong": 1016,
+              "abstain": 6921
+            },
+            "composite": {
+              "correct": 4038,
+              "wrong": 460,
+              "abstain": 5502
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9610,
+              "wrong": 390,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 9610,
+              "wrong": 0,
+              "abstain": 390
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 7931,
+              "wrong": 2069,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 7931,
+              "wrong": 0,
+              "abstain": 2069
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6302,
+              "wrong": 3698,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9980,
+              "wrong": 20,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 6285,
+              "wrong": 0,
+              "abstain": 3715
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 5018,
+              "wrong": 4982,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 8905,
+              "wrong": 1095,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "composite": {
+              "correct": 4274,
+              "wrong": 0,
+              "abstain": 5726
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pdb": "9IY8",
+      "coordinate_sha256": "8f1da217d5104f771626d410d97146622d5e9da86db319e33b3bc50e5917c214",
+      "baseline": [
+        12.258611911631757,
+        9.072827839213083,
+        -26.423226423649076
+      ],
+      "scenarios": [
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 0,
+              "wrong": 0,
+              "abstain": 10000
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2729,
+              "wrong": 0,
+              "abstain": 7271
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 3916,
+              "wrong": 0,
+              "abstain": 6084
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 4500,
+              "wrong": 8,
+              "abstain": 5492
+            },
+            "composite": {
+              "correct": 9992,
+              "wrong": 0,
+              "abstain": 8
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9917,
+              "wrong": 83,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 3258,
+              "wrong": 424,
+              "abstain": 6318
+            },
+            "composite": {
+              "correct": 9493,
+              "wrong": 0,
+              "abstain": 507
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 8662,
+              "wrong": 1338,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9879,
+              "wrong": 121,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2242,
+              "wrong": 1148,
+              "abstain": 6610
+            },
+            "composite": {
+              "correct": 7554,
+              "wrong": 12,
+              "abstain": 2434
+            }
+          }
+        },
+        {
+          "mode": "independent_atom",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6587,
+              "wrong": 3413,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 8291,
+              "wrong": 1709,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 2030,
+              "wrong": 1062,
+              "abstain": 6908
+            },
+            "composite": {
+              "correct": 4861,
+              "wrong": 455,
+              "abstain": 4684
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 0,
+              "wrong": 0,
+              "abstain": 10000
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.05,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 0,
+              "wrong": 0,
+              "abstain": 10000
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 0,
+              "wrong": 0,
+              "abstain": 10000
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.25,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 0,
+              "wrong": 0,
+              "abstain": 10000
+            },
+            "composite": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 0.5,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 9931,
+              "wrong": 69,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 10000,
+              "wrong": 0,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 0,
+              "wrong": 0,
+              "abstain": 10000
+            },
+            "composite": {
+              "correct": 9931,
+              "wrong": 0,
+              "abstain": 69
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 1,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 8730,
+              "wrong": 1270,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 9896,
+              "wrong": 104,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 0,
+              "wrong": 0,
+              "abstain": 10000
+            },
+            "composite": {
+              "correct": 8631,
+              "wrong": 5,
+              "abstain": 1364
+            }
+          }
+        },
+        {
+          "mode": "rigid_residue_translation",
+          "axis_sd_A": 2,
+          "n": 10000,
+          "counts": {
+            "backbone": {
+              "correct": 6562,
+              "wrong": 3438,
+              "abstain": 0
+            },
+            "sidechain": {
+              "correct": 8276,
+              "wrong": 1724,
+              "abstain": 0
+            },
+            "torsion": {
+              "correct": 0,
+              "wrong": 0,
+              "abstain": 10000
+            },
+            "composite": {
+              "correct": 5225,
+              "wrong": 387,
+              "abstain": 4388
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "aggregate": [
+    {
+      "mode": "independent_atom",
+      "sd": 0,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 80000,
+          "wrong": 0,
+          "abstain": 10000
+        },
+        "composite": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        }
+      }
+    },
+    {
+      "mode": "independent_atom",
+      "sd": 0.05,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 81701,
+          "wrong": 0,
+          "abstain": 8299
+        },
+        "composite": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        }
+      }
+    },
+    {
+      "mode": "independent_atom",
+      "sd": 0.1,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 89999,
+          "wrong": 1,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 78119,
+          "wrong": 0,
+          "abstain": 11881
+        },
+        "composite": {
+          "correct": 89999,
+          "wrong": 0,
+          "abstain": 1
+        }
+      }
+    },
+    {
+      "mode": "independent_atom",
+      "sd": 0.25,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 88893,
+          "wrong": 1107,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 59243,
+          "wrong": 144,
+          "abstain": 30613
+        },
+        "composite": {
+          "correct": 88749,
+          "wrong": 0,
+          "abstain": 1251
+        }
+      }
+    },
+    {
+      "mode": "independent_atom",
+      "sd": 0.5,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 82543,
+          "wrong": 7457,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 35745,
+          "wrong": 4446,
+          "abstain": 49809
+        },
+        "composite": {
+          "correct": 78461,
+          "wrong": 0,
+          "abstain": 11539
+        }
+      }
+    },
+    {
+      "mode": "independent_atom",
+      "sd": 1,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 69792,
+          "wrong": 20208,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 89474,
+          "wrong": 526,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 21540,
+          "wrong": 10456,
+          "abstain": 58004
+        },
+        "composite": {
+          "correct": 61296,
+          "wrong": 72,
+          "abstain": 28632
+        }
+      }
+    },
+    {
+      "mode": "independent_atom",
+      "sd": 2,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 57078,
+          "wrong": 32922,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 79291,
+          "wrong": 10709,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 16302,
+          "wrong": 11809,
+          "abstain": 61889
+        },
+        "composite": {
+          "correct": 43477,
+          "wrong": 3204,
+          "abstain": 43319
+        }
+      }
+    },
+    {
+      "mode": "rigid_residue_translation",
+      "sd": 0,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 80000,
+          "wrong": 0,
+          "abstain": 10000
+        },
+        "composite": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        }
+      }
+    },
+    {
+      "mode": "rigid_residue_translation",
+      "sd": 0.05,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 80000,
+          "wrong": 0,
+          "abstain": 10000
+        },
+        "composite": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        }
+      }
+    },
+    {
+      "mode": "rigid_residue_translation",
+      "sd": 0.1,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 80000,
+          "wrong": 0,
+          "abstain": 10000
+        },
+        "composite": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        }
+      }
+    },
+    {
+      "mode": "rigid_residue_translation",
+      "sd": 0.25,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 88952,
+          "wrong": 1048,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 80000,
+          "wrong": 0,
+          "abstain": 10000
+        },
+        "composite": {
+          "correct": 88952,
+          "wrong": 0,
+          "abstain": 1048
+        }
+      }
+    },
+    {
+      "mode": "rigid_residue_translation",
+      "sd": 0.5,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 82564,
+          "wrong": 7436,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 90000,
+          "wrong": 0,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 80000,
+          "wrong": 0,
+          "abstain": 10000
+        },
+        "composite": {
+          "correct": 82564,
+          "wrong": 0,
+          "abstain": 7436
+        }
+      }
+    },
+    {
+      "mode": "rigid_residue_translation",
+      "sd": 1,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 70193,
+          "wrong": 19807,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 89537,
+          "wrong": 463,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 80000,
+          "wrong": 0,
+          "abstain": 10000
+        },
+        "composite": {
+          "correct": 69758,
+          "wrong": 5,
+          "abstain": 20237
+        }
+      }
+    },
+    {
+      "mode": "rigid_residue_translation",
+      "sd": 2,
+      "n": 90000,
+      "counts": {
+        "backbone": {
+          "correct": 56660,
+          "wrong": 33340,
+          "abstain": 0
+        },
+        "sidechain": {
+          "correct": 79456,
+          "wrong": 10544,
+          "abstain": 0
+        },
+        "torsion": {
+          "correct": 80000,
+          "wrong": 0,
+          "abstain": 10000
+        },
+        "composite": {
+          "correct": 48848,
+          "wrong": 387,
+          "abstain": 40765
+        }
+      }
+    }
+  ]
+}
