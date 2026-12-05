@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNR2 sample-prefix heterogeneity in GSE137444 | MOLITOR Research</title>
+<meta name="description" content="Exploratory sample-prefix stratification of CNR2 and GPR55 detection in GSE137444, with explicit limits on donor interpretation.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/cnr2-prefix-heterogeneity.html">
+<meta name="color-scheme" content="light">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed;white-space:nowrap}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}small{color:#52647a}
+</style></head><body><main>
+<nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · EXPLORATORY REPORT · 5 DECEMBER 2026</p>
+<h1>CNR2 sample-prefix heterogeneity in GSE137444</h1>
+<p>Within-dataset descriptive audit of CNR2 and GPR55 detection · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Exploratory secondary analysis; not peer-reviewed. Prefixes are technical/sample labels, not verified donor identities.</p></header>
+<section><h2>Research question</h2>
+<p>Does CNR2 detection vary across the seven sample prefixes in the archived GSE137444 expression summary, and is the variation similar to GPR55?</p>
+<p class="notice"><strong>Main observation:</strong> At the ≥1,000 total-count threshold, CNR2 detection ranges from 1.02% to 3.07% across prefixes. This is roughly a threefold descriptive range. The current metadata do not establish whether prefixes represent independent donors, libraries, regions or technical partitions; therefore this must not be called donor-to-donor biological variability.</p></section>
+<section><h2>1. Prefix-stratified results</h2>
+<table><thead><tr><th>Prefix</th><th>Eligible barcodes</th><th>CNR2 positive</th><th>CNR2 rate</th><th>GPR55 positive</th></tr></thead><tbody>
+<tr><td>RM101</td><td>4,885</td><td>55</td><td>1.126%</td><td>21</td></tr>
+<tr><td>RM102</td><td>5,222</td><td>86</td><td>1.647%</td><td>96</td></tr>
+<tr><td>RM65</td><td>4,026</td><td>87</td><td>2.161%</td><td>12</td></tr>
+<tr><td>RM66</td><td>2,936</td><td>90</td><td>3.065%</td><td>15</td></tr>
+<tr><td>RM67</td><td>1,700</td><td>38</td><td>2.235%</td><td>0</td></tr>
+<tr><td>RM77</td><td>3,143</td><td>32</td><td>1.018%</td><td>12</td></tr>
+<tr><td>RM95</td><td>3,777</td><td>72</td><td>1.906%</td><td>16</td></tr>
+<tr><td><strong>Total</strong><td><strong>25,689</strong></td><td><strong>460</strong></td><td><strong>1.791%</strong></td><td><strong>172</strong></td></tr>
+</tbody></table>
+<p>Rates are calculated as positive barcodes divided by eligible barcodes within each prefix. The aggregate rate is the pooled proportion, not the unweighted mean of prefix rates.</p></section>
+<section><h2>2. Interpretation and limits</h2>
+<ul>
+<li>The prefix-specific CNR2 detection proportions are not uniform in this descriptive summary.</li>
+<li>Possible explanations include differences in cell composition, cell-state distribution, library preparation, sequencing depth, sample source, quality control or biological variation.</li>
+<li>The current aggregate file does not provide sufficient verified metadata to distinguish these explanations.</li>
+<li>Positive-barcode detection is sparse; most positive CNR2 barcodes in the aggregate have exactly one count. A one-count detection is weak evidence for transcript presence in an individual cell and can be affected by ambient RNA and sampling noise.</li>
+<li>No inferential test is reported here. Cell barcodes are not independent biological replicates; valid inference requires donor/library-level replication and appropriate models.</li>
+<li>These counts do not measure CB2 protein, receptor localization, ligand binding or signaling activity.</li>
+</ul></section>
+<section><h2>3. Required next analysis</h2>
+<ol>
+<li>Recover original GEO sample metadata and map each prefix to its exact library, sample, donor, tissue region, condition and preparation batch.</li>
+<li>Check whether prefixes are nested within donors or technical libraries; do not treat them as independent biological replicates unless metadata support that.</li>
+<li>Repeat detection analysis after consistent cell-type annotation, ambient-RNA correction and cell-quality filtering.</li>
+<li>Use donor-level pseudobulk or hierarchical detection models, with sample/library as the appropriate unit and covariates specified before testing.</li>
+<li>Validate CNR2 localization with an orthogonal transcript method before interpreting cell-type-specific receptor expression.</li>
+</ol></section>
+<section><h2>Data provenance</h2>
+<p>Derived from the archived MOLITOR aggregate file <code>gse137444-expression-results.json</code>, threshold 1,000. Values in this report are a transparent restatement and arithmetic of that file; no raw FASTQ/BAM reprocessing was performed for this report.</p>
+<ul><li><a href="/ecs-hypothesen/gse137444-expression-results.json">Source aggregate JSON</a></li>
+<li><a href="/research-notes/cnr2-transcript-detection-report.html">Previous CNR2/GPR55 detection report</a></li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137444">NCBI GEO: GSE137444</a></li></ul>
+<p><strong>Status:</strong> Exploratory descriptive stratification. Prefix-to-donor mapping, raw-data reproduction and independent review remain pending. No causal or clinical claim.</p></section>
+<footer><a href="/research-notes/">Research register</a></footer>
+</main></body></html>
