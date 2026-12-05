@@ -1,0 +1,205 @@
+{
+  "scope": "Exploratory circular geometry analysis of same nine development models, not independent validation",
+  "sources": [
+    {
+      "path": "research-notes/gpr55-y289-geometry-result-2026-12-05.json",
+      "blob": "8cddf320e8b3b21c72a3e46c368e98922a1fe37d"
+    },
+    {
+      "path": "research-notes/gpr55-y289-descriptor-comparison-2026-12-05.json",
+      "blob": "75302cb8d34c524e1b7763bf5c07246de88c51d0"
+    }
+  ],
+  "method": "Use shortest circular distance modulo 360 degrees for chi1 and modulo 180 degrees for aromatic chi2 axes to respect ring symmetry. Report nearest cross-group pair and largest within-group pair distances; no fitted classification thresholds. CD1/CD2 discrepancy modulo 180 is a model geometry diagnostic, not error estimate. Quality cutoffs illustrative only.",
+  "rows": [
+    {
+      "pdb": "9TC7",
+      "group": "inactive",
+      "Y288chi1": -67.11686028430528,
+      "Y289chi1": 165.1210306079482,
+      "Y288chi2axis": -32.8825264529857,
+      "Y289chi2axis": 81.22894252443666,
+      "Y288axisDiscrepancy": 0.2857660869344727,
+      "Y289axisDiscrepancy": 0.6996235846791592,
+      "OHdistance": 16.26806054820302,
+      "Q288": 0.617,
+      "Q289": 0.576
+    },
+    {
+      "pdb": "9TC8",
+      "group": "inactive",
+      "Y288chi1": -60.44355462907079,
+      "Y289chi1": 170.63335358174476,
+      "Y288chi2axis": -36.72732495211403,
+      "Y289chi2axis": 80.21483178380026,
+      "Y288axisDiscrepancy": 0.2963412045005498,
+      "Y289axisDiscrepancy": 0.25428248820770705,
+      "OHdistance": 16.179748143898905,
+      "Q288": 0.573,
+      "Q289": 0.54
+    },
+    {
+      "pdb": "9IYA",
+      "group": "inactive",
+      "Y288chi1": -78.94765743103551,
+      "Y289chi1": 165.6428064564124,
+      "Y288chi2axis": -32.92487170482943,
+      "Y289chi2axis": 55.45171071630028,
+      "Y288axisDiscrepancy": 0.18115401339312598,
+      "Y289axisDiscrepancy": 0.3054751223446033,
+      "OHdistance": 16.426541023599572,
+      "Q288": 0.489,
+      "Q289": 0.471
+    },
+    {
+      "pdb": "9TC9",
+      "group": "comparison",
+      "Y288chi1": -70.41839861087317,
+      "Y289chi1": -38.15344524200663,
+      "Y288chi2axis": -81.57719470204529,
+      "Y289chi2axis": -39.17459527460403,
+      "Y288axisDiscrepancy": 0.05915339259678376,
+      "Y289axisDiscrepancy": 0.029630931951658113,
+      "OHdistance": 8.440340395979293,
+      "Q288": 0.646,
+      "Q289": 0.53
+    },
+    {
+      "pdb": "9GE2",
+      "group": "comparison",
+      "Y288chi1": -69.91993034838242,
+      "Y289chi1": -41.681404026570334,
+      "Y288chi2axis": -79.19962238286791,
+      "Y289chi2axis": -30.067257789432006,
+      "Y288axisDiscrepancy": 0.8433031537091438,
+      "Y289axisDiscrepancy": 0.09876492613025789,
+      "OHdistance": 8.590994063552836,
+      "Q288": 0.673,
+      "Q289": 0.634
+    },
+    {
+      "pdb": "9GE3",
+      "group": "comparison",
+      "Y288chi1": -64.67791371642515,
+      "Y289chi1": -49.734737932595245,
+      "Y288chi2axis": -65.90917744389964,
+      "Y289chi2axis": -40.73429417943015,
+      "Y288axisDiscrepancy": 0.046307343991145444,
+      "Y289axisDiscrepancy": 0.7630361023017826,
+      "OHdistance": 9.118032134183359,
+      "Q288": 0.547,
+      "Q289": 0.454
+    },
+    {
+      "pdb": "8ZX4",
+      "group": "comparison",
+      "Y288chi1": -39.97788228449677,
+      "Y289chi1": -63.91867705308233,
+      "Y288chi2axis": 88.79590914380418,
+      "Y289chi2axis": -81.48617340105244,
+      "Y288axisDiscrepancy": 0.05653507061725804,
+      "Y289axisDiscrepancy": 0.9434960882874179,
+      "OHdistance": 8.949704240923275,
+      "Q288": 0.547,
+      "Q289": 0.404
+    },
+    {
+      "pdb": "8ZX5",
+      "group": "comparison",
+      "Y288chi1": -51.45643117832712,
+      "Y289chi1": -51.016127384451906,
+      "Y288chi2axis": 83.2063639142994,
+      "Y289chi2axis": -20.669671449681488,
+      "Y288axisDiscrepancy": 0.39481688279164473,
+      "Y289axisDiscrepancy": 2.096580332625763,
+      "OHdistance": 8.238727146835252,
+      "Q288": 0.542,
+      "Q289": 0.401
+    },
+    {
+      "pdb": "9IY8",
+      "group": "comparison",
+      "Y288chi1": -73.73913840487005,
+      "Y289chi1": -26.42322642364911,
+      "Y288chi2axis": -86.26570510388245,
+      "Y289chi2axis": -70.19853314160002,
+      "Y288axisDiscrepancy": 0.21688391542397767,
+      "Y289axisDiscrepancy": 3.199291022714789,
+      "OHdistance": 9.072827839213083,
+      "Q288": 0.577,
+      "Q289": 0.54
+    }
+  ],
+  "stats": [
+    {
+      "parameter": "Y288chi1",
+      "period": 360,
+      "minimumCrossGroupDistance": {
+        "a": "9TC7",
+        "b": "9GE3",
+        "d": 2.438946567880066
+      },
+      "maxWithinInactive": 18.50410280196479,
+      "maxWithinComparison": 33.761256120373275
+    },
+    {
+      "parameter": "Y289chi1",
+      "period": 360,
+      "minimumCrossGroupDistance": {
+        "a": "9TC8",
+        "b": "8ZX4",
+        "d": 125.44796936517292
+      },
+      "maxWithinInactive": 5.512322973796586,
+      "maxWithinComparison": 37.49545062943321
+    },
+    {
+      "parameter": "Y288chi2axis",
+      "period": 180,
+      "minimumCrossGroupDistance": {
+        "a": "9TC8",
+        "b": "9GE3",
+        "d": 29.181852491785605
+      },
+      "maxWithinInactive": 3.8447984991283306,
+      "maxWithinComparison": 30.88445864180096
+    },
+    {
+      "parameter": "Y289chi2axis",
+      "period": 180,
+      "minimumCrossGroupDistance": {
+        "a": "9TC7",
+        "b": "8ZX4",
+        "d": 17.2848840745109
+      },
+      "maxWithinInactive": 25.777231808136378,
+      "maxWithinComparison": 60.81650195137095
+    }
+  ],
+  "qualitySensitivity": [
+    {
+      "threshold": 0,
+      "nInactive": 3,
+      "nComparison": 6,
+      "minY289chi1Cross": 125.44796936517292
+    },
+    {
+      "threshold": 0.45,
+      "nInactive": 3,
+      "nComparison": 4,
+      "minY289chi1Cross": 139.63190848566
+    },
+    {
+      "threshold": 0.5,
+      "nInactive": 2,
+      "nComparison": 3,
+      "minY289chi1Cross": 147.68524239168494
+    },
+    {
+      "threshold": 0.55,
+      "nInactive": 1,
+      "nComparison": 1,
+      "minY289chi1Cross": 153.19756536548147
+    }
+  ]
+}
