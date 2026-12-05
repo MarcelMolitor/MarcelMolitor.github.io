@@ -1,0 +1,137 @@
+{
+  "scope": "Exploratory conditional geometry counts by chi1 angular bin; three completed trajectories only",
+  "source_blob": "bc0ab81576d556217b42ffdc3e8c87c994aebff5",
+  "bins_deg": [
+    [
+      -180,
+      -120
+    ],
+    [
+      -120,
+      -30
+    ],
+    [
+      -30,
+      30
+    ],
+    [
+      30,
+      120
+    ],
+    [
+      120,
+      180
+    ]
+  ],
+  "rows": [
+    {
+      "start": 60,
+      "seed": 324420,
+      "bins": [
+        {
+          "lo": -180,
+          "hi": -120,
+          "n": 38,
+          "pass": 0
+        },
+        {
+          "lo": -120,
+          "hi": -30,
+          "n": 0,
+          "pass": 0
+        },
+        {
+          "lo": -30,
+          "hi": 30,
+          "n": 0,
+          "pass": 0
+        },
+        {
+          "lo": 30,
+          "hi": 120,
+          "n": 0,
+          "pass": 0
+        },
+        {
+          "lo": 120,
+          "hi": 180,
+          "n": 63,
+          "pass": 0
+        }
+      ]
+    },
+    {
+      "start": 60,
+      "seed": 324421,
+      "bins": [
+        {
+          "lo": -180,
+          "hi": -120,
+          "n": 40,
+          "pass": 0
+        },
+        {
+          "lo": -120,
+          "hi": -30,
+          "n": 0,
+          "pass": 0
+        },
+        {
+          "lo": -30,
+          "hi": 30,
+          "n": 0,
+          "pass": 0
+        },
+        {
+          "lo": 30,
+          "hi": 120,
+          "n": 0,
+          "pass": 0
+        },
+        {
+          "lo": 120,
+          "hi": 180,
+          "n": 61,
+          "pass": 5
+        }
+      ]
+    },
+    {
+      "start": -60,
+      "seed": 324420,
+      "bins": [
+        {
+          "lo": -180,
+          "hi": -120,
+          "n": 0,
+          "pass": 0
+        },
+        {
+          "lo": -120,
+          "hi": -30,
+          "n": 86,
+          "pass": 38
+        },
+        {
+          "lo": -30,
+          "hi": 30,
+          "n": 4,
+          "pass": 2
+        },
+        {
+          "lo": 30,
+          "hi": 120,
+          "n": 11,
+          "pass": 4
+        },
+        {
+          "lo": 120,
+          "hi": 180,
+          "n": 0,
+          "pass": 0
+        }
+      ]
+    }
+  ],
+  "limitations": "Bins illustrative and unequal in width; trans region split at angular wrap. Correlated frames; no inference of equilibrium population, causal effects or binding. Fourth run pending."
+}
