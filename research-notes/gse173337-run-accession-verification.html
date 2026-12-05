@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run-level accession verification and evidence boundaries for GSE173337 | MOLITOR Research</title>
+<meta name="description" content="Audit of two GEO-to-SRA experiment links, distinction between SRX experiment and SRR run identifiers, and limits of inferring sample-specific library preparation.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-run-accession-verification.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #bd7a28;padding:12px 16px;background:#fff5e8}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · SRA RUN ACCESSION VERIFICATION · 5 DECEMBER 2026</p>
+<h1>Run-level accession verification and evidence boundaries for GSE173337</h1>
+<p>MOL-ECS-039 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Accession provenance audit. SRR run IDs and FASTQ files have not been independently retrieved in this report.</p></header>
+<section><h2>1. Verified GEO sample records</h2>
+<table><thead><tr><th>GEO sample</th><th>Biological group</th><th>Instrument / platform</th><th>SRA experiment</th></tr></thead><tbody>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266049">GSM5266049</a></td><td>2050_Unstim_CB2_KO</td><td>Illumina NextSeq 500 / GPL19057</td><td><a href="https://www.ncbi.nlm.nih.gov/sra?term=SRX10680874">SRX10680874</a></td></tr>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266059">GSM5266059</a></td><td>2186_Unstim_wt</td><td>Illumina NextSeq 500 / GPL19057</td><td><a href="https://www.ncbi.nlm.nih.gov/sra?term=SRX10680884">SRX10680884</a></td></tr>
+</tbody></table>
+<p>Both GEO records explicitly identify the instrument as NextSeq 500, platform GPL19057, and list the corresponding SRX experiment accession. The GEO sample records also describe both the standard-input TruSeq/HiSeq and low-input SMART-Seq2/NextSeq workflows in the extraction protocol. The instrument metadata supports the platform assignment; the generic protocol paragraph alone should not be misrepresented as a separately measured RNA-input value for each sample.</p></section>
+<section><h2>2. SRX is not SRR</h2>
+<p>An SRX accession identifies an SRA experiment. The associated SRR accession(s) identify the actual sequencing run(s). A single SRX can link to one or more SRR runs. The two SRX values above are verified from GEO, but their SRR run identifiers were not returned by the accessible search results in this audit.</p>
+<p class="notice"><strong>Evidence boundary:</strong> We must not invent SRR identifiers, assume one SRR per SRX, or claim that FASTQ files have been located or downloaded. Run-level metadata must be exported from the SRA Run Selector or queried through an SRA metadata interface, then cross-checked against the GSM/SAMN records.</p></section>
+<section><h2>3. Exact next retrieval task</h2><ol>
+<li>Query SRA for SRX10680874 and SRX10680884 and export the linked SRR run accessions.</li>
+<li>For every SRR, record run layout, read length, total spots, total bases, instrument, file size and checksum.</li>
+<li>Map SRR → SRX → GSM → SAMN and verify that no technical re-run or duplicate library is counted as an independent biological replicate.</li>
+<li>Repeat for all 27 GSM samples in GSE173337.</li>
+<li>Only after the run table is complete, estimate download volume and select a one-run pilot for FASTQ QC and quantification.</li>
+</ol></section>
+<section><h2>4. Implications for the CB2–lysosome question</h2>
+<p>The biological target remains the genotype-by-stimulus contrast: (Cnr2-KO stimulated − Cnr2-KO baseline) − (WT stimulated − WT baseline). The platform metadata for these two baseline samples shows that NextSeq occurs in both genotypes at baseline. It does not establish platform balance across stimulated groups, nor does it validate the contrast.</p>
+<p>Pre-specified lysosome genes remain Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb, Atp6v1a, Atp6v1b2, Atp6v0d1, Tfeb, Tfe3 and Mcoln1. No expression values or differential-expression results are reported here.</p></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266049">GEO GSM5266049</a> — sample, platform, instrument and SRX10680874.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266059">GEO GSM5266059</a> — sample, platform, instrument and SRX10680884.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/sra/docs/srasearch/">NCBI SRA search documentation</a> — accession hierarchy including experiment and run identifiers.</li>
+<li><a href="/research-notes/gse173337-geo-sra-mapping.html">MOL-ECS-038 GEO–SRA experiment mapping</a>.</li>
+<li><a href="/research-notes/gse173337-raw-read-reprocessing.html">MOL-ECS-037 raw-read reprocessing plan</a>.</li>
+</ul><p><strong>Status:</strong> Two GSM-to-SRX links and NextSeq 500 assignments verified. SRR IDs, run-level metadata, FASTQ retrieval, QC and expression analysis remain pending. No new biological result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
