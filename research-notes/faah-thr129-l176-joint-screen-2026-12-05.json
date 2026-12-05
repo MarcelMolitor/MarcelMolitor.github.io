@@ -1,0 +1,2722 @@
+{
+  "scope": "Post hoc joint geometric screen, not steric energy or hydrogen steric filtering",
+  "sources": [
+    {
+      "path": "research-notes/faah-thr129-polar-result-2026-12-05.json",
+      "blob": "cc0c88596d265a0afbc046067ca4f5511f715ca0"
+    },
+    {
+      "path": "research-notes/faah-p129t-rotamer-result-2026-12-05.json",
+      "blob": "ae6dc5986ea7ddc0c1178ef3fe61fbcbfe5aabce"
+    }
+  ],
+  "method": "Join on source, chain and chi1; require existing donor geometry pass and minimum distance of either new heavy atom to all previously screened same-chain environment atoms at or above illustrative cutoffs. This includes the proposed acceptor; cutoffs are not element-specific clash criteria.",
+  "rows": [
+    {
+      "source": "human_predicted",
+      "chain": "A",
+      "polar": 14,
+      "thresholds": [
+        {
+          "cut": 2.5,
+          "pass": 14,
+          "angles": [
+            -30,
+            -20,
+            -10,
+            0,
+            10,
+            20,
+            30,
+            60,
+            70,
+            80,
+            90,
+            100,
+            110,
+            120
+          ]
+        },
+        {
+          "cut": 2.7,
+          "pass": 8,
+          "angles": [
+            -30,
+            -20,
+            -10,
+            0,
+            90,
+            100,
+            110,
+            120
+          ]
+        },
+        {
+          "cut": 3,
+          "pass": 2,
+          "angles": [
+            -30,
+            -20
+          ]
+        },
+        {
+          "cut": 3.2,
+          "pass": 1,
+          "angles": [
+            -30
+          ]
+        }
+      ],
+      "classic": [
+        {
+          "chi": -180,
+          "polar": false,
+          "min": 2.4430279397321955,
+          "near": 1,
+          "contacts": []
+        },
+        {
+          "chi": -60,
+          "polar": false,
+          "min": 3.5839702842592787,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 60,
+          "polar": true,
+          "min": 2.5007833838101505,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.5007833838101505,
+              "C_O_OG1_deg": 129.73597291167022,
+              "best_DHA_deg": 153.31102583514314,
+              "min_HA_A": 1.6056116179233424,
+              "passing_hydrogen_orientations": 4,
+              "geometry_pass": true
+            }
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "chi": -180,
+          "polar": false,
+          "min": 2.4430279397321955,
+          "near": 1,
+          "contacts": []
+        },
+        {
+          "chi": -170,
+          "polar": false,
+          "min": 2.5110725624768957,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -160,
+          "polar": false,
+          "min": 2.610614536518896,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -150,
+          "polar": false,
+          "min": 2.7353908930810187,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -140,
+          "polar": false,
+          "min": 2.878607740206221,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -130,
+          "polar": false,
+          "min": 3.033634139823773,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -120,
+          "polar": false,
+          "min": 3.1320274037147677,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -110,
+          "polar": false,
+          "min": 3.168178572941672,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -100,
+          "polar": false,
+          "min": 3.264434103364879,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -90,
+          "polar": false,
+          "min": 3.412961468853354,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -80,
+          "polar": false,
+          "min": 3.5011738539163866,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -70,
+          "polar": false,
+          "min": 3.531040411887855,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -60,
+          "polar": false,
+          "min": 3.5839702842592787,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -50,
+          "polar": false,
+          "min": 3.5446671551904245,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -40,
+          "polar": false,
+          "min": 3.399618843332692,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -30,
+          "polar": true,
+          "min": 3.2496175863618837,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.2496175863618837,
+              "C_O_OG1_deg": 119.15788841143906,
+              "best_DHA_deg": 151.86017808346173,
+              "min_HA_A": 2.371394831780373,
+              "passing_hydrogen_orientations": 4,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": -20,
+          "polar": true,
+          "min": 3.0988367302298236,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.0988367302298236,
+              "C_O_OG1_deg": 117.73926892930798,
+              "best_DHA_deg": 160.13243867099817,
+              "min_HA_A": 2.1787530360523863,
+              "passing_hydrogen_orientations": 7,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": -10,
+          "polar": true,
+          "min": 2.9520868818057564,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.9520868818057564,
+              "C_O_OG1_deg": 116.8481361868791,
+              "best_DHA_deg": 169.01453377325356,
+              "min_HA_A": 2.004004677957132,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 0,
+          "polar": true,
+          "min": 2.814796382073747,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.814796382073747,
+              "C_O_OG1_deg": 116.57533005227866,
+              "best_DHA_deg": 177.43589649508604,
+              "min_HA_A": 1.8554298772137643,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 10,
+          "polar": true,
+          "min": 2.692885217047995,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.692885217047995,
+              "C_O_OG1_deg": 117.00298125076519,
+              "best_DHA_deg": 171.5474676704016,
+              "min_HA_A": 1.739613039170266,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 20,
+          "polar": true,
+          "min": 2.5924650278808543,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.5924650278808543,
+              "C_O_OG1_deg": 118.18722402458857,
+              "best_DHA_deg": 162.53229908106852,
+              "min_HA_A": 1.660669326660027,
+              "passing_hydrogen_orientations": 7,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 30,
+          "polar": true,
+          "min": 2.519312963266326,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.519312963266326,
+              "C_O_OG1_deg": 120.1374646038976,
+              "best_DHA_deg": 155.27774779360269,
+              "min_HA_A": 1.615103352324461,
+              "passing_hydrogen_orientations": 5,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 40,
+          "polar": false,
+          "min": 2.4781407023148883,
+          "near": 1,
+          "contacts": []
+        },
+        {
+          "chi": 50,
+          "polar": false,
+          "min": 2.4718125591685394,
+          "near": 1,
+          "contacts": []
+        },
+        {
+          "chi": 60,
+          "polar": true,
+          "min": 2.5007833838101505,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.5007833838101505,
+              "C_O_OG1_deg": 129.73597291167022,
+              "best_DHA_deg": 153.31102583514314,
+              "min_HA_A": 1.6056116179233424,
+              "passing_hydrogen_orientations": 4,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 70,
+          "polar": true,
+          "min": 2.563003074377651,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.563003074377651,
+              "C_O_OG1_deg": 133.66238270384932,
+              "best_DHA_deg": 159.82244491636368,
+              "min_HA_A": 1.6404391899847914,
+              "passing_hydrogen_orientations": 7,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 80,
+          "polar": true,
+          "min": 2.6543334095403335,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.6543334095403335,
+              "C_O_OG1_deg": 137.66963929421277,
+              "best_DHA_deg": 168.29578160423296,
+              "min_HA_A": 1.7071401117021983,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 90,
+          "polar": true,
+          "min": 2.769285568056997,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.769285568056997,
+              "C_O_OG1_deg": 141.62636111301651,
+              "best_DHA_deg": 177.15817138297177,
+              "min_HA_A": 1.8100571228022517,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 100,
+          "polar": true,
+          "min": 2.901794525463116,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.901794525463116,
+              "C_O_OG1_deg": 145.4328740503559,
+              "best_DHA_deg": 171.870172463103,
+              "min_HA_A": 1.9482648682010313,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 110,
+          "polar": true,
+          "min": 2.9328102236900975,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.0458265837196175,
+              "C_O_OG1_deg": 149.00827197766975,
+              "best_DHA_deg": 163.1706608650494,
+              "min_HA_A": 2.1142340670515454,
+              "passing_hydrogen_orientations": 7,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 120,
+          "polar": true,
+          "min": 2.7846492075909732,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.195756259223306,
+              "C_O_OG1_deg": 152.27321888402255,
+              "best_DHA_deg": 154.83040565879432,
+              "min_HA_A": 2.300716986898099,
+              "passing_hydrogen_orientations": 5,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 130,
+          "polar": false,
+          "min": 2.6525212405880265,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 140,
+          "polar": false,
+          "min": 2.5432257597698187,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 150,
+          "polar": false,
+          "min": 2.463312952657159,
+          "near": 1,
+          "contacts": []
+        },
+        {
+          "chi": 160,
+          "polar": false,
+          "min": 2.418215389958417,
+          "near": 1,
+          "contacts": []
+        },
+        {
+          "chi": 170,
+          "polar": false,
+          "min": 2.411275838434768,
+          "near": 1,
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "source": "2VYA",
+      "chain": "A",
+      "polar": 15,
+      "thresholds": [
+        {
+          "cut": 2.5,
+          "pass": 15,
+          "angles": [
+            -20,
+            -10,
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100,
+            110,
+            120
+          ]
+        },
+        {
+          "cut": 2.7,
+          "pass": 14,
+          "angles": [
+            -20,
+            -10,
+            0,
+            10,
+            20,
+            30,
+            40,
+            60,
+            70,
+            80,
+            90,
+            100,
+            110,
+            120
+          ]
+        },
+        {
+          "cut": 3,
+          "pass": 3,
+          "angles": [
+            -20,
+            -10,
+            110
+          ]
+        },
+        {
+          "cut": 3.2,
+          "pass": 0,
+          "angles": []
+        }
+      ],
+      "classic": [
+        {
+          "chi": -180,
+          "polar": false,
+          "min": 2.66957698047166,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -60,
+          "polar": false,
+          "min": 3.5365716906772273,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 60,
+          "polar": true,
+          "min": 2.703737820143301,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.703737820143301,
+              "C_O_OG1_deg": 113.53046195965739,
+              "best_DHA_deg": 177.65081089307068,
+              "min_HA_A": 1.744258265939085,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "chi": -180,
+          "polar": false,
+          "min": 2.66957698047166,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -170,
+          "polar": false,
+          "min": 2.703134476145936,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -160,
+          "polar": false,
+          "min": 2.7579542660305107,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -150,
+          "polar": false,
+          "min": 2.8311962288998034,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -140,
+          "polar": false,
+          "min": 2.9193456198282473,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -130,
+          "polar": false,
+          "min": 3.0185476495323647,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -120,
+          "polar": false,
+          "min": 3.1027968895481863,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -110,
+          "polar": false,
+          "min": 3.0897206853771557,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -100,
+          "polar": false,
+          "min": 3.1397453894795437,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -90,
+          "polar": false,
+          "min": 3.2485014228761555,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -80,
+          "polar": false,
+          "min": 3.4072782571968556,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -70,
+          "polar": false,
+          "min": 3.5099555634755735,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -60,
+          "polar": false,
+          "min": 3.5365716906772273,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -50,
+          "polar": false,
+          "min": 3.4431448826791713,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -40,
+          "polar": false,
+          "min": 3.3438709729146616,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -30,
+          "polar": false,
+          "min": 3.2413717457771587,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -20,
+          "polar": true,
+          "min": 3.1385998169378992,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.1385998169378992,
+              "C_O_OG1_deg": 107.9629354010557,
+              "best_DHA_deg": 154.33627842637404,
+              "min_HA_A": 2.245642739104407,
+              "passing_hydrogen_orientations": 5,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": -10,
+          "polar": true,
+          "min": 3.0388072822173835,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.0388072822173835,
+              "C_O_OG1_deg": 106.30547326592675,
+              "best_DHA_deg": 159.69326764513625,
+              "min_HA_A": 2.1201543725883765,
+              "passing_hydrogen_orientations": 6,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 0,
+          "polar": true,
+          "min": 2.9454786122520993,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.9454786122520993,
+              "C_O_OG1_deg": 105.21821921662946,
+              "best_DHA_deg": 165.300358043615,
+              "min_HA_A": 2.0068093832566736,
+              "passing_hydrogen_orientations": 7,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 10,
+          "polar": true,
+          "min": 2.862212847865962,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.862212847865962,
+              "C_O_OG1_deg": 104.78462262109763,
+              "best_DHA_deg": 170.71652892075278,
+              "min_HA_A": 1.9105938798758677,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 20,
+          "polar": true,
+          "min": 2.7925431926110376,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.7925431926110376,
+              "C_O_OG1_deg": 105.07159591125803,
+              "best_DHA_deg": 174.69849293939987,
+              "min_HA_A": 1.8352407346211252,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 30,
+          "polar": true,
+          "min": 2.739693407629993,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.739693407629993,
+              "C_O_OG1_deg": 106.1164753651159,
+              "best_DHA_deg": 179.47843833328918,
+              "min_HA_A": 1.7797192452071695,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 40,
+          "polar": true,
+          "min": 2.706291481892637,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.706291481892637,
+              "C_O_OG1_deg": 107.91552828454137,
+              "best_DHA_deg": 177.17088185017337,
+              "min_HA_A": 1.7470467119295199,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 50,
+          "polar": true,
+          "min": 2.6940871306348204,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.694087130634821,
+              "C_O_OG1_deg": 110.41825390540323,
+              "best_DHA_deg": 176.82719193229497,
+              "min_HA_A": 1.7350346601435895,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 60,
+          "polar": true,
+          "min": 2.703737820143301,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.703737820143301,
+              "C_O_OG1_deg": 113.53046195965739,
+              "best_DHA_deg": 177.65081089307068,
+              "min_HA_A": 1.744258265939085,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 70,
+          "polar": true,
+          "min": 2.7347228326664923,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.7347228326664923,
+              "C_O_OG1_deg": 117.1257720745151,
+              "best_DHA_deg": 178.35425345102578,
+              "min_HA_A": 1.7749798436720372,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 80,
+          "polar": true,
+          "min": 2.7854115795040593,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.7854115795040593,
+              "C_O_OG1_deg": 121.06159174275098,
+              "best_DHA_deg": 175.27507216515025,
+              "min_HA_A": 1.8275512831009664,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 90,
+          "polar": true,
+          "min": 2.8532652245501247,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.8532652245501247,
+              "C_O_OG1_deg": 125.19409517801435,
+              "best_DHA_deg": 170.96709941258536,
+              "min_HA_A": 1.9011871540536542,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 100,
+          "polar": true,
+          "min": 2.935114655719658,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.935114655719658,
+              "C_O_OG1_deg": 129.38796734627232,
+              "best_DHA_deg": 165.74104329369402,
+              "min_HA_A": 1.9951501288049152,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 110,
+          "polar": true,
+          "min": 3.027449262520024,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.027449262520024,
+              "C_O_OG1_deg": 133.5194182096722,
+              "best_DHA_deg": 160.21683076295582,
+              "min_HA_A": 2.106621441313431,
+              "passing_hydrogen_orientations": 6,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 120,
+          "polar": true,
+          "min": 2.9304926264985913,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.1266671093957177,
+              "C_O_OG1_deg": 137.4734047278961,
+              "best_DHA_deg": 154.8518775805713,
+              "min_HA_A": 2.230934138680182,
+              "passing_hydrogen_orientations": 5,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 130,
+          "polar": false,
+          "min": 2.84084287691501,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 140,
+          "polar": false,
+          "min": 2.765659659854948,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 150,
+          "polar": false,
+          "min": 2.708514326952505,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 160,
+          "polar": false,
+          "min": 2.672344055391665,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 170,
+          "polar": false,
+          "min": 2.6591174614161073,
+          "near": 0,
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "source": "2VYA",
+      "chain": "B",
+      "polar": 3,
+      "thresholds": [
+        {
+          "cut": 2.5,
+          "pass": 3,
+          "angles": [
+            10,
+            70,
+            80
+          ]
+        },
+        {
+          "cut": 2.7,
+          "pass": 3,
+          "angles": [
+            10,
+            70,
+            80
+          ]
+        },
+        {
+          "cut": 3,
+          "pass": 3,
+          "angles": [
+            10,
+            70,
+            80
+          ]
+        },
+        {
+          "cut": 3.2,
+          "pass": 3,
+          "angles": [
+            10,
+            70,
+            80
+          ]
+        }
+      ],
+      "classic": [
+        {
+          "chi": -180,
+          "polar": false,
+          "min": 3.1982723420296275,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -60,
+          "polar": false,
+          "min": 3.292089562190612,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 60,
+          "polar": false,
+          "min": 3.270013476208805,
+          "near": 0,
+          "contacts": []
+        }
+      ],
+      "pairs": [
+        {
+          "chi": -180,
+          "polar": false,
+          "min": 3.1982723420296275,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -170,
+          "polar": false,
+          "min": 3.27998873669857,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -160,
+          "polar": false,
+          "min": 3.394705302459248,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -150,
+          "polar": false,
+          "min": 3.4222304444089735,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -140,
+          "polar": false,
+          "min": 3.3262889362917427,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -130,
+          "polar": false,
+          "min": 3.289510431443244,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -120,
+          "polar": false,
+          "min": 3.3149806512730597,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -110,
+          "polar": false,
+          "min": 3.2420458196838267,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -100,
+          "polar": false,
+          "min": 3.193676125288637,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -90,
+          "polar": false,
+          "min": 3.17423326276222,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -80,
+          "polar": false,
+          "min": 3.18483780630097,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -70,
+          "polar": false,
+          "min": 3.2248757110224977,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -60,
+          "polar": false,
+          "min": 3.292089562190612,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -50,
+          "polar": false,
+          "min": 3.3828942525928536,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -40,
+          "polar": false,
+          "min": 3.4928163740996063,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -30,
+          "polar": false,
+          "min": 3.616941719689978,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -20,
+          "polar": false,
+          "min": 3.7270484938891304,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -10,
+          "polar": false,
+          "min": 3.696711471170255,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 0,
+          "polar": false,
+          "min": 3.5630984799200385,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 10,
+          "polar": true,
+          "min": 3.4356992717515253,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.4356992717515253,
+              "C_O_OG1_deg": 103.12888077578742,
+              "best_DHA_deg": 158.1732991351918,
+              "min_HA_A": 2.5259284988335713,
+              "passing_hydrogen_orientations": 7,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 20,
+          "polar": false,
+          "min": 3.3338469726554676,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 30,
+          "polar": false,
+          "min": 3.263148656254362,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 40,
+          "polar": false,
+          "min": 3.2278493233532974,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 50,
+          "polar": false,
+          "min": 3.2301879011460057,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 60,
+          "polar": false,
+          "min": 3.270013476208805,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 70,
+          "polar": true,
+          "min": 3.3448121418960093,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.3448121418960093,
+              "C_O_OG1_deg": 117.35816322284138,
+              "best_DHA_deg": 150.1589645706959,
+              "min_HA_A": 2.477812574400746,
+              "passing_hydrogen_orientations": 2,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 80,
+          "polar": true,
+          "min": 3.450133421013528,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.450133421013528,
+              "C_O_OG1_deg": 120.59953754757697,
+              "best_DHA_deg": 159.36761006990878,
+              "min_HA_A": 2.53508380216743,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 90,
+          "polar": false,
+          "min": 3.4992419290974563,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 100,
+          "polar": false,
+          "min": 3.411678297091494,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 110,
+          "polar": false,
+          "min": 3.378184839526211,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 120,
+          "polar": false,
+          "min": 3.2989688844779055,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 130,
+          "polar": false,
+          "min": 3.2289097875622246,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 140,
+          "polar": false,
+          "min": 3.18353742231838,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 150,
+          "polar": false,
+          "min": 3.1653107769433317,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 160,
+          "polar": false,
+          "min": 3.152111969946053,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 170,
+          "polar": false,
+          "min": 3.1546740910842193,
+          "near": 0,
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "source": "3QKV",
+      "chain": "A",
+      "polar": 14,
+      "thresholds": [
+        {
+          "cut": 2.5,
+          "pass": 14,
+          "angles": [
+            -30,
+            -20,
+            -10,
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100
+          ]
+        },
+        {
+          "cut": 2.7,
+          "pass": 14,
+          "angles": [
+            -30,
+            -20,
+            -10,
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100
+          ]
+        },
+        {
+          "cut": 3,
+          "pass": 8,
+          "angles": [
+            -30,
+            -20,
+            -10,
+            0,
+            70,
+            80,
+            90,
+            100
+          ]
+        },
+        {
+          "cut": 3.2,
+          "pass": 3,
+          "angles": [
+            -30,
+            -20,
+            90
+          ]
+        }
+      ],
+      "classic": [
+        {
+          "chi": -180,
+          "polar": false,
+          "min": 2.8810905247265497,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -60,
+          "polar": false,
+          "min": 3.504531817567205,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 60,
+          "polar": true,
+          "min": 2.9316948804810536,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.9316948804810536,
+              "C_O_OG1_deg": 121.57685810504229,
+              "best_DHA_deg": 162.6329867170978,
+              "min_HA_A": 2.0014212638862188,
+              "passing_hydrogen_orientations": 7,
+              "geometry_pass": true
+            }
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "chi": -180,
+          "polar": false,
+          "min": 2.8810905247265497,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -170,
+          "polar": false,
+          "min": 2.9731804001199826,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -160,
+          "polar": false,
+          "min": 3.088348826646149,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -150,
+          "polar": false,
+          "min": 3.1479278979230574,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -140,
+          "polar": false,
+          "min": 3.0034799139358426,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -130,
+          "polar": false,
+          "min": 2.9138881622663275,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -120,
+          "polar": false,
+          "min": 2.887060130386724,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -110,
+          "polar": false,
+          "min": 2.9255317798725944,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -100,
+          "polar": false,
+          "min": 3.0256915965484663,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -90,
+          "polar": false,
+          "min": 3.1788716761908016,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -80,
+          "polar": false,
+          "min": 3.373589303681804,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -70,
+          "polar": false,
+          "min": 3.4446144132838263,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -60,
+          "polar": false,
+          "min": 3.504531817567205,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -50,
+          "polar": false,
+          "min": 3.5854570054989945,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -40,
+          "polar": false,
+          "min": 3.5401571741475015,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -30,
+          "polar": true,
+          "min": 3.3998708041414827,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.3998708041414827,
+              "C_O_OG1_deg": 115.5744892175391,
+              "best_DHA_deg": 163.975973962663,
+              "min_HA_A": 2.4668273793555993,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": -20,
+          "polar": true,
+          "min": 3.2648673821631995,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.264867382163199,
+              "C_O_OG1_deg": 113.94652247110214,
+              "best_DHA_deg": 171.85233409530755,
+              "min_HA_A": 2.311721392329025,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": -10,
+          "polar": true,
+          "min": 3.1401853861746525,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.1401853861746525,
+              "C_O_OG1_deg": 112.79361244958702,
+              "best_DHA_deg": 178.14800198059166,
+              "min_HA_A": 2.1805335812376856,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 0,
+          "polar": true,
+          "min": 3.0311057539998885,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.0311057539998885,
+              "C_O_OG1_deg": 112.19732227373132,
+              "best_DHA_deg": 170.57921106481666,
+              "min_HA_A": 2.079977606705843,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 10,
+          "polar": true,
+          "min": 2.9428432190823157,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.9428432190823157,
+              "C_O_OG1_deg": 112.22499816867418,
+              "best_DHA_deg": 163.5741353429951,
+              "min_HA_A": 2.0094768870957957,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 20,
+          "polar": true,
+          "min": 2.8800968092829264,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.8800968092829264,
+              "C_O_OG1_deg": 112.91551856810372,
+              "best_DHA_deg": 157.7879568864097,
+              "min_HA_A": 1.9683808678984749,
+              "passing_hydrogen_orientations": 6,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 30,
+          "polar": true,
+          "min": 2.8465062598940625,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.8465062598940625,
+              "C_O_OG1_deg": 114.26617559626546,
+              "best_DHA_deg": 154.65731908356688,
+              "min_HA_A": 1.949078086361987,
+              "passing_hydrogen_orientations": 5,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 40,
+          "polar": true,
+          "min": 2.8441328618545816,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.8441328618545816,
+              "C_O_OG1_deg": 116.22654808418271,
+              "best_DHA_deg": 154.4963265209721,
+              "min_HA_A": 1.9474807755131638,
+              "passing_hydrogen_orientations": 5,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 50,
+          "polar": true,
+          "min": 2.8731253981027085,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.8731253981027085,
+              "C_O_OG1_deg": 118.70358698829114,
+              "best_DHA_deg": 157.266274421778,
+              "min_HA_A": 1.963654345603118,
+              "passing_hydrogen_orientations": 6,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 60,
+          "polar": true,
+          "min": 2.9316948804810536,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.9316948804810536,
+              "C_O_OG1_deg": 121.57685810504229,
+              "best_DHA_deg": 162.6329867170978,
+              "min_HA_A": 2.0014212638862188,
+              "passing_hydrogen_orientations": 7,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 70,
+          "polar": true,
+          "min": 3.0164080312602946,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.016408031260294,
+              "C_O_OG1_deg": 124.71758232640896,
+              "best_DHA_deg": 169.2810914133657,
+              "min_HA_A": 2.0678694611231587,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 80,
+          "polar": true,
+          "min": 3.1226890581190196,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.1226890581190196,
+              "C_O_OG1_deg": 128.00403747707588,
+              "best_DHA_deg": 177.85838851115136,
+              "min_HA_A": 2.16315352322156,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 90,
+          "polar": true,
+          "min": 3.217851966757681,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.245368783864944,
+              "C_O_OG1_deg": 131.3292753229647,
+              "best_DHA_deg": 173.68675508060454,
+              "min_HA_A": 2.2894732698762432,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 100,
+          "polar": true,
+          "min": 3.0861122045400085,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.3791529786753554,
+              "C_O_OG1_deg": 134.60148815209075,
+              "best_DHA_deg": 165.26693389961267,
+              "min_HA_A": 2.4418854681655144,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 110,
+          "polar": false,
+          "min": 3.004761441907207,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 120,
+          "polar": false,
+          "min": 2.9804588679316564,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 130,
+          "polar": false,
+          "min": 2.8932254951014937,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 140,
+          "polar": false,
+          "min": 2.8248601618152103,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 150,
+          "polar": false,
+          "min": 2.7881935837185954,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 160,
+          "polar": false,
+          "min": 2.785600980474281,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 170,
+          "polar": false,
+          "min": 2.81725435406872,
+          "near": 0,
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "source": "3QKV",
+      "chain": "B",
+      "polar": 16,
+      "thresholds": [
+        {
+          "cut": 2.5,
+          "pass": 16,
+          "angles": [
+            -20,
+            -10,
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100,
+            110,
+            120,
+            130
+          ]
+        },
+        {
+          "cut": 2.7,
+          "pass": 16,
+          "angles": [
+            -20,
+            -10,
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100,
+            110,
+            120,
+            130
+          ]
+        },
+        {
+          "cut": 3,
+          "pass": 10,
+          "angles": [
+            -20,
+            -10,
+            0,
+            10,
+            20,
+            90,
+            100,
+            110,
+            120,
+            130
+          ]
+        },
+        {
+          "cut": 3.2,
+          "pass": 4,
+          "angles": [
+            -20,
+            -10,
+            0,
+            110
+          ]
+        }
+      ],
+      "classic": [
+        {
+          "chi": -180,
+          "polar": false,
+          "min": 2.8792434130216042,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -60,
+          "polar": false,
+          "min": 3.525404101956891,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 60,
+          "polar": true,
+          "min": 2.9185341989813773,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.9185341989813773,
+              "C_O_OG1_deg": 110.52574100696154,
+              "best_DHA_deg": 173.23958542780622,
+              "min_HA_A": 1.963020258862476,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "chi": -180,
+          "polar": false,
+          "min": 2.8792434130216042,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -170,
+          "polar": false,
+          "min": 2.904588965577782,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -160,
+          "polar": false,
+          "min": 2.9525078562910556,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -150,
+          "polar": false,
+          "min": 3.0205151046204177,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -140,
+          "polar": false,
+          "min": 3.1053053273010063,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -130,
+          "polar": false,
+          "min": 3.203084400509015,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -120,
+          "polar": false,
+          "min": 3.1887196712793306,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -110,
+          "polar": false,
+          "min": 3.2020092904523434,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -100,
+          "polar": false,
+          "min": 3.277149914942725,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -90,
+          "polar": false,
+          "min": 3.407885666566036,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -80,
+          "polar": false,
+          "min": 3.4257639162621722,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -70,
+          "polar": false,
+          "min": 3.4637985637733473,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -60,
+          "polar": false,
+          "min": 3.525404101956891,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -50,
+          "polar": false,
+          "min": 3.607561007709983,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -40,
+          "polar": false,
+          "min": 3.620631194862779,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -30,
+          "polar": false,
+          "min": 3.5160651750587073,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": -20,
+          "polar": true,
+          "min": 3.410147399387132,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.410147399387132,
+              "C_O_OG1_deg": 104.8871051798961,
+              "best_DHA_deg": 155.4886234539614,
+              "min_HA_A": 2.513325828104754,
+              "passing_hydrogen_orientations": 5,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": -10,
+          "polar": true,
+          "min": 3.306120611716381,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.306120611716381,
+              "C_O_OG1_deg": 103.3411922265489,
+              "best_DHA_deg": 161.0951881880651,
+              "min_HA_A": 2.3832412198921844,
+              "passing_hydrogen_orientations": 7,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 0,
+          "polar": true,
+          "min": 3.207479967973378,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.207479967973378,
+              "C_O_OG1_deg": 102.340313482719,
+              "best_DHA_deg": 166.82677923642638,
+              "min_HA_A": 2.265271750706043,
+              "passing_hydrogen_orientations": 7,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 10,
+          "polar": true,
+          "min": 3.1178695025562573,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.1178695025562573,
+              "C_O_OG1_deg": 101.9635574788774,
+              "best_DHA_deg": 172.32915826086244,
+              "min_HA_A": 2.1638258902708976,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 20,
+          "polar": true,
+          "min": 3.0409214775282885,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.0409214775282885,
+              "C_O_OG1_deg": 102.2746555167659,
+              "best_DHA_deg": 176.16042538661225,
+              "min_HA_A": 2.0823966832604905,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 30,
+          "polar": true,
+          "min": 2.9800346903857795,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.980034690385779,
+              "C_O_OG1_deg": 103.31010844672203,
+              "best_DHA_deg": 177.74581734963976,
+              "min_HA_A": 2.02053833852777,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 40,
+          "polar": true,
+          "min": 2.938104671333415,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.938104671333415,
+              "C_O_OG1_deg": 105.06829400748732,
+              "best_DHA_deg": 174.38573112360785,
+              "min_HA_A": 1.9812082904806723,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 50,
+          "polar": true,
+          "min": 2.9172418799438837,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.9172418799438837,
+              "C_O_OG1_deg": 107.5032089651609,
+              "best_DHA_deg": 172.85066431058354,
+              "min_HA_A": 1.962258073029812,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 60,
+          "polar": true,
+          "min": 2.9185341989813773,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.9185341989813773,
+              "C_O_OG1_deg": 110.52574100696154,
+              "best_DHA_deg": 173.23958542780622,
+              "min_HA_A": 1.963020258862476,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 70,
+          "polar": true,
+          "min": 2.941913486664629,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.941913486664629,
+              "C_O_OG1_deg": 114.01279738589831,
+              "best_DHA_deg": 175.04031958337586,
+              "min_HA_A": 1.984336963307253,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 80,
+          "polar": true,
+          "min": 2.9861641598887667,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 2.9861641598887667,
+              "C_O_OG1_deg": 117.82146544369854,
+              "best_DHA_deg": 178.2253217911651,
+              "min_HA_A": 2.026476627986395,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 90,
+          "polar": true,
+          "min": 3.0490712761703214,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.049071276170321,
+              "C_O_OG1_deg": 121.803549379816,
+              "best_DHA_deg": 176.11491852564882,
+              "min_HA_A": 2.0905835209262635,
+              "passing_hydrogen_orientations": 9,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 100,
+          "polar": true,
+          "min": 3.1276663793776445,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.1276663793776445,
+              "C_O_OG1_deg": 125.81633857893767,
+              "best_DHA_deg": 171.16437986208865,
+              "min_HA_A": 2.175580722329622,
+              "passing_hydrogen_orientations": 8,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 110,
+          "polar": true,
+          "min": 3.2185105085128214,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.2185105085128214,
+              "C_O_OG1_deg": 129.72768808839018,
+              "best_DHA_deg": 166.16138694560487,
+              "min_HA_A": 2.2781747056384534,
+              "passing_hydrogen_orientations": 7,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 120,
+          "polar": true,
+          "min": 3.1912240182614613,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.3179598147352842,
+              "C_O_OG1_deg": 133.4159529421559,
+              "best_DHA_deg": 160.42745781074257,
+              "min_HA_A": 2.3978077829508977,
+              "passing_hydrogen_orientations": 7,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 130,
+          "polar": true,
+          "min": 3.094746457569381,
+          "near": 0,
+          "contacts": [
+            {
+              "author_residue": [
+                " ",
+                176,
+                " "
+              ],
+              "residue": "LEU",
+              "OG1_O_A": 3.4223804485436298,
+              "C_O_OG1_deg": 136.7669890735059,
+              "best_DHA_deg": 154.82826124378863,
+              "min_HA_A": 2.529099631764757,
+              "passing_hydrogen_orientations": 5,
+              "geometry_pass": true
+            }
+          ]
+        },
+        {
+          "chi": 140,
+          "polar": false,
+          "min": 3.0117118883324596,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 150,
+          "polar": false,
+          "min": 2.9458743507663114,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 160,
+          "polar": false,
+          "min": 2.9004611717042064,
+          "near": 0,
+          "contacts": []
+        },
+        {
+          "chi": 170,
+          "polar": false,
+          "min": 2.8778418226818365,
+          "near": 0,
+          "contacts": []
+        }
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "cut": 2.5,
+      "angles": [
+        10,
+        70,
+        80
+      ]
+    },
+    {
+      "cut": 2.7,
+      "angles": []
+    },
+    {
+      "cut": 3,
+      "angles": []
+    },
+    {
+      "cut": 3.2,
+      "angles": []
+    }
+  ],
+  "limitations": "Same development models; no hydrogen steric filter, relaxation, sidechain acceptor screening or independent validation. No evidence of actual bond occupancy or protein stability."
+}
