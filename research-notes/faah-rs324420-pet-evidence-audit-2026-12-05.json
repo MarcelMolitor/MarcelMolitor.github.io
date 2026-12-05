@@ -1,0 +1,31 @@
+{
+  "source": {
+    "pmid": 26036940,
+    "doi": "10.1038/jcbfm.2015.119",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4527995/"
+  },
+  "endpoint": "brain [11C]CURB PET lambda*k3",
+  "n": 24,
+  "groups": {
+    "CC": 14,
+    "AC": 9,
+    "AA": 1
+  },
+  "pooled_A_carrier_vs_CC": {
+    "relative_difference_percent": -23,
+    "F": 7.2,
+    "df": [
+      1,
+      21
+    ],
+    "p": 0.014,
+    "cohen_d": 1.17
+  },
+  "single_AA_vs_CC_percent": -53,
+  "limitations": [
+    "AA is one individual, not a population estimate",
+    "age imbalance (group means 41 vs 30 years), age included as covariate",
+    "PET endpoint is not brain anandamide concentration",
+    "no individual genotype prediction"
+  ]
+}
