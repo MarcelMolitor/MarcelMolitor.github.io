@@ -11,12 +11,12 @@
 <p>MOL-ECS-034 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
 <p>Metadata-based technical audit. No expression matrix was reprocessed and no gene-level differential-expression result is claimed.</p></header>
 <section><h2>1. Finding</h2>
-<p>GEO lists 27 samples in GSE173337. The three additional WT unstimulated samples GSM5266059, GSM5266060 and GSM5266061 are not simply three interchangeable extra biological replicates. The GSM5266059 sample record documents Illumina NextSeq 500 sequencing and a SMART-Seq2 low-input library workflow, and is assigned to GPL19057. The series also lists Illumina HiSeq 1500 (GPL18480) as its other platform.</p>
+<p>GEO lists 27 samples in GSE173337. The three additional WT unstimulated samples GSM5266059, GSM5266060 and GSM5266061 are not simply three interchangeable extra biological replicates. GSM5266059 is assigned to Illumina NextSeq 500 (GPL19057) and documents a low-input SMART-Seq2 workflow. Importantly, GSM5266049, a Cnr2-knockout unstimulated sample, is also assigned to GPL19057 in its GEO record. The series lists two platforms: Illumina HiSeq 1500 (GPL18480) and NextSeq 500 (GPL19057). Thus, platform variation is not confined to the additional WT samples.</p>
 <p class="notice"><strong>Analysis consequence:</strong> Platform and library-preparation differences are plausible technical confounders. Until all 27 sample records and the authors' design are reconciled, the six WT baseline samples must not be blindly pooled as a homogeneous control group. This may limit identifiability of genotype-by-stimulus contrasts if platform/protocol is confounded with condition.</p></section>
 <section><h2>2. GEO sample layout</h2>
 <table><thead><tr><th>Group</th><th>GEO accessions</th><th>n</th><th>Metadata note</th></tr></thead><tbody>
 <tr><td>WT unstimulated, original set</td><td>GSM5266035–GSM5266037</td><td>3</td><td>Must inspect individual records for platform/protocol/day</td></tr>
-<tr><td>WT unstimulated, additional set</td><td>GSM5266059–GSM5266061</td><td>3</td><td>GSM5266059 documents NextSeq 500 and SMART-Seq2 low-input workflow</td></tr>
+<tr><td>WT unstimulated, additional set</td><td>GSM5266059–GSM5266061</td><td>3</td><td>GSM5266059: NextSeq 500 / SMART-Seq2 low-input workflow; GSM5266049 also assigned to NextSeq 500</td></tr>
 <tr><td>WT LPS/IFN-γ</td><td>GSM5266038–GSM5266040</td><td>3</td><td>Sample-level platform and day still to be verified</td></tr>
 <tr><td>WT CpG</td><td>GSM5266041–GSM5266043</td><td>3</td><td>Sample-level platform and day still to be verified</td></tr>
 <tr><td>WT Poly(I:C)</td><td>GSM5266044–GSM5266046</td><td>3</td><td>Sample-level platform and day still to be verified</td></tr>
@@ -25,7 +25,7 @@
 <tr><td>Cnr2-KO CpG</td><td>GSM5266053–GSM5266055</td><td>3</td><td>Sample-level platform and day still to be verified</td></tr>
 <tr><td>Cnr2-KO Poly(I:C)</td><td>GSM5266056–GSM5266058</td><td>3</td><td>Sample-level platform and day still to be verified</td></tr>
 </tbody></table>
-<p>The GEO series page lists 27 samples and two sequencing platforms. The directly inspected GSM5266059 record reports NextSeq 500, with the low-input SMART-Seq2 protocol described in its sample metadata. This report does not assume the remaining sample records share the same or different protocol until they are individually checked.</p></section>
+<p>The GEO series page lists 27 samples and two sequencing platforms. The directly inspected GSM5266059 record reports NextSeq 500 and a low-input SMART-Seq2 protocol; the GSM5266049 record is also assigned to NextSeq 500. Individual platform and protocol metadata for all remaining samples still need to be reconciled. The presence of both platforms in at least one WT and one KO group does not prove that the design is balanced or that platform is not confounded with stimulus.</p></section>
 <section><h2>3. What this means for our lysosome hypothesis</h2>
 <ul>
 <li>A naive comparison of all six WT controls against three KO controls could mix biological genotype effects with technical differences.</li>
@@ -52,4 +52,4 @@
 <li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266060">GEO GSM5266060</a> and <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266061">GEO GSM5266061</a> — additional WT baseline samples requiring individual metadata verification.</li>
 <li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/glia.24089">Reusch et al., GLIA, DOI 10.1002/glia.24089</a>.</li>
 <li><a href="/research-notes/gse173337-analysis-specification.html">MOL-ECS-033 sample-aware analysis specification</a>.</li>
-</ul><p><strong>Status:</strong> Technical difference documented for GSM5266059; complete sample-by-sample platform/protocol reconciliation remains open. No new expression result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
+</ul><p><strong>Status:</strong> NextSeq 500 identified in at least one WT control (GSM5266059) and one KO control (GSM5266049); complete sample-by-sample platform/protocol reconciliation remains open. No claim of perfect confounding or full balance is made. No new expression result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
