@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stimulus structure of the published maroon co-expression module | MOLITOR Research</title>
+<meta name="description" content="Refined reading of the Reusch et al. GSE173337 co-expression results: maroon module enrichment, stimulus composition, and boundaries between module-level and gene-level claims.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-maroon-module-stimulus-analysis.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #bd7a28;padding:12px 16px;background:#fff5e8}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · CO-EXPRESSION MODULE RE-READ · 5 DECEMBER 2026</p>
+<h1>GSE173337: stimulus structure and interpretation of the maroon module</h1>
+<p>MOL-ECS-050 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Focused re-reading of the original results. This report does not reconstruct module membership or calculate new expression values.</p></header>
+<section><h2>1. What the original paper actually reports</h2>
+<p>The authors selected the 15,000 most variable genes for CoCena2 network analysis. Pearson correlation thresholds and Louvain community detection produced seven modules from 4,792 genes and 130,118 edges; clustering was repeated 20 times. The maroon module was reported as specific for CB2-deficient microglia and enriched for KEGG “lysosome” and GO “response to oxidative stress”. Cnr2 was among the co-expressed genes in the module.</p>
+<p>The same results section gives stimulus context: maroon contains genes contributed by both Poly(I:C)- and CpG-stimulated CB2-knockout microglia. The paper also describes maroon and gold as modules upregulated in CB2-deficient microglia across the conditions, while individual modules have different stimulus contributions. These descriptions should be read together, not collapsed into a claim that maroon is purely a basal signature.</p>
+<p class="notice"><strong>Correction and boundary:</strong> The paper establishes module-level co-expression and pathway enrichment. It does not by itself establish that every lysosomal gene is upregulated, that lysosomal function is increased, or that the module is driven by one specific TLR stimulus.</p></section>
+<section><h2>2. Separate four different analytical questions</h2>
+<table><thead><tr><th>Level</th><th>Question</th><th>Evidence needed</th></tr></thead><tbody>
+<tr><td>Module membership</td><td>Which genes are in maroon?</td><td>Original module gene list / Figure S3 source data, or transparent network reconstruction.</td></tr>
+<tr><td>Pathway enrichment</td><td>Which lysosome genes account for KEGG enrichment?</td><td>Exact maroon gene list, KEGG release, enrichment background and adjusted p-values.</td></tr>
+<tr><td>Stimulus pattern</td><td>Which conditions contribute to the module expression pattern?</td><td>Sample-level module scores and original group fold-change heatmap.</td></tr>
+<tr><td>Individual-gene effect</td><td>Which lysosomal genes change in each contrast?</td><td>Validated count matrix, full sample sheet and estimable genotype-by-stimulus model.</td></tr>
+</tbody></table></section>
+<section><h2>3. What we should extract next</h2><ol>
+<li>Retrieve the paper's Supporting Information, especially Figures S2 and S3 and any associated source-data tables.</li>
+<li>Determine whether the maroon module's complete gene membership is supplied as a table or only shown in figures.</li>
+<li>If only a figure is available, digitize cautiously and mark uncertain labels; do not treat visually inferred genes as a verified module list.</li>
+<li>Recreate the enrichment analysis from the verified module list using the original organism, gene identifiers and a stated background set.</li>
+<li>Compare the exact KEGG lysosome members with the pre-specified Lamp/Cts/Tfeb panel; report overlap rather than assuming panel membership.</li>
+<li>Only after sample-level technical reconciliation, calculate module scores by genotype and stimulus and test interaction contrasts.</li>
+</ol></section>
+<section><h2>4. A key design nuance for the secondary analysis</h2>
+<p>The original paper reports six control WT samples and three control CB2-knockout samples, plus three replicates in each stimulated genotype group. It separately compares stimulated versus unstimulated within genotype and knockout versus WT within each stimulus. These pairwise comparisons are not identical to a formal genotype-by-stimulus interaction test.</p>
+<p>Our reanalysis should estimate the interaction directly where the technical design permits it. We should not infer interaction merely because one within-genotype comparison is significant and another is not. The experiment-day batch was modeled in the original analysis, and library-preparation/platform differences must also be reconciled before fitting new models.</p></section>
+<section><h2>5. Prioritized lysosome panel</h2>
+<p>Primary panel: Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb, Atp6v1a, Atp6v1b2, Atp6v0d1, Tfeb, Tfe3 and Mcoln1. Secondary interface panel: Sqstm1, Map1lc3b, Atg5, Atg7 and Rab7a.</p>
+<p>Do not label these genes as maroon-module members until membership is checked. RNA abundance does not directly measure lysosomal pH, cathepsin activity, autophagic flux, organelle number or TFEB nuclear localization.</p></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://pub.dzne.de/record/162605/files/DZNE-2021-01301.pdf">Reusch et al., Glia 2022, open full text</a> — Results section on CoCena2 modules, Figures 2 and S2/S3.</li>
+<li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/glia.24089">Publisher article, DOI 10.1002/glia.24089</a> — study methods and findings.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — source RNA-seq series.</li>
+<li><a href="/research-notes/gse173337-published-lysosome-module.html">MOL-ECS-049 published lysosome module</a>.</li>
+<li><a href="/research-notes/gse173337-baseline-sensitivity-analysis.html">MOL-ECS-047 baseline sensitivity plan</a>.</li>
+</ul><p><strong>Status:</strong> Stimulus context and statistical interpretation of the published maroon module clarified. Supporting-file gene extraction, matrix reanalysis and new interaction tests remain pending. No new biological result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
