@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pre-specified baseline sensitivity analysis for GSE173337 | MOLITOR Research</title>
+<meta name="description" content="Pre-specification of primary and sensitivity baseline definitions for the six WT controls and three Cnr2-knockout controls in GSE173337.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-baseline-sensitivity-analysis.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · BASELINE SENSITIVITY PRE-SPECIFICATION · 5 DECEMBER 2026</p>
+<h1>GSE173337: pre-specified sensitivity analysis of WT baseline controls</h1>
+<p>MOL-ECS-047 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Analysis plan based on the public GEO sample roster. No expression matrix has been parsed and no differential-expression model has been fitted.</p></header>
+<section><h2>1. Verified sample allocation</h2>
+<table><thead><tr><th>Genotype / condition</th><th>GEO samples</th><th>n</th></tr></thead><tbody>
+<tr><td>WT, original unstimulated controls</td><td>GSM5266035–GSM5266037 (3012–3014)</td><td>3</td></tr>
+<tr><td>WT, additional unstimulated controls</td><td>GSM5266059–GSM5266061 (2186–2188)</td><td>3</td></tr>
+<tr><td>WT, LPS/IFN-γ</td><td>GSM5266038–GSM5266040</td><td>3</td></tr>
+<tr><td>WT, CpG</td><td>GSM5266041–GSM5266043</td><td>3</td></tr>
+<tr><td>WT, Poly(I:C)</td><td>GSM5266044–GSM5266046</td><td>3</td></tr>
+<tr><td>Cnr2-KO, unstimulated</td><td>GSM5266047–GSM5266049</td><td>3</td></tr>
+<tr><td>Cnr2-KO, LPS/IFN-γ</td><td>GSM5266050–GSM5266052</td><td>3</td></tr>
+<tr><td>Cnr2-KO, CpG</td><td>GSM5266053–GSM5266055</td><td>3</td></tr>
+<tr><td>Cnr2-KO, Poly(I:C)</td><td>GSM5266056–GSM5266058</td><td>3</td></tr>
+</tbody></table>
+<p class="notice"><strong>Interpretation:</strong> The Series roster supports six WT unstimulated samples (three original plus three additional) and three KO unstimulated samples. Sample titles and accession order establish this grouping, but do not by themselves establish that the six WT controls are exchangeable biological replicates or identify their experiment days.</p></section>
+<section><h2>2. Pre-specified model comparison</h2>
+<table><thead><tr><th>Analysis</th><th>WT baseline definition</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Primary restricted analysis</td><td>Original WT baseline GSM5266035–6037 only</td><td>Compare three original WT controls with three KO controls; avoids automatically pooling the additional WT set.</td></tr>
+<tr><td>Sensitivity analysis</td><td>All six WT baseline samples GSM5266035–6037 and GSM5266059–6061</td><td>Assess whether adding the extra WT controls materially changes estimated stimulus contrasts.</td></tr>
+<tr><td>Additional sensitivity</td><td>Exclude any sample whose technical protocol/day cannot be reconciled</td><td>Check robustness in a technically comparable subset; report loss of precision and changed estimand.</td></tr>
+</tbody></table>
+<p>The restricted analysis is a pre-specified comparison, not a declaration that the original three are automatically the correct controls. Their platform, library protocol and experiment day must also be verified. If these original controls are not technically comparable with the stimulated groups, the corresponding contrast may still be non-identifiable.</p></section>
+<section><h2>3. Contrasts to estimate</h2>
+<p>For each stimulus separately:</p>
+<p><strong>(Cnr2-KO stimulated − Cnr2-KO unstimulated) − (WT stimulated − WT unstimulated).</strong></p>
+<p>Estimate this contrast under both baseline definitions, where the design is identifiable. Compare log2 fold-change estimates and confidence intervals, not only whether adjusted p-values cross 0.05. A change in significance alone is not evidence that the biological effect changed.</p></section>
+<section><h2>4. Technical reconciliation required first</h2><ol>
+<li>Extract platform, instrument, RNA input, library preparation, chemistry and SRA experiment for all 27 GSM records.</li>
+<li>Retrieve SRA RunInfo and join SRR → SRX → BioSample → GSM.</li>
+<li>Obtain experiment-day and biological-replicate identifiers from the original publication/supplementary records; do not infer them from sample numbering.</li>
+<li>Build platform/library/day cross-tabs for all eight genotype-condition groups.</li>
+<li>Check rank and aliasing of each proposed design matrix.</li>
+<li>Only fit covariates that are independently estimable; if library protocol and platform are perfectly linked, represent the joint technical workflow rather than claiming separate effects.</li>
+</ol></section>
+<section><h2>5. Biological panel and interpretation</h2>
+<p>Primary lysosomal genes: Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb, Atp6v1a, Atp6v1b2, Atp6v0d1, Tfeb, Tfe3 and Mcoln1. Secondary autophagy/stress genes: Sqstm1, Map1lc3b, Atg5, Atg7, Rab7a, Nfe2l2, Hmox1 and Nqo1.</p>
+<p>Any RNA-seq signal describes transcript abundance. It cannot alone establish lysosomal pH, cathepsin activity, autophagic flux, TFEB nuclear localization or p38 MAPK activation. Orthogonal functional validation would be needed.</p></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — complete 27-sample roster and titles.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266035">GSM5266035</a> — original WT baseline sample.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266059">GSM5266059</a> — additional WT baseline sample.</li>
+<li><a href="/research-notes/gse173337-sample-design-reconstruction.html">MOL-ECS-046 sample design reconstruction</a>.</li>
+<li><a href="/research-notes/gse173337-library-preparation-audit.html">MOL-ECS-045 library preparation audit</a>.</li>
+</ul><p><strong>Status:</strong> Baseline groups and model comparison pre-specified. Full technical sample sheet, matrix retrieval, statistical fitting and expression results remain pending. No new biological result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
