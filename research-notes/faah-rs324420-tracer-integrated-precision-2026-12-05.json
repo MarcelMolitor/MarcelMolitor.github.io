@@ -1,0 +1,1042 @@
+{
+  "status": "Illustrative integrated worst-case sufficient precision bound, not a power analysis",
+  "input": "faah-rs324420-tracer-rate-uncertainty-2026-12-05.json",
+  "assumed": {
+    "biological_SD": 0.04,
+    "technical_SD": 0.03,
+    "technical_repeats": 4,
+    "z": 1.95996398454
+  },
+  "method": "For disjoint ordered prediction intervals, classify using thresholds at the midpoint of each gap between adjacent interval edges (not nominal mean midpoints). At the archived robust grid time, h=minimum interval gap/2. With bounded fixed additive bias B and Gaussian unit-mean error, a sufficient condition for at least 95% correct classification for every allowed true mean is B+z*sqrt((tau^2+sigma^2/m)/n)<=h. Report n=ceil((tau^2+sigma^2/m)*(z/(h-B))^2) only if h>B. Otherwise no positive SE satisfies this bound.",
+  "rows": [
+    {
+      "lipid": "PEA",
+      "scenarios": [
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.105,
+          "robust_gap": 0.03703894401733798,
+          "bias_bound": 0,
+          "remaining_margin": 0.01851947200866899,
+          "target_SE": 0.009448883833962632,
+          "units_per_class": 21
+        },
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.105,
+          "robust_gap": 0.03703894401733798,
+          "bias_bound": 0.005,
+          "remaining_margin": 0.01351947200866899,
+          "target_SE": 0.00689781654933929,
+          "units_per_class": 39
+        },
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.105,
+          "robust_gap": 0.03703894401733798,
+          "bias_bound": 0.01,
+          "remaining_margin": 0.008519472008668991,
+          "target_SE": 0.004346749264715951,
+          "units_per_class": 97
+        },
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.105,
+          "robust_gap": 0.03703894401733798,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.0014805279913310092,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.106,
+          "robust_gap": 0.018678349219078794,
+          "bias_bound": 0,
+          "remaining_margin": 0.009339174609539397,
+          "target_SE": 0.004764972562356182,
+          "units_per_class": 81
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.106,
+          "robust_gap": 0.018678349219078794,
+          "bias_bound": 0.005,
+          "remaining_margin": 0.004339174609539397,
+          "target_SE": 0.002213905277732842,
+          "units_per_class": 373
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.106,
+          "robust_gap": 0.018678349219078794,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.0006608253904606034,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.106,
+          "robust_gap": 0.018678349219078794,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.010660825390460604,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.107,
+          "robust_gap": 0.0002830271183045796,
+          "bias_bound": 0,
+          "remaining_margin": 0.0001415135591522898,
+          "target_SE": 0.00007220212221680327,
+          "units_per_class": 350077
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.107,
+          "robust_gap": 0.0002830271183045796,
+          "bias_bound": 0.005,
+          "remaining_margin": -0.00485848644084771,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.107,
+          "robust_gap": 0.0002830271183045796,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.00985848644084771,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.107,
+          "robust_gap": 0.0002830271183045796,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.01985848644084771,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0,
+          "remaining_margin": 0,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.005,
+          "remaining_margin": -0.005,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.01,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.02,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0,
+          "remaining_margin": 0,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.005,
+          "remaining_margin": -0.005,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.01,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.02,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0,
+          "remaining_margin": 0,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.005,
+          "remaining_margin": -0.005,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.01,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.02,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0,
+          "remaining_margin": 0,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.005,
+          "remaining_margin": -0.005,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.01,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.02,
+          "target_SE": null,
+          "units_per_class": null
+        }
+      ]
+    },
+    {
+      "lipid": "VEA",
+      "scenarios": [
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.25,
+          "robust_gap": 0.08296516976536678,
+          "bias_bound": 0,
+          "remaining_margin": 0.04148258488268339,
+          "target_SE": 0.021164973035164864,
+          "units_per_class": 5
+        },
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.25,
+          "robust_gap": 0.08296516976536678,
+          "bias_bound": 0.005,
+          "remaining_margin": 0.03648258488268339,
+          "target_SE": 0.018613905750541525,
+          "units_per_class": 6
+        },
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.25,
+          "robust_gap": 0.08296516976536678,
+          "bias_bound": 0.01,
+          "remaining_margin": 0.031482584882683386,
+          "target_SE": 0.016062838465918182,
+          "units_per_class": 8
+        },
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.25,
+          "robust_gap": 0.08296516976536678,
+          "bias_bound": 0.02,
+          "remaining_margin": 0.021482584882683387,
+          "target_SE": 0.010960703896671505,
+          "units_per_class": 16
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.251,
+          "robust_gap": 0.06477611203129285,
+          "bias_bound": 0,
+          "remaining_margin": 0.03238805601564643,
+          "target_SE": 0.016524822022812753,
+          "units_per_class": 7
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.251,
+          "robust_gap": 0.06477611203129285,
+          "bias_bound": 0.005,
+          "remaining_margin": 0.027388056015646426,
+          "target_SE": 0.013973754738189412,
+          "units_per_class": 10
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.251,
+          "robust_gap": 0.06477611203129285,
+          "bias_bound": 0.01,
+          "remaining_margin": 0.022388056015646425,
+          "target_SE": 0.011422687453566071,
+          "units_per_class": 14
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.251,
+          "robust_gap": 0.06477611203129285,
+          "bias_bound": 0.02,
+          "remaining_margin": 0.012388056015646427,
+          "target_SE": 0.006320552884319392,
+          "units_per_class": 46
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.253,
+          "robust_gap": 0.04652768685692937,
+          "bias_bound": 0,
+          "remaining_margin": 0.023263843428464687,
+          "target_SE": 0.011869525976991188,
+          "units_per_class": 13
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.253,
+          "robust_gap": 0.04652768685692937,
+          "bias_bound": 0.005,
+          "remaining_margin": 0.018263843428464686,
+          "target_SE": 0.009318458692367847,
+          "units_per_class": 22
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.253,
+          "robust_gap": 0.04652768685692937,
+          "bias_bound": 0.01,
+          "remaining_margin": 0.013263843428464686,
+          "target_SE": 0.006767391407744508,
+          "units_per_class": 40
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.253,
+          "robust_gap": 0.04652768685692937,
+          "bias_bound": 0.02,
+          "remaining_margin": 0.0032638434284646863,
+          "target_SE": 0.001665256838497828,
+          "units_per_class": 659
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": 1.256,
+          "robust_gap": 0.028205369978705375,
+          "bias_bound": 0,
+          "remaining_margin": 0.014102684989352687,
+          "target_SE": 0.00719537966033726,
+          "units_per_class": 36
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": 1.256,
+          "robust_gap": 0.028205369978705375,
+          "bias_bound": 0.005,
+          "remaining_margin": 0.009102684989352686,
+          "target_SE": 0.004644312375713919,
+          "units_per_class": 85
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": 1.256,
+          "robust_gap": 0.028205369978705375,
+          "bias_bound": 0.01,
+          "remaining_margin": 0.004102684989352687,
+          "target_SE": 0.002093245091090579,
+          "units_per_class": 417
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": 1.256,
+          "robust_gap": 0.028205369978705375,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.005897315010647313,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": 1.259,
+          "robust_gap": 0.00979465749764069,
+          "bias_bound": 0,
+          "remaining_margin": 0.004897328748820345,
+          "target_SE": 0.0024986830306321876,
+          "units_per_class": 293
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": 1.259,
+          "robust_gap": 0.00979465749764069,
+          "bias_bound": 0.005,
+          "remaining_margin": -0.00010267125117965469,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": 1.259,
+          "robust_gap": 0.00979465749764069,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.005102671251179655,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": 1.259,
+          "robust_gap": 0.00979465749764069,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.015102671251179655,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0,
+          "remaining_margin": 0,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.005,
+          "remaining_margin": -0.005,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.01,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.02,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0,
+          "remaining_margin": 0,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.005,
+          "remaining_margin": -0.005,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.01,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.02,
+          "target_SE": null,
+          "units_per_class": null
+        }
+      ]
+    },
+    {
+      "lipid": "DHEA",
+      "scenarios": [
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.265,
+          "robust_gap": 0.08751915481931305,
+          "bias_bound": 0,
+          "remaining_margin": 0.043759577409656525,
+          "target_SE": 0.022326725263743463,
+          "units_per_class": 4
+        },
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.265,
+          "robust_gap": 0.08751915481931305,
+          "bias_bound": 0.005,
+          "remaining_margin": 0.03875957740965653,
+          "target_SE": 0.019775657979120127,
+          "units_per_class": 5
+        },
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.265,
+          "robust_gap": 0.08751915481931305,
+          "bias_bound": 0.01,
+          "remaining_margin": 0.03375957740965652,
+          "target_SE": 0.017224590694496784,
+          "units_per_class": 7
+        },
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.265,
+          "robust_gap": 0.08751915481931305,
+          "bias_bound": 0.02,
+          "remaining_margin": 0.023759577409656524,
+          "target_SE": 0.012122456125250104,
+          "units_per_class": 13
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.267,
+          "robust_gap": 0.06936092321520698,
+          "bias_bound": 0,
+          "remaining_margin": 0.03468046160760349,
+          "target_SE": 0.017694438204558606,
+          "units_per_class": 6
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.267,
+          "robust_gap": 0.06936092321520698,
+          "bias_bound": 0.005,
+          "remaining_margin": 0.02968046160760349,
+          "target_SE": 0.015143370919935265,
+          "units_per_class": 8
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.267,
+          "robust_gap": 0.06936092321520698,
+          "bias_bound": 0.01,
+          "remaining_margin": 0.02468046160760349,
+          "target_SE": 0.012592303635311925,
+          "units_per_class": 12
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.267,
+          "robust_gap": 0.06936092321520698,
+          "bias_bound": 0.02,
+          "remaining_margin": 0.01468046160760349,
+          "target_SE": 0.007490169066065246,
+          "units_per_class": 33
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.269,
+          "robust_gap": 0.0511343928068666,
+          "bias_bound": 0,
+          "remaining_margin": 0.0255671964034333,
+          "target_SE": 0.013044727660867643,
+          "units_per_class": 11
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.269,
+          "robust_gap": 0.0511343928068666,
+          "bias_bound": 0.005,
+          "remaining_margin": 0.0205671964034333,
+          "target_SE": 0.010493660376244303,
+          "units_per_class": 17
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.269,
+          "robust_gap": 0.0511343928068666,
+          "bias_bound": 0.01,
+          "remaining_margin": 0.0155671964034333,
+          "target_SE": 0.007942593091620964,
+          "units_per_class": 29
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.269,
+          "robust_gap": 0.0511343928068666,
+          "bias_bound": 0.02,
+          "remaining_margin": 0.005567196403433301,
+          "target_SE": 0.002840458522374283,
+          "units_per_class": 227
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": 1.272,
+          "robust_gap": 0.032829021647943324,
+          "bias_bound": 0,
+          "remaining_margin": 0.016414510823971662,
+          "target_SE": 0.008374904311225962,
+          "units_per_class": 27
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": 1.272,
+          "robust_gap": 0.032829021647943324,
+          "bias_bound": 0.005,
+          "remaining_margin": 0.011414510823971661,
+          "target_SE": 0.005823837026602622,
+          "units_per_class": 54
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": 1.272,
+          "robust_gap": 0.032829021647943324,
+          "bias_bound": 0.01,
+          "remaining_margin": 0.006414510823971662,
+          "target_SE": 0.0032727697419792823,
+          "units_per_class": 171
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": 1.272,
+          "robust_gap": 0.032829021647943324,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.0035854891760283385,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": 1.275,
+          "robust_gap": 0.014436124514192072,
+          "bias_bound": 0,
+          "remaining_margin": 0.007218062257096036,
+          "target_SE": 0.0036827524964904404,
+          "units_per_class": 135
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": 1.275,
+          "robust_gap": 0.014436124514192072,
+          "bias_bound": 0.005,
+          "remaining_margin": 0.002218062257096036,
+          "target_SE": 0.0011316852118671004,
+          "units_per_class": 1425
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": 1.275,
+          "robust_gap": 0.014436124514192072,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.002781937742903964,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": 1.275,
+          "robust_gap": 0.014436124514192072,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.012781937742903964,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0,
+          "remaining_margin": 0,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.005,
+          "remaining_margin": -0.005,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.01,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.02,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0,
+          "remaining_margin": 0,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.005,
+          "remaining_margin": -0.005,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.01,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.02,
+          "target_SE": null,
+          "units_per_class": null
+        }
+      ]
+    },
+    {
+      "lipid": "LEA",
+      "scenarios": [
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.163,
+          "robust_gap": 0.0559114884932691,
+          "bias_bound": 0,
+          "remaining_margin": 0.02795574424663455,
+          "target_SE": 0.014263396912977313,
+          "units_per_class": 9
+        },
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.163,
+          "robust_gap": 0.0559114884932691,
+          "bias_bound": 0.005,
+          "remaining_margin": 0.02295574424663455,
+          "target_SE": 0.011712329628353972,
+          "units_per_class": 14
+        },
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.163,
+          "robust_gap": 0.0559114884932691,
+          "bias_bound": 0.01,
+          "remaining_margin": 0.01795574424663455,
+          "target_SE": 0.009161262343730632,
+          "units_per_class": 22
+        },
+        {
+          "rate_uncertainty": 0,
+          "normalized_time": 1.163,
+          "robust_gap": 0.0559114884932691,
+          "bias_bound": 0.02,
+          "remaining_margin": 0.00795574424663455,
+          "target_SE": 0.004059127774483953,
+          "units_per_class": 111
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.164,
+          "robust_gap": 0.037605117461808946,
+          "bias_bound": 0,
+          "remaining_margin": 0.018802558730904473,
+          "target_SE": 0.00959331848912387,
+          "units_per_class": 20
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.164,
+          "robust_gap": 0.037605117461808946,
+          "bias_bound": 0.005,
+          "remaining_margin": 0.013802558730904472,
+          "target_SE": 0.007042251204500529,
+          "units_per_class": 37
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.164,
+          "robust_gap": 0.037605117461808946,
+          "bias_bound": 0.01,
+          "remaining_margin": 0.008802558730904473,
+          "target_SE": 0.004491183919877189,
+          "units_per_class": 91
+        },
+        {
+          "rate_uncertainty": 0.025,
+          "normalized_time": 1.164,
+          "robust_gap": 0.037605117461808946,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.0011974412690955276,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.165,
+          "robust_gap": 0.01925305781122366,
+          "bias_bound": 0,
+          "remaining_margin": 0.00962652890561183,
+          "target_SE": 0.004911584591117454,
+          "units_per_class": 76
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.165,
+          "robust_gap": 0.01925305781122366,
+          "bias_bound": 0.005,
+          "remaining_margin": 0.004626528905611831,
+          "target_SE": 0.002360517306494113,
+          "units_per_class": 328
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.165,
+          "robust_gap": 0.01925305781122366,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.0003734710943881694,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.05,
+          "normalized_time": 1.165,
+          "robust_gap": 0.01925305781122366,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.01037347109438817,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": 1.167,
+          "robust_gap": 0.0008418457513886257,
+          "bias_bound": 0,
+          "remaining_margin": 0.00042092287569431286,
+          "target_SE": 0.0002147605155066677,
+          "units_per_class": 39569
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": 1.167,
+          "robust_gap": 0.0008418457513886257,
+          "bias_bound": 0.005,
+          "remaining_margin": -0.004579077124305687,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": 1.167,
+          "robust_gap": 0.0008418457513886257,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.009579077124305687,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.075,
+          "normalized_time": 1.167,
+          "robust_gap": 0.0008418457513886257,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.019579077124305688,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0,
+          "remaining_margin": 0,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.005,
+          "remaining_margin": -0.005,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.01,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.1,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.02,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0,
+          "remaining_margin": 0,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.005,
+          "remaining_margin": -0.005,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.01,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.125,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.02,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0,
+          "remaining_margin": 0,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.005,
+          "remaining_margin": -0.005,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.01,
+          "remaining_margin": -0.01,
+          "target_SE": null,
+          "units_per_class": null
+        },
+        {
+          "rate_uncertainty": 0.15,
+          "normalized_time": null,
+          "robust_gap": 0,
+          "bias_bound": 0.02,
+          "remaining_margin": -0.02,
+          "target_SE": null,
+          "units_per_class": null
+        }
+      ]
+    }
+  ],
+  "limitations": "Assumed bounded independently variable model rates, fixed common variance components, Gaussian error and independent biological units. No measured assay parameters or kinetic rates. Counts are hypothetical per class, not validated sample sizes; no guarantee outside these assumptions. Grid optimum is inherited from archived model. No experimental validation."
+}
