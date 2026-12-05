@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-05",
+  "source": {
+    "doi": "10.1093/hmg/ddab002",
+    "pmid": 33437986,
+    "tables": [
+      "S9",
+      "S14"
+    ],
+    "url": "https://ora.ox.ac.uk/objects/uuid%3A411f8f53-5771-4738-a698-5cfe66876637/files/rxk81jk60q",
+    "verification": "Parsed PDF table text inspected; page screenshot unavailable."
+  },
+  "input": "research-notes/faah-rs324420-lipid-genotype-2026-12-05.json",
+  "formulas": {
+    "arithmetic": "100*(AC/((CC+AA)/2)-1)",
+    "geometric": "100*(AC/sqrt(CC*AA)-1)"
+  },
+  "rows": [
+    {
+      "lipid": "PEA",
+      "arithmetic_midpoint_pg_ml": 1993.27,
+      "geometric_midpoint_pg_ml": 1983.1755268760253,
+      "arithmetic_deviation_percent": 1.106724126686287,
+      "geometric_deviation_percent": 1.6213629448436073,
+      "AA_vs_CC_percent": 22.34901724561049,
+      "sign_agreement": true
+    },
+    {
+      "lipid": "VEA",
+      "arithmetic_midpoint_pg_ml": 292.65500000000003,
+      "geometric_midpoint_pg_ml": 285.2435818734578,
+      "arithmetic_deviation_percent": -2.1988348054876927,
+      "geometric_deviation_percent": 0.3423102879753559,
+      "AA_vs_CC_percent": 57.607499669908904,
+      "sign_agreement": false
+    },
+    {
+      "lipid": "DHEA",
+      "arithmetic_midpoint_pg_ml": 420.07500000000005,
+      "geometric_midpoint_pg_ml": 408.2413692902766,
+      "arithmetic_deviation_percent": -9.7232637029102,
+      "geometric_deviation_percent": -7.106425627738943,
+      "AA_vs_CC_percent": 61.671909552434066,
+      "sign_agreement": true
+    },
+    {
+      "lipid": "LEA",
+      "arithmetic_midpoint_pg_ml": 688.125,
+      "geometric_midpoint_pg_ml": 680.1922532637371,
+      "arithmetic_deviation_percent": -3.940417801998186,
+      "geometric_deviation_percent": -2.8201222774437373,
+      "AA_vs_CC_percent": 35.6834606295167,
+      "sign_agreement": true
+    }
+  ],
+  "limitations": "Sensitivity to the descriptive reference scale only. Four selected significant lipids, unadjusted arithmetic group means, family-related cohort. No individual log-transformed data, sampling covariance, dominance test, or biological inference. Source values reused from archived extraction, not independently reverified."
+}
