@@ -16,3 +16,26 @@ body .scroll{overflow-x:auto}
 body :is(p,li,a){overflow-wrap:anywhere}
 @media(max-width:600px){body{font-size:16px}body>header{padding:18px}body>header #lang{float:none}h1{font-size:clamp(27px,6.8vw,40px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Reading v2: distinguish dark hero surfaces from light data panels. */
+body :is(header.research-hero,header.hero,main>header){background:linear-gradient(125deg,#142c46,#24558a);color:#fff;border-radius:22px;border-color:#315c85}
+body :is(header.research-hero,header.hero,main>header) :is(h1,h2,h3){color:#fff}
+body :is(header.research-hero,header.hero,main>header) :is(p,small){color:#e1ebf8}
+body :is(header.research-hero,header.hero,main>header,body>header) a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+body :is(header.research-hero,header.hero,main>header,body>header) a:hover{color:#e1ebf8}
+body .molitor-identity a{color:#edf4ff!important}
+body .scroll,body .table-wrap,body .matrix-scroll{max-width:100%;overflow-x:auto}
+body :is(.grid,.metrics,.controls,.comparison-grid)>*{min-width:0}
+body table{font-variant-numeric:tabular-nums}
+body table caption{line-height:1.55}
+body :is(input,select,button){max-width:100%}
+body input:is([type=checkbox],[type=radio],[type=range]){min-height:0}
+body button:disabled{opacity:.55;cursor:not-allowed}
+body summary{cursor:pointer}
+body :is(article,section)[id]{scroll-margin-top:24px}
+@media(max-width:600px){
+ body :is(.scroll,.table-wrap,.matrix-scroll){overscroll-behavior-inline:contain}
+ body :is(header.research-hero,header.hero,main>header){padding:20px}
+ body :is(input,select,button){font-size:16px}
+}
+@media(forced-colors:active){body :is(a,button,input,select,summary):focus-visible{outline:3px solid Highlight}}
