@@ -1,0 +1,57 @@
+name: ECS GPR55 expanded publication package
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gpr55-expanded-publication-package.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build candidate archive and verify source objects
+        run: |
+          python - <<'PY'
+          import json, hashlib, subprocess, zipfile
+          from pathlib import Path
+          manifest=json.loads(Path("ecs-hypothesen/gpr55-release-inputs-expanded.json").read_text())
+          commit=manifest["source_commit"]
+          assert len(manifest["files"])==27
+          assert len({x["path"] for x in manifest["files"]})==27
+          dest=Path("publication-review")
+          dest.mkdir()
+          lines=[]
+          with zipfile.ZipFile(dest/"gpr55-expanded-review-package.zip","w",compression=zipfile.ZIP_DEFLATED) as z:
+              for item in sorted(manifest["files"],key=lambda x:x["path"]):
+                  p=item["path"]
+                  assert not p.startswith("/") and ".." not in Path(p).parts
+                  data=subprocess.check_output(["git","show",commit+":"+p])
+                  blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+                  assert blob==item["blob"],p
+                  lines.append(hashlib.sha256(data).hexdigest()+"  "+p)
+                  z.writestr(p,data)
+              readme=("REVIEW ONLY: not a Zenodo deposit, not peer reviewed.\n"
+                      "Source commit: "+commit+"\n"
+                      "Selected files only; not a complete end-to-end reproduction bundle.\n"
+                      "Third-party terms, metadata redistribution, software dependencies and final author approval require review.\n"
+                      "No raw third-party expression matrices included. No new license grant made by packaging.\n")
+              z.writestr("REVIEW-STATUS.txt",readme)
+              lines.append(hashlib.sha256(readme.encode()).hexdigest()+"  REVIEW-STATUS.txt")
+              z.writestr("SHA256SUMS.txt","\n".join(lines)+"\n")
+          archive=dest/"gpr55-expanded-review-package.zip"
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              for line in z.read("SHA256SUMS.txt").decode().splitlines():
+                  digest,p=line.split("  ",1)
+                  assert hashlib.sha256(z.read(p)).hexdigest()==digest
+          print(json.dumps({"source_commit":commit,"source_files":27,"verified":True,"archive_sha256":hashlib.sha256(archive.read_bytes()).hexdigest()}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gpr55-expanded-review-package
+          path: publication-review/gpr55-expanded-review-package.zip
