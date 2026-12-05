@@ -1,0 +1,90 @@
+{
+  "status": "Primary table extraction and descriptive Michaelis-Menten calculation",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC123078/ Table 3",
+  "model": "Purified recombinant rat DeltaTM FAAH, n=3, means ± SD; Km in micromolar, kcat in inverse seconds",
+  "rows": [
+    {
+      "substrate": "Oleamide",
+      "WT": {
+        "Km": 33.3,
+        "kcat": 10.3,
+        "KmSD": 4.4,
+        "kcatSD": 0.9
+      },
+      "P129T": {
+        "Km": 38.7,
+        "kcat": 9.6,
+        "KmSD": 8.6,
+        "kcatSD": 0.6
+      },
+      "efficiency_WT": 0.30930930930930933,
+      "efficiency_P129T": 0.24806201550387594,
+      "relative_efficiency": 0.8019869044931134,
+      "relative_velocity": [
+        {
+          "S": 0.1,
+          "ratio": 0.8023220898808925
+        },
+        {
+          "S": 1,
+          "ratio": 0.8052627717590666
+        },
+        {
+          "S": 10,
+          "ratio": 0.82869161300612
+        },
+        {
+          "S": 100,
+          "ratio": 0.8957518147010033
+        }
+      ]
+    },
+    {
+      "substrate": "AEA",
+      "WT": {
+        "Km": 16.9,
+        "kcat": 5.8,
+        "KmSD": 2.4,
+        "kcatSD": 1
+      },
+      "P129T": {
+        "Km": 12.6,
+        "kcat": 4.3,
+        "KmSD": 3.8,
+        "kcatSD": 0.3
+      },
+      "efficiency_WT": 0.3431952662721894,
+      "efficiency_P129T": 0.3412698412698413,
+      "relative_efficiency": 0.9943897099069512,
+      "relative_velocity": [
+        {
+          "S": 0.1,
+          "ratio": 0.9923975020363834
+        },
+        {
+          "S": 1,
+          "ratio": 0.9757860040567952
+        },
+        {
+          "S": 10,
+          "ratio": 0.882438205675923
+        },
+        {
+          "S": 100,
+          "ratio": 0.7696913088748699
+        }
+      ]
+    }
+  ],
+  "limitations": "Rat truncated purified protein, not human plasma clearance. Ratios of means, no uncertainty propagation or equivalence testing. Equal enzyme abundance assumed for velocity ratio. PEA, OEA and DHEA variant-specific kinetic values not established in this audit.",
+  "additional_evidence": [
+    {
+      "source": "https://doi.org/10.1371/journal.pcbi.1004231",
+      "finding": "Recombinant wild-type FAAH substrate selectivity between AEA and PEA; not P129T comparison."
+    },
+    {
+      "source": "https://www.sciencedirect.com/science/article/pii/S0021925820720016",
+      "finding": "Human FAAH1 and FAAH2 exhibit different substrate preferences; no variant-specific DHEA kinetics extracted."
+    }
+  ]
+}
