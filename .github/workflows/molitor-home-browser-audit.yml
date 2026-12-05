@@ -14,7 +14,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -56,12 +56,12 @@ jobs:
                     mobileMenu=opened&&await menu.getAttribute('aria-expanded')==='false'&&!(await page.locator('#molitor-main-navlinks').isVisible());
                   }
                   await page.screenshot({path:'browser-audit/'+lang+'-'+width+'.png'});
-                  results.push({lang,width,...state,errors,mobileMenu});
+                  results.push({expectedLang:lang,width,...state,errors,mobileMenu});
                   await page.close();
                 }
               }
             }finally{await browser.close();fs.writeFileSync('browser-audit/results.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results));}
-            if(results.some(r=>r.lang!==r.lang.toLowerCase()||r.overflow>1||r.duplicateIds.length||r.missingAnchors.length||r.errors.length||r.cards!==22||r.languageLinks!==2||r.mobileMenu===false))process.exitCode=1;
+            if(results.some(r=>r.lang!==r.expectedLang||r.overflow>1||r.duplicateIds.length||r.missingAnchors.length||r.errors.length||r.cards!==22||r.languageLinks!==2||r.mobileMenu===false))process.exitCode=1;
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
           node /tmp/molitor-browser/audit.cjs
