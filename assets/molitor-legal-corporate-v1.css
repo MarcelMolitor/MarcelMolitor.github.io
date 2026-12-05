@@ -1,0 +1,18 @@
+/* Legal pages only: light MOLITOR reading surfaces. */
+:root{color-scheme:light;--mo-bg:#f5f8fc;--mo-bg2:#e4edfb;--mo-surface:#fff;--mo-surface2:#edf4fc;--mo-line:#d5e0ed;--mo-line2:#b9c9dc;--mo-text:#142c46;--mo-muted:#344e69;--mo-link:#0754a0;--mo-blue:#1767bd;--mo-blue2:#1767bd}
+html{background:#f5f8fc;color-scheme:light}
+body,body.mo{margin:0;background:#f5f8fc;color:#142c46;font:17px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+body.mo .mo-bar{background:#fff;color:#142c46;border-color:#d5e0ed;box-shadow:0 3px 18px #142c460b}
+body.mo .mo-bar a,body.mo .mo-bar .mo-brand{color:#142c46}
+body.mo .mo-bar nav a:hover{background:#e4edfb}
+body.mo .mo-origin{color:#344e69}
+body.mo .mo-panel,body section{background:#fff;border-color:#d5e0ed}
+body.mo .mo-panel{box-shadow:0 5px 20px #142c4609}
+body.mo :is(h1,h2),body :is(h1,h2){color:#142c46;line-height:1.25;overflow-wrap:anywhere}
+body a,body.mo a{color:#0754a0;text-underline-offset:3px;overflow-wrap:anywhere}
+body:not(.mo) nav{background:#fff;border-bottom:1px solid #d5e0ed}
+body:not(.mo) section{border:1px solid #d5e0ed}
+body :is(a,button):focus-visible,body.mo :focus-visible{outline:3px solid #1767bd;outline-offset:3px}
+body address{overflow-wrap:anywhere}
+@media(max-width:600px){body,body.mo{font-size:16px}body:not(.mo) main,body:not(.mo) nav{padding:16px}body:not(.mo) section{padding:16px}body.mo h1{font-size:clamp(28px,7vw,42px)}}
+@media print{body,body.mo{background:white;color:black}body.mo .mo-bar{box-shadow:none}body.mo .mo-panel{box-shadow:none}}
