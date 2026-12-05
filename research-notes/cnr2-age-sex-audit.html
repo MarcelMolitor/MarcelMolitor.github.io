@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exploratory age and sex audit of CNR2 detection in GSE137444 | MOLITOR Research</title>
+<meta name="description" content="Descriptive donor metadata audit of CNR2-positive barcode fractions across seven human microglia samples in GSE137444.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/cnr2-age-sex-audit.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed;white-space:nowrap}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · EXPLORATORY REPORT · 5 DECEMBER 2026</p>
+<h1>Age and sex audit of CNR2 detection in GSE137444</h1>
+<p>Seven primary human microglia samples · MOL-ECS-023 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Descriptive secondary analysis only. Not peer-reviewed. No causal inference.</p></header>
+<section><h2>Question and main result</h2>
+<p>Do the sample-level CNR2-positive barcode fractions in the seven human primary microglia samples show an obvious descriptive pattern with age or sex?</p>
+<p class="notice"><strong>Result:</strong> The rank correlation between sample age and CNR2 detection proportion is Spearman ρ = 0.357 (n=7). The mean proportion is 2.082% in the three male samples and 1.729% in the four female samples. These small-sample summaries are unstable and do not establish an age or sex association.</p></section>
+<section><h2>1. Sample-level data</h2>
+<table><thead><tr><th>Prefix</th><th>GEO sample</th><th>Age</th><th>Sex</th><th>Eligible barcodes</th><th>CNR2 positive</th><th>Rate</th></tr></thead><tbody>
+<tr><td>RM65</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4107622">GSM4107622</a></td><td>45</td><td>Male</td><td>4,026</td><td>87</td><td>2.161%</td></tr>
+<tr><td>RM66</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4107623">GSM4107623</a></td><td>38</td><td>Male</td><td>2,936</td><td>90</td><td>3.065%</td></tr>
+<tr><td>RM67</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4107624">GSM4107624</a></td><td>48</td><td>Female</td><td>1,700</td><td>38</td><td>2.235%</td></tr>
+<tr><td>RM77</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4107625">GSM4107625</a></td><td>7</td><td>Male</td><td>3,143</td><td>32</td><td>1.018%</td></tr>
+<tr><td>RM95</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4107626">GSM4107626</a></td><td>24</td><td>Female</td><td>3,777</td><td>72</td><td>1.906%</td></tr>
+<tr><td>RM101</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4107627">GSM4107627</a></td><td>50</td><td>Female</td><td>4,885</td><td>55</td><td>1.126%</td></tr>
+<tr><td>RM102</td><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4107628">GSM4107628</a></td><td>20</td><td>Female</td><td>5,222</td><td>86</td><td>1.647%</td></tr>
+</tbody></table>
+<p>Rates use the archived threshold of at least 1,000 total matrix counts per barcode. The sample metadata are taken from the GEO records. The seven samples are surgical temporal-cortex specimens from epilepsy patients, not a population-based cohort and not an Alzheimer disease cohort.</p></section>
+<section><h2>2. Interpretation</h2><ul>
+<li>Spearman ρ = 0.357 is a weak-to-moderate positive rank association in seven points; it is not statistically persuasive and is sensitive to individual samples.</li>
+<li>The sex-stratified means are descriptive only. The groups are very small and imbalanced (3 male, 4 female).</li>
+<li>Age and sex may be confounded with sample processing, tissue composition, clinical context and sequencing quality.</li>
+<li>The age range includes one child (7 years) and six adults; the sample is not suitable for a developmental or lifespan claim.</li>
+<li>The outcome is the fraction of barcodes with a nonzero CNR2 count, not normalized expression per cell, protein abundance or CB2 function.</li>
+<li>Most positive CNR2 barcodes have a single count in the archived aggregate, so ambient RNA and stochastic capture remain plausible influences.</li>
+</ul></section>
+<section><h2>3. What is needed before testing an association</h2><ol>
+<li>Reprocess the raw matrix with documented cell QC and ambient-RNA correction.</li>
+<li>Use per-sample pseudobulk expression and/or a hierarchical detection model, with the sample as the biological unit.</li>
+<li>Check library size, detected genes, mitochondrial fraction, cell-state composition and batch variables before modeling age or sex.</li>
+<li>Replicate in a larger independent human microglia cohort with balanced age and sex coverage.</li>
+<li>Do not fit a multivariable model to these seven observations; it would be overfit and underpowered.</li>
+</ol></section>
+<section><h2>Data provenance</h2><ul>
+<li><a href="/ecs-hypothesen/gse137444-expression-results.json">Archived MOLITOR GSE137444 expression summary</a> (threshold 1,000)</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137444">NCBI GEO GSE137444</a></li>
+<li><a href="/research-notes/cnr2-prefix-heterogeneity.html">CNR2 sample-prefix heterogeneity report</a></li>
+<li><a href="/research-notes/cnr2-microglia-marker-context.html">CNR2 and microglial marker context report</a></li>
+</ul><p><strong>Status:</strong> Descriptive audit completed. No inferential test, raw-data reprocessing or independent replication completed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
