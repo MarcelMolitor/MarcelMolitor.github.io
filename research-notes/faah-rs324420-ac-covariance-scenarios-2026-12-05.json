@@ -1,0 +1,575 @@
+{
+  "status": "Illustrative sensitivity analysis, not inference",
+  "input": "faah-rs324420-lipid-genotype-2026-12-05.json",
+  "source": {
+    "doi": "10.1093/hmg/ddab002",
+    "pmid": 33437986,
+    "tables": [
+      "S9",
+      "S14"
+    ],
+    "url": "https://ora.ox.ac.uk/objects/uuid%3A411f8f53-5771-4738-a698-5cfe66876637/files/rxk81jk60q",
+    "verification": "Parsed PDF table text inspected; page screenshot unavailable."
+  },
+  "method": "Equicorrelation matrix for three genotype group means, rho in [-0.5,1] ensures positive semidefiniteness. Delta residual gradient weights t=(SE_AC,-dP/dCC*SE_CC,-dP/dAA*SE_AA). Variance=(1-rho)*sum(t_i^2)+rho*(sum(t_i))^2.",
+  "correlations": [
+    -0.5,
+    -0.25,
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "rows": [
+    {
+      "lipid": "PEA",
+      "model": "arithmetic",
+      "residual": 22.059999999999945,
+      "scenarios": [
+        {
+          "rho": -0.5,
+          "delta_se": 166.2130785317449,
+          "absolute_residual_over_se": 0.13272120458190492
+        },
+        {
+          "rho": -0.25,
+          "delta_se": 153.2895035545487,
+          "absolute_residual_over_se": 0.14391070157096442
+        },
+        {
+          "rho": 0,
+          "delta_se": 139.17096078205395,
+          "absolute_residual_over_se": 0.15851007908572673
+        },
+        {
+          "rho": 0.25,
+          "delta_se": 123.44812979547319,
+          "absolute_residual_over_se": 0.17869853546221062
+        },
+        {
+          "rho": 0.5,
+          "delta_se": 105.4055272507092,
+          "absolute_residual_over_se": 0.2092869375581205
+        },
+        {
+          "rho": 0.75,
+          "delta_se": 83.5536330748101,
+          "absolute_residual_over_se": 0.26402203217481196
+        },
+        {
+          "rho": 1,
+          "delta_se": 53.405,
+          "absolute_residual_over_se": 0.41306993727179
+        }
+      ]
+    },
+    {
+      "lipid": "PEA",
+      "model": "geometric",
+      "residual": 32.15447312397464,
+      "scenarios": [
+        {
+          "rho": -0.5,
+          "delta_se": 157.90643602397313,
+          "absolute_residual_over_se": 0.20362990853072635
+        },
+        {
+          "rho": -0.25,
+          "delta_se": 145.34454861818918,
+          "absolute_residual_over_se": 0.22122930257564996
+        },
+        {
+          "rho": 0,
+          "delta_se": 131.5888790447627,
+          "absolute_residual_over_se": 0.24435555160430103
+        },
+        {
+          "rho": 0.25,
+          "delta_se": 116.21629990448514,
+          "absolute_residual_over_se": 0.27667782531711543
+        },
+        {
+          "rho": 0.5,
+          "delta_se": 98.47245116641136,
+          "absolute_residual_over_se": 0.3265326773437973
+        },
+        {
+          "rho": 0.75,
+          "delta_se": 76.7295178790621,
+          "absolute_residual_over_se": 0.41906262430392427
+        },
+        {
+          "rho": 1,
+          "delta_se": 45.58524091397729,
+          "absolute_residual_over_se": 0.7053702575500808
+        }
+      ]
+    },
+    {
+      "lipid": "PEA",
+      "model": "harmonic",
+      "residual": 42.19782503122997,
+      "scenarios": [
+        {
+          "rho": -0.5,
+          "delta_se": 150.19078362300525,
+          "absolute_residual_over_se": 0.28096148121279513
+        },
+        {
+          "rho": -0.25,
+          "delta_se": 137.97240980025154,
+          "absolute_residual_over_se": 0.3058424875837244
+        },
+        {
+          "rho": 0,
+          "delta_se": 124.56123091429662,
+          "absolute_residual_over_se": 0.33877174078557276
+        },
+        {
+          "rho": 0.25,
+          "delta_se": 109.51992799340626,
+          "absolute_residual_over_se": 0.3852981444050121
+        },
+        {
+          "rho": 0.5,
+          "delta_se": 92.0528598603925,
+          "absolute_residual_over_se": 0.4584086262526471
+        },
+        {
+          "rho": 0.75,
+          "delta_se": 70.37644058399962,
+          "absolute_residual_over_se": 0.5996015808850642
+        },
+        {
+          "rho": 1,
+          "delta_se": 37.84121787243903,
+          "absolute_residual_over_se": 1.1151286191019765
+        }
+      ]
+    },
+    {
+      "lipid": "VEA",
+      "model": "arithmetic",
+      "residual": -6.435000000000002,
+      "scenarios": [
+        {
+          "rho": -0.5,
+          "delta_se": 36.759572562803285,
+          "absolute_residual_over_se": 0.17505644248191088
+        },
+        {
+          "rho": -0.25,
+          "delta_se": 33.9410186941995,
+          "absolute_residual_over_se": 0.18959360230103348
+        },
+        {
+          "rho": 0,
+          "delta_se": 30.86615176856357,
+          "absolute_residual_over_se": 0.2084807995583659
+        },
+        {
+          "rho": 0.25,
+          "delta_se": 27.448969015247187,
+          "absolute_residual_over_se": 0.23443503456998796
+        },
+        {
+          "rho": 0.5,
+          "delta_se": 23.540868187048666,
+          "absolute_residual_over_se": 0.27335440430104047
+        },
+        {
+          "rho": 0.75,
+          "delta_se": 18.838764556095498,
+          "absolute_residual_over_se": 0.34158290905110783
+        },
+        {
+          "rho": 1,
+          "delta_se": 12.475,
+          "absolute_residual_over_se": 0.5158316633266535
+        }
+      ]
+    },
+    {
+      "lipid": "VEA",
+      "model": "geometric",
+      "residual": 0.976418126542228,
+      "scenarios": [
+        {
+          "rho": -0.5,
+          "delta_se": 32.54647716836274,
+          "absolute_residual_over_se": 0.030000731615013897
+        },
+        {
+          "rho": -0.25,
+          "delta_se": 29.909946277812246,
+          "absolute_residual_over_se": 0.03264526513932769
+        },
+        {
+          "rho": 0,
+          "delta_se": 27.017338814407168,
+          "absolute_residual_over_se": 0.03614042571881827
+        },
+        {
+          "rho": 0.25,
+          "delta_se": 23.775371855837072,
+          "absolute_residual_over_se": 0.04106846918999958
+        },
+        {
+          "rho": 0.5,
+          "delta_se": 20.014994807748195,
+          "absolute_residual_over_se": 0.04878433074407981
+        },
+        {
+          "rho": 0.75,
+          "delta_se": 15.360069251961225,
+          "absolute_residual_over_se": 0.06356860184191915
+        },
+        {
+          "rho": 1,
+          "delta_se": 8.441767450949012,
+          "absolute_residual_over_se": 0.11566512963259376
+        }
+      ]
+    },
+    {
+      "lipid": "VEA",
+      "model": "harmonic",
+      "residual": 8.200143855392866,
+      "scenarios": [
+        {
+          "rho": -0.5,
+          "delta_se": 29.037856475997398,
+          "absolute_residual_over_se": 0.2823949440679645
+        },
+        {
+          "rho": -0.25,
+          "delta_se": 26.57407456477089,
+          "absolute_residual_over_se": 0.3085768362471502
+        },
+        {
+          "rho": 0,
+          "delta_se": 23.857195334476806,
+          "absolute_residual_over_se": 0.34371784865853755
+        },
+        {
+          "rho": 0.25,
+          "delta_se": 20.788220209550428,
+          "absolute_residual_over_se": 0.39446108289855397
+        },
+        {
+          "rho": 0.5,
+          "delta_se": 17.17947699245061,
+          "absolute_residual_over_se": 0.477322089548847
+        },
+        {
+          "rho": 0.75,
+          "delta_se": 12.574528221270121,
+          "absolute_residual_over_se": 0.6521233807819623
+        },
+        {
+          "rho": 1,
+          "delta_se": 4.593809991814819,
+          "absolute_residual_over_se": 1.785042017411203
+        }
+      ]
+    },
+    {
+      "lipid": "DHEA",
+      "model": "arithmetic",
+      "residual": -40.84500000000003,
+      "scenarios": [
+        {
+          "rho": -0.5,
+          "delta_se": 46.18429630296428,
+          "absolute_residual_over_se": 0.8843915198374138
+        },
+        {
+          "rho": -0.25,
+          "delta_se": 43.28291854184511,
+          "absolute_residual_over_se": 0.9436748115890533
+        },
+        {
+          "rho": 0,
+          "delta_se": 40.1725385058002,
+          "absolute_residual_over_se": 1.0167393328679675
+        },
+        {
+          "rho": 0.25,
+          "delta_se": 36.80019921821076,
+          "absolute_residual_over_se": 1.1099124697071663
+        },
+        {
+          "rho": 0.5,
+          "delta_se": 33.08589540876897,
+          "absolute_residual_over_se": 1.2345139672168162
+        },
+        {
+          "rho": 0.75,
+          "delta_se": 28.898067193153246,
+          "absolute_residual_over_se": 1.4134163273617601
+        },
+        {
+          "rho": 1,
+          "delta_se": 23.99,
+          "absolute_residual_over_se": 1.7025844101709058
+        }
+      ]
+    },
+    {
+      "lipid": "DHEA",
+      "model": "geometric",
+      "residual": -29.011369290276605,
+      "scenarios": [
+        {
+          "rho": -0.5,
+          "delta_se": 39.30690062264076,
+          "absolute_residual_over_se": 0.7380731838614125
+        },
+        {
+          "rho": -0.25,
+          "delta_se": 36.59859407247147,
+          "absolute_residual_over_se": 0.7926908130085307
+        },
+        {
+          "rho": 0,
+          "delta_se": 33.673160522958504,
+          "absolute_residual_over_se": 0.8615576571880305
+        },
+        {
+          "rho": 0.25,
+          "delta_se": 30.468120899200834,
+          "absolute_residual_over_se": 0.9521876779423427
+        },
+        {
+          "rho": 0.5,
+          "delta_se": 26.883657538581055,
+          "absolute_residual_over_se": 1.079145173927396
+        },
+        {
+          "rho": 0.75,
+          "delta_se": 22.74105745507656,
+          "absolute_residual_over_se": 1.2757264849089198
+        },
+        {
+          "rho": 1,
+          "delta_se": 17.651638612278482,
+          "absolute_residual_over_se": 1.6435510565062381
+        }
+      ]
+    },
+    {
+      "lipid": "DHEA",
+      "model": "harmonic",
+      "residual": -17.51109528060465,
+      "scenarios": [
+        {
+          "rho": -0.5,
+          "delta_se": 33.463230114904974,
+          "absolute_residual_over_se": 0.5232936336532847
+        },
+        {
+          "rho": -0.25,
+          "delta_se": 30.914877212811618,
+          "absolute_residual_over_se": 0.5664293977317747
+        },
+        {
+          "rho": 0,
+          "delta_se": 28.13665752081002,
+          "absolute_residual_over_se": 0.6223587598368198
+        },
+        {
+          "rho": 0.25,
+          "delta_se": 25.052212672805787,
+          "absolute_residual_over_se": 0.698983978353855
+        },
+        {
+          "rho": 0.5,
+          "delta_se": 21.53033263012039,
+          "absolute_residual_over_se": 0.813322096849868
+        },
+        {
+          "rho": 0.75,
+          "delta_se": 17.3059841246825,
+          "absolute_residual_over_se": 1.0118520365235752
+        },
+        {
+          "rho": 1,
+          "delta_se": 11.63782410435467,
+          "absolute_residual_over_se": 1.5046709009850305
+        }
+      ]
+    },
+    {
+      "lipid": "LEA",
+      "model": "arithmetic",
+      "residual": -27.11500000000001,
+      "scenarios": [
+        {
+          "rho": -0.5,
+          "delta_se": 65.06520402642259,
+          "absolute_residual_over_se": 0.4167358022728826
+        },
+        {
+          "rho": -0.25,
+          "delta_se": 60.1043954299517,
+          "absolute_residual_over_se": 0.4511317318148723
+        },
+        {
+          "rho": 0,
+          "delta_se": 54.69548358868399,
+          "absolute_residual_over_se": 0.4957447712485325
+        },
+        {
+          "rho": 0.25,
+          "delta_se": 48.68935715328351,
+          "absolute_residual_over_se": 0.5568978845754062
+        },
+        {
+          "rho": 0.5,
+          "delta_se": 41.82954786989694,
+          "absolute_residual_over_se": 0.6482259881062112
+        },
+        {
+          "rho": 0.75,
+          "delta_se": 33.59715240909563,
+          "absolute_residual_over_se": 0.8070624459428671
+        },
+        {
+          "rho": 1,
+          "delta_se": 22.535,
+          "absolute_residual_over_se": 1.2032394053694258
+        }
+      ]
+    },
+    {
+      "lipid": "LEA",
+      "model": "geometric",
+      "residual": -19.182253263737152,
+      "scenarios": [
+        {
+          "rho": -0.5,
+          "delta_se": 60.08197497557866,
+          "absolute_residual_over_se": 0.3192680212581911
+        },
+        {
+          "rho": -0.25,
+          "delta_se": 55.32955053364725,
+          "absolute_residual_over_se": 0.34669092878446495
+        },
+        {
+          "rho": 0,
+          "delta_se": 50.128580745367096,
+          "absolute_residual_over_se": 0.38266100852077256
+        },
+        {
+          "rho": 0.25,
+          "delta_se": 44.32144010334223,
+          "absolute_residual_over_se": 0.43279851058563956
+        },
+        {
+          "rho": 0.5,
+          "delta_se": 37.62851974398564,
+          "absolute_residual_over_se": 0.5097796403963818
+        },
+        {
+          "rho": 0.75,
+          "delta_se": 29.452010855167106,
+          "absolute_residual_over_se": 0.6513053848196511
+        },
+        {
+          "rho": 1,
+          "delta_se": 17.858790236246275,
+          "absolute_residual_over_se": 1.0741070929208167
+        }
+      ]
+    },
+    {
+      "lipid": "LEA",
+      "model": "harmonic",
+      "residual": -11.340955712988261,
+      "scenarios": [
+        {
+          "rho": -0.5,
+          "delta_se": 55.66547203096742,
+          "absolute_residual_over_se": 0.2037341155874712
+        },
+        {
+          "rho": -0.25,
+          "delta_se": 51.10392919526426,
+          "absolute_residual_over_se": 0.22191944712617548
+        },
+        {
+          "rho": 0,
+          "delta_se": 46.0931489698713,
+          "absolute_residual_over_se": 0.24604428133997214
+        },
+        {
+          "rho": 0.25,
+          "delta_se": 40.46659344104608,
+          "absolute_residual_over_se": 0.2802547669230023
+        },
+        {
+          "rho": 0.5,
+          "delta_se": 33.91919791927691,
+          "absolute_residual_over_se": 0.3343521194097277
+        },
+        {
+          "rho": 0.75,
+          "delta_se": 25.758082037512903,
+          "absolute_residual_over_se": 0.44028727358162023
+        },
+        {
+          "rho": 1,
+          "delta_se": 13.283282463887097,
+          "absolute_residual_over_se": 0.8537765980525229
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "rho": -0.5,
+      "below_one": 12,
+      "above_two": 0,
+      "max": 0.8843915198374138
+    },
+    {
+      "rho": -0.25,
+      "below_one": 12,
+      "above_two": 0,
+      "max": 0.9436748115890533
+    },
+    {
+      "rho": 0,
+      "below_one": 11,
+      "above_two": 0,
+      "max": 1.0167393328679675
+    },
+    {
+      "rho": 0.25,
+      "below_one": 11,
+      "above_two": 0,
+      "max": 1.1099124697071663
+    },
+    {
+      "rho": 0.5,
+      "below_one": 10,
+      "above_two": 0,
+      "max": 1.2345139672168162
+    },
+    {
+      "rho": 0.75,
+      "below_one": 9,
+      "above_two": 0,
+      "max": 1.4134163273617601
+    },
+    {
+      "rho": 1,
+      "below_one": 5,
+      "above_two": 0,
+      "max": 1.785042017411203
+    }
+  ],
+  "limitations": "Actual covariance unknown; common rho is a restricted artificial scenario, endpoints at -0.5 and 1 are singular. No family-aware estimates, hypothesis tests or confidence intervals. Ratios above 1 or 2 are descriptive thresholds only. Archived means and SE not independently reverified."
+}
