@@ -1,0 +1,14 @@
+{
+  "run_id": 47451145085,
+  "conclusion": "success",
+  "source_commit": "81b22bcc154f6a78fa0150ea8b4b9c8f948d206c",
+  "source_files": 27,
+  "archive_sha256": "993e50d45f75d7ad494ce31f9ca93a1d8d1c8ab9d097f34fcd836385672e9eb6",
+  "artifact_url": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/47451145085/artifacts/15902002741",
+  "status": "review only",
+  "limitations": [
+    "Finite artifact retention; login may be required",
+    "Archive integrity is not independent reproduction",
+    "Rights review, author approval and Zenodo deposition pending"
+  ]
+}
