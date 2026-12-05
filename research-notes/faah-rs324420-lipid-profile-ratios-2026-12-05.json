@@ -1,0 +1,76 @@
+{
+  "scope": "Exploratory lipid profile composition: ratios of published group means, not participant-level lipid ratios",
+  "source": {
+    "path": "research-notes/faah-rs324420-lipid-genotype-2026-12-05.json",
+    "blob": "0d94555d9ffd01597a2d9eb7c39aeb5492e7aeb2"
+  },
+  "pairs": [
+    {
+      "numerator": "PEA",
+      "denominator": "VEA",
+      "ratios_of_group_means": {
+        "CC": 7.891025923154791,
+        "AC": 7.041192090000698,
+        "AA": 6.125719072884668
+      },
+      "AC_vs_CC_percent": -10.769624145580469,
+      "AA_vs_CC_percent": -22.371068951758833
+    },
+    {
+      "numerator": "PEA",
+      "denominator": "DHEA",
+      "ratios_of_group_means": {
+        "CC": 5.584202821814558,
+        "AC": 5.314268385939931,
+        "AA": 4.225976728057332
+      },
+      "AC_vs_CC_percent": -4.833893833872482,
+      "AA_vs_CC_percent": -24.322649751390614
+    },
+    {
+      "numerator": "PEA",
+      "denominator": "LEA",
+      "ratios_of_group_means": {
+        "CC": 3.0703839435558447,
+        "AC": 3.048864616269043,
+        "AA": 2.768638537946006
+      },
+      "AC_vs_CC_percent": -0.7008676335728881,
+      "AA_vs_CC_percent": -9.827611502566159
+    },
+    {
+      "numerator": "VEA",
+      "denominator": "DHEA",
+      "ratios_of_group_means": {
+        "CC": 0.7076649951723923,
+        "AC": 0.7547398676265064,
+        "AA": 0.6898743931571242
+      },
+      "AC_vs_CC_percent": 6.65214088237418,
+      "AA_vs_CC_percent": -2.5139864394358336
+    },
+    {
+      "numerator": "VEA",
+      "denominator": "LEA",
+      "ratios_of_group_means": {
+        "CC": 0.3890981950200363,
+        "AC": 0.43300403927323344,
+        "AA": 0.4519695573702213
+      },
+      "AC_vs_CC_percent": 11.284001009291833,
+      "AA_vs_CC_percent": 16.158225135674954
+    },
+    {
+      "numerator": "DHEA",
+      "denominator": "LEA",
+      "ratios_of_group_means": {
+        "CC": 0.5498338870431893,
+        "AC": 0.5737129544182388,
+        "AA": 0.6551476063661952
+      },
+      "AC_vs_CC_percent": 4.342960289963682,
+      "AA_vs_CC_percent": 19.153733846661503
+    }
+  ],
+  "limitations": "Ratios of means are not means of individual ratios. No covariance or individual observations; no statistical tests, mechanistic flux, receptor activation or clinical inference. Six pairwise contrasts among four previously selected significant lipids, no AEA; exploratory and not independent replication."
+}
