@@ -1,0 +1,157 @@
+{
+  "source_blob": "9f1710a8b617171f2e1aca68a4451ac57b845807",
+  "method": "Within chemistry, sum (n_i/N - 1/k)*(fraction_i - equal-library mean), multiplied by 100. Exact identity checked to 1e-10 percentage points. No individual identifiers released.",
+  "scope": "Exploratory arithmetic decomposition of archived expected detection rates; not causal or independent replication.",
+  "results": [
+    {
+      "gene": "FAAH",
+      "depth": 1000,
+      "groups": [
+        {
+          "chemistry": "v2",
+          "libraries": 10,
+          "eligible": 11410,
+          "weighting_gap_pp": 0.10786977891438913,
+          "largest_absolute_contribution_pp": 0.09772869527566046,
+          "largest_contributor_eligible": 1827,
+          "top_two_share_absolute": 0.7710813387476129
+        },
+        {
+          "chemistry": "v3",
+          "libraries": 8,
+          "eligible": 13263,
+          "weighting_gap_pp": -0.03724481787031149,
+          "largest_absolute_contribution_pp": -0.029985504558681472,
+          "largest_contributor_eligible": 3820,
+          "top_two_share_absolute": 0.6908163206806619
+        }
+      ],
+      "contrast_weighting_gap_pp": -0.14511459678470062
+    },
+    {
+      "gene": "ABHD6",
+      "depth": 1000,
+      "groups": [
+        {
+          "chemistry": "v2",
+          "libraries": 10,
+          "eligible": 11410,
+          "weighting_gap_pp": -0.01679966951599436,
+          "largest_absolute_contribution_pp": -0.04465132188340709,
+          "largest_contributor_eligible": 652,
+          "top_two_share_absolute": 0.7394867595747088
+        },
+        {
+          "chemistry": "v3",
+          "libraries": 8,
+          "eligible": 13263,
+          "weighting_gap_pp": -0.07318530784617659,
+          "largest_absolute_contribution_pp": -0.029075169487459463,
+          "largest_contributor_eligible": 2364,
+          "top_two_share_absolute": 0.49694264785763587
+        }
+      ],
+      "contrast_weighting_gap_pp": -0.05638563833018223
+    },
+    {
+      "gene": "GPR55",
+      "depth": 1000,
+      "groups": [
+        {
+          "chemistry": "v2",
+          "libraries": 10,
+          "eligible": 11410,
+          "weighting_gap_pp": -0.0035608196416836223,
+          "largest_absolute_contribution_pp": -0.0032047376775152596,
+          "largest_contributor_eligible": 733,
+          "top_two_share_absolute": 0.6815013404825737
+        },
+        {
+          "chemistry": "v3",
+          "libraries": 8,
+          "eligible": 13263,
+          "weighting_gap_pp": -0.02053534734998741,
+          "largest_absolute_contribution_pp": -0.01078432317518834,
+          "largest_contributor_eligible": 3820,
+          "top_two_share_absolute": 0.5256717395403925
+        }
+      ],
+      "contrast_weighting_gap_pp": -0.016974527708303787
+    },
+    {
+      "gene": "FAAH",
+      "depth": 2000,
+      "groups": [
+        {
+          "chemistry": "v2",
+          "libraries": 10,
+          "eligible": 5617,
+          "weighting_gap_pp": 0.3562619255986781,
+          "largest_absolute_contribution_pp": 0.2643286480092581,
+          "largest_contributor_eligible": 1085,
+          "top_two_share_absolute": 0.6857836005693105
+        },
+        {
+          "chemistry": "v3",
+          "libraries": 8,
+          "eligible": 10691,
+          "weighting_gap_pp": -0.08337500050040694,
+          "largest_absolute_contribution_pp": -0.07570889445266034,
+          "largest_contributor_eligible": 3482,
+          "top_two_share_absolute": 0.8143663538864679
+        }
+      ],
+      "contrast_weighting_gap_pp": -0.439636926099085
+    },
+    {
+      "gene": "ABHD6",
+      "depth": 2000,
+      "groups": [
+        {
+          "chemistry": "v2",
+          "libraries": 10,
+          "eligible": 5617,
+          "weighting_gap_pp": -0.4181195558971281,
+          "largest_absolute_contribution_pp": -0.1594265561503696,
+          "largest_contributor_eligible": 91,
+          "top_two_share_absolute": 0.6012161412455785
+        },
+        {
+          "chemistry": "v3",
+          "libraries": 8,
+          "eligible": 10691,
+          "weighting_gap_pp": -0.1294854668215932,
+          "largest_absolute_contribution_pp": -0.05936366380566183,
+          "largest_contributor_eligible": 1894,
+          "top_two_share_absolute": 0.5269549799249588
+        }
+      ],
+      "contrast_weighting_gap_pp": 0.2886340890755349
+    },
+    {
+      "gene": "GPR55",
+      "depth": 2000,
+      "groups": [
+        {
+          "chemistry": "v2",
+          "libraries": 10,
+          "eligible": 5617,
+          "weighting_gap_pp": 0,
+          "largest_absolute_contribution_pp": 0,
+          "largest_contributor_eligible": 748,
+          "top_two_share_absolute": null
+        },
+        {
+          "chemistry": "v3",
+          "libraries": 8,
+          "eligible": 10691,
+          "weighting_gap_pp": -0.05019619504583496,
+          "largest_absolute_contribution_pp": -0.024541230241669366,
+          "largest_contributor_eligible": 3482,
+          "top_two_share_absolute": 0.5450312197168328
+        }
+      ],
+      "contrast_weighting_gap_pp": -0.05019619504583496
+    }
+  ]
+}
