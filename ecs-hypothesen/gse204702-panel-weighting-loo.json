@@ -1,0 +1,266 @@
+{
+  "source_blob": "9f1710a8b617171f2e1aca68a4451ac57b845807",
+  "scope": "Exploratory leave-one-library-out of archived expected detection fractions; differences v3 minus v2 in percentage points; dependent contrasts, no significance or causal inference.",
+  "results": [
+    {
+      "gene": "FAAH",
+      "depth": 1000,
+      "libraries": 18,
+      "full": {
+        "pooled": -0.09049497549674045,
+        "equal": 0.05461962128796016
+      },
+      "leave_one_library_out": {
+        "pooled": {
+          "min": -0.18218169762648362,
+          "max": 0.19883900600362472,
+          "positive": 1,
+          "negative": 17,
+          "zero": 0
+        },
+        "equal": {
+          "min": 0.020135324957725298,
+          "max": 0.2352293415819812,
+          "positive": 18,
+          "negative": 0,
+          "zero": 0
+        },
+        "opposite": 17
+      }
+    },
+    {
+      "gene": "ABHD6",
+      "depth": 1000,
+      "libraries": 18,
+      "full": {
+        "pooled": -0.033829884417062826,
+        "equal": 0.022555753913119404
+      },
+      "leave_one_library_out": {
+        "pooled": {
+          "min": -0.08257147109326252,
+          "max": 0.06874841015469049,
+          "positive": 3,
+          "negative": 15,
+          "zero": 0
+        },
+        "equal": {
+          "min": -0.029166611480472768,
+          "max": 0.13831844027750842,
+          "positive": 12,
+          "negative": 6,
+          "zero": 0
+        },
+        "opposite": 9
+      }
+    },
+    {
+      "gene": "TMEM119",
+      "depth": 1000,
+      "libraries": 18,
+      "full": {
+        "pooled": -1.833750548700748,
+        "equal": 0.7976282477468899
+      },
+      "leave_one_library_out": {
+        "pooled": {
+          "min": -2.66385313864841,
+          "max": 0.37537556941762695,
+          "positive": 1,
+          "negative": 17,
+          "zero": 0
+        },
+        "equal": {
+          "min": -0.5098929423480558,
+          "max": 1.885698250300591,
+          "positive": 17,
+          "negative": 1,
+          "zero": 0
+        },
+        "opposite": 16
+      }
+    },
+    {
+      "gene": "CNR1",
+      "depth": 1000,
+      "libraries": 18,
+      "full": {
+        "pooled": 0.021009530584204718,
+        "equal": 0.017163703802718665
+      },
+      "leave_one_library_out": {
+        "pooled": {
+          "min": 0.008435387582020903,
+          "max": 0.030712445496636896,
+          "positive": 18,
+          "negative": 0,
+          "zero": 0
+        },
+        "equal": {
+          "min": 0.003433702576553711,
+          "max": 0.021796153650658498,
+          "positive": 18,
+          "negative": 0,
+          "zero": 0
+        },
+        "opposite": 0
+      }
+    },
+    {
+      "gene": "GPR55",
+      "depth": 1000,
+      "libraries": 18,
+      "full": {
+        "pooled": 0.056549809885866754,
+        "equal": 0.07352433759417054
+      },
+      "leave_one_library_out": {
+        "pooled": {
+          "min": 0.04106945473824241,
+          "max": 0.07500389730640582,
+          "positive": 18,
+          "negative": 0,
+          "zero": 0
+        },
+        "equal": {
+          "min": 0.0586892948677743,
+          "max": 0.08545039675018685,
+          "positive": 18,
+          "negative": 0,
+          "zero": 0
+        },
+        "opposite": 0
+      }
+    },
+    {
+      "gene": "FAAH",
+      "depth": 2000,
+      "libraries": 18,
+      "full": {
+        "pooled": -0.17123637442261752,
+        "equal": 0.2684005516764675
+      },
+      "leave_one_library_out": {
+        "pooled": {
+          "min": -0.3582022005813684,
+          "max": 0.42273412922033193,
+          "positive": 1,
+          "negative": 17,
+          "zero": 0
+        },
+        "equal": {
+          "min": 0.22147995302066623,
+          "max": 0.583650783298015,
+          "positive": 18,
+          "negative": 0,
+          "zero": 0
+        },
+        "opposite": 17
+      }
+    },
+    {
+      "gene": "ABHD6",
+      "depth": 2000,
+      "libraries": 18,
+      "full": {
+        "pooled": 0.01781726020101508,
+        "equal": -0.27081682887451985
+      },
+      "leave_one_library_out": {
+        "pooled": {
+          "min": -0.09926090385163205,
+          "max": 0.23498188017506588,
+          "positive": 12,
+          "negative": 6,
+          "zero": 0
+        },
+        "equal": {
+          "min": -0.401952748153098,
+          "max": -0.05942977746252673,
+          "positive": 0,
+          "negative": 18,
+          "zero": 0
+        },
+        "opposite": 12
+      }
+    },
+    {
+      "gene": "TMEM119",
+      "depth": 2000,
+      "libraries": 18,
+      "full": {
+        "pooled": 0.18440955520736269,
+        "equal": 6.197971564295446
+      },
+      "leave_one_library_out": {
+        "pooled": {
+          "min": -1.4170492743645098,
+          "max": 4.614558788248591,
+          "positive": 9,
+          "negative": 9,
+          "zero": 0
+        },
+        "equal": {
+          "min": 4.075493618685094,
+          "max": 8.154399312791094,
+          "positive": 18,
+          "negative": 0,
+          "zero": 0
+        },
+        "opposite": 9
+      }
+    },
+    {
+      "gene": "CNR1",
+      "depth": 2000,
+      "libraries": 18,
+      "full": {
+        "pooled": 0.013200169148423155,
+        "equal": -0.08539741228233413
+      },
+      "leave_one_library_out": {
+        "pooled": {
+          "min": 0.0007291344378993647,
+          "max": 0.025415694647475378,
+          "positive": 18,
+          "negative": 0,
+          "zero": 0
+        },
+        "equal": {
+          "min": -0.09737478702145194,
+          "max": 0.022398960369726117,
+          "positive": 1,
+          "negative": 17,
+          "zero": 0
+        },
+        "opposite": 17
+      }
+    },
+    {
+      "gene": "GPR55",
+      "depth": 2000,
+      "libraries": 18,
+      "full": {
+        "pooled": 0.11010706673710839,
+        "equal": 0.16030326178294335
+      },
+      "leave_one_library_out": {
+        "pooled": {
+          "min": 0.0906185692071885,
+          "max": 0.14492481004312358,
+          "positive": 18,
+          "negative": 0,
+          "zero": 0
+        },
+        "equal": {
+          "min": 0.13489800024702056,
+          "max": 0.18320372775193527,
+          "positive": 18,
+          "negative": 0,
+          "zero": 0
+        },
+        "opposite": 0
+      }
+    }
+  ]
+}
