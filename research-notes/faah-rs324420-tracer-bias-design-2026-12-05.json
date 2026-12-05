@@ -1,0 +1,159 @@
+{
+  "status": "Conservative theoretical sufficient precision bound, not experimental power analysis",
+  "input": "faah-rs324420-tracer-noise-design-2026-12-05.json",
+  "assumptions": [
+    "three exact fixed predictions",
+    "nearest-mean classification",
+    "unknown fixed additive bias with absolute magnitude bounded by B",
+    "independent Gaussian random errors, common SD",
+    "no biological or parameter uncertainty"
+  ],
+  "method": "Let h be half the smallest adjacent gap. A sufficient condition for >=95% correct classification for every class and every bias |b|<=B is B+1.95996398454*sigma/sqrt(n)<=h. If B>=h no positive random SE satisfies this sufficient bound. This is not a necessary bound for 95% classification.",
+  "rows": [
+    {
+      "lipid": "PEA",
+      "half_gap": 0.01851947200866899,
+      "scenarios": [
+        {
+          "bounded_bias": 0,
+          "maximum_random_SE": 0.009448883833962632,
+          "independent_repeats_at_SD_0_03": 11
+        },
+        {
+          "bounded_bias": 0.005,
+          "maximum_random_SE": 0.00689781654933929,
+          "independent_repeats_at_SD_0_03": 19
+        },
+        {
+          "bounded_bias": 0.01,
+          "maximum_random_SE": 0.004346749264715951,
+          "independent_repeats_at_SD_0_03": 48
+        },
+        {
+          "bounded_bias": 0.02,
+          "maximum_random_SE": null,
+          "independent_repeats_at_SD_0_03": null
+        },
+        {
+          "bounded_bias": 0.03,
+          "maximum_random_SE": null,
+          "independent_repeats_at_SD_0_03": null
+        },
+        {
+          "bounded_bias": 0.04,
+          "maximum_random_SE": null,
+          "independent_repeats_at_SD_0_03": null
+        }
+      ]
+    },
+    {
+      "lipid": "VEA",
+      "half_gap": 0.04148258488268339,
+      "scenarios": [
+        {
+          "bounded_bias": 0,
+          "maximum_random_SE": 0.021164973035164864,
+          "independent_repeats_at_SD_0_03": 3
+        },
+        {
+          "bounded_bias": 0.005,
+          "maximum_random_SE": 0.018613905750541525,
+          "independent_repeats_at_SD_0_03": 3
+        },
+        {
+          "bounded_bias": 0.01,
+          "maximum_random_SE": 0.016062838465918182,
+          "independent_repeats_at_SD_0_03": 4
+        },
+        {
+          "bounded_bias": 0.02,
+          "maximum_random_SE": 0.010960703896671505,
+          "independent_repeats_at_SD_0_03": 8
+        },
+        {
+          "bounded_bias": 0.03,
+          "maximum_random_SE": 0.005858569327424825,
+          "independent_repeats_at_SD_0_03": 27
+        },
+        {
+          "bounded_bias": 0.04,
+          "maximum_random_SE": 0.0007564347581781441,
+          "independent_repeats_at_SD_0_03": 1573
+        }
+      ]
+    },
+    {
+      "lipid": "DHEA",
+      "half_gap": 0.043759577409656525,
+      "scenarios": [
+        {
+          "bounded_bias": 0,
+          "maximum_random_SE": 0.022326725263743463,
+          "independent_repeats_at_SD_0_03": 2
+        },
+        {
+          "bounded_bias": 0.005,
+          "maximum_random_SE": 0.019775657979120127,
+          "independent_repeats_at_SD_0_03": 3
+        },
+        {
+          "bounded_bias": 0.01,
+          "maximum_random_SE": 0.017224590694496784,
+          "independent_repeats_at_SD_0_03": 4
+        },
+        {
+          "bounded_bias": 0.02,
+          "maximum_random_SE": 0.012122456125250104,
+          "independent_repeats_at_SD_0_03": 7
+        },
+        {
+          "bounded_bias": 0.03,
+          "maximum_random_SE": 0.007020321556003425,
+          "independent_repeats_at_SD_0_03": 19
+        },
+        {
+          "bounded_bias": 0.04,
+          "maximum_random_SE": 0.001918186986756744,
+          "independent_repeats_at_SD_0_03": 245
+        }
+      ]
+    },
+    {
+      "lipid": "LEA",
+      "half_gap": 0.02795574424663455,
+      "scenarios": [
+        {
+          "bounded_bias": 0,
+          "maximum_random_SE": 0.014263396912977313,
+          "independent_repeats_at_SD_0_03": 5
+        },
+        {
+          "bounded_bias": 0.005,
+          "maximum_random_SE": 0.011712329628353972,
+          "independent_repeats_at_SD_0_03": 7
+        },
+        {
+          "bounded_bias": 0.01,
+          "maximum_random_SE": 0.009161262343730632,
+          "independent_repeats_at_SD_0_03": 11
+        },
+        {
+          "bounded_bias": 0.02,
+          "maximum_random_SE": 0.004059127774483953,
+          "independent_repeats_at_SD_0_03": 55
+        },
+        {
+          "bounded_bias": 0.03,
+          "maximum_random_SE": null,
+          "independent_repeats_at_SD_0_03": null
+        },
+        {
+          "bounded_bias": 0.04,
+          "maximum_random_SE": null,
+          "independent_repeats_at_SD_0_03": null
+        }
+      ]
+    }
+  ],
+  "limitations": "Bias scenarios and random SD are assumed, not measured. Repeated technical measurements are not biological replicates. No assay validation, physical time calibration or inference about FAAH."
+}
