@@ -193,3 +193,13 @@ main.wrap>.home-intro .intro-heading h1{max-width:29ch;font-size:clamp(32px,4.2v
 .home-intro .molitor-intro-paths>a:first-child span{color:#176e68}
 @media(min-width:1050px){main.wrap>.home-intro .molitor-intro-paths{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:520px){.home-intro .molitor-hero-actions{display:grid;grid-template-columns:1fr}.home-intro .molitor-hero-actions a{width:100%}.home-intro .molitor-hero-lead{font-size:16px}}
+
+
+/* Brand 9: publication directory with clear editorial status. */
+#research-publications .publication-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px;margin:18px 0}
+#research-publications .publication-entry{min-width:0;display:flex;flex-direction:column;gap:8px;padding:18px;background:#fff;border:1px solid #cbdced;border-radius:12px}
+#research-publications .publication-entry h5{font:750 17px/1.35 system-ui,sans-serif;color:#142c46;margin:0;overflow-wrap:anywhere}
+#research-publications .publication-entry p{font-size:13px;line-height:1.55;color:#52647a;margin:0;overflow-wrap:anywhere}
+#research-publications .publication-status{font-size:11px;font-weight:750;color:#176e68;letter-spacing:.04em}
+#research-publications .publication-links{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:auto;padding-top:8px}
+#research-publications .publication-links a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:650;color:#124e92;text-underline-offset:3px;overflow-wrap:anywhere}
