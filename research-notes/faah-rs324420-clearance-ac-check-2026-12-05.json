@@ -1,0 +1,120 @@
+{
+  "status": "Exploratory internal model check using archived aggregate means",
+  "input": "faah-rs324420-lipid-genotype-2026-12-05.json",
+  "source": {
+    "doi": "10.1093/hmg/ddab002",
+    "pmid": 33437986,
+    "tables": [
+      "S9",
+      "S14"
+    ],
+    "url": "https://ora.ox.ac.uk/objects/uuid%3A411f8f53-5771-4738-a698-5cfe66876637/files/rxk81jk60q",
+    "verification": "Parsed PDF table text inspected; page screenshot unavailable."
+  },
+  "assumptions": [
+    "steady state",
+    "first-order clearance",
+    "constant synthesis for AC prediction",
+    "AC total clearance halfway between CC and AA"
+  ],
+  "equations": {
+    "AA_general": "R=s/(1-d*f)",
+    "AC_prediction": "2*R/(1+R) for s=1 and linear clearance across genotypes",
+    "residual": "100*(observed_AC/predicted_AC-1)"
+  },
+  "rows": [
+    {
+      "lipid": "PEA",
+      "observed_AC_CC": 1.1240490373245877,
+      "observed_AA_CC": 1.223490172456105,
+      "predicted_AC_CC_linear_clearance": 1.1005132270088849,
+      "AC_prediction_pg_ml": 1973.13217496877,
+      "relative_residual_percent": 2.138621303050714,
+      "required_AC_synthesis_ratio_if_linear_clearance": 1.0213862130305071,
+      "AA_clearance_product_by_synthesis": [
+        {
+          "synthesis_ratio": 0.9,
+          "required_d_times_f": 0.2643994857814934
+        },
+        {
+          "synthesis_ratio": 1,
+          "required_d_times_f": 0.18266609531277056
+        },
+        {
+          "synthesis_ratio": 1.1,
+          "required_d_times_f": 0.10093270484404748
+        }
+      ]
+    },
+    {
+      "lipid": "VEA",
+      "observed_AC_CC": 1.2597156815281019,
+      "observed_AA_CC": 1.576074996699089,
+      "predicted_AC_CC_linear_clearance": 1.2236250875604382,
+      "AC_prediction_pg_ml": 278.01985614460716,
+      "relative_residual_percent": 2.949481367664508,
+      "required_AC_synthesis_ratio_if_linear_clearance": 1.029494813676645,
+      "AA_clearance_product_by_synthesis": [
+        {
+          "synthesis_ratio": 0.9,
+          "required_d_times_f": 0.42896118402680816
+        },
+        {
+          "synthesis_ratio": 1,
+          "required_d_times_f": 0.36551242669645356
+        },
+        {
+          "synthesis_ratio": 1.1,
+          "required_d_times_f": 0.30206366936609885
+        }
+      ]
+    },
+    {
+      "lipid": "DHEA",
+      "observed_AC_CC": 1.1811442987510512,
+      "observed_AA_CC": 1.6167190955243407,
+      "predicted_AC_CC_linear_clearance": 1.2356841040290425,
+      "AC_prediction_pg_ml": 396.74109528060467,
+      "relative_residual_percent": -4.413733663819097,
+      "required_AC_synthesis_ratio_if_linear_clearance": 0.955862663361809,
+      "AA_clearance_product_by_synthesis": [
+        {
+          "synthesis_ratio": 0.9,
+          "required_d_times_f": 0.44331702242428916
+        },
+        {
+          "synthesis_ratio": 1,
+          "required_d_times_f": 0.3814633582492102
+        },
+        {
+          "synthesis_ratio": 1.1,
+          "required_d_times_f": 0.3196096940741312
+        }
+      ]
+    },
+    {
+      "lipid": "LEA",
+      "observed_AC_CC": 1.1319827379525293,
+      "observed_AA_CC": 1.356834606295167,
+      "predicted_AC_CC_linear_clearance": 1.1514041780199817,
+      "AC_prediction_pg_ml": 672.3509557129883,
+      "relative_residual_percent": -1.6867612987865654,
+      "required_AC_synthesis_ratio_if_linear_clearance": 0.9831323870121346,
+      "AA_clearance_product_by_synthesis": [
+        {
+          "synthesis_ratio": 0.9,
+          "required_d_times_f": 0.33669144652976724
+        },
+        {
+          "synthesis_ratio": 1,
+          "required_d_times_f": 0.2629904961441859
+        },
+        {
+          "synthesis_ratio": 1.1,
+          "required_d_times_f": 0.18928954575860435
+        }
+      ]
+    }
+  ],
+  "limitations": "CC and AA are calibration endpoints from the same cohort; AC is an internal check, not external validation. No family-aware uncertainty, individual data or statistical tests. Synthesis ratios are scenarios, not measurements. Mechanistic inference not identified."
+}
