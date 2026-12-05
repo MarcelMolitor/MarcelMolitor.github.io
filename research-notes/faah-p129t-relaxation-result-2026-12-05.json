@@ -1,0 +1,50 @@
+{
+  "run_id": 47474112092,
+  "job_id": 145529371485,
+  "commit": "baca1bc0653b48076f3cb3414e6464c55634ebc9",
+  "scope": "Pilot restrained minimization of predicted human FAAH monomer; not thermodynamic stability or mutation free energy",
+  "source_sha256": "f3ca34266be34ca587e5d93dfc6d1434f25d894cf925fea4fadd5135a37d96b5",
+  "forcefield": [
+    "amber14-all.xml",
+    "implicit/gbn2.xml"
+  ],
+  "pH": 7,
+  "CA_restraint_k_kJ_mol_nm2": 1000,
+  "cutoff_nm": 1.6,
+  "max_iterations": 150,
+  "limitations": "One PDBFixer-generated starting conformation per variant; no membrane, dimer, explicit solvent, equilibration or unfolded reference. Different composition means absolute total energies cannot be subtracted as mutation stability. No convergence guarantee from iteration cap. Protonation/hydrogen placement may vary; versions logged by workflow.",
+  "results": [
+    {
+      "variant": "PRO",
+      "atoms": 8884,
+      "before": {
+        "potential_kJ_mol": 144584.66831134897,
+        "CA_displacement_RMS_A": 0,
+        "sidechain_min_to_L176_O_A": 3.399181372036508
+      },
+      "after": {
+        "potential_kJ_mol": -89706.47529920352,
+        "CA_displacement_RMS_A": 0.1256590300266562,
+        "sidechain_min_to_L176_O_A": 3.5275149431103747
+      }
+    },
+    {
+      "variant": "THR",
+      "atoms": 8884,
+      "before": {
+        "potential_kJ_mol": 136078.5819447279,
+        "CA_displacement_RMS_A": 0,
+        "sidechain_min_to_L176_O_A": 3.2260246641768746,
+        "OG1_L176_O_A": 3.229698690774627,
+        "chi1_deg": -42.98399374087404
+      },
+      "after": {
+        "potential_kJ_mol": -89952.36897321792,
+        "CA_displacement_RMS_A": 0.12512404576143746,
+        "sidechain_min_to_L176_O_A": 3.449605992292945,
+        "OG1_L176_O_A": 3.49829168471893,
+        "chi1_deg": -60.39968256497128
+      }
+    }
+  ]
+}
