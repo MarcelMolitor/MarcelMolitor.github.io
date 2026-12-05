@@ -10,3 +10,27 @@ h1,h2{letter-spacing:-.025em;overflow-wrap:anywhere}
 @media(prefers-color-scheme:light){body:not(.molitor-research-brand){background-color:#f5f8fc}body.orbit-product main>header,body.orbit-downloads .hero{background:linear-gradient(125deg,#142c46,#24558a);border-color:#315c85}}
 @media(max-width:600px){.molitor-identity .mi-links{gap:4px 12px}.molitor-identity .mi-links a{min-height:44px}h1{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Corporate v2: readable navigation, accessible controls and stable mobile sizing.
+   Scoped to brand components so embedded application themes remain intact. */
+.molitor-identity{line-height:1.55;gap:12px 20px}
+.molitor-identity .mi-brand{font-size:clamp(16px,2vw,19px);letter-spacing:.10em}
+.molitor-identity .mi-links{min-width:0}
+.molitor-identity .mi-links a{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.molitor-identity .mi-download{background:#1767bd;color:#fff!important}
+.molitor-identity .mi-download:hover{background:#0754a0}
+.molitor-identity a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body.orbit-product main>header a:not(.download):not(.support-link):not(.mi-brand):not(.mi-download){color:#e1ebf8}
+body.orbit-product main>header h1,body.orbit-downloads .hero h1{color:#fff;line-height:1.2}
+body.orbit-product main>header p,body.orbit-downloads .hero p{color:#e1ebf8;line-height:1.65}
+body.orbit-product .download,body.orbit-downloads .button{overflow-wrap:anywhere;white-space:normal}
+body.molitor-research-brand .research-network-brand a{line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .molitor-identity{padding:12px 14px}
+ .molitor-identity .mi-links{width:100%;gap:6px 14px}
+ .molitor-identity .mi-links a{min-height:44px}
+ body.orbit-product main>header h1,body.orbit-downloads .hero h1{font-size:clamp(28px,6.5vw,40px)}
+}
+@media(forced-colors:active){
+ .molitor-identity a:focus-visible{outline:3px solid Highlight}
+}
