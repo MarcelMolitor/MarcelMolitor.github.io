@@ -1,0 +1,49 @@
+name: ECS GSE201048 source audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse201048-source-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Inspect public source inventory
+        run: |
+          python - <<'PY'
+          import urllib.request, gzip, hashlib, json, re
+          from pathlib import Path
+          base="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE201nnn/GSE201048/"
+          def get(url,limit):
+              with urllib.request.urlopen(url,timeout=60) as r:
+                  b=r.read(limit+1)
+              assert len(b)<=limit,"download exceeds limit"
+              return b
+          raw=get(base+"soft/GSE201048_family.soft.gz",20000000)
+          soft=gzip.decompress(raw).decode("utf-8")
+          lines=[x for x in soft.splitlines() if x.startswith(("!Series_supplementary_file","!Series_pubmed_id","!Series_title","!Series_overall_design"))]
+          listing=get(base+"suppl/",2000000).decode("utf-8")
+          files=sorted(set(re.findall(r'href="([^"]+)"',listing)))
+          urls=[x.split(" = ",1)[1] for x in lines if x.startswith("!Series_supplementary_file = ")]
+          sample="https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6049nnn/GSM6049632/suppl/"
+          schemas={}
+          for kind in ("features","barcodes"):
+              name="GSM6049632_Sample1_"+kind+".tsv.gz"
+              b=get(sample+name,5000000)
+              rows=gzip.decompress(b).decode().splitlines()
+              schemas[kind]={"sha256":hashlib.sha256(b).hexdigest(),"rows":len(rows),"columns":sorted(set(len(x.split("\t")) for x in rows))}
+              if kind=="features":
+                  targets=["NAPEPLD","FAAH","DAGLB","MGLL"]
+                  schemas[kind]["exact_symbol_matches"]={g:sum(len(x.split("\t"))>=2 and x.split("\t")[1]==g for x in rows) for g in targets}
+                  schemas[kind]["feature_types"]=sorted(set(x.split("\t")[2] for x in rows if len(x.split("\t"))>=3))
+          out={"accession":"GSE201048","soft_sha256":hashlib.sha256(raw).hexdigest(),"series_fields":lines,"supplementary_urls":urls,"directory_links":files,"pilot_schema":schemas,"scope":"Source inventory only. No target expression or cell identity extraction; annotation and count provenance gates remain open."}
+          print(json.dumps({"source_audit":out}))
+          Path("source-audit.json").write_text(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-audit
+          path: source-audit.json
