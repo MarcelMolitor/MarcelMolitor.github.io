@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mechanistic triangulation: CB2, p38 MAPK, endosomal TLRs and lysosomal hypotheses | MOLITOR Research</title>
+<meta name="description" content="Mechanistic framework separating established CB2-p38-TLR findings from the untested hypothesis that lysosomal gene programs vary by TLR stimulus in GSE173337.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/cb2-p38-endosomal-tlr-lysosome-framework.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · MECHANISTIC TRIANGULATION · 5 DECEMBER 2026</p>
+<h1>CB2–p38 MAPK–TLR signaling and the lysosomal hypothesis</h1>
+<p>MOL-ECS-048 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Evidence synthesis and pre-specified mechanistic hypotheses. No new RNA-seq calculations or lysosomal functional measurements are claimed.</p></header>
+<section><h2>1. Established findings from the source study</h2>
+<p>Reusch et al. report that deletion of Cnr2 dampens the transcriptional response of primary neonatal microglia to TLR ligands. The study links this phenotype mainly to p38 MAPK signaling and reports reduced p38 phosphorylation in CB2-deficient microglia. The authors also report that the magnitude of the transcriptional response differed by stimulus: the reduction in differentially expressed genes was more pronounced for LPS/IFN-γ (TLR4) and Poly(I:C) (TLR3) than for CpG (TLR9).</p>
+<p class="notice"><strong>Evidence boundary:</strong> These are published results from the original study. They do not establish that lysosomal genes or lysosomal function are altered. That is the separate question addressed by MOLITOR's proposed secondary analysis.</p></section>
+<section><h2>2. Receptor compartment provides a mechanistic rationale, not proof</h2>
+<table><thead><tr><th>Stimulus</th><th>Primary receptor</th><th>Relevant signaling context</th></tr></thead><tbody>
+<tr><td>Poly(I:C)</td><td>TLR3</td><td>Endosomal pattern-recognition receptor; signals via TRIF.</td></tr>
+<tr><td>CpG</td><td>TLR9</td><td>Endosomal pattern-recognition receptor; signals via MyD88.</td></tr>
+<tr><td>LPS/IFN-γ</td><td>TLR4 plus IFN-γ signaling</td><td>TLR4 signals at the cell surface and after internalization; MyD88- and TRIF-associated routes contribute. IFN-γ adds a parallel cytokine signal.</td></tr>
+</tbody></table>
+<p>Because TLR3 and TLR9 signal from endosomal compartments, a stimulus-dependent association with endolysosomal gene expression is biologically plausible. However, endosomes and lysosomes are related but distinct compartments, and transcript abundance of lysosomal genes is not a direct readout of receptor trafficking, endosomal acidification or lysosomal activity.</p></section>
+<section><h2>3. Three testable secondary hypotheses</h2>
+<table><thead><tr><th>Hypothesis</th><th>Prediction in the dataset</th><th>Key limitation</th></tr></thead><tbody>
+<tr><td>H1: Basal lysosomal program differs with Cnr2 loss</td><td>Consistent baseline genotype differences across a pre-specified lysosomal gene set.</td><td>Baseline sample provenance and technical comparability must be established.</td></tr>
+<tr><td>H2: Lysosomal transcriptional response is stimulus-dependent</td><td>Genotype × stimulus interaction differs among Poly(I:C), CpG and LPS/IFN-γ.</td><td>Only estimable if each contrast has technical overlap and adequate replication.</td></tr>
+<tr><td>H3: Lysosomal changes covary with the known p38/TLR response</td><td>Exploratory co-variation between lysosome panel scores and published-response gene modules.</td><td>Bulk RNA-seq correlation cannot establish mediation or causal order.</td></tr>
+</tbody></table></section>
+<section><h2>4. Pre-specified readouts</h2>
+<p><strong>Lysosome membrane / proteolysis:</strong> Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb.</p>
+<p><strong>Acidification / biogenesis:</strong> Atp6v1a, Atp6v1b2, Atp6v0d1, Tfeb, Tfe3, Mcoln1.</p>
+<p><strong>Autophagy interface:</strong> Sqstm1, Map1lc3b, Atg5, Atg7, Rab7a.</p>
+<p><strong>Published p38-related comparator:</strong> Mapk11, Mapk14, plus a carefully defined inflammatory-response module. The paper reports Mapk11 and Mapk14 expression patterns and p38 phosphorylation measurements; phosphorylation itself cannot be inferred from RNA-seq.</p>
+<p>Use mouse gene symbols and verify exact identifiers against the annotation used for quantification. Define gene-set scoring and directionality before examining the results to reduce selection bias.</p></section>
+<section><h2>5. Analysis sequence</h2><ol>
+<li>Finish the 27-sample table: GSM, genotype, stimulus, day, RNA input, library protocol, platform, SRX and SRR.</li>
+<li>Resolve the extra WT baseline samples and run the pre-specified restricted/all-controls sensitivity analyses only after metadata reconciliation.</li>
+<li>Obtain a valid count matrix or reprocess FASTQ consistently; preserve sample and reference provenance.</li>
+<li>Test each genotype × stimulus interaction only where the model is full-rank and the contrast is estimable.</li>
+<li>Report gene-level effects with uncertainty and multiple-testing correction; keep the lysosome panel as a pre-specified secondary analysis.</li>
+<li>Compare lysosome-panel behavior with the p38/inflammatory module as exploratory association, not mediation.</li>
+<li>Propose orthogonal assays only if RNA-seq supports a coherent signal: lysosomal pH, cathepsin activity, TFEB localization, autophagic flux and p-p38.</li>
+</ol></section>
+<section><h2>6. Interpretation and limitations</h2>
+<ul>
+<li>The study uses primary neonatal mouse microglia in vitro; do not generalize directly to adult human microglia.</li>
+<li>Constitutive Cnr2 knockout may include developmental effects; the original authors explicitly note this limitation.</li>
+<li>Bulk RNA-seq averages across cells and does not resolve microglial subpopulations.</li>
+<li>RNA abundance is not protein abundance, phosphorylation, enzymatic activity or organelle function.</li>
+<li>Any new lysosomal signal must be independently validated and should not be presented as a result of the original paper.</li>
+</ul></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/34499767/">Reusch et al., Glia 2022, PMID 34499767</a> — published study abstract and bibliographic record.</li>
+<li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/glia.24089">Reusch et al., full article, DOI 10.1002/glia.24089</a> — discussion, p38 MAPK results and stimulus-specific response.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — underlying 27-sample RNA-seq series.</li>
+<li><a href="/research-notes/gse173337-sample-design-reconstruction.html">MOL-ECS-046 sample design reconstruction</a>.</li>
+<li><a href="/research-notes/gse173337-baseline-sensitivity-analysis.html">MOL-ECS-047 baseline sensitivity plan</a>.</li>
+</ul><p><strong>Status:</strong> Published CB2–p38–TLR findings separated from three untested lysosomal hypotheses. No new expression result or functional mechanism is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
