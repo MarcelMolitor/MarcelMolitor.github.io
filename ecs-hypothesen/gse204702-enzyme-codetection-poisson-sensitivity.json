@@ -1,0 +1,58 @@
+{
+  "scope": "Illustrative prospective-style sensitivity calculation conditional on fixed archived expectation, NOT a valid significance test or empirical power estimate. Assumes independent Poisson joint count with known mean and multiplicative alternative, ignores fixed margins, donor dependence, heterogeneity, selection, estimated expectation and uncertainty in discovery ratio. One-sided nominal 0.05, no multiplicity correction; settings dependent. No inference of biological absence.",
+  "source_blobs": {
+    "followup": "2237ee19a8f4263358e830bbdbccdd1c8f328c95",
+    "discovery": "1f733f03e90e33212014ee92fe550398c74b6bb3"
+  },
+  "method": "Smallest integer k with P(Poisson(E)>=k)<=0.05; power illustration P(Poisson(E*discovery_ratio)>=k); binary search ratio for 80% illustrative power.",
+  "results": [
+    {
+      "depth": 1000,
+      "grid": "coarse",
+      "null_mean": 15.072354298045887,
+      "observed": 14,
+      "discovery_ratio": 1.4156823842185187,
+      "alternative_mean": 21.33766646844384,
+      "critical_count": 23,
+      "actual_model_alpha": 0.034242561634233004,
+      "model_power_at_discovery_ratio": 0.38769192205701963,
+      "ratio_for_80pct_model_power": 1.7853116574663033
+    },
+    {
+      "depth": 1000,
+      "grid": "fine",
+      "null_mean": 14.813645674144023,
+      "observed": 14,
+      "discovery_ratio": 1.3643366367089202,
+      "alternative_mean": 20.210799516459304,
+      "critical_count": 22,
+      "actual_model_alpha": 0.04774625384075559,
+      "model_power_at_discovery_ratio": 0.3742244275019454,
+      "ratio_for_80pct_model_power": 1.7429511684674868
+    },
+    {
+      "depth": 2000,
+      "grid": "coarse",
+      "null_mean": 13.310835425919569,
+      "observed": 13,
+      "discovery_ratio": 1.3991228464496521,
+      "alternative_mean": 18.623493949735455,
+      "critical_count": 21,
+      "actual_model_alpha": 0.030974531503446534,
+      "model_power_at_discovery_ratio": 0.3205958585105886,
+      "ratio_for_80pct_model_power": 1.8577335201629803
+    },
+    {
+      "depth": 2000,
+      "grid": "fine",
+      "null_mean": 13.057416108395186,
+      "observed": 13,
+      "discovery_ratio": 1.3478169183274045,
+      "alternative_mean": 17.59900634053581,
+      "critical_count": 20,
+      "actual_model_alpha": 0.04424912653898072,
+      "model_power_at_discovery_ratio": 0.31397593033754556,
+      "ratio_for_80pct_model_power": 1.8100264752522373
+    }
+  ]
+}
