@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supplementary evidence audit of ECS candidate genes in the 2026 cross-disease microglia study | MOLITOR Research</title>
+<meta name="description" content="Evidence audit separating cluster markers, patient-level pseudobulk DEGs, cluster-specific DEGs and inflammatory-state comparisons in Palma et al. 2026.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/glia70163-ecs-supplementary-audit.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · SUPPLEMENTARY EVIDENCE AUDIT · 5 DECEMBER 2026</p>
+<h1>ECS candidate audit of Palma et al. (2026)</h1>
+<p>MOL-ECS-027 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Source-structure audit completed; gene-by-gene supplementary extraction remains pending.</p></header>
+<section><h2>1. What the paper actually separates</h2>
+<p>The open-access article reports distinct analyses that must be kept separate:</p>
+<table><thead><tr><th>Analysis</th><th>Source table / result</th><th>Unit and meaning</th></tr></thead><tbody>
+<tr><td>Microglial cluster markers</td><td>Table S1</td><td>Cluster markers, p and adjusted p, log2 fold changes and pct.1/pct.2; marker filtering used minimum expression fraction 25% and log2FC threshold 0.25.</td></tr>
+<tr><td>Disease vs pooled controls</td><td>Table S2</td><td>Patient-level pseudobulk: raw counts aggregated per patient and condition, analyzed with DESeq2.</td></tr>
+<tr><td>Disease vs controls within Harmony clusters</td><td>Table S4</td><td>Cluster-stratified pseudobulk differential-expression statistics.</td></tr>
+<tr><td>Anti-inflammatory vs pro-inflammatory score groups</td><td>Table S5</td><td>Statistically significant genes with p-values, adjusted p-values, log2FC and expressing-cell percentages.</td></tr>
+</tbody></table>
+<p class="notice"><strong>Correction to our extraction workflow:</strong> Table S2 is the patient-level disease-vs-control pseudobulk table. Table S4 is the disease-vs-control analysis stratified by Harmony cluster. The article also refers to a separate comparison of immune-related versus homeostatic score groups. These comparisons must not be conflated.</p></section>
+<section><h2>2. What the article's main text establishes</h2>
+<ul>
+<li>The integrated analysis retained 15,515 microglial nuclei and identified nine subpopulations.</li>
+<li>Cluster 0 was described as immune-engaged, with APOE, complement and antigen-presentation genes including C1QB, HLA-DRA and CD74.</li>
+<li>Cluster 1 showed a homeostatic-like profile including CX3CR1.</li>
+<li>Clusters 7 and 8 showed distinct interferon-responsive and chemokine-rich programs.</li>
+<li>The curated homeostatic score included P2RY12, TMEM119, CX3CR1, TREM2, SALL1, OLFM3, CSF1R, FCRLS, MEF2C and GPR34. The immune/damage-associated score included APOE, SPP1, CST7, LPL, CD9, ITGAX, CHI3L1, AIF1, GPNMB and TREM2.</li>
+<li>The article's narrative does not report CNR2, GPR55, FAAH, MGLL or ABHD12 as validated hits. Their presence, absence or significance in supplementary tables cannot be inferred from silence in the main text.</li>
+</ul></section>
+<section><h2>3. MOLITOR ECS candidate extraction status</h2>
+<table><thead><tr><th>Gene</th><th>Main-text evidence</th><th>Supplementary status</th></tr></thead><tbody>
+<tr><td>CNR2</td><td>Not discussed as a reported hit</td><td>Requires exact row search in S1, S2, S4 and S5</td></tr>
+<tr><td>GPR55</td><td>Not discussed as a reported hit</td><td>Requires exact row search in S1, S2, S4 and S5</td></tr>
+<tr><td>MGLL</td><td>Not discussed as a reported hit</td><td>Requires exact row search in S1, S2, S4 and S5</td></tr>
+<tr><td>FAAH</td><td>Not discussed as a reported hit</td><td>Requires exact row search in S1, S2, S4 and S5</td></tr>
+<tr><td>ABHD12</td><td>Not discussed as a reported hit</td><td>Requires exact row search in S1, S2, S4 and S5</td></tr>
+<tr><td>ABHD6, DAGLA, DAGLB, NAPEPLD</td><td>Not discussed as reported hits</td><td>Requires exact row search in the same tables</td></tr>
+</tbody></table>
+<p>No gene is classified as non-significant or absent until its exact supplementary rows and feature mapping have been checked. The public PMC page exposes the supplementary file names and descriptions, but the file payloads were not readable in this extraction pass.</p></section>
+<section><h2>4. Direct supplementary sources</h2>
+<ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/instance/13097963/bin/GLIA-74-0-s003.txt">Table S1 — cluster markers (TXT)</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/instance/13097963/bin/GLIA-74-0-s006.txt">Table S2 — patient-level pseudobulk DEGs (TXT)</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/instance/13097963/bin/GLIA-74-0-s001.xlsx">Table S4 — cluster-stratified pseudobulk DEGs (XLSX)</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/instance/13097963/bin/GLIA-74-0-s008.txt">Table S5 — anti- vs pro-inflammatory score groups (TXT)</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13097963/">Full open-access article on PubMed Central</a></li>
+</ul></section>
+<section><h2>5. Interpretation and next steps</h2>
+<ol>
+<li>Retrieve the supplementary payloads and search exact gene symbols plus approved aliases, preserving species and feature-ID mapping.</li>
+<li>For every hit, record table, disease contrast, cluster/state, log2FC, standard error if available, raw p-value, adjusted p-value and detection percentages.</li>
+<li>Distinguish a gene absent from a filtered marker table from a gene absent from the expression matrix.</li>
+<li>Distinguish a gene not significant in one contrast from a gene with no measurable expression.</li>
+<li>Only after the supplementary extraction, compare directions with independent cohorts and the MOLITOR GSE243292 plan.</li>
+</ol>
+<p><strong>Status:</strong> Article and supplementary-table structure verified. Exact ECS candidate rows not yet extracted. No new biological result or negative finding is claimed.</p></section>
+<section><h2>Reference</h2><p>Palma A. et al. (2026). A Cross-Disease Microglial Transcriptional Program Characterizes Neurodegeneration and Highlights SPP1 as a Biomarker. <em>GLIA</em> 74:e70163. DOI: <a href="https://doi.org/10.1002/glia.70163">10.1002/glia.70163</a>.</p></section>
+<footer><a href="/research-notes/">Research register</a></footer></main></body></html>
