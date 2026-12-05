@@ -1,0 +1,126 @@
+{
+  "scope": "Descriptive secondary analysis of published aggregate genotype means, not individual-level analysis",
+  "source": {
+    "doi": "10.1093/hmg/ddab002",
+    "pmid": 33437986,
+    "tables": [
+      "S9",
+      "S14"
+    ],
+    "url": "https://ora.ox.ac.uk/objects/uuid%3A411f8f53-5771-4738-a698-5cfe66876637/files/rxk81jk60q",
+    "verification": "Parsed PDF table text inspected; page screenshot unavailable."
+  },
+  "n": {
+    "CC": 638,
+    "AC": 310,
+    "AA": 51,
+    "total": 999
+  },
+  "data": [
+    {
+      "lipid": "PEA",
+      "means_pg_ml": {
+        "CC": 1792.92,
+        "AC": 2015.33,
+        "AA": 2193.62
+      },
+      "SE_pg_ml": {
+        "CC": 50.96,
+        "AC": 81.77,
+        "AA": 219.39
+      },
+      "gwas": {
+        "A1": "A",
+        "A2": "C",
+        "beta": 0.3,
+        "se": 0.051,
+        "p": 5.3e-9
+      },
+      "derived": {
+        "AC_vs_CC_percent": 12.404903732458772,
+        "AA_vs_CC_percent": 22.34901724561049,
+        "AA_vs_AC_percent": 8.846690120228452,
+        "heterozygote_midpoint_deviation_pg_ml": 22.059999999999945
+      }
+    },
+    {
+      "lipid": "VEA",
+      "means_pg_ml": {
+        "CC": 227.21,
+        "AC": 286.22,
+        "AA": 358.1
+      },
+      "SE_pg_ml": {
+        "CC": 8.7,
+        "AC": 17.16,
+        "AA": 50.57
+      },
+      "gwas": {
+        "A1": "A",
+        "A2": "C",
+        "beta": 0.31,
+        "se": 0.049,
+        "p": 1.24e-10
+      },
+      "derived": {
+        "AC_vs_CC_percent": 25.971568152810185,
+        "AA_vs_CC_percent": 57.607499669908904,
+        "AA_vs_AC_percent": 25.113549018237723,
+        "heterozygote_midpoint_deviation_pg_ml": -6.435000000000002
+      }
+    },
+    {
+      "lipid": "DHEA",
+      "means_pg_ml": {
+        "CC": 321.07,
+        "AC": 379.23,
+        "AA": 519.08
+      },
+      "SE_pg_ml": {
+        "CC": 9.99,
+        "AC": 17.04,
+        "AA": 72.07
+      },
+      "gwas": {
+        "A1": "A",
+        "A2": "C",
+        "beta": 0.3,
+        "se": 0.053,
+        "p": 2.15e-8
+      },
+      "derived": {
+        "AC_vs_CC_percent": 18.11442987510512,
+        "AA_vs_CC_percent": 61.671909552434066,
+        "AA_vs_AC_percent": 36.87735674920234,
+        "heterozygote_midpoint_deviation_pg_ml": -40.84500000000003
+      }
+    },
+    {
+      "lipid": "LEA",
+      "means_pg_ml": {
+        "CC": 583.94,
+        "AC": 661.01,
+        "AA": 792.31
+      },
+      "SE_pg_ml": {
+        "CC": 18.92,
+        "AC": 30.99,
+        "AA": 88.13
+      },
+      "gwas": {
+        "A1": "A",
+        "A2": "C",
+        "beta": 0.31,
+        "se": 0.055,
+        "p": 1.01e-8
+      },
+      "derived": {
+        "AC_vs_CC_percent": 13.198273795252934,
+        "AA_vs_CC_percent": 35.6834606295167,
+        "AA_vs_AC_percent": 19.863542155186753,
+        "heterozygote_midpoint_deviation_pg_ml": -27.11500000000001
+      }
+    }
+  ],
+  "limitations": "Four selected significant lipids, not AEA. Unadjusted group mean ratios descriptive; GWAS beta on study-specific scale is distinct. Family relatedness prevents naive independent-group inference; no tests of dominance, interactions, or clinical outcomes. No individual data acquired."
+}
