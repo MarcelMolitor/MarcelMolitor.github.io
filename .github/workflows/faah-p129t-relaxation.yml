@@ -1,0 +1,28 @@
+name: FAAH P129T restrained relaxation pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - research-notes/faah_p129t_relaxation_pilot.py
+      - .github/workflows/faah-p129t-relaxation.yml
+permissions:
+  contents: read
+jobs:
+  relax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openmm==8.4.0 pdbfixer==1.12 biopython==1.86 numpy==2.3.5
+      - run: python -m pip freeze
+      - run: python research-notes/faah_p129t_relaxation_pilot.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: faah-relaxation-pilot
+          path: |
+            faah-relaxation-pilot.json
+            FAAH-*-129-relaxed.pdb
