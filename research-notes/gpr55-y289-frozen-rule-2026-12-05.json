@@ -1,0 +1,88 @@
+{
+  "scope": "Frozen candidate rule for future independent testing; retrospective development check only",
+  "source": {
+    "path": "research-notes/gpr55-y288-y289-circular-geometry-2026-12-05.json",
+    "blob": "5a3450fe0b94b8a4e223a75064f1cabba36fffe0"
+  },
+  "rule": {
+    "period_deg": 360,
+    "inactive_center_deg": 180,
+    "comparison_center_deg": -60,
+    "radius_deg": 30,
+    "otherwise": "unclassified",
+    "rationale": "Conventional trans and gauche-minus rotamer centers; selected after inspecting development results. No threshold optimization. No claim of preregistration before development."
+  },
+  "rows": [
+    {
+      "pdb": "9TC7",
+      "group": "inactive",
+      "chi1": 165.1210306079482,
+      "prediction": "inactive_like",
+      "margin_deg": 15.121030607948228
+    },
+    {
+      "pdb": "9TC8",
+      "group": "inactive",
+      "chi1": 170.63335358174476,
+      "prediction": "inactive_like",
+      "margin_deg": 20.633353581744814
+    },
+    {
+      "pdb": "9IYA",
+      "group": "inactive",
+      "chi1": 165.6428064564124,
+      "prediction": "inactive_like",
+      "margin_deg": 15.642806456412359
+    },
+    {
+      "pdb": "9TC9",
+      "group": "comparison",
+      "chi1": -38.15344524200663,
+      "prediction": "comparison_like",
+      "margin_deg": 8.153445242006683
+    },
+    {
+      "pdb": "9GE2",
+      "group": "comparison",
+      "chi1": -41.681404026570334,
+      "prediction": "comparison_like",
+      "margin_deg": 11.681404026570362
+    },
+    {
+      "pdb": "9GE3",
+      "group": "comparison",
+      "chi1": -49.734737932595245,
+      "prediction": "comparison_like",
+      "margin_deg": 19.73473793259518
+    },
+    {
+      "pdb": "8ZX4",
+      "group": "comparison",
+      "chi1": -63.91867705308233,
+      "prediction": "comparison_like",
+      "margin_deg": 26.08132294691768
+    },
+    {
+      "pdb": "8ZX5",
+      "group": "comparison",
+      "chi1": -51.016127384451906,
+      "prediction": "comparison_like",
+      "margin_deg": 21.01612738445192
+    },
+    {
+      "pdb": "9IY8",
+      "group": "comparison",
+      "chi1": -26.42322642364911,
+      "prediction": "unclassified",
+      "margin_deg": -3.576773576350888
+    }
+  ],
+  "prospective_protocol": [
+    "Exclude all nine development PDB IDs and any reprocessed versions of same experimental data.",
+    "Before measuring, document study provenance, construct and UniProt mapping, source-defined conformation and coupling separately.",
+    "Require unambiguous N CA CB CG coordinates of canonical Y289, report missing/ambiguous data and local quality without selective exclusions.",
+    "Apply frozen rule without adjustment; report all disagreements and unclassified cases; compare against previously frozen C-alpha rules on same held-out entries.",
+    "Do not equate geometric classification with signaling efficacy."
+  ],
+  "external_status": "Archived exact UniProt accession screening on 2026-12-04 returned nine development entries and zero additional candidates. Not a fresh search or exhaustive inventory."
+}
