@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prioritized ECS gene audit in published cross-disease microglia data | MOLITOR Research</title>
+<meta name="description" content="Prioritized gene-by-gene audit plan for CNR2, GPR55, FAAH, MGLL and ABHD12 using published human cross-disease microglia single-nucleus datasets and supplementary statistics.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/ecs-cross-disease-candidate-audit.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · CANDIDATE AUDIT · 5 DECEMBER 2026</p>
+<h1>Prioritized ECS gene audit in published cross-disease microglia data</h1>
+<p>MOL-ECS-026 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Literature-derived prioritization and reproducibility specification. No gene-level result is claimed without inspection of the supplementary tables or reanalysis of source matrices.</p></header>
+<section><h2>1. A key distinction in the 2026 GLIA paper</h2>
+<p>The paper reports several distinct analyses that must not be conflated: (i) nine microglial clusters, (ii) a shared set of 166 genes identified by intersection of the top 2,000 highly variable genes across datasets, (iii) patient-level pseudobulk differential-expression analyses by disease versus pooled controls, and (iv) a random-forest classifier trained on normalized cell-level expression.</p>
+<p class="notice"><strong>Interpretation rule:</strong> Membership among the 166 shared highly-variable genes is not equivalent to significant differential expression in every disease. Likewise, a gene appearing as a cluster marker is not automatically a disease-associated pseudobulk DEG. Each ECS candidate must be checked separately in the appropriate table and comparison.</p>
+<p>The study reports 15,515 microglial cells retained after integration and nine subpopulations. It used patient-level count aggregation and DESeq2 for disease-versus-control pseudobulk comparisons, which is the preferred inferential framework to emulate.</p></section>
+<section><h2>2. Prioritized candidate matrix</h2>
+<table><thead><tr><th>Priority</th><th>Genes</th><th>Reason for audit</th><th>Required evidence</th></tr></thead><tbody>
+<tr><td>1</td><td>CNR2, GPR55</td><td>Low-abundance receptor transcripts; high risk of sparse detection and ambient-RNA artifacts</td><td>Detection prevalence by donor, counts, pseudobulk log2FC/SE/padj, independent cohort replication</td></tr>
+<tr><td>2</td><td>MGLL, FAAH</td><td>Core endocannabinoid-degrading enzymes; prior MOLITOR analyses raised stimulus- and context-dependence questions</td><td>Donor-level pseudobulk effects, expression prevalence, state-stratified consistency</td></tr>
+<tr><td>3</td><td>ABHD12, ABHD6</td><td>Additional lipid hydrolases; transcript abundance may not reflect enzyme activity or substrate availability</td><td>Transcript evidence plus separate literature evidence for protein/activity/lipid measurements</td></tr>
+<tr><td>4</td><td>DAGLA, DAGLB, NAPEPLD</td><td>Candidate biosynthetic enzymes to contextualize degradation pathways</td><td>Detection and direction of expression; no inference of lipid flux from RNA alone</td></tr>
+<tr><td>Context</td><td>APOE, TREM2, GPNMB, SPP1, LPL, P2RY12, TMEM119, CX3CR1</td><td>Reference state axes for lipid-associated/immune and homeostatic programs</td><td>Donor-aware module scores and state proportions; avoid rigid M1/M2 labels</td></tr>
+</tbody></table></section>
+<section><h2>3. Exact extraction fields</h2>
+<p>For each candidate gene, extract these fields from Table S1 (cluster markers), Table S2 (disease-versus-control patient-level pseudobulk), and Table S4 (disease-versus-control by Harmony cluster), keeping their meanings separate:</p>
+<ul><li>Dataset / disease contrast / control definition</li><li>Cluster or state identifier, where applicable</li><li>Average log2 fold change and standard error, if supplied</li><li>Raw p-value and adjusted p-value</li><li>Percentage expressing in each group (cluster-marker table)</li><li>Number of biological patients represented in each contrast</li><li>Direction consistency across datasets and disease comparisons</li></ul>
+<p>For Table S1, a candidate's presence among cluster markers depends on the paper's stated filters (minimum expression percentage 25%, log2 fold-change threshold 0.25). Failure to appear in this filtered marker table is not proof of no expression.</p></section>
+<section><h2>4. Statistical safeguards</h2><ol>
+<li>Use the patient, not the nucleus, as the biological replicate for differential expression.</li>
+<li>Do not pool cohorts for inference without a model that accounts for cohort and technical batch; the published study used pooled non-pathological controls in its reported disease contrasts, so inspect the cohort composition and design before reproducing its estimates.</li>
+<li>Report low-detection genes separately; zeros in snRNA-seq are not evidence of biological absence.</li>
+<li>Correct across the pre-specified ECS panel and clearly distinguish nominal from adjusted p-values.</li>
+<li>For exploratory state-score associations, summarize per patient and report effect sizes with uncertainty; avoid cell-level pseudo-replication.</li>
+<li>Do not infer receptor protein, enzyme activity, ligand concentration, or metabolic flux from mRNA data.</li>
+</ol></section>
+<section><h2>5. Falsifiable decision rules</h2><ul>
+<li><strong>Replicated signal:</strong> directionally consistent patient-level effect in at least two independent human cohorts, with adequate sample representation and no single-donor dependence.</li>
+<li><strong>Weak / unresolved signal:</strong> inconsistent directions, very low detection, broad uncertainty, or dependence on a single dataset or sample.</li>
+<li><strong>No transcript evidence in this dataset:</strong> gene absent or not reliably detected after verified feature mapping and QC. This does not imply absence of protein or function.</li>
+<li><strong>Mechanistic claim:</strong> reserved for independent protein, activity, lipidomic, perturbation or receptor-specific functional evidence.</li>
+</ul></section>
+<section><h2>6. Sources</h2><ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13097963/">Palma et al. (2026), GLIA 74:e70163</a> — methods and supplementary Tables S1, S2 and S4.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE243292">GSE243292</a> — human DLPFC single-nucleus dataset.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE219281">GSE219281</a> and <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE174332">GSE174332</a> — additional cohorts used by the paper.</li>
+<li><a href="/research-notes/ecs-cross-disease-microglia-framework.html">MOL-ECS-025 cross-disease microglia framework</a>.</li>
+<li><a href="/research-notes/gse243292-ecs-validation.html">MOL-ECS-024 GSE243292 validation protocol</a>.</li>
+</ul><p><strong>Status:</strong> Candidate priorities and extraction specification completed. Supplementary table retrieval, candidate-by-candidate extraction and raw-data reanalysis remain pending. No new biological result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
