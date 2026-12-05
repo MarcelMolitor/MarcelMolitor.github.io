@@ -6,7 +6,7 @@
     "orcid": "https://orcid.org/0009-0001-4573-3131"
   },
   "status": "exploratory; Zenodo release candidate, no DOI assigned",
-  "scope": "Eight GEO accessions, not eight independent studies. No clinical evidence, independently confirmed novelty or receptor function established.",
+  "scope": "11 GEO accessions, including related subseries and reprocessed cohorts; not independent studies. No clinical evidence, independently confirmed novelty or receptor function established.",
   "datasets": [
     {
       "accession": "GSE249315",
