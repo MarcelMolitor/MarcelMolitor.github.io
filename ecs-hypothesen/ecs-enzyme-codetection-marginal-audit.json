@@ -1,0 +1,278 @@
+{
+  "scope": "Descriptive comparison of observed nonzero transcript detection, not rarefied rates. Original count units and populations differ. Marginals from previous GSE204702 panel extraction, joint counts from follow-up; denominators verified but no cell-level reconciliation performed. No causal inference.",
+  "source_blobs": {
+    "gse137444-ecs-codetection-results.json": "4fb9c423c0686a20c14227a686e643a2d12cdeb1",
+    "gse204702-pathway-panel-results.json": "9f1710a8b617171f2e1aca68a4451ac57b845807",
+    "gse204702-enzyme-codetection-results.json": "2237ee19a8f4263358e830bbdbccdd1c8f328c95"
+  },
+  "results": [
+    {
+      "depth": 1000,
+      "pair": [
+        "NAPEPLD",
+        "FAAH"
+      ],
+      "discovery": {
+        "n": 25689,
+        "marginals": [
+          5355,
+          472
+        ],
+        "joint": 218,
+        "marginal_fractions": [
+          0.2084549807310522,
+          0.01837362295145782
+        ],
+        "joint_fraction": 0.008486122464868231,
+        "conditional_b_given_a": 0.04070961718020542
+      },
+      "followup": {
+        "n": 24673,
+        "marginals": [
+          1288,
+          243
+        ],
+        "joint": 14,
+        "marginal_fractions": [
+          0.05220281279131034,
+          0.009848822599602805
+        ],
+        "joint_fraction": 0.0005674218781664168,
+        "conditional_b_given_a": 0.010869565217391304
+      },
+      "followup_by_chemistry": [
+        {
+          "chemistry": "v2",
+          "n": 11410,
+          "marginals": [
+            354,
+            100
+          ],
+          "joint": 2,
+          "marginal_fractions": [
+            0.03102541630148992,
+            0.008764241893076249
+          ],
+          "joint_fraction": 0.00017528483786152498,
+          "conditional_b_given_a": 0.005649717514124294
+        },
+        {
+          "chemistry": "v3",
+          "n": 13263,
+          "marginals": [
+            934,
+            143
+          ],
+          "joint": 12,
+          "marginal_fractions": [
+            0.0704214732715072,
+            0.010781874387393501
+          ],
+          "joint_fraction": 0.0009047726758651889,
+          "conditional_b_given_a": 0.01284796573875803
+        }
+      ]
+    },
+    {
+      "depth": 1000,
+      "pair": [
+        "DAGLB",
+        "MGLL"
+      ],
+      "discovery": {
+        "n": 25689,
+        "marginals": [
+          13792,
+          8858
+        ],
+        "joint": 5760,
+        "marginal_fractions": [
+          0.5368834909883607,
+          0.3448168476779945
+        ],
+        "joint_fraction": 0.22422048347541748,
+        "conditional_b_given_a": 0.4176334106728538
+      },
+      "followup": {
+        "n": 24673,
+        "marginals": [
+          4636,
+          1961
+        ],
+        "joint": 468,
+        "marginal_fractions": [
+          0.18789770194139344,
+          0.07947959307745309
+        ],
+        "joint_fraction": 0.018968102784420217,
+        "conditional_b_given_a": 0.10094909404659189
+      },
+      "followup_by_chemistry": [
+        {
+          "chemistry": "v2",
+          "n": 11410,
+          "marginals": [
+            1303,
+            504
+          ],
+          "joint": 61,
+          "marginal_fractions": [
+            0.11419807186678352,
+            0.044171779141104296
+          ],
+          "joint_fraction": 0.005346187554776512,
+          "conditional_b_given_a": 0.04681504221028396
+        },
+        {
+          "chemistry": "v3",
+          "n": 13263,
+          "marginals": [
+            3333,
+            1457
+          ],
+          "joint": 407,
+          "marginal_fractions": [
+            0.2513006107215562,
+            0.10985448239463168
+          ],
+          "joint_fraction": 0.030686873256427657,
+          "conditional_b_given_a": 0.12211221122112212
+        }
+      ]
+    },
+    {
+      "depth": 2000,
+      "pair": [
+        "NAPEPLD",
+        "FAAH"
+      ],
+      "discovery": {
+        "n": 22573,
+        "marginals": [
+          5133,
+          448
+        ],
+        "joint": 213,
+        "marginal_fractions": [
+          0.2273955610685332,
+          0.01984671953218447
+        ],
+        "joint_fraction": 0.00943605192043592,
+        "conditional_b_given_a": 0.04149620105201637
+      },
+      "followup": {
+        "n": 16308,
+        "marginals": [
+          1071,
+          193
+        ],
+        "joint": 13,
+        "marginal_fractions": [
+          0.06567328918322296,
+          0.011834682364483689
+        ],
+        "joint_fraction": 0.0007971547706647045,
+        "conditional_b_given_a": 0.012138188608776844
+      },
+      "followup_by_chemistry": [
+        {
+          "chemistry": "v2",
+          "n": 5617,
+          "marginals": [
+            225,
+            65
+          ],
+          "joint": 1,
+          "marginal_fractions": [
+            0.04005696991276482,
+            0.011572013530354282
+          ],
+          "joint_fraction": 0.00017803097739006588,
+          "conditional_b_given_a": 0.0044444444444444444
+        },
+        {
+          "chemistry": "v3",
+          "n": 10691,
+          "marginals": [
+            846,
+            128
+          ],
+          "joint": 12,
+          "marginal_fractions": [
+            0.07913198017023665,
+            0.011972687307080723
+          ],
+          "joint_fraction": 0.0011224394350388177,
+          "conditional_b_given_a": 0.014184397163120567
+        }
+      ]
+    },
+    {
+      "depth": 2000,
+      "pair": [
+        "DAGLB",
+        "MGLL"
+      ],
+      "discovery": {
+        "n": 22573,
+        "marginals": [
+          13026,
+          8469
+        ],
+        "joint": 5641,
+        "marginal_fractions": [
+          0.57706109068356,
+          0.37518274044212113
+        ],
+        "joint_fraction": 0.24990032339520665,
+        "conditional_b_given_a": 0.43305696299708274
+      },
+      "followup": {
+        "n": 16308,
+        "marginals": [
+          3673,
+          1670
+        ],
+        "joint": 428,
+        "marginal_fractions": [
+          0.2252268825116507,
+          0.1024037282315428
+        ],
+        "joint_fraction": 0.026244787834191808,
+        "conditional_b_given_a": 0.11652600054451402
+      },
+      "followup_by_chemistry": [
+        {
+          "chemistry": "v2",
+          "n": 5617,
+          "marginals": [
+            759,
+            330
+          ],
+          "joint": 43,
+          "marginal_fractions": [
+            0.13512551183906,
+            0.05875022253872174
+          ],
+          "joint_fraction": 0.007655332027772833,
+          "conditional_b_given_a": 0.05665349143610013
+        },
+        {
+          "chemistry": "v3",
+          "n": 10691,
+          "marginals": [
+            2914,
+            1340
+          ],
+          "joint": 385,
+          "marginal_fractions": [
+            0.27256570947525954,
+            0.1253390702460013
+          ],
+          "joint_fraction": 0.036011598540828735,
+          "conditional_b_given_a": 0.13212079615648592
+        }
+      ]
+    }
+  ]
+}
