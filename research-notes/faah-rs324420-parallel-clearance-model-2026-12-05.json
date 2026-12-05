@@ -1,0 +1,122 @@
+{
+  "status": "Illustrative steady-state model; not fitted biological parameters",
+  "input": "faah-rs324420-naaa-mechanism-plan-2026-12-05.json",
+  "assumptions": [
+    "equal synthesis between genotypes",
+    "first-order clearance",
+    "only FAAH clearance changes",
+    "same compartment and steady state"
+  ],
+  "equation": "R=1/(1-d*f); f=(1-1/R)/d; d=assumed fractional FAAH clearance reduction, f=baseline fraction of clearance attributable to FAAH",
+  "rows": [
+    {
+      "lipid": "PEA",
+      "R": 1.223490172456105,
+      "minimum_reduction_under_model": 0.18266609531277056,
+      "scenarios": [
+        {
+          "assumed_faah_reduction": 0.3,
+          "implied_faah_fraction": 0.6088869843759019,
+          "feasible": true
+        },
+        {
+          "assumed_faah_reduction": 0.4,
+          "implied_faah_fraction": 0.4566652382819264,
+          "feasible": true
+        },
+        {
+          "assumed_faah_reduction": 0.5,
+          "implied_faah_fraction": 0.3653321906255411,
+          "feasible": true
+        },
+        {
+          "assumed_faah_reduction": 0.6,
+          "implied_faah_fraction": 0.30444349218795097,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "lipid": "VEA",
+      "R": 1.576074996699089,
+      "minimum_reduction_under_model": 0.36551242669645356,
+      "scenarios": [
+        {
+          "assumed_faah_reduction": 0.3,
+          "implied_faah_fraction": 1.2183747556548452,
+          "feasible": false
+        },
+        {
+          "assumed_faah_reduction": 0.4,
+          "implied_faah_fraction": 0.9137810667411339,
+          "feasible": true
+        },
+        {
+          "assumed_faah_reduction": 0.5,
+          "implied_faah_fraction": 0.7310248533929071,
+          "feasible": true
+        },
+        {
+          "assumed_faah_reduction": 0.6,
+          "implied_faah_fraction": 0.6091873778274226,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "lipid": "DHEA",
+      "R": 1.6167190955243407,
+      "minimum_reduction_under_model": 0.3814633582492102,
+      "scenarios": [
+        {
+          "assumed_faah_reduction": 0.3,
+          "implied_faah_fraction": 1.2715445274973673,
+          "feasible": false
+        },
+        {
+          "assumed_faah_reduction": 0.4,
+          "implied_faah_fraction": 0.9536583956230255,
+          "feasible": true
+        },
+        {
+          "assumed_faah_reduction": 0.5,
+          "implied_faah_fraction": 0.7629267164984204,
+          "feasible": true
+        },
+        {
+          "assumed_faah_reduction": 0.6,
+          "implied_faah_fraction": 0.6357722637486837,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "lipid": "LEA",
+      "R": 1.356834606295167,
+      "minimum_reduction_under_model": 0.2629904961441859,
+      "scenarios": [
+        {
+          "assumed_faah_reduction": 0.3,
+          "implied_faah_fraction": 0.8766349871472864,
+          "feasible": true
+        },
+        {
+          "assumed_faah_reduction": 0.4,
+          "implied_faah_fraction": 0.6574762403604647,
+          "feasible": true
+        },
+        {
+          "assumed_faah_reduction": 0.5,
+          "implied_faah_fraction": 0.5259809922883718,
+          "feasible": true
+        },
+        {
+          "assumed_faah_reduction": 0.6,
+          "implied_faah_fraction": 0.4383174935736432,
+          "feasible": true
+        }
+      ]
+    }
+  ],
+  "limitations": "Only product d*f identifiable under assumptions; alternative clearance is not uniquely NAAA. Plasma group means do not establish steady state, equal synthesis or enzyme fractions. No uncertainty estimate or independent validation."
+}
