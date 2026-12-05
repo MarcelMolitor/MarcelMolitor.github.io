@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSE173337 RNA-seq quantification availability: robust GEOquery check | MOLITOR Research</title>
+<meta name="description" content="A robust accession-specific GEOquery test using hasRNASeqQuantifications before retrieving NCBI-generated counts, with caveats for current mouse-series retrieval errors.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-geoquery-availability-test.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;border-radius:10px;padding:14px;font-size:13px}.notice{border-left:4px solid #bd7a28;padding:12px 16px;background:#fff5e8}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · GEOQUERY AVAILABILITY TEST · 5 DECEMBER 2026</p>
+<h1>GSE173337: robust check for NCBI-generated RNA-seq counts</h1>
+<p>MOL-ECS-044 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Accession-specific test specification. The GEOquery code has not been executed in this environment and no count matrix is claimed.</p></header>
+<section><h2>1. Check availability before attempting a download</h2>
+<p>Current GEOquery documentation provides <code>hasRNASeqQuantifications(accession)</code>, which checks whether the GEO download page exposes an NCBI RNA-seq raw-count link for the specified Series. This is a more direct availability test than attempting <code>getRNASeqData()</code> first.</p>
+<pre>if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+BiocManager::install("GEOquery")
+
+library(GEOquery)
+packageVersion("GEOquery")
+
+available <- hasRNASeqQuantifications("GSE173337")
+print(available)</pre>
+<p class="notice"><strong>Interpretation:</strong> TRUE means an NCBI-generated RNA-seq quantification link is reported for the accession. FALSE means no such link was found by this check at retrieval time. Record the date and GEOquery version because availability and service behavior can change.</p></section>
+<section><h2>2. Retrieve counts only when the availability check passes</h2>
+<pre>if (isTRUE(available)) {
+    se <- tryCatch(
+        getRNASeqData("GSE173337"),
+        error = function(e) {
+            message("Retrieval failed: ", conditionMessage(e))
+            NULL
+        }
+    )
+} else {
+    se <- NULL
+    message("No NCBI RNA-seq quantification link detected.")
+}
+
+if (!is.null(se)) {
+    print(se)
+    print(assayNames(se))
+    print(dim(se))
+    print(colnames(se))
+    print(head(SummarizedExperiment::rowData(se)))
+    saveRDS(se, "GSE173337_NCBI_SummarizedExperiment.rds")
+}
+writeLines(capture.output(sessionInfo()), "sessionInfo.txt")</pre>
+<p>A positive availability check followed by a retrieval error is a service/access failure, not proof that the data do not exist. Current GEOquery release notes describe an NCBI challenge/recaptcha-related retrieval issue for mouse series. Preserve the exact error, package version and date; retry through the documented GEO download link or FTP mirror if available.</p></section>
+<section><h2>3. Validate the returned object before modeling</h2><ol>
+<li>Confirm that the assay is explicitly the NCBI raw-count assay, not the submitter's normalized matrix.</li>
+<li>Check that counts are non-negative and consistent with the count format documented by NCBI.</li>
+<li>Check all sample columns and map them to the expected GSM identifiers; report missing and extra samples.</li>
+<li>Inspect gene IDs, symbols, annotation release and duplicated mappings.</li>
+<li>Inspect sample metadata fields for genotype, stimulus, experiment day, platform and library preparation. Free-text GEO characteristics may need careful parsing and cross-checking.</li>
+<li>Check the design matrix rank and contrast estimability before DESeq2.</li>
+</ol></section>
+<section><h2>4. Statistical target and biological limits</h2>
+<p>For each stimulus, the primary target remains (Cnr2-KO stimulated − Cnr2-KO baseline) − (WT stimulated − WT baseline). The contrast is only estimable if the technical design supports all four groups.</p>
+<p>Primary lysosomal panel: Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb, Atp6v1a, Atp6v1b2, Atp6v0d1, Tfeb, Tfe3 and Mcoln1. A transcript-level signal does not establish lysosomal pH, cathepsin activity, autophagic flux, TFEB nuclear localization or p38 phosphorylation.</p></section>
+<section><h2>5. Decision tree</h2><ul>
+<li><strong>Availability TRUE + retrieval succeeds:</strong> validate the count assay and sample mapping; then model only estimable contrasts.</li>
+<li><strong>Availability FALSE:</strong> use the documented SRA run-table and FASTQ reprocessing route.</li>
+<li><strong>Availability TRUE + retrieval error:</strong> diagnose GEOquery/NCBI access behavior and retry via the official file endpoint; do not conclude counts are absent.</li>
+<li><strong>Counts available but sample coverage/design inadequate:</strong> do not force a full genotype-by-stimulus model; define the supported subset or report non-identifiability.</li>
+</ul></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://seandavi.github.io/GEOquery/articles/rnaseq.html">GEOquery RNA-seq vignette</a> — hasRNASeqQuantifications and getRNASeqData workflows.</li>
+<li><a href="https://seandavi.github.io/GEOquery/news/index.html">GEOquery changelog</a> — current notes on mouse-series retrieval and NCBI challenge behavior.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/info/rnaseqcounts.html">NCBI-generated RNA-seq count data</a> — pipeline scope and caveats.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a>.</li>
+<li><a href="/research-notes/gse173337-ncbi-counts-availability.html">MOL-ECS-043 NCBI count availability assessment</a>.</li>
+</ul><p><strong>Status:</strong> Robust availability-first test documented. No execution, count download or expression analysis has been performed in this report.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
