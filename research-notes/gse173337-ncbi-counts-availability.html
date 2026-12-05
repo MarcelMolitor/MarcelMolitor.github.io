@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NCBI-generated RNA-seq counts availability check for GSE173337 | MOLITOR Research</title>
+<meta name="description" content="Determine whether NCBI-generated raw RNA-seq count quantifications can be retrieved for mouse GEO series GSE173337, separately from submitter-normalized supplementary matrices.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gse173337-ncbi-counts-availability.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;border-radius:10px;padding:14px;font-size:13px}.notice{border-left:4px solid #bd7a28;padding:12px 16px;background:#fff5e8}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · COUNT DATA AVAILABILITY CHECK · 5 DECEMBER 2026</p>
+<h1>Can NCBI-generated raw counts be retrieved for GSE173337?</h1>
+<p>MOL-ECS-043 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Availability assessment and reproducible test plan. No NCBI count matrix has been downloaded or validated in this report.</p></header>
+<section><h2>1. Current GEO record versus NCBI's newer quantification service</h2>
+<p>The current GEO Series page for GSE173337 lists two submitter-provided supplementary files: GSE173337_norm_count.txt.gz and GSE173337_batch_corrected.txt.gz. It also links the raw reads to SRA. The public Series page does not display an NCBI-generated raw-count matrix among its listed supplementary files.</p>
+<p>Separately, NCBI documents a pipeline for generating RNA-seq count matrices, and the current GEOquery documentation exposes getRNASeqData() for NCBI-computed quantifications for human and mouse GEO datasets. The existence of this general capability does not prove that a count matrix is available for this particular accession.</p>
+<p class="notice"><strong>Decision:</strong> Treat NCBI-generated raw-count availability for GSE173337 as unverified until the accession-specific GEOquery retrieval succeeds and the returned matrix is inspected. Do not equate the submitter's “norm_count” file with raw counts.</p></section>
+<section><h2>2. Reproducible availability test in R</h2>
+<p>Run this in a clean R / Bioconductor environment with the current release of GEOquery. Save the console output, package version, sessionInfo(), and any error message as provenance.</p>
+<pre>if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+BiocManager::install("GEOquery")
+
+library(GEOquery)
+packageVersion("GEOquery")
+
+se <- getRNASeqData("GSE173337")
+se
+assayNames(se)
+dim(se)
+
+write.csv(
+    as.data.frame(SummarizedExperiment::assay(se)),
+    "GSE173337_NCBI_raw_counts_candidate.csv"
+)
+
+writeLines(capture.output(sessionInfo()), "sessionInfo.txt")</pre>
+<p>Important: this is a test, not a guarantee. If getRNASeqData() returns an error or no quantification, preserve the exact output and do not manufacture a file name or infer that the service processed this study. If successful, inspect the assay metadata and annotation to establish that the returned assay is explicitly raw counts, not normalized FPKM/TPM or the submitter's matrix.</p></section>
+<section><h2>3. Validation required before DESeq2</h2><ol>
+<li>Confirm that the assay is raw count data and values are non-negative integers (or the documented rounded raw counts expected by the provider).</li>
+<li>Verify the matrix dimensions, gene identifiers and annotation release.</li>
+<li>Check whether all 27 GSM samples are represented and map every column to its GSM accession.</li>
+<li>Identify missing runs/samples and any NCBI processing exclusions.</li>
+<li>Compare NCBI-generated counts with the submitter's normalized matrix only descriptively; do not expect identical values because reference, aligner and counting pipeline may differ.</li>
+<li>Inspect platform, library-preparation and experiment-day covariates before specifying genotype-by-stimulus contrasts.</li>
+<li>Only then construct a DESeq2 design, and only if the design matrix is full-rank and the biological contrasts are estimable.</li>
+</ol></section>
+<section><h2>4. Fallback routes</h2><ul>
+<li><strong>If NCBI raw counts are available:</strong> use them as a uniformly generated count matrix after checking the exact pipeline and sample coverage. Report it as an NCBI re-quantification, not a reproduction of the submitter's original Kallisto analysis.</li>
+<li><strong>If unavailable or incomplete:</strong> use the SRA run-table workflow (MOL-ECS-040/041), download FASTQ, and quantify all eligible libraries with one pinned reference and software version.</li>
+<li><strong>For exploratory visualization only:</strong> use the submitter's DESeq2-normalized file after parsing and mapping columns; keep the day-corrected log matrix separate.</li>
+</ul></section>
+<section><h2>5. Biological question and interpretation guardrails</h2>
+<p>Primary contrast for each stimulus: (Cnr2-KO stimulated − Cnr2-KO baseline) − (WT stimulated − WT baseline). The lysosomal panel is Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Hexb, Atp6v1a, Atp6v1b2, Atp6v0d1, Tfeb, Tfe3 and Mcoln1.</p>
+<p>Even a valid RNA-seq interaction is evidence about transcript abundance, not lysosomal pH, cathepsin activity, autophagic flux, TFEB nuclear localization or p38 phosphorylation. Those mechanisms need orthogonal validation.</p></section>
+<section><h2>Sources and status</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a> — current Series page and submitter supplementary files.</li>
+<li><a href="https://bioconductor.org/packages/release/bioc/vignettes/GEOquery/inst/doc/rnaseq.html">GEOquery RNA-seq quantifications vignette</a> — distinction between submitter files and NCBI-computed quantifications.</li>
+<li><a href="https://bioconductor.org/packages/release/bioc/manuals/GEOquery/man/GEOquery.pdf">GEOquery manual</a> — getRNASeqData() for human and mouse GEO datasets.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/info/rnaseqcounts.html">NCBI RNA-seq count data documentation</a> — count pipeline, availability and caveats.</li>
+<li><a href="/research-notes/gse173337-expression-matrix-audit.html">MOL-ECS-042 expression matrix provenance audit</a>.</li>
+<li><a href="/research-notes/gse173337-run-table-reconciliation.html">MOL-ECS-041 SRA run-table reconciliation</a>.</li>
+</ul><p><strong>Status:</strong> Accession-specific availability remains unverified; reproducible test and decision rules published. R retrieval, matrix inspection and differential-expression analysis have not been executed. No new biological result is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
