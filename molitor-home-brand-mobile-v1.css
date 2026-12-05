@@ -127,3 +127,30 @@ body>footer .foot a{display:inline-flex;align-items:center;min-height:44px}
 body>footer a:focus-visible{outline:3px solid #a8d1ff;outline-offset:3px}
 @media(max-width:850px){body>footer .molitor-footer-brand{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
 @media(max-width:380px){body>footer .molitor-footer-brand{grid-template-columns:1fr;gap:14px}}
+
+
+/* Unified project catalogue: consistent hierarchy and category accents. */
+#projekte .project-family{--family-accent:#1767bd;--family-tint:#edf4fc;margin-block:30px}
+#projekte #research-projects{--family-accent:#176e68;--family-tint:#e5f4f1}
+#projekte #digital-tools{--family-accent:#355574;--family-tint:#edf2f7}
+#projekte .project-family>.family-heading{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:clamp(21px,2.4vw,28px);font-weight:750;color:#142c46;letter-spacing:-.025em;margin-bottom:16px}
+#projekte .project-family>.family-heading::before{content:"";width:5px;height:24px;border-radius:4px;background:var(--family-accent);flex:none}
+#projekte .projects{gap:16px;align-items:stretch}
+#projekte .projects .card[data-family]{padding:8px;min-width:0;border:1px solid #d5e0ed;background:white;box-shadow:0 6px 24px #142c4609}
+#projekte .projects .card[data-family] .visual{height:142px;min-height:142px;background:linear-gradient(125deg,#142c46,var(--family-accent));color:#fff;border-radius:11px}
+#projekte .projects .card[data-family] .visual .word{font-weight:750;font-size:clamp(20px,2.1vw,28px);line-height:1.15;overflow-wrap:anywhere;max-width:77%}
+#projekte .projects .card[data-family] .visual .caption{font-size:10px;line-height:1.25;letter-spacing:.025em;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+#projekte .projects .card[data-family] .body{gap:10px;padding:16px 12px 10px}
+#projekte .projects .card[data-family] .body h4{font:750 clamp(19px,2vw,24px)/1.25 system-ui,sans-serif;letter-spacing:-.025em;margin:0;color:#142c46;overflow-wrap:anywhere}
+#projekte .projects .card[data-family] .tag{font-size:11px;color:var(--family-accent);letter-spacing:.035em}
+#projekte .projects .card[data-family] .body p{font-size:14px;line-height:1.6}
+#projekte .projects .card[data-family] .project-depth{margin:0 0 4px;background:var(--family-tint);border-color:#d5e0ed}
+#projekte .projects .card[data-family] .project-depth summary{color:#142c46}
+#projekte .projects .card[data-family] .cardlink{margin:0;padding:10px 12px;border:1px solid #d5e0ed;background:#fff;color:#124e92;font-size:13px;font-weight:650;line-height:1.4;overflow-wrap:anywhere;white-space:normal}
+#projekte .projects .card[data-family] .cardlink:first-of-type{margin-top:auto;background:var(--family-accent);border-color:var(--family-accent);color:#fff}
+#projekte .projects .card[data-family] .cardlink:hover{background:#142c46;color:#fff;border-color:#142c46}
+#projekte .project-finder{border:1px solid #cbdced;border-radius:var(--molitor-radius);padding:clamp(16px,3vw,26px)}
+#projekte .project-finder input{border-color:#becfe2;background:#f8fafd}
+#projekte .project-filters button[aria-pressed=true]{background:#1767bd;border-color:#1767bd;color:#fff}
+@media(min-width:1050px){#projekte .projects{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#projekte .projects .card[data-family] .visual{height:124px;min-height:124px}#projekte .projects .card[data-family] .visual .word{font-size:23px}#projekte .project-family{margin-block:22px}}
