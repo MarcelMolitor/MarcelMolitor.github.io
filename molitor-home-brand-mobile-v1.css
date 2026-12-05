@@ -110,3 +110,20 @@ main.wrap>.molitor-research-update{margin:22px 0 30px;padding:clamp(18px,3vw,30p
 .molitor-research-update .mru-links a:first-child{padding:9px 15px;border-radius:10px;background:#1767bd;color:#fff;text-decoration:none}
 .molitor-research-update .mru-note{font-size:12px}
 @media(max-width:700px){main.wrap>.molitor-research-update{grid-template-columns:1fr;gap:12px}.molitor-research-update .mru-links a{max-width:100%;overflow-wrap:anywhere}}
+
+
+/* Shared editorial footer, DE / EN. */
+body>footer{margin-top:48px;padding:32px 0 22px;background:#142c46;color:#dce7f3;border-top:0;font-size:14px}
+body>footer .molitor-footer-brand{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));align-items:start;gap:24px;padding:0 0 28px;border-color:#ffffff26}
+body>footer .molitor-footer-brand strong{color:#fff;font-size:22px;letter-spacing:.13em}
+body>footer .molitor-footer-brand p{color:#dce7f3;max-width:32ch;font-size:13px;line-height:1.6;margin:10px 0}
+body>footer .molitor-footer-brand nav{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+body>footer .molitor-footer-brand h2{font:700 13px/1.5 system-ui,sans-serif;letter-spacing:.035em;color:#fff;margin:3px 0 8px}
+body>footer a{color:#e1ebf6;text-decoration:none}
+body>footer a:hover{text-decoration:underline;color:white}
+body>footer .molitor-footer-brand nav a{min-height:44px;font-size:13px;overflow-wrap:anywhere;white-space:normal}
+body>footer .foot{border:0;gap:10px 24px;flex-wrap:wrap;font-size:12px;color:#c5d5e7}
+body>footer .foot a{display:inline-flex;align-items:center;min-height:44px}
+body>footer a:focus-visible{outline:3px solid #a8d1ff;outline-offset:3px}
+@media(max-width:850px){body>footer .molitor-footer-brand{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media(max-width:380px){body>footer .molitor-footer-brand{grid-template-columns:1fr;gap:14px}}
