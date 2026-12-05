@@ -1,0 +1,190 @@
+{
+  "status": "Exploratory internal comparison of fixed reference models, not independent validation",
+  "input": "faah-rs324420-lipid-genotype-2026-12-05.json",
+  "source": {
+    "doi": "10.1093/hmg/ddab002",
+    "pmid": 33437986,
+    "tables": [
+      "S9",
+      "S14"
+    ],
+    "url": "https://ora.ox.ac.uk/objects/uuid%3A411f8f53-5771-4738-a698-5cfe66876637/files/rxk81jk60q",
+    "verification": "Parsed PDF table text inspected; page screenshot unavailable."
+  },
+  "models": {
+    "arithmetic": "(CC+AA)/2: linear concentration",
+    "geometric": "sqrt(CC*AA): linear log of group means",
+    "harmonic": "2*CC*AA/(CC+AA): linear reciprocal concentration, compatible with linear clearance under constant synthesis"
+  },
+  "rows": [
+    {
+      "lipid": "PEA",
+      "observed_AC": 2015.33,
+      "predictions": {
+        "arithmetic": {
+          "predicted_AC": 1993.27,
+          "relative_residual_percent": 1.106724126686287,
+          "absolute_log_error": 0.011006447487261263
+        },
+        "geometric": {
+          "predicted_AC": 1983.1755268760253,
+          "relative_residual_percent": 1.6213629448436073,
+          "absolute_log_error": 0.01608359225881374
+        },
+        "harmonic": {
+          "predicted_AC": 1973.13217496877,
+          "relative_residual_percent": 2.138621303050714,
+          "absolute_log_error": 0.021160737030366035
+        }
+      }
+    },
+    {
+      "lipid": "VEA",
+      "observed_AC": 286.22,
+      "predictions": {
+        "arithmetic": {
+          "predicted_AC": 292.65500000000003,
+          "relative_residual_percent": -2.1988348054876927,
+          "absolute_log_error": 0.022233694963973427
+        },
+        "geometric": {
+          "predicted_AC": 285.2435818734578,
+          "relative_residual_percent": 0.3423102879753559,
+          "absolute_log_error": 0.0034172573990803308
+        },
+        "harmonic": {
+          "predicted_AC": 278.01985614460716,
+          "relative_residual_percent": 2.949481367664508,
+          "absolute_log_error": 0.029068209762133933
+        }
+      }
+    },
+    {
+      "lipid": "DHEA",
+      "observed_AC": 379.23,
+      "predictions": {
+        "arithmetic": {
+          "predicted_AC": 420.07500000000005,
+          "relative_residual_percent": -9.7232637029102,
+          "absolute_log_error": 0.10229038558842983
+        },
+        "geometric": {
+          "predicted_AC": 408.2413692902766,
+          "relative_residual_percent": -7.106425627738943,
+          "absolute_log_error": 0.07371570970511611
+        },
+        "harmonic": {
+          "predicted_AC": 396.74109528060467,
+          "relative_residual_percent": -4.413733663819097,
+          "absolute_log_error": 0.045141033821802484
+        }
+      }
+    },
+    {
+      "lipid": "LEA",
+      "observed_AC": 661.01,
+      "predictions": {
+        "arithmetic": {
+          "predicted_AC": 688.125,
+          "relative_residual_percent": -3.940417801998186,
+          "absolute_log_error": 0.040201539146653316
+        },
+        "geometric": {
+          "predicted_AC": 680.1922532637371,
+          "relative_residual_percent": -2.8201222774437373,
+          "absolute_log_error": 0.028606515268419078
+        },
+        "harmonic": {
+          "predicted_AC": 672.3509557129883,
+          "relative_residual_percent": -1.6867612987865654,
+          "absolute_log_error": 0.01701149139018505
+        }
+      }
+    }
+  ],
+  "summary": {
+    "arithmetic": {
+      "mean_absolute_relative_residual_percent": 4.2423101092705915,
+      "mean_absolute_log_error": 0.04393301679657946
+    },
+    "geometric": {
+      "mean_absolute_relative_residual_percent": 2.9725552845004106,
+      "mean_absolute_log_error": 0.030455768657857315
+    },
+    "harmonic": {
+      "mean_absolute_relative_residual_percent": 2.7971494083302213,
+      "mean_absolute_log_error": 0.028095368001121876
+    }
+  },
+  "omission_sensitivity": [
+    {
+      "excluded": "PEA",
+      "summary": {
+        "arithmetic": {
+          "mean_absolute_relative_residual_percent": 5.287505436798693,
+          "mean_absolute_log_error": 0.05490853989968553
+        },
+        "geometric": {
+          "mean_absolute_relative_residual_percent": 3.422952731052679,
+          "mean_absolute_log_error": 0.03524649412420517
+        },
+        "harmonic": {
+          "mean_absolute_relative_residual_percent": 3.016658776756724,
+          "mean_absolute_log_error": 0.030406911658040492
+        }
+      }
+    },
+    {
+      "excluded": "VEA",
+      "summary": {
+        "arithmetic": {
+          "mean_absolute_relative_residual_percent": 4.9234685438648915,
+          "mean_absolute_log_error": 0.051166124074114805
+        },
+        "geometric": {
+          "mean_absolute_relative_residual_percent": 3.8493036166754293,
+          "mean_absolute_log_error": 0.03946860574411631
+        },
+        "harmonic": {
+          "mean_absolute_relative_residual_percent": 2.7463720885521252,
+          "mean_absolute_log_error": 0.027771087414117854
+        }
+      }
+    },
+    {
+      "excluded": "DHEA",
+      "summary": {
+        "arithmetic": {
+          "mean_absolute_relative_residual_percent": 2.4153255780573883,
+          "mean_absolute_log_error": 0.02448056053262933
+        },
+        "geometric": {
+          "mean_absolute_relative_residual_percent": 1.5945985034209003,
+          "mean_absolute_log_error": 0.01603578830877105
+        },
+        "harmonic": {
+          "mean_absolute_relative_residual_percent": 2.258287989833929,
+          "mean_absolute_log_error": 0.02241347939422834
+        }
+      }
+    },
+    {
+      "excluded": "LEA",
+      "summary": {
+        "arithmetic": {
+          "mean_absolute_relative_residual_percent": 4.342940878361394,
+          "mean_absolute_log_error": 0.045176842679888175
+        },
+        "geometric": {
+          "mean_absolute_relative_residual_percent": 3.023366286852635,
+          "mean_absolute_log_error": 0.031072186454336726
+        },
+        "harmonic": {
+          "mean_absolute_relative_residual_percent": 3.1672787781781064,
+          "mean_absolute_log_error": 0.031789993538100816
+        }
+      }
+    }
+  ],
+  "limitations": "Four selected significant lipids from one family-based cohort; endpoints and AC from same cohort. Omission is a sensitivity check, not cross-validation. No uncertainty modelling, independent replication or mechanistic attribution. Archived inputs not independently reverified."
+}
