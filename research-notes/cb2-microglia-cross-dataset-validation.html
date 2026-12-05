@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CB2 across human microglia states: cross-dataset validation plan | MOLITOR Research</title>
+<meta name="description" content="Evidence audit and cross-dataset validation plan for CNR2/CB2 in human microglia, including GSE137444, GSE153807 and Alzheimer disease tissue studies.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/cb2-microglia-cross-dataset-validation.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · EVIDENCE AUDIT · 5 DECEMBER 2026</p>
+<h1>CB2 across human microglia states: cross-dataset validation plan</h1>
+<p>MOL-ECS-022 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Exploratory evidence synthesis and analysis plan. Not peer-reviewed. No new raw-data reprocessing is claimed.</p></header>
+<section><h2>1. Research question</h2><p>Does CNR2/CB2 expression vary with microglial state, and can this be independently evaluated across human primary microglia, paired single-cell/single-nucleus data and Alzheimer disease tissue?</p>
+<p class="notice"><strong>Evidence position:</strong> Existing studies support context-dependent CNR2 expression in selected experimental and disease settings. They do not yet establish a universal human microglial state-specific CB2 signature or prove receptor activity from transcript counts.</p></section>
+<section><h2>2. Dataset roles and constraints</h2>
+<table><thead><tr><th>Dataset / evidence</th><th>What it can answer</th><th>Key limitation</th></tr></thead><tbody>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137444">GSE137444</a></td><td>Human primary temporal-cortex microglia; seven patient samples; single-cell RNA-seq</td><td>Small sample count; low CNR2 detection; surgery-derived tissue is not an AD cohort</td></tr>
+<tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153807">GSE153807</a></td><td>Paired single-cell and single-nucleus profiles from four neurosurgical subjects; RM101, RM102, RM77 and RM95</td><td>Single-nucleus data under-detect a subset of microglial activation genes; nuclear and whole-cell counts are not interchangeable</td></tr>
+<tr><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11589152/">2024 CB2 / Alzheimer study</a></td><td>Isolated mouse microglia, age/time-course RT-qPCR, human precuneus tissue across neuropathological groups</td><td>Different species, brain regions and assay types; bulk human tissue does not prove microglia-specific source</td></tr>
+</tbody></table>
+<p>GSE137444 contains several distinct sample groups in the overall series. This report's seven-prefix analysis is restricted to the seven human primary microglia samples GSM4107622–GSM4107628, not the in-vitro or xenograft samples. GEO describes the series as including both human and mouse samples.</p></section>
+<section><h2>3. What the 2024 CB2 study reports</h2>
+<ul>
+<li>Cnr2 mRNA was increased in isolated microglia from 8-month-old AppNL-G-F mice compared with wild-type controls (reported RNA-seq comparison: n=4 per group).</li>
+<li>In mouse isolated glial-cell time-course experiments, Cnr2 expression was reported in microglia and increased at the later disease stage.</li>
+<li>In human precuneus tissue, CNR2 mRNA was higher in advanced Alzheimer disease than in non-AD samples; the reported groups were non-AD n=12, mild AD n=11 and advanced AD n=11.</li>
+<li>The human tissue result is from bulk precuneus tissue, so it cannot independently assign the increase to microglia.</li>
+</ul>
+<p>These findings provide disease-context support for studying CB2, but they do not validate the CNR2-positive barcode pattern in GSE137444 or establish a causal role for CB2.</p></section>
+<section><h2>4. Paired single-cell / single-nucleus validation</h2>
+<p>GSE153807 is especially useful because its sample labels pair nuclei with the same four human subjects represented in GSE137444: RM101, RM102, RM77 and RM95. However, the associated study concluded that single-nucleus RNA-seq is not suitable for reliably detecting several human microglial activation genes; a subset of activation-related transcripts was depleted in nuclei relative to whole cells.</p>
+<p>Therefore the comparison should be gene-specific and paired by subject. CNR2 should not be assumed to have the same nuclear depletion pattern as APOE, SPP1 or CD74. A non-detection in nuclei is not evidence of biological absence.</p></section>
+<section><h2>5. Pre-registered analysis plan</h2><ol>
+<li>Download the processed cell and nucleus matrices and verify gene identifiers, count units and sample mapping.</li>
+<li>For the four matched subjects, compare CNR2 detection and normalized expression between whole-cell and nuclear profiles using paired sample-level summaries.</li>
+<li>Run sensitivity analyses with consistent quality thresholds and report detected-cell fractions, count distributions and uncertainty separately.</li>
+<li>Use microglial state modules (homeostatic: P2RY12, TMEM119; interferon response: ISG15, IFIT1, STAT1; lipid/DAM-associated: APOE, TREM2, GPNMB, SPP1) as descriptive state scores, not as definitive labels based on one marker.</li>
+<li>Do not infer within-cell co-expression from sample-level aggregated counts. Use cell-level matrices for that question.</li>
+<li>Validate any state-specific CNR2 result in an independent disease-relevant single-cell dataset, then use orthogonal RNA/protein assays for receptor localization and function.</li>
+</ol></section>
+<section><h2>6. Falsifiable predictions</h2><ul>
+<li>If CNR2 is robustly expressed in a subset of microglia, its signal should be reproducible across more than one sample and not depend entirely on one-count detections.</li>
+<li>If the apparent signal is mostly a technical detection phenomenon, it should weaken substantially after ambient-RNA correction and stringent cell-level quality control.</li>
+<li>If CNR2 is state-associated, the relationship with state modules should replicate at the sample level in an independent dataset, not merely across thousands of cells from one donor.</li>
+<li>If nuclear capture reduces CNR2 detection, paired comparisons should show a consistent within-subject difference; this must be measured, not presumed.</li>
+</ul></section>
+<section><h2>Sources and data</h2><ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137444">GEO GSE137444</a> — primary human microglia and other model samples</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153807">GEO GSE153807</a> — paired human single-cell / single-nucleus data</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7527779/">Thrupp et al. (2020), Single-Nucleus RNA-Seq Is Not Suitable for Detection of Microglial Activation Genes in Humans</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11589152/">2024 study: Microglial cannabinoid receptor type II stimulation and Alzheimer’s disease</a></li>
+<li><a href="/research-notes/cnr2-transcript-detection-report.html">MOLITOR CNR2 transcript detection report</a></li>
+<li><a href="/research-notes/cnr2-prefix-heterogeneity.html">MOLITOR CNR2 sample-prefix report</a></li>
+</ul><p><strong>Status:</strong> Evidence synthesis and analysis plan only. No raw-data reprocessing, new statistical test or experimental validation has been completed for this report. Conclusions remain provisional.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
