@@ -1,0 +1,15 @@
+/* MOLITOR editorial guides: shared corporate design for DE and EN. */
+:root{color-scheme:light;--ink:#142c46;--muted:#344e69;--line:#d5e0ed;--blue:#1767bd;--paper:#f5f8fc}
+body{background:var(--paper);color:var(--ink);font-size:17px}
+body>header{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 18px #142c460b}
+body>header .shell{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+body>header a{display:inline-flex;min-height:44px;align-items:center;color:#142c46;font-weight:650;letter-spacing:normal}
+body>header a:first-child{font-weight:850;letter-spacing:.1em}
+main.shell h1{font-size:clamp(30px,5.5vw,52px);line-height:1.15;letter-spacing:-.035em;overflow-wrap:anywhere}
+main.shell h2{color:#142c46;line-height:1.25}
+main.shell p,main.shell li{color:#344e69}
+main.shell .panel{border-radius:16px;border-color:#d5e0ed;box-shadow:0 5px 20px #142c4609}
+main.shell .cta{color:#fff;background:#1767bd}
+main.shell .cta:hover{background:#0754a0}
+:focus-visible{outline:3px solid #347ff5;outline-offset:3px}
+@media(max-width:600px){body{font-size:16px}main.shell{padding:24px 0 40px}main.shell .cta{max-width:100%;overflow-wrap:anywhere}}
