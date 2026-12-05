@@ -1,0 +1,47 @@
+{
+  "run_id": 47451352303,
+  "conclusion": "success",
+  "source_commit": "81b22bcc154f6a78fa0150ea8b4b9c8f948d206c",
+  "scope": "aggregate arithmetic audit only, not raw data reproduction",
+  "checks": 270,
+  "passed": 270,
+  "failures": [],
+  "direction_counts": {
+    "TMEM119": {
+      "positive": 3,
+      "negative": 45,
+      "zero": 0,
+      "missing": 0
+    },
+    "P2RY12": {
+      "positive": 41,
+      "negative": 7,
+      "zero": 0,
+      "missing": 0
+    },
+    "AIF1": {
+      "positive": 35,
+      "negative": 13,
+      "zero": 0,
+      "missing": 0
+    },
+    "CNR1": {
+      "positive": 0,
+      "negative": 48,
+      "zero": 0,
+      "missing": 0
+    },
+    "CNR2": {
+      "positive": 18,
+      "negative": 30,
+      "zero": 0,
+      "missing": 0
+    }
+  },
+  "limitations": [
+    "Not independent biological replication",
+    "Not full raw data reproduction",
+    "Does not verify all report claims or publication rights",
+    "No Zenodo deposition"
+  ]
+}
