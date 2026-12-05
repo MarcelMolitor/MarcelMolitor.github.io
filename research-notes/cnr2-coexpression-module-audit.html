@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cnr2-containing co-expression module links CB2 deficiency to lysosome and oxidative-stress programs | MOLITOR Research</title>
+<meta name="description" content="Figure-level synthesis of the seven co-expression modules in Reusch et al. 2022, highlighting the Cnr2-containing maroon module and its lysosome and oxidative-stress enrichment.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/cnr2-coexpression-module-audit.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;padding:9px;border-bottom:1px solid #d5e0ed}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · CO-EXPRESSION MODULE AUDIT · 5 DECEMBER 2026</p>
+<h1>The Cnr2-containing co-expression module in TLR-stimulated microglia</h1>
+<p>MOL-ECS-031 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Figure-level re-analysis of published Reusch et al. results. This is not a new computation of the GEO expression matrix.</p></header>
+<section><h2>1. A specific finding in the published network analysis</h2>
+<p>Reusch et al. identified seven co-expression modules in primary neonatal mouse microglia across WT/CB2-knockout and unstimulated/TLR-stimulated conditions. The paper explicitly reports that the <strong>maroon module contains Cnr2</strong> among its co-expressed genes.</p>
+<p class="notice"><strong>Key observation:</strong> The maroon module was specific to CB2-deficient microglia and enriched for the KEGG lysosome pathway and the GO term response to oxidative stress. This links the Cnr2-containing co-expression module to lysosomal and oxidative-stress-associated transcriptional context. It does not show that CB2 directly controls lysosomal function or oxidative damage.</p></section>
+<section><h2>2. Seven modules and reported functions</h2>
+<table><thead><tr><th>Module</th><th>Reported context</th><th>Interpretive note</th></tr></thead><tbody>
+<tr><td>Dark green</td><td>PI3K–Akt and MAPK signaling; enriched in unstimulated and Poly(I:C)-stimulated CB2-KO contexts</td><td>Signaling-related co-expression; not kinase activity measurement</td></tr>
+<tr><td>Maroon</td><td>CB2-KO-specific; lysosome and oxidative-stress enrichment; contains Cnr2</td><td>Priority module for ECS–lysosome follow-up</td></tr>
+<tr><td>Steel blue</td><td>Precursor-metabolite generation and neurodegeneration-related pathway enrichment</td><td>Energy/metabolic context</td></tr>
+<tr><td>Dark orange</td><td>TLR-stimulated WT microglia; cell adhesion and cell activation</td><td>Stimulus-induced program reduced in CB2-KO</td></tr>
+<tr><td>Orchid</td><td>TLR-stimulated WT microglia; cytokine production, cell adhesion and neurodegeneration pathway terms</td><td>Contains many conserved genes downregulated after CB2 loss</td></tr>
+<tr><td>Dark gray</td><td>Antiviral defense; IRF1, STAT1 and IRF7 context</td><td>Preserved in some LPS contexts but lost after Poly(I:C) in CB2-KO</td></tr>
+<tr><td>Gold</td><td>CB2-KO-associated; negative regulation of immune processes, HIF-1 and senescence terms</td><td>Genotype-associated program, not necessarily a single cell state</td></tr>
+</tbody></table></section>
+<section><h2>3. Why the maroon module deserves attention</h2>
+<p>The result gives us a sharper question than a generic “CB2 regulates inflammation” hypothesis: does Cnr2 co-vary with a lysosomal/oxidative-stress gene program under receptor-deficient and TLR-stimulated conditions?</p>
+<ul>
+<li>The study reports module-level enrichment, not a direct CNR2-to-lysosome causal mechanism.</li>
+<li>Because the maroon module is described as CB2-knockout-specific while also containing Cnr2, the expression pattern should be checked carefully: gene membership in a co-expression module does not mean Cnr2 itself is upregulated in every knockout condition.</li>
+<li>Module enrichment may reflect coordinated response, genotype, stimulus or their interaction. These effects need to be separated.</li>
+<li>Oxidative-stress and lysosome annotations do not by themselves establish altered ROS, lysosomal pH, autophagic flux or phagolysosomal activity.</li>
+</ul></section>
+<section><h2>4. Priority genes for the next matrix-level analysis</h2>
+<table><thead><tr><th>Axis</th><th>Genes to inspect</th><th>Reason</th></tr></thead><tbody>
+<tr><td>CB2 / module membership</td><td>Cnr2, Gpr55, Cnr1</td><td>Check exact normalized expression, fold changes and module assignment</td></tr>
+<tr><td>Lysosome</td><td>Lamp1, Lamp2, Ctsb, Ctsd, Ctsl, Lgals3, Hexb</td><td>Test whether lysosomal annotation is driven by coherent genes</td></tr>
+<tr><td>Oxidative stress</td><td>Nfe2l2, Hmox1, Nqo1, Sod1, Sod2, Gclc, Gclm</td><td>Assess redox-response transcript context</td></tr>
+<tr><td>Autophagy / phagocytosis</td><td>Sqstm1, Map1lc3b, Atg5, Atg7, Tfeb, Fcgr1, Itgam</td><td>Separate lysosome-related programs from autophagy and uptake machinery</td></tr>
+<tr><td>TLR / interferon</td><td>Tlr3, Tlr4, Tlr9, Irf1, Irf7, Stat1, Nfkb1, Nfkb2</td><td>Resolve stimulus-specific response context</td></tr>
+<tr><td>ECS metabolism</td><td>Mgll, Faah, Abhd6, Abhd12, Dagla, Daglb</td><td>Check whether enzyme transcripts co-vary with the module; no flux inference</td></tr>
+</tbody></table></section>
+<section><h2>5. Dataset and reproducibility route</h2>
+<p>GSE173337 contains 27 bulk RNA-seq libraries. GEO provides two processed supplementary matrices: a batch-corrected expression matrix (5.2 MB) and a DESeq2-normalized count matrix (4.2 MB). The GEO record states that experiment day was modeled as a known batch factor in the published workflow.</p>
+<p>For a reproducible MOLITOR re-analysis, retain the original normalized matrix for descriptive sample-level plots, but use raw counts and a documented design for any new differential-expression model. Do not use batch-corrected values as input to DESeq2. The 27-library structure includes six WT unstimulated samples and three replicates in each other genotype/condition group; the exact sample-to-experiment-day mapping must be retained.</p>
+<ul><li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a></li><li><a href="https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE173337&amp;file=GSE173337_norm_count.txt.gz&amp;format=file">DESeq2-normalized count matrix</a></li><li><a href="https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE173337&amp;file=GSE173337_batch_corrected.txt.gz&amp;format=file">Batch-corrected matrix</a></li><li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/glia.24089">Reusch et al. (2022), GLIA 70:71–88</a></li></ul></section>
+<section><h2>6. Testable MOLITOR hypotheses</h2><ol>
+<li><strong>H1:</strong> The Cnr2-containing maroon module includes a reproducible lysosomal/redox gene subset whose abundance varies with genotype and TLR stimulus.</li>
+<li><strong>H2:</strong> The lysosomal/oxidative-stress module is not equivalent to a simple increase in pro-inflammatory cytokine expression.</li>
+<li><strong>H3:</strong> Poly(I:C)-induced module disruption in Cnr2-KO differs from CpG responses, reflecting TLR3/TRIF versus TLR9/MyD88 context.</li>
+<li><strong>H4:</strong> Any association between ECS metabolic enzymes and the maroon module must be tested at sample level and then validated in an independent model.</li>
+</ol></section>
+<section><h2>Sources and status</h2><ul><li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/glia.24089">Reusch et al. (2022), Figures 1–2 and Supplementary Figure S3</a>.</li><li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337">GEO GSE173337</a>.</li><li><a href="/research-notes/cb2-p38-mechanistic-audit.html">MOL-ECS-030 CB2–p38 audit</a>.</li></ul><p><strong>Status:</strong> Specific Cnr2-containing module and published enrichment verified from the article. The processed matrices have not yet been downloaded or reanalyzed here. No new differential-expression or module-membership calculation is claimed.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
