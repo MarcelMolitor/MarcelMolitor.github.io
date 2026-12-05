@@ -220,3 +220,25 @@ main.wrap #ecs-news .research-mast{background:linear-gradient(125deg,#142c46,#24
 #ecs-news #ecs-status{color:#52647a;font-size:14px}
 #ecs-news #radar-library{background:#f5f8fc;border-color:#d5e0ed}
 @media(max-width:520px){#ecs-news #radar-controls,#ecs-news #radar-extra{grid-template-columns:1fr;padding:12px}#ecs-news .research-mast svg{max-width:70px}#ecs-news .radar-metrics>div{padding:9px}}
+
+
+/* Brand 11: small-screen reading comfort and touch targets. */
+@media(max-width:520px){
+ main.wrap .publication-directory{grid-template-columns:minmax(0,1fr)}
+ #research-publications .publication-entry{padding:14px}
+ #research-publications .publication-links{gap:4px 10px}
+ #research-publications .publication-links a{min-height:44px}
+ #projekte .project-filters{display:flex;flex-wrap:wrap;gap:6px}
+ #projekte .project-filters button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ #projekte #project-search{font-size:16px;min-height:48px}
+ #ecs-news :is(#radar-controls,#radar-extra) select,#ecs-news #radar-keyword{font-size:16px}
+ #ecs-news .radar-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr))}
+ #ecs-news .radar-metrics span{font-size:12px;line-height:1.4}
+ #ecs-news #radar-library summary{min-height:44px;align-content:center}
+ main.wrap .molitor-hero-actions a{gap:8px}
+}
+@media(max-width:380px){
+ #research-publications .publication-entry h5{font-size:16px}
+ #ecs-news .research-mast{gap:8px}
+ #ecs-news .research-mast svg{max-width:50px;flex-shrink:0}
+}
