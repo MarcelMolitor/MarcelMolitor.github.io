@@ -31,11 +31,18 @@
       const alternate=document.querySelector('link[rel="alternate"][hreflang="'+lang+'"]');
       if(!alternate)return;
       const url=new URL(alternate.href);
-      url.hash=target;
+      // Keep the project finder selection when moving between languages.
+      const current=new URLSearchParams(location.search);
+      for(const key of ["project-search","project-category"]){
+        if(current.has(key))url.searchParams.set(key,current.get(key));
+        else url.searchParams.delete(key);
+      }
+      url.hash=(current.has("project-search")||current.has("project-category"))?"project-finder":target;
       a.href=url.href;
     });
   }
   window.addEventListener("hashchange",sync);
+  window.addEventListener("popstate",sync);
   window.addEventListener("pageshow",sync);
   sync();
 })();
