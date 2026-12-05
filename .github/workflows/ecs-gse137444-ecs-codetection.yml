@@ -1,0 +1,84 @@
+name: ECS GSE137444 ECS pair codetection
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ecs-gse137444-ecs-codetection.yml'
+permissions:
+  contents: read
+jobs:
+  expression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - name: Compute pairwise descriptive count co-detection
+        run: |
+          curl --fail --location --retry 2 --max-time 180 --max-filesize 200000000 https://ftp.ncbi.nlm.nih.gov/geo/series/GSE137nnn/GSE137444/suppl/GSE137444_human_patient.tsv.gz -o matrix.tsv.gz
+          echo '1267549983737e83a7ad37c1ae5632b12380f88dd66e73984095e7a5b02548cd  matrix.tsv.gz' | sha256sum -c -
+          python - <<'PY'
+          import gzip, json, re
+          import numpy as np
+          from pathlib import Path
+          targets=("GPR55","CNR1","CNR2","DAGLA","DAGLB","NAPEPLD","FAAH","MGLL","ABHD6","ABHD12","P2RY12","TMEM119")
+          expected={"RM101":5220,"RM102":5580,"RM65":4478,"RM66":3112,"RM67":1920,"RM77":3638,"RM95":4114}
+          expected1000={"RM101":4885,"RM102":5222,"RM65":4026,"RM66":2936,"RM67":1700,"RM77":3143,"RM95":3777}
+          expected2000={"RM101":4345,"RM102":4886,"RM65":3435,"RM66":2722,"RM67":1508,"RM77":2409,"RM95":3268}
+          with gzip.open("matrix.tsv.gz","rt") as f:
+              cells=f.readline().rstrip("\r\n").split("\t")[1:]
+              assert len(cells)==28062 and len(set(cells))==len(cells)
+              assert all(re.fullmatch(r"RM[0-9]+_[ACGT]+-[0-9]+",x) for x in cells)
+              groups=np.array([x.split("_",1)[0] for x in cells])
+              assert set(groups)==set(expected)
+              totals=np.zeros(len(cells),dtype=np.int64)
+              genes=set()
+              selected={}
+              for line in f:
+                  gene,sep,counts=line.rstrip("\r\n").partition("\t")
+                  assert sep and gene and gene not in genes
+                  genes.add(gene)
+                  values=np.fromstring(counts,sep="\t",dtype=np.float64)
+                  assert len(values)==len(cells) and counts.count("\t")==len(cells)-1
+                  assert np.all(np.isfinite(values)) and np.all(values>=0) and np.all(values==np.floor(values)) and np.all(values<1e9)
+                  v=values.astype(np.int64)
+                  totals+=v
+                  if gene in targets: selected[gene]=v
+              assert len(genes)==27891 and np.all(totals>0)
+          for p,n in expected.items():
+              mask=groups==p
+              assert int(mask.sum())==n
+              assert int((mask&(totals>=1000)).sum())==expected1000[p]
+              assert int((mask&(totals>=2000)).sum())==expected2000[p]
+          from itertools import combinations
+          assert set(selected)==set(targets), "Missing exact target symbol"
+          results=[]
+          for depth in (1000,2000):
+              for a,b in combinations(targets,2):
+                  per_prefix=[]
+                  for p in sorted(expected):
+                      mask=(groups==p)&(totals>=depth)
+                      x=selected[a][mask]>0
+                      y=selected[b][mask]>0
+                      n=int(mask.sum())
+                      both=int((x&y).sum())
+                      na=int(x.sum()); nb=int(y.sum())
+                      per_prefix.append({"n":n,"a":na,"b":nb,"both":both,"a_only":na-both,"b_only":nb-both,"neither":n-na-nb+both})
+                  n=sum(r["n"] for r in per_prefix)
+                  na=sum(r["a"] for r in per_prefix); nb=sum(r["b"] for r in per_prefix)
+                  both=sum(r["both"] for r in per_prefix)
+                  expected_within=sum(r["a"]*r["b"]/r["n"] for r in per_prefix)
+                  assert max(0,na+nb-n)<=both<=min(na,nb)
+                  results.append({"depth":depth,"gene_a":a,"gene_b":b,"n":n,"a_positive":na,"b_positive":nb,"both":both,"a_only":na-both,"b_only":nb-both,"neither":n-na-nb+both,"prefixes_with_both":sum(r["both"]>0 for r in per_prefix),"expected_both_within_prefix_independence":expected_within})
+          assert len(results)==132
+          out={"scope":"Exploratory count co-detection in microglia-enriched matrix, not verified pure microglia or independent donors. Within-prefix independence expectation descriptive only, not depth-adjusted or a statistical test. No inference of enzyme activity or flux.","accession":"GSE137444","count_unit":"matrix count units, not verified UMI","results":results}
+          print(json.dumps({"codetection":out}))
+          Path("codetection-results.json").write_text(json.dumps(out,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: codetection-results
+          path: codetection-results.json
