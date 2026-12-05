@@ -56,12 +56,27 @@ jobs:
                     mobileMenu=opened&&await menu.getAttribute('aria-expanded')==='false'&&!(await page.locator('#molitor-main-navlinks').isVisible());
                   }
                   await page.screenshot({path:'browser-audit/'+lang+'-'+width+'.png'});
-                  results.push({expectedLang:lang,width,...state,errors,mobileMenu});
+                  await page.evaluate(()=>{location.hash='research-publications'});
+                  const other=lang==='de'?'en':'de';
+                  await page.waitForFunction(other=>document.querySelector('.molitor-lang a[hreflang="'+other+'"]')?.hash==='#research-publications',other);
+                  const destination=new URL(await page.locator('.molitor-lang a[hreflang="'+other+'"]').getAttribute('href'));
+                  const sectionSwitch=destination.hash==='#research-publications' && destination.pathname===(other==='de'?'/de.html':'/');
+                  await page.evaluate(()=>{location.hash=''});
+                  await page.waitForFunction(other=>document.querySelector('.molitor-lang a[hreflang="'+other+'"]')?.hash==='',other);
+                  const search=page.locator('#project-search');
+                  await search.fill('Tetherlume');
+                  const matched=await page.locator('#projekte article.card:visible').count();
+                  await search.fill('zzzzmolitornoresult987654');
+                  const empty=await page.locator('#projekte article.card:visible').count();
+                  await search.press('Escape');
+                  const reset=await page.locator('#projekte article.card:visible').count();
+                  const projectSearch=matched>0&&matched<22&&empty===0&&reset===22;
+                  results.push({expectedLang:lang,width,...state,errors,mobileMenu,sectionSwitch,projectSearch,matched,empty,reset});
                   await page.close();
                 }
               }
             }finally{await browser.close();fs.writeFileSync('browser-audit/results.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results));}
-            if(results.some(r=>r.lang!==r.expectedLang||r.overflow>1||r.duplicateIds.length||r.missingAnchors.length||r.errors.length||r.cards!==22||r.languageLinks!==2||r.mobileMenu===false))process.exitCode=1;
+            if(results.some(r=>r.lang!==r.expectedLang||r.overflow>1||r.duplicateIds.length||r.missingAnchors.length||r.errors.length||r.cards!==22||r.languageLinks!==2||r.mobileMenu===false||!r.sectionSwitch||!r.projectSearch))process.exitCode=1;
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
           node /tmp/molitor-browser/audit.cjs
