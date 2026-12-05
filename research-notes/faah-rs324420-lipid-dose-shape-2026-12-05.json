@@ -1,0 +1,58 @@
+{
+  "scope": "Descriptive genotype-dose shape analysis of previously extracted published group means",
+  "source": {
+    "path": "research-notes/faah-rs324420-lipid-genotype-2026-12-05.json",
+    "blob": "0d94555d9ffd01597a2d9eb7c39aeb5492e7aeb2"
+  },
+  "rows": [
+    {
+      "lipid": "PEA",
+      "first_increment": 222.40999999999985,
+      "second_increment": 178.28999999999996,
+      "second_to_first": 0.8016276246571651,
+      "linear_midpoint": 1993.27,
+      "observed_AC": 2015.33,
+      "midpoint_deviation": 22.059999999999945,
+      "midpoint_deviation_percent_of_total": 5.50536561018217,
+      "log_additive_midpoint": 1983.1755268760253,
+      "log_midpoint_deviation_percent": 1.6213629448436073
+    },
+    {
+      "lipid": "VEA",
+      "first_increment": 59.01000000000002,
+      "second_increment": 71.88,
+      "second_to_first": 1.218098627351296,
+      "linear_midpoint": 292.65500000000003,
+      "observed_AC": 286.22,
+      "midpoint_deviation": -6.435000000000002,
+      "midpoint_deviation_percent_of_total": -4.916341966536788,
+      "log_additive_midpoint": 285.2435818734578,
+      "log_midpoint_deviation_percent": 0.3423102879753559
+    },
+    {
+      "lipid": "DHEA",
+      "first_increment": 58.160000000000025,
+      "second_increment": 139.85000000000002,
+      "second_to_first": 2.4045735900962857,
+      "linear_midpoint": 420.07500000000005,
+      "observed_AC": 379.23,
+      "midpoint_deviation": -40.84500000000003,
+      "midpoint_deviation_percent_of_total": -20.627746073430643,
+      "log_additive_midpoint": 408.2413692902766,
+      "log_midpoint_deviation_percent": -7.106425627738943
+    },
+    {
+      "lipid": "LEA",
+      "first_increment": 77.06999999999994,
+      "second_increment": 131.29999999999995,
+      "second_to_first": 1.703646036071105,
+      "linear_midpoint": 688.125,
+      "observed_AC": 661.01,
+      "midpoint_deviation": -27.11500000000001,
+      "midpoint_deviation_percent_of_total": -13.012909727887903,
+      "log_additive_midpoint": 680.1922532637371,
+      "log_midpoint_deviation_percent": -2.8201222774437373
+    }
+  ],
+  "limitations": "No new primary-source verification. Related participants, group means and SE only; covariance unavailable. No dominance test, formal genetic model fit or inference of nonadditivity. Selected significant lipids, no AEA; linear and multiplicative midpoint comparisons are descriptive."
+}
