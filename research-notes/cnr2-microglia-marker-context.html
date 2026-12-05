@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNR2 and microglial marker detection across GSE137444 samples | MOLITOR Research</title>
+<meta name="description" content="Exploratory sample-level comparison of CNR2 detection with P2RY12, TMEM119 and AIF1 in GSE137444 human primary microglia.">
+<link rel="canonical" href="https://marcelmolitor.github.io/research-notes/cnr2-microglia-marker-context.html">
+<meta name="color-scheme" content="light">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:#172b43;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:#fff;border:1px solid #d5e0ed;border-radius:16px;padding:22px;margin:18px 0}header{background:linear-gradient(125deg,#142c46,#24558a);color:white}header p{color:#e1ebf8}h1,h2{line-height:1.25}a{color:#1767bd;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:right;padding:9px;border-bottom:1px solid #d5e0ed;white-space:nowrap}th:first-child,td:first-child{text-align:left}.notice{border-left:4px solid #31827e;padding:12px 16px;background:#edf6f5}code{overflow-wrap:anywhere}</style></head>
+<body><main><nav><a href="/">MOLITOR Research</a> · <a href="/research-notes/">Research register</a></nav>
+<header><p>MOLITOR RESEARCH · EXPLORATORY REPORT · 5 DECEMBER 2026</p>
+<h1>CNR2 detection in the context of microglial marker genes</h1>
+<p>Sample-level descriptive analysis of seven human primary microglia samples in GSE137444 · Marcel Molitor · <a href="https://orcid.org/0009-0001-4573-3131">ORCID</a></p>
+<p>Exploratory secondary analysis. Not peer-reviewed. No cell-level co-expression or functional inference.</p></header>
+<section><h2>Question</h2><p>Do sample-to-sample differences in CNR2 detection track the detection of canonical microglial markers P2RY12, TMEM119 or AIF1?</p>
+<p class="notice"><strong>Result:</strong> Across seven sample-level aggregates, CNR2 detection does not show a strong linear relationship with the detection rates of these three markers. This argues against a simple explanation in which the observed CNR2 variation merely mirrors the overall detection rate of these marker genes. With only seven samples, this is strictly exploratory and cannot rule out cell-composition or technical confounding.</p></section>
+<section><h2>1. Detection rates by sample</h2>
+<p>Positive barcodes divided by eligible barcodes at the archived minimum total-count threshold of 1,000.</p>
+<table><thead><tr><th>Prefix</th><th>Eligible</th><th>CNR2 %</th><th>P2RY12 %</th><th>TMEM119 %</th><th>AIF1 %</th></tr></thead><tbody>
+<tr><td>RM101</td><td>4,885</td><td>1.126</td><td>78.895</td><td>35.312</td><td>79.734</td></tr>
+<tr><td>RM102</td><td>5,222</td><td>1.647</td><td>86.270</td><td>58.790</td><td>94.772</td></tr>
+<tr><td>RM65</td><td>4,026</td><td>2.161</td><td>59.613</td><td>21.535</td><td>59.339</td></tr>
+<tr><td>RM66</td><td>2,936</td><td>3.065</td><td>90.634</td><td>47.650</td><td>88.079</td></tr>
+<tr><td>RM67</td><td>1,700</td><td>2.235</td><td>72.118</td><td>32.706</td><td>90.588</td></tr>
+<tr><td>RM77</td><td>3,143</td><td>1.018</td><td>94.528</td><td>28.285</td><td>75.724</td></tr>
+<tr><td>RM95</td><td>3,777</td><td>1.906</td><td>86.418</td><td>28.329</td><td>71.750</td></tr>
+</tbody></table></section>
+<section><h2>2. Exploratory sample-level correlations</h2>
+<table><thead><tr><th>Comparison</th><th>Pearson r</th><th>Interpretation</th></tr></thead><tbody>
+<tr><td>CNR2 vs P2RY12</td><td>−0.175</td><td>Weak negative linear association</td></tr>
+<tr><td>CNR2 vs TMEM119</td><td>+0.188</td><td>Weak positive linear association</td></tr>
+<tr><td>CNR2 vs AIF1</td><td>+0.149</td><td>Weak positive linear association</td></tr>
+</tbody></table>
+<p>Correlations were calculated from seven pairs of sample-level detection proportions (n=7 samples). They are descriptive only; no p-values or confidence intervals are presented. These are ecological correlations and cannot be interpreted as within-cell relationships.</p></section>
+<section><h2>3. What this does and does not tell us</h2><ul>
+<li>Within this archived summary, higher sample-level CNR2 detection is not simply accompanied by proportionally higher detection of P2RY12, TMEM119 or AIF1.</li>
+<li>Marker detection rates vary widely across samples, suggesting sample composition, cell-state mixture, RNA quality, sequencing depth or processing may still matter.</li>
+<li>Because the matrix contains only seven primary human samples, a multivariable model with age, sex, quality metrics and cell-state composition would be unstable and potentially misleading.</li>
+<li>These aggregated proportions cannot establish whether CNR2-positive cells are P2RY12-high, TMEM119-low, TREM2-high or any other specific state. Cell-level joint expression is required.</li>
+<li>RNA detection does not demonstrate CB2 protein abundance, localization, ligand response or receptor signaling.</li>
+</ul></section>
+<section><h2>4. Next analysis</h2><ol>
+<li>Reprocess the raw cell-by-gene matrix with explicit cell QC and ambient-RNA assessment.</li>
+<li>Use cell-level joint expression and module scores to distinguish homeostatic, interferon-response, disease-associated and other microglial states, while preserving sample identity.</li>
+<li>Aggregate within each sample and state, then compare CNR2 detection/expression using sample-level pseudobulk or hierarchical models.</li>
+<li>Report uncertainty across the seven samples and avoid treating individual cells as independent biological replicates.</li>
+<li>Validate CNR2 transcript localization orthogonally before making cell-state claims.</li>
+</ol></section>
+<section><h2>Data and literature provenance</h2><ul>
+<li><a href="/ecs-hypothesen/gse137444-expression-results.json">MOLITOR archived expression summary</a> (threshold 1,000)</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137444">NCBI GEO GSE137444</a> — primary human microglia samples and processed count matrix</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7527779/">Single-Nucleus RNA-Seq Is Not Suitable for Detection of Microglial Activation Genes in Humans</a> — methodological caution on detection of microglial activation transcripts</li>
+<li><a href="https://www.nature.com/articles/s41467-020-19737-2">Olah et al. 2020, human microglia single-cell RNA sequencing</a> — microglial heterogeneity context</li>
+</ul><p><strong>Status:</strong> Descriptive aggregate analysis only. Raw-data reproduction, cell-state annotation and independent validation remain pending.</p></section><footer><a href="/research-notes/">Research register</a></footer></main></body></html>
