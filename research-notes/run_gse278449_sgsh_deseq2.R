@@ -25,18 +25,31 @@ tab <- read.delim(counts_file, check.names=FALSE, stringsAsFactors=FALSE)
 if (ncol(tab) < 3) stop("Expected gene ID plus multiple sample columns.")
 gene_col <- names(tab)[1]
 sample_cols <- names(tab)[-1]
-if (!setequal(sample_cols, manifest$sample_id)) {
-  missing_matrix <- setdiff(manifest$sample_id, sample_cols)
-  extra_matrix <- setdiff(sample_cols, manifest$sample_id)
-  writeLines(c(paste("Manifest samples absent from matrix:",paste(missing_matrix,collapse=", ")),
-               paste("Matrix columns absent from manifest:",paste(extra_matrix,collapse=", "))),
+missing_matrix <- setdiff(manifest$sample_id, sample_cols)
+if (length(missing_matrix)) {
+  writeLines(paste("Manifest samples absent from matrix:",paste(missing_matrix,collapse=", ")),
              file.path(outdir,"SAMPLE_ID_MISMATCH.txt"))
-  stop("Matrix columns do not exactly match the manifest. Inspect SAMPLE_ID_MISMATCH.txt.")
+  stop("One or more required baseline samples are absent from the count matrix.")
 }
+# The GEO series also contains a separate 36-sample ASO/TF-perturbation arm.
+# This script is intentionally restricted to the explicitly listed baseline age-series
+# samples. Permit only the documented additional GSM range and record exclusions.
+extra_matrix <- setdiff(sample_cols, manifest$sample_id)
+allowed_extra <- paste0("GSM", 8546797:8546832)
+if (length(setdiff(extra_matrix, allowed_extra)) > 0) {
+  writeLines(paste("Unexpected matrix columns:",paste(setdiff(extra_matrix,allowed_extra),collapse=", ")),
+             file.path(outdir,"UNEXPECTED_MATRIX_COLUMNS.txt"))
+  stop("Unexpected matrix columns; inspect metadata and revise manifest explicitly.")
+}
+writeLines(c("Analysis subset: baseline WT/SgshKO age-series only.",
+             paste("Included samples:",paste(manifest$sample_id,collapse=", ")),
+             paste("Excluded ASO/TF-arm samples:",paste(extra_matrix,collapse=", "))),
+           file.path(outdir,"SAMPLE_SUBSET_AUDIT.txt"))
+sample_cols <- manifest$sample_id
 manifest <- manifest[match(sample_cols, manifest$sample_id),,drop=FALSE]
 rownames(manifest) <- manifest$sample_id
 
-mat <- as.matrix(tab[,-1,drop=FALSE])
+mat <- as.matrix(tab[,sample_cols,drop=FALSE])
 storage.mode(mat) <- "numeric"
 if (any(!is.finite(mat)) || any(mat < 0)) stop("Counts must be finite and non-negative.")
 if (any(abs(mat-round(mat)) > 1e-8)) stop("Input is not integer raw counts; do not use TPM.")
