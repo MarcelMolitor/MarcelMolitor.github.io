@@ -14,10 +14,18 @@ if(!setequal(unique(m$intervention),expected)) stop("Expected PBS, NTC, MITF, TF
 x <- read.csv(gzfile(args[1]),check.names=FALSE,stringsAsFactors=FALSE)
 if(ncol(x)<3) stop("Count matrix must contain gene ID and sample columns.")
 idcol <- names(x)[1]; cols <- names(x)[-1]
-if(!setequal(cols,m$sample_id)) stop("Count columns and WT manifest sample IDs do not match exactly.")
-m <- m[match(cols,m$sample_id),,drop=FALSE]
+if(!("sample_title" %in% names(m))) stop("Manifest requires official GEO sample_title.")
+if(all(m$sample_id %in% cols)) { key <- m$sample_id } else if(all(m$sample_title %in% cols)) { key <- m$sample_title } else {
+ writeLines(c(paste("Expected GSM:",paste(m$sample_id,collapse=", ")),
+              paste("Expected titles:",paste(m$sample_title,collapse=", ")),
+              paste("Observed columns:",paste(cols,collapse=", "))),
+            file.path(args[3],"SAMPLE_ID_MISMATCH.txt"))
+ stop("WT count columns do not match GSM IDs or exact GEO titles.")
+}
+m$matrix_column <- key
+m <- m[match(key,m$matrix_column),,drop=FALSE]
 rownames(m) <- m$sample_id
-cts <- as.matrix(x[,cols,drop=FALSE]); storage.mode(cts)<-"numeric"
+cts <- as.matrix(x[,key,drop=FALSE]); storage.mode(cts)<-"numeric"
 if(any(!is.finite(cts))||any(cts<0)||any(abs(cts-round(cts))>1e-8)) stop("Input must be non-negative integer raw counts.")
 storage.mode(cts)<-"integer"; rownames(cts)<-make.unique(as.character(x[[idcol]]))
 m$intervention <- factor(m$intervention,levels=expected)
