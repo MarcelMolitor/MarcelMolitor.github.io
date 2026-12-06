@@ -106,3 +106,13 @@ Rscript .\\run_gse278449_sgshko_combo_deseq2.R .\\GSE278449_SgshKO_rnaseq_aso_ra
 The paper's methods describe single-target ASO treatment at 700 μg and combined treatment as 500 μg Mitf-ASO plus 500 μg Tfe3-ASO, administered intracerebroventricularly; tissue was collected 14 days later. The WT arm tests individual factor depletion. The SgshKO arm tests combined Mitf+Tfe3 depletion only. Therefore, the SgshKO contrast cannot identify the separate contribution of MITF versus TFE3, and differences between WT and SgshKO arms are not a clean genotype-by-treatment interaction because the intervention sets differ.
 
 The WT runner retains the four replicate-group labels for audit but does not assume paired blocking. The SgshKO runner includes the two aso_group labels as a blocking factor because both NTC and combo conditions occur in each group; verify this grouping against the full GEO sample records and paper supplement before final interpretation. Both scripts validate exact sample IDs and integer counts. Neither script has yet been run against the downloaded matrices in this repository update.
+
+
+## GitHub Actions runner
+
+A workflow was added at `.github/workflows/gse278449-reanalysis.yml`. It downloads the three official GEO count matrices, installs DESeq2, runs the baseline, WT-ASO and SgshKO-combination analyses, and uploads outputs as a 30-day Actions artifact.
+
+Workflow file: https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/.github/workflows/gse278449-reanalysis.yml
+
+**Execution status:** no workflow run is currently visible for the workflow-creation commit. The presence of the workflow file is not evidence that the analysis ran. Check the repository's Actions tab and confirm Actions are enabled; only then can the artifact be treated as an actual analysis result.
+
