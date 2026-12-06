@@ -13,18 +13,17 @@ if(!setequal(unique(m$intervention),c("ntc","combo"))) stop("Expected NTC and co
 x <- read.csv(gzfile(args[1]),check.names=FALSE,stringsAsFactors=FALSE)
 if(ncol(x)<3) stop("Count matrix must contain gene ID and sample columns.")
 idcol<-names(x)[1]; cols<-names(x)[-1]
-if(!("sample_title" %in% names(m))) stop("Manifest requires official GEO sample_title.")
-if(all(m$sample_id %in% cols)) { key <- m$sample_id } else if(all(m$sample_title %in% cols)) { key <- m$sample_title } else {
- writeLines(c(paste("Expected GSM:",paste(m$sample_id,collapse=", ")),
-              paste("Expected titles:",paste(m$sample_title,collapse=", ")),
+if(!("matrix_column" %in% names(m))) stop("Manifest requires explicit matrix_column mapping.")
+key <- m$matrix_column
+if(anyDuplicated(key) || !setequal(cols,key)) {
+ writeLines(c(paste("Expected matrix columns:",paste(key,collapse=", ")),
               paste("Observed columns:",paste(cols,collapse=", "))),
             file.path(args[3],"SAMPLE_ID_MISMATCH.txt"))
- stop("SgshKO count columns do not match GSM IDs or exact GEO titles.")
+ stop("SgshKO matrix columns do not exactly match the manifest matrix_column values.")
 }
-m$matrix_column <- key
-m <- m[match(key,m$matrix_column),,drop=FALSE]
+m <- m[match(cols,m$matrix_column),,drop=FALSE]
 rownames(m) <- m$sample_id
-cts <- as.matrix(x[,key,drop=FALSE]);storage.mode(cts)<-"numeric"
+cts <- as.matrix(x[,cols,drop=FALSE]);storage.mode(cts)<-"numeric"
 if(any(!is.finite(cts))||any(cts<0)||any(abs(cts-round(cts))>1e-8)) stop("Input must be non-negative integer raw counts.")
 storage.mode(cts)<-"integer";rownames(cts)<-make.unique(as.character(x[[idcol]]))
 m$intervention<-factor(m$intervention,levels=c("ntc","combo"))
