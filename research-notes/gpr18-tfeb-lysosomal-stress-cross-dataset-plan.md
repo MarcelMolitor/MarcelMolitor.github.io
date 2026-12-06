@@ -1,7 +1,7 @@
 # MOL-GPR18-004 — testing the GPR18 / lysosomal-stress / MITF–TFE connection
 
 **MOLITOR Research · 6 December 2026**  
-**Status:** cross-study hypothesis and analysis plan; no new reanalysis of GSE278447 has yet been performed.
+**Status:** cross-study hypothesis and analysis plan; no new reanalysis of the Balak et al. GEO series has yet been performed.
 
 ## Rationale
 
@@ -18,15 +18,18 @@ Together these studies motivate testing whether GPR18-associated myeloid state t
 
 For microglia, this remains a cross-study hypothesis until directly tested in microglial data or perturbation experiments.
 
-## Public datasets for a first computational test
+## Public datasets and verified assay mapping
 
-Balak et al. list the following GEO accessions:
-- GSE278447 — bulk RNA-seq of sorted WT and Sgsh−/− microglia at 3 weeks, 4 months and 8 months; supplementary Table S1 contains TPM values and DESeq2 statistics.
-- GSE278448 — single-nucleus RNA-seq.
-- GSE278449 — ATAC-seq / H3K27ac / MITF-TFE ChIP-seq data (verify assay-to-accession mapping in GEO metadata before analysis).
-- GSE278451 — additional raw/processed sequencing data; verify assay-to-accession mapping in GEO metadata.
+The four GEO accessions are **not interchangeable**. Individual GEO records identify the assays as follows:
+
+- **GSE278447 — ATAC-seq** (chromatin accessibility; not bulk RNA-seq).
+- **GSE278448 — ChIP-seq** (MITF/TFEB/TFE3 and related chromatin occupancy; verify individual sample targets in metadata).
+- **GSE278449 — bulk RNA-seq** of sorted WT and Sgsh−/− microglia across 3 weeks, 4 months and 8 months. The GEO record lists processed raw/normalized count-style tables and TPM tables, as well as raw SRA data.
+- **GSE278451 — scRNA-seq / snRNA-seq** (single-cell and single-nucleus expression datasets).
 
 The paper reports biological sample sizes for the sorted-microglia bulk RNA-seq as n=3,4,2,2,4,7 across 3wk WT, 3wk Sgsh−/−, 4mo WT, 4mo Sgsh−/−, 8mo WT, 8mo Sgsh−/−, respectively. These small group sizes require cautious inference, especially at 4 months.
+
+**Dataset-selection correction:** the bulk expression analysis must use **GSE278449**, not GSE278447. GSE278447 is the ATAC-seq series. This correction supersedes the earlier accession mapping in the first draft of this plan.
 
 ## Prespecified analysis
 
@@ -36,7 +39,7 @@ The paper reports biological sample sizes for the sorted-microglia bulk RNA-seq 
 2. MITF/TFE lysosomal-stress program from Balak et al.'s reported upregulated and downregulated microglial genes / supplement.
 3. Independent lysosomal functional categories: lysosome, phagosome, autophagy, endosomal trafficking, lysosomal ion transport, and CLEAR-network genes. Do not select only genes that overlap the GPR18 candidates.
 
-### B. Analyze GSE278447
+### B. Analyze GSE278449 (bulk RNA-seq)
 
 - Retrieve GEO sample metadata and raw/processed expression files.
 - Confirm sample-level animal identity, age, genotype, sex, batch and tissue/cell sorting.
@@ -48,15 +51,15 @@ The paper reports biological sample sizes for the sorted-microglia bulk RNA-seq 
 
 ### C. Cross-study overlap
 
-Compare the GSE173337 GPR18-associated genes with the GSE278447 Sgsh-deficiency microglial response. Use ortholog- and annotation-consistent identifiers. Report overlap size, odds ratio, confidence interval and Fisher exact p-value, then BH-adjust across the prespecified gene-set comparisons. Also test signed enrichment using ranked statistics rather than relying only on thresholded DEG lists.
+Compare the GSE173337 GPR18-associated genes with the GSE278449 Sgsh-deficiency bulk microglial response. Use ortholog- and annotation-consistent identifiers. Report overlap size, odds ratio, confidence interval and Fisher exact p-value, then BH-adjust across the prespecified gene-set comparisons. Also test signed enrichment using ranked statistics rather than relying only on thresholded DEG lists.
 
 A positive overlap would indicate shared transcriptional themes across distinct models, not that GPR18 causes lysosomal stress. A negative result would constrain the proposed connection.
 
 ### D. Cell-state and regulatory specificity
 
-- In GSE278448, assess whether Gpr18 is detected in microglia and whether its expression tracks a prespecified lysosomal-stress module across microglial states.
+- In GSE278451, assess whether Gpr18 is detected in microglia and whether its expression tracks a prespecified lysosomal-stress module across microglial states.
 - If single-cell data are used, aggregate to animal-level pseudobulk for inference; do not treat cells as independent n.
-- For GSE278449/451, verify exact assay accessions and test whether MITF/TFE occupancy/accessibility changes at candidate loci. Binding/accessibility is not equivalent to functional regulation.
+- For GSE278447, test chromatin accessibility at candidate loci; for GSE278448, test MITF/TFE occupancy at candidate loci. Verify exact sample-level target and condition metadata. Binding/accessibility is not equivalent to functional regulation.
 - Do not infer direct GPR18 regulation without receptor perturbation and rescue.
 
 ## Key genes and factors to inspect
@@ -74,7 +77,7 @@ Gene presence and symbols must be confirmed against the dataset annotation.
 - Cross-dataset overlap does not establish a common causal pathway.
 - Transcript abundance does not measure lysosomal pH, enzyme activity, membrane integrity or autophagic flux.
 - MITF/TFE occupancy does not alone prove that a given gene is functionally regulated by those factors.
-- Small animal-level n in GSE278447 limits power and makes effect sizes/uncertainty important.
+- Small animal-level n in GSE278449 limits power and makes effect sizes/uncertainty important.
 
 ## Go / no-go
 
@@ -84,10 +87,10 @@ Proceed with gene-set overlap only after sample metadata, gene identifiers and t
 
 - Mena et al. 2026, PNAS. DOI: https://doi.org/10.1073/pnas.2612173123
 - Balak et al. 2026, Immunity. DOI: https://doi.org/10.1016/j.immuni.2026.07.008
-- GSE278447: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278447
-- GSE278448: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278448
-- GSE278449: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278449
-- GSE278451: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278451
+- GSE278447 (ATAC-seq): https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278447
+- GSE278448 (ChIP-seq): https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278448
+- GSE278449 (bulk RNA-seq): https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278449
+- GSE278451 (scRNA/snRNA-seq): https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278451
 
 ## Conclusion
 
@@ -123,3 +126,7 @@ MOL-GPR18-004 asks whether these programs converge in myeloid cells under define
 - Balak et al. (2026), Immunity, DOI 10.1016/j.immuni.2026.07.008; GEO data statement: https://pmc.ncbi.nlm.nih.gov/articles/PMC13510288/
 - Mena et al. (2026), PNAS, DOI 10.1073/pnas.2612173123: https://pubmed.ncbi.nlm.nih.gov/42848422/
 - GEO accessions: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278447 ; https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278448 ; https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278449 ; https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278451
+
+## Correction note — accession mapping (6 December 2026)
+
+The first draft incorrectly assigned bulk RNA-seq to GSE278447. This was corrected after checking the individual GEO series records: GSE278447 is ATAC-seq; GSE278448 is ChIP-seq; GSE278449 is bulk RNA-seq; GSE278451 is scRNA-seq/snRNA-seq. The analysis plan above now uses GSE278449 for the bulk differential-expression comparison.
