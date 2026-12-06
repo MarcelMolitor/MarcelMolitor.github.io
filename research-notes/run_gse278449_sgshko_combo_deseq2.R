@@ -1,0 +1,41 @@
+#!/usr/bin/env Rscript
+# SgshKO arm only: combo Mitf+Tfe3 ASO versus NTC.
+# Usage: Rscript run_gse278449_sgshko_combo_deseq2.R KO_counts.csv.gz KO_manifest.csv outdir
+suppressPackageStartupMessages(library(DESeq2))
+args <- commandArgs(trailingOnly=TRUE)
+if(length(args)!=3) stop("Usage: Rscript run_gse278449_sgshko_combo_deseq2.R counts.csv.gz manifest.csv outdir")
+dir.create(args[3],recursive=TRUE,showWarnings=FALSE)
+m <- read.csv(args[2],stringsAsFactors=FALSE,check.names=FALSE)
+need <- c("sample_id","aso_group","intervention","replicate_block")
+if(!all(need %in% names(m))) stop("Manifest requires sample_id, aso_group, intervention, replicate_block.")
+if(anyDuplicated(m$sample_id)) stop("Duplicate sample IDs.")
+if(!setequal(unique(m$intervention),c("ntc","combo"))) stop("Expected NTC and combo only.")
+x <- read.csv(gzfile(args[1]),check.names=FALSE,stringsAsFactors=FALSE)
+if(ncol(x)<3) stop("Count matrix must contain gene ID and sample columns.")
+idcol<-names(x)[1]; cols<-names(x)[-1]
+if(!setequal(cols,m$sample_id)) stop("Count columns and SgshKO manifest sample IDs do not match exactly.")
+m<-m[match(cols,m$sample_id),,drop=FALSE];rownames(m)<-m$sample_id
+cts<-as.matrix(x[,cols,drop=FALSE]);storage.mode(cts)<-"numeric"
+if(any(!is.finite(cts))||any(cts<0)||any(abs(cts-round(cts))>1e-8)) stop("Input must be non-negative integer raw counts.")
+storage.mode(cts)<-"integer";rownames(cts)<-make.unique(as.character(x[[idcol]]))
+m$intervention<-factor(m$intervention,levels=c("ntc","combo"))
+m$aso_group<-factor(m$aso_group)
+write.csv(as.data.frame(table(m$aso_group,m$intervention)),file.path(args[3],"KO_group_sizes.csv"),row.names=FALSE)
+write.csv(m,file.path(args[3],"KO_manifest_ordered.csv"),row.names=FALSE)
+design<-model.matrix(~aso_group+intervention,data=m)
+if(qr(design)$rank<ncol(design)) stop("KO design is rank deficient or treatment is confounded with ASO group.")
+dds<-DESeqDataSetFromMatrix(cts,m,design=~aso_group+intervention)
+dds<-dds[rowSums(counts(dds)>=10)>=2,]
+dds<-DESeq(dds)
+z<-as.data.frame(results(dds,contrast=c("intervention","combo","ntc"),alpha=.05));z$gene_id<-rownames(z)
+z<-z[order(z$padj,na.last=TRUE),]
+write.csv(z,file.path(args[3],"KO_combo_vs_NTC.csv"),row.names=FALSE)
+norm<-counts(dds,normalized=TRUE)
+write.csv(data.frame(gene_id=rownames(norm),norm,check.names=FALSE),file.path(args[3],"KO_normalized_counts.csv"),row.names=FALSE)
+capture.output(sessionInfo(),file=file.path(args[3],"sessionInfo.txt"))
+writeLines(c("SgshKO arm only; combined Mitf+Tfe3 ASO versus NTC.",
+"This contrast cannot separate Mitf-specific from Tfe3-specific effects.",
+"aso_group is included as a blocking factor because both interventions occur in both groups; verify interpretation from study methods.",
+"Check knockdown efficiency and sample QC before interpreting downstream genes.",
+"Script has not been run on the GEO count file in this repository update."),
+file.path(args[3],"LIMITATIONS.txt"))
