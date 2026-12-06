@@ -1,0 +1,110 @@
+#!/usr/bin/env Rscript
+# Reproducible age-stratified DESeq2 analysis for GSE278449.
+# Usage:
+# Rscript run_gse278449_sgsh_deseq2.R GSE278449_WT_SgshKO_rnaseq_raw.txt.gz gse278449_sgsh_microglia_manifest.csv results
+#
+# The GEO sample manifest is based on the public sample titles.
+# The script deliberately stops if matrix columns do not match these GSM IDs.
+# It does not silently reorder, discard, or guess samples.
+
+suppressPackageStartupMessages(library(DESeq2))
+args <- commandArgs(trailingOnly=TRUE)
+if (length(args) != 3) stop("Usage: Rscript run_gse278449_sgsh_deseq2.R counts.txt[.gz] manifest.csv outdir")
+counts_file <- args[1]; manifest_file <- args[2]; outdir <- args[3]
+dir.create(outdir, recursive=TRUE, showWarnings=FALSE)
+
+manifest <- read.csv(manifest_file, stringsAsFactors=FALSE, check.names=FALSE)
+required <- c("sample_id","genotype","age")
+if (!all(required %in% names(manifest))) stop("Manifest requires sample_id, genotype, age.")
+if (anyDuplicated(manifest$sample_id)) stop("Duplicate sample IDs in manifest.")
+if (anyNA(manifest[,required])) stop("Missing required manifest values.")
+if (!all(manifest$genotype %in% c("WT","KO"))) stop("Unexpected genotype label.")
+if (!all(manifest$age %in% c("3wk","4mo","8mo"))) stop("Unexpected age label.")
+
+tab <- read.delim(counts_file, check.names=FALSE, stringsAsFactors=FALSE)
+if (ncol(tab) < 3) stop("Expected gene ID plus multiple sample columns.")
+gene_col <- names(tab)[1]
+sample_cols <- names(tab)[-1]
+if (!setequal(sample_cols, manifest$sample_id)) {
+  missing_matrix <- setdiff(manifest$sample_id, sample_cols)
+  extra_matrix <- setdiff(sample_cols, manifest$sample_id)
+  writeLines(c(paste("Manifest samples absent from matrix:",paste(missing_matrix,collapse=", ")),
+               paste("Matrix columns absent from manifest:",paste(extra_matrix,collapse=", "))),
+             file.path(outdir,"SAMPLE_ID_MISMATCH.txt"))
+  stop("Matrix columns do not exactly match the manifest. Inspect SAMPLE_ID_MISMATCH.txt.")
+}
+manifest <- manifest[match(sample_cols, manifest$sample_id),,drop=FALSE]
+rownames(manifest) <- manifest$sample_id
+
+mat <- as.matrix(tab[,-1,drop=FALSE])
+storage.mode(mat) <- "numeric"
+if (any(!is.finite(mat)) || any(mat < 0)) stop("Counts must be finite and non-negative.")
+if (any(abs(mat-round(mat)) > 1e-8)) stop("Input is not integer raw counts; do not use TPM.")
+storage.mode(mat) <- "integer"
+rownames(mat) <- make.unique(as.character(tab[[gene_col]]))
+if (any(rownames(mat)=="") || any(is.na(rownames(mat)))) stop("Missing gene IDs.")
+
+manifest$group <- factor(paste(manifest$genotype,manifest$age,sep="_"),
+                         levels=c("WT_3wk","KO_3wk","WT_4mo","KO_4mo","WT_8mo","KO_8mo"))
+group_sizes <- as.data.frame(table(manifest$age,manifest$genotype))
+write.csv(group_sizes,file.path(outdir,"group_sizes.csv"),row.names=FALSE)
+write.csv(manifest,file.path(outdir,"verified_manifest_ordered.csv"),row.names=FALSE)
+
+# Each of the six age/genotype cells must be represented.
+if (any(table(manifest$group)==0)) stop("At least one age x genotype cell is empty.")
+design_matrix <- model.matrix(~0+group,data=manifest)
+if (qr(design_matrix)$rank < ncol(design_matrix)) stop("Design matrix is rank deficient.")
+dds <- DESeqDataSetFromMatrix(countData=mat,colData=manifest,design=~0+group)
+keep <- rowSums(counts(dds)>=10)>=2
+dds <- dds[keep,]
+dds <- DESeq(dds)
+
+write.csv(data.frame(gene_id=rownames(counts(dds)),counts(dds,normalized=TRUE),check.names=FALSE),
+          file.path(outdir,"normalized_counts.csv"),row.names=FALSE)
+
+write_result <- function(res, filename) {
+  x <- as.data.frame(res); x$gene_id <- rownames(x)
+  x <- x[,c("gene_id",setdiff(names(x),"gene_id"))]
+  x <- x[order(x$padj,na.last=TRUE),]
+  write.csv(x,file.path(outdir,filename),row.names=FALSE)
+  invisible(x)
+}
+contrasts <- list(
+  KO_vs_WT_3wk=c("group","KO_3wk","WT_3wk"),
+  KO_vs_WT_4mo=c("group","KO_4mo","WT_4mo"),
+  KO_vs_WT_8mo=c("group","KO_8mo","WT_8mo")
+)
+for (nm in names(contrasts)) {
+  write_result(results(dds,contrast=contrasts[[nm]],alpha=0.05),paste0(nm,".csv"))
+}
+# Difference in genotype effect between ages (interaction-like contrasts).
+write_result(results(dds,contrast=list(c("group_KO_4mo","group_WT_3wk"),
+                                        c("group_WT_4mo","group_KO_3wk"))),
+             "difference_in_KO_effect_4mo_vs_3wk.csv")
+write_result(results(dds,contrast=list(c("group_KO_8mo","group_WT_3wk"),
+                                        c("group_WT_8mo","group_KO_3wk"))),
+             "difference_in_KO_effect_8mo_vs_3wk.csv")
+
+panels <- list(
+  MITF_TFE=c("Mitf","Tfeb","Tfe3","Mcoln1","Atp6v1a","Ctsb","Ctsd","Apoe"),
+  lysosome=c("Cst7","Lgals3","Cd68","Clec7a","Lamp1","Lamp2","Npc1","Npc2","Clcn7"),
+  ECS_GPR=c("Gpr18","Cnr2","Cnr1","Faah","Mgll","Gpr55","Gpr65"),
+  inflammation=c("Nlrc5","Stat1","Isg15","Il1b","Tlr2","Nod2","Ifitm1","Rnf213")
+)
+for (nm in names(panels)) {
+  for (contrast_name in names(contrasts)) {
+    f <- file.path(outdir,paste0(contrast_name,".csv"))
+    x <- read.csv(f,stringsAsFactors=FALSE)
+    write.csv(x[x$gene_id %in% panels[[nm]],,drop=FALSE],
+              file.path(outdir,paste0("panel_",nm,"_",contrast_name,".csv")),row.names=FALSE)
+  }
+}
+capture.output(sessionInfo(),file=file.path(outdir,"sessionInfo.txt"))
+writeLines(c(
+  "This script analyzes the supplied GSE278449 temporal microglia matrix.",
+  "Confirm count-file provenance, gene annotation, and biological sample identity before interpreting results.",
+  "Age groups have small and unequal biological n; especially 4-month groups have n=2 per genotype.",
+  "No causal inference about GPR18 or MITF/TFE is possible from this dataset alone.",
+  "The script was not executed as part of the repository update."
+),file.path(outdir,"INTERPRETATION_LIMITS.txt"))
+cat("Completed. Review QC, group sizes, sample provenance and all contrasts before interpretation.\n")
