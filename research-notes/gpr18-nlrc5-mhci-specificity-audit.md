@@ -69,3 +69,8 @@ The strongest current signal is GPR18–Nlrc5 co-expression, not a coordinated M
 ## Data provenance
 
 Source: archived `MOLITOR_GPR18_MHC_audit.csv` in the MOLITOR GPR18 analysis package. Values reproduced from the supplied audit table; no new raw-count model was fitted in this update.
+
+
+## Statistical follow-up: partial-correlation degrees of freedom
+
+A separate code review identified an off-by-one error in the archived partial-correlation test degrees of freedom. The effect estimates are unchanged, but the p-values and q-values have been recalculated from the archived correlations using the conventional `n - rank(nuisance design) - 2` degrees of freedom. See the [correction note](gse173337-network-audit-2026-12-06/partial-correlation-df-correction.md) and [corrected analysis script](gse173337-network-audit-2026-12-06/molitor_gpr18_nlrc5_partial.py). The corrected script has been committed but still needs to be run against the original local matrices; the recalculated values are not yet a full raw-matrix reproduction.
