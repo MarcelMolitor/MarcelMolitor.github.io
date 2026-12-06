@@ -9,6 +9,10 @@ on:
       - "research-notes/gse278449_*_manifest.csv"
   workflow_dispatch:
 
+concurrency:
+  group: gse278449-reanalysis
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
