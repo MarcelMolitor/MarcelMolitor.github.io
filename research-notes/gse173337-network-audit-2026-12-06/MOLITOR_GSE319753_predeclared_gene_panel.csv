@@ -1,0 +1,20 @@
+module,gene,direction_in_Gpr18_deficient_macrophages,evidence_level,source_note
+lysosome_phagocytosis,Ctsd,decreased,source_paper_RNAseq_DEG,cluster 1
+lysosome_phagocytosis,Atp6v1c1,decreased,source_paper_RNAseq_DEG,cluster 1
+lysosome_phagocytosis,Cd68,decreased,source_paper_RNAseq_DEG,cluster 1
+lysosome_phagocytosis,Gpnmb,decreased,source_paper_RNAseq_DEG_and_RTqPCR,cluster 1; qPCR validated
+lipid_resolution,Nr1h3,decreased,source_paper_RNAseq_DEG_and_RTqPCR,cluster 1; qPCR validated
+lipid_resolution,Pparg,decreased,source_paper_RNAseq_DEG_and_RTqPCR,cluster 1; qPCR validated
+lipid_resolution,Egr2,decreased,source_paper_RNAseq_DEG_and_RTqPCR,cluster 1; qPCR validated
+tissue_repair,Igf1,decreased,source_paper_RNAseq_DEG_and_RTqPCR,cluster 1; qPCR validated
+tissue_repair,Gdf15,decreased,source_paper_RNAseq_DEG_and_RTqPCR,cluster 1; qPCR validated
+IFN_inflammation,Gbp2,increased,source_paper_RNAseq_DEG,cluster 2
+IFN_inflammation,Gbp3,increased,source_paper_RNAseq_DEG,cluster 2
+IFN_inflammation,Stat2,increased,source_paper_RNAseq_DEG,cluster 2
+IFN_inflammation,Ifi47,increased,source_paper_RNAseq_DEG,cluster 2
+antigen_presentation,Nlrc5,not_reported,predeclared_target_to_check,not asserted as a source-paper DEG
+antigen_presentation,Ciita,not_reported,predeclared_target_to_check,not asserted as a source-paper DEG
+antigen_presentation,B2m,not_reported,predeclared_target_to_check,not asserted as a source-paper DEG
+antigen_presentation,Tap1,not_reported,predeclared_target_to_check,not asserted as a source-paper DEG
+ECS_bridge,Cnr2,not_reported,predeclared_target_to_check,not asserted as a source-paper DEG
+ECS_bridge,Gpr18,conditional_genotype,predeclared_target_to_check,confirm target coverage; no new result computed
