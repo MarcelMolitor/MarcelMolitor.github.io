@@ -1,0 +1,5 @@
+matrix,model,loo_min,loo_max,positive_count
+corrected,typeII_GPR65,0.404168,0.727171,27
+corrected,typeI_typeII_MHC10_GPR65,0.534665,0.822009,27
+lognorm,typeII_GPR65,0.708740,0.823378,27
+lognorm,typeI_typeII_MHC10_GPR65,0.542092,0.742906,27
