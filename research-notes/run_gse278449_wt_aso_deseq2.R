@@ -44,6 +44,27 @@ for(nm in names(contrasts)){
   z<-z[order(z$padj,na.last=TRUE),]
   write.csv(z,file.path(args[3],paste0(nm,".csv")),row.names=FALSE)
 }
+
+# Sensitivity model: use GEO aso_group as a blocking factor only if the
+# four groups represent matched experimental batches. Primary model above
+# remains unblocked until this interpretation is confirmed from the paper.
+m$aso_group <- factor(m$aso_group)
+blocked_design <- model.matrix(~ aso_group + intervention, data=m)
+if(qr(blocked_design)$rank == ncol(blocked_design)) {
+  dds_blocked <- DESeqDataSetFromMatrix(cts,m,design=~aso_group+intervention)
+  dds_blocked <- dds_blocked[rowSums(counts(dds_blocked)>=10)>=2,]
+  dds_blocked <- DESeq(dds_blocked)
+  for(nm in names(contrasts)){
+    z<-as.data.frame(results(dds_blocked,contrast=contrasts[[nm]],alpha=.05));z$gene_id<-rownames(z)
+    z<-z[order(z$padj,na.last=TRUE),]
+    write.csv(z,file.path(args[3],paste0(nm,"_blocked_sensitivity.csv")),row.names=FALSE)
+  }
+  writeLines("Blocked sensitivity model (~ aso_group + intervention) completed; compare against unblocked primary results.",
+             file.path(args[3],"BLOCKED_SENSITIVITY_NOTE.txt"))
+} else {
+  writeLines("Blocked sensitivity design is rank deficient; not fitted.",
+             file.path(args[3],"BLOCKED_SENSITIVITY_NOTE.txt"))
+}
 norm<-counts(dds,normalized=TRUE)
 write.csv(data.frame(gene_id=rownames(norm),norm,check.names=FALSE),file.path(args[3],"WT_normalized_counts.csv"),row.names=FALSE)
 capture.output(sessionInfo(),file=file.path(args[3],"sessionInfo.txt"))
