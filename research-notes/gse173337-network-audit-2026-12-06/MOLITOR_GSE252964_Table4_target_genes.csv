@@ -1,0 +1,11 @@
+gene,avg_log2FC_WT_vs_CB2R_KO,p_val,p_val_adj,interpretation,source
+Gpr18,-0.01478,0.486834,1,no_DE_signal,Supplemental Table 4 p.578
+Nlrc5,-0.17247,1.12e-11,3.61e-7,higher_in_CB2R_KO_below_abs_log2FC_0.2_cutoff,Supplemental Table 4 p.658
+Ctsd,0.216533,1.8e-22,5.81e-18,higher_in_WT_passes_abs_log2FC_0.2_and_adjP_0.01,Supplemental Table 4 p.515
+Cd63,0.244056,2.49e-14,8.03e-10,higher_in_WT_passes_abs_log2FC_0.2_and_adjP_0.01,Supplemental Table 4 p.515
+Hexb,0.197257,1.77e-52,5.72e-48,higher_in_WT_below_abs_log2FC_0.2_cutoff,Supplemental Table 4 p.516
+Ctsl,0.163008,2.52e-19,8.13e-15,higher_in_WT_below_abs_log2FC_0.2_cutoff,Supplemental Table 4 p.516
+Lamp1,0.139146,4.71e-14,1.52e-9,higher_in_WT_below_abs_log2FC_0.2_cutoff,Supplemental Table 4 p.517
+Npc2,0.137632,7e-15,2.26e-10,higher_in_WT_below_abs_log2FC_0.2_cutoff,Supplemental Table 4 p.517
+Laptm5,0.08347,1.38e-8,0.000446,higher_in_WT_below_abs_log2FC_0.2_cutoff,Supplemental Table 4 p.521
+Atp6v0c,0.117983,4.81e-7,0.015531,higher_in_WT_adjP_above_0.01,Supplemental Table 4 p.518
