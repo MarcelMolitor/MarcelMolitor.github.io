@@ -47,7 +47,7 @@ Do not use a model with an interaction if the sample count/design is too sparse 
 - Nlrp3, Pycard, Casp1, Il1b, Il18
 
 ### Lysosome / endolysosomal family
-- Lamp1 (Laptm5? verify symbol separately), Lamp2
+- Lamp1, Lamp2, Laptm5 (analyze as distinct genes where present)
 - Ctsb, Ctsd, Ctsl
 - Npc1, Npc2
 - selected Atp6v subunits, selected lysosomal trafficking genes
