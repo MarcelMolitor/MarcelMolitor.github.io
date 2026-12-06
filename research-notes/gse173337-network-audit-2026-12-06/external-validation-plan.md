@@ -93,3 +93,17 @@ Do not start a full FASTQ download before the sample sheet, total data volume, a
 - iSeq official repository and GSA metadata/download documentation: https://github.com/BioOmics/iSeq
 - Chao et al. (2024), iSeq: https://doi.org/10.1093/bioinformatics/btae641
 - GSA CRA048855 data link: https://ngdc.cncb.ac.cn/gsa/s/Ew20X8gd
+
+## MOLITOR metadata audit helper added
+
+A small inventory script is now committed at `audit_cra_metadata.py`. After obtaining the two iSeq metadata files, run:
+
+```bash
+python audit_cra_metadata.py CRA048855.metadata.csv CRA048855.metadata.xlsx
+```
+
+It inventories workbook sheets, headers, identifier duplication, and likely grouping fields, then writes a text report and CSV inventory. It deliberately does not infer animal-level n from run rows or perform expression statistics. This is a quality-control aid, not a substitute for checking the publication and the actual Sample → Experiment → Run relationships.
+
+Repository file: https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research-notes/gse173337-network-audit-2026-12-06/audit_cra_metadata.py
+
+**Execution status:** script committed, not yet run because the CRA048855 metadata files are not present in the current workspace. No metadata or count data are claimed as downloaded.
