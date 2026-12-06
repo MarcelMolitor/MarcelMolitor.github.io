@@ -1,0 +1,53 @@
+# GPR18-associated transcriptional patterns in public microglia RNA-seq datasets identify NLRC5 as a candidate for further study
+
+Marcel Molitor — MOLITOR Research — 6 December 2026
+
+DRAFT v0.1.4 — not peer reviewed; not yet approved for deposit. Proposed manuscript license: CC BY 4.0.
+
+## Abstract
+
+We explored GPR18-associated transcriptional variation in public mouse and human microglia RNA-seq datasets. In the discovery dataset GSE173337 (27 samples), NLRC5 and Aars were the only two of 15,936 annotated targets meeting BH q<0.05 in both preprocessing representations. In the independent mouse dataset GSE90046 (21 samples), the planned six-cell genotype-by-treatment model showed positive GPR18–Nlrc5 correlation (r=0.522) but did not pass the two-target BH threshold (q=0.076). After adjustment for raw library size and detected-gene count, the association increased (r=0.753; q=0.00372 within the two-target model; q=0.0144 across 12 model-target tests). It remained positive after one or two expression PCs were added. Aars1 was not robust. In GSE173337, the GPR18–NLRC5 association remained positive after adjustment for a broad 77-gene GO:0034340 proxy (r=0.615/0.677 with additional GPR65 adjustment) and a compact six-gene interferon proxy (r=0.740/0.773). The six-gene panel is nested within the broad set and the two proxies are not independent. In the human dataset GSE249315 (398 samples), the initial GPR18–NLRC5 association (r=0.345) was sensitive to additional QC/global-expression adjustment. Human inference also remains provisional because 69 parsed donor prefixes have not been reconciled with 67 reported donors. These secondary analyses identify NLRC5 as a candidate for further study, not an established GPR18 target or evidence of CB2-dependent regulation.
+
+## External mouse QC sensitivity
+
+The uploaded GSE90046_RAW.tar archive contained 21 per-sample count tables with numeric NCBI Gene IDs. Gpr18 (110168), Nlrc5 (434341), and Aars1 (234734) mappings were checked against NCBI Gene. Nineteen blank-ID/blank-count rows were removed; 16,205 valid numeric gene IDs remained. Counts were converted to log2(CPM+1). GEO metadata define six genotype-by-treatment cells: LysMCre-C/EBPβfl/fl versus C/EBPβfl/fl, each under vehicle, LPS, or LPS+IFNγ. QC sensitivity models additionally included standardized log10 raw library total and detected-gene count. PCA sensitivity used the top 2,000 residual-variance genes after six-cell and QC adjustment, excluding Gpr18, Nlrc5, and Aars1; one or two PCs were added. Approximate partial-correlation t tests were used. BH was applied within each two-target model and across all 12 model-target tests as a sensitivity analysis.
+
+| Model | df | GPR18–NLRC5 r | p | pairwise BH q | across-12 BH q | GPR18–AARS1 r | p |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Six genotype-treatment cells | 14 | 0.522 | 0.0382 | 0.0764 | 0.0764 | -0.335 | 0.2045 |
+| + library size + detected genes | 12 | 0.753 | 0.00186 | 0.00372 | 0.0144 | -0.419 | 0.1357 |
+| + QC + PC1 | 11 | 0.759 | 0.00263 | 0.00526 | 0.0144 | -0.085 | 0.7837 |
+| + QC + PC1 + PC2 | 10 | 0.764 | 0.00383 | 0.00765 | 0.0144 | -0.133 | 0.6806 |
+
+The planned six-cell model alone did not pass its two-target BH threshold. The positive NLRC5 association strengthened after these particular QC adjustments and remained significant under the 12-test BH sensitivity. AARS1 was not supported. The suffix-block models are exploratory because GEO does not verify repeated suffixes as paired biological units.
+
+## Interferon-proxy sensitivity in GSE173337
+
+The broad GO:0034340 source list contained 78 genes; NLRC5 was removed before constructing a 77-gene proxy. GPR18 and GPR65 were not members of the source list. A compact six-gene proxy (IRF7, ISG15, IFIT1, IFIT3, MX1, OAS1A), transferred from the human analysis, was also tested. These six genes are a subset of the broad proxy, so the two proxy definitions overlap and are not independent. Genes were centered within the eight genotype-by-treatment cells and standardized before averaging. GPR18 and NLRC5 were residualized against each proxy, optionally also against GPR65. Approximate tests used 17 or 16 residual degrees of freedom; BH was applied across eight proxy/model/matrix tests.
+
+| Matrix | Proxy | Additional adjustment | Partial r | p | BH q across 8 |
+|---|---|---|---:|---:|---:|
+| Batch-corrected | GO:0034340 (77 genes) | None | 0.701 | 0.000824 | 0.00110 |
+| Batch-corrected | GO:0034340 (77 genes) | GPR65 | 0.615 | 0.006652 | 0.00665 |
+| Batch-corrected | Six-gene panel | None | 0.815 | 0.000022 | 0.000087 |
+| Batch-corrected | Six-gene panel | GPR65 | 0.740 | 0.000449 | 0.000718 |
+| log2(normalized count + 1) | GO:0034340 (77 genes) | None | 0.771 | 0.000113 | 0.000300 |
+| log2(normalized count + 1) | GO:0034340 (77 genes) | GPR65 | 0.677 | 0.002009 | 0.00230 |
+| log2(normalized count + 1) | Six-gene panel | None | 0.839 | 0.000007 | 0.000057 |
+| log2(normalized count + 1) | Six-gene panel | GPR65 | 0.773 | 0.000170 | 0.000341 |
+
+The compact proxy correlated modestly with GPR18 (r=0.275/0.352) and NLRC5 (r=0.101/0.274), whereas the broad proxy correlated more strongly with both (GPR18 r=0.616/0.625; NLRC5 r=0.578/0.576). Leave-one-sample-out partial correlations were positive for all 27 exclusions in every model. Leave-one-gene-out compact-proxy tests retained positive correlations; with GPR65 adjustment, ranges were 0.721–0.754 and 0.758–0.779 in the two matrices.
+
+This indicates that the GPR18–NLRC5 coexpression signal was not removed by these particular interferon-proxy adjustments. It does not establish independence from all interferon biology, causal mediation, direct receptor regulation or GPR18 function. Proxy adjustment is not causal mediation; the compact set is nested within the broad set; the sample size is small; and the two matrices are alternate representations of one experiment.
+
+The detailed audit, reproducibility script and sensitivity tables are available at `gpr18-nlrc5-interferon-proxy-sensitivity.md` in this research-notes directory.
+
+## Human analysis and limitations
+
+The initial human GPR18–NLRC5 association was sensitive to additional QC/global-expression adjustment and should not be described as robust cross-species validation. Human sample metadata remain provisional because 69 parsed donor prefixes have not been reconciled with 67 reported donors. The selected LPS-versus-IFNγ contrast was sensitive to IFN-proxy adjustment.
+
+NLRC5 is a candidate for further study, not an established GPR18 target. Correlation does not establish direct regulation, receptor causality, or CB2 dependence. GSE90046 perturbs C/EBPβ, not GPR18 or CB2. Its sample size is small (n=21); raw library size and detected-gene count are QC proxies; PCs may capture biological as well as technical variation; and PC models have only 10–11 residual degrees of freedom. The studies differ in preprocessing, perturbations, sample composition and adjustment; no pooled meta-analytic effect is estimated. Independent functional validation remains necessary.
+
+## Data and code availability
+
+Original data: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337 ; https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE90046 ; https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE249315 . The GSE90046 quality audit and reproducible script are available in the same research-notes directory. Original matrices are not redistributed. Code licensing is not yet finalized. No Zenodo DOI has been minted for this draft.
