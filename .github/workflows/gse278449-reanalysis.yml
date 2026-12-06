@@ -1,0 +1,60 @@
+name: GSE278449 reproducible reanalysis
+
+on:
+  push:
+    paths:
+      - ".github/workflows/gse278449-reanalysis.yml"
+      - "research-notes/run_gse278449_*.R"
+      - "research-notes/gse278449_*_manifest.csv"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.4"
+
+      - name: Install DESeq2
+        run: |
+          Rscript -e 'install.packages("BiocManager", repos="https://cloud.r-project.org")'
+          Rscript -e 'BiocManager::install("DESeq2", ask=FALSE, update=FALSE)'
+
+      - name: Download official GEO count matrices
+        run: |
+          mkdir -p data results
+          curl -fL --retry 3 "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE278nnn/GSE278449/suppl/GSE278449_WT_SgshKO_rnaseq_raw.txt.gz" -o data/GSE278449_WT_SgshKO_rnaseq_raw.txt.gz
+          curl -fL --retry 3 "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE278nnn/GSE278449/suppl/GSE278449_WT_rnaseq_aso_raw.csv.gz" -o data/GSE278449_WT_rnaseq_aso_raw.csv.gz
+          curl -fL --retry 3 "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE278nnn/GSE278449/suppl/GSE278449_SgshKO_rnaseq_aso_raw.csv.gz" -o data/GSE278449_SgshKO_rnaseq_aso_raw.csv.gz
+          sha256sum data/* > results/SHA256SUMS.txt
+
+      - name: Run age-stratified baseline analysis
+        run: |
+          Rscript research-notes/run_gse278449_sgsh_deseq2.R data/GSE278449_WT_SgshKO_rnaseq_raw.txt.gz research-notes/gse278449_sgsh_microglia_manifest.csv results/baseline
+
+      - name: Run WT single-factor ASO analysis
+        run: |
+          Rscript research-notes/run_gse278449_wt_aso_deseq2.R data/GSE278449_WT_rnaseq_aso_raw.csv.gz research-notes/gse278449_wt_aso_manifest.csv results/wt_aso
+
+      - name: Run SgshKO combined MITF+TFE3 ASO analysis
+        run: |
+          Rscript research-notes/run_gse278449_sgshko_combo_deseq2.R data/GSE278449_SgshKO_rnaseq_aso_raw.csv.gz research-notes/gse278449_sgshko_combo_manifest.csv results/sgshko_combo
+
+      - name: Upload reproducible results and QC
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GSE278449-reanalysis-${{ github.run_number }}
+          path: |
+            results/
+          if-no-files-found: warn
+          retention-days: 30
