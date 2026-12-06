@@ -16,7 +16,8 @@ https://ftp.ncbi.nlm.nih.gov/geo/series/GSE278nnn/GSE278449/suppl/GSE278449_WT_S
 ## Repository files
 
 - `gse278449_sgsh_microglia_manifest.csv`: 22 sample IDs and group labels taken from GEO sample titles.
-- `run_gse278449_sgsh_deseq2.R`: strict input checks and age-stratified DESeq2 comparisons.
+- `run_gse278449_sgsh_deseq2.R`: strict input checks, audited baseline subset selection and age-stratified DESeq2 comparisons.
+- `gse278449_aso_tf_perturbation_manifest.csv`: separate metadata manifest for the 36 ASO/TF perturbation samples.
 - `GSE278449_REANALYSIS_README.md`: this guide.
 
 ## Download on Windows PowerShell
@@ -43,7 +44,7 @@ The runner stops if sample IDs differ, values are not raw integers, or the desig
 
 GSE278449 contains **58 GEO samples in total**, not just the 22 age/genotype samples in this manifest. The first 22 samples (GSM8546775–GSM8546796) are the baseline WT/SgshKO age series used here. The remaining 36 samples (GSM8546797–GSM8546832) are separate antisense-oligonucleotide / transcription-factor perturbation experiments (including NTC, combo, MITF, TFEB and TFE3 conditions). They are intentionally excluded from this first age-stratified analysis because they are a different experimental design.
 
-The runner requires an exact match between the matrix columns and the 22-row manifest. If the supplementary count matrix includes the additional perturbation samples, it will stop rather than silently discard them. In that case, create and review a separate manifest and a separate model for the ASO/TF experiments; do not mix these samples into the age-series contrasts.
+The runner requires an exact match between the matrix columns and the 22-row manifest. The runner now explicitly selects the 22 manifest-listed baseline samples and writes a `SAMPLE_SUBSET_AUDIT.txt` documenting the 36 excluded ASO/TF samples. It rejects any other unexpected columns. A separate 36-row manifest for the ASO/TF arm is provided; these samples must be analyzed with a separate design, never mixed into the age-series contrasts.
 
 ## Groups represented
 
@@ -66,3 +67,8 @@ Gene panels are exploratory and must be checked against the exact gene-ID conven
 **The matrix was identified on GEO but was not downloaded or analyzed during this repository update.** The R script has not been executed against the source matrix. No differential-expression findings are claimed here.
 
 GSE278449 is bulk RNA-seq of sorted microglia. It is not a GPR18 perturbation experiment. Any overlap with GSE173337 is cross-study convergence, not proof of GPR18→MITF/TFE causality. Confirm sample metadata and count-file layout before interpreting results.
+## Separate ASO / transcription-factor perturbation arm
+
+The GEO sample titles identify 36 additional samples: SgshKO NTC/combo arms in two ASO groups (GSM8546797–GSM8546812) and WT PBS/NTC/Mitf/Tfeb/Tfe3 arms across four groups (GSM8546813–GSM8546832). Their sample labels are recorded in `gse278449_aso_tf_perturbation_manifest.csv`.
+
+This is a manifest transcription from public GEO sample titles, not an independently verified treatment protocol. Before statistical modeling, inspect the GSM-level metadata and the paper's methods/supplement to establish what the ASO groups and combo treatment represent, whether replicate blocks are paired, and which contrasts are scientifically estimable. Do not treat the WT and SgshKO arms as one simple factorial design: their intervention structures differ.
