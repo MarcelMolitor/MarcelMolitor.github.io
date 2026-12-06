@@ -38,6 +38,17 @@ jobs:
           curl -fL --retry 3 "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE278nnn/GSE278449/suppl/GSE278449_SgshKO_rnaseq_aso_raw.csv.gz" -o data/GSE278449_SgshKO_rnaseq_aso_raw.csv.gz
           sha256sum data/* > results/SHA256SUMS.txt
 
+      - name: Inspect downloaded count matrix schema
+        run: |
+          python - <<'PY'
+          import gzip, csv
+          p="data/GSE278449_WT_SgshKO_rnaseq_raw.txt.gz"
+          with gzip.open(p,"rt") as f:
+              reader=csv.reader(f,delimiter="\\t")
+              for i,row in zip(range(4),reader):
+                  print("MATRIX_ROW",i,repr(row[:12]),"TOTAL_COLUMNS",len(row))
+          PY
+
       - name: Run age-stratified baseline analysis
         run: |
           Rscript research-notes/run_gse278449_sgsh_deseq2.R data/GSE278449_WT_SgshKO_rnaseq_raw.txt.gz research-notes/gse278449_sgsh_microglia_manifest.csv results/baseline
