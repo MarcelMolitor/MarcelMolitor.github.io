@@ -44,7 +44,7 @@ jobs:
           import gzip, csv
           p="data/GSE278449_WT_SgshKO_rnaseq_raw.txt.gz"
           with gzip.open(p,"rt") as f:
-              reader=csv.reader(f,delimiter="\\t")
+              reader=csv.reader(f,delimiter="\t")
               for i,row in zip(range(4),reader):
                   print("MATRIX_ROW",i,repr(row[:12]),"TOTAL_COLUMNS",len(row))
           PY
