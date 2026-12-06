@@ -1,0 +1,17 @@
+sample_id,genotype,aso_group,intervention,replicate_block
+GSM8546797,SgshKO,grp1,ntc,1
+GSM8546798,SgshKO,grp1,ntc,2
+GSM8546799,SgshKO,grp1,ntc,3
+GSM8546800,SgshKO,grp1,ntc,4
+GSM8546801,SgshKO,grp1,combo,1
+GSM8546802,SgshKO,grp1,combo,2
+GSM8546803,SgshKO,grp1,combo,3
+GSM8546804,SgshKO,grp1,combo,4
+GSM8546805,SgshKO,grp2,ntc,1
+GSM8546806,SgshKO,grp2,ntc,2
+GSM8546807,SgshKO,grp2,ntc,3
+GSM8546808,SgshKO,grp2,ntc,4
+GSM8546809,SgshKO,grp2,combo,1
+GSM8546810,SgshKO,grp2,combo,2
+GSM8546811,SgshKO,grp2,combo,3
+GSM8546812,SgshKO,grp2,combo,4
