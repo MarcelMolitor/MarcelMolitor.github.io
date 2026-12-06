@@ -21,7 +21,7 @@ if(!all(m$age %in% c("3wk","4mo","8mo"))) stop("Unexpected age label.")
 
 tab<-read.delim(counts_file,check.names=FALSE,stringsAsFactors=FALSE,quote="",comment.char="")
 if(ncol(tab)<10) stop("Unexpected matrix shape; expected annotation columns plus sample columns.")
-meta_cols<-c("chr","start","end","strand","Length","Copies","Annotation/Divergence")
+meta_cols<-c("Transcript/RepeatID","chr","start","end","strand","Length","Copies","Annotation/Divergence")
 if(!all(meta_cols %in% names(tab))) {
  writeLines(paste("Observed columns:",paste(names(tab),collapse=" | ")),file.path(outdir,"MATRIX_SCHEMA_MISMATCH.txt"))
  stop("Expected feature annotation columns are absent; inspect MATRIX_SCHEMA_MISMATCH.txt.")
@@ -41,14 +41,15 @@ if(anyNA(selected)) {
 }
 if(length(selected)!=nrow(m)||anyDuplicated(selected)) stop("Sample mapping is not one-to-one.")
 extra<-setdiff(sample_cols,selected)
-if(length(extra)!=36) {
- writeLines(c(paste("Expected 36 separate ASO/TF columns; observed",length(extra)),
-              paste(extra,collapse=" | ")),file.path(outdir,"MATRIX_SUBSET_AUDIT.txt"))
- stop("Unexpected number of non-baseline sample columns; review matrix design.")
+if(length(sample_cols)!=22 || length(extra)!=0) {
+ writeLines(c(paste("Expected exactly 22 baseline sample columns; observed",length(sample_cols)),
+              paste("Unmatched columns:",paste(extra,collapse=" | "))),
+            file.path(outdir,"MATRIX_SUBSET_AUDIT.txt"))
+ stop("Baseline matrix does not contain exactly the 22 manifest samples.")
 }
 writeLines(c("Baseline samples mapped by exact GEO-derived column prefixes.",
              paste("Included:",paste(selected,collapse=" | ")),
-             paste("Excluded ASO/TF columns:",paste(extra,collapse=" | "))),
+             "No additional sample columns are present in this baseline matrix."),
            file.path(outdir,"SAMPLE_SUBSET_AUDIT.txt"))
 
 m$matrix_column<-selected
@@ -60,7 +61,7 @@ storage.mode(cts)<-"integer"
 
 # The deposited table is feature-annotated (chr/start/end/strand/Length/Copies/
 # Annotation-Divergence). Use a stable composite feature ID, preserving annotation.
-feature_id<-paste(tab$chr,tab$start,tab$end,tab$strand,tab[["Annotation/Divergence"]],sep=":")
+feature_id<-as.character(tab[["Transcript/RepeatID"]])
 feature_id<-make.unique(as.character(feature_id))
 rownames(cts)<-feature_id
 feature_annotation<-data.frame(feature_id=feature_id,chr=tab$chr,start=tab$start,end=tab$end,
