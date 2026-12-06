@@ -116,3 +116,10 @@ Workflow file: https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/mai
 
 **Execution status:** no workflow run is currently visible for the workflow-creation commit. The presence of the workflow file is not evidence that the analysis ran. Check the repository's Actions tab and confirm Actions are enabled; only then can the artifact be treated as an actual analysis result.
 
+
+## Matrix-column mapping correction
+
+The first automated run downloaded all three supplementary matrices and installed DESeq2 successfully, but the baseline runner stopped because the matrix column headers were not GSM accessions. The GEO sample viewer lists both GSM IDs and sample titles (for example, `GSM8546775` → `WT_3wks_rep1`). The manifests now contain both identifiers, and all three runners match either the exact GSM ID or the exact GEO sample title—never fuzzy matching.
+
+The failed run produced no differential-expression results. Its mismatch audit is retained in GitHub Actions artifact `GSE278449-reanalysis-3`. The updated workflow is rerunning with the corrected mapping.
+
