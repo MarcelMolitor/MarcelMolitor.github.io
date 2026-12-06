@@ -20,6 +20,7 @@ def main():
  for gid,row in n[["SYMBOL","GENETYPE"]].iterrows():
   if row.GENETYPE=="protein_coding" and pd.notna(row.SYMBOL): sym2ids.setdefault(row.SYMBOL,[]).append(gid)
  unique={s:sym2ids[s][0] for s in src if len(sym2ids.get(s,[]))==1}
+ allmap={s:ids[0] for s,ids in sym2ids.items() if len(ids)==1}
  excluded={"Nlrc5","Gpr18","Gpr65"}
  type2=[s for s in unique if s not in excluded]
  go1=pd.read_csv(P/"MOLITOR_GO0034340.csv")
@@ -28,7 +29,7 @@ def main():
  mapdf=pd.DataFrame({"SYMBOL":src,"available_in_matrix":[s in unique for s in src],"GENEID":[unique.get(s,"") for s in src]})
  mapdf.to_csv(P/"MOLITOR_GO0034341_mapping.csv",index=False)
  overlap=sorted(set(src)&set(go1.SYMBOL))
- genes=list(dict.fromkeys([unique[s] for s in type2]+[unique[s] for s in type1]+[unique[s] for s in MHC+["Gpr18","Nlrc5","Gpr65"]]))
+ genes=list(dict.fromkeys([allmap[s] for s in type2]+[allmap[s] for s in type1]+[allmap[s] for s in MHC+["Gpr18","Nlrc5","Gpr65"]]))
  cell=m.genotype.astype(str)+"_"+m.agent.astype(str); main=[]; loo=[]
  for matrix,Y in [("corrected",c[cols]),("lognorm",np.log2(n[cols]+1))]:
   z=Y.loc[genes].to_numpy(float).copy()
@@ -36,7 +37,7 @@ def main():
   sd=z.std(axis=1,ddof=0)
   if np.any(sd==0): raise ValueError("Zero-variance gene")
   z/=sd[:,None]; L={g:z[i] for i,g in enumerate(genes)}
-  def get(s): return L[unique[s]]
+  def get(s): return L[allmap[s]]
   x,y,g65=[get(s) for s in ["Gpr18","Nlrc5","Gpr65"]]
   s1=np.vstack([get(s) for s in type1]).mean(axis=0)
   s2=np.vstack([get(s) for s in type2]).mean(axis=0)
