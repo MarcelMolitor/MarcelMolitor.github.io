@@ -77,13 +77,33 @@ contrasts <- list(
 for (nm in names(contrasts)) {
   write_result(results(dds,contrast=contrasts[[nm]],alpha=0.05),paste0(nm,".csv"))
 }
-# Difference in genotype effect between ages (interaction-like contrasts).
-write_result(results(dds,contrast=list(c("group_KO_4mo","group_WT_3wk"),
-                                        c("group_WT_4mo","group_KO_3wk"))),
+# Difference in genotype effect between ages:
+# (KO-WT at later age) - (KO-WT at 3 weeks).
+rn <- resultsNames(dds)
+coef_name <- function(level) {
+  hits <- rn[grepl(paste0("^group", level, "$"), rn)]
+  if (length(hits) != 1) stop("Cannot uniquely identify coefficient for ", level,
+                              ". Available coefficients: ", paste(rn, collapse=", "))
+  hits
+}
+wt3 <- coef_name("WT_3wk"); ko3 <- coef_name("KO_3wk")
+wt4 <- coef_name("WT_4mo"); ko4 <- coef_name("KO_4mo")
+wt8 <- coef_name("WT_8mo"); ko8 <- coef_name("KO_8mo")
+write_result(results(dds,contrast=list(c(ko4,wt3),c(wt4,ko3))),
              "difference_in_KO_effect_4mo_vs_3wk.csv")
-write_result(results(dds,contrast=list(c("group_KO_8mo","group_WT_3wk"),
-                                        c("group_WT_8mo","group_KO_3wk"))),
+write_result(results(dds,contrast=list(c(ko8,wt3),c(wt8,ko3))),
              "difference_in_KO_effect_8mo_vs_3wk.csv")
+
+# Basic sample-level QC exports.
+vsd <- vst(dds, blind=TRUE)
+pca <- plotPCA(vsd, intgroup=c("genotype","age"), returnData=TRUE)
+write.csv(pca,file.path(outdir,"PCA_coordinates.csv"),row.names=FALSE)
+qc <- data.frame(sample_id=colnames(dds),
+                 genotype=colData(dds)$genotype,
+                 age=colData(dds)$age,
+                 library_size=colSums(counts(dds,normalized=FALSE)))
+write.csv(qc,file.path(outdir,"sample_QC_library_sizes.csv"),row.names=FALSE)
+write.csv(data.frame(results_name=rn),file.path(outdir,"DESeq2_resultsNames.csv"),row.names=FALSE)
 
 panels <- list(
   MITF_TFE=c("Mitf","Tfeb","Tfe3","Mcoln1","Atp6v1a","Ctsb","Ctsd","Apoe"),
