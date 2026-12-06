@@ -131,3 +131,10 @@ Inspection of the downloaded baseline file header shows seven feature-annotation
 The baseline runner has therefore been rewritten to select samples using the exact library-name prefixes and preserve genomic feature coordinates and annotation. Its output is explicitly feature-level. Do **not** interpret rows as Gpr18, Cnr2 or other named genes unless a validated feature-to-gene annotation is available. The gene-panel export from the earlier script has been removed from the baseline analysis.
 
 The WT and SgshKO ASO matrices have separate schemas and are being inspected independently before their gene-level suitability is assumed. The latest Actions runs are still in progress; no differential-expression results are claimed yet.
+
+
+## Verified matrix header and baseline selection update
+
+The first full schema inspection shows 30 columns in the baseline matrix: eight feature-annotation columns (`Transcript/RepeatID`, `chr`, `start`, `end`, `strand`, `Length`, `Copies`, `Annotation/Divergence`) and exactly 22 sample-count columns. The 36 ASO/TF samples are **not** extra columns in this baseline file; they are supplied in two separate matrices.
+
+A subsequent run failed because the runner incorrectly expected 36 additional columns in the baseline matrix. This has been corrected: the runner now treats `Transcript/RepeatID` as the stable feature identifier, validates exactly 22 mapped baseline sample columns, and preserves the annotation fields. No differential-expression findings are available yet.
