@@ -92,3 +92,34 @@ Proceed with gene-set overlap only after sample metadata, gene identifiers and t
 ## Conclusion
 
 The new connection worth testing is not a simplistic claim that GPR18 turns lysosomes on or off. It is the more constrained possibility that GPR18-associated resolution-state transitions and MITF/TFE-driven lysosomal adaptation are partially coordinated in myeloid cells, with microglial specificity still to be demonstrated.
+
+## Addendum — GEO accessions and data-level test (6 December 2026)
+
+The Immunity study's data-availability statement identifies four GEO accessions: **GSE278447, GSE278448, GSE278449 and GSE278451**. The paper describes GSE278447 as the bulk RNA-seq of sorted WT and Sgsh−/− microglia at 3 weeks, 4 months and 8 months; Supplementary Table S1 contains TPM values and DESeq2 statistics. It reports animal-level sample sizes of 3, 4, 2, 2, 4 and 7 across the six age/genotype groups. The exact assay-to-accession mapping for GSE278448/449/451 must be confirmed from each GEO record rather than inferred from the order in the paper.
+
+### Refined testable question
+
+Do GPR18-associated candidate genes from GSE173337 show signed enrichment among the age- and genotype-dependent lysosomal-stress response in GSE278447, and are any shared candidates positioned within the MITF/TFE-associated regulatory landscape in the relevant chromatin datasets?
+
+### Data retrieval and analysis sequence
+
+1. Retrieve GEO SOFT/MINiML metadata for all four accessions; verify organism, assay, samples, genotype, age, tissue, sorted-cell identity, sex and batch.
+2. Download GSE278447 raw integer counts if deposited. If only Supplementary Table S1 TPM/DEG outputs are available, use them only for descriptive/ranked secondary comparisons; never use TPM as DESeq2 input.
+3. Reproduce the paper's age-specific Sgsh−/− versus control comparisons where raw counts and metadata support them. The 4-month groups have only n=2 each, so avoid overinterpretation and emphasize uncertainty.
+4. Compare the signed GSE173337 GPR18-associated ranked list against independently defined lysosomal-stress signatures from GSE278447. Use a prespecified enrichment method and multiple-testing correction.
+5. Inspect Gpr18 expression in GSE278448 microglial cells/states with animal-level pseudobulk, if Gpr18 is detected and sample replication permits.
+6. Confirm which of GSE278449/451 contains ATAC-seq, H3K27ac and MITF/TFEB/TFE3 ChIP-seq. Test locus-level accessibility/occupancy only after exact metadata mapping.
+7. Treat overlap as cross-model convergence, not proof of GPR18→MITF/TFE causality.
+
+### Stronger mechanistic distinction
+
+The new cross-study model has two separable arms:
+- **Inflammatory priming / resolution:** IFNγ or TLR → NF-κB/IRF1 → Gpr18 induction; myeloid GPR18 contributes to resolution-phase phenotype transitions (Mena et al., 2026; macrophages).
+- **Lysosomal stress adaptation:** SGSH deficiency → MITF/TFE-centered transcriptional and epigenetic program in microglia (Balak et al., 2026; microglia).
+
+MOL-GPR18-004 asks whether these programs converge in myeloid cells under defined conditions. Neither paper alone demonstrates a direct molecular connection between GPR18 and MITF/TFE factors.
+
+### Sources
+- Balak et al. (2026), Immunity, DOI 10.1016/j.immuni.2026.07.008; GEO data statement: https://pmc.ncbi.nlm.nih.gov/articles/PMC13510288/
+- Mena et al. (2026), PNAS, DOI 10.1073/pnas.2612173123: https://pubmed.ncbi.nlm.nih.gov/42848422/
+- GEO accessions: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278447 ; https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278448 ; https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278449 ; https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278451
