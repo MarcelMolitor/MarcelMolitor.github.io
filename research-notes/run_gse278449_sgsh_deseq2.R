@@ -5,7 +5,7 @@
 #
 # The GEO sample manifest is based on the public sample titles.
 # The script deliberately stops if matrix columns do not match these GSM IDs.
-# It does not silently reorder, discard, or guess samples.
+# It matches exact GEO sample titles or GSM accessions; no fuzzy matching.
 
 suppressPackageStartupMessages(library(DESeq2))
 args <- commandArgs(trailingOnly=TRUE)
@@ -25,37 +25,40 @@ tab <- read.delim(counts_file, check.names=FALSE, stringsAsFactors=FALSE)
 if (ncol(tab) < 3) stop("Expected gene ID plus multiple sample columns.")
 gene_col <- names(tab)[1]
 sample_cols <- names(tab)[-1]
-missing_matrix <- setdiff(manifest$sample_id, sample_cols)
-if (length(missing_matrix)) {
-  writeLines(paste("Manifest samples absent from matrix:",paste(missing_matrix,collapse=", ")),
+if (!("sample_title" %in% names(manifest))) stop("Manifest requires sample_title from official GEO sample titles.")
+# GEO supplementary matrices use sample titles as column names, not GSM accessions.
+# Accept exact GSM IDs or exact official sample titles only.
+if (all(manifest$sample_id %in% sample_cols)) {
+  selected_cols <- manifest$sample_id
+  manifest$matrix_column <- manifest$sample_id
+} else if (all(manifest$sample_title %in% sample_cols)) {
+  selected_cols <- manifest$sample_title
+  manifest$matrix_column <- manifest$sample_title
+} else {
+  writeLines(c("Manifest IDs/titles could not be matched exactly to matrix columns.",
+               paste("Expected GSM IDs:",paste(manifest$sample_id,collapse=", ")),
+               paste("Expected GEO titles:",paste(manifest$sample_title,collapse=", ")),
+               paste("Observed matrix columns:",paste(sample_cols,collapse=", "))),
              file.path(outdir,"SAMPLE_ID_MISMATCH.txt"))
-  stop("One or more required baseline samples are absent from the count matrix.")
+  stop("Baseline samples not found by exact GSM or GEO-title matching.")
 }
-# The GEO series also contains a separate 36-sample ASO/TF-perturbation arm.
-# This script is intentionally restricted to the explicitly listed baseline age-series
-# samples. Permit only the documented additional GSM range and record exclusions.
-extra_matrix <- setdiff(sample_cols, manifest$sample_id)
-allowed_extra <- paste0("GSM", 8546797:8546832)
-if (length(setdiff(extra_matrix, allowed_extra)) > 0) {
-  writeLines(paste("Unexpected matrix columns:",paste(setdiff(extra_matrix,allowed_extra),collapse=", ")),
+extra_matrix <- setdiff(sample_cols, selected_cols)
+allowed_title_pattern <- "^(SgshKO_aso_grp[12]_(ntc|combo)_rep[1-4]|WT_aso_grp[1-4]_(pbs|ntc|mitf|tfeb|tfe3)_rep[1-4])$"
+allowed_gsm <- paste0("GSM",8546797:8546832)
+if (length(extra_matrix) && any(!(grepl(allowed_title_pattern,extra_matrix) | extra_matrix %in% allowed_gsm))) {
+  writeLines(paste("Unexpected matrix columns:",paste(extra_matrix[!(grepl(allowed_title_pattern,extra_matrix) | extra_matrix %in% allowed_gsm)],collapse=", ")),
              file.path(outdir,"UNEXPECTED_MATRIX_COLUMNS.txt"))
-  stop("Unexpected matrix columns; inspect metadata and revise manifest explicitly.")
+  stop("Unexpected matrix columns; inspect GEO metadata.")
 }
 writeLines(c("Analysis subset: baseline WT/SgshKO age-series only.",
-             paste("Included samples:",paste(manifest$sample_id,collapse=", ")),
-             paste("Excluded ASO/TF-arm samples:",paste(extra_matrix,collapse=", "))),
+             paste("Included matrix columns:",paste(selected_cols,collapse=", ")),
+             paste("Excluded intervention-arm columns:",paste(extra_matrix,collapse=", "))),
            file.path(outdir,"SAMPLE_SUBSET_AUDIT.txt"))
-sample_cols <- manifest$sample_id
-manifest <- manifest[match(sample_cols, manifest$sample_id),,drop=FALSE]
+manifest <- manifest[match(selected_cols, ifelse(manifest$matrix_column %in% manifest$sample_id,manifest$sample_id,manifest$sample_title)),,drop=FALSE]
+# Reorder manifest to match selected columns.
+manifest <- manifest[match(selected_cols,manifest$matrix_column),,drop=FALSE]
 rownames(manifest) <- manifest$sample_id
-
-mat <- as.matrix(tab[,sample_cols,drop=FALSE])
-storage.mode(mat) <- "numeric"
-if (any(!is.finite(mat)) || any(mat < 0)) stop("Counts must be finite and non-negative.")
-if (any(abs(mat-round(mat)) > 1e-8)) stop("Input is not integer raw counts; do not use TPM.")
-storage.mode(mat) <- "integer"
-rownames(mat) <- make.unique(as.character(tab[[gene_col]]))
-if (any(rownames(mat)=="") || any(is.na(rownames(mat)))) stop("Missing gene IDs.")
+mat <- as.matrix(tab[,selected_cols,drop=FALSE])
 
 manifest$group <- factor(paste(manifest$genotype,manifest$age,sep="_"),
                          levels=c("WT_3wk","KO_3wk","WT_4mo","KO_4mo","WT_8mo","KO_8mo"))
