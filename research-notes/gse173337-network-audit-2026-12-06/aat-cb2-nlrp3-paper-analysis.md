@@ -57,3 +57,22 @@ In activated microglia, CNR2-associated signaling may modulate an AAT/Serpina1 r
 ## Short conclusion
 
 Feng et al. provide a promising mechanistic bridge: Cnr2 deficiency is associated with stronger Serpina1/AAT responses after α-syn challenge, while AAT attenuates Ca2+/calpain/NLRP3-related outcomes in a CB2-associated manner. For MOLITOR, this elevates AAT/Serpina1 and NLRP3/calpain above speculative V-ATPase links as the next mechanistic branch to test. The lysosomal connection remains open and must be measured directly.
+
+## Targeted correction after full-text review — 2026-12-06
+
+A closer inspection of the full Results section adds an important nuance to the earlier summary: the paper **does include transmission-electron-microscopy images of microglial organelles**. The authors describe comparatively better preservation of mitochondrial morphology and less pronounced alterations in lysosome-like vesicle profiles in AAT-treated Cnr2+/+ mice, with no similar qualitative improvement in Cnr2−/− mice (Fig. 5c). However, the paper explicitly states that these are static representative electron micrographs without quantitative or functional assessment. They therefore provide qualitative ultrastructural observations, not evidence that lysosomal biogenesis, acidification, cathepsin maturation, or autophagic flux has been restored.
+
+This makes the paper more directly relevant to our lysosome question than the previous summary suggested, but it does not close the mechanistic gap. The next comparison should be: (a) lysosome-like vesicle morphology (qualitative TEM in the paper), versus (b) direct lysosomal function (not measured there). Proposed functional readouts for a future study remain calibrated lysosomal pH, cathepsin maturation/activity, galectin-3 puncta or another lysosomal membrane damage readout, and autophagic flux with appropriate controls.
+
+### Additional methodological cautions from the full text
+
+- The acute RNA-seq used bulk nucleus-accumbens tissue collected 2 h after fibrillar α-syn or PBS; the four Serpina1 family transcripts were nominated from this screen. The authors explicitly state that this acute experiment does not establish a temporal progression to their separate chronic AAV–α-syn model.
+- The animal methods identify B6.129P2-Cnr2tm1Dgen/J knockout mice and WT/KO littermates, and only male mice were studied. The littermate design is useful for controlling background in this study but limits generalization across sex and cell-specific Cnr2 function.
+- AAT immunoreactivity colocalized predominantly with Iba1-positive cells, but the authors state that this cannot distinguish local synthesis from uptake/retention of extracellular AAT.
+- The SPR result is an apparent KD from immobilized AAT and recombinant CB2R fitted to a 1:1 Langmuir model. The authors explicitly do not define a physiological binding site or activation mechanism; their cAMP data do not establish conventional agonism or canonical Gi/o coupling.
+- The reported calpeptin experiment partially reproduces selected AAT-associated molecular effects, but the authors do not establish GSK-3β cleavage as an obligatory intermediate for NLRP3 regulation.
+- The article's RNA-seq data are stated to be deposited at GSA CRA048855. The landing link resolves to the GSA short URL, but sample-level metadata and matrices were not retrievable through the available browser in this pass. No MOLITOR reanalysis has been completed.
+
+### Corrected conclusion
+
+Feng et al. provide qualitative ultrastructural observations of lysosome-like vesicles alongside CB2-associated AAT/Ca2+/calpain/NLRP3 findings. They do **not** demonstrate lysosomal functional rescue. This is now a priority for a focused, quantitative follow-up, not a confirmed link between AAT and V-ATPase.
