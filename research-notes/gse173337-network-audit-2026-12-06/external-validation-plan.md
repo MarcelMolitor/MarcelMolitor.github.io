@@ -65,3 +65,31 @@ A recent independent study by Feng et al. (Molecular Biomedicine 7:180; DOI 10.1
 - Data availability: GSA CRA048855, https://ngdc.cncb.ac.cn/gsa/browse/CRA048855
 
 Deutsch: CRA048855 ist ein neuer, unabhängiger Datensatz für eine vorsichtige externe Einordnung: WT- und Cnr2-Knockout-Mäuse, α-Synuclein-Modell, RNA-Seq aus Nucleus accumbens. Er ist wegen Bulk-Gewebe, anderem Stimulus und anderem Zeitpunkt keine direkte Replikation des Mikroglia-TLR-Experiments. Die Roh-/Zähldaten und Probenmetadaten müssen vor jeder eigenen Auswertung noch geprüft werden.
+
+## CRA048855 retrieval workflow — metadata first
+
+The GSA short data link (https://ngdc.cncb.ac.cn/gsa/s/Ew20X8gd) was not directly inspectable through the browser in this review. This is an access limitation of the current review, not evidence that the data are unavailable. A documented public retrieval route is the iSeq tool (Chao et al., Bioinformatics 2024; https://github.com/BioOmics/iSeq). Its documentation states that for GSA accessions it retrieves run metadata via GSA getRunInfo and supplements project-level Sample/Experiment/Run sheets via exportExcelFile. The documented metadata-only option is `-m`; the project workbook is named `CRA*.metadata.xlsx`. The iSeq project changelog notes a 2026-10-13 v2.0.0 update for GSA bucket detection and download-link reconstruction, so use a current release (at least v2.0.0), not an older cached script.
+
+### Safe first pass (Windows 11)
+
+1. Use WSL2 or another supported Bash environment for iSeq; do not assume the Bash script runs natively in PowerShell.
+2. Install/update iSeq from the official repository and verify the installed version is at least 2.0.0.
+3. Run metadata-only retrieval first: `iseq -i CRA048855 -m`.
+4. Inspect the resulting run CSV and project XLSX (Sample, Experiment, Run sheets). Join run → experiment → sample identifiers and extract genotype, treatment, tissue, library layout, run accession, and biological replicate identifiers.
+5. Reconcile all sample counts against the article and supplementary methods. Distinguish biological samples from sequencing lanes/runs; multiple runs for one sample are technical, not biological, replicates.
+6. Only after metadata audit, inspect file sizes and checksums; then decide whether to download raw FASTQ or use a verified processed count matrix if one is supplied.
+
+Do not start a full FASTQ download before the sample sheet, total data volume, and available disk space are known. Do not invent sample assignments from figure labels. Preserve downloaded metadata, tool version, retrieval date, checksums, and exact commands in the analysis archive.
+
+### Retrieval status
+
+- Browser access to the GSA short link: not inspectable in this review.
+- iSeq-based metadata retrieval: documented route identified; **not yet executed**.
+- Sample-level replication and count matrix: still unverified.
+- MOLITOR expression reanalysis: not performed.
+
+### Retrieval references
+
+- iSeq official repository and GSA metadata/download documentation: https://github.com/BioOmics/iSeq
+- Chao et al. (2024), iSeq: https://doi.org/10.1093/bioinformatics/btae641
+- GSA CRA048855 data link: https://ngdc.cncb.ac.cn/gsa/s/Ew20X8gd
