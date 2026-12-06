@@ -138,3 +138,10 @@ The WT and SgshKO ASO matrices have separate schemas and are being inspected ind
 The first full schema inspection shows 30 columns in the baseline matrix: eight feature-annotation columns (`Transcript/RepeatID`, `chr`, `start`, `end`, `strand`, `Length`, `Copies`, `Annotation/Divergence`) and exactly 22 sample-count columns. The 36 ASO/TF samples are **not** extra columns in this baseline file; they are supplied in two separate matrices.
 
 A subsequent run failed because the runner incorrectly expected 36 additional columns in the baseline matrix. This has been corrected: the runner now treats `Transcript/RepeatID` as the stable feature identifier, validates exactly 22 mapped baseline sample columns, and preserves the annotation fields. No differential-expression findings are available yet.
+
+
+## Explicit ASO matrix-column mapping and GEO discrepancy
+
+The first raw-matrix schema inspection found that the WT ASO matrix has 20 sample columns and the SgshKO ASO matrix has 16 sample columns, each with three gene/transcript annotation columns (`ensGene`, `ensTx`, `gene`). The manifests now include a separate `matrix_column` field, and the ASO runners require an exact one-to-one match to those raw matrix headers.
+
+One discrepancy is recorded rather than hidden: GEO lists GSM8546828 as `WT_aso_grp4_pbs_rep4`, whereas the raw WT count-matrix header uses `WT_aso_grp3_pbs_rep4`. The manifest preserves the GEO sample identity and uses the observed raw-matrix column name in `matrix_column`. This sample should be cross-checked against the paper's supplementary metadata before any block-adjusted model is considered. The current WT DESeq2 design does not use replicate_block as a paired/blocking factor.
