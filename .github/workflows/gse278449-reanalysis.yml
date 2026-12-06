@@ -1,4 +1,5 @@
 name: GSE278449 reproducible reanalysis
+# Triggered by workflow changes and analysis-code updates; manual runs are also available.
 
 on:
   push:
