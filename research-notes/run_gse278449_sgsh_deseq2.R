@@ -54,7 +54,6 @@ writeLines(c("Analysis subset: baseline WT/SgshKO age-series only.",
              paste("Included matrix columns:",paste(selected_cols,collapse=", ")),
              paste("Excluded intervention-arm columns:",paste(extra_matrix,collapse=", "))),
            file.path(outdir,"SAMPLE_SUBSET_AUDIT.txt"))
-manifest <- manifest[match(selected_cols, ifelse(manifest$matrix_column %in% manifest$sample_id,manifest$sample_id,manifest$sample_title)),,drop=FALSE]
 # Reorder manifest to match selected columns.
 manifest <- manifest[match(selected_cols,manifest$matrix_column),,drop=FALSE]
 rownames(manifest) <- manifest$sample_id
