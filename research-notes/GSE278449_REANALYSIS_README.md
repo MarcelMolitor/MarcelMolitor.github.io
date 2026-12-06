@@ -72,3 +72,37 @@ GSE278449 is bulk RNA-seq of sorted microglia. It is not a GPR18 perturbation ex
 The GEO sample titles identify 36 additional samples: SgshKO NTC/combo arms in two ASO groups (GSM8546797–GSM8546812) and WT PBS/NTC/Mitf/Tfeb/Tfe3 arms across four groups (GSM8546813–GSM8546832). Their sample labels are recorded in `gse278449_aso_tf_perturbation_manifest.csv`.
 
 This is a manifest transcription from public GEO sample titles, not an independently verified treatment protocol. Before statistical modeling, inspect the GSM-level metadata and the paper's methods/supplement to establish what the ASO groups and combo treatment represent, whether replicate blocks are paired, and which contrasts are scientifically estimable. Do not treat the WT and SgshKO arms as one simple factorial design: their intervention structures differ.
+
+## ASO intervention arms — separate count matrices and models
+
+GEO provides two distinct raw count matrices for the intervention experiments:
+- WT: `GSE278449_WT_rnaseq_aso_raw.csv.gz` (20 samples)
+- SgshKO: `GSE278449_SgshKO_rnaseq_aso_raw.csv.gz` (16 samples)
+
+They must not be combined into one factorial design. The WT arm contains PBS, non-targeting control (NTC), Mitf-ASO, Tfeb-ASO and Tfe3-ASO conditions (four samples per condition). The SgshKO arm contains NTC and combined Mitf+Tfe3 ASO (four samples per condition across two labeled groups).
+
+### Separate repository inputs
+- `gse278449_wt_aso_manifest.csv` — 20 WT sample labels
+- `gse278449_sgshko_combo_manifest.csv` — 16 SgshKO sample labels
+- `run_gse278449_wt_aso_deseq2.R` — WT single-target contrasts
+- `run_gse278449_sgshko_combo_deseq2.R` — SgshKO combo-vs-NTC contrast
+
+### Download the two matrices (PowerShell)
+
+```powershell
+Invoke-WebRequest -Uri "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE278nnn/GSE278449/suppl/GSE278449_WT_rnaseq_aso_raw.csv.gz" -OutFile ".\\GSE278449_WT_rnaseq_aso_raw.csv.gz"
+Invoke-WebRequest -Uri "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE278nnn/GSE278449/suppl/GSE278449_SgshKO_rnaseq_aso_raw.csv.gz" -OutFile ".\\GSE278449_SgshKO_rnaseq_aso_raw.csv.gz"
+```
+
+Run the WT and SgshKO analyses separately:
+
+```powershell
+Rscript .\\run_gse278449_wt_aso_deseq2.R .\\GSE278449_WT_rnaseq_aso_raw.csv.gz .\\gse278449_wt_aso_manifest.csv .\\WT_ASO_results
+Rscript .\\run_gse278449_sgshko_combo_deseq2.R .\\GSE278449_SgshKO_rnaseq_aso_raw.csv.gz .\\gse278449_sgshko_combo_manifest.csv .\\SgshKO_combo_results
+```
+
+### Experimental interpretation
+
+The paper's methods describe single-target ASO treatment at 700 μg and combined treatment as 500 μg Mitf-ASO plus 500 μg Tfe3-ASO, administered intracerebroventricularly; tissue was collected 14 days later. The WT arm tests individual factor depletion. The SgshKO arm tests combined Mitf+Tfe3 depletion only. Therefore, the SgshKO contrast cannot identify the separate contribution of MITF versus TFE3, and differences between WT and SgshKO arms are not a clean genotype-by-treatment interaction because the intervention sets differ.
+
+The WT runner retains the four replicate-group labels for audit but does not assume paired blocking. The SgshKO runner includes the two aso_group labels as a blocking factor because both NTC and combo conditions occur in each group; verify this grouping against the full GEO sample records and paper supplement before final interpretation. Both scripts validate exact sample IDs and integer counts. Neither script has yet been run against the downloaded matrices in this repository update.
