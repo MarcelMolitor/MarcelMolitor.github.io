@@ -42,3 +42,12 @@ Recommended next steps:
 - Figure 7 and pooled-brain design: https://www.jci.org/articles/view/175205/figure/7
 - GEO GSE247268: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247268
 - Gasmi et al. (2024), CB2 expression in mouse brain: https://pmc.ncbi.nlm.nih.gov/articles/PMC11334370/
+
+
+## Addendum: Supplemental Table 4 inspected on 6 December 2026
+
+The full JCI supplemental PDF has now been inspected. In Supplemental Table 4 (WT versus CB2R−/− GVHD microglia), NLRC5 has avg_log2FC −0.17247 and adjusted P 3.61×10⁻⁷; the direction convention is WT versus knockout, consistent with positive Ccl3/Ccl4/Tnf values and the article's statement that those genes are WT-enriched. NLRC5 is therefore higher in CB2R−/− microglia in this published cell-level comparison, although its effect size is below the paper's |log2FC|>0.2 cutoff for the 60-gene main DEG subset. Gpr18 has avg_log2FC −0.01478 and adjusted P=1, with no differential-expression signal in the same table.
+
+Selected lysosome-associated genes are WT-enriched: Ctsd (+0.21653; adjusted P 5.81×10⁻¹⁸) and Cd63 (+0.24406; 8.03×10⁻¹⁰) pass the paper's stated fold-change and adjusted-P cutoffs. Hexb, Ctsl, Lamp1, Npc2 and Laptm5 have adjusted P<0.01 but effects below 0.2; Atp6v0c has adjusted P=0.01553. These observations suggest selected transcript-level shifts, not functional lysosomal impairment. Values were extracted from the published supplement, not recomputed from raw GEO matrices.
+
+See `gse252964-table4-gpr18-nlrc5-lysosome-extraction.md` and `MOLITOR_GSE252964_Table4_target_genes.csv` for the full extraction. The pooled-sample limitation remains unchanged.
