@@ -63,3 +63,16 @@ The primary causal contrast should be whether Cnr2 perturbation changes the NLRC
 - GEO GSE319753 (GPR18-deficient resolution-phase macrophage RNA-seq): https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE319753
 - Moe et al. 2024, JCI, DOI 10.1172/JCI175205: https://doi.org/10.1172/JCI175205
 - MOLITOR extraction of Moe et al. Supplemental Table 4: `gse252964-table4-gpr18-nlrc5-lysosome-extraction.md`
+
+
+## Addendum: directionality across the three studies
+
+A useful refinement is to compare the direction of selected lysosomal transcripts, not merely note that all studies mention lysosomes.
+
+- In the Moe et al. (2024) GVHD microglia supplement, NLRC5 is higher in the CB2R−/− group (WT-versus-knockout avg_log2FC −0.17247), while CTSD and CD63 are higher in WT. GPR18 is not differentially expressed in that table.
+- In Xu et al. (2025), NLRC5 knockdown/knockout increased several lysosomal hydrolase transcripts including Ctsd, and improved lysosomal acidification/autophagic-flux readouts in their ischemia/OGD-R model. This direction is compatible with the Moe table's inverse NLRC5-versus-CTSD expression pattern, but cross-study concordance is not causal proof.
+- In Mena et al. (2026), myeloid Gpr18 deficiency reduced Ctsd and other lysosome/phagocytosis-associated transcripts in resolution-phase macrophages. This suggests GPR18 may support a lysosome-associated resolution program in that macrophage context.
+
+The resulting candidate model is not a single linear pathway. It is that **NLRC5 may restrain selected lysosomal functions in an ischemic microglia context, whereas GPR18 may support selected lysosome/phagocytosis-associated gene expression during macrophage resolution**. CB2 deficiency in GVHD microglia is associated with higher NLRC5 and lower selected lysosomal transcripts, while GPR18 transcript abundance itself is unchanged in the published table. These may be parallel, opposing or context-specific regulatory influences. Direct interaction between CB2, GPR18 and NLRC5 has not been shown.
+
+This directional comparison is a hypothesis-generating synthesis only. The Moe dataset has pooled group libraries; the Xu and Mena studies use distinct disease and cell contexts. It would be inappropriate to infer a common causal mechanism from cross-paper directions alone.
