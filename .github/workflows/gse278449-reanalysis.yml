@@ -56,7 +56,7 @@ jobs:
               with gzip.open(path, "rt", newline="") as fh:
                   reader = csv.reader(fh, delimiter=delim)
                   for i, row in zip(range(3), reader):
-                      print("ROW", i, repr(row[:16]), "N_COLUMNS", len(row))
+                      print("ROW", i, repr(row[:40]), "N_COLUMNS", len(row))
           PY
 
       - name: Run age-stratified baseline analysis
