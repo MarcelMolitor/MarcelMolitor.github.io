@@ -63,3 +63,15 @@ Values are coefficients from the existing derived output, with BH q in parenthes
 ## Kurzfassung auf Deutsch
 
 Die vorhandene explorative 30-Test-Auswertung zeigt stimulusabhängige Interaktionsmuster: Npc2 und Lamp2 weisen negative Koeffizienten bei LPS/IFN-γ und PolyI:C, aber positive bei CpG auf. Ctsd zeigt positive Koeffizienten bei allen drei Stimuli. Gpr55 ist in dieser Auswertung bei LPS/IFN-γ und PolyI:C, nicht aber bei CpG auffällig. Das spricht gegen ein einheitliches lysosomales Antwortmuster. Die q-Werte gelten nur für die 30 vorselektierten Tests. Kleine Gruppen, mögliche Stamm-/Batch-Konfundierung und die fehlende funktionelle Validierung verhindern kausale Aussagen. Als nächster Schritt ist eine saubere Rohcount-Neuanalyse des vollständigen 27-Proben-Designs erforderlich.
+
+## Critical design audit: genotype–strain confounding
+
+The complete local sample manifest contains 27 samples in eight genotype-by-stimulus cells. WT samples are annotated as C57BL/6J, whereas CB2−/− samples are annotated as B6.Cg-Cnr2tm1Zim. This means genotype and strain/background are perfectly aligned in the manifest; they are not separately estimable from these samples. WT unstimulated controls have n=6, while the other seven cells have n=3 each. GEO lists the same 27 accessions and confirms the overall design (GSE173337).
+
+**Consequence:** no model can cleanly separate a Cnr2-deletion effect from genetic-background effects using this dataset alone. Adding both genotype and strain as fixed effects would be rank-deficient because they encode the same grouping. The interaction table above should therefore be described as a genotype/strain-associated stimulus pattern, not a CB2-specific causal effect. A DESeq2/edgeR re-fit can improve count-modeling and contrast uncertainty, but cannot resolve this structural confounding. The original paper's biological conclusions remain important context, but they do not remove the limitation of this secondary reanalysis.
+
+### Required validation design
+Use littermate controls on a matched genetic background (ideally WT and Cnr2−/− littermates), with each genotype represented under vehicle, LPS/IFN-γ, PolyI:C and CpG, and at least three independent animals per cell (preferably more after power analysis). Randomize culture/preparation and sequencing batches across all genotype×stimulus cells. For a rescue/causality test, include CB2 re-expression or a suitable pharmacological/genetic rescue arm. Keep animal as the biological unit; technical libraries are not independent replicates.
+
+### Correction to interpretation
+The current dataset supports a hypothesis-generating association between the combined genotype/background groups and stimulus-specific transcript patterns. It does **not** by itself establish that CB2 loss causes the lysosomal changes. This limitation applies to all genes and pathways in the GSE173337 comparison, not only the lysosomal panel.
