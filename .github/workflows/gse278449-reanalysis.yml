@@ -38,15 +38,21 @@ jobs:
           curl -fL --retry 3 "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE278nnn/GSE278449/suppl/GSE278449_SgshKO_rnaseq_aso_raw.csv.gz" -o data/GSE278449_SgshKO_rnaseq_aso_raw.csv.gz
           sha256sum data/* > results/SHA256SUMS.txt
 
-      - name: Inspect downloaded count matrix schema
+      - name: Inspect downloaded count matrix schemas
         run: |
           python - <<'PY'
           import gzip, csv
-          p="data/GSE278449_WT_SgshKO_rnaseq_raw.txt.gz"
-          with gzip.open(p,"rt") as f:
-              reader=csv.reader(f,delimiter="\t")
-              for i,row in zip(range(4),reader):
-                  print("MATRIX_ROW",i,repr(row[:12]),"TOTAL_COLUMNS",len(row))
+          files = [
+              ("data/GSE278449_WT_SgshKO_rnaseq_raw.txt.gz", chr(9)),
+              ("data/GSE278449_WT_rnaseq_aso_raw.csv.gz", ","),
+              ("data/GSE278449_SgshKO_rnaseq_aso_raw.csv.gz", ","),
+          ]
+          for path, delim in files:
+              print("SCHEMA_FILE", path)
+              with gzip.open(path, "rt", newline="") as fh:
+                  reader = csv.reader(fh, delimiter=delim)
+                  for i, row in zip(range(3), reader):
+                      print("ROW", i, repr(row[:16]), "N_COLUMNS", len(row))
           PY
 
       - name: Run age-stratified baseline analysis
