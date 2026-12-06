@@ -60,7 +60,7 @@ def main():
  out.to_csv(P/"MOLITOR_GPR18_NLRC5_IFNG_proxy_sensitivity.csv",index=False)
  pd.DataFrame(loo,columns=["matrix","model","loo_min","loo_max","positive_count"]).to_csv(P/"MOLITOR_GPR18_NLRC5_IFNG_proxy_LOO.csv",index=False)
  print("GO:0034341 source genes:",len(src),"mapped:",len(unique),"proxy genes after exclusions:",len(type2))
- print("Overlap with GO:0034340:",len(overlap),", excluding NLRC5")
+ print("Overlap with GO:0034340:",len(overlap),"(includes NLRC5; excluded from both scores)")
  print("Type-I/type-II score correlations:")
  print(out.to_string(index=False))
 if __name__=="__main__": main()
