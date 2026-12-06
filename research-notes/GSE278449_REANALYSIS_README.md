@@ -39,6 +39,12 @@ Rscript .\run_gse278449_sgsh_deseq2.R .\GSE278449_WT_SgshKO_rnaseq_raw.txt.gz .\
 
 The runner stops if sample IDs differ, values are not raw integers, or the design is incomplete. It does not silently reorder or drop samples.
 
+## Scope of the series and manifest
+
+GSE278449 contains **58 GEO samples in total**, not just the 22 age/genotype samples in this manifest. The first 22 samples (GSM8546775–GSM8546796) are the baseline WT/SgshKO age series used here. The remaining 36 samples (GSM8546797–GSM8546832) are separate antisense-oligonucleotide / transcription-factor perturbation experiments (including NTC, combo, MITF, TFEB and TFE3 conditions). They are intentionally excluded from this first age-stratified analysis because they are a different experimental design.
+
+The runner requires an exact match between the matrix columns and the 22-row manifest. If the supplementary count matrix includes the additional perturbation samples, it will stop rather than silently discard them. In that case, create and review a separate manifest and a separate model for the ASO/TF experiments; do not mix these samples into the age-series contrasts.
+
 ## Groups represented
 
 | Age | WT | Sgsh knockout |
@@ -51,7 +57,7 @@ The 4-month comparison is especially underpowered. Report effect sizes and uncer
 
 ## Analysis scope
 
-The script estimates KO-vs-WT contrasts separately at 3 weeks, 4 months and 8 months, plus age differences in the KO effect. It exports normalized counts, panel extracts and session information.
+The script estimates KO-vs-WT contrasts separately at 3 weeks, 4 months and 8 months, plus age differences in the KO effect. It also exports PCA coordinates, library sizes and DESeq2 coefficient names for QC. It exports normalized counts, panel extracts and session information.
 
 Gene panels are exploratory and must be checked against the exact gene-ID convention in the matrix. If IDs are Ensembl IDs rather than gene symbols, map them using the appropriate mouse annotation release and preserve the mapping file.
 
