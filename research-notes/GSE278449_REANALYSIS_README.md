@@ -123,3 +123,11 @@ The first automated run downloaded all three supplementary matrices and installe
 
 The failed run produced no differential-expression results. Its mismatch audit is retained in GitHub Actions artifact `GSE278449-reanalysis-3`. The updated workflow is rerunning with the corrected mapping.
 
+
+## Important baseline matrix schema finding
+
+Inspection of the downloaded baseline file header shows seven feature-annotation fields — `chr`, `start`, `end`, `strand`, `Length`, `Copies`, and `Annotation/Divergence` — followed by sample-specific count columns named with library prefixes such as `microglia_rna_3wk_1wt_rep1/` and a parenthetical library total. This is not a simple gene-symbol-by-sample matrix.
+
+The baseline runner has therefore been rewritten to select samples using the exact library-name prefixes and preserve genomic feature coordinates and annotation. Its output is explicitly feature-level. Do **not** interpret rows as Gpr18, Cnr2 or other named genes unless a validated feature-to-gene annotation is available. The gene-panel export from the earlier script has been removed from the baseline analysis.
+
+The WT and SgshKO ASO matrices have separate schemas and are being inspected independently before their gene-level suitability is assumed. The latest Actions runs are still in progress; no differential-expression results are claimed yet.
