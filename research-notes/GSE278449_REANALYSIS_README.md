@@ -230,3 +230,21 @@ The article's methods specify tximport of Kallisto abundance files into DESeq2 v
 The WT runner has now been corrected so the primary model is `~aso_group + intervention` (the GEO batch labels), with the unblocked model retained only as sensitivity analysis. Both WT and SgshKO combo runners now apply the published per-treatment normalized-count sum >50 filter. This is a closer methodological alignment, but **not yet an exact reproduction** because the input remains the GEO raw supplementary matrix rather than the original Kallisto abundance files and tximport workflow.
 
 The new workflow run triggered by these changes must be reviewed before replacing the Run #29 results. Do not mix the old unblocked WT results with the new batch-adjusted results in a single biological conclusion.
+
+
+## Exploratory cross-contrast overlap: baseline SGSH signature vs Mitf+Tfe3 ASO
+
+Using the Run #29 archive, an exploratory gene-symbol join was performed between the 8-month baseline KO-vs-WT contrast and the SgshKO combo-ASO-vs-NTC contrast. Baseline feature annotations were provisionally mapped to the first pipe-delimited alias in `annotation_divergence`; transcript-level results were collapsed by gene symbol using the median log2FC and minimum adjusted p-value. This is a screening approximation, not the authors' transcript-to-gene aggregation pipeline.
+
+- 10,147 gene symbols were common to both result sets.
+- 823 symbols were baseline-upregulated at 8 months (FDR < 0.05, log2FC > 1).
+- 557 symbols were combo-ASO-downregulated (FDR < 0.05, log2FC < 0).
+- 135 symbols met both directional criteria.
+
+Among the approximately 200 most significant baseline-upregulated symbols across the three age contrasts (ranked here by the strongest adjusted p-value among age-specific transcript rows), 195 were found in the combo-ASO result; 134/195 had a negative combo-ASO log2FC and 85/195 (43.6%) were negative with combo-ASO FDR < 0.1. This is directionally consistent with the paper's report that more than one-third of the top ~200 SGSH-upregulated genes were reduced by Mitf+Tfe3 ASO. It is not an exact reproduction because our ranking, feature-to-symbol mapping, count matrix source, and filtering differ from the published pipeline.
+
+A broad Spearman comparison across all 10,147 mapped symbols was weak (rho=0.013, p=0.179); within the union of genes significant in either contrast it was rho=-0.073 (p=9.79e-8). This does not reproduce the paper's reported rho=-0.30. These correlations are highly sensitive to the provisional annotation mapping and transcript-level collapse and must not be interpreted as a biological contradiction until the original Kallisto/tximport pipeline and gene universe are reproduced.
+
+### Interpretation boundary
+
+The overlap supports a focused follow-up on the reversal of a subset of the SGSH-associated microglial transcriptional signature by combined Mitf+Tfe3 depletion. It does not show that CNR2 mediates this reversal. Cnr2 is one candidate in the altered gene set; receptor function, protein abundance, ligand availability, and causal CB2 perturbation were not measured in this dataset.
