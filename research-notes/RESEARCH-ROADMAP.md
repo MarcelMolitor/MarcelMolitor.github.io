@@ -79,3 +79,5 @@ For each: scope question, verify literature and novelty, specify falsifier, extr
 - Highly relevant test of whether GPR34 loss modifies the TREM2-deficient response to myelin.
 - GEO metadata inventory passed; exact supplementary count-workbook URL still unresolved, so no expression analysis has yet been performed.
 - Report: [GSE293037_INDEPENDENT_MICROGLIA_AUDIT.md](GSE293037_INDEPENDENT_MICROGLIA_AUDIT.md); [inventory workflow](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/47782259792).
+
+- Published-study context: GEO reports that GPR34 loss maintains lipid homeostasis and rescues dysregulated cholesterol metabolism in TREM2-KO human iPSC-microglia, alongside reduced ERK signalling. This is the authors' reported result, not a MOLITOR discovery. Prioritize a reproducible genotype × myelin reanalysis and test whether ECS/lysosomal expression accompanies the reported metabolic rescue. Author bulk DGEList/code deposit is embargoed until 2027-01-01: https://zenodo.org/records/21499618.
