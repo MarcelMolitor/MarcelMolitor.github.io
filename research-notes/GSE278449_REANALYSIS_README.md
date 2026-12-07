@@ -152,3 +152,33 @@ One discrepancy is recorded rather than hidden: GEO lists GSM8546828 as `WT_aso_
 Run #22 successfully completed data downloads and schema inspection, then stopped at object construction because the count matrix columns retained library labels while the sample metadata used GSM accessions. The baseline and both ASO runners now explicitly rename count-matrix columns to the corresponding manifest GSM IDs after exact column matching.
 
 A further schema issue was corrected in the ASO runners: the WT and SgshKO matrices each contain three annotation columns (`ensGene`, `ensTx`, `gene`) before the sample counts. These are now excluded from the count matrix, with `ensGene` retained as the stable feature identifier. The next run will test all three analyses from a clean checkout.
+
+
+## Run #27: successful three-arm DESeq2 execution and baseline marker audit
+
+Run #27 completed successfully, including all three DESeq2 analyses and artifact upload. The artifact is `GSE278449-reanalysis-27` (Actions run 47720641780; SHA256 `84d97feaede5c8e59e2a4f6895f814cce85b206b0eff4bfc85206ac91706fa41`). The result archive contains baseline contrasts, WT ASO contrasts, the SgshKO combo contrast, QC, manifests and session information.
+
+Baseline result tables contain 14,513 transcript/feature rows. At adjusted p < 0.05, the KO-vs-WT contrasts contain 1,594 features (3 weeks), 3,061 (4 months) and 5,981 (8 months). Difference-in-KO-effect tests identify 687 features for 4 months vs 3 weeks and 1,687 for 8 months vs 3 weeks. These are feature-level counts, not counts of unique genes.
+
+### Transcript annotation audit of selected ECS/lysosomal markers
+
+The baseline annotation field contains transcript accessions and a pipe-separated list of gene aliases. Matching that annotation to the DESeq2 feature IDs identifies the following transcript-level estimates (log2 fold change, KO vs WT):
+
+| Marker | Transcript feature | 3 weeks | 4 months | 8 months |
+|---|---|---:|---:|---:|
+| Cnr2 | NM_009924 | +0.660 (FDR 4.43e-9) | +0.930 (3.59e-10) | +0.704 (7.34e-18) |
+| Nlrc5 | NM_001033207 | +1.177 (6.09e-6) | +1.231 (3.09e-4) | +1.963 (4.26e-26) |
+| Cst7 | NM_009977 | +1.759 (6.13e-25) | +5.516 (1.37e-115) | +5.606 (reported padj 0 due to floating-point underflow) |
+| Ctsb | NM_007798 | +1.442 (6.94e-84) | +1.605 (2.38e-60) | +1.910 (3.69e-221) |
+| Ctsd | NM_009983 | +0.936 (4.17e-28) | +1.037 (2.83e-20) | +1.261 (8.24e-78) |
+| Lamp1 | NM_001317353 | +0.779 (2.69e-22) | +0.910 (9.01e-18) | +1.134 (8.01e-72) |
+| Apoe | NM_009696 | +2.084 (2.49e-12) | +4.923 (5.76e-40) | +4.104 (2.18e-72) |
+| Gpr18 | NM_182806 | -0.999 (FDR NA) | -0.124 (0.972) | +0.119 (0.930) |
+
+Important: these are transcript-feature results from the deposited annotation, not gene-level aggregation across all isoforms. In particular, Cnr2 has more than one annotated transcript feature; the table reports NM_009924 only. Gpr18 does not show a significant KO-vs-WT difference at 4 or 8 months, and its 3-week adjusted p-value is unavailable (NA). Do not describe this as evidence that GPR18 is absent or biologically irrelevant.
+
+### Interpretation
+
+The baseline data support a robust SGSH-deficiency-associated lysosomal/disease-associated microglia transcriptional signature, with increased Cnr2 transcript NM_009924 and multiple lysosomal markers. They do not establish that CB2 signaling causes the lysosomal program: Cnr2 mRNA abundance is not receptor activity, protein abundance, ligand tone or causal perturbation. The Gpr18 transcript result is not significant at the older ages.
+
+Run #27 ASO output tables were generated before gene symbols were attached. Runs #28/#29 add a GEO `gene` annotation mapping to the WT and SgshKO intervention result tables; use those new artifacts for gene-symbol-based intervention interpretation, not the older run #27 files. Run #29 was still processing at the time of this note.
