@@ -110,3 +110,17 @@ The paper further reports that 78 of the 157 TE4-T2KO-upregulated genes (49.7%) 
 ### Refined biological conclusion
 
 Across the TERM-versus-homeostatic state contrast, the lysosomal/reactive signature is very strong, while Cnr2 and Gpr18 do not pass FDR correction in the selected marker audit. In the TE4-T2KO-versus-TE4 contrast, several lysosomal genes are significantly higher in TE4-T2KO, while Cnr2 and Gpr18 remain non-significant. The independent dataset therefore supports a reproducible lysosomal-state signal more strongly than a receptor-expression signal. The current evidence does not justify claiming that CNR2/CB2 drives this program.
+
+
+## Directional overlap between the two published contrasts
+
+Using the shared 16,034-gene universe and the explicit contrast directions above, an exploratory one-sided Fisher exact test found:
+
+| TERM vs homeostatic definition | TERM-up set | TE4-T2KO-up set | Shared genes | Odds ratio | Fisher p |
+|---|---:|---:|---:|---:|---:|
+| FDR<0.05, logFC>0 | 890 | 157 | 92 | 26.75 | 1.26e-74 |
+| FDR<0.05, logFC>1 | 443 | 157 | 49 | 17.83 | 2.98e-38 |
+
+The stricter overlap includes GPNMB; the FDR-only overlap includes CTSB, CTSD, GPNMB and NPC1 among the predeclared lysosomal markers. This indicates strong within-study directional consistency between the TERM reactive-cell-state signature and the TREM2-independent TE4-T2KO response. It is not independent replication because both contrasts come from the same study and may share samples/analysis choices. The gene universe and threshold sensitivity are explicitly recorded.
+
+The updated audit script now computes both overlaps, exports the shared genes with their two contrast statistics, and records the Fisher exact test in `audit_summary.json`. GitHub Actions run 47724092072 validates this updated pipeline.
