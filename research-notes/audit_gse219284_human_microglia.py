@@ -94,7 +94,7 @@ with (OUT/"human_marker_counts_CPM.csv").open("w",newline="",encoding="utf-8") a
 comparisons=[]
 for time in ["1w","4w"]:
   for treatment in ["APOE","TREM2"]:
-    exp=[code for code,m in sample_map.items() if m["time"]==time and m["treatment"]==treatment]
+    exp=[code for code,m in sample_map.items() if m["time"]==time and m["treatment"]==treatment.lower()]
     ctl=[code for code,m in sample_map.items() if m["time"]==time and m["treatment"]=="vehicle"]
     if len(exp)!=4 or len(ctl)!=4: raise RuntimeError(f"Expected 4 vs 4 for {treatment} {time}; got {len(exp)} vs {len(ctl)}")
     for category,genes in marker_symbols.items():
