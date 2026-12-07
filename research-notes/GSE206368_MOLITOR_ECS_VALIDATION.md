@@ -129,3 +129,8 @@ The updated audit script now computes both overlaps, exports the shared genes wi
 ## CLEAR Supplementary Table 5 — access limitation
 
 The article identifies Supplementary Table 5 as the list of upregulated TE4-T2KO genes intersecting the TFEB/CLEAR network (78 of 157, 49.7%). The paper's full text and supplement link were located, but automated retrieval of the PMC Open Access package returned HTTP 404 in GitHub Actions. I therefore have **not** claimed an independent recomputation of the 78-gene overlap. The audit script records this limitation explicitly and continues to validate the two GEO supplementary tables and their cross-contrast overlap. A direct, verified copy of Suppl. Table 5 or a working NCBI/Europe PMC package endpoint is needed to reproduce that exact 78-gene list.
+
+
+## Final stable pipeline run
+
+The corrected GEO audit completed successfully in GitHub Actions run 47724674690. Both GEO tables were downloaded, all predeclared marker rows were exported, and both directional overlap tests were reproduced. The inaccessible PMC CLEAR supplementary file is recorded as not retrieved; the pipeline does not silently substitute the article's reported 78-gene count for a recomputation.
