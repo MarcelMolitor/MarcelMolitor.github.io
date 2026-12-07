@@ -7,7 +7,6 @@ platform_url <- "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL31nnn/GPL31262/an
 matrix_gz <- file.path(out,"GSE243243_series_matrix.txt.gz")
 platform_gz <- file.path(out,"GPL31262.annot.gz")
 download.file(matrix_url,matrix_gz,mode="wb",quiet=TRUE)
-download.file(platform_url,platform_gz,mode="wb",quiet=TRUE)
 lines <- readLines(gzfile(matrix_gz),warn=FALSE)
 get_meta <- function(prefix) {
   z <- lines[startsWith(lines,prefix)]
@@ -36,8 +35,8 @@ if(ncol(tab)!=94) stop("Expected probe ID + 93 samples, found ",ncol(tab)," colu
 meta <- data.frame(sample_id=gsm,title=titles,characteristics=unlist(characteristics),stringsAsFactors=FALSE)
 write.csv(meta,file.path(out,"sample_metadata_review.csv"),row.names=FALSE)
 write.csv(tab,file.path(out,"RMA_expression_matrix.csv"),row.names=FALSE)
-annot <- read.delim(gzfile(platform_gz),check.names=FALSE,comment.char="#",stringsAsFactors=FALSE)
-write.csv(annot,file.path(out,"platform_annotation.csv"),row.names=FALSE)
-cat("GSE243243_AUDIT samples=",ncol(tab)-1," probes=",nrow(tab)," annotation_rows=",nrow(annot)," annotation_columns=",paste(names(annot),collapse=" | "),"\n",sep="")
+annot <- NULL
+annotation_status <- "not downloaded: direct GPL31262 annotation endpoint returned HTTP 404; probe IDs retained without gene-symbol mapping"
+cat("GSE243243_AUDIT samples=",ncol(tab)-1," probes=",nrow(tab)," annotation_status=",annotation_status,"\n",sep="")
 cat("SAMPLE_METADATA_REVIEW\n"); print(meta,row.names=FALSE)
 cat("EXPRESSION_RANGE ",paste(range(as.matrix(tab[,-1]),na.rm=TRUE),collapse=" .. "),"\n")
