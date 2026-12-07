@@ -53,8 +53,10 @@ writeLines(c("Baseline samples mapped by exact GEO-derived column prefixes.",
            file.path(outdir,"SAMPLE_SUBSET_AUDIT.txt"))
 
 m$matrix_column<-selected
+m<-m[match(selected,m$matrix_column),,drop=FALSE]
 rownames(m)<-m$sample_id
 cts<-as.matrix(tab[,selected,drop=FALSE])
+colnames(cts)<-m$sample_id
 storage.mode(cts)<-"numeric"
 if(any(!is.finite(cts))||any(cts<0)||any(abs(cts-round(cts))>1e-8)) stop("Selected values are not non-negative integer raw counts.")
 storage.mode(cts)<-"integer"
