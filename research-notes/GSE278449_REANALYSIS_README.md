@@ -248,3 +248,40 @@ A broad Spearman comparison across all 10,147 mapped symbols was weak (rho=0.013
 ### Interpretation boundary
 
 The overlap supports a focused follow-up on the reversal of a subset of the SGSH-associated microglial transcriptional signature by combined Mitf+Tfe3 depletion. It does not show that CNR2 mediates this reversal. Cnr2 is one candidate in the altered gene set; receptor function, protein abundance, ligand availability, and causal CB2 perturbation were not measured in this dataset.
+
+
+## Run #33: batch-adjusted ASO models completed successfully
+
+GitHub Actions run 47722401738 completed successfully on 2026-12-07. Artifact: `GSE278449-reanalysis-33`, SHA256 digest `f4d78812e518e697c1188c887f9571d6600f6d36b83d2b5af05161f1403ab4f`. All three analysis steps and artifact upload succeeded.
+
+The WT primary model now uses `~aso_group + intervention`, with the unblocked model retained as sensitivity analysis. This provisionally maps GEO `aso_group` labels to the publication's batch term. The WT and SgshKO ASO scripts apply a per-treatment normalized-count sum >50 filter. This is closer to the article's stated method than Run #29.
+
+### Updated WT results
+
+Counts below are FDR < 0.05, followed in parentheses by the stricter publication-style threshold FDR < 0.05 and absolute log2FC > 1 (FC > 2):
+
+| Contrast | FDR < 0.05 | FDR < 0.05 and FC > 2 | Target log2FC (FDR) |
+|---|---:|---:|---|
+| MITF-ASO vs NTC | 1,318 | 27 | Mitf -4.813 (2.38e-199) |
+| TFEB-ASO vs NTC | 212 | 5 | Tfeb -3.234 (8.84e-225) |
+| TFE3-ASO vs NTC | 402 | 15 | Tfe3 -2.371 (reported 0 due to numerical underflow) |
+
+The batch-adjusted counts differ substantially from Run #29's unblocked model (395, 53, 76 at FDR < 0.05). This confirms that batch specification materially affects WT intervention results. Do not mix the two model outputs. The paper describes relatively few global changes after individual WT factor knockdowns; the FC>2 threshold yields 27, 5 and 15 features respectively, which is more consistent with that qualitative description than FDR-only counts.
+
+Selected WT marker effects:
+- MITF-ASO: Cnr2 +0.242 (FDR 0.0527; not significant), Ctsb +0.821 (3.24e-63), Ctsd +0.503 (4.86e-23), Lamp1 +0.524 (7.63e-29), Cst7 +1.460 (3.01e-5).
+- TFEB-ASO: Cnr2 +0.059 (0.829), Ctsb +0.282 (1.63e-6), Ctsd +0.181 (0.0146), Lamp1 +0.150 (0.0445), Cst7 +0.417 (0.547).
+- TFE3-ASO: Cnr2 +0.049 (0.867), Ctsb +0.406 (1.62e-14), Ctsd +0.389 (5.13e-13), Lamp1 -0.041 (0.729), Cst7 +1.176 (0.00422).
+
+### SgshKO combined Mitf+Tfe3 model
+
+The result remains 1,301 FDR-significant genes (729 up, 572 down) in the batch-adjusted model. At FDR <0.05 and FC>2, 11 genes pass (7 up, 4 down). Selected marker effects: Cnr2 -0.354 (FDR 1.63e-4), Cst7 -0.373 (6.31e-10), Gpnmb -0.749 (0.0101), Clec7a -0.549 (1.49e-11), Itgax -0.636 (3.99e-38), Hif1a -0.544 (1.81e-10); Ctsb, Ctsd and Lamp1 are not significant in this contrast (FDR 0.148, 0.313 and 0.231).
+
+### What is and is not reproduced
+
+The ASO models now use the paper's stated batch + treatment design structure and normalized-count group filter. However, the available GEO supplementary count matrices are not the original Kallisto abundance files imported with tximport in the published workflow. The exact mapping of `aso_group` to the experimental batch should also be checked against the supplementary metadata. Therefore Run #33 is a method-aligned reanalysis, not an exact reproduction of the authors' pipeline.
+
+The paper reports 444 downregulated and 482 upregulated genes after combined Mitf+Tfe3 depletion (FDR <0.05). Our 1,301 FDR-significant genes remain discrepant. Do not claim exact reproduction. Further reconciliation requires original Kallisto abundance files, transcript-to-gene mapping, exact batch metadata, and the authors' filtering and import settings.
+
+Workflow: https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/47722401738
+Artifact expires 2027-01-06. SHA256: `f4d78812e518e697c1188c887f9571d6600f6d36b83d2b5af05161f1403ab4f`.
