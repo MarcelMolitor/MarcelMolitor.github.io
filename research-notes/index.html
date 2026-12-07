@@ -88,6 +88,15 @@ body.register-evidence main,body.register-evidence footer{width:100%;margin:24px
 <p><strong>Method:</strong> retrieve raw counts and sample metadata, validate batch structure, then use DESeq2 with prespecified contrasts and BH-FDR. No gene-level result is claimed before data validation.</p>
 <p><strong>MOLITOR marker audit (author-provided DEG tables):</strong> Among 57 prespecified markers, six passed whole-table BH FDR &lt; 0.05 in the TREM2 agonist vs isotype IgG contrast: CCL22 (+1.968 log2FC), TNC (+2.070), NR4A3 (+1.092), LAMP3 (+1.725), CCL1 (+1.717), and LGI2 (−0.591). No canonical ECS marker passed FDR &lt; 0.05. LAMP3 is a selective signal; this does not establish global lysosomal activation or lysosomal flux. The IgG-vs-untreated contrast had zero FDR-significant markers in the selected panel. This is a secondary analysis of published DEG tables, not raw-count reanalysis. <a href="GSE306820_TREM2_MARKER_RESULTS.md">Full marker results and limitations</a> · <a href="https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/47789484852">Reproducible workflow and artifact</a>.</p><p><a href="GSE306820_STIMULI_MICROGLIA_AUDIT.md">MOLITOR audit plan</a> · <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE306820">GEO dataset</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12872402/">Original open-access paper</a> · <a href="https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions">GitHub workflows</a></p>
 </section>
+<section class="methods" id="mol-ecs-004">
+<small>FUNCTIONAL ECS SIGNALING · PRIMARY LITERATURE · 2026-12-07</small>
+<h2>MOL-ECS-004 — TREM2–SYK–PLCγ2–2-AG signaling</h2>
+<p>A newly published human iPSC-microglia study reports that TREM2 activation stimulates SYK and PLCγ2 phosphorylation and causes a transient increase in 2-AG. Prostaglandin production did not rise, even under inflammatory conditions, and was reduced in part through MAGL-mediated 2-AG degradation. The reported responses were absent in PLCG2-null microglia; PLCγ2 P522R reproduced key aspects.</p>
+<p><strong>Why it matters:</strong> ECS function can change without a significant change in canonical ECS mRNA. This updates our interpretation of the GSE306820 and GSE219284 transcriptomic audits. It does not mean those datasets reproduce this mechanism.</p>
+<p><strong>Primary source:</strong> van Egmond et al., <em>Science Signaling</em> (2026), DOI 10.1126/scisignal.aee6142 · <a href="https://pubmed.ncbi.nlm.nih.gov/43118263/">PubMed record</a> · <a href="https://doi.org/10.1126/scisignal.aee6142">DOI</a>.</p>
+<p><a href="MOL-ECS-004-TREM2-PLCG2-2AG-LIPID-SIGNALING.md">MOLITOR report, testable predictions and analysis plan</a></p>
+<p><small>Literature synthesis, not an original replication or clinical finding. Exact experimental details and supplementary data remain to be extracted.</small></p>
+</section>
 <section class="methods" id="mol-ecs-003">
 <small>CROSS-STUDY SYNTHESIS · 2026-12-07</small>
 <h2>MOL-ECS-003 — Context-dependent TREM2/ECS response</h2>
