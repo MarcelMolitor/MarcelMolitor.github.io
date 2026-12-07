@@ -38,10 +38,10 @@ for (tm in c("1w","4w")) {
     all_out[[paste(tr,tm,sep="_")]] <- tab
     marker_rows <- tab[tab$marker_panel,,drop=FALSE]
     write.csv(marker_rows,file.path(base,paste0("DESeq2_",toupper(tr),"_",tm,"_markers.csv")),row.names=FALSE)
-    cat("DESEQ2_MARKERS",tr,tm,jsonlite::toJSON(marker_rows,auto_unbox=TRUE,na="null"),"\n")
+    cat("DESEQ2_MARKERS",tr,tm,"\n"); print(marker_rows,row.names=FALSE)
   }
 }
 out <- do.call(rbind,all_out)
 write.csv(out,file.path(base,"DESeq2_all_genes_all_contrasts.csv"),row.names=FALSE)
 writeLines(capture.output(sessionInfo()),file.path(base,"DESeq2_sessionInfo.txt"))
-cat("DESEQ2_SUMMARY",jsonlite::toJSON(list(genes_tested=length(unique(out$gene)),contrasts=unique(paste(out$treatment,out$time)),FDR05_markers=sum(out$marker_panel & !is.na(out$padj) & out$padj<0.05)),auto_unbox=TRUE),"\n")
+cat("DESEQ2_SUMMARY genes_tested=",length(unique(out$gene))," FDR05_markers=",sum(out$marker_panel & !is.na(out$padj) & out$padj<0.05),"\n")
