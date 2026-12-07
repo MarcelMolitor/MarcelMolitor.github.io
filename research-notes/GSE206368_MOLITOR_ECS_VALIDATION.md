@@ -93,7 +93,7 @@ The independent dataset robustly supports a lysosomal/reactive microglia-state s
 
 The TE4 versus TE4-T2KO contrast also includes adjusted-significant lysosomal markers, but it is a separate experimental comparison and its contrast direction must be verified before interpretation. These tables are published gene-level contrasts; this audit is not an independent raw-count reanalysis and does not provide causal evidence for CB2 or GPR18.
 
-Artifact: `GSE206368-ECS-marker-audit`, GitHub Actions run 47723663090, artifact ID 16018556717, SHA256 `1c94210687739dff44a169871401421f5aa0a6d83565f7514db8aed0c531fa91`.
+Artifact: `GSE206368-ECS-marker-audit`, updated GitHub Actions run 47724160985, artifact ID 16019081566, SHA256 `c8e8eab9bdd6be33daa358b475a3f849fb3dd1aa2264d74d4c29904e3168cf3e`.
 
 
 ## Cross-check against the article's reported gene counts and contrast direction
@@ -118,9 +118,9 @@ Using the shared 16,034-gene universe and the explicit contrast directions above
 
 | TERM vs homeostatic definition | TERM-up set | TE4-T2KO-up set | Shared genes | Odds ratio | Fisher p |
 |---|---:|---:|---:|---:|---:|
-| FDR<0.05, logFC>0 | 890 | 157 | 92 | 26.75 | 1.26e-74 |
+| FDR<0.05, logFC>0 | 889 | 157 | 92 | 26.78 | 1.13e-74 |
 | FDR<0.05, logFC>1 | 443 | 157 | 49 | 17.83 | 2.98e-38 |
 
-The stricter overlap includes GPNMB; the FDR-only overlap includes CTSB, CTSD, GPNMB and NPC1 among the predeclared lysosomal markers. This indicates strong within-study directional consistency between the TERM reactive-cell-state signature and the TREM2-independent TE4-T2KO response. It is not independent replication because both contrasts come from the same study and may share samples/analysis choices. The gene universe and threshold sensitivity are explicitly recorded.
+The TERM-only FDR-positive count is 890 in the full Table 2 universe; in the 16,034-gene shared universe used for the overlap test, 889 remain. The stricter overlap includes GPNMB; the FDR-only overlap includes CTSB, CTSD, GPNMB and NPC1 among the predeclared lysosomal markers. This indicates strong within-study directional consistency between the TERM reactive-cell-state signature and the TREM2-independent TE4-T2KO response. It is not independent replication because both contrasts come from the same study and may share samples/analysis choices. The gene universe and threshold sensitivity are explicitly recorded.
 
 The updated audit script now computes both overlaps, exports the shared genes with their two contrast statistics, and records the Fisher exact test in `audit_summary.json`. GitHub Actions run 47724092072 validates this updated pipeline.
