@@ -52,3 +52,12 @@ For each: scope question, verify literature and novelty, specify falsifier, extr
 - TFEB/TFE3 transcripts increased in all contrasts, but lysosomal genes showed a mixed/discordant pattern (e.g. LAMP1 up, LAMP2 and multiple V-ATPase/cathepsin genes down).
 - Interpretation: delayed GPR18 association plus a mixed lysosomal/microglial-state response; no evidence of a causal GPR18-to-lysosome mechanism.
 - Detailed results: GSE219284_HUMAN_MICROGLIA_ECS_AUDIT.md. Workflow artifact retains all-gene and marker-level outputs for 90 days.
+
+
+## GSE243243 — early iPSC-microglia intake audit initiated (2026-12-07)
+
+- GEO confirms 93 samples on GPL31262, Affymetrix human GO_Screen_hu Assay; wild-type donor BIONi10C iPSC-derived microglia, treated with APOE/TREM2 ASOs at 1.25 or 20 µM for 24 or 48 hours.
+- GEO states this experiment was designed to characterize ASO off-target expression effects; it is complementary to GSE219284, not an independent replication because it belongs to the same study.
+- Added a reproducible GEOquery intake workflow to download the processed RMA series matrix, full sample metadata and platform annotation before defining contrasts. No treatment labels or contrasts are inferred from incomplete metadata.
+- Workflow: .github/workflows/gse243243-metadata-audit.yml; script: research-notes/audit_gse243243_metadata.R.
+- Run 47781136997 was queued/in progress at the time of this update. Inferential analysis is intentionally blocked until sample labels, dose groups, controls and biological replicate structure are verified.
