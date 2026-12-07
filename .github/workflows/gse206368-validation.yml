@@ -1,0 +1,29 @@
+name: GSE206368 independent microglia validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "research-notes/audit_gse206368_supplementary.py"
+      - ".github/workflows/gse206368-validation.yml"
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: gse206368-validation
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download and audit GEO supplementary tables
+        run: python research-notes/audit_gse206368_supplementary.py
+      - name: Upload audit outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: GSE206368-ECS-marker-audit
+          path: data/GSE206368/
+          if-no-files-found: error
