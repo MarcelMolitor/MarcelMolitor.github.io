@@ -24,7 +24,7 @@ if(anyDuplicated(key) || !setequal(cols,key)) {
 }
 m <- m[match(cols,m$matrix_column),,drop=FALSE]
 rownames(m) <- m$sample_id
-cts <- as.matrix(x[,cols,drop=FALSE]);storage.mode(cts)<-"numeric"
+cts <- as.matrix(x[,cols,drop=FALSE]);colnames(cts) <- m$sample_id;storage.mode(cts)<-"numeric"
 if(any(!is.finite(cts))||any(cts<0)||any(abs(cts-round(cts))>1e-8)) stop("Input must be non-negative integer raw counts.")
 storage.mode(cts)<-"integer"; rownames(cts)<-make.unique(as.character(x[[idcol]]))
 m$intervention <- factor(m$intervention,levels=expected)
