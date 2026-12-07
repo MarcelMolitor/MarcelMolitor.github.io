@@ -66,4 +66,17 @@ body.register-evidence main,body.register-evidence footer{width:100%;margin:24px
 <p><a href="GSE219284_HUMAN_MICROGLIA_ECS_AUDIT.md">Full methods, statistics and limitations / Vollständiger Analysebericht</a> · <a href="https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/47778034230">Successful reproducibility workflow</a> · <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE219284">Original GEO dataset</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38654375/">Original 2024 paper (PMID 38654375)</a></p>
 <p><small>Exploratory secondary analysis, not peer-reviewed or independently replicated. / Explorative Sekundäranalyse, nicht peer-reviewt oder unabhängig repliziert.</small></p>
 </section>
+
+<section class="methods" id="gse243243-gse293037">
+<small>MICROGLIA DATASETS / REPRODUCIBLE SECONDARY ANALYSIS · 2026-12-07</small>
+<h2>Early and independent human microglia datasets</h2>
+<h3>GSE243243 — early APOE/TREM2-ASO response</h3>
+<p>GEO intake completed: 93 human iPSC-microglia samples and 22,593 Affymetrix GPL31262 probes were downloaded and parsed. The design includes 24/48-hour exposures, two doses, scrambled controls and four ASO sequences. This is RMA-normalized microarray data; gene-level analysis requires validated probe annotation and limma, not DESeq2. The annotation endpoint returned 404, so no gene-level results are claimed.</p>
+<p><a href="GSE243243_EARLY_MICROGLIA_INTAKE.md">Methods and intake report</a> · <a href="https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/47782094909">Successful GEO intake workflow</a></p>
+<h3>GSE293037 — GPR34/TREM2 knockout × myelin</h3>
+<p>Independent study design inventory completed: 32 human iPSC-microglia samples in a balanced 4-genotype × 2-condition × 4-replicate design (WT, GPR34 KO, TREM2 KO, double KO; PBS or myelin). This dataset is a strong candidate to test whether GPR34 loss modifies the TREM2-deficient response to myelin. The exact processed count-workbook location is not yet resolved; no differential-expression result is claimed.</p>
+<p><a href="GSE293037_INDEPENDENT_MICROGLIA_AUDIT.md">Methods and design report</a> · <a href="https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/47782259792">Successful GEO inventory workflow</a> · <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE293037">Original GEO record</a></p>
+<p lang="de"><strong>Methodischer Hinweis:</strong> GSE243243 ist ein Microarray-Datensatz mit RMA-Werten; GSE293037 ist ein separates RNA-seq-Experiment. Beide benötigen unterschiedliche statistische Modelle. Es werden keine Genbefunde veröffentlicht, bevor Annotation und Datenmatrix geprüft sind.</p>
+<p><small>These studies are complementary evidence sources; GSE243243 is part of the same publication context as GSE219284, whereas GSE293037 is a separate study.</small></p>
+</section>
 </body></html>
