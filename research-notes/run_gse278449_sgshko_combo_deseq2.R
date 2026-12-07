@@ -12,7 +12,10 @@ if(anyDuplicated(m$sample_id)) stop("Duplicate sample IDs.")
 if(!setequal(unique(m$intervention),c("ntc","combo"))) stop("Expected NTC and combo only.")
 x <- read.csv(gzfile(args[1]),check.names=FALSE,stringsAsFactors=FALSE)
 if(ncol(x)<3) stop("Count matrix must contain gene ID and sample columns.")
-idcol<-names(x)[1]; cols<-names(x)[-1]
+required_annotation <- c("ensGene","ensTx","gene")
+if(!all(required_annotation %in% names(x))) stop("Expected ensGene, ensTx and gene annotation columns.")
+idcol <- "ensGene"
+cols <- setdiff(names(x), required_annotation)
 if(!("matrix_column" %in% names(m))) stop("Manifest requires explicit matrix_column mapping.")
 key <- m$matrix_column
 if(anyDuplicated(key) || !setequal(cols,key)) {
