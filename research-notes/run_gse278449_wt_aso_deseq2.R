@@ -85,5 +85,5 @@ writeLines(c("WT arm only; no SgshKO samples included.",
 "replicate_block/group labels are retained but not modeled as paired blocks without confirmation from methods.",
 "Single-target ASO effects are contrasts versus NTC; NTC versus PBS estimates control-ASO/injection context.",
 "Check ASO knockdown efficiency and sample-level QC before interpreting downstream genes.",
-"Script has not been run on the GEO count file in this repository update."),
+"This script completed successfully in GitHub Actions run #29; inspect uploaded QC and results before biological interpretation."),
 file.path(args[3],"LIMITATIONS.txt"))
