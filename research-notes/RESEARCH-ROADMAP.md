@@ -84,3 +84,12 @@ For each: scope question, verify literature and novelty, specify falsifier, extr
 
 - Independent human-AD counterevidence: Seiffer et al. (Acta Neuropathologica, 15 June 2026; DOI 10.1007/s00401-026-03035-0) analyzed 187,670 microglial cells and 236,002 nuclei from 84 donors; GPR34 expression varied by subtype/region but showed no consistent association with Braak stage or Thal phase. Refine the hypothesis toward context-dependent GPR34 signaling/function, not a universal AD-associated expression shift. https://link.springer.com/article/10.1007/s00401-026-03035-0
 - Supplement retrieval check: the guessed GSE293037_RAW.tar GEO URL returned HTTP 404. GEO sample records describe an author XLSX with sample annotations, raw counts and CPM, but individual sample pages say supplementary data files are not provided. The authors' DGEList/code deposit (Zenodo 21499618) remains embargoed until 2027-01-01. Avoid claiming count-matrix download; revisit on release or retrieve selected raw FASTQ runs via ENA/SRA.
+
+
+## Independent stimulus-response validation — GSE306820
+
+- New separate human iPSC-microglia study (Haskell et al., Alzheimer's & Dementia 2026; PMID 41639038; DOI 10.1002/alz.71117).
+- Published experiment includes myelin debris, TREM2 agonist antibody, control IgG, combined antibody + myelin, and untreated conditions; four independently cultured iMG batches are reported for bulk RNA-seq.
+- Authors report ABCA1/ABCG1/PLIN2 induction and reduced SREBF2/cholesterol synthesis genes after myelin; these are published findings, not MOLITOR discoveries.
+- MOLITOR question: do ECS and lysosomal markers co-vary with myelin/TREM2-driven lipid handling? Use raw counts and DESeq2 after sample/batch design validation.
+- Added metadata inventory script/workflow and report: [GSE306820_STIMULI_MICROGLIA_AUDIT.md](GSE306820_STIMULI_MICROGLIA_AUDIT.md).
