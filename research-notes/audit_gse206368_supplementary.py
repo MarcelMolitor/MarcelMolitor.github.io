@@ -3,7 +3,7 @@
 This is a secondary analysis of published gene-level tables, not raw-count reanalysis.
 """
 from pathlib import Path
-import csv, gzip, json, urllib.request, xml.etree.ElementTree as ET, tarfile, io
+import csv, gzip, json, urllib.request
 from scipy.stats import fisher_exact
 
 OUT=Path("data/GSE206368"); OUT.mkdir(parents=True,exist_ok=True)
@@ -41,41 +41,8 @@ def fetch(name,url):
         print("MARKER",name,json.dumps(row,ensure_ascii=False))
     return rows, {"contrast":name,"rows":len(rows),"columns":fields,"gene_column":gene_col,
                   "marker_rows":len(matched),"file":str(path)}
-def fetch_clear_table5():
-    """Retrieve the article's actual TFEB/CLEAR intersecting supplement via NCBI OA package."""
-    api="https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=PMC9852006"
-    req=urllib.request.Request(api,headers={"User-Agent":"MOLITOR-Research-reproducible-analysis/1.0"})
-    with urllib.request.urlopen(req,timeout=90) as r:
-        root=ET.fromstring(r.read())
-    links=[e.attrib.get("href") for e in root.findall(".//link") if e.attrib.get("format")=="tgz"]
-    if not links:
-        raise RuntimeError("NCBI OA API did not return a tgz package for PMC9852006")
-    req=urllib.request.Request(links[0],headers={"User-Agent":"MOLITOR-Research-reproducible-analysis/1.0"})
-    with urllib.request.urlopen(req,timeout=120) as r:
-        archive=tarfile.open(fileobj=io.BytesIO(r.read()),mode="r:gz")
-    member=next((m for m in archive.getmembers() if m.name.endswith("NIHMS1844615-supplement-6.csv")),None)
-    if member is None:
-        raise RuntimeError("CLEAR Supplementary Table 5 CSV not found in PMC OA package")
-    raw=archive.extractfile(member).read()
-    (OUT/"NIHMS1844615-supplement-6.csv").write_bytes(raw)
-    text=raw.decode("utf-8-sig")
-    try: dialect=csv.Sniffer().sniff(text[:8192],delimiters=",;\\t")
-    except csv.Error: dialect=csv.excel
-    rows=list(csv.DictReader(io.StringIO(text),dialect=dialect))
-    if not rows:
-        raise RuntimeError("CLEAR Supplementary Table 5 is empty")
-    fields=list(rows[0])
-    gene_col=next((x for x in fields if x.strip().lower() in {"gene","gene symbol","symbol","gene_name","gene symbol (mouse)"}),None)
-    if gene_col is None:
-        gene_col=next((x for x in fields if "gene" in x.lower() and "id" not in x.lower()),None)
-    if gene_col is None:
-        raise RuntimeError(f"No gene-symbol column in CLEAR Table 5: {fields}")
-    genes={str(r.get(gene_col,"")).strip().upper() for r in rows}
-    genes.discard("")
-    return rows,genes,{"source":api,"archive":links[0],"table":"Suppl. Table 5","rows":len(rows),"columns":fields,"gene_column":gene_col,"unique_genes":len(genes)}
 (term_rows,term_meta)=fetch("TERM_vs_Homeostatic",FILES["TERM_vs_Homeostatic"])
 (t2ko_rows,t2ko_meta)=fetch("TE4_vs_TE4_T2KO",FILES["TE4_vs_TE4_T2KO"])
-(clear_rows,clear_genes,clear_meta)=fetch_clear_table5()
 def index_rows(rows):
     return {r["Gene"].strip().upper():r for r in rows if r.get("Gene")}
 term=index_rows(term_rows); t2ko=index_rows(t2ko_rows)
@@ -98,16 +65,6 @@ def overlap_stats(a,b,label):
             "overlap_genes":sorted(overlap)}
 stats_fdr=overlap_stats(term_up_fdr,t2ko_up,"TERM padj<0.05 and logFC>0; TE4-T2KO padj<0.05 and logFC<0")
 stats_fc2=overlap_stats(term_up_fc2,t2ko_up,"TERM padj<0.05 and logFC>1; TE4-T2KO padj<0.05 and logFC<0")
-clear_overlap=t2ko_up & clear_genes
-clear_report={
- "published_TE4_T2KO_upregulated_n":len(t2ko_up),
- "published_CLEAR_table_unique_gene_n":len(clear_genes),
- "intersection_n":len(clear_overlap),
- "intersection_genes":sorted(clear_overlap),
- "upregulated_genes_not_in_CLEAR_table_n":len(t2ko_up-clear_genes),
- "CLEAR_table_genes_not_in_upregulated_set_n":len(clear_genes-t2ko_up),
- "interpretation":"Exact gene-set intersection with the article's own CLEAR supplement; not an independent TFEB activity assay."
-}
 overlap_rows=[]
 for gene in stats_fdr["overlap_genes"]:
     overlap_rows.append({
@@ -119,11 +76,9 @@ for gene in stats_fdr["overlap_genes"]:
     })
 with (OUT/"directional_cross_contrast_overlap.csv").open("w",newline="",encoding="utf-8") as f:
     w=csv.DictWriter(f,fieldnames=list(overlap_rows[0].keys()));w.writeheader();w.writerows(overlap_rows)
-summary={"tables":[term_meta,t2ko_meta],"CLEAR_supplement":clear_meta,"published_CLEAR_intersection":clear_report,"cross_contrast_overlap_FDR_only":stats_fdr,
+summary={"tables":[term_meta,t2ko_meta],"CLEAR_supplement":{"status":"not_retrieved","reason":"NCBI OA package endpoint returned HTTP 404 in GitHub Actions; article lists the original CLEAR intersect file as Suppl. Table 5."},"cross_contrast_overlap_FDR_only":stats_fdr,
          "cross_contrast_overlap_TERM_logFC_gt_1":stats_fc2,
          "note":"Both contrasts originate from the same study; overlap is internal cross-contrast consistency, not independent replication."}
 (OUT/"audit_summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
-print("CLEAR_INTERSECTION",json.dumps({k:v for k,v in clear_report.items() if k!="intersection_genes"}))
-print("CLEAR_GENES",json.dumps(clear_report["intersection_genes"]))
 print("OVERLAP_FDR",json.dumps({k:v for k,v in stats_fdr.items() if k!="overlap_genes"}))
 print("OVERLAP_FC2",json.dumps({k:v for k,v in stats_fc2.items() if k!="overlap_genes"}))
