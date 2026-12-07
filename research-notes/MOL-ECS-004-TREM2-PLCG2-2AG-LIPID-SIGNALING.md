@@ -67,3 +67,28 @@ The strongest current evidence for a direct TREM2–ECS connection is functional
 - Bibliographic record and abstract: https://www.scilit.com/publications/05014d6596ae8ac6bcb0d44b4bb68a92
 - Related MOLITOR analysis: [GSE306820_TREM2_MARKER_RESULTS.md](GSE306820_TREM2_MARKER_RESULTS.md)
 - Related MOLITOR analysis: [GSE219284_HUMAN_MICROGLIA_ECS_AUDIT.md](GSE219284_HUMAN_MICROGLIA_ECS_AUDIT.md)
+
+
+## Deeper extraction — agonist modality, kinetics and inflammatory context (2026-12-07)
+
+A secondary technical briefing summarizing the paper's experimental details reports the following; these details must be checked against the publisher full text and supplement before quantitative reuse:
+
+- The small-molecule agonist SM 3969 / VG-3927 produced a transient 2-AG increase at approximately 30 minutes. The large-molecule agonist (LM Alector) activated proximal signaling but did not produce the same 2-AG increase.
+- The briefing reports 10 nM LM Alector and 100 nM SM 3969 for proximal signaling comparisons; it separately reports 1 μM SM 3969 in the LPS/prostaglandin experiment. These are distinct experimental conditions.
+- In the LPS paradigm, 25 ng/mL LPS for 6 h increased PGD2 in WT iMG, while SM 3969 reduced PGD2 below baseline. PGE2 did not significantly increase with SM 3969 + LPS. These are condition-specific cellular results.
+- Partial MAGL inhibition (MAGLi 432, reported 100 nM) increased 2-AG further in combination with SM 3969 compared with MAGL inhibition alone; the briefing reports activity-based target engagement with LEI-463.
+- PLCγ2P522R reportedly had higher basal 2-AG, arachidonic acid and PGE2. Baseline abundance must be distinguished from agonist-induced change.
+
+### Revised interpretation
+
+The study is not simply evidence that “TREM2 activation increases 2-AG.” The response appears agonist-modality-dependent and transient. Proximal SYK/PLCγ2 phosphorylation is not sufficient by itself to infer a 2-AG increase. Receptor clustering, signaling duration, compartmentalization and downstream MAGL activity are possible determinants, but remain hypotheses pending primary-source verification.
+
+### Required verification before quantitative reuse
+
+1. Obtain the publisher full text and supplementary files.
+2. Verify agonist identities, concentrations, exposure times, genotypes and replicate numbers from figure legends/methods.
+3. Locate the authors' LC-MS and NanoString datasets reportedly deposited on Dryad; retrieve sample-level tables and metadata.
+4. Recalculate contrasts only where sample-level data and normalization details permit.
+5. Separate PGD2 and PGE2, cellular versus secreted fractions, basal versus stimulated levels, and WT versus edited genotypes.
+
+**Provenance note:** Abstract-level conclusions are supported by the primary bibliographic record. The added condition-level numbers above were surfaced in a secondary technical briefing and are provisional pending primary-source verification. They are not a MOLITOR reanalysis.
