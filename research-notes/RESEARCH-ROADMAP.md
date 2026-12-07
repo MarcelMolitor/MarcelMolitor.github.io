@@ -61,3 +61,12 @@ For each: scope question, verify literature and novelty, specify falsifier, extr
 - Added a reproducible GEOquery intake workflow to download the processed RMA series matrix, full sample metadata and platform annotation before defining contrasts. No treatment labels or contrasts are inferred from incomplete metadata.
 - Workflow: .github/workflows/gse243243-metadata-audit.yml; script: research-notes/audit_gse243243_metadata.R.
 - Run 47781136997 was queued/in progress at the time of this update. Inferential analysis is intentionally blocked until sample labels, dose groups, controls and biological replicate structure are verified.
+
+
+## GSE243243 early iPSC-microglia intake — completed
+
+- Successful workflow run 47782094909; all 93 samples and 22,593 probes parsed from GPL31262 RMA matrix.
+- Design verified: 24 h and 48 h; 1.25 and 20 µM; scrambled controls; APOE1/APOE13 and TREM2-171/TREM2-192 ASOs; n=3 per ASO sequence × time × dose; untreated controls n=15 (24 h) and n=18 (48 h).
+- Crucial method correction: this is RMA-normalized Affymetrix microarray data, not raw RNA-seq counts. Use limma, not DESeq2.
+- Gene-level analysis blocked pending validated GPL31262 probe-to-gene annotation. Direct annotation endpoint returned HTTP 404; no probe mapping has been guessed.
+- Full intake report: [GSE243243_EARLY_MICROGLIA_INTAKE.md](GSE243243_EARLY_MICROGLIA_INTAKE.md).
