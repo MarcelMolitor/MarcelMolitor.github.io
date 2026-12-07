@@ -165,6 +165,38 @@
       "endpoints": "SOD1, TDP-43, neuron survival",
       "status": "unvalidated",
       "audit_ids": []
+    },
+    {
+      "id": "MOL-GPR18-001",
+      "en": "GPR18-associated microglial state may covary with NLRC5 independently of a coordinated MHC-I module.",
+      "de": "Ein GPR18-assoziierter Mikroglia-Zustand könnte unabhängig von einem koordinierten MHC-I-Modul mit NLRC5 kovariieren.",
+      "endpoints": "NLRC5, interferon adjustment, MHC-I module excluding NLRC5",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-GPR18-002",
+      "en": "GPR18-associated microglial variation may reflect a broader interferon/innate-immune state; a coordinated lysosomal programme is not supported by the current screen.",
+      "de": "GPR18-assoziierte Mikroglia-Variation könnte einen breiteren Interferon-/angeborenen Immunzustand widerspiegeln; ein koordiniertes lysosomales Programm wird durch das aktuelle Screening nicht gestützt.",
+      "endpoints": "NLRC5, Ifi213, Nod2, Ptger4, Mcoln2, lysosome panel",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-GPR18-003",
+      "en": "TLR and interferon priming may induce GPR18 in myeloid cells, while GPR18 contributes to later state transitions during inflammation resolution.",
+      "de": "TLR- und Interferon-Priming könnte GPR18 in myeloiden Zellen induzieren, während GPR18 spätere Zustandsübergänge während der Entzündungsauflösung mitprägt.",
+      "endpoints": "Mena et al. 2026 PNAS, GSE173337, stimulus-by-time validation",
+      "status": "unvalidated",
+      "audit_ids": []
+    },
+    {
+      "id": "MOL-GPR18-004",
+      "en": "GPR18-associated myeloid state transitions may intersect with MITF/TFE-linked lysosomal adaptation in a stimulus- and phase-dependent manner.",
+      "de": "GPR18-assoziierte Zustandsübergänge myeloider Zellen könnten abhängig von Stimulus und Phase mit MITF/TFE-vermittelter lysosomaler Anpassung zusammenhängen.",
+      "endpoints": "GSE278447, GSE278448, GSE278449, GSE278451, GSE173337",
+      "status": "unvalidated",
+      "audit_ids": []
     }
   ],
   "literature": [
