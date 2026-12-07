@@ -53,3 +53,12 @@ The GEO series summary and linked SuperSeries GSE293117 describe the study's rep
 Sources: [GSE293037 GEO record](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE293037); [GSE293117 SuperSeries](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE293117); [author analysis-code deposit, embargoed until 2027-01-01](https://zenodo.org/records/21499618).
 
 The author Zenodo deposit describes the bulk RNA-seq DGEList object and the exact code used for the published figure panels, but its files are embargoed until 2027-01-01. Until then, the public GEO/SRA data remain the reproducible route.
+
+
+## Independent human-AD counterevidence — GPR34 expression (2026-12-07)
+
+A separate 2026 open-access human post-mortem study measured GPR34 in 187,670 microglial cells and analyzed 236,002 microglial nuclei from 84 donors. It reported substantial cell/subtype and brain-region variability, but no consistent association of GPR34 expression intensity or the fraction of GPR34-positive microglia with Braak stage or Thal phase. This is important counterevidence against a simple claim that GPR34 expression uniformly rises or falls with human AD pathology.
+
+This does not contradict a functional role for GPR34 in the iPSC knockout experiment: stable average expression does not rule out context-dependent receptor signaling, ligand availability, cell-state-specific effects or functional consequences of genetic deletion. The appropriate hypothesis is therefore about **GPR34-dependent lipid/metabolic signaling and microglial state**, not a universal AD-associated change in GPR34 transcript abundance.
+
+Source: Seiffer et al., *Acta Neuropathologica* (15 June 2026), DOI 10.1007/s00401-026-03035-0. [Open-access article](https://link.springer.com/article/10.1007/s00401-026-03035-0).
