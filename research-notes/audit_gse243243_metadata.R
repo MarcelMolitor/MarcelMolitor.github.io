@@ -11,10 +11,8 @@ lines <- readLines(gzfile(matrix_gz),warn=FALSE)
 get_meta <- function(prefix) {
   z <- lines[startsWith(lines,prefix)]
   if (!length(z)) return(character())
-  vapply(z,function(line) {
-    value <- sub("^[^\\t]+\\t","",line)
-    gsub('^"|"$','',value)
-  },character(1))
+  fields <- strsplit(z[1],"\\t",fixed=TRUE)[[1]]
+  vapply(fields[-1],function(value) gsub('^"|"$','',value),character(1))
 }
 titles <- get_meta("!Sample_title")
 gsm <- get_meta("!Sample_geo_accession")
