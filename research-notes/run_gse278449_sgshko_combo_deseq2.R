@@ -28,7 +28,10 @@ m <- m[match(cols,m$matrix_column),,drop=FALSE]
 rownames(m) <- m$sample_id
 cts <- as.matrix(x[,cols,drop=FALSE]);colnames(cts) <- m$sample_id;storage.mode(cts)<-"numeric"
 if(any(!is.finite(cts))||any(cts<0)||any(abs(cts-round(cts))>1e-8)) stop("Input must be non-negative integer raw counts.")
-storage.mode(cts)<-"integer";rownames(cts)<-make.unique(as.character(x[[idcol]]))
+storage.mode(cts)<-"integer"
+gene_map <- data.frame(gene_id=make.unique(as.character(x[[idcol]])),gene_symbol=as.character(x[["gene"]]),stringsAsFactors=FALSE)
+rownames(cts)<-gene_map$gene_id
+write.csv(gene_map,file.path(args[3],"gene_annotation_map.csv"),row.names=FALSE)
 m$intervention<-factor(m$intervention,levels=c("ntc","combo"))
 m$aso_group<-factor(m$aso_group)
 write.csv(as.data.frame(table(m$aso_group,m$intervention)),file.path(args[3],"KO_group_sizes.csv"),row.names=FALSE)
@@ -38,11 +41,11 @@ if(qr(design)$rank<ncol(design)) stop("KO design is rank deficient or treatment 
 dds<-DESeqDataSetFromMatrix(cts,m,design=~aso_group+intervention)
 dds<-dds[rowSums(counts(dds)>=10)>=2,]
 dds<-DESeq(dds)
-z<-as.data.frame(results(dds,contrast=c("intervention","combo","ntc"),alpha=.05));z$gene_id<-rownames(z)
+z<-as.data.frame(results(dds,contrast=c("intervention","combo","ntc"),alpha=.05));z$gene_id<-rownames(z);z$gene_symbol<-gene_map$gene_symbol[match(z$gene_id,gene_map$gene_id)]
 z<-z[order(z$padj,na.last=TRUE),]
 write.csv(z,file.path(args[3],"KO_combo_vs_NTC.csv"),row.names=FALSE)
 norm<-counts(dds,normalized=TRUE)
-write.csv(data.frame(gene_id=rownames(norm),norm,check.names=FALSE),file.path(args[3],"KO_normalized_counts.csv"),row.names=FALSE)
+write.csv(data.frame(gene_id=rownames(norm),gene_symbol=gene_map$gene_symbol[match(rownames(norm),gene_map$gene_id)],norm,check.names=FALSE),file.path(args[3],"KO_normalized_counts.csv"),row.names=FALSE)
 capture.output(sessionInfo(),file=file.path(args[3],"sessionInfo.txt"))
 writeLines(c("SgshKO arm only; combined Mitf+Tfe3 ASO versus NTC.",
 "This contrast cannot separate Mitf-specific from Tfe3-specific effects.",
