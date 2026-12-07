@@ -5,7 +5,7 @@ urls <- c(
   "GSE306820_IgG_vs_Control_DEGs.csv.gz"="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE306nnn/GSE306820/suppl/GSE306820_IgG_vs_Control_DEGs.csv.gz",
   "GSE306820_IgG_vs_Trem2_DEGs.csv.gz"="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE306nnn/GSE306820/suppl/GSE306820_IgG_vs_Trem2_DEGs.csv.gz"
 )
-genes <- c("CNR1","CNR2","GPR18","GPR55","FAAH","MGLL","NAPEPLD","DAGLA","DAGLB","ABHD6","ABHD12","TRPV1","TRPV2","TRPV3","TRPV4","PPARA","PPARG","TFEB","TFE3","MITF","CTSB","CTSD","CTSL","CTSS","LAMP1","LAMP2","GPNMB","NPC1","NPC2","ATP6V1A","ATP6V1B2","ATP6V0D1","ABCA1","ABCG1","PLIN2","SREBF2","HMGCR","MVK","MSMO1","FDFT1","LDLR","MYLIP","CD36","IL1B","TNF","NLRP3","CXCL10","TMEM119","P2RY12","TREM2")
+genes <- c("CNR1","CNR2","GPR18","GPR55","FAAH","MGLL","NAPEPLD","DAGLA","DAGLB","ABHD6","ABHD12","TRPV1","TRPV2","TRPV3","TRPV4","PPARA","PPARG","TFEB","TFE3","MITF","CTSB","CTSD","CTSL","CTSS","LAMP1","LAMP2","GPNMB","NPC1","NPC2","ATP6V1A","ATP6V1B2","ATP6V0D1","ABCA1","ABCG1","PLIN2","SREBF2","HMGCR","MVK","MSMO1","FDFT1","LDLR","MYLIP","CD36","IL1B","TNF","NLRP3","CXCL10","TMEM119","P2RY12","TREM2","LAMP3","CCL8","CCL22","TNC","NR4A3","LGI2","CCL1","MMP10")
 summary <- list()
 for(n in names(urls)) {
   dest <- file.path(out,n)
