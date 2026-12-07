@@ -1,0 +1,20 @@
+name: GSE219284 human microglia schema audit
+on:
+  push:
+    paths:
+      - 'research-notes/audit_gse219284_human_microglia.py'
+      - '.github/workflows/gse219284-human-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and inspect public GEO count matrix
+        run: python research-notes/audit_gse219284_human_microglia.py
