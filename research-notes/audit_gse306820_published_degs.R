@@ -10,7 +10,7 @@ summary <- list()
 for(n in names(urls)) {
   dest <- file.path(out,n)
   download.file(urls[[n]],dest,mode="wb",quiet=TRUE)
-  dat <- read.csv(gzfile(dest),check.names=FALSE,stringsAsFactors=FALSE)
+  dat <- read.csv(gzfile(dest),check.names=FALSE,stringsAsFactors=FALSE,row.names=1)
   write.csv(dat,file.path(out,sub("\\.gz$","",n)),row.names=FALSE)
   nm <- names(dat)
   gene_col <- which(tolower(nm) %in% c("gene","gene_name","symbol","genesymbol","external_gene_name"))
