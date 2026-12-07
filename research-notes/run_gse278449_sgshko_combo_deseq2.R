@@ -38,9 +38,14 @@ write.csv(as.data.frame(table(m$aso_group,m$intervention)),file.path(args[3],"KO
 write.csv(m,file.path(args[3],"KO_manifest_ordered.csv"),row.names=FALSE)
 design<-model.matrix(~aso_group+intervention,data=m)
 if(qr(design)$rank<ncol(design)) stop("KO design is rank deficient or treatment is confounded with ASO group.")
-dds<-DESeqDataSetFromMatrix(cts,m,design=~aso_group+intervention)
-dds<-dds[rowSums(counts(dds)>=10)>=2,]
-dds<-DESeq(dds)
+dds0<-DESeqDataSetFromMatrix(cts,m,design=~aso_group+intervention)
+dds0<-estimateSizeFactors(dds0)
+norm0<-counts(dds0,normalized=TRUE)
+group_sums<-sapply(levels(m$intervention),function(g) rowSums(norm0[,m$intervention==g,drop=FALSE]))
+keep<-apply(group_sums>50,1,all)
+write.csv(data.frame(gene_id=rownames(cts),keep=keep,group_sums,check.names=FALSE),
+ file.path(args[3],"KO_filter_audit.csv"),row.names=FALSE)
+dds<-DESeq(dds0[keep,])
 z<-as.data.frame(results(dds,contrast=c("intervention","combo","ntc"),alpha=.05));z$gene_id<-rownames(z);z$gene_symbol<-gene_map$gene_symbol[match(z$gene_id,gene_map$gene_id)]
 z<-z[order(z$padj,na.last=TRUE),]
 write.csv(z,file.path(args[3],"KO_combo_vs_NTC.csv"),row.names=FALSE)
@@ -49,7 +54,8 @@ write.csv(data.frame(gene_id=rownames(norm),gene_symbol=gene_map$gene_symbol[mat
 capture.output(sessionInfo(),file=file.path(args[3],"sessionInfo.txt"))
 writeLines(c("SgshKO arm only; combined Mitf+Tfe3 ASO versus NTC.",
 "This contrast cannot separate Mitf-specific from Tfe3-specific effects.",
-"aso_group is included as a blocking factor because both interventions occur in both groups; verify interpretation from study methods.",
+"Primary model: DESeq2 design ~aso_group + intervention, corresponding to published design ~batch + treatment.",
+"Filter: retain genes with sum of normalized counts >50 in every treatment group.",
 "Target knockdown is reflected in the target transcript contrasts; inspect sample-level QC and the original methods before downstream interpretation.",
 "This script completed successfully in GitHub Actions run #29; inspect uploaded QC and results before biological interpretation."),
 file.path(args[3],"LIMITATIONS.txt"))
