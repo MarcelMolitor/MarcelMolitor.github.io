@@ -52,3 +52,41 @@ The pipeline uses raw integer counts from human-only GRCh38 rows, aggregates dup
 - Human count-matrix audit: `audit_gse219284_human_microglia.py`
 - DESeq2 analysis: `analyze_gse219284_deseq2.R`
 - GitHub Actions: https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/workflows/gse219284-human-audit.yml
+
+## DESeq2 results — completed 2026-12-07
+
+The GitHub Actions run completed successfully. DESeq2 analysed 22,994 genes across four separately fitted contrasts (APOE-ASO vs vehicle and TREM2-ASO vs vehicle at 1 and 4 weeks), using the 24 human-mapped samples (n=4/group/time). Benjamini–Hochberg adjusted p-values were calculated across all tested genes within each contrast. The predeclared marker panel contains 47 genes represented in the filtered matrix; 77 marker-by-contrast rows had padj < 0.05 across the four contrasts.
+
+### ECS-specific results
+
+| Gene | APOE 1w log2FC (FDR) | TREM2 1w log2FC (FDR) | APOE 4w log2FC (FDR) | TREM2 4w log2FC (FDR) |
+|---|---:|---:|---:|---:|
+| GPR18 | +0.10 (ns) | +0.72 (ns) | +1.00 (0.043) | +1.02 (0.021) |
+| FAAH | +0.31 (ns) | +1.42 (0.018) | -0.12 (ns) | +0.52 (ns) |
+| CNR2 | +2.42 (ns) | -1.91 (ns) | +0.15 (ns) | -1.46 (ns) |
+| GPR55 | +2.19 (ns) | -1.40 (ns) | +1.19 (ns) | -1.18 (ns) |
+| DAGLA | +1.91 (ns) | -0.34 (ns) | +1.30 (ns) | +0.78 (ns) |
+
+ns = adjusted p-value >= 0.05 or not estimable. CNR2 and GPR55 are very low-abundance in this matrix and have large standard errors; their non-significant results do not establish absence of biological involvement.
+
+### Lysosomal and microglial marker pattern
+
+- TFEB and TFE3 RNA were significantly higher in all four contrasts (TFEB log2FC approximately +0.79 to +1.05; TFE3 approximately +1.06 to +1.35).
+- LAMP1 was higher in all four contrasts (approximately +1.39 to +1.62), while LAMP2 was lower in all four (approximately -1.71 to -2.81).
+- Multiple lysosomal genes were lower, including ATP6V1B2, ATP6V0D1, CTSB, CTSS and HEXB in several or all contrasts.
+- The pattern is therefore **discordant**, not a uniform lysosomal activation signature. TFEB/TFE3 transcript abundance alone does not demonstrate TFEB/TFE3 nuclear localization or transcriptional activity; RNA counts do not measure lysosomal acidification, proteolysis or flux.
+- GPR18 is the only highlighted ECS receptor with FDR-significant upregulation in both 4-week ASO contrasts. It was not significant at 1 week. This temporal pattern is a candidate observation, not evidence that GPR18 causes lysosomal changes.
+
+### Updated interpretation
+
+The earlier descriptive impression that higher GPR18, TFEB and TFE3 means implied a coordinated lysosomal response is too strong. DESeq2 supports a more specific interpretation: a delayed GPR18 RNA increase occurs alongside a mixed lysosomal and microglial-state transcriptional response. The study does not test GPR18 perturbation, and its APOE/TREM2 ASO interventions can have broader transcriptional effects. No causal ECS–lysosome link is established.
+
+### Dataset provenance and design checks
+
+GEO describes 24 samples from FACS-sorted CD11b+/human-CD45+ xenotransplanted human microglia in App-NL-G-F mice, with six groups and four mice per group. The study uses human embryonic-stem-cell-derived microglia in a mouse brain environment; it is not a patient-derived human AD cohort. See the [GEO record](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE219284) and the associated 2024 paper (PMID 38654375). The paper reports the intended APOE/TREM2 ASO target knockdown and transcriptional changes in this xenograft model; our secondary analysis asks a separate marker-focused question.
+
+### Reproducible outputs
+
+GitHub Actions artifact: GSE219284-human-microglia-marker-audit (90-day retention), including raw human-only count matrix, sample metadata, all-gene DESeq2 results, four marker tables and R session information. The workflow is available at https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/workflows/gse219284-human-audit.yml.
+
+The next validation step is an independent dataset and a formal stimulus/time interaction analysis where sample-level design supports it. A mechanistic claim would require direct GPR18 perturbation and functional lysosomal assays.
