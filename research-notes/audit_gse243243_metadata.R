@@ -11,7 +11,7 @@ lines <- readLines(gzfile(matrix_gz),warn=FALSE)
 get_meta <- function(prefix) {
   z <- lines[startsWith(lines,prefix)]
   if (!length(z)) return(character())
-  fields <- strsplit(z[1],"\\t",fixed=TRUE)[[1]]
+  fields <- strsplit(z[1],"\t",fixed=TRUE)[[1]]
   vapply(fields[-1],function(value) gsub('^"|"$','',value),character(1))
 }
 titles <- get_meta("!Sample_title")
@@ -20,7 +20,7 @@ if(length(titles)!=93 || length(gsm)!=93) stop("Expected 93 sample titles and GS
 char_lines <- lines[startsWith(lines,"!Sample_characteristics_ch1")]
 characteristics <- lapply(seq_along(gsm),function(i) {
   vals <- vapply(char_lines,function(line) {
-    fields <- strsplit(line,"\\t",fixed=TRUE)[[1]]
+    fields <- strsplit(line,"\t",fixed=TRUE)[[1]]
     if(length(fields)>=i+1) gsub('^"|"$','',fields[i+1]) else ""
   },character(1))
   paste(vals[nzchar(vals)],collapse="; ")
@@ -28,7 +28,7 @@ characteristics <- lapply(seq_along(gsm),function(i) {
 begin <- grep("^!series_matrix_table_begin",lines)
 end <- grep("^!series_matrix_table_end",lines)
 if(length(begin)!=1 || length(end)!=1 || end<=begin) stop("Series matrix table boundaries not found uniquely")
-tab <- read.delim(textConnection(paste(lines[(begin+1):(end-1)],collapse="\\n")),check.names=FALSE,quote='"',comment.char="",stringsAsFactors=FALSE)
+tab <- read.delim(textConnection(paste(lines[(begin+1):(end-1)],collapse="\n")),check.names=FALSE,quote='"',comment.char="",stringsAsFactors=FALSE)
 if(ncol(tab)!=94) stop("Expected probe ID + 93 samples, found ",ncol(tab)," columns")
 meta <- data.frame(sample_id=gsm,title=titles,characteristics=unlist(characteristics),stringsAsFactors=FALSE)
 write.csv(meta,file.path(out,"sample_metadata_review.csv"),row.names=FALSE)
