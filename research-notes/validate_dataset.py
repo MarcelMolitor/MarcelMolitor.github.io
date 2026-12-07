@@ -123,7 +123,7 @@ def main():
     if len(set(ids)) != len(ids): errors.append("Duplicate hypothesis IDs")
     if len(set(pmids)) != len(pmids): errors.append("Duplicate PMIDs")
     for h in hypotheses:
-        if not re.fullmatch(r"MOL-ECS-(?:[A-Z]+-)?[0-9]{3}", h["id"]):
+        if not re.fullmatch(r"MOL-(?:ECS(?:-[A-Z]+)?|GPR18)-[0-9]{3}", h["id"]):
             errors.append("Invalid hypothesis ID: " + h["id"])
         if not all(h.get(k) for k in ("en", "de", "endpoints", "status")):
             errors.append("Missing hypothesis field: " + h["id"])
