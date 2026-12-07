@@ -123,5 +123,7 @@ summary={"tables":[term_meta,t2ko_meta],"CLEAR_supplement":clear_meta,"published
          "cross_contrast_overlap_TERM_logFC_gt_1":stats_fc2,
          "note":"Both contrasts originate from the same study; overlap is internal cross-contrast consistency, not independent replication."}
 (OUT/"audit_summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
-print("CLEAR_INTERSECTION",json.dumps({k:v for k,v in clear_report.items() if k!="intersection_genes"}))\nprint("CLEAR_GENES",json.dumps(clear_report["intersection_genes"]))\nprint("OVERLAP_FDR",json.dumps({k:v for k,v in stats_fdr.items() if k!="overlap_genes"}))
+print("CLEAR_INTERSECTION",json.dumps({k:v for k,v in clear_report.items() if k!="intersection_genes"}))
+print("CLEAR_GENES",json.dumps(clear_report["intersection_genes"]))
+print("OVERLAP_FDR",json.dumps({k:v for k,v in stats_fdr.items() if k!="overlap_genes"}))
 print("OVERLAP_FC2",json.dumps({k:v for k,v in stats_fc2.items() if k!="overlap_genes"}))
