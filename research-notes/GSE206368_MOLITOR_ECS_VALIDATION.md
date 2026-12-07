@@ -45,3 +45,52 @@ Lysosomal / microglia-state: MITF, TFEB, TFE3, CTSB, CTSD, CST7, LAMP1, LAMP2, G
 ## Provenance
 
 Source: NCBI GEO GSE206368. All downloads and generated marker outputs are captured by the GitHub Actions artifact for the corresponding run. The audit is a secondary analysis of published results, not a claim of exact reproduction of the source article.
+
+
+## First audit results — GitHub Actions run 47723663090
+
+The automated audit completed successfully. Both GEO supplementary tables contain 16,056 rows and expose the columns `Gene`, `Log Fold Change`, `p-value`, `padj`, and `gName`. The workflow exported 30 predeclared ECS/lysosomal marker rows per contrast.
+
+### TERM versus homeostatic microglia (published Table 2)
+
+Strong adjusted-significance signals among the lysosomal panel include:
+
+| Gene | Log fold change | Adjusted p-value |
+|---|---:|---:|
+| Gpnmb | +4.85 | 4.38e-147 |
+| Ctsb | +0.88 | 2.35e-142 |
+| Ctsd | +0.45 | 1.41e-66 |
+| Cd63 | +0.98 | 1.04e-39 |
+| Atp6v1b2 | +1.32 | 2.74e-16 |
+| Ctss | -0.31 | 5.41e-15 |
+| Atp6v1a | +1.55 | 5.49e-13 |
+| Npc1 | +0.67 | 3.70e-9 |
+| Mitf | +0.65 | 1.01e-5 |
+| Lamp2 | +0.44 | 1.02e-5 |
+| Atp6v0d1 | +0.99 | 2.78e-5 |
+| Npc2 | +0.38 | 9.78e-3 |
+
+Cst7 has logFC +0.77 but adjusted p=0.0855, so it does not meet FDR 0.05. The selected ECS markers do not show FDR<0.05 in this table: Cnr2 +0.93 (raw p=0.0831; padj=1), Gpr18 +0.01 (padj=1), Faah -0.22 (padj=1), Mgll +0.41 (padj=1), Napepld +1.40 (padj=1), and Pparg +4.77 (padj=1). These non-significant adjusted results must not be presented as confirmed ECS differences.
+
+### TE4 versus TE4-T2KO (published Table 3)
+
+The following selected lysosomal markers have adjusted p<0.05 in the table:
+
+| Gene | Reported log fold change | Adjusted p-value |
+|---|---:|---:|
+| Ctsb | -0.36 | 1.68e-15 |
+| Npc1 | -0.72 | 3.08e-4 |
+| Ctsd | -0.16 | 4.93e-3 |
+| Gpnmb | -0.51 | 4.29e-3 |
+
+Tfe3 is -0.71 (padj=0.214), and does not meet FDR 0.05. Cnr2 is +0.79 (padj=1), Gpr18 -0.31 (padj=1), Mgll -0.33 (padj=1), Napepld -0.40 (padj=1), and Faah +19.72 (padj=1; very large estimate with non-significant test, likely unstable/low-information and not interpretable as a robust effect).
+
+**Contrast-direction caution:** retain the GEO table's exact contrast label and reported log-fold-change sign until the source paper's table legend has been checked for the numerator/reference group. Do not infer the biological direction from the filename alone.
+
+### Current conclusion
+
+The independent dataset robustly supports a lysosomal/reactive microglia-state signature in TERM versus homeostatic microglia, including GPNMB, CTSB, CTSD, CD63, V-ATPase subunits, NPC1/NPC2 and MITF. In these published marker contrasts, CNR2 and GPR18 are not statistically significant after multiple-testing correction. This is a useful boundary on the hypothesis: the lysosomal state transfers across models more clearly than an ECS-receptor expression change.
+
+The TE4 versus TE4-T2KO contrast also includes adjusted-significant lysosomal markers, but it is a separate experimental comparison and its contrast direction must be verified before interpretation. These tables are published gene-level contrasts; this audit is not an independent raw-count reanalysis and does not provide causal evidence for CB2 or GPR18.
+
+Artifact: `GSE206368-ECS-marker-audit`, GitHub Actions run 47723663090, artifact ID 16018556717, SHA256 `1c94210687739dff44a169871401421f5aa0a6d83565f7514db8aed0c531fa91`.
