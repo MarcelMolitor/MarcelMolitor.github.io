@@ -96,3 +96,13 @@ For each: scope question, verify literature and novelty, specify falsifier, extr
 
 - GEO inventory completed: 16 samples (4 each Control-IMG, IgG-Treated-IMG, Myelin-Treated, Trem2-Treated); two published DEG summary tables listed. No raw count matrix is listed in the SOFT supplementary fields. Do not assume the paper's combined TREM2+myelin RNA-seq condition is present in this GEO subset.
 - Marker audit workflow added to download the two processed DEG tables and extract ECS/lysosomal/lipid genes. This is a published-summary reanalysis, not a raw-count DESeq2 reproduction. Report updated with the sample-level correction.
+
+
+## GSE306820 TREM2 agonist marker audit — completed 2026-12-07
+
+- Successful run 47789484852; two author-provided GEO DEG tables downloaded; 57 prespecified markers extracted per contrast.
+- In the TREM2 agonist vs isotype IgG contrast, six prespecified markers pass whole-table BH FDR < 0.05: CCL22 (+1.968 log2FC), TNC (+2.070), NR4A3 (+1.092), LAMP3 (+1.725), CCL1 (+1.717), LGI2 (-0.591). Positive direction agrees with the original paper's reported TREM2-antibody upregulation.
+- No canonical ECS marker in the prespecified panel passes FDR < 0.05. Do not claim a canonical ECS transcriptional response from this contrast.
+- LAMP3 is selectively increased; LAMP1/2, TFEB/TFE3 and other selected lysosomal markers are not FDR-significant. This is not evidence of global lysosomal activation or flux.
+- In the IgG vs untreated contrast, zero of 57 selected markers pass FDR < 0.05.
+- Report: [GSE306820_TREM2_MARKER_RESULTS.md](GSE306820_TREM2_MARKER_RESULTS.md). This is secondary analysis of author DEG tables, not raw-count reanalysis.
