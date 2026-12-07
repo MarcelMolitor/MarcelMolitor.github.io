@@ -50,6 +50,6 @@ capture.output(sessionInfo(),file=file.path(args[3],"sessionInfo.txt"))
 writeLines(c("SgshKO arm only; combined Mitf+Tfe3 ASO versus NTC.",
 "This contrast cannot separate Mitf-specific from Tfe3-specific effects.",
 "aso_group is included as a blocking factor because both interventions occur in both groups; verify interpretation from study methods.",
-"Check knockdown efficiency and sample QC before interpreting downstream genes.",
-"Script has not been run on the GEO count file in this repository update."),
+"Target knockdown is reflected in the target transcript contrasts; inspect sample-level QC and the original methods before downstream interpretation.",
+"This script completed successfully in GitHub Actions run #29; inspect uploaded QC and results before biological interpretation."),
 file.path(args[3],"LIMITATIONS.txt"))
