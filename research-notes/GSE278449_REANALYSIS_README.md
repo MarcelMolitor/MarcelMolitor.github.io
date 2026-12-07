@@ -182,3 +182,34 @@ Important: these are transcript-feature results from the deposited annotation, n
 The baseline data support a robust SGSH-deficiency-associated lysosomal/disease-associated microglia transcriptional signature, with increased Cnr2 transcript NM_009924 and multiple lysosomal markers. They do not establish that CB2 signaling causes the lysosomal program: Cnr2 mRNA abundance is not receptor activity, protein abundance, ligand tone or causal perturbation. The Gpr18 transcript result is not significant at the older ages.
 
 Run #27 ASO output tables were generated before gene symbols were attached. Runs #28/#29 add a GEO `gene` annotation mapping to the WT and SgshKO intervention result tables; use those new artifacts for gene-symbol-based intervention interpretation, not the older run #27 files. Run #29 was still processing at the time of this note.
+
+
+## Run #29: gene-symbol annotated intervention analyses completed
+
+Run #29 completed successfully (Actions run 47721356651). Artifact: `GSE278449-reanalysis-29`, SHA256 `abf92c20ad45408d49a6fa2ff3ca20561d6d4d2d84bf0f42479b05674fe2755e`. Unlike Run #27, this archive adds GEO `gene` symbols to the WT and SgshKO intervention tables via a separate `gene_annotation_map.csv`.
+
+### Primary unblocked WT single-factor contrasts (each group n=4)
+
+| Contrast | FDR < 0.05 | Target transcript log2FC | Target FDR |
+|---|---:|---:|---:|
+| MITF-ASO vs NTC | 395 | Mitf -4.823 | 4.98e-164 |
+| TFEB-ASO vs NTC | 53 | Tfeb -3.223 | 8.79e-142 |
+| TFE3-ASO vs NTC | 76 | Tfe3 -2.371 | 6.40e-240 |
+
+Examples: MITF-ASO also increased Ctsb (+0.821, FDR 5.63e-24), Ctsd (+0.503, 2.18e-14), Lamp1 (+0.524, 1.67e-16), and Cst7 (+1.410, 8.71e-5) in this unblocked model. These are associations in the intervention contrast; interpret with care, and compare the blocked sensitivity results because the WT experiment has an `aso_group` structure.
+
+The WT blocked sensitivity analyses completed, but yielded different numbers of significant features (MITF 1,319; TFEB 213; TFE3 403) than the primary unblocked analyses (395, 53, 76). This sensitivity difference is material. The correct experimental blocking structure must be confirmed from the study methods and sample metadata before choosing the primary model. The sensitivity tables currently do not include gene symbols; join them to `gene_annotation_map.csv` by `gene_id` for interpretation.
+
+### SgshKO combined Mitf+Tfe3 ASO vs NTC (n=8 per treatment; two aso_group strata)
+
+The blocked model completed and identified 1,301 features at FDR < 0.05 (729 higher, 572 lower in combo-ASO vs NTC). Target knockdown is visible: Mitf log2FC -2.258 (FDR 3.71e-80), Tfe3 -1.076 (2.12e-61). Selected changes include Cnr2 -0.354 (FDR 1.63e-4), Cst7 -0.373 (6.31e-10), Gpnmb -0.749 (0.0101), Clec7a -0.549 (1.49e-11), Itgax -0.636 (3.99e-38), and Hif1a -0.544 (1.81e-10). Isg15 (+0.836, 7.47e-5) and Ifit1 (+0.500, 0.00739) increased.
+
+This pattern is consistent with the direction of a partial reduction in the SGSH-associated disease-microglia program and a rise in some interferon-responsive genes. It does not show that CB2 mediates these effects. The combo arm cannot distinguish Mitf-specific from Tfe3-specific effects.
+
+### Important replication discrepancy
+
+The paper reports 444 downregulated and 482 upregulated genes (926 total) after combined Mitf+Tfe3 depletion in Sgsh-deficient microglia (FDR < 0.05; n=8 per treatment). Our current run reports 1,301 significant features. This is not an exact numerical reproduction yet. Before publication, reconcile the analysis universe, count filtering, normalization, model formula, batch/block treatment, and DESeq2 settings against the authors' pipeline. Do not present the 1,301 count as a reproduced published result.
+
+### Corrected script limitation notes
+
+The WT and KO scripts have been updated to state that Run #29 completed successfully and that target transcript reductions are visible. Sample QC and original experimental design remain necessary for final interpretation.
