@@ -124,3 +124,11 @@ For each: scope question, verify literature and novelty, specify falsifier, extr
 - Important update to MOL-ECS-003: absence of canonical ECS mRNA differential expression does not mean ECS function is unchanged. Functional lipid signaling can change without detectable steady-state transcript changes.
 - This is literature synthesis, not a MOLITOR replication. Exact kinetics, agonist conditions, raw lipidomics and supplemental data must be extracted before quantitative claims.
 - Report: [MOL-ECS-004-TREM2-PLCG2-2AG-LIPID-SIGNALING.md](MOL-ECS-004-TREM2-PLCG2-2AG-LIPID-SIGNALING.md).
+
+
+## MOL-ECS-005 — TREM2 agonist modality and transient 2-AG response
+
+- Working hypothesis: agonist modality and signaling kinetics may determine whether proximal SYK/PLCγ2 activation produces a measurable 2-AG response.
+- A secondary technical briefing reports a ~30-minute 2-AG increase with small-molecule SM 3969/VG-3927, but not with large-molecule LM Alector despite proximal signaling. This comparison is provisional until verified in primary full text/figures.
+- Discriminating analysis: matched time course, agonist modality/concentration, pSYK/pPLCγ2, PLCG2 genotype, MAGL activity, 2-AG, arachidonic acid, PGD2 and PGE2.
+- Report: [MOL-ECS-005-AGONIST-MODALITY-AND-2AG-KINETICS.md](MOL-ECS-005-AGONIST-MODALITY-AND-2AG-KINETICS.md).
