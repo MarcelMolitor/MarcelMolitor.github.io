@@ -32,3 +32,12 @@ For each: scope question, verify literature and novelty, specify falsifier, extr
 - Next: obtain the exact CLEAR supplement or an accessible mirror; compare human APOE4/TREM2-variant microglia data separately; verify cell-state and donor annotations; test CNR2/FAAH/MGLL only at donor-level pseudobulk where the design supports it.
 
 **Status:** published supplementary-table audit reproducible; cross-contrast statistics computed; human external validation and exact CLEAR-list reproduction pending. This project is not evidence that CB2 causes lysosomal activation.
+
+
+## Human microglia perturbation audit — GSE219284
+
+- New public dataset: 24 bulk RNA-seq samples from xenografted human iPSC-derived microglia, with APOE-ASO, TREM2-ASO and vehicle groups at 1 and 4 weeks (n=4 per group).
+- All 24 count-matrix columns are mapped to GEO sample metadata; human GRCh38-prefixed rows are separated from mouse mm10 rows.
+- Preliminary CPM summaries suggest higher GPR18, TFEB and TFE3 group means and lower CTSB group means in several ASO-vs-vehicle contrasts. These are descriptive only, with no p-values.
+- Formal DESeq2 contrasts are being added; no marker is called significant until adjusted p-values and QC are reviewed.
+- Report: [GSE219284 human microglia ECS audit](GSE219284_HUMAN_MICROGLIA_ECS_AUDIT.md).
