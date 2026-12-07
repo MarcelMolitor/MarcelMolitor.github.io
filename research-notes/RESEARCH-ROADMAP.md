@@ -93,3 +93,6 @@ For each: scope question, verify literature and novelty, specify falsifier, extr
 - Authors report ABCA1/ABCG1/PLIN2 induction and reduced SREBF2/cholesterol synthesis genes after myelin; these are published findings, not MOLITOR discoveries.
 - MOLITOR question: do ECS and lysosomal markers co-vary with myelin/TREM2-driven lipid handling? Use raw counts and DESeq2 after sample/batch design validation.
 - Added metadata inventory script/workflow and report: [GSE306820_STIMULI_MICROGLIA_AUDIT.md](GSE306820_STIMULI_MICROGLIA_AUDIT.md).
+
+- GEO inventory completed: 16 samples (4 each Control-IMG, IgG-Treated-IMG, Myelin-Treated, Trem2-Treated); two published DEG summary tables listed. No raw count matrix is listed in the SOFT supplementary fields. Do not assume the paper's combined TREM2+myelin RNA-seq condition is present in this GEO subset.
+- Marker audit workflow added to download the two processed DEG tables and extract ECS/lysosomal/lipid genes. This is a published-summary reanalysis, not a raw-count DESeq2 reproduction. Report updated with the sample-level correction.
