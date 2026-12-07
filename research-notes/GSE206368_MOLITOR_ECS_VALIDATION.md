@@ -124,3 +124,8 @@ Using the shared 16,034-gene universe and the explicit contrast directions above
 The TERM-only FDR-positive count is 890 in the full Table 2 universe; in the 16,034-gene shared universe used for the overlap test, 889 remain. The stricter overlap includes GPNMB; the FDR-only overlap includes CTSB, CTSD, GPNMB and NPC1 among the predeclared lysosomal markers. This indicates strong within-study directional consistency between the TERM reactive-cell-state signature and the TREM2-independent TE4-T2KO response. It is not independent replication because both contrasts come from the same study and may share samples/analysis choices. The gene universe and threshold sensitivity are explicitly recorded.
 
 The updated audit script now computes both overlaps, exports the shared genes with their two contrast statistics, and records the Fisher exact test in `audit_summary.json`. GitHub Actions run 47724092072 validates this updated pipeline.
+
+
+## CLEAR Supplementary Table 5 — access limitation
+
+The article identifies Supplementary Table 5 as the list of upregulated TE4-T2KO genes intersecting the TFEB/CLEAR network (78 of 157, 49.7%). The paper's full text and supplement link were located, but automated retrieval of the PMC Open Access package returned HTTP 404 in GitHub Actions. I therefore have **not** claimed an independent recomputation of the 78-gene overlap. The audit script records this limitation explicitly and continues to validate the two GEO supplementary tables and their cross-contrast overlap. A direct, verified copy of Suppl. Table 5 or a working NCBI/Europe PMC package endpoint is needed to reproduce that exact 78-gene list.
