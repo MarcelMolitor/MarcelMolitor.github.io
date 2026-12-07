@@ -29,7 +29,10 @@ m <- m[match(cols,m$matrix_column),,drop=FALSE]
 rownames(m) <- m$sample_id
 cts <- as.matrix(x[,cols,drop=FALSE]);colnames(cts) <- m$sample_id;storage.mode(cts)<-"numeric"
 if(any(!is.finite(cts))||any(cts<0)||any(abs(cts-round(cts))>1e-8)) stop("Input must be non-negative integer raw counts.")
-storage.mode(cts)<-"integer"; rownames(cts)<-make.unique(as.character(x[[idcol]]))
+storage.mode(cts)<-"integer"
+gene_map <- data.frame(gene_id=make.unique(as.character(x[[idcol]])),gene_symbol=as.character(x[["gene"]]),stringsAsFactors=FALSE)
+rownames(cts)<-gene_map$gene_id
+write.csv(gene_map,file.path(args[3],"gene_annotation_map.csv"),row.names=FALSE)
 m$intervention <- factor(m$intervention,levels=expected)
 m$replicate_block <- factor(m$replicate_block)
 # The group labels are retained as metadata/QC only. Do not treat them as paired blocks
@@ -50,7 +53,7 @@ contrasts <- list(
   NTC_vs_PBS=c("intervention","ntc","pbs")
 )
 for(nm in names(contrasts)){
-  z<-as.data.frame(results(dds,contrast=contrasts[[nm]],alpha=.05));z$gene_id<-rownames(z)
+  z<-as.data.frame(results(dds,contrast=contrasts[[nm]],alpha=.05));z$gene_id<-rownames(z);z$gene_symbol<-gene_map$gene_symbol[match(z$gene_id,gene_map$gene_id)]
   z<-z[order(z$padj,na.last=TRUE),]
   write.csv(z,file.path(args[3],paste0(nm,".csv")),row.names=FALSE)
 }
@@ -76,7 +79,7 @@ if(qr(blocked_design)$rank == ncol(blocked_design)) {
              file.path(args[3],"BLOCKED_SENSITIVITY_NOTE.txt"))
 }
 norm<-counts(dds,normalized=TRUE)
-write.csv(data.frame(gene_id=rownames(norm),norm,check.names=FALSE),file.path(args[3],"WT_normalized_counts.csv"),row.names=FALSE)
+write.csv(data.frame(gene_id=rownames(norm),gene_symbol=gene_map$gene_symbol[match(rownames(norm),gene_map$gene_id)],norm,check.names=FALSE),file.path(args[3],"WT_normalized_counts.csv"),row.names=FALSE)
 capture.output(sessionInfo(),file=file.path(args[3],"sessionInfo.txt"))
 writeLines(c("WT arm only; no SgshKO samples included.",
 "replicate_block/group labels are retained but not modeled as paired blocks without confirmation from methods.",
