@@ -1,5 +1,5 @@
 name: GSE206368 independent microglia validation
-# Reproducible GEO + published CLEAR supplement audit
+# Reproducible GEO + published CLEAR supplement audit (syntax-checked revision)
 on:
   workflow_dispatch:
   push:
