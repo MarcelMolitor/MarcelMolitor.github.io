@@ -37,3 +37,12 @@ This is not a direct contradiction and does not establish a causal TREM2→ECS p
 
 ## Conclusion
 MOL-ECS-003 is a testable, evidence-calibrated hypothesis of context-dependent ECS transcription under TREM2 perturbation. It is not a new mechanistic discovery and should remain labelled exploratory until matched replication and functional measurements are available.
+
+
+## Update 2026-12-07 — functional evidence changes the framing
+
+A newly published primary study by van Egmond et al. (*Science Signaling*, 1 Dec 2026; DOI 10.1126/scisignal.aee6142; PMID 43118263) reports TREM2→SYK→PLCγ2 signaling, a transient increase in 2-AG, and reduced rather than increased prostaglandin output, partly through MAGL-mediated 2-AG degradation, in human iPSC-derived microglia. The response was absent in PLCG2-null cells and key features were phenocopied by PLCγ2 P522R.
+
+This means the earlier emphasis on canonical ECS mRNA was incomplete: ECS function and lipid mediator abundance can change without significant steady-state ECS transcript changes. The GSE306820 marker audit and this newly published functional study are different experiments and must not be conflated. The TREM2-ASO transcript observations in GSE219284 remain separate and do not establish this mechanism.
+
+The refined question is whether perturbation direction, duration, microglial state and PLCγ2/MAGL activity determine the relationship between ECS transcript abundance, 2-AG availability and prostaglandin output. See [MOL-ECS-004](MOL-ECS-004-TREM2-PLCG2-2AG-LIPID-SIGNALING.md) for the detailed evidence and analysis plan.
