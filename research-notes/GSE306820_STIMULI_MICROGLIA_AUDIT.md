@@ -34,3 +34,12 @@ This is an in-vitro iPSC microglia model from two donor-derived lines in the bro
 - Workflow artifact retention: 90 days.
 
 **No gene-level result is claimed until the GEO metadata and raw count matrix have been retrieved and validated.**
+
+
+## GEO intake result — sample-level correction (2026-12-07)
+
+The GEO SOFT inventory completed successfully and identified **16 samples**, not an assumed larger six-arm RNA-seq design: four each of Control-IMG, IgG-Treated-IMG, Myelin-Treated and Trem2-Treated. GEO lists two supplementary processed DEG tables: `GSE306820_IgG_vs_Control_DEGs.csv.gz` and `GSE306820_IgG_vs_Trem2_DEGs.csv.gz`. No raw count matrix is listed in the SOFT series/sample supplementary fields. Therefore the four-group sample inventory is confirmed, while the combined TREM2-antibody + myelin condition described elsewhere in the paper should not be assumed to be present in this GEO RNA-seq subset.
+
+The paper's methods describe additional RNA-seq treatment conditions and four independently cultured batches; the GEO series metadata is the authority for which 16 samples and processed contrasts are actually available for this accession. The marker audit downloads the two author-provided DEG tables and extracts the prespecified ECS, lysosome and lipid panel. This is a reanalysis of published summary results, not a raw-count DESeq2 reproduction.
+
+Inventory workflow: https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/47786092936.
