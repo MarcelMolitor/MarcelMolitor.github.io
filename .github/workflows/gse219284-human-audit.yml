@@ -18,3 +18,9 @@ jobs:
           python-version: '3.12'
       - name: Download and inspect public GEO count matrix
         run: python research-notes/audit_gse219284_human_microglia.py
+      - name: Upload human marker audit tables
+        uses: actions/upload-artifact@v4
+        with:
+          name: GSE219284-human-microglia-marker-audit
+          path: data/GSE219284/
+          retention-days: 90
