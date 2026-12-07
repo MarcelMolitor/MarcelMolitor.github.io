@@ -145,3 +145,10 @@ A subsequent run failed because the runner incorrectly expected 36 additional co
 The first raw-matrix schema inspection found that the WT ASO matrix has 20 sample columns and the SgshKO ASO matrix has 16 sample columns, each with three gene/transcript annotation columns (`ensGene`, `ensTx`, `gene`). The manifests now include a separate `matrix_column` field, and the ASO runners require an exact one-to-one match to those raw matrix headers.
 
 One discrepancy is recorded rather than hidden: GEO lists GSM8546828 as `WT_aso_grp4_pbs_rep4`, whereas the raw WT count-matrix header uses `WT_aso_grp3_pbs_rep4`. The manifest preserves the GEO sample identity and uses the observed raw-matrix column name in `matrix_column`. This sample should be cross-checked against the paper's supplementary metadata before any block-adjusted model is considered. The current WT DESeq2 design does not use replicate_block as a paired/blocking factor.
+
+
+## DESeq2 metadata alignment and ASO matrix parsing fixes
+
+Run #22 successfully completed data downloads and schema inspection, then stopped at object construction because the count matrix columns retained library labels while the sample metadata used GSM accessions. The baseline and both ASO runners now explicitly rename count-matrix columns to the corresponding manifest GSM IDs after exact column matching.
+
+A further schema issue was corrected in the ASO runners: the WT and SgshKO matrices each contain three annotation columns (`ensGene`, `ensTx`, `gene`) before the sample counts. These are now excluded from the count matrix, with `ensGene` retained as the stable feature identifier. The next run will test all three analyses from a clean checkout.
