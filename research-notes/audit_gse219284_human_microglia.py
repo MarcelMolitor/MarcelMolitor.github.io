@@ -62,29 +62,20 @@ with gzip.open(counts_path,"rt",encoding="utf-8-sig",newline="") as f:
     }
     wanted={x for xs in marker_symbols.values() for x in xs}
     found={}
+    library={code:0.0 for code in mapped_cols}
     for row in csv.reader(f,delimiter="\t"):
         if not row or not row[0].startswith("GRCh38_"): continue
+        # Accumulate human-only library sizes in the same pass.
+        for code,idx in mapped_cols.items():
+            library[code]+=float(row[idx])
         symbol=row[0].replace("GRCh38_","",1).upper()
         if symbol not in wanted: continue
-        # featureCounts: Geneid, Chr, Start, End, Strand, Length, then 24 sample columns
         counts={}
-        for code,idx in mapped_cols.items():
-            value=float(row[idx])
-            counts[code]=value
+        for code,idx in mapped_cols.items(): counts[code]=float(row[idx])
         found[symbol]=counts
 
 # Count normalization: library-size CPM within the human-mapped feature set.
 # This is descriptive only; no inferential test is performed.
-library={}
-for code,idx in mapped_cols.items():
-    total=0
-    with gzip.open(counts_path,"rt",encoding="utf-8-sig",newline="") as f:
-        next(f); next(f)
-        for row in csv.reader(f,delimiter="\t"):
-            if row and row[0].startswith("GRCh38_"):
-                try: total+=float(row[idx])
-                except (ValueError,IndexError): pass
-    library[code]=total
 if any(v<=0 for v in library.values()): raise RuntimeError("A sample has zero human mapped counts")
 
 rows=[]
