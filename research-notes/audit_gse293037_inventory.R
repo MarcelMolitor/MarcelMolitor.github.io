@@ -20,12 +20,15 @@ for (line in lines) {
     cur <- NULL
   }
 }
+series_supp <- sub("^[^=]+ = ","",lines[startsWith(lines,"!Series_supplementary_file")])
+series_supp <- series_supp[nzchar(series_supp)]
 tab <- do.call(rbind,lapply(samples,function(x) data.frame(
   gsm=x$gsm,title=if(is.null(x$title)) "" else x$title,
   characteristics=paste(x$characteristics,collapse="; "),
   supplementary=paste(x$supplementary,collapse="; "),stringsAsFactors=FALSE)))
 write.csv(tab,file.path(out,"sample_supplement_inventory.csv"),row.names=FALSE)
 cat("SAMPLES",nrow(tab),"\n")
-cat("SUPPLEMENTARY_URLS\n")
+cat("SERIES_SUPPLEMENTARY_URLS\n"); if(length(series_supp)) cat(series_supp,"\n") else cat("none listed in SOFT\n")
+cat("SAMPLE_SUPPLEMENTARY_URLS\n")
 for (u in unique(unlist(lapply(samples,function(x)x$supplementary)))) if(nzchar(u)) cat(u,"\n")
 cat("SAMPLE_TABLE\n"); print(tab,row.names=FALSE)
