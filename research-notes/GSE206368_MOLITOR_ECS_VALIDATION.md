@@ -85,7 +85,7 @@ The following selected lysosomal markers have adjusted p<0.05 in the table:
 
 Tfe3 is -0.71 (padj=0.214), and does not meet FDR 0.05. Cnr2 is +0.79 (padj=1), Gpr18 -0.31 (padj=1), Mgll -0.33 (padj=1), Napepld -0.40 (padj=1), and Faah +19.72 (padj=1; very large estimate with non-significant test, likely unstable/low-information and not interpretable as a robust effect).
 
-**Contrast-direction caution:** retain the GEO table's exact contrast label and reported log-fold-change sign until the source paper's table legend has been checked for the numerator/reference group. Do not infer the biological direction from the filename alone.
+**Contrast direction resolved:** the Table 3 negative logFC values correspond to higher expression in TE4-T2KO than TE4. This is confirmed by the article's report of 157 upregulated genes and the full-table count audit below.
 
 ### Current conclusion
 
@@ -134,3 +134,10 @@ The article identifies Supplementary Table 5 as the list of upregulated TE4-T2KO
 ## Final stable pipeline run
 
 The corrected GEO audit completed successfully in GitHub Actions run 47724674690. Both GEO tables were downloaded, all predeclared marker rows were exported, and both directional overlap tests were reproduced. The inaccessible PMC CLEAR supplementary file is recorded as not retrieved; the pipeline does not silently substitute the article's reported 78-gene count for a recomputation.
+
+
+## Next independent human-microglia dataset identified: GSE219284
+
+The paper's data-availability statement links a separate public human-microglia in-vivo RNA-seq dataset, GEO GSE219284. It contains 24 samples from xenotransplanted human iPSC-derived microglia in APP-NL-G-F mice, with vehicle, APOE-ASO or TREM2-ASO treatment at 1 and 4 weeks (four mice per experimental group). The GEO series provides a processed count matrix. This is an experimental perturbation dataset, not a human donor cohort and not a direct replication of GSE206368.
+
+Planned audit: verify the human-versus-mouse feature annotation, sample metadata, biological replicate structure and gene-symbol mapping before calculating group-level marker summaries. Primary contrasts will be APOE-ASO vs vehicle and TREM2-ASO vs vehicle at each time point. CNR2, GPR18, FAAH, MGLL, NAPEPLD, DAGLA/B and the lysosomal panel will be prespecified. Do not treat this as proof of endogenous human AD biology: the xenograft, APP knock-in host, ASO perturbation and short time points are important limitations.
