@@ -1,0 +1,25 @@
+name: GSE293037 independent human microglia data inventory
+on:
+  push:
+    paths:
+      - 'research-notes/audit_gse293037_inventory.R'
+      - '.github/workflows/gse293037-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4'
+      - name: Inventory GEO sample metadata and supplementary files
+        run: Rscript research-notes/audit_gse293037_inventory.R
+      - name: Upload GEO inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: GSE293037-human-microglia-inventory
+          path: data/GSE293037/
+          retention-days: 90
