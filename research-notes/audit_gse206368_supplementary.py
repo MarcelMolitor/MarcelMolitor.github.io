@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Download and audit published GSE206368 supplementary differential-expression tables.
-This is a targeted validation of published gene-level contrasts, not a reanalysis of raw counts.
+"""Audit published GSE206368 contrasts and test directional gene-set overlap.
+This is a secondary analysis of published gene-level tables, not raw-count reanalysis.
 """
 from pathlib import Path
-import csv, gzip, io, json, urllib.request
+import csv, gzip, json, urllib.request
+from scipy.stats import fisher_exact
 
 OUT=Path("data/GSE206368"); OUT.mkdir(parents=True,exist_ok=True)
 FILES={
@@ -23,10 +24,7 @@ def fetch(name,url):
         except csv.Error: dialect=csv.excel
         reader=csv.DictReader(f,dialect=dialect)
         rows=list(reader); fields=reader.fieldnames or []
-    candidates=["gene","gene_symbol","symbol","gene_name","Gene","Gene symbol","Gene name"]
-    gene_col=next((x for x in candidates if x in fields),None)
-    if gene_col is None:
-        gene_col=next((x for x in fields if "gene" in x.lower() and "id" not in x.lower()),None)
+    gene_col=next((x for x in ["Gene","gene","gene_symbol","symbol","gene_name"] if x in fields),None)
     if gene_col is None:
         raise RuntimeError(f"No recognizable gene-symbol column in {name}; columns={fields}")
     matched=[]
@@ -38,11 +36,49 @@ def fetch(name,url):
         "source":url,"row_count":len(rows),"columns":fields,"gene_column":gene_col,
         "matched_marker_rows":matched
     },indent=2),encoding="utf-8")
-    print(f"{name}: rows={len(rows)} gene_column={gene_col} columns={fields}")
-    print(f"{name}: matched_marker_rows={len(matched)}")
+    print(f"{name}: rows={len(rows)} gene_column={gene_col}; marker_rows={len(matched)}")
     for row in matched:
         print("MARKER",name,json.dumps(row,ensure_ascii=False))
-    return {"contrast":name,"rows":len(rows),"columns":fields,"gene_column":gene_col,
-            "marker_rows":len(matched),"file":str(path)}
-summary=[fetch(k,v) for k,v in FILES.items()]
+    return rows, {"contrast":name,"rows":len(rows),"columns":fields,"gene_column":gene_col,
+                  "marker_rows":len(matched),"file":str(path)}
+(term_rows,term_meta)=fetch("TERM_vs_Homeostatic",FILES["TERM_vs_Homeostatic"])
+(t2ko_rows,t2ko_meta)=fetch("TE4_vs_TE4_T2KO",FILES["TE4_vs_TE4_T2KO"])
+def index_rows(rows):
+    return {r["Gene"].strip().upper():r for r in rows if r.get("Gene")}
+term=index_rows(term_rows); t2ko=index_rows(t2ko_rows)
+universe=set(term)&set(t2ko)
+def num(row,key):
+    try: return float(row[key])
+    except (TypeError,ValueError,KeyError): return float("nan")
+# GEO table 2: positive logFC is TERM relative to homeostatic; table 3 is
+# TE4 vs TE4-T2KO, so negative logFC denotes higher expression in TE4-T2KO.
+term_up_fdr={g for g in universe if num(term[g],"padj")<0.05 and num(term[g],"Log Fold Change")>0}
+term_up_fc2={g for g in universe if num(term[g],"padj")<0.05 and num(term[g],"Log Fold Change")>1}
+t2ko_up={g for g in universe if num(t2ko[g],"padj")<0.05 and num(t2ko[g],"Log Fold Change")<0}
+def overlap_stats(a,b,label):
+    overlap=a&b
+    only_a=a-overlap; only_b=b-overlap
+    neither=universe-(a|b)
+    odds,p=fisher_exact([[len(overlap),len(only_a)],[len(only_b),len(neither)]],alternative="greater")
+    return {"threshold":label,"universe_n":len(universe),"term_up_n":len(a),"t2ko_up_n":len(b),
+            "overlap_n":len(overlap),"odds_ratio":float(odds),"fisher_greater_p":float(p),
+            "overlap_genes":sorted(overlap)}
+stats_fdr=overlap_stats(term_up_fdr,t2ko_up,"TERM padj<0.05 and logFC>0; TE4-T2KO padj<0.05 and logFC<0")
+stats_fc2=overlap_stats(term_up_fc2,t2ko_up,"TERM padj<0.05 and logFC>1; TE4-T2KO padj<0.05 and logFC<0")
+overlap_rows=[]
+for gene in stats_fdr["overlap_genes"]:
+    overlap_rows.append({
+        "gene":gene,
+        "TERM_logFC":term[gene]["Log Fold Change"],"TERM_padj":term[gene]["padj"],
+        "TE4_vs_TE4_T2KO_logFC":t2ko[gene]["Log Fold Change"],
+        "TE4_vs_TE4_T2KO_padj":t2ko[gene]["padj"],
+        "interpretation":"higher in TERM vs homeostatic and higher in TE4-T2KO vs TE4"
+    })
+with (OUT/"directional_cross_contrast_overlap.csv").open("w",newline="",encoding="utf-8") as f:
+    w=csv.DictWriter(f,fieldnames=list(overlap_rows[0].keys()));w.writeheader();w.writerows(overlap_rows)
+summary={"tables":[term_meta,t2ko_meta],"cross_contrast_overlap_FDR_only":stats_fdr,
+         "cross_contrast_overlap_TERM_logFC_gt_1":stats_fc2,
+         "note":"Both contrasts originate from the same study; overlap is internal cross-contrast consistency, not independent replication."}
 (OUT/"audit_summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
+print("OVERLAP_FDR",json.dumps({k:v for k,v in stats_fdr.items() if k!="overlap_genes"}))
+print("OVERLAP_FC2",json.dumps({k:v for k,v in stats_fc2.items() if k!="overlap_genes"}))
