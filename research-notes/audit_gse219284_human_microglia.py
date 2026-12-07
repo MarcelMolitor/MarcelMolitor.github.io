@@ -81,13 +81,13 @@ if any(v<=0 for v in library.values()): raise RuntimeError("A sample has zero hu
 # Export full human-only raw integer count matrix and sample metadata for DESeq2.
 with (OUT/"human_counts_matrix.tsv").open("w",encoding="utf-8") as f:
     codes=list(sample_map)
-    f.write("gene\\t"+"\\t".join(codes)+"\\n")
+    f.write("gene\t"+"\t".join(codes)+"\n")
     for gene,counts in all_human_counts:
-        f.write(gene+"\\t"+"\\t".join(str(int(counts[c])) for c in codes)+"\\n")
+        f.write(gene+"\t"+"\t".join(str(int(counts[c])) for c in codes)+"\n")
 with (OUT/"sample_metadata.tsv").open("w",encoding="utf-8") as f:
-    f.write("sample\\tGSM\\ttitle\\ttreatment\\ttime\\treplicate\\n")
+    f.write("sample\tGSM\ttitle\ttreatment\ttime\treplicate\n")
     for code,meta in sample_map.items():
-        f.write("\\t".join([code,meta["gsm"],meta["title"],meta["treatment"],meta["time"],str(meta["replicate"])])+"\\n")
+        f.write("\t".join([code,meta["gsm"],meta["title"],meta["treatment"],meta["time"],str(meta["replicate"])])+"\n")
 
 rows=[]
 for category,genes in marker_symbols.items():
