@@ -41,3 +41,14 @@ For each: scope question, verify literature and novelty, specify falsifier, extr
 - Preliminary CPM summaries suggest higher GPR18, TFEB and TFE3 group means and lower CTSB group means in several ASO-vs-vehicle contrasts. These are descriptive only, with no p-values.
 - Formal DESeq2 contrasts are being added; no marker is called significant until adjusted p-values and QC are reviewed.
 - Report: [GSE219284 human microglia ECS audit](GSE219284_HUMAN_MICROGLIA_ECS_AUDIT.md).
+
+
+## GSE219284 — DESeq2 results completed (2026-12-07)
+
+- DESeq2 completed successfully for 22,994 genes and four contrasts (APOE-ASO/TREM2-ASO vs vehicle at 1 and 4 weeks; n=4 per group/time).
+- 77 predeclared marker-by-contrast rows reached BH-adjusted p < 0.05 across the four contrasts.
+- GPR18 was higher at 4 weeks in both ASO contrasts (log2FC +1.00, FDR 0.043 for APOE; +1.02, FDR 0.021 for TREM2); neither 1-week contrast was significant.
+- CNR2 and GPR55 were not significant and were very low-abundance; do not infer biological absence.
+- TFEB/TFE3 transcripts increased in all contrasts, but lysosomal genes showed a mixed/discordant pattern (e.g. LAMP1 up, LAMP2 and multiple V-ATPase/cathepsin genes down).
+- Interpretation: delayed GPR18 association plus a mixed lysosomal/microglial-state response; no evidence of a causal GPR18-to-lysosome mechanism.
+- Detailed results: GSE219284_HUMAN_MICROGLIA_ECS_AUDIT.md. Workflow artifact retains all-gene and marker-level outputs for 90 days.
