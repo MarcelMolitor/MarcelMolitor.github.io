@@ -19,6 +19,6 @@ for(n in names(urls)) {
   m$source_file <- n
   summary[[n]] <- m
   cat("FILE",n,"ROWS",nrow(dat),"COLS",paste(names(dat),collapse="|"),"FIRST_IDS",paste(head(gene_ids),collapse="|"),"MARKERS",nrow(m),"\\n")
-  print(m,row.names=FALSE)
+  display <- data.frame(gene_id=gene_ids[keep],baseMean=m$baseMean,log2FoldChange=m$log2FoldChange,pvalue=m$pvalue,padj=m$padj,source_file=n,stringsAsFactors=FALSE)\n  print(display,row.names=FALSE)
 }
 if(length(summary)) write.csv(do.call(rbind,summary),file.path(out,"ecs_lysosome_marker_DEG_audit.csv"),row.names=FALSE)
