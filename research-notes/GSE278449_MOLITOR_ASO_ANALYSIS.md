@@ -85,3 +85,29 @@ The updated WT and SgshKO scripts now use `~aso_group + intervention` as the pri
 - [Updated SgshKO combo runner](./run_gse278449_sgshko_combo_deseq2.R)
 
 **License:** CC BY 4.0 for MOLITOR-authored analysis notes and derived reports. Original GEO data and published article remain subject to their own terms.
+
+
+## Update 2026-12-07 — batch-adjusted Run #33
+
+The latest successful run is GitHub Actions run #33: https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/47722401738 . Its artifact is `GSE278449-reanalysis-33` (SHA256 digest `f4d78812e518e697c1188c887f9571d6600f6d36b83d2b5af05161f1403ab4f`).
+
+### Method update
+The WT primary DESeq2 model now uses `~aso_group + intervention`, with the unblocked model retained as sensitivity analysis. The SgshKO combo model uses `~aso_group + intervention`. Both use the paper-aligned normalized-count sum >50 filter per treatment group. This provisionally maps GEO `aso_group` to the paper's batch term; that mapping still needs confirmation against supplementary metadata.
+
+The published methods specify Kallisto pseudoalignment, tximport v1.24.0, DESeq2 v1.36.0, design `~batch + treatment`, and the normalized-count filter. Our input remains the GEO supplementary count matrices rather than the original Kallisto abundance files. Therefore this is method-aligned, but not an exact reproduction.
+
+### Updated WT single-factor contrasts
+At FDR <0.05, batch-adjusted results contain 1,318 MITF-ASO, 212 TFEB-ASO and 402 TFE3-ASO significant genes. Under the stricter FC>2 and FDR<0.05 threshold these become 27, 5 and 15, respectively. Target knockdown is confirmed at transcript level: Mitf log2FC -4.813, Tfeb -3.234, Tfe3 -2.371.
+
+Selected ECS/lysosomal markers:
+- MITF-ASO: Cnr2 +0.242 (FDR 0.0527; not significant); Ctsb +0.821, Ctsd +0.503, Lamp1 +0.524, Cst7 +1.460 (all FDR <0.05).
+- TFEB-ASO: Cnr2 +0.059 (not significant); Ctsb +0.282, Ctsd +0.181 and Lamp1 +0.150 (FDR <0.05); Cst7 not significant.
+- TFE3-ASO: Cnr2 +0.049 (not significant); Ctsb +0.406, Ctsd +0.389 and Cst7 +1.176 (FDR <0.05); Lamp1 not significant.
+
+### SgshKO combo result
+At FDR <0.05, 1,301 genes are significant (729 up, 572 down); only 11 pass the additional FC>2 threshold. Cnr2 decreases (log2FC -0.354, FDR 1.63e-4), as do Cst7, Gpnmb, Clec7a, Itgax and Hif1a. Ctsb, Ctsd and Lamp1 are not significant in this contrast. This is selective modulation, not global reversal of all lysosomal genes.
+
+### Replication status
+The paper reports 444 downregulated and 482 upregulated genes after combined Mitf+Tfe3 depletion (FDR<0.05), whereas our current count is 1,301. Exact reproduction remains unresolved because of input provenance, transcript-to-gene aggregation, batch mapping and filter implementation. Do not call these results an exact replication.
+
+The exploratory baseline/combo overlap is documented in `GSE278449_REANALYSIS_README.md`; it uses provisional alias mapping and must be treated as a screening analysis only.
