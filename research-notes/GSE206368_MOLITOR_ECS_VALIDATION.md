@@ -94,3 +94,19 @@ The independent dataset robustly supports a lysosomal/reactive microglia-state s
 The TE4 versus TE4-T2KO contrast also includes adjusted-significant lysosomal markers, but it is a separate experimental comparison and its contrast direction must be verified before interpretation. These tables are published gene-level contrasts; this audit is not an independent raw-count reanalysis and does not provide causal evidence for CB2 or GPR18.
 
 Artifact: `GSE206368-ECS-marker-audit`, GitHub Actions run 47723663090, artifact ID 16018556717, SHA256 `1c94210687739dff44a169871401421f5aa0a6d83565f7514db8aed0c531fa91`.
+
+
+## Cross-check against the article's reported gene counts and contrast direction
+
+A full-table count audit (all 16,056 genes) adds an important reproducibility check:
+
+- TERM versus homeostatic: 890 genes have padj<0.05 and positive logFC. With the additional log2FC>1 cutoff, 443 genes remain. The article reports 440 upregulated TERM genes. The three-gene difference is close, but not exact; the precise rounding/filtering rule and gene universe still need to be checked before calling this an exact reproduction.
+- TE4 versus TE4-T2KO: 197 genes have padj<0.05; 157 have negative logFC and 40 positive logFC. The article explicitly reports 157 genes upregulated in TE4-T2KO versus TE4. Thus the negative sign in the GEO table's `TE4vsTE4-T2KO` contrast corresponds to higher expression in TE4-T2KO, consistent with the paper's stated comparison and count.
+
+This resolves the contrast-direction caution for Table 3. Selected markers Ctsb (-0.36, padj 1.68e-15), Npc1 (-0.72, 3.08e-4), Ctsd (-0.16, 4.93e-3) and Gpnmb (-0.51, 4.29e-3) are therefore higher in TE4-T2KO than TE4 under this table's contrast convention. This agrees with the article's report that Ctsb/Ctsd and lysosomal burden can remain elevated or increase after TREM2 deletion in the ApoE4/tau context.
+
+The paper further reports that 78 of the 157 TE4-T2KO-upregulated genes (49.7%) were predicted TFEB targets in the CLEAR network. This is a strong reason to prioritize CLEAR/TFEB overlap as a next analysis, but it does not demonstrate an ECS-receptor mechanism.
+
+### Refined biological conclusion
+
+Across the TERM-versus-homeostatic state contrast, the lysosomal/reactive signature is very strong, while Cnr2 and Gpr18 do not pass FDR correction in the selected marker audit. In the TE4-T2KO-versus-TE4 contrast, several lysosomal genes are significantly higher in TE4-T2KO, while Cnr2 and Gpr18 remain non-significant. The independent dataset therefore supports a reproducible lysosomal-state signal more strongly than a receptor-expression signal. The current evidence does not justify claiming that CNR2/CB2 drives this program.
