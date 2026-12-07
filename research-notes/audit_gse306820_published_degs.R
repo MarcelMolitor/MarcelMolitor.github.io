@@ -12,18 +12,13 @@ for(n in names(urls)) {
   download.file(urls[[n]],dest,mode="wb",quiet=TRUE)
   dat <- read.csv(gzfile(dest),check.names=FALSE,stringsAsFactors=FALSE,row.names=1)
   write.csv(dat,file.path(out,sub("\\.gz$","",n)),row.names=FALSE)
-  nm <- names(dat)
-  gene_col <- which(tolower(nm) %in% c("gene","gene_name","symbol","genesymbol","external_gene_name"))
-  if(length(gene_col)==0) gene_col <- which(grepl("gene|symbol",tolower(nm)))[1]
-  if(length(gene_col)==0 || is.na(gene_col)) {
-    cat("NO_GENE_COLUMN",n,"COLUMNS",paste(nm,collapse="|"),"\n")
-    next
-  }
-  keep <- toupper(as.character(dat[[gene_col[1]]])) %in% genes
+  gene_ids <- rownames(dat)
+  keep <- toupper(gene_ids) %in% genes
   m <- dat[keep,,drop=FALSE]
+  m$gene_id <- gene_ids[keep]
   m$source_file <- n
   summary[[n]] <- m
-  cat("FILE",n,"ROWS",nrow(dat),"COLS",paste(nm,collapse="|"),"MARKERS",nrow(m),"\n")
+  cat("FILE",n,"ROWS",nrow(dat),"COLS",paste(names(dat),collapse="|"),"FIRST_IDS",paste(head(gene_ids),collapse="|"),"MARKERS",nrow(m),"\\n")
   print(m,row.names=FALSE)
 }
 if(length(summary)) write.csv(do.call(rbind,summary),file.path(out,"ecs_lysosome_marker_DEG_audit.csv"),row.names=FALSE)
