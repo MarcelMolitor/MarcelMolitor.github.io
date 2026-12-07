@@ -62,6 +62,7 @@ with gzip.open(counts_path,"rt",encoding="utf-8-sig",newline="") as f:
     }
     wanted={x for xs in marker_symbols.values() for x in xs}
     found={}
+    all_human_counts=[]
     library={code:0.0 for code in mapped_cols}
     for row in csv.reader(f,delimiter="\t"):
         if not row or not row[0].startswith("GRCh38_"): continue
@@ -69,14 +70,24 @@ with gzip.open(counts_path,"rt",encoding="utf-8-sig",newline="") as f:
         for code,idx in mapped_cols.items():
             library[code]+=float(row[idx])
         symbol=row[0].replace("GRCh38_","",1).upper()
-        if symbol not in wanted: continue
-        counts={}
-        for code,idx in mapped_cols.items(): counts[code]=float(row[idx])
-        found[symbol]=counts
+        counts={code:float(row[idx]) for code,idx in mapped_cols.items()}
+        all_human_counts.append((symbol,counts))
+        if symbol in wanted: found[symbol]=counts
 
 # Count normalization: library-size CPM within the human-mapped feature set.
 # This is descriptive only; no inferential test is performed.
 if any(v<=0 for v in library.values()): raise RuntimeError("A sample has zero human mapped counts")
+
+# Export full human-only raw integer count matrix and sample metadata for DESeq2.
+with (OUT/"human_counts_matrix.tsv").open("w",encoding="utf-8") as f:
+    codes=list(sample_map)
+    f.write("gene\\t"+"\\t".join(codes)+"\\n")
+    for gene,counts in all_human_counts:
+        f.write(gene+"\\t"+"\\t".join(str(int(counts[c])) for c in codes)+"\\n")
+with (OUT/"sample_metadata.tsv").open("w",encoding="utf-8") as f:
+    f.write("sample\\tGSM\\ttitle\\ttreatment\\ttime\\treplicate\\n")
+    for code,meta in sample_map.items():
+        f.write("\\t".join([code,meta["gsm"],meta["title"],meta["treatment"],meta["time"],str(meta["replicate"])])+"\\n")
 
 rows=[]
 for category,genes in marker_symbols.items():
@@ -111,7 +122,7 @@ with (OUT/"human_marker_group_summaries.csv").open("w",newline="",encoding="utf-
     w=csv.DictWriter(f,fieldnames=list(comparisons[0]));w.writeheader();w.writerows(comparisons)
 summary={"dataset":"GSE219284","matrix_columns":len(header),"mapped_samples":len(sample_map),
  "sample_groups":{f"{treatment}_{time}":sum(1 for m in sample_map.values() if m["treatment"]==treatment.lower() and m["time"]==time) for treatment in ["vehicle","APOE","TREM2"] for time in ["1w","4w"]},
- "human_gene_prefix":"GRCh38_","mouse_rows_excluded":True,"marker_rows":len(rows),
+ "human_gene_prefix":"GRCh38_","mouse_rows_excluded":True,"marker_rows":len(rows),"human_gene_rows":len(all_human_counts),
  "normalization":"per-sample CPM using total counts over GRCh38_-prefixed rows",
  "statistics":"Descriptive means and log2 fold changes only; no p-values or claims of significance.",
  "limitations":["Xenografted iPSC-derived human microglia in APP-NL-G-F mouse brain; not patient-derived AD cohort.",
@@ -122,4 +133,4 @@ summary={"dataset":"GSE219284","matrix_columns":len(header),"mapped_samples":len
 print("AUDIT_SUMMARY",json.dumps(summary))
 print("SAMPLE_MAP",json.dumps(sample_map))
 print("MARKER_SUMMARIES",json.dumps([r for r in comparisons if r["gene"] in ["CNR2","GPR18","GPR55","FAAH","MGLL","NAPEPLD","DAGLA","DAGLB","CTSB","CTSD","GPNMB","NPC1","TFEB","TFE3","MITF"]]))
-print("OUTPUTS",json.dumps(["human_marker_counts_CPM.csv","human_marker_group_summaries.csv","audit_summary.json"]))
+print("OUTPUTS",json.dumps(["human_marker_counts_CPM.csv","human_marker_group_summaries.csv","human_counts_matrix.tsv","sample_metadata.tsv","audit_summary.json"]))
