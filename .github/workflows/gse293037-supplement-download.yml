@@ -1,0 +1,25 @@
+name: GSE293037 processed supplement discovery
+on:
+  push:
+    paths:
+      - 'research-notes/download_gse293037_supplement.R'
+      - '.github/workflows/gse293037-supplement-download.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4'
+      - name: Download GEO supplementary archive and inspect contents
+        run: Rscript research-notes/download_gse293037_supplement.R
+      - name: Upload archive and listing
+        uses: actions/upload-artifact@v4
+        with:
+          name: GSE293037-processed-supplement-discovery
+          path: data/GSE293037/
+          retention-days: 90
