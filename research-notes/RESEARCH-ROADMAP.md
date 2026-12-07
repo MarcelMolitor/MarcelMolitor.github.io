@@ -70,3 +70,12 @@ For each: scope question, verify literature and novelty, specify falsifier, extr
 - Crucial method correction: this is RMA-normalized Affymetrix microarray data, not raw RNA-seq counts. Use limma, not DESeq2.
 - Gene-level analysis blocked pending validated GPL31262 probe-to-gene annotation. Direct annotation endpoint returned HTTP 404; no probe mapping has been guessed.
 - Full intake report: [GSE243243_EARLY_MICROGLIA_INTAKE.md](GSE243243_EARLY_MICROGLIA_INTAKE.md).
+
+
+## Independent validation candidate — GSE293037
+
+- Separate Denali Therapeutics human iPSC-microglia study; 32 samples, balanced 4 genotypes × 2 conditions × 4 replicates.
+- Genotypes: WT, GPR34 KO, TREM2 KO, GPR34/TREM2 double KO; conditions: PBS or myelin.
+- Highly relevant test of whether GPR34 loss modifies the TREM2-deficient response to myelin.
+- GEO metadata inventory passed; exact supplementary count-workbook URL still unresolved, so no expression analysis has yet been performed.
+- Report: [GSE293037_INDEPENDENT_MICROGLIA_AUDIT.md](GSE293037_INDEPENDENT_MICROGLIA_AUDIT.md); [inventory workflow](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/47782259792).
