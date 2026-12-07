@@ -121,4 +121,5 @@ summary={"dataset":"GSE219284","matrix_columns":len(header),"mapped_samples":len
 (OUT/"audit_summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
 print("AUDIT_SUMMARY",json.dumps(summary))
 print("SAMPLE_MAP",json.dumps(sample_map))
+print("MARKER_SUMMARIES",json.dumps([r for r in comparisons if r["gene"] in ["CNR2","GPR18","GPR55","FAAH","MGLL","NAPEPLD","DAGLA","DAGLB","CTSB","CTSD","GPNMB","NPC1","TFEB","TFE3","MITF"]]))
 print("OUTPUTS",json.dumps(["human_marker_counts_CPM.csv","human_marker_group_summaries.csv","audit_summary.json"]))
