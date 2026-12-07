@@ -285,3 +285,28 @@ The paper reports 444 downregulated and 482 upregulated genes after combined Mit
 
 Workflow: https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/47722401738
 Artifact expires 2027-01-06. SHA256: `f4d78812e518e697c1188c887f9571d6600f6d36b83d2b5af05161f1403ab4f`.
+
+
+## Critical methods audit against the final published article (2026)
+
+A direct check of the final *Immunity* methods identifies an important limit to the current ASO reproduction. The publication states that ASO FASTQ files were pseudoaligned with Kallisto v0.44.0 using `--single -l 200 -s 30 --rf-stranded --single-overhang -b 50`; abundance files were imported with tximport v1.24.0 and analyzed with DESeq2 v1.36.0 using `~batch + treatment`. Genes were retained when the **sum of normalized counts in each treatment group** exceeded 50. For the other bulk RNA-seq, counts were generated using HOMER `analyzeRepeats -condenseGenes -count exons -noadj`, with TPM filtering (<3 in all conditions) and removal of non-microglial contamination using reference single-cell data.
+
+Our current Run #33 uses the GEO supplementary CSV count matrices directly and DESeq2 on those values. Although the WT model now uses `~aso_group + intervention` as a provisional proxy for `~batch + treatment`, the identity of `aso_group` as the original sequencing batch has not yet been verified from the authors' sample-level metadata. The current pipeline also does not reconstruct the Kallisto → tximport workflow. Therefore Run #33 is a transparent secondary reanalysis, **not an exact reproduction of the published ASO pipeline**. The previously reported 1,301 significant KO-combo features versus the paper's 926 genes must not be interpreted as a biological disagreement until these preprocessing and filtering differences are resolved.
+
+The final article reports that the combined Mitf+Tfe3 ASO experiment reduced Mitf and Tfe3 mRNA by 80% and 56%, respectively, and that downregulated genes significantly overlapped the SGSH-induced program (Spearman rho = -0.30). It also describes interferon-responsive genes among those increased after ASO treatment. Our observed direction for selected markers is qualitatively compatible with parts of this model, but our analysis is not sufficient to claim replication.
+
+### Next validation sequence
+
+1. Obtain the exact Kallisto abundance files or raw ASO FASTQ data and the authors' batch labels; do not infer batch from GEO group labels without verification.
+2. Reproduce tximport + DESeq2 v1.36.0 and the exact per-treatment-group normalized-count filter.
+3. Reconcile gene identifiers, transcript-to-gene mapping, exclusion of non-microglial contaminants, and the article's FC >2 / adjusted-p thresholds.
+4. Only then compare the reported 444 downregulated and 482 upregulated genes with our reanalysis.
+5. For independent validation, prioritize the article's external microglia datasets GSE101689 (APP/PS1 Clec7a-high/low microglia) and GSE206368 (tau/ApoE4 reactive microglia), with cell type, species, platform and contrast harmonized before scoring.
+
+### Exploratory directional overlap — provisional only
+
+An exploratory join was performed between the Run #29 baseline transcript annotation and the combo-ASO gene-symbol table. It used the first pipe-delimited alias in the baseline annotation as a provisional gene symbol and collapsed transcript rows by median log2 fold-change and minimum adjusted p-value. Under the deliberately explicit screen (8-month SGSH-KO vs WT: FDR <0.05 and log2FC >1; combo-ASO vs NTC: FDR <0.05 and log2FC <0), 135 provisional symbols overlapped. This is **not** a publication-grade enrichment test: alias ambiguity, transcript-to-gene collapsing, duplicated symbols, gene universe, and model mismatch can bias the count. It is a candidate list for remapping and formal testing only; do not report 135 as a validated overlap.
+
+### ECS-specific interpretation
+
+The current dataset does not establish a causal role for CNR2/CB2 or GPR18. The significant Cnr2 decrease in the combo-ASO contrast is a transcript-level association in an SGSH-deficient mouse microglia experiment. It does not measure CB2 protein, receptor signaling, endocannabinoid ligand availability, or CB2 dependence. Gpr18 transcript abundance in the baseline data is low and not significantly changed at the older ages in the selected transcript-level test. Prioritize independent replication before proposing a receptor mechanism.
