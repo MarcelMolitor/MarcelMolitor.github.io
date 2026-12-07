@@ -213,3 +213,20 @@ The paper reports 444 downregulated and 482 upregulated genes (926 total) after 
 ### Corrected script limitation notes
 
 The WT and KO scripts have been updated to state that Run #29 completed successfully and that target transcript reductions are visible. Sample QC and original experimental design remain necessary for final interpretation.
+
+
+## Run #29 audit: corrections to the first interpretation
+
+The Run #29 artifact was independently inspected. The 1,301 significant SGSH-KO combo-ASO entries are 1,301 unique Ensembl gene IDs with one gene symbol each in this matrix (not transcript features). At FDR <0.05, 729 have positive and 572 negative log2 fold changes. The primary WT contrasts contain 395 MITF, 53 TFEB and 76 TFE3 significant entries under the initial unblocked model.
+
+The combo-ASO marker effects are not a uniform lysosomal reversal: Cnr2 (-0.354, FDR 1.63e-4), Cst7 (-0.373, 6.31e-10), Gpnmb (-0.749, 0.0101), Clec7a (-0.549, 1.49e-11), Itgax (-0.636, 3.99e-38), and Hif1a (-0.544, 1.81e-10) decrease; Isg15 (+0.836, 7.47e-5) and Ifit1 (+0.500, 0.00739) increase. Ctsb, Ctsd and Lamp1 are not significant in this combo contrast (FDR 0.148, 0.313 and 0.231 respectively). Therefore describe this as selective modulation of disease-associated and immune programs, not broad lysosomal-program reversal.
+
+The target mRNA reductions correspond to approximately 79.1% lower Mitf and 52.6% lower Tfe3 abundance based on 2^log2FC in the current matrix. The paper reports 80% and 56%, respectively, which is directionally close.
+
+## Method alignment with the original ASO analysis
+
+The article's methods specify tximport of Kallisto abundance files into DESeq2 v1.36.0, design `~batch + treatment`, and retention of genes with a sum of normalized counts >50 in each treatment group. The raw GEO supplementary matrices used in our first analysis are not the original Kallisto abundance files. The initial WT primary model was also unblocked, and its blocked sensitivity produced materially different results.
+
+The WT runner has now been corrected so the primary model is `~aso_group + intervention` (the GEO batch labels), with the unblocked model retained only as sensitivity analysis. Both WT and SgshKO combo runners now apply the published per-treatment normalized-count sum >50 filter. This is a closer methodological alignment, but **not yet an exact reproduction** because the input remains the GEO raw supplementary matrix rather than the original Kallisto abundance files and tximport workflow.
+
+The new workflow run triggered by these changes must be reviewed before replacing the Run #29 results. Do not mix the old unblocked WT results with the new batch-adjusted results in a single biological conclusion.
