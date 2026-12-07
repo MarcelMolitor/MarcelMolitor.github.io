@@ -310,3 +310,12 @@ An exploratory join was performed between the Run #29 baseline transcript annota
 ### ECS-specific interpretation
 
 The current dataset does not establish a causal role for CNR2/CB2 or GPR18. The significant Cnr2 decrease in the combo-ASO contrast is a transcript-level association in an SGSH-deficient mouse microglia experiment. It does not measure CB2 protein, receptor signaling, endocannabinoid ligand availability, or CB2 dependence. Gpr18 transcript abundance in the baseline data is low and not significantly changed at the older ages in the selected transcript-level test. Prioritize independent replication before proposing a receptor mechanism.
+
+
+## External validation dataset triage
+
+The GEO record for GSE206368 is suitable for a cell-state-level validation attempt: it contains mouse hippocampal PU.1-positive nuclei, 10x single-nucleus RNA-seq, six samples (three mice pooled per experimental group), and processed matrix/barcode/feature files. The associated publication defines a Tau/ApoE4-reactive microglia (TERM) state with lysosomal genes including Ctsb, Cd63 and Cd68, alongside homeostatic marker reductions. This is a useful independent context, but it is a distinct model (P301S tau/ApoE4/TREM2) and should be tested at cell-state level rather than treated as a direct SGSH replication.
+
+GSE101689 requires more caution. The GEO SuperSeries includes multiple subseries/platforms, and the Clec7a-positive/negative sample records inspected use NanoString nCounter panels with 534 probes and housekeeping-gene normalization, not an unrestricted whole-transcriptome count matrix. It can support a limited targeted marker check only after confirming the relevant subseries and probe annotation; it is not the first choice for genome-wide CNR2/GPR18 validation.
+
+Priority order: (1) GSE206368 cell-state scoring and differential expression in microglial nuclei; (2) identify a true whole-transcriptome APP/PS1 microglia dataset from the article's other cited accessions; (3) use GSE101689 only for supported panel markers where probes exist.
