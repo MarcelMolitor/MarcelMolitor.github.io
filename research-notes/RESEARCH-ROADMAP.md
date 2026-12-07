@@ -106,3 +106,12 @@ For each: scope question, verify literature and novelty, specify falsifier, extr
 - LAMP3 is selectively increased; LAMP1/2, TFEB/TFE3 and other selected lysosomal markers are not FDR-significant. This is not evidence of global lysosomal activation or flux.
 - In the IgG vs untreated contrast, zero of 57 selected markers pass FDR < 0.05.
 - Report: [GSE306820_TREM2_MARKER_RESULTS.md](GSE306820_TREM2_MARKER_RESULTS.md). This is secondary analysis of author DEG tables, not raw-count reanalysis.
+
+
+## MOL-ECS-003 — context-dependent TREM2/ECS response
+
+- Cross-study synthesis of GSE219284 TREM2-ASO xenograft and GSE306820 acute TREM2 agonist antibody.
+- GSE219284: FAAH +1.42 log2FC/FDR 0.018 at 1 week; GPR18 +1.02/FDR 0.021 at 4 weeks.
+- GSE306820: no canonical ECS marker passed whole-table BH FDR < 0.05 in TREM2 agonist vs IgG; selective LAMP3 induction (+1.725 log2FC/FDR 7.24e-06) plus chemokine/ECM response.
+- Hypothesis: ECS transcription under TREM2 perturbation may depend on perturbation direction, duration and model context. These studies are not matched experiments; no causal TREM2→ECS mechanism is established.
+- Report: [MOL-ECS-003-CONTEXT-DEPENDENT-TREM2-ECS-RESPONSE.md](MOL-ECS-003-CONTEXT-DEPENDENT-TREM2-ECS-RESPONSE.md).
