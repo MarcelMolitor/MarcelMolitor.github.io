@@ -115,3 +115,12 @@ For each: scope question, verify literature and novelty, specify falsifier, extr
 - GSE306820: no canonical ECS marker passed whole-table BH FDR < 0.05 in TREM2 agonist vs IgG; selective LAMP3 induction (+1.725 log2FC/FDR 7.24e-06) plus chemokine/ECM response.
 - Hypothesis: ECS transcription under TREM2 perturbation may depend on perturbation direction, duration and model context. These studies are not matched experiments; no causal TREM2→ECS mechanism is established.
 - Report: [MOL-ECS-003-CONTEXT-DEPENDENT-TREM2-ECS-RESPONSE.md](MOL-ECS-003-CONTEXT-DEPENDENT-TREM2-ECS-RESPONSE.md).
+
+
+## MOL-ECS-004 — TREM2–SYK–PLCγ2–2-AG functional signaling (2026-12-07)
+
+- New primary study: van Egmond et al., *Science Signaling* 19(966), 1 Dec 2026, DOI 10.1126/scisignal.aee6142, PMID 43118263.
+- In human iPSC-microglia, TREM2 activation stimulated SYK then PLCγ2 phosphorylation and a transient 2-AG increase. Prostaglandins did not increase, even under inflammatory conditions, and were reduced in part through MAGL-mediated 2-AG degradation. The reported responses were absent in PLCG2-null cells and key features were phenocopied by PLCγ2 P522R.
+- Important update to MOL-ECS-003: absence of canonical ECS mRNA differential expression does not mean ECS function is unchanged. Functional lipid signaling can change without detectable steady-state transcript changes.
+- This is literature synthesis, not a MOLITOR replication. Exact kinetics, agonist conditions, raw lipidomics and supplemental data must be extracted before quantitative claims.
+- Report: [MOL-ECS-004-TREM2-PLCG2-2AG-LIPID-SIGNALING.md](MOL-ECS-004-TREM2-PLCG2-2AG-LIPID-SIGNALING.md).
