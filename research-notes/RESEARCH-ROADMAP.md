@@ -18,3 +18,17 @@
 5. Remaining hypotheses: prioritize by tractability, available data, novelty assessment and methods, not by potential clinical impact alone.
 
 For each: scope question, verify literature and novelty, specify falsifier, extract model and uncertainty, record counterevidence, assess limitations, and seek independent review. No self-experimentation or clinical inference. Existing register entries remain unvalidated. No files deleted or relocated yet. Dedicated repository creation is unavailable through the current GitHub connector; use existing site directories as migration destinations after dependency and link audit. Preserve old URLs and history.
+
+
+## New cross-model validation thread — MOL-ECS-005 (exploratory)
+
+**Question:** Is the lysosomal/reactive microglia program preserved in ApoE4/tau pathology when TREM2 is absent, while ECS-receptor transcript changes are weak, context-dependent or below detection?
+
+- Dataset: GEO GSE206368; mouse hippocampal PU.1+ nuclei; six samples, three mice per group as described by GEO.
+- Reproducible published-table audit: [GSE206368 validation report](GSE206368_MOLITOR_ECS_VALIDATION.md); [audit script](audit_gse206368_supplementary.py); [successful Actions run](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/47724674690).
+- Exploratory internal contrast overlap: 92 genes overlap between TERM-up and TE4-T2KO-up sets (shared 16,034-gene universe; one-sided Fisher p=1.13e-74). This is within-study consistency, not independent replication.
+- Selected Cnr2 and Gpr18 markers did not pass FDR<0.05 in either audited contrast. This does not establish absence of receptor protein, signaling or expression in other cell states.
+- The article reports 78/157 TE4-T2KO-upregulated genes overlapping predicted TFEB/CLEAR targets. Our attempt to retrieve its exact Supplementary Table 5 through the PMC OA package endpoint returned HTTP 404; the 78-gene overlap has not been independently recomputed.
+- Next: obtain the exact CLEAR supplement or an accessible mirror; compare human APOE4/TREM2-variant microglia data separately; verify cell-state and donor annotations; test CNR2/FAAH/MGLL only at donor-level pseudobulk where the design supports it.
+
+**Status:** published supplementary-table audit reproducible; cross-contrast statistics computed; human external validation and exact CLEAR-list reproduction pending. This project is not evidence that CB2 causes lysosomal activation.
