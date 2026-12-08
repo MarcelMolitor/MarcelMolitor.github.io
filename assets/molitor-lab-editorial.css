@@ -1,0 +1,27 @@
+/* Shared editorial styling for research lab and computational methods. */
+body{background:#f5f8fc!important;color:#142c46!important}
+main .hero.mr-page-hero,body.mr-lab #modell{background:linear-gradient(125deg,#fff,#eaf2fc)!important;color:#142c46!important;border:1px solid #cbdced;border-radius:20px;box-shadow:0 6px 24px #142c460a}
+main .hero.mr-page-hero h1,body.mr-lab #modell h1{color:#142c46!important;font-size:clamp(30px,4vw,48px);line-height:1.15;letter-spacing:-.04em}
+main .hero.mr-page-hero p,body.mr-lab #modell p{color:#40566e!important}
+main .hero.mr-page-hero .eyebrow,body.mr-lab #modell .kicker{color:#176e68!important;font:700 .75rem/1.5 system-ui;letter-spacing:.08em}
+body.mr-lab #modell figure{background:#142c46!important;color:white!important;border-radius:14px;padding:clamp(12px,2vw,22px);min-width:0}
+body.mr-lab #modell figure :is(label,strong,output){color:#fff!important}
+body.mr-lab #modell figcaption{color:#e1ebf8!important}
+body.mr-lab #modell figure svg{width:100%;height:auto}
+body.mr-lab #modell input[type=range]{accent-color:#9bf3cc;min-height:44px}
+body.mr-lab .filters{background:#fff;border:1px solid #d5e0ed;padding:16px;border-radius:14px;gap:12px}
+body.mr-lab .filters label,body.mr-lab #laborbuch label{font-size:.875rem;color:#40566e}
+body.mr-lab :is(input[type=search],select,textarea){background:white;color:#142c46;border:1px solid #b7c9dc;border-radius:8px;min-height:44px}
+body.mr-lab #cards article,body.mr-bio main .grid article{background:#fff!important;color:#142c46!important;border:1px solid #d5e0ed!important;border-top:3px solid #176e68!important;border-radius:16px;padding:clamp(16px,3vw,24px);box-shadow:0 4px 18px #142c4608;min-width:0}
+body.mr-lab #cards article[hidden]{display:none!important}
+body.mr-lab #cards article h3,body.mr-bio main .grid article h3{font-size:1.2rem;line-height:1.35;letter-spacing:-.02em;color:#142c46}
+body.mr-lab #cards .tag,body.mr-bio main .grid .tag{background:#eaf5f3;color:#176e68;border-radius:6px;padding:5px 9px;font-size:.8rem;line-height:1.5;overflow-wrap:anywhere}
+body.mr-lab #cards summary{min-height:44px;align-content:center;color:#142c46}
+body.mr-lab #laborbuch{border:1px solid #d5e0ed;border-radius:18px;background:#fff;box-shadow:0 4px 18px #142c4608}
+body.mr-lab main button{background:#0755a4!important;color:white!important;border-radius:8px;min-height:44px}
+body.mr-bio main .links a{color:#0755a4;border:1px solid #cbdced;padding:8px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+body.mr-bio main .links{gap:8px}
+body.mr-bio main .links a:hover{background:#eaf2fc}
+body.mr-bio main .grid article:target{outline:3px solid #1767bd;outline-offset:3px}
+@media(max-width:700px){body.mr-lab #modell{grid-template-columns:minmax(0,1fr);padding:18px}body.mr-lab .filters{padding:12px}body.mr-lab #laborbuch{padding:16px}}
+@media print{.mr-global-header,.mr-local-nav,.filters,.molitor-support-banner{display:none!important}body{background:white!important}body.mr-lab #cards article,body.mr-bio main .grid article{box-shadow:none;break-inside:avoid}}
