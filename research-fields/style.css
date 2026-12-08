@@ -23,3 +23,13 @@ main p{max-width:85ch}
 .skip:focus{z-index:10000;border:2px solid #1767bd;border-radius:8px}a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1767bd;outline-offset:3px}
 @media(max-width:600px){main{margin-top:16px}.panel{padding:16px}.field{padding:18px}.grid{gap:12px}.field-jump a{flex:1 1 100%;text-align:left}}
 @media print{body{background:#fff!important}header,footer,.field-jump,.data-controls{display:none!important}main{width:100%;margin:0}.panel,.field{box-shadow:none;break-inside:avoid}.hero{background:#fff!important;color:#142c46!important}.hero a{color:#0755a4!important}}
+
+/* Open-data catalogue: consistent status typography and responsive filter controls. */
+.data-controls:not([hidden]){padding:16px;background:#f5f8fc;border:1px solid #d5e0ed;border-radius:12px;gap:12px;margin:18px 0}
+.data-controls label{font-size:.875rem;color:#40566e}.data-controls input,.data-controls select{border-color:#b7c9dc;min-height:44px;background:white}
+#count{font-size:.875rem;color:#52647a;font-weight:650;font-variant-numeric:tabular-nums}
+.data-entry{border-top-color:#8a9db2}.data-entry[data-type="publication"]{border-top-color:#176e68}.data-entry[data-type="data"]{border-top-color:#1767bd}
+.data-entry h3{line-height:1.35;margin:12px 0 6px}.data-entry h3 a{color:#142c46;text-decoration:none}.data-entry h3 a:hover{text-decoration:underline;color:#0755a4}
+.data-entry p.muted{margin-top:auto;padding-top:12px;font-size:.82rem;color:#52647a}
+.table-scroll{border:1px solid #d5e0ed;border-radius:10px}.table-scroll tbody tr:nth-child(even){background:#f5f8fc}.table-scroll th,.table-scroll td{padding:10px 12px}.table-scroll th{color:#142c46}
+@media(max-width:600px){.data-controls:not([hidden]){padding:12px;grid-template-columns:1fr}.data-entry .kicker{overflow-wrap:anywhere;max-width:100%}}
