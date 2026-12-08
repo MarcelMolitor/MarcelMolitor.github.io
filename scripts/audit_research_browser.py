@@ -1,5 +1,6 @@
 """Browser smoke test of the checked-out ECS portal, not the live deployment."""
 import asyncio
+import csv
 import json
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -96,6 +97,27 @@ async def main():
                         exported = json.loads(Path(await download.path()).read_text(encoding="utf-8"))
                         if exported["required_complete"] != 75 or exported["recruitment_scenario"] != 94 or len(exported["curve"]) != 101:
                             errors.append("Unexpected calculator JSON export")
+                        async with page.expect_download() as csv_info:
+                            await page.locator("#export-csv").click()
+                        csv_download = await csv_info.value
+                        with Path(await csv_download.path()).open(encoding="utf-8", newline="") as stream:
+                            records = list(csv.DictReader(stream))
+                        if len(records) != 102 or records[0]["record_type"] != "selected" or any(row["record_type"] != "curve" for row in records[1:]):
+                            errors.append("Unexpected calculator CSV record structure")
+                        elif int(records[0]["n"]) != 500 or int(records[0]["required_complete"]) != 75:
+                            errors.append("Unexpected calculator CSV planning values")
+                        await page.locator("#d1").fill("0")
+                        if "Invalid input" not in await result.inner_text():
+                            errors.append("Calculator accepted invalid margin")
+                        if await page.locator("#power-plot polyline").count():
+                            errors.append("Power plot retained invalid calculation")
+                        await page.locator("#export-json").click()
+                        if "Invalid input" not in await page.locator("#export-status").inner_text():
+                            errors.append("Calculator did not reject invalid export")
+                        await page.locator("#d1").fill("0.4")
+                        if "75" not in await result.inner_text():
+                            errors.append("Calculator did not recover after valid input")
+
                     if path in BOOK_PAGES:
                         theme = page.locator("#theme, #theme-toggle")
                         initial_dark = await page.locator("body").evaluate("(el) => el.classList.contains('dark')")
