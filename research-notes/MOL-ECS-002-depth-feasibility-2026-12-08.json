@@ -1,0 +1,167 @@
+{
+  "source_commit": "73ac2533abeed2a3ddbfd8cb23d69717febda3a3",
+  "source_path": "research-notes/MOL-ECS-002-HARMONIZED-RESULT-01.md",
+  "method": "Fixed observed margins; conditional uniform placement within each sample. Nested subsets, not independent. No biological power inference.",
+  "qc": {
+    "total": 9786,
+    "expected": 0.023954066903023534,
+    "p_zero": 0.976264663200688,
+    "p_at_least_one": 0.023735336799311967,
+    "informative": 2,
+    "per_sample": [
+      {
+        "sample": "PM039",
+        "n": 580,
+        "a": 0,
+        "b": 1,
+        "observed": 0,
+        "expected": 0,
+        "p_zero": 1
+      },
+      {
+        "sample": "PM043",
+        "n": 2007,
+        "a": 6,
+        "b": 6,
+        "observed": 0,
+        "expected": 0.017937219730941704,
+        "p_zero": 0.982174255592944
+      },
+      {
+        "sample": "PM048",
+        "n": 2752,
+        "a": 8,
+        "b": 0,
+        "observed": 0,
+        "expected": 0,
+        "p_zero": 1
+      },
+      {
+        "sample": "MA004",
+        "n": 396,
+        "a": 0,
+        "b": 3,
+        "observed": 0,
+        "expected": 0,
+        "p_zero": 1
+      },
+      {
+        "sample": "PM052",
+        "n": 831,
+        "a": 1,
+        "b": 5,
+        "observed": 0,
+        "expected": 0.006016847172081829,
+        "p_zero": 0.9939831528279182
+      },
+      {
+        "sample": "SC004",
+        "n": 460,
+        "a": 0,
+        "b": 0,
+        "observed": 0,
+        "expected": 0,
+        "p_zero": 1
+      },
+      {
+        "sample": "SC005B",
+        "n": 1037,
+        "a": 1,
+        "b": 0,
+        "observed": 0,
+        "expected": 0,
+        "p_zero": 1
+      },
+      {
+        "sample": "SC010",
+        "n": 1723,
+        "a": 0,
+        "b": 3,
+        "observed": 0,
+        "expected": 0,
+        "p_zero": 1
+      }
+    ]
+  },
+  "depth": {
+    "total": 5613,
+    "expected": 0.017369652381274775,
+    "p_zero": 0.9827262572437002,
+    "p_at_least_one": 0.017273742756299747,
+    "informative": 2,
+    "per_sample": [
+      {
+        "sample": "PM039",
+        "n": 315,
+        "a": 0,
+        "b": 1,
+        "observed": 0,
+        "expected": 0,
+        "p_zero": 1
+      },
+      {
+        "sample": "PM043",
+        "n": 1314,
+        "a": 4,
+        "b": 3,
+        "observed": 0,
+        "expected": 0.0091324200913242,
+        "p_zero": 0.99088843546001
+      },
+      {
+        "sample": "PM048",
+        "n": 1641,
+        "a": 7,
+        "b": 0,
+        "observed": 0,
+        "expected": 0,
+        "p_zero": 1
+      },
+      {
+        "sample": "MA004",
+        "n": 225,
+        "a": 0,
+        "b": 0,
+        "observed": 0,
+        "expected": 0,
+        "p_zero": 1
+      },
+      {
+        "sample": "PM052",
+        "n": 607,
+        "a": 1,
+        "b": 5,
+        "observed": 0,
+        "expected": 0.008237232289950576,
+        "p_zero": 0.9917627677100495
+      },
+      {
+        "sample": "SC004",
+        "n": 263,
+        "a": 0,
+        "b": 0,
+        "observed": 0,
+        "expected": 0,
+        "p_zero": 1
+      },
+      {
+        "sample": "SC005B",
+        "n": 715,
+        "a": 1,
+        "b": 0,
+        "observed": 0,
+        "expected": 0,
+        "p_zero": 1
+      },
+      {
+        "sample": "SC010",
+        "n": 533,
+        "a": 0,
+        "b": 1,
+        "observed": 0,
+        "expected": 0,
+        "p_zero": 1
+      }
+    ]
+  }
+}
