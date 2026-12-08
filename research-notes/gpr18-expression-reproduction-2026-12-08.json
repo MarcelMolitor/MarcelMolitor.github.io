@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-08",
+  "status": "computationally reproduced",
+  "input_sha256": {
+    "GSE173337_batch_corrected.txt.gz": "7e448160c23bcb7888d8fee53e82aa879cafc0caab99b246582e33c906dd3a76",
+    "GSE173337_norm_count.txt.gz": "d179ce5e1b4924acca9a795c3c24ed14b6b863939d0ffdb16f6f6bf84e80e77e",
+    "GSE173337_sample_manifest.csv": "9bf4073a708a4322c59fc60f062075deb68db1f50cf3811c235799575e0813dc",
+    "MOLITOR_GPR18_global.csv": "8690dce490115517fd2b142d82ab9dc34517a966dfa9990812f24e61dd5aeaf0",
+    "molitor_gpr18_global.py": "9f1d4e084755ce5dad3397a3f04d1601ffa18543f4b518f985895ab95009bb21"
+  },
+  "targets": 15936,
+  "samples": 27,
+  "correlations": 31872,
+  "q_values": 31872,
+  "matched_numeric_columns": 6,
+  "max_absolute_error": 0,
+  "significant_joint": {
+    "corrected": 9,
+    "lognorm": 2,
+    "both": [
+      "Nlrc5",
+      "Aars"
+    ]
+  },
+  "significant_separate": {
+    "corrected": 17,
+    "lognorm": 2,
+    "both": [
+      "Nlrc5",
+      "Aars"
+    ]
+  },
+  "independent_validation": false
+}

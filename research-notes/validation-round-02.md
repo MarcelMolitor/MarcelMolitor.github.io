@@ -11,3 +11,7 @@ All 23 hypotheses have now received a follow-up note or prior audit; this is doc
 ## Resolution of FDR discrepancy — 2026-12-08
 
 The original CSV and generating script were recovered from the research file library. All 31,872 archived q-values were reproduced from stored correlations with joint BH correction within absolute tolerance 1e-10. See [reproduction report](gpr18-fdr-reproduction-2026-12-08.md). This is a statistical reproduction from stored correlations, not a source-matrix reanalysis. Independent biological validation remains outstanding.
+
+## Expression-level reproduction — 2026-12-08
+
+Original script executed with both recovered expression matrices and sample manifest. All 15,936 rows and six numeric columns reproduced exactly after parsing. See [reproduction report](gpr18-expression-reproduction-2026-12-08.md). No independent biological validation.
