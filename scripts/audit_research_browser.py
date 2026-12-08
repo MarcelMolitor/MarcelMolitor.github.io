@@ -25,6 +25,8 @@ CALCULATOR = "/research-notes/mol-ecs-004-sample-calculator.html"
 PAGES.append(CALCULATOR)
 GPR55_DASHBOARD = "/research-notes/gpr55-quality-dashboard.html"
 PAGES.append(GPR55_DASHBOARD)
+RECEPTOR_COMPARISON = "/research-notes/bio-003.html"
+PAGES.append(RECEPTOR_COMPARISON)
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844},
              "compact": {"width": 320, "height": 720}}
@@ -92,6 +94,32 @@ async def main():
                         await page.locator("#cat").select_option(label="Statistik / Statistics")
                         if not await cards.count() or await cards.count() >= total:
                             errors.append("Tool category filter failed")
+                    if path == RECEPTOR_COMPARISON:
+                        source = json.loads(Path("research-notes/bio-003-complete-results.json").read_text(encoding="utf-8"))
+                        names = [row["name"] for row in source["records"]]
+                        expected = {(row["a"], row["b"]): row["identity_all_columns_percent"] for row in source["comparisons"]}
+                        for a in names:
+                            for b in names:
+                                value = 100.0 if a == b else expected.get((a,b), expected.get((b,a)))
+                                await page.locator("#pair-a").select_option(a)
+                                await page.locator("#pair-b").select_option(b)
+                                if f"{value:.3f} %" not in await page.locator("#pair-out").inner_text():
+                                    errors.append("Receptor pair value mismatch: " + a + "/" + b)
+                                meter = await page.locator("#pair-meter").evaluate("(el) => el.value")
+                                if abs(meter - value) > 0.000001:
+                                    errors.append("Receptor meter mismatch: " + a + "/" + b)
+                        await page.locator("#pair-a").select_option("CB1")
+                        await page.locator("#pair-b").select_option("CB2")
+                        async with page.expect_download() as pair_info:
+                            await page.locator("#pair-export").click()
+                        pair_download = await pair_info.value
+                        with Path(await pair_download.path()).open(encoding="utf-8", newline="") as stream:
+                            pair_rows = list(csv.DictReader(stream))
+                        if len(pair_rows) != 1 or pair_rows[0]["receptor_a"] != "CB1" or pair_rows[0]["receptor_b"] != "CB2" or float(pair_rows[0]["identity_percent"]) != expected[("CB1","CB2")]:
+                            errors.append("Receptor pair CSV export mismatch")
+                        await page.locator("#lang").click()
+                        if await page.locator("html").get_attribute("lang") != "de":
+                            errors.append("Receptor comparison language switch failed")
                     if path == GPR55_DASHBOARD:
                         register = json.loads(Path("research-notes/gpr55-quality-register.json").read_text(encoding="utf-8"))["structures"]
                         await page.locator("#tbody tr").first.wait_for(state="visible", timeout=10000)
