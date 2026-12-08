@@ -1,0 +1,316 @@
+{
+  "source_commit": "65eeee84b470fba1b072ecfae52a901d9da876ae",
+  "scope": "Selected public aggregate data and current hypothesis/publication registers; not exhaustive, not independent validation.",
+  "entries": [
+    {
+      "id": "MOL-ECS-002",
+      "field": "ECS-01",
+      "type": "hypothesis",
+      "de": "CB2- und GPR55-Aktivität könnten in Mikroglia interagieren.",
+      "en": "CB2 and GPR55 activity may interact in microglia.",
+      "detail": "factorial receptor perturbation",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-006",
+      "field": "ECS-01",
+      "type": "hypothesis",
+      "de": "GPR18 und GPR119 könnten über unterschiedliche Wege zur Immunmetabolik beitragen.",
+      "en": "GPR18 and GPR119 may contribute to immunometabolic regulation via distinct pathways.",
+      "detail": "receptor specificity, GLP-1",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-MITO-001",
+      "field": "ECS-01",
+      "type": "hypothesis",
+      "de": "mtCB1-Effekte variieren möglicherweise mit Alter und Energiezustand.",
+      "en": "mtCB1 effects vary by age and energetic state.",
+      "detail": "respiration, ATP",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-001",
+      "field": "ECS-02",
+      "type": "hypothesis",
+      "de": "CB2-Effekte hängen vom Zellzustand und der Interventionsdauer ab.",
+      "en": "CB2 effects depend on cell state and intervention duration.",
+      "detail": "cytokines, phagocytosis",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-SEN-001",
+      "field": "ECS-02",
+      "type": "hypothesis",
+      "de": "Der Zelltyp könnte Seneszenzeffekte beeinflussen.",
+      "en": "Cell type modifies cannabinoid-associated senescence outcomes.",
+      "detail": "multiple senescence markers",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-BBB-001",
+      "field": "ECS-02",
+      "type": "hypothesis",
+      "de": "Rezeptorsignalwege könnten entzündliche Barrierestörungen beeinflussen.",
+      "en": "Receptor pathways may modify inflammatory barrier disruption.",
+      "detail": "TEER, permeability",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-MYELIN-001",
+      "field": "ECS-02",
+      "type": "hypothesis",
+      "de": "Rezeptoreffekte könnten je nach Remyelinisierungsphase variieren.",
+      "en": "Receptor effects may vary by remyelination stage.",
+      "detail": "OPC maturation, myelin thickness",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-AD-001",
+      "field": "ECS-02",
+      "type": "hypothesis",
+      "de": "CB2-Effekte könnten von der dominanten Alzheimer-Pathologie abhängen.",
+      "en": "CB2 effects may vary by dominant Alzheimer pathology.",
+      "detail": "amyloid, tau, microglia",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-PD-001",
+      "field": "ECS-02",
+      "type": "hypothesis",
+      "de": "Mikrogliales CB2 könnte Alpha-Synuclein-assoziierte Entzündung beeinflussen.",
+      "en": "Microglial CB2 may modify alpha-synuclein-associated inflammation.",
+      "detail": "NLRP3, neuronal integrity",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-ALS-001",
+      "field": "ECS-02",
+      "type": "hypothesis",
+      "de": "CB2-Effekte könnten zwischen molekularen ALS-Modellen variieren.",
+      "en": "CB2 effects may differ between ALS molecular models.",
+      "detail": "SOD1, TDP-43, neuron survival",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-GPR18-001",
+      "field": "ECS-02",
+      "type": "hypothesis",
+      "de": "Ein GPR18-assoziierter Mikroglia-Zustand könnte unabhängig von einem koordinierten MHC-I-Modul mit NLRC5 kovariieren.",
+      "en": "GPR18-associated microglial state may covary with NLRC5 independently of a coordinated MHC-I module.",
+      "detail": "NLRC5, interferon adjustment, MHC-I module excluding NLRC5",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-GPR18-002",
+      "field": "ECS-02",
+      "type": "hypothesis",
+      "de": "GPR18-assoziierte Mikroglia-Variation könnte einen breiteren Interferon-/angeborenen Immunzustand widerspiegeln; ein koordiniertes lysosomales Programm wird durch das aktuelle Screening nicht gestützt.",
+      "en": "GPR18-associated microglial variation may reflect a broader interferon/innate-immune state; a coordinated lysosomal programme is not supported by the current screen.",
+      "detail": "NLRC5, Ifi213, Nod2, Ptger4, Mcoln2, lysosome panel",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-GPR18-003",
+      "field": "ECS-02",
+      "type": "hypothesis",
+      "de": "TLR- und Interferon-Priming könnte GPR18 in myeloiden Zellen induzieren, während GPR18 spätere Zustandsübergänge während der Entzündungsauflösung mitprägt.",
+      "en": "TLR and interferon priming may induce GPR18 in myeloid cells, while GPR18 contributes to later state transitions during inflammation resolution.",
+      "detail": "Mena et al. 2026 PNAS, GSE173337, stimulus-by-time validation",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-GPR18-004",
+      "field": "ECS-02",
+      "type": "hypothesis",
+      "de": "GPR18-assoziierte Zustandsübergänge myeloider Zellen könnten abhängig von Stimulus und Phase mit MITF/TFE-vermittelter lysosomaler Anpassung zusammenhängen.",
+      "en": "GPR18-associated myeloid state transitions may intersect with MITF/TFE-linked lysosomal adaptation in a stimulus- and phase-dependent manner.",
+      "detail": "GSE278447, GSE278448, GSE278449, GSE278451, GSE173337",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-004",
+      "field": "ECS-03",
+      "type": "hypothesis",
+      "de": "Endocannabinoid- und Eicosanoid-Umsatz könnten gemeinsam Entzündungsantworten erklären.",
+      "en": "Endocannabinoid and eicosanoid flux jointly predicts inflammatory outcomes.",
+      "detail": "lipidomics, prostaglandins",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-005",
+      "field": "ECS-03",
+      "type": "hypothesis",
+      "de": "Oxidativer Lipidstoffwechsel beeinflusst möglicherweise Cannabinoidsignale.",
+      "en": "Oxidative lipid metabolism modifies cannabinoid signaling.",
+      "detail": "COX-2, LOX, PPAR activity",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-008",
+      "field": "ECS-03",
+      "type": "hypothesis",
+      "de": "Zeitliche 2-AG-Signale könnten Belohnungsnetzwerke modulieren.",
+      "en": "Timing of 2-AG signaling modifies reward-related circuits.",
+      "detail": "dopamine, synaptic activity",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-003",
+      "field": "ECS-05",
+      "type": "hypothesis",
+      "de": "Calcium-Signaldynamik könnte Entzündungsantworten beeinflussen.",
+      "en": "Calcium signal dynamics may modify inflammatory outcomes.",
+      "detail": "calcium imaging, cytokines",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-009",
+      "field": "ECS-05",
+      "type": "hypothesis",
+      "de": "Zeitreihen könnten Stressantworten besser charakterisieren.",
+      "en": "Serial endocannabinoid measurements may improve characterization of stress responses.",
+      "detail": "AEA, 2-AG, cortisol",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-LONG-001",
+      "field": "ECS-05",
+      "type": "hypothesis",
+      "de": "Gewebespezifische CB1-Regulation könnte die Gesundheitsspanne beeinflussen.",
+      "en": "Tissue-specific CB1 regulation may influence healthspan.",
+      "detail": "insulin sensitivity, healthspan",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-CIRC-001",
+      "field": "ECS-05",
+      "type": "hypothesis",
+      "de": "Zirkadiane Störungen könnten Endocannabinoidprofile verändern.",
+      "en": "Circadian disruption may alter endocannabinoid profiles.",
+      "detail": "repeated sampling, sleep",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-007",
+      "field": "ECS-06",
+      "type": "hypothesis",
+      "de": "Mikrobielle Metaboliten könnten endocannabinoide Signale verändern.",
+      "en": "Microbial metabolites may alter endocannabinoid signaling.",
+      "detail": "metabolomics, microbial interventions",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-ECS-FERR-001",
+      "field": "ECS-06",
+      "type": "hypothesis",
+      "de": "Der Redoxzustand könnte CBD-assoziierte Ferroptoseeffekte beeinflussen.",
+      "en": "Redox state may modify CBD-associated ferroptosis effects.",
+      "detail": "GPX4, lipid peroxidation",
+      "url": "/research-notes/dataset.json",
+      "status": "unvalidated"
+    },
+    {
+      "id": "MOL-PUB-001",
+      "field": "cross",
+      "type": "publication",
+      "de": "Exploratives Hypothesenregister",
+      "en": "Exploratory hypothesis register",
+      "detail": "MOLITOR ECS Research: Exploratory Hypothesis Register and Literature Notes",
+      "url": "/research-notes/publications.html#MOL-PUB-001",
+      "status": "doi"
+    },
+    {
+      "id": "MOL-PUB-002",
+      "field": "ECS-01",
+      "type": "publication",
+      "de": "GPR55-Strukturdeskriptoren",
+      "en": "GPR55 structural descriptors",
+      "detail": "Structural descriptors of GPR55 coupling-associated conformations: exploratory analysis of nine cryo-EM models",
+      "url": "/research-notes/publications.html#MOL-PUB-002",
+      "status": "doi"
+    },
+    {
+      "id": "MOL-PUB-003",
+      "field": "ECS-02",
+      "type": "publication",
+      "de": "GPR55-Einzelzell-RNA",
+      "en": "GPR55 single-cell RNA",
+      "detail": "GPR55 Transcript Detection in Human Microglia-Enriched Single-Cell Datasets: Exploratory Technical Sensitivity and Cross-Dataset Comparison",
+      "url": "/research-notes/publications.html#MOL-PUB-003",
+      "status": "doi"
+    },
+    {
+      "id": "MOL-PUB-004",
+      "field": "ECS-02",
+      "type": "publication",
+      "de": "GPR55 · GPR65 · ATP6V0E2",
+      "en": "GPR55 · GPR65 · ATP6V0E2",
+      "detail": "GPR55 · GPR65 · ATP6V0E2",
+      "url": "/research-notes/publications.html#MOL-PUB-004",
+      "status": "draft"
+    },
+    {
+      "id": "MOL-PUB-005",
+      "field": "ECS-03",
+      "type": "publication",
+      "de": "NAPEPLD–FAAH-Enzymtranskripte",
+      "en": "NAPEPLD–FAAH enzyme transcripts",
+      "detail": "NAPEPLD–FAAH enzyme transcripts",
+      "url": "/research-notes/publications.html#MOL-PUB-005",
+      "status": "draft"
+    },
+    {
+      "id": "DATA-GPR55",
+      "field": "ECS-02",
+      "type": "data",
+      "de": "GPR55, CNR1 und CNR2 – Transkriptnachweise",
+      "en": "GPR55, CNR1 and CNR2 transcript detection",
+      "detail": "GSE204702 GSE137444",
+      "url": "/ecs-hypothesen/gpr55-public-aggregate-results.json",
+      "status": "exploratory"
+    },
+    {
+      "id": "DATA-ENZYMES",
+      "field": "ECS-03",
+      "type": "data",
+      "de": "NAPEPLD–FAAH und DAGLB–MGLL",
+      "en": "NAPEPLD–FAAH and DAGLB–MGLL",
+      "detail": "GSE204702 GSE137444",
+      "url": "/ecs-hypothesen/ecs-enzyme-marginal-decomposition.json",
+      "status": "exploratory"
+    },
+    {
+      "id": "DATA-CB2",
+      "field": "ECS-02",
+      "type": "data",
+      "de": "CB2-Interaktionen: Robustheitsprüfung",
+      "en": "CB2 interactions: robustness audit",
+      "detail": "GSE173337 ISG15 NLRC5 GPR18",
+      "url": "/research-notes/gse173337-network-audit-2026-12-06/cb2-interaction-robustness-2026-12-08.json",
+      "status": "exploratory"
+    }
+  ]
+}

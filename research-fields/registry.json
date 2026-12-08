@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "source_commit": "fae6f27e86d74ce32b3f8c6183ec927c4c33391d",
-  "scope": "Editorial classification of original 19-entry register, 33 English hypothesis atlas articles, five legacy Food Atlas hypotheses and five publication records; selected analysis entry points, not exhaustive file-level inventory.",
+  "scope": "Editorial classification of original 19-entry register, 33 English hypothesis atlas articles, five legacy Food Atlas hypotheses and five publication records; selected analysis entry points, not exhaustive file-level inventory. Additional GPR18 hypotheses from the current dataset.json are assigned to neuroimmunology, with original IDs preserved.",
   "fields": [
     {
       "id": "ECS-01",
@@ -117,7 +117,13 @@
           "Verify stimulus, genotype and biological replicates before analysis; report interactions and uncertainty.",
           "Inconsistent direction or insufficient precision; no causal CB2 attribution in a confounded design."
         ]
-      }
+      },
+      "additional_hypotheses": [
+        "MOL-GPR18-001",
+        "MOL-GPR18-002",
+        "MOL-GPR18-003",
+        "MOL-GPR18-004"
+      ]
     },
     {
       "id": "ECS-03",
