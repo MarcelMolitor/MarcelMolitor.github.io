@@ -1,0 +1,38 @@
+{
+  "id": "MOL-ECS-MYELIN-001",
+  "status": "unvalidated",
+  "scope": "targeted abstract screening",
+  "sources": [
+    {
+      "pmid": "21480865",
+      "model": "primary OPC culture",
+      "finding": "Pharmacological CB1/CB2 agonism promotes differentiation; PI3K/Akt/mTOR implicated",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21480865/"
+    },
+    {
+      "pmid": "34216154",
+      "model": "mouse demyelination model",
+      "finding": "CB1-dependent remyelination associated with precursor cell cycle exit and differentiation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34216154/"
+    },
+    {
+      "pmid": "39528076",
+      "model": "conditional NG2-cell Cnr1 deletion in mice",
+      "finding": "Impaired oligodendroglial regeneration and functional remyelination",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39528076/"
+    },
+    {
+      "pmid": "41957643",
+      "model": "conditional Cnr1 deletion in differentiated oligodendrocytes; cuprizone mice",
+      "finding": "Impaired terminal maturation, remyelination and motor recovery",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41957643/"
+    },
+    {
+      "pmid": "41776092",
+      "model": "engineered human cell model",
+      "finding": "CB1 or GPR55 expression protected against cuprizone cytotoxicity; not direct demonstration of remyelination",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41776092/"
+    }
+  ],
+  "raw_data_obtained": false
+}
