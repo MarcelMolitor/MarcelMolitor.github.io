@@ -1,0 +1,9 @@
+# Validation round 02 — statistical provenance gate
+
+2026-12-08. Source revision c07708c8ff4344af55754735af78490f1d997d1e.
+
+## Open discrepancy
+[gpr18-global-network-prioritization.md](gpr18-global-network-prioritization.md) describes separate BH families of 15,936 per representation. [gpr18-genomewide-coexpression.md](gse173337-network-audit-2026-12-06/gpr18-genomewide-coexpression.md) describes one family of 31,872 tests. Neither wording can be chosen solely from the reported rounded q-values. The inspected molitor_genomewide.py computes a different genotype-by-stimulus contrast with separate BH correction and cannot settle the coexpression provenance. The exact global coexpression CSV is not present in the inspected repository tree. Do not cite the disputed q-values as verified. Retrieve exact original table and generating script, verify p-values and recalculate both families, preserving missing-value rules and matching exact rows. Compare archived q-values with both candidate outputs; if neither matches, report failure. No reproduction claimed.
+
+## Documentation status
+All 23 hypotheses have now received a follow-up note or prior audit; this is documentation coverage, not scientific validation. The two recovered notes are reconstructed plans, not recovered original reports. Next priority: acquire original GPR18 coexpression table, then verify independent datasets and biological-unit designs. No new Zenodo deposit or ORCID update.

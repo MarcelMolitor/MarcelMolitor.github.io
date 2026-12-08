@@ -1,0 +1,3 @@
+# MOL-ECS-BBB-001 — inflammatory barrier disruption
+
+2026-12-08. Reconstruction of earlier discussion; proposed follow-up only. Original register endpoints: TEER and permeability. Compare receptor-specific perturbations in matched endothelial models with inflammatory challenge; measure TEER, tracer permeability, CLDN5, OCLN, TJP1, ICAM1, MMP9 and viability separately. Distinguish endothelial and immune-cell effects. Do not equate transcript abundance with barrier function. Earlier literature citations require renewed primary-source verification; no numerical results or raw data recovered. Hypothesis unvalidated.
