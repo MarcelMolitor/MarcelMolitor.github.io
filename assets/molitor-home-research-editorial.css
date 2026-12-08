@@ -115,3 +115,23 @@ main.wrap #bibliothek .book-actions a{display:inline-flex;align-items:center;gap
 main.wrap #bibliothek .book-actions a.button{background:#0755a4!important;color:#fff!important;border-color:#0755a4!important;border-radius:8px;padding:8px 12px}
 main.wrap #bibliothek .book-card:focus-within{border-color:#1767bd!important}
 @media(max-width:600px){main.wrap #bibliothek{padding:12px}main.wrap #bibliothek .book-grid{grid-template-columns:1fr;gap:12px}main.wrap #bibliothek .molitor-library-discovery{padding:14px}main.wrap #bibliothek .book-card{padding:14px}}
+
+/* Compact phone layout: avoid minimum-content overflow without hiding content. */
+@media(max-width:380px){
+ main.wrap .home-intro{padding:14px!important}
+ main.wrap .home-intro h1{font-size:clamp(26px,8.5vw,32px)!important;overflow-wrap:anywhere}
+ main.wrap .home-intro :is(.intro-heading,.intro-copy,.molitor-intro-paths,.molitor-international-links){min-width:0;max-width:100%}
+ main.wrap .home-intro :is(.molitor-intro-paths,.molitor-international-links)>a{min-width:0;padding:12px;overflow-wrap:anywhere}
+ main.wrap .molitor-research-update{padding:14px;min-width:0}
+ main.wrap .molitor-research-update .mru-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ main.wrap .molitor-research-update .mru-metrics>div{min-width:0;padding:8px;overflow-wrap:anywhere}
+ main.wrap .molitor-research-update .mru-metrics strong{font-size:clamp(18px,6vw,24px)}
+ main.wrap .software-spotlight{padding:14px!important;min-width:0}
+ main.wrap .research-catalog-group{padding:10px}
+ main.wrap .research-catalog-group .card .visual .word{font-size:clamp(18px,6vw,24px);max-width:82%}
+ main.wrap .research-catalog-group .card .body{padding:12px}
+ main.wrap #ecs-news .radar-metrics{grid-template-columns:1fr}
+ main.wrap #bibliothek .book-actions{flex-direction:column;align-items:stretch}
+ main.wrap #bibliothek .book-actions a{justify-content:center;text-align:center}
+ body>footer .molitor-footer-brand{grid-template-columns:1fr}
+}
