@@ -1,0 +1,51 @@
+name: Zenodo controlled deposit
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'draft uploads a reviewed package; preview reviews an existing draft; publish requires exact approval'
+        required: true
+        type: choice
+        options: [draft, preview, publish]
+      deposit_id:
+        description: 'Existing draft ID for preview or publish'
+        type: string
+      package:
+        description: 'Repository path of reviewed candidate ZIP (draft only)'
+        type: string
+      metadata:
+        description: 'Repository path of reviewed metadata JSON (draft only)'
+        type: string
+      confirmation:
+        description: 'UPLOAD <package SHA256> or exact PUBLISH approval from preview'
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: zenodo-controlled-deposit
+  cancel-in-progress: false
+jobs:
+  deposit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Run explicitly selected operation
+        env:
+          ZENODO_API_TOKEN: ${{ secrets.ZENODO_API_TOKEN }}
+          OPERATION: ${{ inputs.action }}
+          DEPOSIT_ID: ${{ inputs.deposit_id }}
+          PACKAGE: ${{ inputs.package }}
+          METADATA: ${{ inputs.metadata }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          python3 research-notes/zenodo_api.py "$OPERATION" --id "$DEPOSIT_ID" --package "$PACKAGE" --metadata "$METADATA" --confirmation "$CONFIRMATION" --output zenodo-result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zenodo-operation-result
+          path: zenodo-result.json
+          if-no-files-found: warn

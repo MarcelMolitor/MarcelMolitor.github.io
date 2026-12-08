@@ -1,0 +1,33 @@
+name: Zenodo metadata audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'research-notes/zenodo_api.py'
+      - '.github/workflows/zenodo-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile research-notes/zenodo_api.py
+      - name: Check authentication and existing public records
+        env:
+          ZENODO_API_TOKEN: ${{ secrets.ZENODO_API_TOKEN }}
+        run: |
+          python3 research-notes/zenodo_api.py check
+          python3 research-notes/zenodo_api.py sync --output zenodo-result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zenodo-metadata-audit
+          path: zenodo-result.json
+          if-no-files-found: warn
