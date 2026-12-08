@@ -48,3 +48,24 @@ main.wrap .research-catalog-group .card:focus-within{border-color:#1767bd}
 main.wrap #research-publications .publication-entry{border-radius:16px;border-top:3px solid #8a9db2;box-shadow:0 4px 18px #142c4608}
 main.wrap #research-publications .publication-entry:focus-within{border-color:#1767bd}
 @media(max-width:600px){main.wrap .research-catalog-group{padding:12px}main.wrap .research-catalog-group .projects{grid-template-columns:1fr;gap:12px}main.wrap .research-catalog-group .card .body{padding:16px}}
+
+/* Shared homepage navigation and footer: research-first brand hierarchy. */
+body>header{background:#fff!important;border-bottom:1px solid #d5e0ed!important;box-shadow:0 3px 18px #142c460b!important}
+body>header .nav{row-gap:8px;align-items:center}
+body>header .molitor-brand-lockup strong{color:#142c46!important;letter-spacing:.14em;line-height:1.15}
+body>header .molitor-brand-lockup small{color:#52647a!important;letter-spacing:.14em;font-size:10px}
+body>header .navlinks a{color:#142c46!important;font-weight:600;line-height:1.35;border-radius:8px;min-height:44px;overflow-wrap:anywhere}
+body>header .navlinks a:hover{background:#edf4fc!important;color:#0755a4!important}
+body>header .navlinks a[data-language-fallback]{border:1px solid #cbdced!important;background:#fff!important;color:#0755a4!important}
+body>header #molitor-mobile-menu{border:1px solid #cbdced;background:#fff;color:#142c46;border-radius:8px;min-height:44px}
+body>footer{background:#fff!important;color:#142c46!important;border-top:1px solid #d5e0ed!important;padding-block:24px}
+body>footer .molitor-footer-brand{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px;align-items:start;padding-block:20px}
+body>footer .molitor-footer-brand>div>strong{font-size:20px;letter-spacing:.14em;color:#142c46}
+body>footer .molitor-footer-brand p{color:#52647a!important;line-height:1.65;max-width:38ch}
+body>footer .molitor-footer-brand nav{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+body>footer .molitor-footer-brand h2{color:#142c46!important;font-size:1rem;font-weight:700;margin:0 0 8px}
+body>footer :is(.molitor-footer-brand,.foot) a{color:#0755a4!important;min-height:32px;display:inline-flex;align-items:center;overflow-wrap:anywhere;text-underline-offset:3px}
+body>footer .foot{border-top:1px solid #d5e0ed;color:#52647a!important;gap:8px 18px}
+body>footer a:focus-visible,body>header a:focus-visible{outline:3px solid #1767bd;outline-offset:3px}
+@media(max-width:600px){body>footer .molitor-footer-brand{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}body>footer .molitor-footer-brand>div{grid-column:1/-1}body>footer :is(.molitor-footer-brand,.foot) a{min-height:44px}body>header .navlinks a{white-space:normal}}
+@media(max-width:360px){body>footer .molitor-footer-brand{grid-template-columns:1fr}}
