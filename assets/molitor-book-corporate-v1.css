@@ -43,3 +43,20 @@ body .research-figure figcaption{color:var(--reader-ink)}
 @media(max-width:480px){body{max-width:100%;box-sizing:border-box}body main{padding-inline:14px;min-width:0}body :is(.reader-tools,.reading-tools,main>nav) :is(a,button){padding-inline:8px}body .reader-tools{position:static}body section{scroll-margin-top:20px}}
 }
 @media print{body :is(main>header,body>header){background:white!important;color:black!important;box-shadow:none!important}body :is(main>header,body>header) :is(h1,h2,p,small){color:black!important}}
+
+/* Reading rhythm and accessible contents in both languages. */
+@media screen{
+body :is(main>section,body>section){margin-block:2.2em;min-width:0}
+body :is(main>section,body>section)>h2{font-family:system-ui,sans-serif;font-size:1.35em;font-weight:700;letter-spacing:-.025em;border-bottom:1px solid var(--reader-line);padding-bottom:.5em}
+body :is(main>section,body>section)>h3{font-family:system-ui,sans-serif;font-size:1.12em;font-weight:650}
+body :is(main>section,body>section) p{max-width:76ch}
+body main>ol:has(>li>a[href^="#"]){background:var(--reader-panel);border:1px solid var(--reader-line);border-radius:12px;padding:12px 16px 12px 2em}
+body main>ol:has(>li>a[href^="#"]) li{padding-block:4px}
+body main>ol:has(>li>a[href^="#"]) a{display:inline-block;padding-block:4px;text-decoration-thickness:1px}
+body :is(.source-note,.research-figure figcaption){line-height:1.6}
+body :is(main>section,body>section) blockquote{margin-inline:0;padding:12px 16px;border-inline-start:3px solid var(--reader-accent);background:var(--reader-panel)}
+body :is(main>section,body>section) a{overflow-wrap:anywhere;text-decoration-thickness:1px}
+body :is(main>section,body>section) summary{padding-block:8px;min-height:44px;box-sizing:border-box}
+@media(max-width:480px){body :is(main>section,body>section){margin-block:1.7em}body :is(main>section,body>section)>h2{font-size:1.25em}body main>ol:has(>li>a[href^="#"]){padding-inline:1.65em 10px}}
+}
+@media print{body :is(main>section,body>section)>h2{break-after:avoid}body :is(main>section,body>section) blockquote{break-inside:avoid}body .research-figure{break-inside:avoid}}
