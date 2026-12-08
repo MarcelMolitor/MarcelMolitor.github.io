@@ -1,0 +1,27 @@
+/* Shared molecular learning atlas styling. Scientific diagrams and data remain unchanged. */
+body{background:#f5f8fc!important;color:#142c46!important}
+body header.research-hero,body main>header:not(.mr-global-header){background:linear-gradient(125deg,#fff,#eaf2fc)!important;color:#142c46!important;border:1px solid #cbdced!important;border-radius:20px!important;padding:clamp(20px,4vw,36px);box-shadow:0 6px 24px #142c460a}
+body header.research-hero h1,body main>header:not(.mr-global-header) h1{color:#142c46!important;font-size:clamp(30px,4vw,48px);line-height:1.15;letter-spacing:-.04em;text-wrap:pretty}
+body header.research-hero p,body main>header:not(.mr-global-header) p{color:#40566e!important;max-width:76ch}
+body header.research-hero small,body main>header:not(.mr-global-header) small{color:#176e68!important;font-size:.75rem;letter-spacing:.1em;font-weight:700}
+body header.research-hero .research-metrics span{background:#fff!important;border:1px solid #d5e0ed!important;color:#142c46!important;border-radius:10px}
+body .mr-atlas-nav a{border-radius:8px;color:#0755a4;background:white;border-color:#cbdced}
+body .mr-atlas-nav a[aria-current="page"]{background:#e5eef9;color:#0755a4;border-color:#a9c5e0}
+body :is(.atlas-controls,.atlas-search,.map-overview){background:#fff!important;border:1px solid #d5e0ed!important;border-radius:16px;padding:18px}
+body :is(.atlas-controls,.atlas-search) label{font-size:.875rem;font-weight:650;color:#40566e}
+body :is(.atlas-controls,.atlas-search,.filters) :is(input,select){background:white;color:#142c46;border:1px solid #b7c9dc;border-radius:8px;min-height:44px}
+body :is(.atlas-controls,.atlas-search,.filters) button{background:white!important;color:#0755a4!important;border:1px solid #cbdced!important;border-radius:8px}
+body .filters button[aria-pressed="true"]{background:#0755a4!important;color:white!important;border-color:#0755a4!important}
+body main.grid article,body main .grid article{border:1px solid #d5e0ed!important;border-top:3px solid #176e68!important;border-radius:16px;box-shadow:0 4px 18px #142c4608;min-width:0}
+body main article .path{background:#eaf2fc!important;color:#142c46!important;border:1px solid #cbdced!important;overflow-wrap:anywhere}
+body main article summary{color:#142c46;font-weight:650;min-height:44px;align-content:center}
+body main article a{color:#0755a4;text-underline-offset:3px}
+body main article:target{outline:3px solid #1767bd;outline-offset:3px}
+body .chain .node{background:#eaf2fc!important;color:#142c46!important;border-color:#cbdced!important}
+body .chain .node:last-child{background:#142c46!important;color:white!important;border-color:#142c46!important}
+body #related-research .related-grid a{border-radius:10px;color:#0755a4;border-color:#d5e0ed}
+body .source-table th{background:#eaf2fc;color:#142c46}
+body .source-table tbody tr:nth-child(even){background:#f5f8fc}
+body #ecs-visual svg{max-width:100%;height:auto}
+@media(max-width:600px){body :is(.atlas-controls,.atlas-search,.map-overview){padding:14px}body .mr-atlas-nav a{flex:1 1 auto}body main article{padding:16px}}
+@media print{body{background:white!important}.mr-global-header,.mr-atlas-nav,.atlas-controls,.atlas-search,.filters{display:none!important}body main article{box-shadow:none;break-inside:avoid}}
