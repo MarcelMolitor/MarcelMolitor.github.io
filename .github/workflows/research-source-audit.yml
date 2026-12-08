@@ -7,6 +7,8 @@ on:
     paths:
       - '.github/workflows/research-source-audit.yml'
       - 'research-notes/audit_source_status.py'
+      - 'research-notes/collect_source_inventory.py'
+      - 'research-notes/run_inventory_audit.py'
       - 'research-notes/dataset.json'
 permissions:
   contents: read
@@ -16,32 +18,38 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Run classification tests
-        run: python3 research-notes/audit_source_status.py --self-test
-      - name: Screen registry literature and pilot DOI sources
+      - name: Run classification and inventory tests
         run: |
-          python3 research-notes/audit_source_status.py --registry research-notes/dataset.json \
-            10.1111/j.1476-5381.2011.01673.x \
-            10.1038/s41401-021-00853-8 \
-            10.1186/s12974-015-0419-0 > source-audit.json
+          python3 research-notes/audit_source_status.py --self-test
+          python3 research-notes/collect_source_inventory.py --self-test
+          python3 research-notes/run_inventory_audit.py --self-test
+      - name: Build full candidate inventory
+        run: python3 research-notes/collect_source_inventory.py > source-inventory.json
+      - name: Screen rotating batch
+        run: |
+          WEEK=$(python3 -c 'import time; print(int(time.time()) // 604800)')
+          python3 research-notes/run_inventory_audit.py --batch-index "$WEEK" > source-audit.json
       - name: Summarize findings
         run: |
           python3 - <<'PY'
           import json, os
           from collections import Counter
-          rows = json.load(open('source-audit.json'))
+          inventory = json.load(open('source-inventory.json'))
+          audit = json.load(open('source-audit.json'))
           counts = Counter()
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
-              f.write('## Registry literature screening and pilot DOI sources\n\n')
+              f.write('## Research source screening\n\n')
+              f.write(f"Files scanned: {len(inventory['scanned_files'])}; skipped: {len(inventory['skipped_files'])}\n\n")
+              f.write(f"Batch {audit['batch_index'] + 1}/{audit['batch_count']}; selected {audit['selected_identifiers']}/{audit['total_candidate_identifiers']}; deferred {audit['deferred_identifiers']}\n\n")
               f.write('| Source identifier | Crossref | PubMed |\n|---|---|---|\n')
-              for row in rows:
+              for row in audit['results']:
                   a, b = row['crossref']['status'], row['pubmed']['status']
                   counts.update([a, b])
                   f.write(f"| {row['identifier']} | {a} | {b} |\n")
-              f.write('\nNo update reported is not clearance. Unverified results require retry or manual review. No evidence is automatically modified.\n')
+              f.write('\nNo update reported is not clearance. Deferred and unverified sources are not cleared. Identifiers are candidates, not unique studies. No evidence is automatically modified.\n')
               for status, n in sorted(counts.items()):
                   f.write(f'\n- {status}: {n}\n')
           PY
@@ -50,6 +58,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: research-source-audit
-          path: source-audit.json
+          path: |
+            source-inventory.json
+            source-audit.json
           if-no-files-found: warn
           retention-days: 30
