@@ -1,0 +1,87 @@
+"""Static quality audit for the public ECS research portal."""
+from html.parser import HTMLParser
+from pathlib import Path
+from collections import Counter
+import json
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGES = ["index.html", "de.html", "archiv/index.html", "archiv/de.html",
+         "research-notes/index.html", "research-notes/publications.html",
+         "research-notes/publications-de.html"]
+PAGES += [str(p.relative_to(ROOT)) for p in sorted((ROOT / "research-fields").glob("*.html"))]
+for directory in ("ecs-rezeptorenkarte", "ecs-lipidnetz", "ecs-signalwege", "ecs-bioinformatik", "ecs-lesereihe", "ecs-forschungslabor"):
+    PAGES += [f"{directory}/{name}" for name in ("index.html", "en.html")]
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ids = Counter()
+        self.anchors = []
+        self.lang = None
+        self.title = False
+        self.viewport = False
+        self.canonicals = []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("id"):
+            self.ids[a["id"]] += 1
+        if tag == "a" and (a.get("href") or "").startswith("#") and len(a["href"]) > 1:
+            self.anchors.append(a["href"][1:])
+        if tag == "html":
+            self.lang = a.get("lang")
+        if tag == "title":
+            self.title = True
+        if tag == "meta" and a.get("name") == "viewport":
+            self.viewport = True
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonicals.append(a.get("href"))
+
+def audit():
+    rows = []
+    for name in PAGES:
+        file = ROOT / name
+        if not file.is_file():
+            rows.append({"page": name, "errors": ["File missing"], "warnings": []})
+            continue
+        page = Page()
+        page.feed(file.read_text(encoding="utf-8"))
+        page.close()
+        errors = []
+        warnings = []
+        for duplicate in sorted(k for k, v in page.ids.items() if v > 1):
+            errors.append(f"Duplicate ID: {duplicate}")
+        for anchor in sorted(set(page.anchors) - set(page.ids)):
+            warnings.append(f"Static fragment not found (may be generated dynamically): {anchor}")
+        if not page.lang:
+            errors.append("Missing HTML language")
+        if not page.title:
+            errors.append("Missing title element")
+        if not page.viewport:
+            warnings.append("Missing mobile viewport")
+        if len(page.canonicals) != 1:
+            warnings.append(f"Expected one canonical link, found {len(page.canonicals)}")
+        rows.append({"page": name, "errors": errors, "warnings": warnings})
+    try:
+        tree = ET.parse(ROOT / "sitemap.xml")
+        urls = [e.text for e in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+        errors = ["Duplicate sitemap URL: " + k for k,v in Counter(urls).items() if v > 1]
+        if not urls:
+            errors.append("No sitemap URLs")
+        rows.append({"page": "sitemap.xml", "errors": errors, "warnings": []})
+    except (OSError, ET.ParseError) as exc:
+        rows.append({"page": "sitemap.xml", "errors": [str(exc)], "warnings": []})
+    return rows
+
+if __name__ == "__main__":
+    rows = audit()
+    result = {"checks": rows, "errors": sum(len(r["errors"]) for r in rows),
+              "warnings": sum(len(r["warnings"]) for r in rows)}
+    Path("website-quality-report.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Checked {len(rows)} resources: {result['errors']} errors, {result['warnings']} warnings")
+    for row in rows:
+        for level in ("errors", "warnings"):
+            for msg in row[level]:
+                print(f"{level.upper()} {row['page']}: {msg}")
+    sys.exit(1 if result["errors"] else 0)
