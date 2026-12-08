@@ -32,3 +32,19 @@ main.wrap .research-catalog-group .card .body h4{color:#142c46;letter-spacing:-.
 main.wrap .research-catalog-group .card .body p{color:#40566e;line-height:1.6}
 @media(max-width:600px){main.wrap .home-intro{padding:20px!important}.home-intro h1{text-wrap:pretty}main.wrap .home-intro :is(.molitor-intro-paths,.molitor-international-links){grid-template-columns:1fr!important}main.wrap #ecs-program-directions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){main.wrap .home-intro a{transition:none!important}}
+
+/* Research homepage: consistent editorial hierarchy and reading comfort. */
+main.wrap .research-catalog-group{margin-block:24px;padding:clamp(16px,2.5vw,24px);background:#f5f8fc;border:1px solid #d5e0ed;border-radius:16px}
+main.wrap .research-catalog-group>h5{font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.35;color:#142c46;margin:0 0 8px;letter-spacing:-.02em}
+main.wrap .research-catalog-group>p{color:#40566e;max-width:76ch;line-height:1.65}
+main.wrap .research-catalog-group .projects{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:stretch}
+main.wrap .research-catalog-group .card{min-width:0;overflow:hidden}
+main.wrap .research-catalog-group .card .body{padding:20px;min-width:0}
+main.wrap .research-catalog-group .card .tag{color:#176e68!important;background:#eaf5f3!important;border-color:#cce5e1!important;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+main.wrap .research-catalog-group .card .cardlink{color:#0755a4!important;min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere;line-height:1.4}
+main.wrap .research-catalog-group .card .visual .word{color:white!important;overflow-wrap:anywhere;line-height:1.15}
+main.wrap .research-catalog-group .card .visual :is(.index,.caption){color:#e1ebf8!important}
+main.wrap .research-catalog-group .card:focus-within{border-color:#1767bd}
+main.wrap #research-publications .publication-entry{border-radius:16px;border-top:3px solid #8a9db2;box-shadow:0 4px 18px #142c4608}
+main.wrap #research-publications .publication-entry:focus-within{border-color:#1767bd}
+@media(max-width:600px){main.wrap .research-catalog-group{padding:12px}main.wrap .research-catalog-group .projects{grid-template-columns:1fr;gap:12px}main.wrap .research-catalog-group .card .body{padding:16px}}
