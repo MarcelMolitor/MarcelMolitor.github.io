@@ -1,4 +1,4 @@
-# MOL-ECS-001 — Consolidated interim assessment / Zusammenfassende Zwischenbewertung
+# MOL-ECS-001 — Research-phase closure / Abschlussbewertung der Forschungsphase
 
 Date: 2026-12-08. Status: partially supported / teilweise gestützt. This is a synthesis of previously reported work, not a new experimental or computational replication.
 
@@ -19,3 +19,9 @@ A single sampling time cannot isolate exposure-duration effects. Receptor expres
 ## Deutsche Zusammenfassung
 
 Die bisherige Evidenz unterstützt eine Abhängigkeit der CB2-assoziierten Effekte vom immunologischen Kontext. Der isolierte Einfluss der Interventionsdauer bleibt offen. GPR18, NPC2 und TNF sind priorisierte Kandidaten, keine nachgewiesenen kausalen Vermittler. Die explorativen Signalwegbefunde und die Übereinstimmung zweier Verarbeitungsvarianten ersetzen keine unabhängige biologische Replikation. Die aktuelle Runde bündelt den berichteten Stand; sie enthält keine neue statistische Berechnung. Ein Abschluss der mit verfügbaren Daten durchführbaren Untersuchungen ist von einer vollständigen experimentellen Bestätigung zu unterscheiden.
+
+## Research-phase closure / Abschluss der Forschungsphase
+
+Decision, 2026-12-08: close the current research phase at the investigator's request and move the active queue to MOL-ECS-002. Scientific verdict: partially supported, not confirmed in full. The validation gates above remain outstanding, not completed by this administrative decision. Reopen MOL-ECS-001 if compatible independent data or a controlled intervention time series become available. No additional statistical calculation, independent audit, or biological replication was performed for this closure.
+
+Entscheidung vom 08.12.2026: Die aktuelle Forschungsphase wird auf Wunsch des Projektleiters abgeschlossen; der aktive Forschungsschwerpunkt wechselt zu MOL-ECS-002. Evidenzurteil: teilweise gestützt. Die offenen Validierungsschritte bleiben dokumentiert. Bei geeigneten neuen Daten kann MOL-ECS-001 wieder aufgenommen werden. Der Abschluss ist keine vollständige Bestätigung der Hypothese und enthält keine neue statistische Berechnung.
