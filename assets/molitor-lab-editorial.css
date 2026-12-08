@@ -25,3 +25,16 @@ body.mr-bio main .links a:hover{background:#eaf2fc}
 body.mr-bio main .grid article:target{outline:3px solid #1767bd;outline-offset:3px}
 @media(max-width:700px){body.mr-lab #modell{grid-template-columns:minmax(0,1fr);padding:18px}body.mr-lab .filters{padding:12px}body.mr-lab #laborbuch{padding:16px}}
 @media print{.mr-global-header,.mr-local-nav,.filters,.molitor-support-banner{display:none!important}body{background:white!important}body.mr-lab #cards article,body.mr-bio main .grid article{box-shadow:none;break-inside:avoid}}
+
+/* Bioinformatics: distinct, directly accessible research tool directory. */
+body.mr-bio #research-tool-directory{margin:24px 0;padding:clamp(16px,3vw,28px);background:#fff;border:1px solid #d5e0ed;border-radius:18px}
+body.mr-bio #research-tool-directory h2{margin-top:0;letter-spacing:-.025em;color:#142c46}
+body.mr-bio #research-tool-directory>p{color:#40566e;max-width:70ch}
+body.mr-bio #research-tool-directory ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;list-style:none;padding:0;margin:18px 0 0}
+body.mr-bio #research-tool-directory li{min-width:0;margin:0;display:flex}
+body.mr-bio #research-tool-directory li a{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:14px;background:#f5f8fc;border:1px solid #d5e0ed;border-radius:10px;color:#0755a4;font-weight:650;text-decoration:none;overflow-wrap:anywhere}
+body.mr-bio #research-tool-directory li a::after{content:"→";flex:none;color:#176e68}
+body.mr-bio #research-tool-directory li a:hover{background:#eaf2fc;border-color:#1767bd;text-decoration:underline;text-underline-offset:3px}
+body.mr-bio #research-tool-directory li a:focus-visible{outline:3px solid #1767bd;outline-offset:3px}
+@media(max-width:480px){body.mr-bio #research-tool-directory ul{grid-template-columns:1fr}body.mr-bio #research-tool-directory li a{min-height:52px}}
+@media print{body.mr-bio #research-tool-directory li a{background:#fff;color:#142c46;min-height:0;padding:6px;border:0}body.mr-bio #research-tool-directory ul{display:block}}
