@@ -1,0 +1,21 @@
+/* Scoped scientific report identity. No changes to data or chart geometry. */
+body{background:#f5f8fc!important;color:#142c46}
+body :is(main>header,body>header:not(.mr-global-header)){background:linear-gradient(125deg,#fff,#eaf2fc)!important;color:#142c46!important;border:1px solid #cbdced!important;border-radius:20px!important;padding:clamp(20px,4vw,36px)!important;box-shadow:0 6px 24px #142c460a}
+body :is(main>header,body>header:not(.mr-global-header)) :is(p,small){color:#40566e!important}
+body :is(main>header,body>header:not(.mr-global-header)) a{color:#0755a4!important;text-underline-offset:3px}
+body :is(main>header,body>header:not(.mr-global-header)) h1{color:#142c46!important;font-size:clamp(28px,4vw,46px);line-height:1.18;letter-spacing:-.035em;text-wrap:pretty;overflow-wrap:anywhere}
+main#mr-report-content{min-width:0}
+main#mr-report-content :is(h2,h3){color:#142c46;letter-spacing:-.02em;line-height:1.35}
+main#mr-report-content :is(section.panel,section:not([class]),nav.research-toc){border-radius:16px;border:1px solid #d5e0ed;background:#fff;box-shadow:0 4px 18px #142c4608}
+main#mr-report-content section{min-width:0}
+main#mr-report-content .tag{color:#176e68;font-weight:650}
+main#mr-report-content .finding-grid article{border-top:3px solid #8a9db2;border-radius:14px;background:white}
+main#mr-report-content .research-toc a{color:#0755a4;border-color:#cbdced;min-height:44px}
+main#mr-report-content .notice{background:#eaf5f3;color:#142c46;border-left:4px solid #176e68;border-radius:0 8px 8px 0}
+main#mr-report-content table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;font-variant-numeric:tabular-nums;border:1px solid #d5e0ed;border-radius:8px;margin-block:16px}
+main#mr-report-content table th{background:#eaf2fc;color:#142c46;text-align:left}
+main#mr-report-content table :is(th,td){padding:10px 12px;border-bottom:1px solid #d5e0ed;vertical-align:top;min-width:70px}
+main#mr-report-content table tbody tr:nth-child(even){background:#f5f8fc}
+main#mr-report-content a{color:#0755a4;text-underline-offset:3px}
+@media(max-width:600px){main#mr-report-content table :is(th,td){padding:8px;min-width:60px}body :is(main>header,body>header:not(.mr-global-header)){padding:18px!important}}
+@media print{body{background:white!important}.mr-global-header,.mr-report-skip,.research-toc{display:none!important}main#mr-report-content{max-width:none;padding:0}body :is(main>header,body>header:not(.mr-global-header)){background:white!important;box-shadow:none}main#mr-report-content section{box-shadow:none}main#mr-report-content table{display:table;overflow:visible;font-size:9pt}main#mr-report-content tr{break-inside:avoid}}
