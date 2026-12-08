@@ -6,6 +6,12 @@ Independent software, scientific knowledge resources and practical digital tools
 
 **[Explore the portfolio (English)](https://marcelmolitor.github.io/)** · **[Deutsch](https://marcelmolitor.github.io/de.html)** · [English downloads](https://marcelmolitor.github.io/downloads/en.html) · [Deutsche Downloads](https://marcelmolitor.github.io/downloads/)
 
+## MOLITOR Research — Endocannabinoid science
+
+[Research reports and data](https://marcelmolitor.github.io/#research-publications) · [Deutsch](https://marcelmolitor.github.io/de.html#research-publications) · [Publication registry](research-notes/publications.json) · [Publication protocol](research-notes/PUBLICATION-PROTOCOL.md)
+
+Exploratory and computational findings are identified separately from independently validated evidence.
+
 ## Featured product — MOLITOR EPUB Reader
 
 [![Open the free EPUB Reader](https://marcelmolitor.github.io/epub-leser/og.png)](https://marcelmolitor.github.io/epub-leser/?lang=en)

@@ -24,3 +24,6 @@
 - Strukturierte Daten und Vorschaumetadaten aus dem tatsächlichen Seiteninhalt ableiten. Keine erfundenen Bewertungen, ISBNs, Begutachtungen, Besucherzahlen oder Veröffentlichungsangaben.
 - IndexNow nur für tatsächlich geänderte öffentliche Seiten beziehungsweise ausdrücklich zugeordnete Inhaltsdateien verwenden. Übermittlung, Indexierung, Suchplatzierung und Besucherzahlen getrennt ausweisen.
 - Nach relevanten Änderungen die GitHub-Workflows sitemap-seo-audit.yml und indexnow.yml prüfen. Lokale Tests, Live-Befunde und separat gehostete Projekte transparent unterscheiden; Fehler nicht ausblenden, um eine bessere Quote vorzutäuschen.
+
+## Wissenschaftliche Veröffentlichung
+- Für alle ECS-Forschungsergebnisse gilt [PUBLICATION-PROTOCOL.md](research-notes/PUBLICATION-PROTOCOL.md). Veröffentlichungsreife Ergebnisse auf der Website verlinken; DOI- und ORCID-Status nur nach externer Verifikation bestätigen.

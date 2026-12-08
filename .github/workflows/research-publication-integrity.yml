@@ -1,0 +1,23 @@
+name: Research publication integrity
+on:
+  push:
+    paths:
+      - 'research-notes/**'
+      - 'index.html'
+      - 'de.html'
+      - '.github/workflows/research-publication-integrity.yml'
+  pull_request:
+    paths:
+      - 'research-notes/**'
+      - 'index.html'
+      - 'de.html'
+      - '.github/workflows/research-publication-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research-notes/validate_publications.py

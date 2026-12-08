@@ -10,9 +10,36 @@
       "url": "https://zenodo.org/records/24672704",
       "version": "1.0",
       "type": "dataset",
-      "publication_status": "published as reported by author; external record verification pending",
+      "publication_status": "unverified record association; do not cite this DOI as the register DOI",
       "peer_reviewed": false,
-      "description": "AI-assisted exploratory hypothesis register; not validated scientific findings."
+      "description": "AI-assisted exploratory hypothesis register; not validated scientific findings.",
+      "verification_status": "pending",
+      "report_url": "https://marcelmolitor.github.io/research-notes/"
+    },
+    {
+      "id": "MOL-PUB-002",
+      "title": "GPR55 structural research report (website label; archive title pending verification)",
+      "creator": "Marcel Molitor",
+      "orcid": "https://orcid.org/0009-0001-4573-3131",
+      "doi": "10.5281/zenodo.24772145",
+      "url": "https://zenodo.org/records/24772145",
+      "report_url": "https://marcelmolitor.github.io/research-notes/gpr55-publication.html",
+      "type": "dataset",
+      "publication_status": "archive linked on website; external metadata verification pending",
+      "verification_status": "pending",
+      "peer_reviewed": false
+    },
+    {
+      "id": "MOL-PUB-003",
+      "title": "GPR55 transcript research report (website label; archive title pending verification)",
+      "creator": "Marcel Molitor",
+      "orcid": "https://orcid.org/0009-0001-4573-3131",
+      "url": "https://zenodo.org/records/24850339",
+      "report_url": "https://marcelmolitor.github.io/research-notes/gpr55-transcript-report.html",
+      "type": "dataset",
+      "publication_status": "archive candidate linked on website; external metadata verification pending",
+      "verification_status": "pending",
+      "peer_reviewed": false
     }
   ]
 }

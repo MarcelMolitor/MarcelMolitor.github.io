@@ -1,0 +1,33 @@
+import json
+from pathlib import Path
+from urllib.parse import urlparse
+import re
+root = Path(__file__).resolve().parents[1]
+records = json.loads((root / "research-notes/publications.json").read_text(encoding="utf-8"))["publications"]
+ids, dois = set(), set()
+for r in records:
+    assert r["id"] not in ids, r["id"]
+    ids.add(r["id"])
+    assert r["verification_status"] in {"pending", "verified"}, r["id"]
+    assert isinstance(r["peer_reviewed"], bool), r["id"]
+    assert r["title"] and r["publication_status"] and r["creator"], r["id"]
+    for field in ("url", "report_url"):
+        u = urlparse(r[field])
+        assert u.scheme == "https", (r["id"], field)
+        if field == "report_url":
+            assert u.netloc == "marcelmolitor.github.io", r["id"]
+            path = root / u.path.lstrip("/")
+            assert (path / "index.html" if path.is_dir() else path).is_file(), path
+    if r.get("doi"):
+        doi = r["doi"]
+        assert re.fullmatch(r"10\\.5281/zenodo\\.\\d+", doi), doi
+        assert doi not in dois, doi
+        dois.add(doi)
+        assert r["url"].endswith("/" + doi.rsplit(".", 1)[1]), doi
+    if r["verification_status"] == "verified":
+        assert r.get("verified_on") and r.get("verification_source") and r.get("doi"), r["id"]
+for page in ("index.html", "de.html"):
+    html = (root / page).read_text(encoding="utf-8")
+    assert "/research-notes/publications.json" in html, page
+    assert "/research-notes/PUBLICATION-PROTOCOL.md" in html, page
+print(f"Publication registry: {len(records)} entries; local checks passed. External metadata not verified by this test.")
