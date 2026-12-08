@@ -27,3 +27,6 @@
 
 ## Wissenschaftliche Veröffentlichung
 - Für alle ECS-Forschungsergebnisse gilt [PUBLICATION-PROTOCOL.md](research-notes/PUBLICATION-PROTOCOL.md). Veröffentlichungsreife Ergebnisse auf der Website verlinken; DOI- und ORCID-Status nur nach externer Verifikation bestätigen.
+
+## Forschungsfelder
+- Neue Forschungsarbeiten einem oder mehreren der sechs Felder in `research-fields/registry.json` zuordnen und die zweisprachigen Feldseiten aktualisieren. IDs und Quellpfade erhalten; historische Hypothesenregister nicht umnummerieren. Übergreifende Methoden und Publikationen gesondert kennzeichnen. Extern verwaltete Atlanten nicht verändern.

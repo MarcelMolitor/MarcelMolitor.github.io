@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "fae6f27e86d74ce32b3f8c6183ec927c4c33391d",
+  "scope": "Editorial classification of original 19-entry register, 33 English hypothesis atlas articles, five legacy Food Atlas hypotheses and five publication records; selected analysis entry points, not exhaustive file-level inventory.",
+  "fields": [
+    {
+      "id": "ECS-01",
+      "slug": "receptor-biology",
+      "title_de": "Rezeptorbiologie",
+      "title_en": "Receptor biology",
+      "original_hypotheses": [
+        "MOL-ECS-002",
+        "MOL-ECS-006",
+        "MOL-ECS-MITO-001"
+      ],
+      "atlas_anchors": [
+        "cb1",
+        "gpr55",
+        "gpr55-cb2-microglia",
+        "gpr119",
+        "gpr18"
+      ],
+      "analysis_links": [
+        {
+          "path_de": "research-notes/gpr55-publication-de.html",
+          "path_en": "research-notes/gpr55-publication.html",
+          "publication_id": "MOL-PUB-002"
+        },
+        {
+          "path_de": "research-notes/bio-003.html",
+          "path_en": "research-notes/bio-003.html",
+          "publication_id": null
+        },
+        {
+          "path_de": "research-notes/bio-008.html",
+          "path_en": "research-notes/bio-008.html",
+          "publication_id": null
+        }
+      ],
+      "legacy_food_hypotheses": [
+        "MOL-ECS-H003"
+      ]
+    },
+    {
+      "id": "ECS-02",
+      "slug": "neuroimmunology",
+      "title_de": "Neuroimmunologie",
+      "title_en": "Neuroimmunology",
+      "original_hypotheses": [
+        "MOL-ECS-001",
+        "MOL-ECS-SEN-001",
+        "MOL-ECS-BBB-001",
+        "MOL-ECS-MYELIN-001",
+        "MOL-ECS-AD-001",
+        "MOL-ECS-PD-001",
+        "MOL-ECS-ALS-001"
+      ],
+      "atlas_anchors": [
+        "il6",
+        "th17-treg-il17",
+        "cb2-bbb-compartments",
+        "cb1-myelin-fidelity",
+        "cb2-mikroglia-p38",
+        "tnf"
+      ],
+      "analysis_links": [
+        {
+          "path_de": "research-notes/microglia-research-de.html",
+          "path_en": "research-notes/microglia-research.html",
+          "publication_id": "MOL-PUB-003"
+        },
+        {
+          "path_de": "research-notes/cb2-endosomal-tlr-lysosome-axis.html",
+          "path_en": "research-notes/cb2-endosomal-tlr-lysosome-axis.html",
+          "publication_id": null
+        },
+        {
+          "path_de": "research-notes/gse173337-network-audit-2026-12-06/cb2-interaction-robustness-2026-12-08.md",
+          "path_en": "research-notes/gse173337-network-audit-2026-12-06/cb2-interaction-robustness-2026-12-08.md",
+          "publication_id": null
+        },
+        {
+          "path_de": "research-notes/GSE219284_HUMAN_MICROGLIA_ECS_AUDIT.md",
+          "path_en": "research-notes/GSE219284_HUMAN_MICROGLIA_ECS_AUDIT.md",
+          "publication_id": null
+        },
+        {
+          "path_de": "research-notes/gse173337-network-audit-2026-12-06/index.html",
+          "path_en": "research-notes/gse173337-network-audit-2026-12-06/index.html",
+          "publication_id": "MOL-PUB-004"
+        }
+      ],
+      "legacy_food_hypotheses": []
+    },
+    {
+      "id": "ECS-03",
+      "slug": "lipid-metabolism",
+      "title_de": "Lipidstoffwechsel und Enzyme",
+      "title_en": "Lipid metabolism and enzymes",
+      "original_hypotheses": [
+        "MOL-ECS-004",
+        "MOL-ECS-005",
+        "MOL-ECS-008"
+      ],
+      "atlas_anchors": [
+        "dagla-magl-zeitverlauf",
+        "abhd6-magl-schwelle",
+        "cox2-lipidwechsel",
+        "faah",
+        "magl"
+      ],
+      "analysis_links": [
+        {
+          "path_de": "ecs-hypothesen/ecs-enzyme-codetection-cross-dataset-report.md",
+          "path_en": "ecs-hypothesen/ecs-enzyme-codetection-cross-dataset-report.md",
+          "publication_id": "MOL-PUB-005"
+        },
+        {
+          "path_de": "ecs-hypothesen/ecs-enzyme-marginal-decomposition.md",
+          "path_en": "ecs-hypothesen/ecs-enzyme-marginal-decomposition.md",
+          "publication_id": null
+        },
+        {
+          "path_de": "research-notes/MOL-ECS-004-TREM2-PLCG2-2AG-LIPID-SIGNALING.md",
+          "path_en": "research-notes/MOL-ECS-004-TREM2-PLCG2-2AG-LIPID-SIGNALING.md",
+          "publication_id": null
+        }
+      ],
+      "legacy_food_hypotheses": [
+        "MOL-ECS-H004"
+      ]
+    },
+    {
+      "id": "ECS-04",
+      "slug": "genetics",
+      "title_de": "Genetik und molekulare Variation",
+      "title_en": "Genetics and molecular variation",
+      "original_hypotheses": [],
+      "atlas_anchors": [
+        "faah-clinical-context"
+      ],
+      "analysis_links": [
+        {
+          "path_de": "research-notes/rs324420.html",
+          "path_en": "research-notes/rs324420.html",
+          "publication_id": null
+        },
+        {
+          "path_de": "research-notes/rs324420-progress.md",
+          "path_en": "research-notes/rs324420-progress.md",
+          "publication_id": null
+        },
+        {
+          "path_de": "research-notes/faah-p129t-structure-plan-2026-12-05.md",
+          "path_en": "research-notes/faah-p129t-structure-plan-2026-12-05.md",
+          "publication_id": null
+        }
+      ],
+      "legacy_food_hypotheses": []
+    },
+    {
+      "id": "ECS-05",
+      "slug": "systems-biology",
+      "title_de": "Systembiologie und Nachbarsysteme",
+      "title_en": "Systems biology and adjacent pathways",
+      "original_hypotheses": [
+        "MOL-ECS-003",
+        "MOL-ECS-009",
+        "MOL-ECS-LONG-001",
+        "MOL-ECS-CIRC-001"
+      ],
+      "atlas_anchors": [
+        "cb1-autophagy-energy",
+        "mtcb1-energy",
+        "bdnf-trkb-synapse",
+        "cb1-nmda-excitotoxicity",
+        "cb1-a2a-d2",
+        "cb1-5ht1a-stress",
+        "cb1-hpa-feedback",
+        "trpv1",
+        "trpa1-trpm8-context",
+        "oea-ppara-gpr119",
+        "faah-trpv1-region",
+        "cb2-a2a-heteromer",
+        "cb2-pparg-nlrp3",
+        "trpa1"
+      ],
+      "analysis_links": [
+        {
+          "path_de": "research-notes/MOL-ECS-003-CONTEXT-DEPENDENT-TREM2-ECS-RESPONSE.md",
+          "path_en": "research-notes/MOL-ECS-003-CONTEXT-DEPENDENT-TREM2-ECS-RESPONSE.md",
+          "publication_id": null
+        },
+        {
+          "path_de": "research-notes/MOL-ECS-005-AGONIST-MODALITY-AND-2AG-KINETICS.md",
+          "path_en": "research-notes/MOL-ECS-005-AGONIST-MODALITY-AND-2AG-KINETICS.md",
+          "publication_id": null
+        },
+        {
+          "path_de": "research-notes/gse173337-network-audit-2026-12-06/cross-study-cb2-nlrc5-gpr18-lysosome-synthesis.md",
+          "path_en": "research-notes/gse173337-network-audit-2026-12-06/cross-study-cb2-nlrc5-gpr18-lysosome-synthesis.md",
+          "publication_id": null
+        }
+      ],
+      "legacy_food_hypotheses": []
+    },
+    {
+      "id": "ECS-06",
+      "slug": "nutrition",
+      "title_de": "Ernährung und Pflanzenstoffe",
+      "title_en": "Nutrition and plant compounds",
+      "original_hypotheses": [
+        "MOL-ECS-007",
+        "MOL-ECS-FERR-001"
+      ],
+      "atlas_anchors": [
+        "bach1-nrf2-hmox1",
+        "cb2"
+      ],
+      "analysis_links": [
+        {
+          "path_de": "ecs-food-atlas/",
+          "path_en": "ecs-food-atlas/en.html",
+          "publication_id": null
+        },
+        {
+          "path_de": "https://github.com/MarcelMolitor/ecs-food-atlas/blob/main/evidence/hypotheses.v0.2.json",
+          "path_en": "https://github.com/MarcelMolitor/ecs-food-atlas/blob/main/evidence/hypotheses.v0.2.json",
+          "publication_id": null
+        }
+      ],
+      "legacy_food_hypotheses": [
+        "MOL-ECS-H001",
+        "MOL-ECS-H002",
+        "MOL-ECS-H002a"
+      ]
+    }
+  ],
+  "cross_cutting_publications": [
+    "MOL-PUB-001"
+  ]
+}
