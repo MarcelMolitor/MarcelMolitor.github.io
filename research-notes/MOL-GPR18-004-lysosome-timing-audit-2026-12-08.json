@@ -1,0 +1,37 @@
+{
+  "id": "MOL-GPR18-004",
+  "status": "unvalidated",
+  "source_commit": "36eb1d61a3f6dfb026af814764460692719162fe",
+  "source_path": "research-notes/GSE219284_HUMAN_MICROGLIA_ECS_AUDIT.md",
+  "rows": [
+    {
+      "arm": "APOE",
+      "week": 1,
+      "gpr18": 0.1,
+      "q": null
+    },
+    {
+      "arm": "TREM2",
+      "week": 1,
+      "gpr18": 0.72,
+      "q": null
+    },
+    {
+      "arm": "APOE",
+      "week": 4,
+      "gpr18": 1,
+      "q": 0.043
+    },
+    {
+      "arm": "TREM2",
+      "week": 4,
+      "gpr18": 1.02,
+      "q": 0.021
+    }
+  ],
+  "rounded_differences": {
+    "APOE": 0.9,
+    "TREM2": 0.3
+  },
+  "raw_data_fit": false
+}
