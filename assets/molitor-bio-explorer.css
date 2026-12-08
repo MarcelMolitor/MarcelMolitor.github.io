@@ -1,0 +1,10 @@
+/* Shared BIO-004/BIO-005 presentation; preserve heatmap cell colours. */
+:root{color-scheme:light}body{background:#f5f8fc!important;color:#142c46!important}main{min-width:0}main>header{background:linear-gradient(125deg,#fff,#eaf2fc)!important;color:#142c46!important;border:1px solid #cbdced;border-radius:20px;padding:clamp(20px,4vw,36px);box-shadow:0 6px 24px #142c460a}
+main>header h1{font-size:clamp(28px,4vw,46px);line-height:1.15;letter-spacing:-.035em;color:#142c46!important;overflow-wrap:anywhere}main>header p{color:#40566e!important}main>header p:first-child{color:#176e68!important;font-weight:700;font-size:.75rem;letter-spacing:.08em}
+main section,main article{min-width:0;border-color:#d5e0ed;border-radius:16px;box-shadow:0 4px 18px #142c4608}
+main .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;background:#f5f8fc;border:1px solid #d5e0ed;border-radius:12px;padding:14px;align-items:end}
+main .controls>div{min-width:0}main label{color:#40566e;font-weight:650;font-size:.875rem}main .controls :is(input,select){width:100%;min-height:44px;background:white;color:#142c46;border:1px solid #b7c9dc}main button{min-height:44px;background:#0755a4;color:white;border:1px solid #0755a4;border-radius:8px;font-weight:650}
+main .scroll,main .matrix-scroll{max-width:100%;overflow:auto;border:1px solid #d5e0ed;border-radius:10px}main #results article{border-top:3px solid #176e68}main #results h2{color:#142c46;line-height:1.3}main #results summary{min-height:44px;align-content:center}main a{color:#0755a4;text-underline-offset:3px}
+main nav.mr-explorer-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}main nav.mr-explorer-nav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border:1px solid #cbdced;border-radius:8px;background:#fff;text-decoration:none}
+main nav.mr-explorer-nav a[aria-current=page]{background:#eaf2fc;border-color:#a9c5e0;font-weight:700}
+@media(max-width:600px){main .controls{grid-template-columns:1fr;padding:12px}main section,main article{padding:14px}main nav.mr-explorer-nav a{flex:1 1 auto}}
