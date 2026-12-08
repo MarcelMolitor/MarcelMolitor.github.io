@@ -1,0 +1,68 @@
+"""Browser smoke test of the checked-out ECS portal, not the live deployment."""
+import asyncio
+import json
+from pathlib import Path
+from playwright.async_api import async_playwright
+
+PAGES = ["/", "/de.html", "/research-fields/de.html",
+         "/research-notes/?lang=de", "/research-notes/publications-de.html",
+         "/ecs-rezeptorenkarte/", "/ecs-lipidnetz/", "/ecs-signalwege/",
+         "/ecs-forschungslabor/", "/ecs-lesereihe/", "/archiv/de.html"]
+VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
+             "mobile": {"width": 390, "height": 844}}
+OUT = Path("browser-quality")
+BASE = "http://127.0.0.1:8000"
+
+async def main():
+    OUT.mkdir(exist_ok=True)
+    results = []
+    async with async_playwright() as p:
+        browser = await p.chromium.launch()
+        for device, viewport in VIEWPORTS.items():
+            context = await browser.new_context(viewport=viewport, reduced_motion="reduce")
+            # Avoid analytics and other third-party requests in this local test.
+            async def local_only(route):
+                if route.request.url.startswith(BASE + "/"):
+                    await route.continue_()
+                else:
+                    await route.abort()
+            await context.route("**/*", local_only)
+            for i, path in enumerate(PAGES):
+                page = await context.new_page()
+                errors = []
+                warnings = []
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                try:
+                    response = await page.goto(BASE + path, wait_until="domcontentloaded", timeout=20000)
+                    if not response or response.status >= 400:
+                        errors.append("HTTP navigation failed")
+                    await page.locator("h1").first.wait_for(state="visible", timeout=5000)
+                    await page.evaluate("document.fonts.ready")
+                    dimensions = await page.evaluate("""() => ({
+                        viewport: document.documentElement.clientWidth,
+                        document: document.documentElement.scrollWidth
+                    })""")
+                    if dimensions["document"] > dimensions["viewport"] + 4:
+                        warnings.append("Horizontal overflow: " + str(dimensions))
+                    if path.startswith("/research-notes/?"):
+                        await page.locator("#MOL-ECS-001").wait_for(state="attached", timeout=5000)
+                    await page.screenshot(path=str(OUT / f"{device}-{i:02d}.png"), timeout=10000, animations="disabled")
+                except Exception as exc:
+                    errors.append(str(exc))
+                finally:
+                    results.append({"path": path, "device": device, "errors": errors, "warnings": warnings})
+                    await page.close()
+            await context.close()
+        await browser.close()
+    report = {"checks": results, "errors": sum(len(r["errors"]) for r in results),
+              "warnings": sum(len(r["warnings"]) for r in results)}
+    (OUT / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Browser checks: {len(results)}, errors: {report['errors']}, warnings: {report['warnings']}")
+    for row in results:
+        for level in ("errors", "warnings"):
+            for msg in row[level]:
+                print(f"{level.upper()} {row['device']} {row['path']}: {msg}")
+    return 1 if report["errors"] else 0
+
+if __name__ == "__main__":
+    raise SystemExit(asyncio.run(main()))
