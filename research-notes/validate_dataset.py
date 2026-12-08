@@ -14,6 +14,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
+def valid_report_filename(hid, name):
+    """Match a hypothesis-specific ASCII basename, never a path."""
+    return isinstance(name, str) and re.fullmatch(
+        re.escape(hid) + r"-[a-z0-9]+(?:-[a-z0-9]+)*\.md",
+        name, flags=re.IGNORECASE | re.ASCII
+    ) is not None
+
 def validate_register(hypotheses, errors):
     """Check the public HTML register against the exported data and report files."""
     try:
@@ -43,7 +50,7 @@ def validate_register(hypotheses, errors):
             if len(names) != len(set(names)):
                 errors.append("Duplicate report link: " + hid)
             for name in names:
-                if not re.fullmatch(re.escape(hid) + r"-[a-z0-9]+(?:-[a-z0-9]+)*\.md", name, flags=re.IGNORECASE | re.ASCII):
+                if not valid_report_filename(hid, name):
                     errors.append("Invalid report filename: " + name)
                     continue
                 files.add(name)
