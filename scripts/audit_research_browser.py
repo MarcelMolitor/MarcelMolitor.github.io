@@ -98,6 +98,30 @@ async def main():
                         await page.locator("#cat").select_option(label="Statistik / Statistics")
                         if not await cards.count() or await cards.count() >= total:
                             errors.append("Tool category filter failed")
+                        await page.locator("#reset-filters").click()
+                        catalog = await page.locator("main article").evaluate_all("(nodes) => nodes.map(n => ({type:n.dataset.type,cat:n.dataset.cat,text:n.textContent.toLowerCase(),title:n.querySelector('h2').textContent}))")
+                        if any(row["type"] not in ("browser", "python") for row in catalog):
+                            errors.append("Unclassified research tool")
+                        for runtime in ("browser", "python"):
+                            await page.locator("#tool-type").select_option(runtime)
+                            expected = [row["title"] for row in catalog if row["type"] == runtime]
+                            if await cards.locator("h2").all_text_contents() != expected or not expected:
+                                errors.append("Tool runtime filter mismatch: " + runtime)
+                        for category in ("Statistik / Statistics", "Datenqualität / Data quality", "Bioinformatik / Bioinformatics"):
+                            await page.locator("#cat").select_option(label=category)
+                            for runtime in ("browser", "python"):
+                                await page.locator("#tool-type").select_option(runtime)
+                                await page.locator("#q").fill("GPR55")
+                                expected = [row["title"] for row in catalog if row["type"] == runtime and row["cat"] == category and "gpr55" in row["text"]]
+                                if await cards.locator("h2").all_text_contents() != expected:
+                                    errors.append("Combined search/category/runtime mismatch")
+                                if await page.locator("#empty-tools").is_visible() != (not expected):
+                                    errors.append("Combined filter empty state mismatch")
+                                if await page.locator("#count").inner_text() != f"{len(expected)} / {total} Werkzeuge / tools":
+                                    errors.append("Combined filter result count mismatch")
+                        await page.locator("#reset-filters").click()
+                        if await cards.count() != total or any([await page.locator("#q").input_value(), await page.locator("#cat").input_value(), await page.locator("#tool-type").input_value()]):
+                            errors.append("Tool reset did not clear all three filters")
                     if path == CONTACT_REPORT:
                         await page.locator("#common-overlap-figure").wait_for(state="visible", timeout=5000)
                         common_rows = await page.locator("table:has(#five-structure-table) tbody tr").evaluate_all("(rows) => rows.map(r => [...r.cells].map(c => c.textContent.trim()))")
