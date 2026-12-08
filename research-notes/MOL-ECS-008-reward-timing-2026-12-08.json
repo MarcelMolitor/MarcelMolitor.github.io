@@ -1,0 +1,37 @@
+{
+  "id": "MOL-ECS-008",
+  "status": "unvalidated",
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22284189/",
+      "finding": "VTA CB1-dependent cue-evoked accumbal dopamine and reward seeking; augmentation of 2-AG facilitated these responses."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5728656/",
+      "finding": "Local accumbal cortical-terminal CB1 signaling inhibits cholinergic-interneuron-driven dopamine release."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34230105/",
+      "finding": "Repeated low-dose MAGL inhibition facilitated reward seeking and dopamine encoding of reward cost."
+    },
+    {
+      "url": "https://www.nature.com/articles/s41467-023-43131-3",
+      "finding": "Adult mouse VTA dopamine-neuron DGLalpha deletion impaired cue-driven effortful responding and transfer of dopamine signaling to reward predictors; low-effort and non-cued tasks were not affected."
+    }
+  ],
+  "raw_data_obtained": false,
+  "reported_fr1": {
+    "F": 0.01,
+    "df1": 1,
+    "df2": 13,
+    "p": 0.9,
+    "approx_partial_eta_squared": 0.0007686395080707148
+  },
+  "reported_cue_latency": {
+    "welch_t": 2.92,
+    "df": 9.23,
+    "p": 0.017,
+    "n_wt": 5,
+    "n_cko": 10
+  }
+}
