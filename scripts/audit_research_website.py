@@ -9,7 +9,12 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "de.html", "archiv/index.html", "archiv/de.html",
          "research-notes/index.html", "research-notes/publications.html",
-         "research-notes/publications-de.html"]
+         "research-notes/publications-de.html", "research-notes/microglia-research.html",
+         "research-notes/microglia-research-de.html", "research-notes/rs324420.html",
+         "research-notes/cb2-endosomal-tlr-lysosome-axis.html",
+         "research-notes/gpr55-transcript-report.html", "research-notes/gpr55-publication.html",
+         "research-notes/gpr55-publication-de.html", "research-notes/tools.html",
+         "research-notes/research-standards.html", "ueber-mich/index.html", "ueber-mich/en.html"]
 PAGES += [str(p.relative_to(ROOT)) for p in sorted((ROOT / "research-fields").glob("*.html"))]
 for directory in ("ecs-rezeptorenkarte", "ecs-lipidnetz", "ecs-signalwege", "ecs-bioinformatik", "ecs-lesereihe", "ecs-forschungslabor"):
     PAGES += [f"{directory}/{name}" for name in ("index.html", "en.html")]
@@ -23,6 +28,7 @@ class Page(HTMLParser):
         self.title = False
         self.viewport = False
         self.canonicals = []
+        self.stylesheets = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if a.get("id"):
@@ -35,6 +41,8 @@ class Page(HTMLParser):
             self.title = True
         if tag == "meta" and a.get("name") == "viewport":
             self.viewport = True
+        if tag == "link" and a.get("rel") == "stylesheet" and a.get("href"):
+            self.stylesheets.append(a["href"])
         if tag == "link" and a.get("rel") == "canonical":
             self.canonicals.append(a.get("href"))
 
@@ -62,6 +70,11 @@ def audit():
             warnings.append("Missing mobile viewport")
         if len(page.canonicals) != 1:
             warnings.append(f"Expected one canonical link, found {len(page.canonicals)}")
+        for href in page.stylesheets:
+            if href.startswith("/") and not href.startswith("//"):
+                target = ROOT / href.split("?", 1)[0].split("#", 1)[0].lstrip("/")
+                if not target.is_file():
+                    errors.append(f"Missing local stylesheet: {href}")
         rows.append({"page": name, "errors": errors, "warnings": warnings})
     try:
         tree = ET.parse(ROOT / "sitemap.xml")
