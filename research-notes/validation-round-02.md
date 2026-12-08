@@ -23,3 +23,7 @@ Recomputed baseline and QC models in GSE90046 and GSE249315 from stored count fi
 ## Human PCA sensitivity rerun — 2026-12-08
 
 See [gpr18-human-pca-reproduction-2026-12-08](gpr18-human-pca-reproduction-2026-12-08.md). Baseline/QC correlations reproduced; PCA estimates differ slightly, qualitative conclusion unchanged. No robust human confirmation; exact PCA reproducibility and donor mapping remain open.
+
+## Matched stimulus QC rerun — 2026-12-08
+
+See [gpr18-matched-stimulus-qc-2026-12-08](gpr18-matched-stimulus-qc-2026-12-08.md). LPS minus IFNy residual-correlation difference attenuates from 0.4431 to 0.1321 after QC. Descriptive only, uncertainty not yet estimated.
