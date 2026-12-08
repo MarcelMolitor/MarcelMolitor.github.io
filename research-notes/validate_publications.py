@@ -20,7 +20,7 @@ for r in records:
             assert (path / "index.html" if path.is_dir() else path).is_file(), path
     if r.get("doi"):
         doi = r["doi"]
-        assert re.fullmatch(r"10\\.5281/zenodo\\.\\d+", doi), doi
+        assert re.fullmatch(r"10\.5281/zenodo\.\d+", doi), doi
         assert doi not in dois, doi
         dois.add(doi)
         assert r["url"].endswith("/" + doi.rsplit(".", 1)[1]), doi
