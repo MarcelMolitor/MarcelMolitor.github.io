@@ -1,0 +1,36 @@
+{
+  "id": "MOL-ECS-PD-001",
+  "status": "unvalidated",
+  "sources": [
+    {
+      "pmid": "42763829",
+      "doi": "10.1186/s43556-026-00583-5",
+      "finding": "AAT attenuates alpha-syn-associated inflammatory signaling; effects diminished in Cnr2-deficient microglia",
+      "model": "primary mouse microglia and nucleus accumbens alpha-syn overexpression; constitutive Cnr2 knockout"
+    },
+    {
+      "pmid": "36162511",
+      "finding": "CB2 loss associated with increased alpha-syn-induced microglial synaptic engulfment in nucleus accumbens"
+    },
+    {
+      "pmid": "30381407",
+      "finding": "Fibrillar alpha-syn activates NLRP3 in mouse microglia; NLRP3 inhibition reduces pathology in mice"
+    },
+    {
+      "pmid": "33833060",
+      "finding": "Alpha-syn activates NLRP3 in human iPSC-derived microglia through TLR2 engagement and mitochondrial damage"
+    },
+    {
+      "pmid": "29786072",
+      "finding": "MPTP-associated NLRP3 activation and dopaminergic degeneration; distinct toxicant model"
+    }
+  ],
+  "data": {
+    "accession": "CRA048855",
+    "url": "https://ngdc.cncb.ac.cn/gsa/s/Ew20X8gd",
+    "availability": "author-reported public raw and processed RNA-seq; archive files not retrieved or independently verified",
+    "design": "acute nucleus accumbens tissue, constitutive Cnr2 genotype x fibrillar alpha-syn or PBS, 2 h",
+    "source": "https://doi.org/10.1186/s43556-026-00583-5"
+  },
+  "raw_data_obtained": false
+}
