@@ -2,10 +2,33 @@ import json
 from pathlib import Path
 from urllib.parse import urlparse
 import re
+def validate_metadata(r, root):
+    rid = r['id']
+    match = re.fullmatch(r'https://orcid\.org/(\d{4}-\d{4}-\d{4}-\d{3}[\dX])', r.get('orcid', ''))
+    assert match, (rid, 'invalid ORCID format')
+    digits = match.group(1).replace('-', '')
+    total = 0
+    for digit in digits[:-1]:
+        total = (total + int(digit)) * 2
+    check = (12 - total % 11) % 11
+    assert digits[-1] == ('X' if check == 10 else str(check)), (rid, 'invalid ORCID checksum')
+    if r.get('report_url_de'):
+        u = urlparse(r['report_url_de'])
+        assert u.scheme == 'https' and u.netloc == 'marcelmolitor.github.io', (rid, 'invalid German report URL')
+        path = (root / u.path.lstrip('/')).resolve()
+        assert path.is_relative_to(root.resolve()), (rid, 'report path outside repository')
+        assert (path / 'index.html' if path.is_dir() else path).is_file(), path
+    status = r.get('license_status')
+    assert status in {'verified', 'review_required'}, (rid, 'invalid license status')
+    if status == 'verified':
+        assert isinstance(r.get('license'), str) and r['license'].strip(), (rid, 'verified license missing')
+        assert r['verification_status'] == 'verified' and r.get('verification_source'), (rid, 'license verification evidence missing')
+
 root = Path(__file__).resolve().parents[1]
 records = json.loads((root / "research-notes/publications.json").read_text(encoding="utf-8"))["publications"]
 ids, dois = set(), set()
 for r in records:
+    validate_metadata(r, root)
     assert r["id"] not in ids, r["id"]
     ids.add(r["id"])
     assert r["verification_status"] in {"pending", "verified"}, r["id"]
