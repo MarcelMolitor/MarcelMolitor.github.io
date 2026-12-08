@@ -125,6 +125,31 @@ async def main():
                             if len(widths) != 3 or any(abs(x-y)>0.001 for x,y in zip(widths,expected_widths)):
                                 errors.append("Contact overlap bar mismatch at " + str(threshold))
                         await page.locator("#contact-threshold").select_option("4")
+                        expected_export = []
+                        for threshold, a_count, b_count, shared_count in rows:
+                            union = a_count+b_count-shared_count
+                            expected_export.append({"threshold_angstrom": threshold, "contacts_9TC8": a_count, "contacts_9GE3": b_count, "shared": shared_count, "only_9TC8": a_count-shared_count, "only_9GE3": b_count-shared_count, "union": union, "jaccard": shared_count/union if union else None})
+                        async with page.expect_download() as contact_json_info:
+                            await page.locator("#contact-export-json").click()
+                        contact_json = await contact_json_info.value
+                        payload = json.loads(Path(await contact_json.path()).read_text(encoding="utf-8"))
+                        if payload.get("schema_version") != 1 or payload.get("structures") != ["9TC8", "9GE3"] or payload.get("records") != expected_export:
+                            errors.append("Contact JSON export differs from source table")
+                        if payload.get("source") != "https://marcelmolitor.github.io/ecs-bioinformatik/gpr55-contact-comparison.html" or payload.get("method") != "derived_from_recorded_threshold_counts" or "no causal activation inference" not in payload.get("limitation", ""):
+                            errors.append("Contact JSON provenance or limitation missing")
+                        async with page.expect_download() as contact_csv_info:
+                            await page.locator("#contact-export-csv").click()
+                        contact_csv = await contact_csv_info.value
+                        with Path(await contact_csv.path()).open(encoding="utf-8", newline="") as stream:
+                            exported_contacts = list(csv.DictReader(stream))
+                        if len(exported_contacts) != len(expected_export):
+                            errors.append("Contact CSV row count mismatch")
+                        else:
+                            for record, expected in zip(exported_contacts, expected_export):
+                                if any((record.get(k) != "" if v is None else float(record[k]) != v) for k,v in expected.items()):
+                                    errors.append("Contact CSV values differ from source table")
+                                if any(record.get(k) != payload.get(k) for k in ("source", "method", "limitation")):
+                                    errors.append("Contact CSV provenance differs from JSON")
                         with Path("ecs-bioinformatik/gpr55-contact-union.csv").open(encoding="utf-8", newline="") as stream:
                             contacts = list(csv.DictReader(stream))
                         a = sum(float(r["min_distance_A_9TC8"]) <= 4 for r in contacts)
