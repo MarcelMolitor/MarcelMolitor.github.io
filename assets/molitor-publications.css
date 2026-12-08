@@ -21,3 +21,20 @@ main>section[aria-labelledby="metrics-title"]{margin-top:24px;padding:clamp(18px
 a:focus-visible{outline:3px solid #1767bd;outline-offset:3px}
 @media(max-width:600px){main{margin-top:16px}.mr-publication-toolbar strong{flex-basis:100%}.mr-publication-grid{gap:12px}}
 @media print{.mr-global-header,.mr-publication-toolbar{display:none!important}.mr-publication-grid{display:block}.mr-publication-grid article{margin:12px 0;box-shadow:none;break-inside:avoid}body{background:white}}
+
+/* Publication reading hierarchy and accessible resource links. */
+.mr-publication-grid article{position:relative;gap:4px;scroll-margin-top:100px}
+.mr-publication-grid .mr-pub-meta{font-variant-numeric:tabular-nums;letter-spacing:.015em}
+.mr-publication-grid .mr-pub-links{border-top:1px solid #d5e0ed;padding-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.875rem;overflow-wrap:anywhere}
+.mr-publication-grid .mr-pub-links a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;box-sizing:border-box;padding:6px 10px;border:1px solid #cbdced;border-radius:8px;background:#f5f8fc;line-height:1.35;text-decoration:none}
+.mr-publication-grid .mr-pub-links a:hover{background:#eaf2fc;border-color:#1767bd}
+.mr-publication-grid .mr-pub-links a[href^="https://doi.org/"]{flex-basis:100%;font-variant-numeric:tabular-nums;color:#0755a4;background:white}
+.mr-publication-grid .mr-pub-license{padding-top:8px;border-top:1px solid #e8eef5}
+.mr-publication-toolbar a:focus-visible,.mr-publication-grid a:focus-visible{outline:3px solid #1767bd;outline-offset:3px}
+main>section[aria-labelledby="metrics-title"] h2{color:#142c46;letter-spacing:-.02em}
+#publication-metrics{overflow-wrap:anywhere;min-width:0}
+#publication-metrics table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+#publication-metrics :is(th,td){padding:8px 12px;border-bottom:1px solid #d5e0ed;text-align:left}
+#publication-metrics tbody tr:nth-child(even){background:#f5f8fc}
+@media(max-width:480px){.mr-publication-grid article{padding:16px}.mr-publication-grid .mr-pub-links a[href^="https://doi.org/"]{font-size:.8rem}.mr-publication-toolbar a{flex:1;justify-content:center}}
+@media print{.mr-publication-grid .mr-pub-links a{border:0;padding:0;min-height:0;background:white;display:inline}.mr-publication-grid .mr-pub-links{display:block}}
