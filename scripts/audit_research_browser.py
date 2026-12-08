@@ -27,6 +27,8 @@ GPR55_DASHBOARD = "/research-notes/gpr55-quality-dashboard.html"
 PAGES.append(GPR55_DASHBOARD)
 RECEPTOR_COMPARISON = "/research-notes/bio-003.html"
 PAGES.append(RECEPTOR_COMPARISON)
+STRUCTURE_LIBRARY = "/research-notes/bio-008.html"
+PAGES.append(STRUCTURE_LIBRARY)
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844},
              "compact": {"width": 320, "height": 720}}
@@ -94,6 +96,31 @@ async def main():
                         await page.locator("#cat").select_option(label="Statistik / Statistics")
                         if not await cards.count() or await cards.count() >= total:
                             errors.append("Tool category filter failed")
+                    if path == STRUCTURE_LIBRARY:
+                        records = json.loads(Path("research-notes/bio-008-structure-register.json").read_text(encoding="utf-8"))["records"]
+                        cards = page.locator("#cards article")
+                        await cards.first.wait_for(state="visible", timeout=10000)
+                        if await cards.count() != len(records):
+                            errors.append("Structure library card count differs from source")
+                        if await page.locator("#cmp-a option").count() != len(records) or await page.locator("#cmp-b option").count() != len(records):
+                            errors.append("Structure comparison selector count mismatch")
+                        for receptor in ("CB1", "CB2", "GPR55", "GPR18", "GPR119"):
+                            await page.locator("#filter").select_option(receptor)
+                            expected = [r["receptor"] + " · " + r["pdb"] for r in records if r["receptor"] == receptor]
+                            if await cards.locator("h2").all_text_contents() != expected:
+                                errors.append("Structure library filter mismatch: " + receptor)
+                        await page.locator("#filter").select_option("all")
+                        await cards.first.locator("button").click()
+                        await page.wait_for_function("document.querySelector('#viewer-status').textContent.includes('Load failed')", timeout=10000)
+                        if not await page.locator("#cartoon").is_disabled():
+                            errors.append("Unavailable molecular viewer controls enabled")
+                        if await page.locator("#viewer-source").get_attribute("href") != "https://www.rcsb.org/3d-view/" + records[0]["pdb"]:
+                            errors.append("Molecular viewer fallback link mismatch")
+                        await page.locator("#compare-load").click()
+                        await page.wait_for_function("['a','b'].every(k => document.querySelector('#cmp-status-'+k).textContent.includes('Load failed'))", timeout=10000)
+                        await page.locator("#lang").click()
+                        if await page.locator("html").get_attribute("lang") != "de":
+                            errors.append("Structure library language switch failed")
                     if path == RECEPTOR_COMPARISON:
                         source = json.loads(Path("research-notes/bio-003-complete-results.json").read_text(encoding="utf-8"))
                         names = [row["name"] for row in source["records"]]
