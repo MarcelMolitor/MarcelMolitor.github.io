@@ -1,0 +1,259 @@
+{
+  "source_commit": "b5f3d3c5a93d770f4d0ea3f6d7c63c06b72fb600",
+  "scope": "proposed research plans; unvalidated",
+  "records": [
+    {
+      "id": "MOL-ECS-001",
+      "question_en": "CB2 effects depend on cell state and intervention duration.",
+      "question_de": "CB2-Effekte hängen vom Zellzustand und der Interventionsdauer ab.",
+      "endpoint": "cytokines, phagocytosis",
+      "status": "unvalidated",
+      "next_question": "Paired cAMP response data across time and cell state",
+      "proposed_test": "Genotype × stimulus × time; compare matched control and acute perturbation",
+      "challenge": "No reproducible interaction or confounded receptor attribution",
+      "existing_resource": "MOL-ECS-001-REPRO-12.md"
+    },
+    {
+      "id": "MOL-ECS-002",
+      "question_en": "CB2 and GPR55 activity may interact in microglia.",
+      "question_de": "CB2- und GPR55-Aktivität könnten in Mikroglia interagieren.",
+      "endpoint": "factorial receptor perturbation",
+      "status": "unvalidated",
+      "next_question": "Donor-aware CNR2/GPR55 detection and factorial receptor perturbation",
+      "proposed_test": "Compare single and double perturbations on a defined functional endpoint",
+      "challenge": "Additive response or no precise evidence of interaction",
+      "existing_resource": "MOL-ECS-002-EXTERNAL-RESULT-01.md"
+    },
+    {
+      "id": "MOL-ECS-003",
+      "question_en": "Calcium signal dynamics may modify inflammatory outcomes.",
+      "question_de": "Calcium-Signaldynamik könnte Entzündungsantworten beeinflussen.",
+      "endpoint": "calcium imaging, cytokines",
+      "status": "unvalidated",
+      "next_question": "Calcium dynamics versus cytokine outcome",
+      "proposed_test": "Compare duration and amplitude at matched stimulus and calcium exposure",
+      "challenge": "Duration adds no predictive value over amplitude",
+      "existing_resource": null
+    },
+    {
+      "id": "MOL-ECS-004",
+      "question_en": "Endocannabinoid and eicosanoid flux jointly predicts inflammatory outcomes.",
+      "question_de": "Endocannabinoid- und Eicosanoid-Umsatz könnten gemeinsam Entzündungsantworten erklären.",
+      "endpoint": "lipidomics, prostaglandins",
+      "status": "unvalidated",
+      "next_question": "Paired endocannabinoid and eicosanoid time series",
+      "proposed_test": "Compare lipid-only and joint predictive models on held-out biological units",
+      "challenge": "No out-of-sample improvement",
+      "existing_resource": "MOL-ECS-004-TREM2-PLCG2-2AG-LIPID-SIGNALING.md"
+    },
+    {
+      "id": "MOL-ECS-005",
+      "question_en": "Oxidative lipid metabolism modifies cannabinoid signaling.",
+      "question_de": "Oxidativer Lipidstoffwechsel beeinflusst möglicherweise Cannabinoidsignale.",
+      "endpoint": "COX-2, LOX, PPAR activity",
+      "status": "unvalidated",
+      "next_question": "COX/LOX products and receptor-specific signaling",
+      "proposed_test": "Measure oxidation products with matched substrate and receptor controls",
+      "challenge": "Effects explained by substrate depletion or non-receptor mechanisms",
+      "existing_resource": null
+    },
+    {
+      "id": "MOL-ECS-006",
+      "question_en": "GPR18 and GPR119 may contribute to immunometabolic regulation via distinct pathways.",
+      "question_de": "GPR18 und GPR119 könnten über unterschiedliche Wege zur Immunmetabolik beitragen.",
+      "endpoint": "receptor specificity, GLP-1",
+      "status": "unvalidated",
+      "next_question": "GPR18 versus GPR119 pathway specificity",
+      "proposed_test": "Separate matched receptor perturbations and immune/metabolic endpoints",
+      "challenge": "Effects persist in receptor-null controls",
+      "existing_resource": null
+    },
+    {
+      "id": "MOL-ECS-007",
+      "question_en": "Microbial metabolites may alter endocannabinoid signaling.",
+      "question_de": "Mikrobielle Metaboliten könnten endocannabinoide Signale verändern.",
+      "endpoint": "metabolomics, microbial interventions",
+      "status": "unvalidated",
+      "next_question": "Microbial metabolite exposure and ECS endpoints",
+      "proposed_test": "Screen controlled studies with paired metabolomics and ECS measurements",
+      "challenge": "Association disappears after diet or exposure adjustment",
+      "existing_resource": null
+    },
+    {
+      "id": "MOL-ECS-008",
+      "question_en": "Timing of 2-AG signaling modifies reward-related circuits.",
+      "question_de": "Zeitliche 2-AG-Signale könnten Belohnungsnetzwerke modulieren.",
+      "endpoint": "dopamine, synaptic activity",
+      "status": "unvalidated",
+      "next_question": "2-AG timing and reward-circuit readouts",
+      "proposed_test": "Compare time-resolved synaptic and dopamine responses at matched exposure",
+      "challenge": "Timing provides no explanatory benefit",
+      "existing_resource": null
+    },
+    {
+      "id": "MOL-ECS-009",
+      "question_en": "Serial endocannabinoid measurements may improve characterization of stress responses.",
+      "question_de": "Zeitreihen könnten Stressantworten besser charakterisieren.",
+      "endpoint": "AEA, 2-AG, cortisol",
+      "status": "unvalidated",
+      "next_question": "Repeated AEA/2-AG and later stress endpoint",
+      "proposed_test": "Compare baseline-only against longitudinal prediction using participant-level splits",
+      "challenge": "No improvement in held-out prediction",
+      "existing_resource": "MOL-ECS-009-DATA-SCREEN-01.md"
+    },
+    {
+      "id": "MOL-ECS-MITO-001",
+      "question_en": "mtCB1 effects vary by age and energetic state.",
+      "question_de": "mtCB1-Effekte variieren möglicherweise mit Alter und Energiezustand.",
+      "endpoint": "respiration, ATP",
+      "status": "unvalidated",
+      "next_question": "Mitochondrial CB1 and energetic state",
+      "proposed_test": "Separate mitochondrial localization from total CB1; age-by-state contrast",
+      "challenge": "No localization-specific interaction",
+      "existing_resource": null
+    },
+    {
+      "id": "MOL-ECS-FERR-001",
+      "question_en": "Redox state may modify CBD-associated ferroptosis effects.",
+      "question_de": "Der Redoxzustand könnte CBD-assoziierte Ferroptoseeffekte beeinflussen.",
+      "endpoint": "GPX4, lipid peroxidation",
+      "status": "unvalidated",
+      "next_question": "CBD-associated ferroptosis and redox context",
+      "proposed_test": "Compare lipid peroxidation, viability and rescue controls across redox states",
+      "challenge": "Cell death not rescued by ferroptosis-specific intervention",
+      "existing_resource": null
+    },
+    {
+      "id": "MOL-ECS-SEN-001",
+      "question_en": "Cell type modifies cannabinoid-associated senescence outcomes.",
+      "question_de": "Der Zelltyp könnte Seneszenzeffekte beeinflussen.",
+      "endpoint": "multiple senescence markers",
+      "status": "unvalidated",
+      "next_question": "Cell type and senescence outcomes",
+      "proposed_test": "Require several senescence markers and distinguish toxicity from senescence",
+      "challenge": "No cell-type interaction or changes explained by toxicity",
+      "existing_resource": null
+    },
+    {
+      "id": "MOL-ECS-LONG-001",
+      "question_en": "Tissue-specific CB1 regulation may influence healthspan.",
+      "question_de": "Gewebespezifische CB1-Regulation könnte die Gesundheitsspanne beeinflussen.",
+      "endpoint": "insulin sensitivity, healthspan",
+      "status": "unvalidated",
+      "next_question": "Tissue-specific CB1 and healthspan",
+      "proposed_test": "Review tissue-specific perturbations with longitudinal functional endpoints",
+      "challenge": "No tissue-specific benefit or adverse tradeoffs dominate",
+      "existing_resource": null
+    },
+    {
+      "id": "MOL-ECS-CIRC-001",
+      "question_en": "Circadian disruption may alter endocannabinoid profiles.",
+      "question_de": "Zirkadiane Störungen könnten Endocannabinoidprofile verändern.",
+      "endpoint": "repeated sampling, sleep",
+      "status": "unvalidated",
+      "next_question": "Circadian phase and ECS profiles",
+      "proposed_test": "Repeated sampling with sleep, meals and phase documented",
+      "challenge": "No phase-dependent association after covariate control",
+      "existing_resource": "ecs-abstract-comparison-003-a.md"
+    },
+    {
+      "id": "MOL-ECS-BBB-001",
+      "question_en": "Receptor pathways may modify inflammatory barrier disruption.",
+      "question_de": "Rezeptorsignalwege könnten entzündliche Barrierestörungen beeinflussen.",
+      "endpoint": "TEER, permeability",
+      "status": "unvalidated",
+      "next_question": "Inflammatory barrier disruption",
+      "proposed_test": "Separate endothelial and immune-cell receptor effects using permeability/TEER",
+      "challenge": "No compartment-specific effect or viability confounding",
+      "existing_resource": null
+    },
+    {
+      "id": "MOL-ECS-MYELIN-001",
+      "question_en": "Receptor effects may vary by remyelination stage.",
+      "question_de": "Rezeptoreffekte könnten je nach Remyelinisierungsphase variieren.",
+      "endpoint": "OPC maturation, myelin thickness",
+      "status": "unvalidated",
+      "next_question": "Remyelination stage and receptor signaling",
+      "proposed_test": "Compare OPC differentiation and later myelin repair with stage-matched controls",
+      "challenge": "No stage interaction or discordant repair endpoints",
+      "existing_resource": null
+    },
+    {
+      "id": "MOL-ECS-AD-001",
+      "question_en": "CB2 effects may vary by dominant Alzheimer pathology.",
+      "question_de": "CB2-Effekte könnten von der dominanten Alzheimer-Pathologie abhängen.",
+      "endpoint": "amyloid, tau, microglia",
+      "status": "unvalidated",
+      "next_question": "CB2 in amyloid versus tau pathology",
+      "proposed_test": "Compare pathology-matched models with equivalent perturbation and endpoints",
+      "challenge": "No pathology-by-perturbation interaction",
+      "existing_resource": "ecs-evidence-audit-001.md"
+    },
+    {
+      "id": "MOL-ECS-PD-001",
+      "question_en": "Microglial CB2 may modify alpha-synuclein-associated inflammation.",
+      "question_de": "Mikrogliales CB2 könnte Alpha-Synuclein-assoziierte Entzündung beeinflussen.",
+      "endpoint": "NLRP3, neuronal integrity",
+      "status": "unvalidated",
+      "next_question": "CB2 and alpha-synuclein inflammation",
+      "proposed_test": "Screen receptor-specific perturbations with microglial and neuronal endpoints",
+      "challenge": "Effects persist without CB2 or neuronal protection not supported",
+      "existing_resource": null
+    },
+    {
+      "id": "MOL-ECS-ALS-001",
+      "question_en": "CB2 effects may differ between ALS molecular models.",
+      "question_de": "CB2-Effekte könnten zwischen molekularen ALS-Modellen variieren.",
+      "endpoint": "SOD1, TDP-43, neuron survival",
+      "status": "unvalidated",
+      "next_question": "CB2 across SOD1 and TDP-43 models",
+      "proposed_test": "Compare matched disease stage and intervention across molecular models",
+      "challenge": "No model-by-intervention interaction",
+      "existing_resource": null
+    },
+    {
+      "id": "MOL-GPR18-001",
+      "question_en": "GPR18-associated microglial state may covary with NLRC5 independently of a coordinated MHC-I module.",
+      "question_de": "Ein GPR18-assoziierter Mikroglia-Zustand könnte unabhängig von einem koordinierten MHC-I-Modul mit NLRC5 kovariieren.",
+      "endpoint": "NLRC5, interferon adjustment, MHC-I module excluding NLRC5",
+      "status": "unvalidated",
+      "next_question": "NLRC5 specificity versus broader MHC-I program",
+      "proposed_test": "Independent donor/animal-level association with IFN and MHC-I excluding NLRC5",
+      "challenge": "Association disappears after adjustment or fails independent replication",
+      "existing_resource": "gpr18-nlrc5-mhci-specificity-audit.md"
+    },
+    {
+      "id": "MOL-GPR18-002",
+      "question_en": "GPR18-associated microglial variation may reflect a broader interferon/innate-immune state; a coordinated lysosomal programme is not supported by the current screen.",
+      "question_de": "GPR18-assoziierte Mikroglia-Variation könnte einen breiteren Interferon-/angeborenen Immunzustand widerspiegeln; ein koordiniertes lysosomales Programm wird durch das aktuelle Screening nicht gestützt.",
+      "endpoint": "NLRC5, Ifi213, Nod2, Ptger4, Mcoln2, lysosome panel",
+      "status": "unvalidated",
+      "next_question": "GPR18 and innate-immune versus lysosomal programs",
+      "proposed_test": "Prespecify independent gene sets and compare adjusted associations",
+      "challenge": "No reproducible innate-immune preference",
+      "existing_resource": "gpr18-global-network-prioritization.md"
+    },
+    {
+      "id": "MOL-GPR18-003",
+      "question_en": "TLR and interferon priming may induce GPR18 in myeloid cells, while GPR18 contributes to later state transitions during inflammation resolution.",
+      "question_de": "TLR- und Interferon-Priming könnte GPR18 in myeloiden Zellen induzieren, während GPR18 spätere Zustandsübergänge während der Entzündungsauflösung mitprägt.",
+      "endpoint": "Mena et al. 2026 PNAS, GSE173337, stimulus-by-time validation",
+      "status": "unvalidated",
+      "next_question": "GPR18 priming and resolution",
+      "proposed_test": "Separate stimulus induction from late resolution in macrophages and microglia",
+      "challenge": "No temporal or receptor-dependent response",
+      "existing_resource": "gpr18-inflammatory-priming-resolution-literature-update.md"
+    },
+    {
+      "id": "MOL-GPR18-004",
+      "question_en": "GPR18-associated myeloid state transitions may intersect with MITF/TFE-linked lysosomal adaptation in a stimulus- and phase-dependent manner.",
+      "question_de": "GPR18-assoziierte Zustandsübergänge myeloider Zellen könnten abhängig von Stimulus und Phase mit MITF/TFE-vermittelter lysosomaler Anpassung zusammenhängen.",
+      "endpoint": "GSE278447, GSE278448, GSE278449, GSE278451, GSE173337",
+      "status": "unvalidated",
+      "next_question": "GPR18 and MITF/TFE adaptation",
+      "proposed_test": "Separate bulk expression, chromatin accessibility and occupancy; test independent gene sets",
+      "challenge": "No reproducible association or no functional perturbation evidence",
+      "existing_resource": "gpr18-tfeb-lysosomal-stress-cross-dataset-plan.md"
+    }
+  ]
+}
