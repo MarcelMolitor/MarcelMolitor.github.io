@@ -29,6 +29,8 @@ RECEPTOR_COMPARISON = "/research-notes/bio-003.html"
 PAGES.append(RECEPTOR_COMPARISON)
 STRUCTURE_LIBRARY = "/research-notes/bio-008.html"
 PAGES.append(STRUCTURE_LIBRARY)
+CONTACT_REPORT = "/ecs-bioinformatik/gpr55-contact-comparison.html"
+PAGES.append(CONTACT_REPORT)
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844},
              "compact": {"width": 320, "height": 720}}
@@ -96,6 +98,27 @@ async def main():
                         await page.locator("#cat").select_option(label="Statistik / Statistics")
                         if not await cards.count() or await cards.count() >= total:
                             errors.append("Tool category filter failed")
+                    if path == CONTACT_REPORT:
+                        await page.locator("#threshold-figure").wait_for(state="visible", timeout=5000)
+                        rows = await page.locator("table:has(#threshold-table-title) tbody tr").evaluate_all("(rows) => rows.map(r => [...r.cells].map(c => Number(c.textContent.trim())))")
+                        lines = await page.locator("#threshold-chart polyline").evaluate_all("(lines) => lines.map(l => l.getAttribute('points'))")
+                        maximum = max(5, ((int(max(max(r[1:]) for r in rows)) + 4) // 5) * 5)
+                        if len(lines) != 3:
+                            errors.append("Threshold chart series count mismatch")
+                        else:
+                            for k, line in enumerate(lines):
+                                points = [tuple(map(float, p.split(","))) for p in line.split()]
+                                if len(points) != len(rows) or any(abs(y - (190 - row[k+1]*165/maximum)) > 0.000001 or abs(x - (45 + i*285/max(1,len(rows)-1))) > 0.000001 for i, ((x,y),row) in enumerate(zip(points,rows))):
+                                    errors.append("Threshold chart geometry differs from table")
+                        with Path("ecs-bioinformatik/gpr55-contact-union.csv").open(encoding="utf-8", newline="") as stream:
+                            contacts = list(csv.DictReader(stream))
+                        a = sum(float(r["min_distance_A_9TC8"]) <= 4 for r in contacts)
+                        b = sum(float(r["min_distance_A_9GE3"]) <= 4 for r in contacts)
+                        shared = sum(float(r["min_distance_A_9TC8"]) <= 4 and float(r["min_distance_A_9GE3"]) <= 4 for r in contacts)
+                        if [4,a,b,shared] not in rows or len(contacts) != a+b-shared:
+                            errors.append("4 Angstrom threshold counts differ from archived contact union")
+                        if await page.locator("table:has(#contact-table-title) tbody tr").count() != len(contacts):
+                            errors.append("Contact union table count differs from CSV")
                     if path == STRUCTURE_LIBRARY:
                         records = json.loads(Path("research-notes/bio-008-structure-register.json").read_text(encoding="utf-8"))["records"]
                         cards = page.locator("#cards article")
