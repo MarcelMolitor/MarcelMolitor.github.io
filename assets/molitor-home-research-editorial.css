@@ -94,3 +94,24 @@ main.wrap #ecs-news .research-mast svg{color:#176e68!important}
 #ecs-news #ecs-papers>li summary{min-height:44px;align-content:center;color:#142c46;font-weight:650}
 #ecs-news .research-note{color:#52647a!important;font-size:.875rem;line-height:1.6}
 @media(max-width:600px){main.wrap #ecs-news{padding:12px}#ecs-news .radar-chart,#ecs-news #radar-library{padding:12px}#ecs-news #ecs-papers>li{padding:14px}}
+
+/* Science library: editorial cards with preserved original cover artwork. */
+main.wrap #bibliothek{background:#fff!important;color:#142c46!important;border:1px solid #d5e0ed;border-radius:20px;padding:clamp(16px,3vw,30px)}
+main.wrap #bibliothek .library-kicker{color:#176e68!important;font-size:.75rem;font-weight:700;letter-spacing:.08em}
+main.wrap #bibliothek #books-title{color:#142c46!important;letter-spacing:-.03em;line-height:1.2;font-size:clamp(1.6rem,3vw,2.25rem)}
+main.wrap #bibliothek :is(.library-intro,.section-top p){color:#40566e!important;line-height:1.65;max-width:76ch}
+main.wrap #bibliothek .molitor-library-discovery{background:linear-gradient(125deg,#fff,#eaf2fc)!important;border:1px solid #cbdced!important;border-radius:16px;color:#142c46!important;padding:clamp(16px,3vw,26px)}
+main.wrap #bibliothek .molitor-library-discovery :is(h3,p){color:#142c46!important;overflow-wrap:anywhere}
+main.wrap #bibliothek .molitor-library-discovery small{color:#176e68!important;font-weight:700;letter-spacing:.08em}
+main.wrap #bibliothek .mld-links a{background:#fff!important;color:#0755a4!important;border:1px solid #cbdced!important;border-radius:8px;display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere;white-space:normal}
+main.wrap #bibliothek .book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;align-items:stretch}
+main.wrap #bibliothek .book-card{display:flex;flex-direction:column;min-width:0;background:#fff!important;color:#142c46!important;border:1px solid #d5e0ed!important;border-radius:16px;padding:16px;box-shadow:0 4px 18px #142c4608}
+main.wrap #bibliothek .book-card .book-cover{min-width:0;border-radius:10px;overflow-wrap:anywhere}
+main.wrap #bibliothek .book-card h3{color:#142c46!important;line-height:1.35;font-size:1.1rem;letter-spacing:-.015em;overflow-wrap:anywhere}
+main.wrap #bibliothek .book-card p{color:#40566e!important;font-size:.9rem;line-height:1.65}
+main.wrap #bibliothek .book-meta{display:block;color:#176e68!important;font-size:.72rem;font-weight:700;letter-spacing:.04em;line-height:1.5;margin-top:12px;overflow-wrap:anywhere}
+main.wrap #bibliothek .book-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px}
+main.wrap #bibliothek .book-actions a{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#0755a4!important;white-space:normal;overflow-wrap:anywhere;font-weight:650;font-size:.85rem}
+main.wrap #bibliothek .book-actions a.button{background:#0755a4!important;color:#fff!important;border-color:#0755a4!important;border-radius:8px;padding:8px 12px}
+main.wrap #bibliothek .book-card:focus-within{border-color:#1767bd!important}
+@media(max-width:600px){main.wrap #bibliothek{padding:12px}main.wrap #bibliothek .book-grid{grid-template-columns:1fr;gap:12px}main.wrap #bibliothek .molitor-library-discovery{padding:14px}main.wrap #bibliothek .book-card{padding:14px}}
