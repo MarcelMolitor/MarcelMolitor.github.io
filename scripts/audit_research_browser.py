@@ -110,6 +110,28 @@ async def main():
                                 fractions = [tuple(map(int, row[k+1].split("/"))) for row in common_rows]
                                 if len(points) != len(fractions) or any(abs(y-(190-165*a/b))>0.000001 or abs(x-(45+i*285/max(1,len(fractions)-1)))>0.000001 for i, ((x,y),(a,b)) in enumerate(zip(points,fractions))):
                                     errors.append("Common-position chart differs from documented fractions")
+                        await page.locator("#common-pair-explorer").wait_for(state="visible", timeout=5000)
+                        pair_selector = page.locator("#common-pair-threshold")
+                        if await pair_selector.input_value() != "4":
+                            errors.append("Common-position explorer default threshold mismatch")
+                        pair_names = await page.locator("table:has(#five-structure-table) thead th").all_text_contents()
+                        for row in common_rows:
+                            await pair_selector.select_option(row[0])
+                            cards = page.locator("#common-pair-results .mr-pair-result")
+                            if await cards.count() != len(row)-1:
+                                errors.append("Common-position explorer card count mismatch")
+                                continue
+                            for k, fraction in enumerate(row[1:]):
+                                a,b = map(int, fraction.split("/"))
+                                card = cards.nth(k)
+                                if await card.locator("strong").inner_text() != pair_names[k+1].strip():
+                                    errors.append("Common-position explorer pair label mismatch")
+                                label = await card.locator("small").inner_text()
+                                if label.split(" · ")[0] != fraction or abs(float(label.split(" · ")[1].replace(" %", ""))-100*a/b)>0.005001:
+                                    errors.append("Common-position explorer fraction or percentage mismatch")
+                                if abs(await card.locator("meter").evaluate("(el) => el.value")-a/b)>0.000001:
+                                    errors.append("Common-position explorer meter mismatch")
+                        await pair_selector.select_option("4")
                         toc_links = await page.locator(".mr-method-toc a").evaluate_all("(links) => links.map(a => ({href:a.getAttribute('href'), targets:[...document.querySelectorAll('[id]')].filter(e => '#'+e.id===a.getAttribute('href')).length}))")
                         if len(toc_links) != 10 or len({link["href"] for link in toc_links}) != 10 or any(link["targets"] != 1 for link in toc_links):
                             errors.append("Methods contents links missing or ambiguous")
