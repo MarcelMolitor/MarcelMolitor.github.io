@@ -1,0 +1,50 @@
+{
+  "id": "MOL-ECS-FERR-001",
+  "status": "unvalidated",
+  "scope": "targeted abstract screen",
+  "sources": [
+    {
+      "pmid": "38583854",
+      "model": "U87/U373 glioblastoma",
+      "direction": "pro-ferroptotic",
+      "observation": "Increased ROS and iron load; lower GSH; changes in GPX4/SLC7A11/TFRC",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38583854/"
+    },
+    {
+      "pmid": "41621547",
+      "model": "HER2-positive and negative breast cancer cell lines",
+      "direction": "pro-ferroptotic markers",
+      "observation": "GPX4/SLC7A11 down; TFRC up; concurrent paraptosis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41621547/"
+    },
+    {
+      "pmid": "40576283",
+      "model": "human primary and immortalized chondrocytes",
+      "direction": "protective",
+      "observation": "Viability rescue with ferroptosis inducers; partial restoration of GPX4 activity",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40576283/"
+    },
+    {
+      "pmid": "41581443",
+      "model": "differentiated SH-SY5Y neuroblastoma under oxygen-glucose deprivation",
+      "direction": "protective",
+      "observation": "Preserved GPX4 activity/expression and increased NRF2 activation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41581443/"
+    },
+    {
+      "pmid": "38830513",
+      "model": "radiation-associated intestinal injury models",
+      "direction": "protective",
+      "observation": "Reported RUNX3/CBFbeta-linked GPX4 transcription",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38830513/"
+    },
+    {
+      "pmid": "38373879",
+      "model": "human skin keratinocytes",
+      "direction": "protective",
+      "observation": "Lipid peroxidation and intracellular iron assays",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38373879/"
+    }
+  ],
+  "raw_data_obtained": false
+}
