@@ -1,0 +1,42 @@
+name: ECS browser quality
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.css'
+      - '**.js'
+      - 'scripts/audit_research_browser.py'
+      - '.github/workflows/ecs-browser-quality.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ecs-browser-quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install browser test dependencies
+        run: |
+          python3 -m pip install playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Start local website and run browser checks
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/ecs-http.log 2>&1 &
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8000/ > /dev/null; then break; fi
+            sleep 1
+          done
+          python3 scripts/audit_research_browser.py
+      - name: Upload screenshots and browser report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecs-browser-quality
+          path: browser-quality/
+          if-no-files-found: warn
+          retention-days: 7
