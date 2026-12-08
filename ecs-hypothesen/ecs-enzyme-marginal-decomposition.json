@@ -1,0 +1,51 @@
+{
+  "scope": "Unstratified descriptive decomposition of archived aggregate detection rates; no independent replication, causal attribution, donor-level inference or significance testing. Marginals from previous extraction; no cell-level reconciliation.",
+  "source_commit": "dbc7a294d29751d2ca7b279c97bfd9e336bc18cf",
+  "source_path": "ecs-hypothesen/ecs-enzyme-codetection-marginal-audit.json",
+  "results": [
+    {
+      "depth": 1000,
+      "pair": "NAPEPLD-FAAH",
+      "discovery_joint_rate": 0.008486122464868231,
+      "followup_joint_rate": 0.0005674218781664168,
+      "joint_rate_ratio": 0.0668646817808123,
+      "marginal_product_ratio": 0.13423666156683056,
+      "unstratified_enrichment_discovery": 2.215655414708256,
+      "unstratified_enrichment_followup": 1.1036410806942207,
+      "enrichment_ratio": 0.498110434216388
+    },
+    {
+      "depth": 1000,
+      "pair": "DAGLB-MGLL",
+      "discovery_joint_rate": 0.22422048347541748,
+      "followup_joint_rate": 0.018968102784420217,
+      "joint_rate_ratio": 0.08459576257447413,
+      "marginal_product_ratio": 0.08066935351757233,
+      "unstratified_enrichment_discovery": 1.2111746090285553,
+      "unstratified_enrichment_followup": 1.2701259548248656,
+      "enrichment_ratio": 1.0486728712415736
+    },
+    {
+      "depth": 2000,
+      "pair": "NAPEPLD-FAAH",
+      "discovery_joint_rate": 0.00943605192043592,
+      "followup_joint_rate": 0.0007971547706647045,
+      "joint_rate_ratio": 0.08447969313715668,
+      "marginal_product_ratio": 0.17221646053310075,
+      "unstratified_enrichment_discovery": 2.0908342552392085,
+      "unstratified_enrichment_followup": 1.0256454913571647,
+      "enrichment_ratio": 0.4905436615968502
+    },
+    {
+      "depth": 2000,
+      "pair": "DAGLB-MGLL",
+      "discovery_joint_rate": 0.24990032339520665,
+      "followup_joint_rate": 0.026244787834191808,
+      "joint_rate_ratio": 0.1050210238931416,
+      "marginal_product_ratio": 0.10652985855493119,
+      "unstratified_enrichment_discovery": 1.1542560899436944,
+      "unstratified_enrichment_followup": 1.1379077945388831,
+      "enrichment_ratio": 0.9858365092917909
+    }
+  ]
+}
