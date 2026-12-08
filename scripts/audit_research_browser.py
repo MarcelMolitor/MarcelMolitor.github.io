@@ -110,6 +110,21 @@ async def main():
                                 points = [tuple(map(float, p.split(","))) for p in line.split()]
                                 if len(points) != len(rows) or any(abs(y - (190 - row[k+1]*165/maximum)) > 0.000001 or abs(x - (45 + i*285/max(1,len(rows)-1))) > 0.000001 for i, ((x,y),row) in enumerate(zip(points,rows))):
                                     errors.append("Threshold chart geometry differs from table")
+                        await page.locator("#contact-summary").wait_for(state="visible", timeout=5000)
+                        if await page.locator("#contact-threshold").input_value() != "4":
+                            errors.append("Contact explorer default threshold differs from 4 Angstrom")
+                        for threshold, a_count, b_count, shared_count in rows:
+                            await page.locator("#contact-threshold").select_option(str(threshold) if threshold % 1 else str(int(threshold)))
+                            union = a_count+b_count-shared_count
+                            expected_metrics = [str(int(a_count-shared_count)), str(int(shared_count)), str(int(b_count-shared_count)), f"{shared_count/union:.2f}" if union else "—"]
+                            actual_metrics = [await page.locator("#"+key).inner_text() for key in ("metric-a", "metric-shared", "metric-b", "metric-jaccard")]
+                            if actual_metrics != expected_metrics:
+                                errors.append("Contact explorer metrics mismatch at " + str(threshold))
+                            widths = await page.locator("#contact-overlap-bar span").evaluate_all("(nodes) => nodes.map(n => parseFloat(n.style.width))")
+                            expected_widths = [100*v/union if union else 0 for v in (a_count-shared_count, shared_count, b_count-shared_count)]
+                            if len(widths) != 3 or any(abs(x-y)>0.001 for x,y in zip(widths,expected_widths)):
+                                errors.append("Contact overlap bar mismatch at " + str(threshold))
+                        await page.locator("#contact-threshold").select_option("4")
                         with Path("ecs-bioinformatik/gpr55-contact-union.csv").open(encoding="utf-8", newline="") as stream:
                             contacts = list(csv.DictReader(stream))
                         a = sum(float(r["min_distance_A_9TC8"]) <= 4 for r in contacts)
