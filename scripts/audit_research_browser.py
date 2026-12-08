@@ -122,6 +122,28 @@ async def main():
                         await page.locator("#reset-filters").click()
                         if await cards.count() != total or any([await page.locator("#q").input_value(), await page.locator("#cat").input_value(), await page.locator("#tool-type").input_value()]):
                             errors.append("Tool reset did not clear all three filters")
+                        await page.locator("#q").fill("GPR55")
+                        await page.locator("#cat").select_option(label="Bioinformatik / Bioinformatics")
+                        await page.locator("#tool-type").select_option("browser")
+                        expected_params = {"q": "GPR55", "category": "Bioinformatik / Bioinformatics", "runtime": "browser"}
+                        if await page.evaluate("() => Object.fromEntries(new URL(location.href).searchParams)") != expected_params:
+                            errors.append("Tool filter URL does not encode current selection")
+                        saved_titles = await cards.locator("h2").all_text_contents()
+                        await page.reload(wait_until="domcontentloaded")
+                        if await page.locator("#q").input_value() != "GPR55" or await page.locator("#cat").input_value() != expected_params["category"] or await page.locator("#tool-type").input_value() != "browser" or await cards.locator("h2").all_text_contents() != saved_titles:
+                            errors.append("Tool filter URL reload did not restore selection")
+                        await page.evaluate("() => Object.defineProperty(navigator, 'clipboard', {configurable:true,value:{writeText:async()=>{throw new Error('test denial')}}})")
+                        await page.locator("#share-filters").click()
+                        await page.locator("#filter-link").wait_for(state="visible", timeout=5000)
+                        if await page.locator("#filter-link").input_value() != page.url:
+                            errors.append("Tool share link fallback differs from current URL")
+                        await page.locator("#reset-filters").click()
+                        if await page.evaluate("() => ['q','category','runtime'].some(k=>new URL(location.href).searchParams.has(k))") or await cards.count() != total or await page.locator("#filter-link").is_visible():
+                            errors.append("Tool reset did not clear shared URL or fallback")
+                        await page.goto(page.url.split("?")[0]+"?runtime=invalid&category=invalid", wait_until="domcontentloaded")
+                        if await page.locator("#tool-type").input_value() or await page.locator("#cat").input_value() or await cards.count() != total:
+                            errors.append("Invalid shared filter parameters were not ignored")
+                        await page.locator("#reset-filters").click()
                     if path == CONTACT_REPORT:
                         await page.locator("#common-overlap-figure").wait_for(state="visible", timeout=5000)
                         common_rows = await page.locator("table:has(#five-structure-table) tbody tr").evaluate_all("(rows) => rows.map(r => [...r.cells].map(c => c.textContent.trim()))")
