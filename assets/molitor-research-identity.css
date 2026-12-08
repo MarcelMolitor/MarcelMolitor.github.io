@@ -1,0 +1,16 @@
+/* MOLITOR Research shared identity, 2026-12-08. Scoped to research pages, not evidence atlas. */
+:root{--molitor-navy:#142c46;--molitor-blue:#1767bd;--molitor-teal:#176e68;--molitor-ink:#172b43;--molitor-paper:#f5f8fc;--molitor-line:#d5e0ed}
+body{background:radial-gradient(ellipse at 86% 0%,#e4edfb 0,transparent 36rem),var(--molitor-paper);color:var(--molitor-ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.mr-global-header{box-sizing:border-box;width:100%;margin:0 0 24px;padding:0;background:#fff;border-bottom:1px solid var(--molitor-line);box-shadow:0 3px 18px #142c460b}
+.mr-global-header .mr-global-nav{box-sizing:border-box;width:min(1200px,calc(100% - 32px));max-width:none;margin:auto;padding:12px 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+.mr-global-nav a{color:var(--molitor-ink);font-size:.875rem;font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;line-height:1.35;overflow-wrap:anywhere}
+.mr-global-nav a:hover,.mr-global-nav a[aria-current="page"]{color:#0755a4;text-decoration:underline;text-underline-offset:4px}
+.mr-global-nav .mr-brand{gap:10px;margin-right:auto;color:var(--molitor-navy);text-decoration:none}
+.mr-brand img{flex:none}.mr-brand span{display:grid;line-height:1.15;gap:4px}.mr-brand strong{letter-spacing:.13em;font-size:19px}.mr-brand small{font-size:11px;font-weight:600;letter-spacing:.05em}
+.mr-global-nav .mr-archive,.mr-global-nav .mr-language{border:1px solid #c6d6e8;border-radius:8px;padding:0 10px}
+.mr-page-hero{box-sizing:border-box;background:linear-gradient(125deg,#fff,#eaf2fc);border:1px solid #cbdced;border-radius:18px;padding:clamp(20px,4vw,36px);margin:0 0 20px;box-shadow:0 6px 24px #142c460f}
+.mr-page-hero h1{color:var(--molitor-navy);font-size:clamp(30px,4vw,48px);line-height:1.15;letter-spacing:-.03em;margin:8px 0 12px}.mr-page-hero p{max-width:76ch;line-height:1.65}
+.mr-page-hero .mr-kicker{font-size:.75rem;letter-spacing:.12em;font-weight:700;color:#176e68}
+.mr-global-header a:focus-visible,.mr-page-hero a:focus-visible{outline:3px solid #1767bd;outline-offset:3px}
+@media(max-width:700px){.mr-global-header .mr-global-nav{gap:4px 10px}.mr-global-nav .mr-brand{flex-basis:100%}.mr-global-nav a{font-size:.81rem;min-height:44px}.mr-global-nav .mr-language,.mr-global-nav .mr-archive{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
