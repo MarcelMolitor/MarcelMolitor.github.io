@@ -9,7 +9,7 @@ Beyond NLRC5, which biological themes appear among genes positively associated w
 
 ## Data and statistical context
 
-The archived table `MOLITOR_GPR18_global.csv` contains 15,936 annotated targets with correlations from two representations of the same 27-sample experiment: batch-corrected and log2-normalized expression. Expression was centered within genotype/stimulus cells before Pearson correlation. BH-adjusted values were calculated over the genome-wide target family separately for each representation. The two matrices are not independent replications.
+The archived table `MOLITOR_GPR18_global.csv` contains 15,936 annotated targets with correlations from two representations of the same 27-sample experiment: batch-corrected and log2-normalized expression. Expression was centered within genotype/stimulus cells before Pearson correlation. BH-adjusted values were calculated jointly over 31,872 tests (15,936 targets × two representations), as confirmed by the recovered generating script and numerical audit on 2026-12-08. See [FDR reproduction audit](gpr18-fdr-reproduction-2026-12-08.md). The two matrices are not independent replications.
 
 The table is a ranking of co-expression, not differential expression, pathway activation or receptor signaling. A positive correlation does not establish that GPR18 regulates a target.
 

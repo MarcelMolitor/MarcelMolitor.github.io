@@ -7,3 +7,7 @@
 
 ## Documentation status
 All 23 hypotheses have now received a follow-up note or prior audit; this is documentation coverage, not scientific validation. The two recovered notes are reconstructed plans, not recovered original reports. Next priority: acquire original GPR18 coexpression table, then verify independent datasets and biological-unit designs. No new Zenodo deposit or ORCID update.
+
+## Resolution of FDR discrepancy — 2026-12-08
+
+The original CSV and generating script were recovered from the research file library. All 31,872 archived q-values were reproduced from stored correlations with joint BH correction within absolute tolerance 1e-10. See [reproduction report](gpr18-fdr-reproduction-2026-12-08.md). This is a statistical reproduction from stored correlations, not a source-matrix reanalysis. Independent biological validation remains outstanding.
