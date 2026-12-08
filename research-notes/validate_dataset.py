@@ -43,7 +43,7 @@ def validate_register(hypotheses, errors):
             if len(names) != len(set(names)):
                 errors.append("Duplicate report link: " + hid)
             for name in names:
-                if not re.fullmatch(re.escape(hid) + r"-[A-Z0-9-]+\.md", name):
+                if not re.fullmatch(re.escape(hid) + r"-[a-z0-9]+(?:-[a-z0-9]+)*\.md", name, flags=re.IGNORECASE | re.ASCII):
                     errors.append("Invalid report filename: " + name)
                     continue
                 files.add(name)
