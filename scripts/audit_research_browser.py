@@ -99,6 +99,20 @@ async def main():
                         if not await cards.count() or await cards.count() >= total:
                             errors.append("Tool category filter failed")
                     if path == CONTACT_REPORT:
+                        await page.locator("#common-overlap-figure").wait_for(state="visible", timeout=5000)
+                        common_rows = await page.locator("table:has(#five-structure-table) tbody tr").evaluate_all("(rows) => rows.map(r => [...r.cells].map(c => c.textContent.trim()))")
+                        common_lines = await page.locator("#common-overlap-chart polyline").evaluate_all("(lines) => lines.map(l => l.getAttribute('points'))")
+                        if len(common_lines) != 3 or not common_rows:
+                            errors.append("Common-position chart series or source rows missing")
+                        else:
+                            for k, line in enumerate(common_lines):
+                                points = [tuple(map(float, p.split(","))) for p in line.split()]
+                                fractions = [tuple(map(int, row[k+1].split("/"))) for row in common_rows]
+                                if len(points) != len(fractions) or any(abs(y-(190-165*a/b))>0.000001 or abs(x-(45+i*285/max(1,len(fractions)-1)))>0.000001 for i, ((x,y),(a,b)) in enumerate(zip(points,fractions))):
+                                    errors.append("Common-position chart differs from documented fractions")
+                        toc_links = await page.locator(".mr-method-toc a").evaluate_all("(links) => links.map(a => ({href:a.getAttribute('href'), targets:[...document.querySelectorAll('[id]')].filter(e => '#'+e.id===a.getAttribute('href')).length}))")
+                        if len(toc_links) != 10 or len({link["href"] for link in toc_links}) != 10 or any(link["targets"] != 1 for link in toc_links):
+                            errors.append("Methods contents links missing or ambiguous")
                         await page.locator("#threshold-figure").wait_for(state="visible", timeout=5000)
                         rows = await page.locator("table:has(#threshold-table-title) tbody tr").evaluate_all("(rows) => rows.map(r => [...r.cells].map(c => Number(c.textContent.trim())))")
                         lines = await page.locator("#threshold-chart polyline").evaluate_all("(lines) => lines.map(l => l.getAttribute('points'))")
