@@ -1,0 +1,94 @@
+{
+  "id": "MOL-GPR18-003",
+  "status": "unvalidated",
+  "source_commit": "d652bf312f3d8f196065f511517fb97bf4289e2a",
+  "source_path": "research-notes/gse173337-network-audit-2026-12-06/MOLITOR_GSE173337_GPR18_NLRC5_interactions.csv",
+  "rows": [
+    {
+      "matrix": "corrected",
+      "test": "slope_by_treatment",
+      "wt": null,
+      "diff": null,
+      "F": 0.3363378429,
+      "p": 0.7993099988,
+      "df": 15,
+      "lo": null,
+      "hi": null,
+      "q": 0.7993099988,
+      "ko": null
+    },
+    {
+      "matrix": "corrected",
+      "test": "slope_by_8_cells",
+      "wt": null,
+      "diff": null,
+      "F": 1.5451568023,
+      "p": 0.2490064649,
+      "df": 11,
+      "lo": null,
+      "hi": null,
+      "q": 0.4980129297,
+      "ko": null
+    },
+    {
+      "matrix": "corrected",
+      "test": "slope_by_genotype",
+      "wt": 0.9455157499,
+      "diff": -0.5681717821,
+      "F": 5.0275516556,
+      "p": 0.0385729223,
+      "df": 17,
+      "lo": -1.1027926233,
+      "hi": -0.033550941,
+      "q": 0.1157187668,
+      "ko": 0.3773439678
+    },
+    {
+      "matrix": "lognorm",
+      "test": "slope_by_treatment",
+      "wt": null,
+      "diff": null,
+      "F": 0.9860020635,
+      "p": 0.4258070588,
+      "df": 15,
+      "lo": null,
+      "hi": null,
+      "q": 0.5109684705,
+      "ko": null
+    },
+    {
+      "matrix": "lognorm",
+      "test": "slope_by_8_cells",
+      "wt": null,
+      "diff": null,
+      "F": 1.2964538119,
+      "p": 0.3359503634,
+      "df": 11,
+      "lo": null,
+      "hi": null,
+      "q": 0.5039255451,
+      "ko": null
+    },
+    {
+      "matrix": "lognorm",
+      "test": "slope_by_genotype",
+      "wt": 0.7490624208,
+      "diff": -0.5704641846,
+      "F": 6.7561734218,
+      "p": 0.0187085147,
+      "df": 17,
+      "lo": -1.0335084218,
+      "hi": -0.1074199474,
+      "q": 0.1122510882,
+      "ko": 0.17859823619999993
+    }
+  ],
+  "reported_deg": {
+    "down": 141,
+    "up": 119,
+    "total": 260,
+    "down_fraction": 0.5423076923076923,
+    "up_fraction": 0.4576923076923077
+  },
+  "raw_data_fit": false
+}
