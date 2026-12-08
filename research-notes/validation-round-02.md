@@ -19,3 +19,7 @@ Original script executed with both recovered expression matrices and sample mani
 ## External count-matrix reproduction — 2026-12-08
 
 Recomputed baseline and QC models in GSE90046 and GSE249315 from stored count files. Human NLRC5 association attenuates after QC adjustment; mouse association strengthens. See [gpr18-external-reproduction-2026-12-08](gpr18-external-reproduction-2026-12-08.md). Donor identity and independent confirmatory validation remain open.
+
+## Human PCA sensitivity rerun — 2026-12-08
+
+See [gpr18-human-pca-reproduction-2026-12-08](gpr18-human-pca-reproduction-2026-12-08.md). Baseline/QC correlations reproduced; PCA estimates differ slightly, qualitative conclusion unchanged. No robust human confirmation; exact PCA reproducibility and donor mapping remain open.
