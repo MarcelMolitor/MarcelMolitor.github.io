@@ -1,0 +1,46 @@
+{
+  "id": "MOL-ECS-ALS-001",
+  "status": "unvalidated",
+  "sources": [
+    {
+      "pmid": "17241118",
+      "model": "SOD1-G93A",
+      "finding": "Spinal CB2 expression, binding and function increase with progression."
+    },
+    {
+      "pmid": "33983653",
+      "model": "TDP-43-A315T",
+      "finding": "CB2 inactivation accelerates neuropathological deterioration."
+    },
+    {
+      "pmid": "41074141",
+      "model": "male SOD1 and TDP-43 mice",
+      "finding": "Comparative investigation of peripheral CB2 agonism."
+    },
+    {
+      "pmcid": "PMC13463617",
+      "model": "SOD1-G93A",
+      "finding": "FAAH inhibitor study includes spinal RNA-seq and CB2-associated protein measurements."
+    },
+    {
+      "pmcid": "PMC11653894",
+      "model": "multiomic prefrontal cortex dataset",
+      "finding": "Includes SOD1, TARDBP, C9orf72 and FUS mouse models; candidate for matched comparison, metadata pending."
+    }
+  ],
+  "data": [
+    {
+      "accession": "GSE160402",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8207569/",
+      "scope": "SOD1 microglial RAGE study; sex-dependent effects",
+      "status": "publication-reported raw and normalized data; not retrieved"
+    },
+    {
+      "accession": "GSE244538",
+      "source": "https://genome.cshlp.org/content/35/9/1975",
+      "scope": "motor neuron transcriptomics",
+      "status": "publication-reported accession; not retrieved"
+    }
+  ],
+  "raw_data_obtained": false
+}
