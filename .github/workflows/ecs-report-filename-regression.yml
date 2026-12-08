@@ -1,0 +1,21 @@
+name: ECS report filename regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'research-notes/validate_dataset.py'
+      - 'research-notes/test_validate_report_filenames.py'
+      - '.github/workflows/ecs-report-filename-regression.yml'
+permissions:
+  contents: read
+jobs:
+  filename-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run filename regression tests
+        run: python3 research-notes/test_validate_report_filenames.py -v
+      - name: Validate actual research register
+        run: python3 research-notes/validate_dataset.py
