@@ -26,7 +26,7 @@ jobs:
           from urllib.parse import urlsplit, urljoin, unquote
           HOST = 'marcelmolitor.github.io'
           # These public paths are hosted by their own GitHub Pages repositories.
-          SEPARATE = {'/ecs-food-atlas/', '/ecs-wissensatlas/', '/ecs-tonus-check/',
+          SEPARATE = {'/ecs-food-atlas/', '/ecs-wissensatlas/', '/ecs-food-atlas/en.html', '/ecs-wissensatlas/en.html', '/ecs-tonus-check/',
                       '/sprachwerk-uebersetzer/', '/politik-trumpf/'}
           class Page(HTMLParser):
               def __init__(self):
@@ -96,7 +96,7 @@ jobs:
               path = unquote(urlsplit(loc.text.strip()).path)
               file = Path(path.lstrip('/') + ('index.html' if path.endswith('/') else ''))
               if not file.is_file():
-                  if path in {'/ecs-food-atlas/', '/ecs-wissensatlas/', '/ecs-tonus-check/',
+                  if path in {'/ecs-food-atlas/', '/ecs-wissensatlas/', '/ecs-food-atlas/en.html', '/ecs-wissensatlas/en.html', '/ecs-tonus-check/',
                               '/sprachwerk-uebersetzer/'}:
                       external += 1
                   else:
@@ -361,7 +361,7 @@ jobs:
           errors = sum(bool(e) for _, e, _ in results)
           warnings = sum(bool(w) for _, _, w in results)
           lines = ['## Sitemap SEO audit', f'URLs: {len(urls)} | Pages with errors: {errors} | Pages with warnings: {warnings}', '']
-          separate_paths = {'/ecs-food-atlas/', '/ecs-wissensatlas/',
+          separate_paths = {'/ecs-food-atlas/', '/ecs-wissensatlas/', '/ecs-food-atlas/en.html', '/ecs-wissensatlas/en.html',
                             '/ecs-tonus-check/', '/sprachwerk-uebersetzer/'}
           for heading, subset in [
               ('Main repository', [r for r in results if urlsplit(r[0]).path not in separate_paths]),
