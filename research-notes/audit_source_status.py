@@ -2,7 +2,9 @@
 import argparse
 import datetime
 import json
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
+import time
+import xml.etree.ElementTree as ET
 from urllib.request import Request, urlopen
 
 
@@ -32,6 +34,43 @@ def audit(doi):
     return result
 
 
+def classify_pubmed(article):
+    types = {x.text for x in article.findall('.//PublicationType')}
+    refs = {x.get('RefType') for x in article.findall('.//CommentsCorrections')}
+    if 'Retracted Publication' in types or refs & {'RetractionIn', 'RetractedandRepublishedIn'}:
+        return 'retraction_or_withdrawal_flag'
+    if refs & {'ErratumIn', 'ExpressionOfConcernIn', 'CorrectedandRepublishedIn', 'UpdateIn', 'RetractionOf', 'RetractedandRepublishedFrom'} or types & {'Retraction of Publication', 'Published Erratum', 'Expression of Concern'}:
+        return 'update_requires_review'
+    return 'no_update_reported_not_clearance'
+
+
+def audit_pubmed(doi):
+    result = {'doi': doi, 'checked_at': datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    base = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
+    try:
+        search = base + 'esearch.fcgi?' + urlencode({'db': 'pubmed', 'term': '"' + doi + '"[AID]', 'retmode': 'json', 'retmax': 20})
+        with urlopen(search, timeout=20) as response:
+            found = json.load(response)['esearchresult']
+        ids = found['idlist']
+        if not ids or int(found['count']) > len(ids):
+            raise ValueError('no complete PubMed DOI match set')
+        time.sleep(0.4)
+        fetch = base + 'efetch.fcgi?' + urlencode({'db': 'pubmed', 'id': ','.join(ids), 'retmode': 'xml'})
+        with urlopen(fetch, timeout=20) as response:
+            root = ET.fromstring(response.read())
+        matches = [a for a in root.findall('PubmedArticle') if any((x.text or '').lower() == doi.lower() for x in a.findall(".//PubmedData/ArticleIdList/ArticleId[@IdType='doi']"))]
+        if len(matches) != 1:
+            raise ValueError('PubMed DOI match absent or ambiguous')
+        article = matches[0]
+        pmid = article.findtext('MedlineCitation/PMID')
+        result.update(status=classify_pubmed(article), pmid=pmid, source='https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/', relations=[{'type': x.get('RefType'), 'pmid': x.findtext('PMID')} for x in article.findall('.//CommentsCorrections')])
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, ET.ParseError) as exc:
+        result.update(status='unverified', error=str(exc))
+    finally:
+        time.sleep(0.4)
+    return result
+
+
 def self_test():
     cases = [({}, 'no_update_reported_not_clearance'),
              ({'updated-by': [{'type': 'retraction'}]}, 'retraction_or_withdrawal_flag'),
@@ -41,7 +80,15 @@ def self_test():
              ({'updated-by': [{}]}, 'update_requires_review')]
     for record, expected in cases:
         assert classify(record) == expected
-    print(f'{len(cases)} synthetic classification tests passed')
+    pubmed_cases = [('<A/>', 'no_update_reported_not_clearance'),
+                    ('<A><PublicationType>Retracted Publication</PublicationType></A>', 'retraction_or_withdrawal_flag'),
+                    ('<A><CommentsCorrections RefType="RetractionIn"/></A>', 'retraction_or_withdrawal_flag'),
+                    ('<A><CommentsCorrections RefType="ErratumIn"/></A>', 'update_requires_review'),
+                    ('<A><CommentsCorrections RefType="ExpressionOfConcernIn"/></A>', 'update_requires_review'),
+                    ('<A><CommentsCorrections RefType="CommentIn"/></A>', 'no_update_reported_not_clearance')]
+    for xml, expected in pubmed_cases:
+        assert classify_pubmed(ET.fromstring(xml)) == expected
+    print(f'{len(cases) + len(pubmed_cases)} synthetic classification tests passed')
 
 
 if __name__ == '__main__':
@@ -52,4 +99,4 @@ if __name__ == '__main__':
     if args.self_test:
         self_test()
     if args.doi:
-        print(json.dumps([audit(d) for d in args.doi], indent=2))
+        print(json.dumps([{'doi': d, 'crossref': audit(d), 'pubmed': audit_pubmed(d)} for d in args.doi], indent=2))
