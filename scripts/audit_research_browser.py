@@ -31,6 +31,8 @@ STRUCTURE_LIBRARY = "/research-notes/bio-008.html"
 PAGES.append(STRUCTURE_LIBRARY)
 CONTACT_REPORT = "/ecs-bioinformatik/gpr55-contact-comparison.html"
 PAGES.append(CONTACT_REPORT)
+PROFILE_PAGES = ["/ueber-mich/", "/ueber-mich/en.html"]
+PAGES += PROFILE_PAGES
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844},
              "compact": {"width": 320, "height": 720}}
@@ -73,6 +75,25 @@ async def main():
                         await slider.fill("5")
                         if await page.locator("#curve").get_attribute("d") == previous:
                             errors.append("Signal model did not respond to half-life change")
+                    if path in PROFILE_PAGES:
+                        fields = page.locator(".mr-profile-fields a")
+                        methods = page.locator(".mr-profile-methods a")
+                        if await fields.count() != 6 or await methods.count() != 4:
+                            errors.append("Research profile field or method count mismatch")
+                        suffix = "-de" if path == "/ueber-mich/" else ""
+                        expected_fields = [f"/research-fields/{name}{suffix}.html" for name in ("receptor-biology","neuroimmunology","lipid-metabolism","genetics","systems-biology","nutrition")]
+                        if await fields.evaluate_all("(nodes) => nodes.map(n => n.getAttribute('href'))") != expected_fields:
+                            errors.append("Research profile field links mismatch")
+                        expected_methods = ["/research-notes/?lang="+("de" if suffix else "en"), "/research-notes/research-standards.html", "/research-fields/data"+suffix+".html", "/research-notes/publications"+suffix+".html"]
+                        if await methods.evaluate_all("(nodes) => nodes.map(n => n.getAttribute('href'))") != expected_methods:
+                            errors.append("Research profile method links mismatch")
+                        portrait = page.locator(".portrait img")
+                        await portrait.wait_for(state="visible", timeout=5000)
+                        await portrait.evaluate("(img) => img.decode()")
+                        if not await portrait.evaluate("(img) => img.naturalWidth > 0"):
+                            errors.append("Research profile portrait failed to load")
+                        if await page.locator(".mr-profile-links a").count() != 3:
+                            errors.append("Research profile resource links missing")
                     dimensions = await page.evaluate("""() => ({
                         viewport: document.documentElement.clientWidth,
                         document: document.documentElement.scrollWidth
