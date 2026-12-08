@@ -1,0 +1,27 @@
+{
+  "id": "MOL-ECS-006",
+  "status": "unvalidated",
+  "scope": "abstract screening",
+  "sources": [
+    {
+      "pmid": "42848422",
+      "model": "mouse myeloid Gpr18 deficiency",
+      "finding": "Altered macrophage transitions during inflammatory resolution."
+    },
+    {
+      "pmid": "42742991",
+      "model": "islet macrophages; primary human islets",
+      "finding": "Reported GPR18/Gq/AMPK/sphingolipid pathway suppresses glucose-stimulated insulin secretion; human islet NAGly response does not itself establish receptor specificity."
+    },
+    {
+      "pmid": "26144594",
+      "model": "primary mouse L cells and L-cell-specific Gpr119 knockout",
+      "finding": "Lipid-induced cAMP and GLP-1 secretion; knockout reduced lipid-triggered GLP-1 response."
+    },
+    {
+      "pmid": "19282326",
+      "model": "Gpr119 knockout mice",
+      "finding": "OEA-associated reduction in food intake persists without GPR119; metabolic effects are not uniformly receptor dependent."
+    }
+  ]
+}
