@@ -1,0 +1,54 @@
+name: Research source status audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+  push:
+    paths:
+      - '.github/workflows/research-source-audit.yml'
+      - 'research-notes/audit_source_status.py'
+permissions:
+  contents: read
+concurrency:
+  group: research-source-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run classification tests
+        run: python3 research-notes/audit_source_status.py --self-test
+      - name: Screen selected literature
+        run: |
+          python3 research-notes/audit_source_status.py \
+            10.1111/j.1476-5381.2011.01673.x \
+            10.1038/s41401-021-00853-8 \
+            10.1186/s12974-015-0419-0 > source-audit.json
+      - name: Summarize findings
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from collections import Counter
+          rows = json.load(open('source-audit.json'))
+          counts = Counter()
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write('## Selected literature screening (pilot)\n\n')
+              f.write('| DOI | Crossref | PubMed |\n|---|---|---|\n')
+              for row in rows:
+                  a, b = row['crossref']['status'], row['pubmed']['status']
+                  counts.update([a, b])
+                  f.write(f"| {row['doi']} | {a} | {b} |\n")
+              f.write('\nNo update reported is not clearance. Unverified results require retry or manual review. No evidence is automatically modified.\n')
+              for status, n in sorted(counts.items()):
+                  f.write(f'\n- {status}: {n}\n')
+          PY
+      - name: Preserve audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-source-audit
+          path: source-audit.json
+          if-no-files-found: warn
+          retention-days: 30
