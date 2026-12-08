@@ -1,0 +1,270 @@
+{
+  "id": "MOL-GPR18-002",
+  "status": "unvalidated",
+  "source_commit": "db6fcc4903875c86dfc02b84a5e118f54e710ee8",
+  "source_path": "research-notes/gse173337-network-audit-2026-12-06/MOLITOR_GPR18_IFN6_gene_ablation.csv",
+  "stats": [
+    {
+      "matrix": "corrected",
+      "adjustment": "proxy_only",
+      "baseline": 0.8145019504,
+      "min": 0.8019798258,
+      "max": 0.8217931185,
+      "largest_deviation": 0.012522124599999906,
+      "n_omissions": 6
+    },
+    {
+      "matrix": "corrected",
+      "adjustment": "+GPR65",
+      "baseline": 0.7398166498,
+      "min": 0.7212506423,
+      "max": 0.7543554273,
+      "largest_deviation": 0.018566007499999926,
+      "n_omissions": 6
+    },
+    {
+      "matrix": "lognorm",
+      "adjustment": "proxy_only",
+      "baseline": 0.8391442248,
+      "min": 0.8222643896,
+      "max": 0.8488175324,
+      "largest_deviation": 0.016879835199999915,
+      "n_omissions": 6
+    },
+    {
+      "matrix": "lognorm",
+      "adjustment": "+GPR65",
+      "baseline": 0.7727105009,
+      "min": 0.7579942559,
+      "max": 0.7788076299,
+      "largest_deviation": 0.014716245000000017,
+      "n_omissions": 6
+    }
+  ],
+  "rows": [
+    {
+      "matrix": "corrected",
+      "gene": "none",
+      "adjustment": "proxy_only",
+      "r": 0.8145019504,
+      "p": 0.0000218166,
+      "df": 17
+    },
+    {
+      "matrix": "corrected",
+      "gene": "none",
+      "adjustment": "+GPR65",
+      "r": 0.7398166498,
+      "p": 0.0004487497,
+      "df": 16
+    },
+    {
+      "matrix": "corrected",
+      "gene": "Irf7",
+      "adjustment": "proxy_only",
+      "r": 0.8154809161,
+      "p": 0.0000209314,
+      "df": 17
+    },
+    {
+      "matrix": "corrected",
+      "gene": "Irf7",
+      "adjustment": "+GPR65",
+      "r": 0.7407795679,
+      "p": 0.0004370949,
+      "df": 16
+    },
+    {
+      "matrix": "corrected",
+      "gene": "Isg15",
+      "adjustment": "proxy_only",
+      "r": 0.8019798258,
+      "p": 0.0000363186,
+      "df": 17
+    },
+    {
+      "matrix": "corrected",
+      "gene": "Isg15",
+      "adjustment": "+GPR65",
+      "r": 0.7212506423,
+      "p": 0.0007300098,
+      "df": 16
+    },
+    {
+      "matrix": "corrected",
+      "gene": "Ifit1",
+      "adjustment": "proxy_only",
+      "r": 0.8041118431,
+      "p": 0.0000333848,
+      "df": 17
+    },
+    {
+      "matrix": "corrected",
+      "gene": "Ifit1",
+      "adjustment": "+GPR65",
+      "r": 0.7302050448,
+      "p": 0.0005800885,
+      "df": 16
+    },
+    {
+      "matrix": "corrected",
+      "gene": "Ifit3",
+      "adjustment": "proxy_only",
+      "r": 0.8175524102,
+      "p": 0.0000191596,
+      "df": 17
+    },
+    {
+      "matrix": "corrected",
+      "gene": "Ifit3",
+      "adjustment": "+GPR65",
+      "r": 0.7441722478,
+      "p": 0.0003980339,
+      "df": 16
+    },
+    {
+      "matrix": "corrected",
+      "gene": "Mx1",
+      "adjustment": "proxy_only",
+      "r": 0.8217931185,
+      "p": 0.000015931,
+      "df": 17
+    },
+    {
+      "matrix": "corrected",
+      "gene": "Mx1",
+      "adjustment": "+GPR65",
+      "r": 0.7543554273,
+      "p": 0.0002979262,
+      "df": 16
+    },
+    {
+      "matrix": "corrected",
+      "gene": "Oas1a",
+      "adjustment": "proxy_only",
+      "r": 0.8157833792,
+      "p": 0.0000206642,
+      "df": 17
+    },
+    {
+      "matrix": "corrected",
+      "gene": "Oas1a",
+      "adjustment": "+GPR65",
+      "r": 0.7455418165,
+      "p": 0.000383118,
+      "df": 16
+    },
+    {
+      "matrix": "lognorm",
+      "gene": "none",
+      "adjustment": "proxy_only",
+      "r": 0.8391442248,
+      "p": 0.0000071002,
+      "df": 17
+    },
+    {
+      "matrix": "lognorm",
+      "gene": "none",
+      "adjustment": "+GPR65",
+      "r": 0.7727105009,
+      "p": 0.0001704959,
+      "df": 16
+    },
+    {
+      "matrix": "lognorm",
+      "gene": "Irf7",
+      "adjustment": "proxy_only",
+      "r": 0.8470161823,
+      "p": 0.0000047677,
+      "df": 17
+    },
+    {
+      "matrix": "lognorm",
+      "gene": "Irf7",
+      "adjustment": "+GPR65",
+      "r": 0.7759005935,
+      "p": 0.0001539391,
+      "df": 16
+    },
+    {
+      "matrix": "lognorm",
+      "gene": "Isg15",
+      "adjustment": "proxy_only",
+      "r": 0.8222643896,
+      "p": 0.000015603,
+      "df": 17
+    },
+    {
+      "matrix": "lognorm",
+      "gene": "Isg15",
+      "adjustment": "+GPR65",
+      "r": 0.7579942559,
+      "p": 0.0002677391,
+      "df": 16
+    },
+    {
+      "matrix": "lognorm",
+      "gene": "Ifit1",
+      "adjustment": "proxy_only",
+      "r": 0.8249960839,
+      "p": 0.0000138141,
+      "df": 17
+    },
+    {
+      "matrix": "lognorm",
+      "gene": "Ifit1",
+      "adjustment": "+GPR65",
+      "r": 0.7672726239,
+      "p": 0.0002021883,
+      "df": 16
+    },
+    {
+      "matrix": "lognorm",
+      "gene": "Ifit3",
+      "adjustment": "proxy_only",
+      "r": 0.8413273853,
+      "p": 0.0000063714,
+      "df": 17
+    },
+    {
+      "matrix": "lognorm",
+      "gene": "Ifit3",
+      "adjustment": "+GPR65",
+      "r": 0.7761247423,
+      "p": 0.0001528288,
+      "df": 16
+    },
+    {
+      "matrix": "lognorm",
+      "gene": "Mx1",
+      "adjustment": "proxy_only",
+      "r": 0.8488175324,
+      "p": 0.0000043389,
+      "df": 17
+    },
+    {
+      "matrix": "lognorm",
+      "gene": "Mx1",
+      "adjustment": "+GPR65",
+      "r": 0.7788076299,
+      "p": 0.0001400561,
+      "df": 16
+    },
+    {
+      "matrix": "lognorm",
+      "gene": "Oas1a",
+      "adjustment": "proxy_only",
+      "r": 0.8430856219,
+      "p": 0.0000058323,
+      "df": 17
+    },
+    {
+      "matrix": "lognorm",
+      "gene": "Oas1a",
+      "adjustment": "+GPR65",
+      "r": 0.7780907408,
+      "p": 0.0001433772,
+      "df": 16
+    }
+  ]
+}
