@@ -1,0 +1,141 @@
+{
+  "scope": "Initial snapshot: four explicitly inspected research files; not full repository or verified bibliography.",
+  "scanned_files": [
+    "research-notes/dataset.json",
+    "research-notes/mol-ecs-001-consolidated-assessment-2026-12-08.md",
+    "research-notes/mol-ecs-001-gse250616-design-audit-2026-12-08.md",
+    "research-notes/gse173337-network-audit-2026-12-06/index.html"
+  ],
+  "skipped_files": [],
+  "sources": [
+    {
+      "kind": "doi",
+      "identifier": "10.1007/s11481-025-10254-x",
+      "files": [
+        "research-notes/mol-ecs-001-gse250616-design-audit-2026-12-08.md"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "doi",
+      "identifier": "10.1186/s43556-026-00583-5",
+      "files": [
+        "research-notes/mol-ecs-001-consolidated-assessment-2026-12-08.md",
+        "research-notes/gse173337-network-audit-2026-12-06/index.html"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "pmid",
+      "identifier": "11470906",
+      "files": [
+        "research-notes/dataset.json"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "pmid",
+      "identifier": "18096503",
+      "files": [
+        "research-notes/dataset.json"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "pmid",
+      "identifier": "22021672",
+      "files": [
+        "research-notes/dataset.json"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "pmid",
+      "identifier": "24722782",
+      "files": [
+        "research-notes/dataset.json"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "pmid",
+      "identifier": "25368979",
+      "files": [
+        "research-notes/dataset.json"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "pmid",
+      "identifier": "25443294",
+      "files": [
+        "research-notes/dataset.json"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "pmid",
+      "identifier": "26780604",
+      "files": [
+        "research-notes/dataset.json"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "pmid",
+      "identifier": "27689899",
+      "files": [
+        "research-notes/dataset.json"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "pmid",
+      "identifier": "31610409",
+      "files": [
+        "research-notes/dataset.json"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "pmid",
+      "identifier": "33460783",
+      "files": [
+        "research-notes/dataset.json"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "pmid",
+      "identifier": "35090896",
+      "files": [
+        "research-notes/dataset.json"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "pmid",
+      "identifier": "35645832",
+      "files": [
+        "research-notes/dataset.json"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "pmid",
+      "identifier": "39587077",
+      "files": [
+        "research-notes/dataset.json"
+      ],
+      "status": "unverified_candidate"
+    },
+    {
+      "kind": "pmid",
+      "identifier": "41075102",
+      "files": [
+        "research-notes/mol-ecs-001-gse250616-design-audit-2026-12-08.md"
+      ],
+      "status": "unverified_candidate"
+    }
+  ]
+}
