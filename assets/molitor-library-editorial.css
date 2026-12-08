@@ -1,0 +1,25 @@
+/* Common scientific library identity; preserve cover artwork and reading functionality. */
+body{background:#f5f8fc!important;color:#142c46!important}
+body main{width:min(100%,1320px);box-sizing:border-box;padding-inline:clamp(14px,4vw,36px)}
+body main>header,body main>header.books-hero{background:linear-gradient(125deg,#fff,#eaf2fc)!important;color:#142c46!important;border:1px solid #cbdced!important;border-radius:20px;box-shadow:0 6px 24px #142c460a!important;padding:clamp(20px,4vw,40px)}
+body main>header h1,body main>header.books-hero h1{font:750 clamp(28px,4vw,48px)/1.15 system-ui,sans-serif;color:#142c46!important;letter-spacing:-.04em;margin:10px 0}
+body main>header p,body main>header.books-hero p,body main>header.books-hero .edition-subtitle{color:#40566e!important}
+body main>header :is(.store-tag,small){color:#176e68!important;font-weight:700;letter-spacing:.08em}
+body main>header.books-hero .hero-actions a{background:#0755a4!important;color:white!important;border:1px solid #0755a4;min-height:44px}
+body main>header.books-hero .hero-actions a+a{background:white!important;color:#0755a4!important;border:1px solid #b7c9dc}
+body main #bilingual-editions{background:white!important;color:#142c46!important;border-color:#d5e0ed!important}
+body main #bilingual-editions h2{color:#142c46!important}
+body main #bilingual-editions :is(p,small){color:#40566e!important}
+body main #bilingual-editions a{color:#0755a4!important}
+body main .metrics>div{background:white!important;border-color:#d5e0ed!important;color:#40566e}
+body main .metrics strong{color:#142c46}
+body main :is(.research-guide,.reading-path,.library-filters,.tools,#ecs-method-quiz){background:white;border:1px solid #d5e0ed;border-radius:16px;padding:clamp(14px,3vw,24px)}
+body main .shelf{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+body main .shelf article{min-width:0;background:white;border:1px solid #d5e0ed;border-radius:16px;box-shadow:0 4px 18px #142c4608;padding:clamp(14px,3vw,22px)}
+body main .shelf article[hidden]{display:none!important}
+body main .shelf article :is(.action,.download,.save-book){min-height:44px;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+body main .shelf article .action{margin-block:4px;background:#0755a4;color:white;border:1px solid #0755a4;font-size:.875rem}
+body main .shelf article button[data-epub]{background:#fff;color:#0755a4;border:1px solid #b7c9dc}
+body main .edition-status{color:#40566e;border-color:#d5e0ed;background:#f5f8fc}
+body main :is(.tools,.library-filters) :is(input,select){min-height:44px;color:#142c46;background:white;border-color:#b7c9dc}
+@media(max-width:480px){body main .shelf{grid-template-columns:1fr}body main .shelf article :is(.action,.download){display:flex;align-items:center;justify-content:center;text-align:center;width:100%}body main>header.books-hero{padding:18px}body main .metrics{grid-template-columns:1fr}body main .path-grid{grid-template-columns:1fr}}
