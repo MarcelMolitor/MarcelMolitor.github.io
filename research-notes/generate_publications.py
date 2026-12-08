@@ -33,7 +33,11 @@ def outputs(rows):
                 links += ' · <a href="https://doi.org/'+esc(r["doi"])+'">DOI '+esc(r["doi"])+'</a>'
             links += ' · <a href="'+esc(r["orcid"])+'">ORCID</a>'
             license_text = esc(r.get("license")) if r.get("license_status")=="verified" and r.get("license") else ("Lizenzprüfung ausstehend" if german else "License review pending")
-            cards.append('<article id="'+esc(r["id"])+'"><h2>'+esc(r["label_"+lang])+'</h2><p>'+esc(r["id"])+' · '+esc(date)+' · '+review+'</p><p>'+esc(r["publication_status"])+'</p><p>'+links+'</p><p>'+license_text+'</p></article>')
+            status = r["publication_status"]
+            archived = "archived" if r["verification_status"] == "verified" else "preliminary"
+            if german:
+                status = {"Published on Zenodo; metadata verified": "Auf Zenodo veröffentlicht; Metadaten verifiziert", "exploratory website report": "Explorativer Website-Bericht", "draft report": "Berichtsentwurf"}.get(status, status)
+            cards.append('<article data-publication-status="'+archived+'" id="'+esc(r["id"])+'"><h2>'+esc(r["label_"+lang])+'</h2><p class="mr-pub-meta">'+esc(r["id"])+' · '+esc(date)+' · '+review+'</p><p class="mr-pub-status">'+esc(status)+'</p><p class="mr-pub-links">'+links+'</p><p class="mr-pub-license">'+license_text+'</p></article>')
         tpl=(FOLDER/("publication-template-"+lang+".txt")).read_text(encoding="utf-8")
         result[name]=tpl.replace("@@JSONLD@@",json.dumps(ld,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")).replace("@@ARTICLES@@","".join(cards))
     for r in rows:
