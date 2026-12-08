@@ -20,6 +20,8 @@ BOOK_PAGES = [f"/ecs-lesereihe/{name}{suffix}.html"
               for name in ("ecs-grundlagen", "ecs-darm", "ecs-rezeptoren")
               for suffix in ("", "-en")]
 PAGES += BOOK_PAGES
+CALCULATOR = "/research-notes/mol-ecs-004-sample-calculator.html"
+PAGES.append(CALCULATOR)
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844},
              "compact": {"width": 320, "height": 720}}
@@ -71,6 +73,25 @@ async def main():
                     if path.startswith("/research-notes/?"):
                         await page.locator("#MOL-ECS-001").wait_for(state="attached", timeout=5000)
                     await page.screenshot(path=str(OUT / f"{device}-{i:02d}.png"), timeout=10000, animations="disabled")
+                    if path == CALCULATOR:
+                        result = page.locator("#result")
+                        if "298" not in await result.inner_text() or "373" not in await result.inner_text():
+                            errors.append("Unexpected default sample size or recruitment scenario")
+                        await page.locator("#d1").fill("0.4")
+                        if "75" not in await result.inner_text() or "94" not in await result.inner_text():
+                            errors.append("Sample size did not update for changed margin")
+                        await page.locator("#lang").click()
+                        if await page.locator("html").get_attribute("lang") != "en" or "Complete validation units" not in await result.inner_text():
+                            errors.append("Calculator language switch failed")
+                        await page.locator("#power-n").fill("500")
+                        if not await page.locator("#power-plot polyline").count():
+                            errors.append("Power plot missing")
+                        async with page.expect_download() as download_info:
+                            await page.locator("#export-json").click()
+                        download = await download_info.value
+                        exported = json.loads(Path(await download.path()).read_text(encoding="utf-8"))
+                        if exported["required_complete"] != 75 or exported["recruitment_scenario"] != 94 or len(exported["curve"]) != 101:
+                            errors.append("Unexpected calculator JSON export")
                     if path in BOOK_PAGES:
                         theme = page.locator("#theme, #theme-toggle")
                         initial_dark = await page.locator("body").evaluate("(el) => el.classList.contains('dark')")
