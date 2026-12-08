@@ -1,0 +1,35 @@
+{
+  "source_commit": "181c6e40f9e80cbc084bf88d8abb46812e3d51eb",
+  "source_path": "ecs-hypothesen/ecs-enzyme-marginal-decomposition.json",
+  "status": "descriptive; not validation",
+  "contrasts": [
+    {
+      "depth": 1000,
+      "napepld_faah": {
+        "log_joint": -2.705084376798107,
+        "log_marginal": -2.008150905711111,
+        "log_enrichment": -0.6969334710869962
+      },
+      "daglb_mgll": {
+        "log_joint": -2.469871101396567,
+        "log_marginal": -2.5173965339791833,
+        "log_enrichment": 0.04752543258261585
+      },
+      "relative_enrichment_change": 0.47499124643765356
+    },
+    {
+      "depth": 2000,
+      "napepld_faah": {
+        "log_joint": -2.4712440914034546,
+        "log_marginal": -1.7590031019337866,
+        "log_enrichment": -0.7122409894696681
+      },
+      "daglb_mgll": {
+        "log_joint": -2.2535947213137453,
+        "log_marginal": -2.2393299711086105,
+        "log_enrichment": -0.014264750205135084
+      },
+      "relative_enrichment_change": 0.49759129122662427
+    }
+  ]
+}
