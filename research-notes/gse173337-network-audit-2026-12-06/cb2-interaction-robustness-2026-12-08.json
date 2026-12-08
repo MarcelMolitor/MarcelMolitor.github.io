@@ -1,0 +1,208 @@
+{
+  "source_commit": "e0280c777b8297bd286cc9c914c533198a19fe88",
+  "source_table": "MOLITOR_GSE173337_NLRC5_ISG15_interactions.csv",
+  "scope": "Retrospective descriptive audit of archived normalized-count OLS estimates, nested sensitivity models",
+  "rule": "same direction and both panel BH q < 0.05",
+  "results": [
+    {
+      "gene": "Nlrc5",
+      "all": -0.6491607,
+      "balanced": -0.294149,
+      "q_all": 0.223272,
+      "q_balanced": 0.406922,
+      "same_sign": true,
+      "both_q_below_005": false,
+      "absolute_shift": 0.35501170000000004
+    },
+    {
+      "gene": "Isg15",
+      "all": -2.6640996,
+      "balanced": -2.64434,
+      "q_all": 0.0000339925,
+      "q_balanced": 0.0000431464,
+      "same_sign": true,
+      "both_q_below_005": true,
+      "absolute_shift": 0.01975959999999999
+    },
+    {
+      "gene": "Gpr18",
+      "all": -1.2610257,
+      "balanced": -0.851657,
+      "q_all": 0.0949549,
+      "q_balanced": 0.252394,
+      "same_sign": true,
+      "both_q_below_005": false,
+      "absolute_shift": 0.40936870000000003
+    },
+    {
+      "gene": "Ctsd",
+      "all": 0.6315086,
+      "balanced": 0.730602,
+      "q_all": 0.0403068,
+      "q_balanced": 0.00620883,
+      "same_sign": true,
+      "both_q_below_005": true,
+      "absolute_shift": 0.0990934
+    },
+    {
+      "gene": "Ctsb",
+      "all": -0.2518138,
+      "balanced": -0.177503,
+      "q_all": 0.0688595,
+      "q_balanced": 0.0114754,
+      "same_sign": true,
+      "both_q_below_005": false,
+      "absolute_shift": 0.07431079999999998
+    },
+    {
+      "gene": "Ctsc",
+      "all": -0.5099836,
+      "balanced": -0.621537,
+      "q_all": 0.0282333,
+      "q_balanced": 0.0170823,
+      "same_sign": true,
+      "both_q_below_005": true,
+      "absolute_shift": 0.11155340000000002
+    },
+    {
+      "gene": "Lamp1",
+      "all": -0.1636218,
+      "balanced": -0.0849422,
+      "q_all": 0.295237,
+      "q_balanced": 0.339461,
+      "same_sign": true,
+      "both_q_below_005": false,
+      "absolute_shift": 0.07867960000000002
+    },
+    {
+      "gene": "Cd63",
+      "all": -1.1781184,
+      "balanced": -0.923331,
+      "q_all": 0.0016851,
+      "q_balanced": 0.000157696,
+      "same_sign": true,
+      "both_q_below_005": true,
+      "absolute_shift": 0.2547874
+    },
+    {
+      "gene": "Hexb",
+      "all": -0.5331441,
+      "balanced": -0.336412,
+      "q_all": 0.0509588,
+      "q_balanced": 0.139689,
+      "same_sign": true,
+      "both_q_below_005": false,
+      "absolute_shift": 0.19673210000000002
+    },
+    {
+      "gene": "Npc2",
+      "all": -0.5930691,
+      "balanced": -0.528281,
+      "q_all": 0.00131544,
+      "q_balanced": 0.000295323,
+      "same_sign": true,
+      "both_q_below_005": true,
+      "absolute_shift": 0.06478810000000002
+    },
+    {
+      "gene": "Ciita",
+      "all": -1.9469577,
+      "balanced": -2.08325,
+      "q_all": 0.0509588,
+      "q_balanced": 0.0199348,
+      "same_sign": true,
+      "both_q_below_005": false,
+      "absolute_shift": 0.13629230000000003
+    },
+    {
+      "gene": "Gbp2",
+      "all": -3.4128559,
+      "balanced": -3.45907,
+      "q_all": 0.000047495,
+      "q_balanced": 0.00042948,
+      "same_sign": true,
+      "both_q_below_005": true,
+      "absolute_shift": 0.04621410000000026
+    },
+    {
+      "gene": "Gbp3",
+      "all": -2.8642703,
+      "balanced": -3.11741,
+      "q_all": 0.0100515,
+      "q_balanced": 0.0188206,
+      "same_sign": true,
+      "both_q_below_005": true,
+      "absolute_shift": 0.2531397000000002
+    },
+    {
+      "gene": "Gbp5",
+      "all": -3.4496486,
+      "balanced": -2.86166,
+      "q_all": 0.00706525,
+      "q_balanced": 0.00215497,
+      "same_sign": true,
+      "both_q_below_005": true,
+      "absolute_shift": 0.5879886000000001
+    },
+    {
+      "gene": "Stat1",
+      "all": -1.2719347,
+      "balanced": -1.07997,
+      "q_all": 0.00296882,
+      "q_balanced": 0.000204067,
+      "same_sign": true,
+      "both_q_below_005": true,
+      "absolute_shift": 0.1919647
+    },
+    {
+      "gene": "Irf1",
+      "all": -0.6065527,
+      "balanced": -0.378207,
+      "q_all": 0.127284,
+      "q_balanced": 0.269402,
+      "same_sign": true,
+      "both_q_below_005": false,
+      "absolute_shift": 0.22834569999999993
+    },
+    {
+      "gene": "Irf8",
+      "all": -0.983104,
+      "balanced": -1.12086,
+      "q_all": 0.00035354,
+      "q_balanced": 0.000082614,
+      "same_sign": true,
+      "both_q_below_005": true,
+      "absolute_shift": 0.137756
+    },
+    {
+      "gene": "Tap1",
+      "all": -1.81445,
+      "balanced": -1.83554,
+      "q_all": 0.0000339925,
+      "q_balanced": 0.000157696,
+      "same_sign": true,
+      "both_q_below_005": true,
+      "absolute_shift": 0.021090000000000053
+    },
+    {
+      "gene": "B2m",
+      "all": -0.905118,
+      "balanced": -0.657247,
+      "q_all": 0.00706525,
+      "q_balanced": 0.00234057,
+      "same_sign": true,
+      "both_q_below_005": true,
+      "absolute_shift": 0.24787099999999995
+    },
+    {
+      "gene": "H2-K1",
+      "all": -0.701349,
+      "balanced": -0.547325,
+      "q_all": 0.00706525,
+      "q_balanced": 0.0188206,
+      "same_sign": true,
+      "both_q_below_005": true,
+      "absolute_shift": 0.15402400000000005
+    }
+  ]
+}
