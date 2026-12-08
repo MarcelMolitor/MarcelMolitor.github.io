@@ -70,6 +70,10 @@ async def main():
                     })""")
                     if dimensions["document"] > dimensions["viewport"] + 4:
                         warnings.append("Horizontal overflow: " + str(dimensions))
+                        offenders = await page.evaluate("""() => [...document.querySelectorAll('body *')]
+                            .filter(e => {const r=e.getBoundingClientRect();return r.width>0 && r.right>innerWidth+4 && !e.closest('.table-wrap,.mr-calculator-table')})
+                            .slice(0,12).map(e => ({tag:e.tagName,id:e.id,width:Math.round(e.getBoundingClientRect().width)}))""")
+                        warnings.append("Overflow element candidates: " + str(offenders))
                     if path.startswith("/research-notes/?"):
                         await page.locator("#MOL-ECS-001").wait_for(state="attached", timeout=5000)
                     await page.screenshot(path=str(OUT / f"{device}-{i:02d}.png"), timeout=10000, animations="disabled")
