@@ -1,0 +1,46 @@
+{
+  "hypothesis": "MOL-ECS-003",
+  "scope": "original calcium dynamics hypothesis",
+  "status": "unvalidated",
+  "screened_on": "2026-12-08",
+  "sources": [
+    {
+      "pmid": "9126747",
+      "model": "B lymphocytes",
+      "finding": "Calcium amplitude and duration differentially affect transcriptional regulators.",
+      "limit": "Not ECS-specific or microglia."
+    },
+    {
+      "pmid": "18263732",
+      "model": "DRG neurons and GPR55-expressing HEK293 cells",
+      "finding": "GPR55 stimulation can elevate intracellular calcium.",
+      "limit": "Not direct microglial evidence."
+    },
+    {
+      "pmid": "18757503",
+      "doi": "10.1096/fj.08-108670",
+      "model": "HEK293 cells expressing recombinant human GPR55",
+      "finding": "LPI-associated RhoA/calcium signaling and NFAT activation.",
+      "limit": "Engineered expression system; not native microglia."
+    },
+    {
+      "pmid": "20631193",
+      "model": "Primary murine microglia",
+      "finding": "NFAT inhibition attenuated LPS-associated TNF-alpha and MCP-1 secretion.",
+      "limit": "Not a receptor-specific ECS waveform experiment."
+    },
+    {
+      "pmid": "26224862",
+      "model": "Microglia under prolonged LPS stimulation",
+      "finding": "Mitochondrial NFAT1 import reported independent of calcium/calcineurin.",
+      "limit": "Different compartment and prolonged stimulus; alternative mechanism."
+    },
+    {
+      "pmcid": "PMC4909256",
+      "model": "Optogenetic calcium waveform experiment",
+      "finding": "Calcium load is an alternative to frequency-only interpretation.",
+      "limit": "Full text access blocked in this session; search metadata only; not a microglial ECS experiment."
+    }
+  ],
+  "raw_data_obtained": false
+}
