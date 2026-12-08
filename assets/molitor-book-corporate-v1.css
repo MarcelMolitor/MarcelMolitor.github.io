@@ -60,3 +60,16 @@ body :is(main>section,body>section) summary{padding-block:8px;min-height:44px;bo
 @media(max-width:480px){body :is(main>section,body>section){margin-block:1.7em}body :is(main>section,body>section)>h2{font-size:1.25em}body main>ol:has(>li>a[href^="#"]){padding-inline:1.65em 10px}}
 }
 @media print{body :is(main>section,body>section)>h2{break-after:avoid}body :is(main>section,body>section) blockquote{break-inside:avoid}body .research-figure{break-inside:avoid}}
+
+/* Accessible long-form reading: retain adjustable font sizes and diagram colors. */
+@media screen{
+body :is(main>section,body>section) :is(pre,table){max-width:100%;overflow-x:auto}
+body :is(main>section,body>section) pre{white-space:pre-wrap;overflow-wrap:anywhere}
+body :is(.reader-tools,.reading-tools) :is(button,a):hover{border-color:var(--reader-accent);text-decoration:underline;text-underline-offset:3px}
+body :is(.reader-tools,.reading-tools) button[aria-pressed=true]:hover{color:var(--reader-paper)}
+body :is(main>ol,main>ul)>li{overflow-wrap:anywhere}
+body :is(main>section,body>section) :is(h2,h3)[id]{scroll-margin-top:135px}
+body :is(main>section,body>section) .source-note a{font-weight:600}
+@media(max-width:480px){body :is(main>section,body>section) :is(h2,h3)[id]{scroll-margin-top:20px}body :is(main>header,body>header) h1{font-size:clamp(25px,8vw,36px)}body :is(.reader-tools,.reading-tools) :is(button,a){white-space:normal;overflow-wrap:anywhere}}
+@media(forced-colors:active){body :is(.reader-tools,.reading-tools) button[aria-pressed=true]{border:2px solid Highlight}body section:target{outline-color:Highlight}}
+}
