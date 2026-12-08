@@ -1,0 +1,44 @@
+{
+  "id": "MOL-ECS-AD-001",
+  "status": "unvalidated",
+  "scope": "targeted abstract comparison",
+  "sources": [
+    {
+      "pmid": "24722782",
+      "model": "J20 APP mouse",
+      "finding": "Cnr2 deletion increased amyloid pathology; total soluble tau decreased; plaque-associated microglia increased",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24722782/"
+    },
+    {
+      "pmid": "25443294",
+      "model": "APP/PS1 mouse",
+      "finding": "Cnr2 deficiency reduced neuroinflammation without established effect on amyloid pathology or cognition",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25443294/"
+    },
+    {
+      "pmid": "35645832",
+      "model": "5xFAD reporter mouse",
+      "finding": "CB2 modulation altered microglial activity and insoluble amyloid metabolism",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35645832/"
+    },
+    {
+      "pmid": "34001284",
+      "model": "human P301L tau expression mouse models",
+      "finding": "CB2 ablation protected against tau-associated neurodegeneration",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34001284/"
+    },
+    {
+      "pmid": "28717968",
+      "model": "CB2-deficient mouse",
+      "finding": "CB2 deletion associated with tau phosphorylation and memory impairment through AMPK/GSK3beta",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28717968/"
+    },
+    {
+      "pmid": "26890764",
+      "model": "APP/PS1 mouse",
+      "finding": "CB2 deficiency did not modify plaque-associated tau hyperphosphorylation or accelerate memory impairment",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26890764/"
+    }
+  ],
+  "raw_data_obtained": false
+}
