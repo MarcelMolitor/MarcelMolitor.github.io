@@ -4,3 +4,22 @@
 .research-plan{margin:0}.research-plan dt{font-weight:700;margin:14px 0 4px}.research-plan dd{margin:0;padding:0 0 12px;border-bottom:1px solid var(--line)}.research-plan dd:last-child{border-bottom:0;padding-bottom:0}
 
 .data-controls:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}.data-controls label{display:grid;gap:4px;font-weight:600}.data-controls input,.data-controls select{width:100%;font:inherit;padding:10px;border:1px solid #8799ad;border-radius:8px;background:white;color:var(--ink)}.data-entry[hidden]{display:none!important}.data-entry h3{margin:8px 0}.table-scroll{overflow:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.table-scroll th,.table-scroll td{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}.table-scroll thead{background:#e8eef6}.table-scroll:focus-visible{outline:3px solid #b46b13}
+
+/* MOLITOR Research: shared editorial design for all six fields and data catalogue. */
+:root{--ink:#142c46;--muted:#52647a;--line:#d5e0ed;--paper:#f5f8fc;--accent:#0755a4;--field-radius:18px}
+main{width:min(1120px,calc(100% - 32px));margin:24px auto 48px}
+main h2,main h3{letter-spacing:-.025em;text-wrap:pretty;overflow-wrap:anywhere}
+main h2{font-size:clamp(1.3rem,2.4vw,1.65rem)}
+main p{max-width:85ch}
+.panel{padding:clamp(18px,3vw,30px);margin:24px 0;border-radius:var(--field-radius);box-shadow:0 4px 18px #142c4608}
+.panel>h2:first-child{margin-top:0}
+.grid{gap:16px;align-items:stretch}
+.field{display:flex;flex-direction:column;align-items:flex-start;position:relative;padding:22px;border-radius:var(--field-radius);border-top:3px solid #176e68;background:#fff;box-shadow:0 4px 14px #142c4609}
+.field .kicker{display:inline-flex;color:#176e68;background:#eaf5f3;border:1px solid #cce5e1;border-radius:6px;padding:4px 9px;font-size:.73rem;letter-spacing:.08em}
+.field h2{line-height:1.25;font-size:1.24rem;margin:14px 0 6px}.field h2 a{color:var(--ink);padding:0;text-decoration:none}.field h2 a:hover{text-decoration:underline}
+.field p{color:var(--muted);margin:6px 0 18px}.field>a:last-child{margin-top:auto;color:#0755a4;font-weight:650;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}.field>a:last-child:hover{text-decoration:underline}
+.field:focus-within{border-color:#1767bd}.field-jump a,.data-controls input,.data-controls select{min-height:44px}
+.record-list li:last-child{border-bottom:0}.record-status{line-height:1.55}.table-scroll thead{background:#eaf2fc;color:#142c46}
+.skip:focus{z-index:10000;border:2px solid #1767bd;border-radius:8px}a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1767bd;outline-offset:3px}
+@media(max-width:600px){main{margin-top:16px}.panel{padding:16px}.field{padding:18px}.grid{gap:12px}.field-jump a{flex:1 1 100%;text-align:left}}
+@media print{body{background:#fff!important}header,footer,.field-jump,.data-controls{display:none!important}main{width:100%;margin:0}.panel,.field{box-shadow:none;break-inside:avoid}.hero{background:#fff!important;color:#142c46!important}.hero a{color:#0755a4!important}}
