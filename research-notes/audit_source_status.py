@@ -71,6 +71,51 @@ def audit_pubmed(doi):
     return result
 
 
+def audit_pmid(pmid):
+    result = {'pmid': pmid, 'checked_at': datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    try:
+        if not isinstance(pmid, str) or not pmid.isascii() or not pmid.isdigit():
+            raise ValueError('invalid PMID')
+        url = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?' + urlencode({'db': 'pubmed', 'id': pmid, 'retmode': 'xml'})
+        with urlopen(url, timeout=20) as response:
+            root = ET.fromstring(response.read())
+        matches = [a for a in root.findall('PubmedArticle') if a.findtext('MedlineCitation/PMID') == pmid]
+        if len(matches) != 1:
+            raise ValueError('PMID absent or ambiguous')
+        article = matches[0]
+        dois = sorted({x.text.lower() for x in article.findall(".//PubmedData/ArticleIdList/ArticleId[@IdType='doi']") if x.text})
+        result.update(status=classify_pubmed(article), doi=dois[0] if len(dois) == 1 else None, source='https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/', relations=[{'type': x.get('RefType'), 'pmid': x.findtext('PMID')} for x in article.findall('.//CommentsCorrections')])
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, ET.ParseError) as exc:
+        result.update(status='unverified', error=str(exc))
+    finally:
+        time.sleep(0.4)
+    return result
+
+
+def registry_pmids(data):
+    return sorted({str(r['pmid']) for r in data['literature'] if str(r.get('pmid', '')).isascii() and str(r.get('pmid', '')).isdigit()}, key=int)
+
+
+def audit_registry(data, seed_dois):
+    rows = []
+    cache = {}
+    for pmid in registry_pmids(data):
+        pubmed = audit_pmid(pmid)
+        doi = pubmed.get('doi')
+        if doi:
+            if doi not in cache:
+                cache[doi] = audit(doi)
+            crossref = cache[doi]
+        else:
+            crossref = {'status': 'unverified', 'error': 'no unique DOI from PMID'}
+        rows.append({'identifier': 'PMID:' + pmid, 'doi': doi, 'crossref': crossref, 'pubmed': pubmed})
+    for doi in sorted({d.lower() for d in seed_dois}):
+        if doi not in cache:
+            cache[doi] = audit(doi)
+        rows.append({'identifier': 'DOI:' + doi, 'doi': doi, 'crossref': cache[doi], 'pubmed': audit_pubmed(doi)})
+    return rows
+
+
 def self_test():
     cases = [({}, 'no_update_reported_not_clearance'),
              ({'updated-by': [{'type': 'retraction'}]}, 'retraction_or_withdrawal_flag'),
@@ -88,15 +133,21 @@ def self_test():
                     ('<A><CommentsCorrections RefType="CommentIn"/></A>', 'no_update_reported_not_clearance')]
     for xml, expected in pubmed_cases:
         assert classify_pubmed(ET.fromstring(xml)) == expected
-    print(f'{len(cases) + len(pubmed_cases)} synthetic classification tests passed')
+    assert registry_pmids({'literature': [{'pmid': '123'}, {'pmid': '123'}, {'pmid': '45'}, {'pmid': 'invalid'}]}) == ['45', '123']
+    print(f'{len(cases) + len(pubmed_cases) + 1} synthetic classification and registry tests passed')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('doi', nargs='*')
     parser.add_argument('--self-test', action='store_true')
+    parser.add_argument('--registry', help='Path to hypothesis dataset JSON')
     args = parser.parse_args()
     if args.self_test:
         self_test()
-    if args.doi:
+    if args.registry:
+        with open(args.registry, encoding='utf-8') as stream:
+            data = json.load(stream)
+        print(json.dumps(audit_registry(data, args.doi), indent=2))
+    elif args.doi:
         print(json.dumps([{'doi': d, 'crossref': audit(d), 'pubmed': audit_pubmed(d)} for d in args.doi], indent=2))
