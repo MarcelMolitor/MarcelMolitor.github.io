@@ -102,6 +102,37 @@ async def main():
                         catalog = await page.locator("main article").evaluate_all("(nodes) => nodes.map(n => ({type:n.dataset.type,cat:n.dataset.cat,text:n.textContent.toLowerCase(),title:n.querySelector('h2').textContent}))")
                         if any(row["type"] not in ("browser", "python") for row in catalog):
                             errors.append("Unclassified research tool")
+                        await page.locator(".mr-tool-overview").wait_for(state="visible", timeout=5000)
+                        runtime_buttons = page.locator(".mr-tool-overview button")
+                        if await runtime_buttons.count() != 3:
+                            errors.append("Tool runtime overview button count mismatch")
+                        for runtime in ("", "browser", "python"):
+                            button = page.locator(f'.mr-tool-overview button[data-runtime="{runtime}"]')
+                            expected = [row["title"] for row in catalog if not runtime or row["type"] == runtime]
+                            if await button.locator("strong").inner_text() != str(len(expected)):
+                                errors.append("Tool runtime overview total mismatch")
+                            await button.click()
+                            if await page.locator("#tool-type").input_value() != runtime or await cards.locator("h2").all_text_contents() != expected or await button.get_attribute("aria-pressed") != "true" or await page.locator('.mr-tool-overview button[aria-pressed="true"]').count() != 1:
+                                errors.append("Tool runtime overview selection mismatch")
+                        await page.locator("#reset-filters").click()
+                        await page.locator(".mr-category-overview").wait_for(state="visible", timeout=5000)
+                        categories = await page.locator("#cat option").evaluate_all("(nodes) => nodes.map(n => n.value)")
+                        if await page.locator("#category-shortcuts button").count() != len(categories):
+                            errors.append("Research category shortcut count mismatch")
+                        for category in categories:
+                            button = page.locator("#category-shortcuts button").filter(has_text=category or "Alle / All")
+                            if await button.count() != 1:
+                                errors.append("Research category shortcut missing")
+                                continue
+                            expected = [row["title"] for row in catalog if not category or row["cat"] == category]
+                            if await button.locator("strong").inner_text() != str(len(expected)):
+                                errors.append("Research category shortcut total mismatch")
+                            await button.click()
+                            if await page.locator("#cat").input_value() != category or await cards.locator("h2").all_text_contents() != expected or await button.get_attribute("aria-pressed") != "true" or await page.locator('#category-shortcuts button[aria-pressed="true"]').count() != 1:
+                                errors.append("Research category shortcut selection mismatch")
+                        await page.locator("#reset-filters").click()
+                        if await page.locator('.mr-tool-overview button[data-runtime=""]').get_attribute("aria-pressed") != "true" or await page.locator('#category-shortcuts button[data-category=""]').get_attribute("aria-pressed") != "true":
+                            errors.append("Overview selection did not reset")
                         for runtime in ("browser", "python"):
                             await page.locator("#tool-type").select_option(runtime)
                             expected = [row["title"] for row in catalog if row["type"] == runtime]
