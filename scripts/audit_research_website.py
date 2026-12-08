@@ -21,6 +21,8 @@ PAGES += [str(p.relative_to(ROOT)) for p in sorted((ROOT / "research-fields").gl
 for directory in ("ecs-rezeptorenkarte", "ecs-lipidnetz", "ecs-signalwege", "ecs-bioinformatik", "ecs-lesereihe", "ecs-forschungslabor"):
     PAGES += [f"{directory}/{name}" for name in ("index.html", "en.html")]
 
+PAGES += ["ecs-bioinformatik/expression.html", "ecs-bioinformatik/variants.html"]
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
