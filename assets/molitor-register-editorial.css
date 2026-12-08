@@ -1,0 +1,28 @@
+/* MOLITOR Research: register-specific editorial layer. */
+body.register-evidence{width:min(1160px,calc(100% - 32px));margin:20px auto 48px}
+.register-evidence .hero.mr-page-hero{background:linear-gradient(125deg,#fff,#eaf2fc)!important;color:#142c46!important;border:1px solid #cbdced;box-shadow:0 6px 24px #142c460a}
+.register-evidence .hero.mr-page-hero p{color:#40566e!important}
+.register-evidence .hero.mr-page-hero a{color:#0755a4!important}
+.register-evidence .hero.mr-page-hero h1{color:#142c46!important;letter-spacing:-.04em}
+.register-evidence #register-hypotheses{padding:clamp(16px,3vw,28px)}
+.register-evidence .mr-register-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:#f5f8fc;border:1px solid #d5e0ed;border-radius:14px;padding:18px;margin:16px 0}
+.register-evidence .mr-register-controls .mr-query{grid-column:1/-1}
+.register-evidence .mr-register-controls label{font-size:.875rem;font-weight:650;color:#40566e;margin:0 0 6px}
+.register-evidence .mr-register-controls input,.register-evidence .mr-register-controls select{max-width:none!important;margin:0!important;width:100%;min-height:44px;background:white;border-color:#b7c9dc}
+.register-evidence .mr-register-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 20px}
+.register-evidence .mr-register-actions #count{margin:0;color:#52647a;font-size:.9rem;font-variant-numeric:tabular-nums}
+.register-evidence #reset-register{background:white;color:#0755a4;border:1px solid #cbdced;margin:0}
+.register-evidence #reset-register:hover{background:#eaf2fc}
+.register-evidence #cards{gap:16px;align-items:stretch}
+.register-evidence #cards article{border-top:3px solid #8a9db2!important;border-radius:18px;padding:clamp(18px,3vw,26px);box-shadow:0 4px 18px #142c4608}
+.register-evidence #cards article>small:first-child{align-self:flex-start;border-radius:6px;padding:4px 9px;background:#eaf5f3;color:#176e68;font-size:.75rem;letter-spacing:.06em}
+.register-evidence #cards article h2{color:#142c46;font-size:clamp(1.15rem,2vw,1.35rem);line-height:1.35;letter-spacing:-.025em}
+.register-evidence #cards article p{color:#40566e}
+.register-evidence #cards article>p:nth-of-type(2){align-self:flex-start;background:#edf2f7;border-radius:6px;padding:6px 10px;color:#40566e;font-size:.85rem}
+.register-evidence #cards article:target{outline:3px solid #1767bd;outline-offset:3px}
+.register-evidence #cards article a{color:#0755a4;text-underline-offset:3px}
+.register-evidence #cards article .report-list{border-top:1px solid #d5e0ed}
+.register-evidence .table-scroll{border:1px solid #d5e0ed;border-radius:10px;overflow:auto;max-width:100%}
+.register-evidence .table-scroll tbody tr:nth-child(even){background:#f5f8fc}
+@media(max-width:600px){.register-evidence .mr-register-controls{grid-template-columns:1fr;padding:12px}.register-evidence .mr-register-actions{align-items:flex-start}.register-evidence #cards{grid-template-columns:1fr;gap:12px}}
+@media print{.register-evidence .mr-global-header,.register-evidence .mr-register-controls,.register-evidence .mr-register-actions{display:none!important}.register-evidence #cards{display:block}.register-evidence #cards article{break-inside:avoid;margin:12px 0;box-shadow:none}}
