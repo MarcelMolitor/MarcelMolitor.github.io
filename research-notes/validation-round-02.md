@@ -15,3 +15,7 @@ The original CSV and generating script were recovered from the research file lib
 ## Expression-level reproduction — 2026-12-08
 
 Original script executed with both recovered expression matrices and sample manifest. All 15,936 rows and six numeric columns reproduced exactly after parsing. See [reproduction report](gpr18-expression-reproduction-2026-12-08.md). No independent biological validation.
+
+## External count-matrix reproduction — 2026-12-08
+
+Recomputed baseline and QC models in GSE90046 and GSE249315 from stored count files. Human NLRC5 association attenuates after QC adjustment; mouse association strengthens. See [gpr18-external-reproduction-2026-12-08](gpr18-external-reproduction-2026-12-08.md). Donor identity and independent confirmatory validation remain open.
