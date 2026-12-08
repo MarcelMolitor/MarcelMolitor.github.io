@@ -14,3 +14,12 @@ body{background:radial-gradient(ellipse at 86% 0%,#e4edfb 0,transparent 36rem),v
 .mr-global-header a:focus-visible,.mr-page-hero a:focus-visible{outline:3px solid #1767bd;outline-offset:3px}
 @media(max-width:700px){.mr-global-header .mr-global-nav{gap:4px 10px}.mr-global-nav .mr-brand{flex-basis:100%}.mr-global-nav a{font-size:.81rem;min-height:44px}.mr-global-nav .mr-language,.mr-global-nav .mr-archive{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Match hero colors to the homepage; override legacy dark hero text rules only on opted-in panels. */
+.hero.mr-page-hero{background:linear-gradient(125deg,#fff,#eaf2fc);color:#172b43;border:1px solid #cbdced}
+.hero.mr-page-hero a,.mr-page-hero a{color:#0755a4}.mr-page-hero .kicker{color:#176e68}
+body.register-evidence>.mr-global-header{background:#fff;margin:0 0 20px;padding:0;border:1px solid var(--molitor-line);border-radius:14px}
+body.register-evidence .mr-global-nav{width:calc(100% - 24px)}
+.mr-global-nav a[aria-current="page"]{background:#eaf2fc;border-radius:8px;padding-inline:8px}
+.mr-global-nav .mr-brand small{color:#52647a}
+@media(max-width:480px){.mr-global-nav{gap:4px 8px!important}.mr-global-nav a{min-width:0}.mr-global-nav .mr-brand{margin-bottom:4px}}
