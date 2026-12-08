@@ -132,6 +132,32 @@ async def main():
                                 if abs(await card.locator("meter").evaluate("(el) => el.value")-a/b)>0.000001:
                                     errors.append("Common-position explorer meter mismatch")
                         await pair_selector.select_option("4")
+                        expected_common = []
+                        for row in common_rows:
+                            for k, fraction in enumerate(row[1:]):
+                                a,b = map(int, fraction.split("/"))
+                                expected_common.append({"pair": pair_names[k+1].strip(), "threshold_angstrom": float(row[0]), "common_positions": 263, "shared": a, "union": b, "jaccard": a/b})
+                        async with page.expect_download() as common_json_info:
+                            await page.locator("#common-export-json").click()
+                        common_json = await common_json_info.value
+                        common_payload = json.loads(Path(await common_json.path()).read_text(encoding="utf-8"))
+                        if common_payload.get("schema_version") != 1 or common_payload.get("records") != expected_common:
+                            errors.append("Common-position JSON export differs from source table")
+                        if common_payload.get("source") != "https://marcelmolitor.github.io/ecs-bioinformatik/gpr55-contact-comparison.html#common-positions" or common_payload.get("method") != "jaccard_from_recorded_common_position_fractions" or "no causal activation inference" not in common_payload.get("limitation", ""):
+                            errors.append("Common-position export provenance or limitations missing")
+                        async with page.expect_download() as common_csv_info:
+                            await page.locator("#common-export-csv").click()
+                        common_csv = await common_csv_info.value
+                        with Path(await common_csv.path()).open(encoding="utf-8", newline="") as stream:
+                            common_exported = list(csv.DictReader(stream))
+                        if len(common_exported) != len(expected_common):
+                            errors.append("Common-position CSV row count mismatch")
+                        else:
+                            for actual, expected in zip(common_exported, expected_common):
+                                if actual.get("pair") != expected["pair"] or any(float(actual[k]) != v for k,v in expected.items() if k != "pair"):
+                                    errors.append("Common-position CSV values differ from source table")
+                                if any(actual.get(k) != common_payload.get(k) for k in ("source", "method", "limitation")):
+                                    errors.append("Common-position CSV provenance differs from JSON")
                         toc_links = await page.locator(".mr-method-toc a").evaluate_all("(links) => links.map(a => ({href:a.getAttribute('href'), targets:[...document.querySelectorAll('[id]')].filter(e => '#'+e.id===a.getAttribute('href')).length}))")
                         if len(toc_links) != 10 or len({link["href"] for link in toc_links}) != 10 or any(link["targets"] != 1 for link in toc_links):
                             errors.append("Methods contents links missing or ambiguous")
