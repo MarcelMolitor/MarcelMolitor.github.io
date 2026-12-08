@@ -23,6 +23,8 @@ BOOK_PAGES = [f"/ecs-lesereihe/{name}{suffix}.html"
 PAGES += BOOK_PAGES
 CALCULATOR = "/research-notes/mol-ecs-004-sample-calculator.html"
 PAGES.append(CALCULATOR)
+GPR55_DASHBOARD = "/research-notes/gpr55-quality-dashboard.html"
+PAGES.append(GPR55_DASHBOARD)
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844},
              "compact": {"width": 320, "height": 720}}
@@ -78,6 +80,43 @@ async def main():
                     if path.startswith("/research-notes/?"):
                         await page.locator("#MOL-ECS-001").wait_for(state="attached", timeout=5000)
                     await page.screenshot(path=str(OUT / f"{device}-{i:02d}.png"), timeout=10000, animations="disabled")
+                    if path == "/research-notes/tools.html":
+                        cards = page.locator("main article:visible")
+                        total = await cards.count()
+                        await page.locator("#q").fill("zz_no_matching_tool_zz")
+                        if await cards.count() or not await page.locator("#empty-tools").is_visible():
+                            errors.append("Tool search did not display empty state")
+                        await page.locator("#reset-filters").click()
+                        if await cards.count() != total or total == 0:
+                            errors.append("Tool reset did not restore catalog")
+                        await page.locator("#cat").select_option(label="Statistik / Statistics")
+                        if not await cards.count() or await cards.count() >= total:
+                            errors.append("Tool category filter failed")
+                    if path == GPR55_DASHBOARD:
+                        register = json.loads(Path("research-notes/gpr55-quality-register.json").read_text(encoding="utf-8"))["structures"]
+                        await page.locator("#tbody tr").first.wait_for(state="visible", timeout=10000)
+                        table = page.locator("#tbody tr")
+                        if await table.count() != len(register):
+                            errors.append("Dashboard row count differs from source register")
+                        expected = sorted(register, key=lambda row: row["pdb"])
+                        actual = await table.locator("td:first-child").all_text_contents()
+                        if actual != [row["pdb"] for row in expected]:
+                            errors.append("Dashboard PDB ordering differs from register")
+                        for state in ("reported_complete", "incomplete", "unknown"):
+                            await page.locator("#filter").select_option(state)
+                            subset = [row for row in register if row["target_completeness"] == state]
+                            if await table.count() != len(subset):
+                                errors.append("Dashboard filter mismatch: " + state)
+                        await page.locator("#filter").select_option("all")
+                        await page.locator("#sort").select_option("d")
+                        actual = await table.locator("td:nth-child(3)").all_text_contents()
+                        if [float(v) for v in actual] != sorted([round(row["d_angstrom"], 6) for row in register], reverse=True):
+                            errors.append("Dashboard distance sorting or display mismatch")
+                        if await page.locator("#chart svg rect").count() != len(register):
+                            errors.append("Dashboard chart bar count differs from register")
+                        await page.locator("#lang").click()
+                        if await page.locator("html").get_attribute("lang") != "de" or "Strukturqualitätsdashboard" not in await page.locator("#title").inner_text():
+                            errors.append("Dashboard language switch failed")
                     if path == CALCULATOR:
                         result = page.locator("#result")
                         if "298" not in await result.inner_text() or "373" not in await result.inner_text():
