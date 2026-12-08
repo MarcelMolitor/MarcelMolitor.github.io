@@ -282,3 +282,8 @@ main.wrap :is(#research-projects,#research-publications,#ecs-news,#projekte){scr
  main.wrap .home-intro .molitor-hero-actions a{text-align:center;white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Research navigation: shared small-screen safeguards, 2026-12-08. */
+main.wrap .software-spotlight .ecs-learning-grid>a{min-width:0;overflow-wrap:anywhere;line-height:1.45}
+main.wrap .software-spotlight nav[aria-label] a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;text-underline-offset:3px}
+@media(max-width:600px){main.wrap .software-spotlight .ecs-learning-grid{grid-template-columns:minmax(0,1fr);gap:10px}main.wrap .software-spotlight .ecs-learning-grid>a{padding:12px 14px}main.wrap .software-spotlight .spotlight-actions a{min-height:44px;white-space:normal;overflow-wrap:anywhere}main.wrap .software-spotlight .molitor-directory summary{min-height:44px;overflow-wrap:anywhere}}
