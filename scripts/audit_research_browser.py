@@ -7,7 +7,15 @@ from playwright.async_api import async_playwright
 PAGES = ["/", "/de.html", "/research-fields/de.html",
          "/research-notes/?lang=de", "/research-notes/publications-de.html",
          "/ecs-rezeptorenkarte/", "/ecs-lipidnetz/", "/ecs-signalwege/",
-         "/ecs-forschungslabor/", "/ecs-lesereihe/", "/archiv/de.html"]
+         "/ecs-forschungslabor/", "/ecs-lesereihe/", "/archiv/de.html",
+         "/ecs-forschungslabor/en.html", "/ecs-bioinformatik/", "/ecs-bioinformatik/en.html",
+         "/ecs-bioinformatik/expression.html", "/ecs-bioinformatik/variants.html",
+         "/research-notes/microglia-research.html", "/research-notes/microglia-research-de.html",
+         "/research-notes/rs324420.html", "/research-notes/cb2-endosomal-tlr-lysosome-axis.html",
+         "/research-notes/gpr55-transcript-report.html", "/research-notes/gpr55-publication.html",
+         "/research-notes/gpr55-publication-de.html", "/research-notes/research-standards.html",
+         "/research-notes/tools.html", "/ecs-rezeptorenkarte/en.html", "/ecs-lipidnetz/en.html",
+         "/ecs-signalwege/en.html", "/ecs-lesereihe/en.html", "/archiv/index.html"]
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844}}
 OUT = Path("browser-quality")
@@ -38,6 +46,17 @@ async def main():
                         errors.append("HTTP navigation failed")
                     await page.locator("h1").first.wait_for(state="visible", timeout=5000)
                     await page.evaluate("document.fonts.ready")
+                    missing_css = await page.evaluate("""() => [...document.querySelectorAll('link[rel=stylesheet]')]
+                        .filter(l => new URL(l.href).origin === location.origin && !l.sheet).map(l => l.href)""")
+                    errors.extend("Local stylesheet not loaded: " + url for url in missing_css)
+                    if path == "/ecs-bioinformatik/variants.html":
+                        await page.locator("#results article").first.wait_for(state="visible", timeout=10000)
+                    if path.startswith("/ecs-forschungslabor/"):
+                        slider = page.locator("#half")
+                        previous = await page.locator("#curve").get_attribute("d")
+                        await slider.fill("5")
+                        if await page.locator("#curve").get_attribute("d") == previous:
+                            errors.append("Signal model did not respond to half-life change")
                     dimensions = await page.evaluate("""() => ({
                         viewport: document.documentElement.clientWidth,
                         document: document.documentElement.scrollWidth
