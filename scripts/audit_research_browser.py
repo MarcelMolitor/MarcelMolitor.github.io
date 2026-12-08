@@ -17,7 +17,8 @@ PAGES = ["/", "/de.html", "/research-fields/de.html",
          "/research-notes/tools.html", "/ecs-rezeptorenkarte/en.html", "/ecs-lipidnetz/en.html",
          "/ecs-signalwege/en.html", "/ecs-lesereihe/en.html", "/archiv/index.html"]
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
-             "mobile": {"width": 390, "height": 844}}
+             "mobile": {"width": 390, "height": 844},
+             "compact": {"width": 320, "height": 720}}
 OUT = Path("browser-quality")
 BASE = "http://127.0.0.1:8000"
 
@@ -66,6 +67,14 @@ async def main():
                     if path.startswith("/research-notes/?"):
                         await page.locator("#MOL-ECS-001").wait_for(state="attached", timeout=5000)
                     await page.screenshot(path=str(OUT / f"{device}-{i:02d}.png"), timeout=10000, animations="disabled")
+                    if path.startswith("/ecs-forschungslabor/"):
+                        search = page.locator("#query")
+                        await search.fill("zz_no_matching_study_zz")
+                        if await page.locator("#cards article:visible").count():
+                            errors.append("Study library search did not hide nonmatching cards")
+                        await search.fill("")
+                        if not await page.locator("#cards article:visible").count():
+                            errors.append("Study library search did not restore cards")
                 except Exception as exc:
                     errors.append(str(exc))
                 finally:
