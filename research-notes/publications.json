@@ -1,12 +1,11 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "publications": [
     {
       "id": "MOL-PUB-001",
       "title": "MOLITOR ECS Research: Exploratory Hypothesis Register and Literature Notes",
       "creator": "Marcel Molitor",
       "orcid": "https://orcid.org/0009-0001-4573-3131",
-      "doi": "10.5281/zenodo.24672704",
       "url": "https://zenodo.org/records/24672704",
       "version": "1.0",
       "type": "dataset",
@@ -14,20 +13,28 @@
       "peer_reviewed": false,
       "description": "AI-assisted exploratory hypothesis register; not validated scientific findings.",
       "verification_status": "pending",
-      "report_url": "https://marcelmolitor.github.io/research-notes/"
+      "report_url": "https://marcelmolitor.github.io/research-notes/",
+      "label_en": "Exploratory hypothesis register",
+      "label_de": "Exploratives Hypothesenregister",
+      "candidate_doi": "10.5281/zenodo.24672704",
+      "license_status": "review_required"
     },
     {
       "id": "MOL-PUB-002",
       "title": "GPR55 structural research report (website label; archive title pending verification)",
       "creator": "Marcel Molitor",
       "orcid": "https://orcid.org/0009-0001-4573-3131",
-      "doi": "10.5281/zenodo.24772145",
       "url": "https://zenodo.org/records/24772145",
       "report_url": "https://marcelmolitor.github.io/research-notes/gpr55-publication.html",
       "type": "dataset",
       "publication_status": "archive linked on website; external metadata verification pending",
       "verification_status": "pending",
-      "peer_reviewed": false
+      "peer_reviewed": false,
+      "label_en": "GPR55 structural descriptors",
+      "label_de": "GPR55-Strukturdeskriptoren",
+      "candidate_doi": "10.5281/zenodo.24772145",
+      "license_status": "review_required",
+      "report_url_de": "https://marcelmolitor.github.io/research-notes/gpr55-publication-de.html"
     },
     {
       "id": "MOL-PUB-003",
@@ -39,6 +46,39 @@
       "type": "dataset",
       "publication_status": "archive candidate linked on website; external metadata verification pending",
       "verification_status": "pending",
+      "peer_reviewed": false,
+      "label_en": "GPR55 single-cell RNA",
+      "label_de": "GPR55-Einzelzell-RNA",
+      "license_status": "review_required"
+    },
+    {
+      "id": "MOL-PUB-004",
+      "title": "GPR55 · GPR65 · ATP6V0E2",
+      "label_en": "GPR55 · GPR65 · ATP6V0E2",
+      "label_de": "GPR55 · GPR65 · ATP6V0E2",
+      "creator": "Marcel Molitor",
+      "orcid": "https://orcid.org/0009-0001-4573-3131",
+      "type": "report",
+      "report_url": "https://marcelmolitor.github.io/research-notes/gse173337-network-audit-2026-12-06/",
+      "report_date": "2026-12-06",
+      "publication_status": "exploratory website report",
+      "verification_status": "pending",
+      "license_status": "review_required",
+      "peer_reviewed": false
+    },
+    {
+      "id": "MOL-PUB-005",
+      "title": "NAPEPLD–FAAH enzyme transcripts",
+      "label_en": "NAPEPLD–FAAH enzyme transcripts",
+      "label_de": "NAPEPLD–FAAH-Enzymtranskripte",
+      "creator": "Marcel Molitor",
+      "orcid": "https://orcid.org/0009-0001-4573-3131",
+      "type": "report",
+      "report_url": "https://marcelmolitor.github.io/ecs-hypothesen/ecs-enzyme-codetection-cross-dataset-report.md",
+      "report_date": null,
+      "publication_status": "draft report",
+      "verification_status": "pending",
+      "license_status": "review_required",
       "peer_reviewed": false
     }
   ]

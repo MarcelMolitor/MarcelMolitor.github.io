@@ -13,3 +13,5 @@ For every new research result, use a stable research ID, document the source acc
 8. Check GitHub Actions and Pages deployment; report live HTTP verification separately. Communicate only supported claims, using report links and review status; social drafts follow AGENTS.md.
 
 Each agent run should report actual changed files, commit/PR, tests, deployment status, DOI/ORCID verification and blockers. If no changes are justified, report why. Do not generate duplicate releases or unverified scientific claims.
+
+Update both catalog pages and citation exports with the registry. For archive candidates run `python3 research-notes/build_publication_archive.py --ref COMMIT --version VERSION --id ID --manifest reviewed-files.json --output candidate.zip`. Manifest is a JSON array with path, license, rights_reviewed fields. Apply CC BY 4.0 only after rights review; code and third-party data require separate review. No external deposit without approval.
