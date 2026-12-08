@@ -2,6 +2,8 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from collections import Counter
+from functools import lru_cache
+from urllib.parse import urljoin, urlsplit, unquote
 import json
 import sys
 import xml.etree.ElementTree as ET
@@ -29,10 +31,13 @@ class Page(HTMLParser):
         self.viewport = False
         self.canonicals = []
         self.stylesheets = []
+        self.links = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if a.get("id"):
             self.ids[a["id"]] += 1
+        if tag == "a" and a.get("href"):
+            self.links.append(a["href"])
         if tag == "a" and (a.get("href") or "").startswith("#") and len(a["href"]) > 1:
             self.anchors.append(a["href"][1:])
         if tag == "html":
@@ -46,6 +51,43 @@ class Page(HTMLParser):
         if tag == "link" and a.get("rel") == "canonical":
             self.canonicals.append(a.get("href"))
 
+# Separate GitHub Pages repositories are not present in this checkout.
+EXTERNAL_PROJECTS = {"ecs-food-atlas", "ecs-wissensatlas", "ecs-tonus-check",
+                     "ecs-evidenzatlas", "sprachwerk-uebersetzer"}
+
+@lru_cache(maxsize=None)
+def parse_page(file):
+    page = Page()
+    page.feed(file.read_text(encoding="utf-8"))
+    page.close()
+    return page
+
+def cross_page_warnings(name, page):
+    warnings = set()
+    for href in page.links:
+        if href.startswith("#"):
+            continue
+        try:
+            url = urlsplit(urljoin("https://marcelmolitor.github.io/" + name, href))
+        except ValueError:
+            warnings.add("Malformed link: " + href)
+            continue
+        if url.scheme not in ("http", "https") or url.netloc != "marcelmolitor.github.io":
+            continue
+        path = unquote(url.path).lstrip("/")
+        if path.split("/", 1)[0] in EXTERNAL_PROJECTS:
+            continue
+        target = ROOT / path
+        if url.path.endswith("/") or target.is_dir():
+            target = target / "index.html"
+        if not target.is_file():
+            warnings.add("Local link target absent from checkout: " + href)
+        elif url.fragment and target.suffix.lower() == ".html":
+            fragment = unquote(url.fragment)
+            if fragment not in parse_page(target).ids:
+                warnings.add("Cross-page static fragment not found (may be dynamic): " + href)
+    return sorted(warnings)
+
 def audit():
     rows = []
     for name in PAGES:
@@ -53,9 +95,7 @@ def audit():
         if not file.is_file():
             rows.append({"page": name, "errors": ["File missing"], "warnings": []})
             continue
-        page = Page()
-        page.feed(file.read_text(encoding="utf-8"))
-        page.close()
+        page = parse_page(file)
         errors = []
         warnings = []
         for duplicate in sorted(k for k, v in page.ids.items() if v > 1):
@@ -75,6 +115,7 @@ def audit():
                 target = ROOT / href.split("?", 1)[0].split("#", 1)[0].lstrip("/")
                 if not target.is_file():
                     errors.append(f"Missing local stylesheet: {href}")
+        warnings.extend(cross_page_warnings(name, page))
         rows.append({"page": name, "errors": errors, "warnings": warnings})
     try:
         tree = ET.parse(ROOT / "sitemap.xml")
