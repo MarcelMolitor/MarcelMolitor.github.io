@@ -62,6 +62,22 @@ def parse_page(file):
     page.close()
     return page
 
+@lru_cache(maxsize=None)
+def dynamic_register_ids(target):
+    """Recognize only IDs declared in the register's JSON-backed card data."""
+    if target != ROOT / "research-notes/index.html":
+        return frozenset()
+    source = target.read_text(encoding="utf-8")
+    marker = "const rows="
+    if marker not in source or "a.id=r[0]" not in source:
+        return frozenset()
+    try:
+        rows, _ = json.JSONDecoder().raw_decode(source.split(marker, 1)[1].lstrip())
+        return frozenset(row[0] for row in rows
+                         if isinstance(row, list) and row and isinstance(row[0], str))
+    except (ValueError, TypeError):
+        return frozenset()
+
 def cross_page_warnings(name, page):
     warnings = set()
     for href in page.links:
@@ -84,7 +100,7 @@ def cross_page_warnings(name, page):
             warnings.add("Local link target absent from checkout: " + href)
         elif url.fragment and target.suffix.lower() == ".html":
             fragment = unquote(url.fragment)
-            if fragment not in parse_page(target).ids:
+            if fragment not in parse_page(target).ids and fragment not in dynamic_register_ids(target):
                 warnings.add("Cross-page static fragment not found (may be dynamic): " + href)
     return sorted(warnings)
 
