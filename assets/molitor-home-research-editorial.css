@@ -69,3 +69,28 @@ body>footer .foot{border-top:1px solid #d5e0ed;color:#52647a!important;gap:8px 1
 body>footer a:focus-visible,body>header a:focus-visible{outline:3px solid #1767bd;outline-offset:3px}
 @media(max-width:600px){body>footer .molitor-footer-brand{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}body>footer .molitor-footer-brand>div{grid-column:1/-1}body>footer :is(.molitor-footer-brand,.foot) a{min-height:44px}body>header .navlinks a{white-space:normal}}
 @media(max-width:360px){body>footer .molitor-footer-brand{grid-template-columns:1fr}}
+
+/* Literature radar: use the same editorial system as the hypothesis register. */
+main.wrap #ecs-news{background:#fff!important;border:1px solid #d5e0ed!important;border-radius:20px;padding:clamp(16px,3vw,30px);color:#142c46}
+main.wrap #ecs-news .research-mast{background:linear-gradient(125deg,#fff,#eaf2fc)!important;border:1px solid #cbdced;color:#142c46!important;border-radius:16px}
+main.wrap #ecs-news .research-mast h2{color:#142c46!important;letter-spacing:-.03em}
+main.wrap #ecs-news .research-mast p{color:#40566e!important}
+main.wrap #ecs-news .research-mast .research-kicker{color:#176e68!important;font-weight:700;font-size:.75rem;letter-spacing:.08em}
+main.wrap #ecs-news .research-mast svg{color:#176e68!important}
+#ecs-news #radar-controls,#ecs-news #radar-extra{background:#f5f8fc!important;border-color:#d5e0ed!important;border-radius:14px;min-width:0}
+#ecs-news #radar-extra label:has(#radar-oa){display:flex;align-items:center;gap:8px;min-height:44px}
+#ecs-news #radar-oa{width:18px;height:18px;accent-color:#0755a4;flex:none}
+#ecs-news #radar-refresh{background:#0755a4!important;border-color:#0755a4!important;color:white!important}
+#ecs-news :is(#radar-export,#radar-reset,.radar-paper-actions button){background:#fff!important;border:1px solid #cbdced!important;border-radius:8px;color:#0755a4!important;min-height:44px;font-weight:650}
+#ecs-news .radar-paper-actions button[aria-pressed="true"]{background:#eaf5f3!important;border-color:#cce5e1!important;color:#176e68!important}
+#ecs-news .radar-metrics>div{background:#f5f8fc!important;border:1px solid #d5e0ed!important;border-radius:12px;box-shadow:none}
+#ecs-news .radar-metrics strong{color:#142c46!important;line-height:1.2;font-variant-numeric:tabular-nums}
+#ecs-news .radar-metrics span{color:#52647a!important}
+#ecs-news .radar-chart,#ecs-news #radar-library{background:#fff!important;border:1px solid #d5e0ed!important;border-radius:14px;padding:16px}
+#ecs-news #ecs-papers{padding:0;list-style:none;display:grid;gap:12px}
+#ecs-news #ecs-papers>li{background:#fff!important;border:1px solid #d5e0ed!important;border-left:3px solid #176e68!important;border-radius:12px;padding:clamp(14px,2vw,20px);min-width:0;overflow-wrap:anywhere;line-height:1.65;color:#40566e!important}
+#ecs-news #ecs-papers>li a{color:#0755a4!important;text-underline-offset:3px}
+#ecs-news #ecs-papers>li details{margin-top:12px;border-top:1px solid #d5e0ed;padding-top:8px}
+#ecs-news #ecs-papers>li summary{min-height:44px;align-content:center;color:#142c46;font-weight:650}
+#ecs-news .research-note{color:#52647a!important;font-size:.875rem;line-height:1.6}
+@media(max-width:600px){main.wrap #ecs-news{padding:12px}#ecs-news .radar-chart,#ecs-news #radar-library{padding:12px}#ecs-news #ecs-papers>li{padding:14px}}
