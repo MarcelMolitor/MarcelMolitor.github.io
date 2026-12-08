@@ -1,0 +1,36 @@
+{
+  "id": "MOL-ECS-007",
+  "status": "unvalidated",
+  "scope": "targeted abstract screening",
+  "sources": [
+    {
+      "pmid": "28854168",
+      "year": 2017,
+      "model": "cell assays and mice",
+      "finding": "Microbial N-acyl amides activate GPR119; metabolic hormone and glucose responses in experimental models."
+    },
+    {
+      "pmid": "31690638",
+      "model": "germ-free and conventional mice; fecal microbiota transplantation",
+      "finding": "Intestinal endocannabinoidome differs with microbial status."
+    },
+    {
+      "pmid": "32795503",
+      "model": "germ-free mouse brain LC-MS/MS and qPCR",
+      "finding": "Brain endocannabinoidome altered across age and sex contexts."
+    },
+    {
+      "pmid": "42203173",
+      "year": 2026,
+      "model": "germ-free mice colonized with indole-producing E. coli",
+      "finding": "Gpr55 increased in amygdala, Gpr18 decreased in ileum, Cnr2 increased in colon, Gpr119 decreased in cecum. Indoxyl sulfate detected in plasma and liver, not brain."
+    },
+    {
+      "pmcid": "PMC10186685",
+      "doi": "10.1186/s12944-023-01823-1",
+      "model": "DNBS colitis in germ-free, conventional and antibiotic-treated mice",
+      "finding": "Reduced inflammation with altered lipid mediators in germ-free mice; antibiotic depletion differed from germ-free condition."
+    }
+  ],
+  "raw_data_obtained": false
+}
