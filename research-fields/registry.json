@@ -39,7 +39,20 @@
       ],
       "legacy_food_hypotheses": [
         "MOL-ECS-H003"
-      ]
+      ],
+      "next_step": {
+        "status": "proposed",
+        "de": [
+          "Externe GPR55-Strukturen als Testmenge getrennt halten.",
+          "M274–F239 mit etablierten Konformationsdeskriptoren vergleichen; lokale Kartenqualität und Ligandenabhängigkeit dokumentieren.",
+          "Keine Verbesserung gegenüber der Vergleichsmetrik oder instabile Ergebnisse bei Ausschluss einzelner Modelle."
+        ],
+        "en": [
+          "Hold out external GPR55 structures as a separate test set.",
+          "Compare M274–F239 with established conformational descriptors; document local map quality and ligand dependence.",
+          "No improvement over the comparator or instability after excluding individual models."
+        ]
+      }
     },
     {
       "id": "ECS-02",
@@ -67,7 +80,8 @@
         {
           "path_de": "research-notes/microglia-research-de.html",
           "path_en": "research-notes/microglia-research.html",
-          "publication_id": "MOL-PUB-003"
+          "publication_id": "MOL-PUB-003",
+          "related_publication_report": "research-notes/gpr55-transcript-report.html"
         },
         {
           "path_de": "research-notes/cb2-endosomal-tlr-lysosome-axis.html",
@@ -90,7 +104,20 @@
           "publication_id": "MOL-PUB-004"
         }
       ],
-      "legacy_food_hypotheses": []
+      "legacy_food_hypotheses": [],
+      "next_step": {
+        "status": "proposed",
+        "de": [
+          "ISG15 und lysosomale Kandidatengene in unabhängigen, möglichst genetisch passenden Mikroglia-Datensätzen prüfen.",
+          "Stimulus, Genotyp und biologische Replikate vor der Analyse verifizieren; Interaktionen und Unsicherheit berichten.",
+          "Uneinheitliche Richtung oder fehlende Präzision; keine kausale CB2-Zuordnung bei konfundiertem Design."
+        ],
+        "en": [
+          "Examine ISG15 and lysosomal candidates in independent, preferably genetically matched microglia datasets.",
+          "Verify stimulus, genotype and biological replicates before analysis; report interactions and uncertainty.",
+          "Inconsistent direction or insufficient precision; no causal CB2 attribution in a confounded design."
+        ]
+      }
     },
     {
       "id": "ECS-03",
@@ -128,7 +155,20 @@
       ],
       "legacy_food_hypotheses": [
         "MOL-ECS-H004"
-      ]
+      ],
+      "next_step": {
+        "status": "proposed",
+        "de": [
+          "NAPEPLD–FAAH und DAGLB–MGLL unter vergleichbarer Zellselektion und Sequenziertiefe prüfen.",
+          "Gemeinsame Transkriptnachweise nach Spender und Tiefe stratifizieren; Rohanteile und adjustierte Ergebnisse getrennt berichten.",
+          "Der beobachtete Überschuss bleibt nach technischer Kontrolle nicht bestehen; keine Aussage über Enzymaktivität."
+        ],
+        "en": [
+          "Examine NAPEPLD–FAAH and DAGLB–MGLL under comparable cell selection and sequencing depth.",
+          "Stratify joint transcript detection by donor and depth; report raw and adjusted results separately.",
+          "The observed excess does not persist after technical adjustment; no inference on enzyme activity."
+        ]
+      }
     },
     {
       "id": "ECS-04",
@@ -156,7 +196,20 @@
           "publication_id": null
         }
       ],
-      "legacy_food_hypotheses": []
+      "legacy_food_hypotheses": [],
+      "next_step": {
+        "status": "proposed",
+        "de": [
+          "Genotypbezogene FAAH-Protein- und Aktivitätsmessungen unabhängig überprüfen.",
+          "CC, AC und AA getrennt auswerten, Messgewebe und Unsicherheit dokumentieren.",
+          "Keine konsistente genotypbezogene Abstufung oder unzureichende Daten zur Unterscheidung der Modelle."
+        ],
+        "en": [
+          "Independently verify genotype-stratified FAAH protein and activity measurements.",
+          "Assess CC, AC and AA separately, documenting tissue and uncertainty.",
+          "No consistent genotype-dependent gradient or insufficient data to distinguish models."
+        ]
+      }
     },
     {
       "id": "ECS-05",
@@ -202,7 +255,20 @@
           "publication_id": null
         }
       ],
-      "legacy_food_hypotheses": []
+      "legacy_food_hypotheses": [],
+      "next_step": {
+        "status": "proposed",
+        "de": [
+          "TREM2–PLCγ2–2-AG als funktionelle und transkriptomische Evidenz getrennt untersuchen.",
+          "Primärquellen und Messzeitpunkte abgleichen; unterschiedliche Perturbationen nicht zusammenpoolen.",
+          "Keine gemeinsame zeitliche oder funktionelle Signatur unter vergleichbaren Bedingungen."
+        ],
+        "en": [
+          "Examine functional and transcriptomic evidence for TREM2–PLCγ2–2-AG separately.",
+          "Verify primary sources and measurement times; do not pool distinct perturbations.",
+          "No common temporal or functional signature under comparable conditions."
+        ]
+      }
     },
     {
       "id": "ECS-06",
@@ -233,7 +299,20 @@
         "MOL-ECS-H001",
         "MOL-ECS-H002",
         "MOL-ECS-H002a"
-      ]
+      ],
+      "next_step": {
+        "status": "proposed",
+        "de": [
+          "Genistein–FAAH: freie Exposition und Assaybedingungen anhand der Primärliteratur abgleichen.",
+          "Gesamt- und ungebundene Konzentrationen, Metaboliten und Zielaktivität getrennt dokumentieren.",
+          "Keine passende Expositions-Aktivitäts-Messung; keine Ableitung einer wirksamen Ernährungsintervention."
+        ],
+        "en": [
+          "Genistein–FAAH: compare free exposure and assay conditions using primary literature.",
+          "Document total and unbound concentrations, metabolites and target activity separately.",
+          "No matched exposure–activity measurement; no inference of an effective dietary intervention."
+        ]
+      }
     }
   ],
   "cross_cutting_publications": [
