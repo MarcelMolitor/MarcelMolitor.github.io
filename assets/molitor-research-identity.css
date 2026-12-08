@@ -23,3 +23,20 @@ body.register-evidence .mr-global-nav{width:calc(100% - 24px)}
 .mr-global-nav a[aria-current="page"]{background:#eaf2fc;border-radius:8px;padding-inline:8px}
 .mr-global-nav .mr-brand small{color:#52647a}
 @media(max-width:480px){.mr-global-nav{gap:4px 8px!important}.mr-global-nav a{min-width:0}.mr-global-nav .mr-brand{margin-bottom:4px}}
+
+/* Shared wordmark, navigation and editorial typography refinement. */
+.mr-global-header .mr-global-nav{column-gap:clamp(10px,1.3vw,20px);row-gap:6px;min-height:68px}
+.mr-global-nav .mr-brand{min-width:max-content;flex-shrink:0;padding:4px 12px 4px 0}
+.mr-global-nav .mr-brand strong{letter-spacing:.14em;line-height:1.15;font-size:19px;color:#142c46}
+.mr-global-nav .mr-brand small{letter-spacing:.14em;font-size:10px;font-weight:650;color:#52647a!important}
+.mr-global-nav a:not(.mr-brand){border-radius:8px;transition:background-color .15s ease,color .15s ease;padding-inline:8px}
+.mr-global-nav a:not(.mr-brand):hover{background:#edf4fc;color:#0755a4!important;text-decoration:none}
+.mr-global-nav a[aria-current]:not([aria-current="false"]){background:#e5eef9;color:#0755a4!important}
+.mr-page-hero{position:relative;overflow-wrap:anywhere;border-radius:20px;box-shadow:0 6px 24px #142c460a}
+.mr-page-hero h1{font-weight:750;letter-spacing:-.04em;text-wrap:balance}
+.mr-page-hero p{color:#40566e;margin-block:10px 0}
+.mr-page-hero :is(.kicker,.mr-kicker){display:inline-block;border:1px solid #cce5e1;border-radius:6px;padding:4px 9px;background:#eaf5f3;color:#176e68;font-weight:700;letter-spacing:.1em}
+.mr-page-hero a.mr-field-register{color:white!important;background:#0755a4}
+@media(max-width:700px){.mr-global-nav .mr-brand{min-width:0;flex-basis:100%}.mr-global-header .mr-global-nav{min-height:0;padding-block:10px}.mr-global-nav a:not(.mr-brand){padding-inline:7px}.mr-page-hero h1{text-wrap:pretty}}
+@media(prefers-reduced-motion:reduce){.mr-global-nav a{transition:none!important}}
+@media print{.mr-global-header{display:none!important}.mr-page-hero{box-shadow:none;background:white!important;color:#142c46!important}.mr-page-hero h1{color:#142c46!important}}
