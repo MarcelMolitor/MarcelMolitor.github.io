@@ -16,6 +16,10 @@ PAGES = ["/", "/de.html", "/research-fields/de.html",
          "/research-notes/gpr55-publication-de.html", "/research-notes/research-standards.html",
          "/research-notes/tools.html", "/ecs-rezeptorenkarte/en.html", "/ecs-lipidnetz/en.html",
          "/ecs-signalwege/en.html", "/ecs-lesereihe/en.html", "/archiv/index.html"]
+BOOK_PAGES = [f"/ecs-lesereihe/{name}{suffix}.html"
+              for name in ("ecs-grundlagen", "ecs-darm", "ecs-rezeptoren")
+              for suffix in ("", "-en")]
+PAGES += BOOK_PAGES
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844},
              "compact": {"width": 320, "height": 720}}
@@ -67,6 +71,26 @@ async def main():
                     if path.startswith("/research-notes/?"):
                         await page.locator("#MOL-ECS-001").wait_for(state="attached", timeout=5000)
                     await page.screenshot(path=str(OUT / f"{device}-{i:02d}.png"), timeout=10000, animations="disabled")
+                    if path in BOOK_PAGES:
+                        theme = page.locator("#theme, #theme-toggle")
+                        initial_dark = await page.locator("body").evaluate("(el) => el.classList.contains('dark')")
+                        await theme.click()
+                        changed_dark = await page.locator("body").evaluate("(el) => el.classList.contains('dark')")
+                        if initial_dark == changed_dark:
+                            errors.append("Book theme toggle did not change mode")
+                        await page.screenshot(path=str(OUT / f"{device}-{i:02d}-alternate-theme.png"), timeout=10000, animations="disabled")
+                        await theme.click()
+                        initial_size = await page.locator("body").evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)")
+                        larger = page.locator("#larger, #font-larger")
+                        smaller = page.locator("#smaller, #font-smaller")
+                        await larger.click()
+                        new_size = await page.locator("body").evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)")
+                        if new_size <= initial_size:
+                            errors.append("Book font enlargement did not increase font size")
+                        await smaller.click()
+                        restored_size = await page.locator("body").evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)")
+                        if restored_size != initial_size:
+                            errors.append("Book font size did not restore")
                     if path.startswith("/ecs-forschungslabor/"):
                         search = page.locator("#query")
                         await search.fill("zz_no_matching_study_zz")
