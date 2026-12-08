@@ -15,3 +15,6 @@ Run preview for the exact deposit ID; download the result artifact and review th
 Review the public record and reconcile the corresponding registry entry, remove candidate_doi only after the association is established, set verified_on and verification_source, then run generate_publications.py and validate_publications.py. Commit the registry and generated outputs together. Verify the Pages deployment. ORCID writing requires its own authorized connection; the Zenodo token does not authorize ORCID. Do not claim automatic ORCID updates.
 
 References: https://developers.zenodo.org/ (REST API, authentication, deposit, files, publish).
+
+## Public metrics and ORCID audit
+The daily `publication-metrics.yml` workflow reads only public Zenodo and ORCID endpoints, writes `publication-metrics.json`, and reports public DOI matches. It does not write to ORCID or Zenodo. DataCite handles authorized ORCID updates. Missing public DOI matches are not proof of missing private works. Temporary failures retain previous counters and mark them stale; the workflow reports failure. The publication catalog loads the snapshot. GitHub token pushes may not trigger a branch-based Pages rebuild; if so, use a dedicated Pages deployment or manually rebuild until configured. No secrets are passed to this workflow.

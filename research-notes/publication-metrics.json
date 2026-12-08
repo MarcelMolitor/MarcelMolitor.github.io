@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "checked_at": null,
+  "orcid": "0009-0001-4573-3131",
+  "orcid_api_status": "not_checked",
+  "records": [
+    {
+      "id": "MOL-PUB-001",
+      "doi": "10.5281/zenodo.24672704",
+      "label_en": "Exploratory hypothesis register",
+      "label_de": "Exploratives Hypothesenregister",
+      "orcid_status": "unavailable",
+      "zenodo_status": "stale",
+      "stats": {
+        "views": 32,
+        "downloads": 11
+      },
+      "stats_checked_at": "2026-12-08T00:34:11.663394+00:00"
+    },
+    {
+      "id": "MOL-PUB-002",
+      "doi": "10.5281/zenodo.24772145",
+      "label_en": "GPR55 structural descriptors",
+      "label_de": "GPR55-Strukturdeskriptoren",
+      "orcid_status": "unavailable",
+      "zenodo_status": "stale",
+      "stats": {
+        "views": 31,
+        "downloads": 21
+      },
+      "stats_checked_at": "2026-12-08T00:34:11.663394+00:00"
+    },
+    {
+      "id": "MOL-PUB-003",
+      "doi": "10.5281/zenodo.24850339",
+      "label_en": "GPR55 single-cell RNA",
+      "label_de": "GPR55-Einzelzell-RNA",
+      "orcid_status": "unavailable",
+      "zenodo_status": "stale",
+      "stats": {
+        "views": 9,
+        "downloads": 4
+      },
+      "stats_checked_at": "2026-12-08T00:34:11.663394+00:00"
+    }
+  ]
+}

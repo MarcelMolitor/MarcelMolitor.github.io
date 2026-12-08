@@ -1,0 +1,45 @@
+name: Public publication metrics and ORCID audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'research-notes/sync_publication_metrics.py'
+      - 'research-notes/publication-metrics.js'
+      - 'research-notes/publications.json'
+      - '.github/workflows/publication-metrics.yml'
+permissions:
+  contents: write
+concurrency:
+  group: publication-metrics
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m py_compile research-notes/sync_publication_metrics.py
+      - name: Fetch public records
+        id: fetch
+        continue-on-error: true
+        run: python3 research-notes/sync_publication_metrics.py
+      - name: Validate metrics snapshot
+        run: python3 -m json.tool research-notes/publication-metrics.json > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: publication-metrics
+          path: research-notes/publication-metrics.json
+      - name: Save public snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research-notes/publication-metrics.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh public Zenodo and ORCID metrics"
+          git push origin HEAD:main
+      - name: Report incomplete external checks
+        if: steps.fetch.outcome != 'success'
+        run: exit 1
