@@ -84,6 +84,32 @@ async def main():
                         publications = await pub_cards.evaluate_all("(nodes) => nodes.map(n => ({id:n.id,status:n.dataset.publicationStatus,text:n.textContent.toLowerCase()}))")
                         if not publications or any(p["status"] not in ("archived", "preliminary") for p in publications):
                             errors.append("Publication status data missing or invalid")
+                        overview = page.locator(".mr-publication-overview button")
+                        if await overview.count() != 3:
+                            errors.append("Publication overview card count mismatch")
+                        for value in ("", "archived", "preliminary"):
+                            button = page.locator(f'.mr-publication-overview button[data-status="{value}"]')
+                            expected_ids = [p["id"] for p in publications if not value or p["status"] == value]
+                            if await button.locator("strong").inner_text() != str(len(expected_ids)):
+                                errors.append("Publication overview total mismatch")
+                            await button.click()
+                            if await page.locator("#publication-status").input_value() != value or await visible_pubs.evaluate_all("(nodes) => nodes.map(n => n.id)") != expected_ids or await button.get_attribute("aria-pressed") != "true" or await page.locator('.mr-publication-overview button[aria-pressed="true"]').count() != 1:
+                                errors.append("Publication overview selection mismatch")
+                        await page.locator("#publication-reset").click()
+                        sort_records = await pub_cards.evaluate_all("(nodes) => nodes.map(n => ({id:n.id,title:n.querySelector('h2').textContent,date:n.querySelector('.mr-pub-meta').textContent.match(/[0-9]{4}-[0-9]{2}-[0-9]{2}/)?.[0]||''}))")
+                        dated = [p for p in sort_records if p["date"]]
+                        undated = [p["id"] for p in sort_records if not p["date"]]
+                        expected_orders = {
+                            "newest": [p["id"] for p in sorted(dated,key=lambda p:p["date"],reverse=True)] + undated,
+                            "oldest": [p["id"] for p in sorted(dated,key=lambda p:p["date"])] + undated,
+                            "title": await page.evaluate("(records) => records.slice().sort((a,b)=>a.title.localeCompare(b.title,document.documentElement.lang,{sensitivity:'base',numeric:true})).map(p=>p.id)", sort_records),
+                            "": [p["id"] for p in sort_records],
+                        }
+                        for order, expected_ids in expected_orders.items():
+                            await page.locator("#publication-sort").select_option(order)
+                            if await pub_cards.evaluate_all("(nodes) => nodes.map(n => n.id)") != expected_ids:
+                                errors.append("Publication sorting mismatch: "+order)
+                        await page.locator("#publication-reset").click()
                         for status in ("", "archived", "preliminary"):
                             await page.locator("#publication-status").select_option(status)
                             for term in ("", "GPR55", "zz_no_matching_publication_zz"):
@@ -108,13 +134,14 @@ async def main():
                         await page.evaluate("() => history.replaceState(null,'',location.pathname+location.search)")
                         await page.locator("#publication-search").fill("GPR55")
                         await page.locator("#publication-status").select_option("archived")
-                        params = {"q": "GPR55", "status": "archived"}
+                        await page.locator("#publication-sort").select_option("newest")
+                        params = {"q": "GPR55", "status": "archived", "sort": "newest"}
                         if await page.evaluate("() => Object.fromEntries(new URL(location.href).searchParams)") != params:
                             errors.append("Publication URL filter parameters mismatch")
                         saved_ids = await visible_pubs.evaluate_all("(nodes) => nodes.map(n => n.id)")
                         await page.reload(wait_until="domcontentloaded")
                         await page.locator("#publication-filters").wait_for(state="visible", timeout=5000)
-                        if await page.locator("#publication-search").input_value() != "GPR55" or await page.locator("#publication-status").input_value() != "archived" or await visible_pubs.evaluate_all("(nodes) => nodes.map(n => n.id)") != saved_ids:
+                        if await page.locator("#publication-search").input_value() != "GPR55" or await page.locator("#publication-status").input_value() != "archived" or await page.locator("#publication-sort").input_value() != "newest" or await visible_pubs.evaluate_all("(nodes) => nodes.map(n => n.id)") != saved_ids:
                             errors.append("Publication URL reload did not restore filters")
                         await page.evaluate("() => Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new Error('test denial')}}})")
                         await page.locator("#publication-share").click()
@@ -122,11 +149,11 @@ async def main():
                         if await page.locator("#publication-filter-link").input_value() != page.url:
                             errors.append("Publication share fallback differs from current URL")
                         await page.locator("#publication-reset").click()
-                        if await page.evaluate("() => ['q','status'].some(k=>new URL(location.href).searchParams.has(k))") or await visible_pubs.count() != len(publications):
+                        if await page.evaluate("() => ['q','status','sort'].some(k=>new URL(location.href).searchParams.has(k))") or await visible_pubs.count() != len(publications):
                             errors.append("Publication reset did not clear URL filters")
-                        await page.goto(BASE+path+"?status=invalid",wait_until="domcontentloaded")
+                        await page.goto(BASE+path+"?status=invalid&sort=invalid",wait_until="domcontentloaded")
                         await page.locator("#publication-filters").wait_for(state="visible",timeout=5000)
-                        if await page.locator("#publication-status").input_value() or await visible_pubs.count() != len(publications):
+                        if await page.locator("#publication-status").input_value() or await page.locator("#publication-sort").input_value() or await visible_pubs.count() != len(publications):
                             errors.append("Invalid publication status was not ignored")
                         await page.goto(BASE+path+"?q=zz_no_matching_publication_zz#"+target,wait_until="domcontentloaded")
                         await page.locator("#"+target).wait_for(state="visible",timeout=5000)
