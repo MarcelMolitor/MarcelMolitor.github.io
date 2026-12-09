@@ -26,3 +26,26 @@ body.register-evidence{width:min(1160px,calc(100% - 32px));margin:20px auto 48px
 .register-evidence .table-scroll tbody tr:nth-child(even){background:#f5f8fc}
 @media(max-width:600px){.register-evidence .mr-register-controls{grid-template-columns:1fr;padding:12px}.register-evidence .mr-register-actions{align-items:flex-start}.register-evidence #cards{grid-template-columns:1fr;gap:12px}}
 @media print{.register-evidence .mr-global-header,.register-evidence .mr-register-controls,.register-evidence .mr-register-actions{display:none!important}.register-evidence #cards{display:block}.register-evidence #cards article{break-inside:avoid;margin:12px 0;box-shadow:none}}
+
+/* Editorial consistency with the research programme and open-data catalogue. */
+.register-evidence #register-overview .register-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.register-evidence #register-overview .register-fields a{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:88px;padding:16px;border:1px solid #d5e0ed;border-radius:12px;background:#fff;color:#142c46;text-decoration:none;overflow-wrap:anywhere;min-width:0}
+.register-evidence #register-overview .register-fields a small{font-size:.75rem;color:#176e68;letter-spacing:.06em;font-weight:650}
+.register-evidence #register-overview .register-fields a strong{line-height:1.4;font-size:1rem}
+.register-evidence #register-overview .register-fields a:hover,.register-evidence #register-overview .register-fields a:focus-visible{background:#eaf2fc;border-color:#1767bd}
+.register-evidence #register-overview .register-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.register-evidence #register-overview .register-actions a{display:inline-flex;align-items:center;min-height:44px;background:white;color:#0755a4;border:1px solid #b7c9dc;border-radius:8px;padding:8px 12px;text-decoration:none}
+.register-evidence #cards article>a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;line-height:1.45}
+.register-evidence #cards article .report-list{width:100%;min-width:0;padding:12px 0 0;margin-top:12px}
+.register-evidence #cards article .report-list summary{min-height:44px;color:#0755a4;font-weight:650;cursor:pointer}
+.register-evidence #cards article .report-list ul{padding-left:20px;max-height:28rem;overflow:auto;overscroll-behavior:contain}
+.register-evidence #cards article .report-list li{padding:8px 0;border-bottom:1px solid #d5e0ed;overflow-wrap:anywhere}
+.register-evidence #cards article .report-list a{display:inline-block;padding:6px 0}
+.register-evidence #atlas-search-results{background:#f5f8fc;border:1px solid #d5e0ed;border-radius:14px;padding:clamp(14px,3vw,24px);margin-top:24px}
+.register-evidence #atlas-search-list{list-style:none;padding:0;margin:12px 0}
+.register-evidence #atlas-search-list li{padding:10px 0;border-bottom:1px solid #d5e0ed;overflow-wrap:anywhere}
+.register-evidence #atlas-search-list a{font-weight:550;display:inline-block;min-height:32px}
+.register-evidence #atlas-search-list small{color:#52647a}
+@media(max-width:850px){.register-evidence #register-overview .register-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.register-evidence #register-overview .register-fields{grid-template-columns:1fr}.register-evidence #register-overview .register-fields a{min-height:64px;padding:12px}.register-evidence #register-overview .register-actions a{width:100%}.register-evidence #cards article .report-list ul{padding-left:16px}}
+@media print{.register-evidence #cards article .report-list ul{max-height:none;overflow:visible}}
