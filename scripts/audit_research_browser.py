@@ -39,6 +39,9 @@ DATA_PAGES = ["/research-fields/data-de.html", "/research-fields/data.html"]
 PAGES += DATA_PAGES
 FIELD_PAGES = ["/research-fields/de.html", "/research-fields/index.html"]
 PAGES.append(FIELD_PAGES[1])
+FIELD_DETAIL_NAMES = ["receptor-biology","neuroimmunology","lipid-metabolism","genetics","systems-biology","nutrition"]
+FIELD_DETAIL_PAGES = [f"/research-fields/{name}{suffix}.html" for name in FIELD_DETAIL_NAMES for suffix in ("","-de")]
+PAGES += FIELD_DETAIL_PAGES
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844},
              "compact": {"width": 320, "height": 720}}
@@ -81,6 +84,29 @@ async def main():
                         await slider.fill("5")
                         if await page.locator("#curve").get_attribute("d") == previous:
                             errors.append("Signal model did not respond to half-life change")
+                    if path in FIELD_DETAIL_PAGES:
+                        await page.locator(".mr-field-detail-summary").wait_for(state="visible",timeout=5000)
+                        field = await page.locator("[data-live-field]").get_attribute("data-live-field")
+                        expected_field = f"ECS-{FIELD_DETAIL_NAMES.index(path.split('/')[-1].removesuffix('.html').removesuffix('-de'))+1:02}"
+                        if field != expected_field:
+                            errors.append("Field detail identifier mismatch")
+                        suffix = "-de" if path.endswith("-de.html") else ""
+                        data_url = "/research-fields/data"+suffix+".html?field="+expected_field
+                        if await page.locator(".mr-field-data-route").get_attribute("href") != data_url:
+                            errors.append("Field detail data route mismatch")
+                        entries = json.loads(Path("research-fields/data-index.json").read_text(encoding="utf-8"))["entries"]
+                        for value in ("hypothesis", "publication", "data"):
+                            link = page.locator(f'.mr-field-detail-summary a[data-type="{value}"]')
+                            expected_count = sum(e["field"]==expected_field and e["type"]==value for e in entries)
+                            if await link.locator("strong").inner_text() != str(expected_count) or await link.get_attribute("href") != data_url+"&type="+value:
+                                errors.append("Field detail metric or link mismatch")
+                        nav = page.locator(".mr-field-section-nav a")
+                        targets = await nav.evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('href'))")
+                        if targets != ["#objective","#next-steps","#publication-status","#analyses","#live-hypotheses","#hypotheses"]:
+                            errors.append("Field detail section navigation mismatch")
+                        await page.locator('.mr-field-section-nav a[href="#live-hypotheses"]').click()
+                        await page.locator('.mr-field-section-nav a[aria-current="location"][href="#live-hypotheses"]').wait_for(state="visible",timeout=5000)
+                        await page.evaluate("()=>history.replaceState(null,'',location.pathname)")
                     if path in FIELD_PAGES:
                         await page.locator(".mr-field-summary").wait_for(state="visible",timeout=5000)
                         index = json.loads(Path("research-fields/data-index.json").read_text(encoding="utf-8"))
