@@ -42,6 +42,7 @@ PAGES.append(FIELD_PAGES[1])
 FIELD_DETAIL_NAMES = ["receptor-biology","neuroimmunology","lipid-metabolism","genetics","systems-biology","nutrition"]
 FIELD_DETAIL_PAGES = [f"/research-fields/{name}{suffix}.html" for name in FIELD_DETAIL_NAMES for suffix in ("","-de")]
 PAGES += FIELD_DETAIL_PAGES
+PAGES.append("/research-notes/?lang=en")
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844},
              "compact": {"width": 320, "height": 720}}
@@ -454,6 +455,32 @@ async def main():
                         warnings.append("Overflow element candidates: " + str(offenders))
                     if path.startswith("/research-notes/?"):
                         await page.locator("#MOL-ECS-001").wait_for(state="attached", timeout=5000)
+                        lang = "de" if "lang=de" in path else "en"
+                        await page.locator("#open-research-data > summary").click()
+                        active = page.locator("#integrated-data-"+lang)
+                        await active.wait_for(state="visible",timeout=5000)
+                        other = "en" if lang=="de" else "de"
+                        if await page.locator("#integrated-data-"+other).is_visible():
+                            errors.append("Integrated data language visibility mismatch")
+                        catalogue = await context.new_page()
+                        try:
+                            await catalogue.goto(BASE+"/research-fields/data"+("-de" if lang=="de" else "")+".html",wait_until="domcontentloaded")
+                            for name, count in (("gpr55",9),("enzymes",4),("cb2",20)):
+                                section = active.locator("#data-"+name+"-"+lang)
+                                extract = "(nodes)=>nodes.map(row=>Array.from(row.cells,cell=>cell.textContent.trim()))"
+                                actual = await section.locator("table tr").evaluate_all(extract)
+                                expected = await catalogue.locator("#"+name+" table tr").evaluate_all(extract)
+                                if actual != expected or len(actual)-1 != count:
+                                    errors.append("Integrated data table differs from catalogue: "+name)
+                                if await section.locator(".table-scroll").get_attribute("tabindex") != "0":
+                                    errors.append("Integrated table keyboard navigation missing: "+name)
+                                if not await section.locator("h2 + p").inner_text():
+                                    errors.append("Integrated table method note missing: "+name)
+                            if await page.evaluate("()=>document.documentElement.scrollWidth > innerWidth+2"):
+                                errors.append("Integrated data causes horizontal page overflow")
+                        finally:
+                            await catalogue.close()
+                        await page.locator("#open-research-data > summary").click()
                     await page.screenshot(path=str(OUT / f"{device}-{i:02d}.png"), timeout=10000, animations="disabled")
                     if path == "/research-notes/tools.html":
                         cards = page.locator("main article:visible")
