@@ -75,3 +75,21 @@ body.register-evidence{width:min(1160px,calc(100% - 32px));margin:20px auto 48px
 .register-evidence #open-research-data .mr-integrated-data-route{margin-top:12px;padding-top:10px;border-top:1px solid #d5e0ed}.register-evidence #open-research-data section:target{outline:2px solid #1767bd;outline-offset:3px;scroll-margin-top:24px}.register-evidence #open-research-data .mr-integrated-data-route a{white-space:normal;overflow-wrap:anywhere;max-width:100%}
 
 .register-evidence .mr-integrated-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}.register-evidence .mr-integrated-nav a{display:flex;align-items:center;min-height:64px;padding:12px;border:1px solid #d5e0ed;border-radius:10px;background:#f5f8fc;color:#142c46;text-decoration:none;font-weight:650;font-size:.875rem;overflow-wrap:anywhere;min-width:0}.register-evidence .mr-integrated-nav a:hover{background:#eaf2fc;border-color:#1767bd}@media(max-width:680px){.register-evidence .mr-integrated-nav{grid-template-columns:1fr}.register-evidence .mr-integrated-nav a{min-height:44px}}@media print{.register-evidence .mr-integrated-nav{display:none!important}}
+
+/* Supplementary hypotheses: readable disclosure panels, distinct from validated findings. */
+.register-evidence #atlas-integrated #atlas-intro{max-width:85ch;line-height:1.75;color:#40566e}
+.register-evidence #atlas-integrated details.methods{border:1px solid #d5e0ed;border-radius:12px;box-shadow:none;padding:16px 20px;margin:12px 0;background:#fff;min-width:0}
+.register-evidence #atlas-integrated details.methods>summary{min-height:44px;font-weight:650;font-size:1.05rem;line-height:1.5;color:#142c46;cursor:pointer;overflow-wrap:anywhere}
+.register-evidence #atlas-integrated details.methods[open]>summary{padding-bottom:12px;border-bottom:1px solid #d5e0ed;margin-bottom:16px}
+.register-evidence #atlas-integrated details.methods:target{outline:2px solid #1767bd;outline-offset:3px;scroll-margin-top:24px}
+.register-evidence #atlas-integrated details.methods>small.tag{display:inline-block;background:#f0f3f7;color:#40566e;border-radius:6px;padding:4px 8px;font-size:.8rem}
+.register-evidence #atlas-integrated details.methods h3{font-size:1rem;color:#142c46;margin:18px 0 6px}
+.register-evidence #atlas-integrated details.methods p{line-height:1.75;max-width:88ch;overflow-wrap:anywhere}
+.register-evidence #atlas-integrated .prediction{background:#f5f8fc;border:1px solid #d5e0ed;border-inline-start:3px solid #1767bd;border-radius:0 10px 10px 0;padding:14px 16px;margin:16px 0}
+.register-evidence #atlas-integrated .prediction h3{margin-top:0}
+.register-evidence #atlas-integrated .prediction p:last-child{margin-bottom:0}
+.register-evidence #atlas-integrated .research-status,.register-evidence #atlas-integrated .note{font-size:.875rem;color:#52647a;background:#f0f3f7;padding:10px 12px;border-radius:8px}
+.register-evidence #atlas-integrated a{overflow-wrap:anywhere;text-underline-offset:3px}
+.register-evidence #atlas-integrated .hyp-language-link a{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:1px solid #b7c9dc;border-radius:8px;text-decoration:none;background:#fff;color:#0755a4}
+@media(max-width:600px){.register-evidence #atlas-integrated details.methods{padding:12px}.register-evidence #atlas-integrated .prediction{padding:10px 12px}}
+@media print{.register-evidence #atlas-integrated details.methods{box-shadow:none}.register-evidence #atlas-integrated .prediction{background:white}}
