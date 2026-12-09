@@ -107,6 +107,47 @@ async def main():
                         await page.locator('.mr-field-section-nav a[href="#live-hypotheses"]').click()
                         await page.locator('.mr-field-section-nav a[aria-current="location"][href="#live-hypotheses"]').wait_for(state="visible",timeout=5000)
                         await page.evaluate("()=>history.replaceState(null,'',location.pathname)")
+                        import re
+                        register_html = Path("research-notes/index.html").read_text(encoding="utf-8")
+                        field_map = json.loads(re.search(r"const fieldMap=(\{[^;]*\});", register_html).group(1))
+                        reports = json.loads(re.search(r"const reviews=(\{[^;]*\});", register_html).group(1))
+                        hypotheses = json.loads(Path("research-notes/dataset.json").read_text(encoding="utf-8"))["hypotheses"]
+                        assigned = [h for h in hypotheses if field_map.get(h["id"]) == expected_field]
+                        await page.locator(".mr-live-hypotheses-grid").wait_for(state="visible",timeout=10000)
+                        live_cards = page.locator(".mr-live-hypothesis")
+                        visible_cards = page.locator(".mr-live-hypothesis:visible")
+                        actual_ids = await live_cards.evaluate_all("(nodes)=>nodes.map(n=>n.dataset.hypothesisId)")
+                        if actual_ids != [h["id"] for h in assigned]:
+                            errors.append("Live hypothesis assignments differ from central register")
+                        lang = "de" if suffix else "en"
+                        for h in assigned:
+                            card = page.locator(f'.mr-live-hypothesis[data-hypothesis-id="{h["id"]}"]')
+                            if await card.locator("h3 a").text_content() != h[lang]:
+                                errors.append("Live hypothesis title mismatch")
+                            expected_reports = ["/research-notes/"+name for name in reports.get(h["id"],[]) if re.fullmatch(r"[A-Za-z0-9._/-]+",name) and ".." not in name]
+                            actual_reports = await card.locator(".mr-live-reports a").evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('href'))")
+                            if actual_reports != expected_reports or any(not Path(url.lstrip("/")).is_file() for url in actual_reports):
+                                errors.append("Live hypothesis report links mismatch: "+h["id"])
+                        if assigned:
+                            controls = page.locator(".mr-live-filter")
+                            await controls.wait_for(state="visible",timeout=5000)
+                            for mode in ("","with","without"):
+                                await controls.locator("select").select_option(mode)
+                                expected_ids = [h["id"] for h in assigned if not mode or (mode=="with")==bool([n for n in reports.get(h["id"],[]) if re.fullmatch(r"[A-Za-z0-9._/-]+",n) and ".." not in n])]
+                                if await visible_cards.evaluate_all("(nodes)=>nodes.map(n=>n.dataset.hypothesisId)") != expected_ids:
+                                    errors.append("Live hypothesis report filter mismatch")
+                            await controls.locator("select").select_option("")
+                            await controls.locator("input").fill(assigned[0]["id"])
+                            if assigned[0]["id"] not in await visible_cards.evaluate_all("(nodes)=>nodes.map(n=>n.dataset.hypothesisId)"):
+                                errors.append("Live hypothesis identifier search mismatch")
+                            await controls.locator("input").fill("zz_no_matching_hypothesis_zz")
+                            if await visible_cards.count() or not await page.locator(".mr-live-empty").is_visible():
+                                errors.append("Live hypothesis empty state mismatch")
+                            await controls.locator("button").click()
+                            if await visible_cards.count() != len(assigned):
+                                errors.append("Live hypothesis reset mismatch")
+                        elif await page.locator(".mr-live-filter").count():
+                            errors.append("Unexpected filters for empty field")
                     if path in FIELD_PAGES:
                         await page.locator(".mr-field-summary").wait_for(state="visible",timeout=5000)
                         index = json.loads(Path("research-fields/data-index.json").read_text(encoding="utf-8"))
