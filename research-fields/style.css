@@ -87,3 +87,6 @@ main p{max-width:85ch}
 #analyses>ul>li>a{display:inline-block;padding:6px 0;min-height:32px}
 @media(max-width:800px){#next-steps .research-plan{display:block}#next-steps .research-plan dt{margin-top:12px}#next-steps .research-plan dd{min-height:0}}
 @media print{#next-steps .research-plan{display:block}#next-steps .research-plan dt,#next-steps .research-plan dd{background:white;min-height:0}#next-steps .research-plan dd{margin-bottom:8px}}
+
+/* Source format labels are descriptive, not evidence grades. */
+.mr-source-link .mr-source-type{display:inline-block;vertical-align:baseline;margin-inline-start:8px;padding:2px 6px;border:1px solid #d5e0ed;border-radius:5px;background:#fff;color:#40566e;font-size:.7rem;font-weight:650;line-height:1.5;text-decoration:none}.mr-source-link[data-source-kind=doi] .mr-source-type{color:#176e68;border-color:#cce5e1}.mr-source-link[data-source-kind=data] .mr-source-type{color:#0755a4;border-color:#b7c9dc}#analyses a:focus-visible,#publication-status a:focus-visible{outline:3px solid #1767bd;outline-offset:3px}@media print{.mr-source-link .mr-source-type{border:0}}
