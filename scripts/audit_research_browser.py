@@ -106,6 +106,34 @@ async def main():
                         if await visible_pubs.count() != len(publications):
                             errors.append("Publication deep link did not restore hidden target")
                         await page.evaluate("() => history.replaceState(null,'',location.pathname+location.search)")
+                        await page.locator("#publication-search").fill("GPR55")
+                        await page.locator("#publication-status").select_option("archived")
+                        params = {"q": "GPR55", "status": "archived"}
+                        if await page.evaluate("() => Object.fromEntries(new URL(location.href).searchParams)") != params:
+                            errors.append("Publication URL filter parameters mismatch")
+                        saved_ids = await visible_pubs.evaluate_all("(nodes) => nodes.map(n => n.id)")
+                        await page.reload(wait_until="domcontentloaded")
+                        await page.locator("#publication-filters").wait_for(state="visible", timeout=5000)
+                        if await page.locator("#publication-search").input_value() != "GPR55" or await page.locator("#publication-status").input_value() != "archived" or await visible_pubs.evaluate_all("(nodes) => nodes.map(n => n.id)") != saved_ids:
+                            errors.append("Publication URL reload did not restore filters")
+                        await page.evaluate("() => Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new Error('test denial')}}})")
+                        await page.locator("#publication-share").click()
+                        await page.locator("#publication-filter-link").wait_for(state="visible", timeout=5000)
+                        if await page.locator("#publication-filter-link").input_value() != page.url:
+                            errors.append("Publication share fallback differs from current URL")
+                        await page.locator("#publication-reset").click()
+                        if await page.evaluate("() => ['q','status'].some(k=>new URL(location.href).searchParams.has(k))") or await visible_pubs.count() != len(publications):
+                            errors.append("Publication reset did not clear URL filters")
+                        await page.goto(BASE+path+"?status=invalid",wait_until="domcontentloaded")
+                        await page.locator("#publication-filters").wait_for(state="visible",timeout=5000)
+                        if await page.locator("#publication-status").input_value() or await visible_pubs.count() != len(publications):
+                            errors.append("Invalid publication status was not ignored")
+                        await page.goto(BASE+path+"?q=zz_no_matching_publication_zz#"+target,wait_until="domcontentloaded")
+                        await page.locator("#"+target).wait_for(state="visible",timeout=5000)
+                        if await visible_pubs.count() != len(publications):
+                            errors.append("Direct publication link did not override conflicting filter")
+                        await page.locator("#publication-reset").click()
+                        await page.evaluate("() => history.replaceState(null,'',location.pathname)")
                     if path in PROFILE_PAGES:
                         fields = page.locator(".mr-profile-fields a")
                         methods = page.locator(".mr-profile-methods a")
