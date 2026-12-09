@@ -37,6 +37,8 @@ PUBLICATION_PAGES = ["/research-notes/publications-de.html", "/research-notes/pu
 PAGES.append(PUBLICATION_PAGES[1])
 DATA_PAGES = ["/research-fields/data-de.html", "/research-fields/data.html"]
 PAGES += DATA_PAGES
+FIELD_PAGES = ["/research-fields/de.html", "/research-fields/index.html"]
+PAGES.append(FIELD_PAGES[1])
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844},
              "compact": {"width": 320, "height": 720}}
@@ -79,6 +81,33 @@ async def main():
                         await slider.fill("5")
                         if await page.locator("#curve").get_attribute("d") == previous:
                             errors.append("Signal model did not respond to half-life change")
+                    if path in FIELD_PAGES:
+                        await page.locator(".mr-field-summary").wait_for(state="visible",timeout=5000)
+                        index = json.loads(Path("research-fields/data-index.json").read_text(encoding="utf-8"))
+                        entries = index["entries"]
+                        cards = page.locator(".mr-field-directory .field")
+                        if await cards.count() != 6:
+                            errors.append("Research field directory count mismatch")
+                        suffix = "-de" if path.endswith("/de.html") else ""
+                        language = "de" if suffix else "en"
+                        for value in ("", "hypothesis", "publication", "data"):
+                            link = page.locator(f'.mr-field-summary a[data-type="{value}"]')
+                            expected_count = sum(not value or e["type"]==value for e in entries)
+                            expected_url = "/research-fields/data"+suffix+".html"+("?type="+value if value else "")
+                            if await link.locator("strong").inner_text() != str(expected_count) or await link.get_attribute("href") != expected_url:
+                                errors.append("Field directory summary mismatch")
+                        for i in range(1,7):
+                            field = f"ECS-{i:02}"
+                            card = cards.nth(i-1)
+                            if await card.locator(".kicker").inner_text() != field:
+                                errors.append("Field directory identifier mismatch")
+                            for value in ("hypothesis", "publication", "data"):
+                                expected_count = sum(e["field"]==field and e["type"]==value for e in entries)
+                                if await card.locator(f'.mr-field-counts [data-type="{value}"] dd').inner_text() != str(expected_count):
+                                    errors.append("Field directory metric mismatch: "+field)
+                            links = await card.locator(".mr-field-actions a").evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('href'))")
+                            if links != [f"/research-notes/?lang={language}&field={field}#hypothesis-search",f"/research-fields/data{suffix}.html?field={field}"]:
+                                errors.append("Field directory research links mismatch")
                     if path in DATA_PAGES:
                         await page.locator("#filters").wait_for(state="visible",timeout=5000)
                         records = await page.locator(".data-entry").evaluate_all("(nodes)=>nodes.map(n=>({type:n.dataset.type,field:n.dataset.field,text:n.textContent.toLowerCase(),key:n.querySelector('.kicker').textContent}))")
