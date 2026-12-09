@@ -480,6 +480,17 @@ async def main():
                                 errors.append("Integrated data causes horizontal page overflow")
                         finally:
                             await catalogue.close()
+                        for key in ("gpr55","enzymes","cb2"):
+                            await page.evaluate("(hash)=>location.hash=hash", "#data-"+key+"-"+other)
+                            await page.locator("#data-"+key+"-"+lang).wait_for(state="visible",timeout=5000)
+                            if await page.evaluate("()=>location.hash") != "#data-"+key+"-"+lang:
+                                errors.append("Integrated result language deep link mismatch")
+                            route = page.locator("#data-"+key+"-"+lang+" .mr-integrated-data-route a")
+                            if await route.get_attribute("href") != "/research-fields/data"+("-de" if lang=="de" else "")+".html#"+key:
+                                errors.append("Integrated result catalogue route mismatch")
+                        if await active.locator(".mr-integrated-nav a").evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('href'))") != ["#data-"+key+"-"+lang for key in ("gpr55","enzymes","cb2")]:
+                            errors.append("Integrated result navigation mismatch")
+                        await page.evaluate("()=>history.replaceState(null,'',location.pathname+location.search)")
                         await page.locator("#open-research-data > summary").click()
                     await page.screenshot(path=str(OUT / f"{device}-{i:02d}.png"), timeout=10000, animations="disabled")
                     if path == "/research-notes/tools.html":
