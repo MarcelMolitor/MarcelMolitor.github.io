@@ -132,11 +132,11 @@ async def main():
                             controls = page.locator(".mr-live-filter")
                             await controls.wait_for(state="visible",timeout=5000)
                             for mode in ("","with","without"):
-                                await controls.locator("select").select_option(mode)
+                                await controls.locator("select").first.select_option(mode)
                                 expected_ids = [h["id"] for h in assigned if not mode or (mode=="with")==bool([n for n in reports.get(h["id"],[]) if re.fullmatch(r"[A-Za-z0-9._/-]+",n) and ".." not in n])]
                                 if await visible_cards.evaluate_all("(nodes)=>nodes.map(n=>n.dataset.hypothesisId)") != expected_ids:
                                     errors.append("Live hypothesis report filter mismatch")
-                            await controls.locator("select").select_option("")
+                            await controls.locator("select").first.select_option("")
                             await controls.locator("input").fill(assigned[0]["id"])
                             if assigned[0]["id"] not in await visible_cards.evaluate_all("(nodes)=>nodes.map(n=>n.dataset.hypothesisId)"):
                                 errors.append("Live hypothesis identifier search mismatch")
@@ -144,6 +144,13 @@ async def main():
                             if await visible_cards.count() or not await page.locator(".mr-live-empty").is_visible():
                                 errors.append("Live hypothesis empty state mismatch")
                             await controls.locator("button").click()
+                            await controls.locator("#live-hypothesis-sort").select_option("reports")
+                            expected_sorted = sorted(assigned,key=lambda h:len([n for n in reports.get(h["id"],[]) if re.fullmatch(r"[A-Za-z0-9._/-]+",n) and ".." not in n]),reverse=True)
+                            if await live_cards.evaluate_all("(nodes)=>nodes.map(n=>n.dataset.hypothesisId)") != [h["id"] for h in expected_sorted]:
+                                errors.append("Live hypothesis report sorting mismatch")
+                            await controls.locator("button").click()
+                            if await live_cards.evaluate_all("(nodes)=>nodes.map(n=>n.dataset.hypothesisId)") != [h["id"] for h in assigned]:
+                                errors.append("Live hypothesis default order reset mismatch")
                             if await visible_cards.count() != len(assigned):
                                 errors.append("Live hypothesis reset mismatch")
                         elif await page.locator(".mr-live-filter").count():
