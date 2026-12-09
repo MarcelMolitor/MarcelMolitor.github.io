@@ -142,6 +142,30 @@ async def main():
                         await page.locator("#data-reset").click()
                         if await visible.count() != len(records) or await page.evaluate("()=>['q','field','type'].some(k=>new URL(location.href).searchParams.has(k))"):
                             errors.append("Data reset mismatch")
+                        sections = {"gpr55": 9, "enzymes": 4, "cb2": 20}
+                        if await page.locator(".mr-data-result-nav a").evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('href'))") != ["#"+key for key in sections]:
+                            errors.append("Result table navigation mismatch")
+                        for section_id, expected_count in sections.items():
+                            section = page.locator("#"+section_id)
+                            rows = await section.locator("table tr").evaluate_all("(nodes)=>nodes.map(row=>Array.from(row.cells,cell=>cell.textContent.trim()))")
+                            source_url = await section.locator('.mr-data-result-links a[href$=".json"]').evaluate("(a)=>a.href")
+                            method_note = (await section.locator(".mr-data-method-note").inner_text()).strip()
+                            caption = await section.locator("table caption").inner_text()
+                            if len(rows)-1 != expected_count or str(expected_count) not in caption or not method_note:
+                                errors.append("Scientific table row count or context mismatch: "+section_id)
+                            if await section.locator(".table-scroll").get_attribute("aria-label") != caption:
+                                errors.append("Scientific table accessible caption mismatch: "+section_id)
+                            async with page.expect_download() as info:
+                                await section.locator(".mr-result-csv").click()
+                            download = await info.value
+                            with Path(await download.path()).open(encoding="utf-8",newline="") as stream:
+                                exported_rows = list(csv.reader(stream))
+                            expected_rows = [rows[0]+["source_url","method_note"]]+[row+[source_url,method_note] for row in rows[1:]]
+                            if exported_rows != expected_rows:
+                                errors.append("Scientific table CSV differs from displayed values or provenance: "+section_id)
+                            language = "de" if path.endswith("-de.html") else "en"
+                            if download.suggested_filename != f"molitor-{section_id}-{language}.csv":
+                                errors.append("Scientific table download filename mismatch: "+section_id)
                     if path in PUBLICATION_PAGES:
                         await page.locator("#publication-filters").wait_for(state="visible", timeout=5000)
                         pub_cards = page.locator(".mr-publication-grid article")
