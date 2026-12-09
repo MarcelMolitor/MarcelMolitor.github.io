@@ -92,6 +92,15 @@ async def main():
                             if await visible.locator(".kicker").all_text_contents() != expected or await button.get_attribute("aria-pressed") != "true":
                                 errors.append("Data dashboard type filter mismatch")
                         await page.locator("#data-reset").click()
+                        for value in await page.locator("#field option").evaluate_all("(nodes)=>nodes.map(n=>n.value)"):
+                            button = page.locator(f'.mr-data-field-buttons button[data-field="{value}"]')
+                            expected_keys = [r["key"] for r in records if not value or r["field"] == value]
+                            if await button.locator("strong").inner_text() != str(len(expected_keys)):
+                                errors.append("Research field shortcut count mismatch")
+                            await button.click()
+                            if await visible.locator(".kicker").all_text_contents() != expected_keys or await button.get_attribute("aria-pressed") != "true":
+                                errors.append("Research field shortcut selection mismatch")
+                        await page.locator("#data-reset").click()
                         await page.locator("#query").fill("GPR55")
                         await page.locator("#field").select_option("ECS-02")
                         await page.locator("#type").select_option("publication")
@@ -104,9 +113,32 @@ async def main():
                         await page.locator("#filters").wait_for(state="visible",timeout=5000)
                         if await visible.locator(".kicker").all_text_contents() != expected:
                             errors.append("Data shared filter restore mismatch")
+                        index = json.loads(Path("research-fields/data-index.json").read_text(encoding="utf-8"))
+                        source_by_id = {entry["id"]: entry for entry in index["entries"]}
+                        expected_entries = [source_by_id[key.split(" · ")[0]] for key in expected]
+                        async with page.expect_download() as info:
+                            await page.locator("#data-export-json").click()
+                        download = await info.value
+                        payload = json.loads(Path(await download.path()).read_text(encoding="utf-8"))
+                        if payload.get("entries") != expected_entries or payload.get("filters") != {"q":"GPR55","field":"ECS-02","type":"publication"} or payload.get("source_commit") != index["source_commit"] or payload.get("scope") != index["scope"]:
+                            errors.append("Filtered data JSON export differs from source index")
+                        async with page.expect_download() as info:
+                            await page.locator("#data-export-csv").click()
+                        download = await info.value
+                        with Path(await download.path()).open(encoding="utf-8",newline="") as stream:
+                            exported = list(csv.DictReader(stream))
+                        if len(exported) != len(expected_entries) or any(any(row.get(k) != str(entry.get(k) or "") for k in ("id","field","type","de","en","detail","url","status")) or row.get("source_commit") != index["source_commit"] or row.get("scope") != index["scope"] or row.get("source_url") != payload.get("source_url") for row,entry in zip(exported,expected_entries)):
+                            errors.append("Filtered data CSV export differs from source index")
+                        await page.evaluate("()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new Error('test denial')}}})")
+                        await page.locator("#data-share").click()
+                        await page.locator("#data-filter-link").wait_for(state="visible",timeout=5000)
+                        if await page.locator("#data-filter-link").input_value() != page.url:
+                            errors.append("Data share fallback URL mismatch")
                         await page.locator("#query").fill("zz_no_matching_record_zz")
                         if await visible.count() or not await page.locator("#data-empty").is_visible():
                             errors.append("Data empty state mismatch")
+                        if not await page.locator("#data-export-csv").is_disabled() or not await page.locator("#data-export-json").is_disabled():
+                            errors.append("Empty data selection export not disabled")
                         await page.locator("#data-reset").click()
                         if await visible.count() != len(records) or await page.evaluate("()=>['q','field','type'].some(k=>new URL(location.href).searchParams.has(k))"):
                             errors.append("Data reset mismatch")
