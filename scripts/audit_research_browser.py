@@ -137,22 +137,62 @@ async def main():
                                 if await visible_cards.evaluate_all("(nodes)=>nodes.map(n=>n.dataset.hypothesisId)") != expected_ids:
                                     errors.append("Live hypothesis report filter mismatch")
                             await controls.locator("select").first.select_option("")
-                            await controls.locator("input").fill(assigned[0]["id"])
+                            await controls.locator("input[type=search]").fill(assigned[0]["id"])
                             if assigned[0]["id"] not in await visible_cards.evaluate_all("(nodes)=>nodes.map(n=>n.dataset.hypothesisId)"):
                                 errors.append("Live hypothesis identifier search mismatch")
-                            await controls.locator("input").fill("zz_no_matching_hypothesis_zz")
+                            await controls.locator("input[type=search]").fill("zz_no_matching_hypothesis_zz")
                             if await visible_cards.count() or not await page.locator(".mr-live-empty").is_visible():
                                 errors.append("Live hypothesis empty state mismatch")
-                            await controls.locator("button").click()
+                            await controls.locator("button").first.click()
                             await controls.locator("#live-hypothesis-sort").select_option("reports")
                             expected_sorted = sorted(assigned,key=lambda h:len([n for n in reports.get(h["id"],[]) if re.fullmatch(r"[A-Za-z0-9._/-]+",n) and ".." not in n]),reverse=True)
                             if await live_cards.evaluate_all("(nodes)=>nodes.map(n=>n.dataset.hypothesisId)") != [h["id"] for h in expected_sorted]:
                                 errors.append("Live hypothesis report sorting mismatch")
-                            await controls.locator("button").click()
+                            await controls.locator("button").first.click()
                             if await live_cards.evaluate_all("(nodes)=>nodes.map(n=>n.dataset.hypothesisId)") != [h["id"] for h in assigned]:
                                 errors.append("Live hypothesis default order reset mismatch")
                             if await visible_cards.count() != len(assigned):
                                 errors.append("Live hypothesis reset mismatch")
+                            await controls.locator("input[type=search]").fill(assigned[0]["id"])
+                            await controls.locator("select").first.select_option("with")
+                            await controls.locator("#live-hypothesis-sort").select_option("reports")
+                            params = {"hq":assigned[0]["id"],"reports":"with","hsort":"reports"}
+                            if await page.evaluate("()=>Object.fromEntries(new URL(location.href).searchParams)") != params:
+                                errors.append("Live hypothesis URL parameters mismatch")
+                            saved_ids = await visible_cards.evaluate_all("(nodes)=>nodes.map(n=>n.dataset.hypothesisId)")
+                            await page.reload(wait_until="domcontentloaded")
+                            await controls.wait_for(state="visible",timeout=10000)
+                            if await visible_cards.evaluate_all("(nodes)=>nodes.map(n=>n.dataset.hypothesisId)") != saved_ids or await controls.locator("input[type=search]").input_value() != assigned[0]["id"] or await controls.locator("select").first.input_value() != "with" or await controls.locator("#live-hypothesis-sort").input_value() != "reports":
+                                errors.append("Live hypothesis shared filters not restored")
+                            await page.evaluate("()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new Error('test denial')}}})")
+                            await controls.locator(".mr-live-share").click()
+                            await controls.locator(".mr-live-share-url").wait_for(state="visible",timeout=5000)
+                            if await controls.locator(".mr-live-share-url").input_value() != page.url.split("#")[0]+"#live-hypotheses":
+                                errors.append("Live hypothesis share fallback URL mismatch")
+                            await controls.locator("button").first.click()
+                            if await page.evaluate("()=>['hq','reports','hsort'].some(k=>new URL(location.href).searchParams.has(k))"):
+                                errors.append("Live hypothesis reset left URL parameters")
+                            for card in await live_cards.all():
+                                local = card.locator(".mr-report-search input")
+                                if not await local.count():
+                                    continue
+                                await card.locator(".mr-live-reports summary").click()
+                                report_links = card.locator(".mr-live-reports li a")
+                                filename = await report_links.first.text_content()
+                                await local.fill(filename)
+                                if await card.locator(".mr-live-reports li:visible").count() != 1:
+                                    errors.append("Local report filename search mismatch")
+                                await local.fill("zz_no_matching_report_zz")
+                                if await card.locator(".mr-live-reports li:visible").count():
+                                    errors.append("Local report empty filter mismatch")
+                                await card.locator(".mr-report-reset").click()
+                                if await card.locator(".mr-live-reports li:visible").count() != await report_links.count():
+                                    errors.append("Local report reset mismatch")
+                                await local.fill("zz_no_matching_report_zz")
+                                await controls.locator("button").first.click()
+                                if await local.input_value() or await card.locator(".mr-live-reports li:visible").count() != await report_links.count():
+                                    errors.append("Global hypothesis reset did not clear local report search")
+                                await card.locator(".mr-live-reports summary").click()
                         elif await page.locator(".mr-live-filter").count():
                             errors.append("Unexpected filters for empty field")
                     if path in FIELD_PAGES:
