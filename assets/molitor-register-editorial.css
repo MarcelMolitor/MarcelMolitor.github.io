@@ -71,3 +71,5 @@ body.register-evidence{width:min(1160px,calc(100% - 32px));margin:20px auto 48px
 .register-evidence #open-research-data p>a:hover{background:#edf5ff}
 @media(max-width:600px){.register-evidence #open-research-data{padding:12px}.register-evidence #open-research-data table th,.register-evidence #open-research-data table td{padding:8px 10px}.register-evidence #open-research-data section h2+p{padding:10px 12px}}
 @media print{.register-evidence #open-research-data .table-scroll{overflow:visible}.register-evidence #open-research-data table th,.register-evidence #open-research-data table td{white-space:normal;padding:4px;font-size:9pt}}
+
+.register-evidence #open-research-data .mr-integrated-data-route{margin-top:12px;padding-top:10px;border-top:1px solid #d5e0ed}.register-evidence #open-research-data section:target{outline:2px solid #1767bd;outline-offset:3px;scroll-margin-top:24px}.register-evidence #open-research-data .mr-integrated-data-route a{white-space:normal;overflow-wrap:anywhere;max-width:100%}
