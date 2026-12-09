@@ -35,6 +35,8 @@ PROFILE_PAGES = ["/ueber-mich/", "/ueber-mich/en.html"]
 PAGES += PROFILE_PAGES
 PUBLICATION_PAGES = ["/research-notes/publications-de.html", "/research-notes/publications.html"]
 PAGES.append(PUBLICATION_PAGES[1])
+DATA_PAGES = ["/research-fields/data-de.html", "/research-fields/data.html"]
+PAGES += DATA_PAGES
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844},
              "compact": {"width": 320, "height": 720}}
@@ -77,6 +79,37 @@ async def main():
                         await slider.fill("5")
                         if await page.locator("#curve").get_attribute("d") == previous:
                             errors.append("Signal model did not respond to half-life change")
+                    if path in DATA_PAGES:
+                        await page.locator("#filters").wait_for(state="visible",timeout=5000)
+                        records = await page.locator(".data-entry").evaluate_all("(nodes)=>nodes.map(n=>({type:n.dataset.type,field:n.dataset.field,text:n.textContent.toLowerCase(),key:n.querySelector('.kicker').textContent}))")
+                        visible = page.locator(".data-entry:visible")
+                        for value in ("", "hypothesis", "publication", "data"):
+                            button = page.locator(f'.mr-data-overview button[data-type="{value}"]')
+                            expected = [r["key"] for r in records if not value or r["type"] == value]
+                            if await button.locator("strong").inner_text() != str(len(expected)):
+                                errors.append("Data dashboard total mismatch")
+                            await button.click()
+                            if await visible.locator(".kicker").all_text_contents() != expected or await button.get_attribute("aria-pressed") != "true":
+                                errors.append("Data dashboard type filter mismatch")
+                        await page.locator("#data-reset").click()
+                        await page.locator("#query").fill("GPR55")
+                        await page.locator("#field").select_option("ECS-02")
+                        await page.locator("#type").select_option("publication")
+                        expected = [r["key"] for r in records if r["field"]=="ECS-02" and r["type"]=="publication" and "gpr55" in r["text"]]
+                        if await visible.locator(".kicker").all_text_contents() != expected:
+                            errors.append("Data combined filter mismatch")
+                        if await page.evaluate("()=>Object.fromEntries(new URL(location.href).searchParams)") != {"q":"GPR55","field":"ECS-02","type":"publication"}:
+                            errors.append("Data filter URL mismatch")
+                        await page.reload(wait_until="domcontentloaded")
+                        await page.locator("#filters").wait_for(state="visible",timeout=5000)
+                        if await visible.locator(".kicker").all_text_contents() != expected:
+                            errors.append("Data shared filter restore mismatch")
+                        await page.locator("#query").fill("zz_no_matching_record_zz")
+                        if await visible.count() or not await page.locator("#data-empty").is_visible():
+                            errors.append("Data empty state mismatch")
+                        await page.locator("#data-reset").click()
+                        if await visible.count() != len(records) or await page.evaluate("()=>['q','field','type'].some(k=>new URL(location.href).searchParams.has(k))"):
+                            errors.append("Data reset mismatch")
                     if path in PUBLICATION_PAGES:
                         await page.locator("#publication-filters").wait_for(state="visible", timeout=5000)
                         pub_cards = page.locator(".mr-publication-grid article")
