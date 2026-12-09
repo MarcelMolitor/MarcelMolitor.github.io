@@ -33,6 +33,8 @@ CONTACT_REPORT = "/ecs-bioinformatik/gpr55-contact-comparison.html"
 PAGES.append(CONTACT_REPORT)
 PROFILE_PAGES = ["/ueber-mich/", "/ueber-mich/en.html"]
 PAGES += PROFILE_PAGES
+PUBLICATION_PAGES = ["/research-notes/publications-de.html", "/research-notes/publications.html"]
+PAGES.append(PUBLICATION_PAGES[1])
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844},
              "compact": {"width": 320, "height": 720}}
@@ -75,6 +77,35 @@ async def main():
                         await slider.fill("5")
                         if await page.locator("#curve").get_attribute("d") == previous:
                             errors.append("Signal model did not respond to half-life change")
+                    if path in PUBLICATION_PAGES:
+                        await page.locator("#publication-filters").wait_for(state="visible", timeout=5000)
+                        pub_cards = page.locator(".mr-publication-grid article")
+                        visible_pubs = page.locator(".mr-publication-grid article:visible")
+                        publications = await pub_cards.evaluate_all("(nodes) => nodes.map(n => ({id:n.id,status:n.dataset.publicationStatus,text:n.textContent.toLowerCase()}))")
+                        if not publications or any(p["status"] not in ("archived", "preliminary") for p in publications):
+                            errors.append("Publication status data missing or invalid")
+                        for status in ("", "archived", "preliminary"):
+                            await page.locator("#publication-status").select_option(status)
+                            for term in ("", "GPR55", "zz_no_matching_publication_zz"):
+                                await page.locator("#publication-search").fill(term)
+                                expected = [p["id"] for p in publications if (not status or p["status"] == status) and term.lower() in p["text"]]
+                                actual = await visible_pubs.evaluate_all("(nodes) => nodes.map(n => n.id)")
+                                if actual != expected:
+                                    errors.append("Publication search and status filter mismatch")
+                                if await page.locator("#publication-count").inner_text() != f"{len(expected)} / {len(publications)}":
+                                    errors.append("Publication filter count mismatch")
+                                if await page.locator("#publication-empty").is_visible() != (not expected):
+                                    errors.append("Publication filter empty state mismatch")
+                        await page.locator("#publication-reset").click()
+                        if await visible_pubs.count() != len(publications) or await page.locator("#publication-search").input_value() or await page.locator("#publication-status").input_value():
+                            errors.append("Publication filters did not reset")
+                        await page.locator("#publication-search").fill("zz_no_matching_publication_zz")
+                        target = publications[0]["id"]
+                        await page.evaluate("(id) => {location.hash=id}", target)
+                        await page.locator("#"+target).wait_for(state="visible", timeout=5000)
+                        if await visible_pubs.count() != len(publications):
+                            errors.append("Publication deep link did not restore hidden target")
+                        await page.evaluate("() => history.replaceState(null,'',location.pathname+location.search)")
                     if path in PROFILE_PAGES:
                         fields = page.locator(".mr-profile-fields a")
                         methods = page.locator(".mr-profile-methods a")
