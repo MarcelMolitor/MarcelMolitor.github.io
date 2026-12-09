@@ -52,3 +52,22 @@ body.register-evidence{width:min(1160px,calc(100% - 32px));margin:20px auto 48px
 
 /* Register metrics describe documentation coverage, never proof of a hypothesis. */
 .register-evidence .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.register-evidence .metrics>div{display:flex;flex-direction:column;justify-content:center;min-height:110px;padding:18px;border-radius:14px;min-width:0;background:#fff}.register-evidence .metrics strong{color:#176e68;font-size:clamp(28px,4vw,40px);line-height:1.2;font-variant-numeric:tabular-nums}.register-evidence .metrics span{font-size:.875rem;line-height:1.45;color:#40566e;overflow-wrap:anywhere}.register-evidence #notice{background:#f0f3f7;border:1px solid #d5e0ed;border-inline-start:4px solid #8193a7;border-radius:0 12px 12px 0;color:#40566e;line-height:1.7;padding:16px 18px}.register-evidence #method-description{line-height:1.75;color:#40566e}.register-evidence #appraisal,.register-evidence #quality,.register-evidence #code{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #b7c9dc;border-radius:8px;background:#fff;color:#0755a4;text-decoration:none;margin:4px 2px}.register-evidence #appraisal:hover,.register-evidence #quality:hover,.register-evidence #code:hover{background:#eaf2fc}@media(max-width:600px){.register-evidence .metrics{grid-template-columns:1fr;gap:8px}.register-evidence .metrics>div{min-height:64px;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:12px}.register-evidence #notice{padding:12px 14px}}@media print{.register-evidence .metrics>div{box-shadow:none}.register-evidence #notice{background:white}}
+
+/* Integrated research results: align with the dedicated open-data catalogue. */
+.register-evidence #open-research-data>summary{min-height:44px;font-weight:700;color:#0755a4;cursor:pointer;line-height:1.5}
+.register-evidence #open-research-data[open]>summary{border-bottom:1px solid #d5e0ed;padding-bottom:12px}
+.register-evidence #open-research-data section.methods{box-shadow:none;border-radius:12px;padding:clamp(12px,2.5vw,20px)}
+.register-evidence #open-research-data section h2{color:#142c46;margin-top:0;font-size:clamp(1.1rem,2vw,1.35rem)}
+.register-evidence #open-research-data section h2+p{padding:12px 14px;background:#f5f8fc;border-inline-start:3px solid #8193a7;border-radius:0 8px 8px 0;color:#40566e;line-height:1.65}
+.register-evidence #open-research-data .table-scroll{width:100%;max-width:100%;min-width:0;overscroll-behavior-inline:contain}
+.register-evidence #open-research-data table{border-collapse:collapse;width:100%;font-size:.875rem;font-variant-numeric:tabular-nums}
+.register-evidence #open-research-data table th,.register-evidence #open-research-data table td{padding:10px 12px;border-bottom:1px solid #d5e0ed;white-space:nowrap}
+.register-evidence #open-research-data table thead th{background:#eaf2fc;color:#142c46}
+.register-evidence #open-research-data table tbody th{text-align:left;font-weight:600}
+.register-evidence #open-research-data table td{text-align:right}
+.register-evidence #open-research-data [id^="data-gpr55-"] table td:nth-child(2){text-align:left}
+.register-evidence #open-research-data table tbody tr:hover{background:#eaf2fc}
+.register-evidence #open-research-data p>a{display:inline-flex;align-items:center;min-height:44px;margin:4px 2px;padding:6px 12px;background:white;border:1px solid #b7c9dc;border-radius:8px;color:#0755a4;text-decoration:none;font-weight:600}
+.register-evidence #open-research-data p>a:hover{background:#edf5ff}
+@media(max-width:600px){.register-evidence #open-research-data{padding:12px}.register-evidence #open-research-data table th,.register-evidence #open-research-data table td{padding:8px 10px}.register-evidence #open-research-data section h2+p{padding:10px 12px}}
+@media print{.register-evidence #open-research-data .table-scroll{overflow:visible}.register-evidence #open-research-data table th,.register-evidence #open-research-data table td{white-space:normal;padding:4px;font-size:9pt}}
