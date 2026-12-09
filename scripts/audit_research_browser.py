@@ -104,6 +104,22 @@ async def main():
                         targets = await nav.evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('href'))")
                         if targets != ["#objective","#next-steps","#publication-status","#analyses","#live-hypotheses","#hypotheses"]:
                             errors.append("Field detail section navigation mismatch")
+                        crumbs = page.locator(".mr-field-breadcrumb")
+                        expected_crumbs = ["/de.html" if suffix else "/", "/research-fields/de.html" if suffix else "/research-fields/index.html"]
+                        if await crumbs.locator("a").evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('href'))") != expected_crumbs or await crumbs.locator('[aria-current="page"]').inner_text() != await page.locator("h1").first.inner_text():
+                            errors.append("Field breadcrumb navigation mismatch")
+                        related = page.locator(".mr-related-fields a")
+                        if await related.evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('href'))") != [f"/research-fields/{name}{suffix}.html" for name in FIELD_DETAIL_NAMES]:
+                            errors.append("Related research field navigation mismatch")
+                        current = page.locator('.mr-related-fields a[aria-current="page"]')
+                        if await current.count() != 1 or await current.get_attribute("href") != path:
+                            errors.append("Current related field indicator mismatch")
+                        for target in targets:
+                            if await page.locator(target+' > .mr-field-back[href="#field-contents"]').count() != 1:
+                                errors.append("Missing return-to-contents link: "+target)
+                        await page.locator('#objective > .mr-field-back').click()
+                        if not await page.evaluate("()=>location.hash==='#field-contents' && document.activeElement.id==='field-contents'"):
+                            errors.append("Return-to-contents keyboard focus mismatch")
                         await page.locator('.mr-field-section-nav a[href="#live-hypotheses"]').click()
                         await page.locator('.mr-field-section-nav a[aria-current="location"][href="#live-hypotheses"]').wait_for(state="visible",timeout=5000)
                         await page.evaluate("()=>history.replaceState(null,'',location.pathname)")
