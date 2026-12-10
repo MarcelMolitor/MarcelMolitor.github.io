@@ -97,3 +97,48 @@ console.log(n); // 3904
 Human context (not a model calibration): https://pmc.ncbi.nlm.nih.gov/articles/PMC4527995/ reports approximately 20% and 50% lower CURB/PET binding for A/C and A/A relative to C/C in a small human cohort (24 genotyped participants, only one A/A). Tracer binding is not an independently measured active enzyme concentration ratio; affinity effects cannot be ruled out. Do not substitute PET percentages as genotype-specific r or infer physiological substrate concentrations, lipid levels or clinical consequences. Rat truncated enzyme and human PET are distinct experiments. The illustrative box is not a joint confidence region. No novelty claim or human validation.
 
 Deutsch: Im mathematischen Modell ist eine Reduktion der aktiven Enzymkonzentration um mehr als 7,446% (Oleamid) beziehungsweise 33,557% (Anandamid) ausreichend, um trotz der angenommenen Parameterabweichungen eine geringere Abbaurate bei jeder positiven Substratkonzentration sicherzustellen. Das sind keine biologischen Schwellenwerte oder Aussagen zu einzelnen Genotypen. Die PET-Bindung darf nicht direkt mit der aktiven Enzymmenge gleichgesetzt werden. Nächster Schritt: gemeinsame Messung der aktiven Enzymkonzentration und Substratkinetik in demselben humanen Modellsystem.
+
+## 2026-12-11 extension 3 — steady-state compensation bound (exploratory)
+
+ID: MOL-FAAH-RS324420-COMPENSATION-20261211 (internal audit). AI-assisted analytic derivation and simulation; no experimental samples or biological replication. Kinetic inputs: Sipe 2002 Table 3 (DOI 10.1073/pnas.082235799; PMID 12060782), purified truncated recombinant rat FAAH. Motivation for aggregate alternative clearance: review https://pmc.ncbi.nlm.nih.gov/articles/PMC5447297/ and https://pmc.ncbi.nlm.nih.gov/articles/PMC6267779/ describe AEA metabolism including oxidative pathways. No tissue-specific flux fractions are estimated from those sources.
+
+Let s0>0 be baseline AEA concentration at steady state, P0 its production, f in (0,1) the FAAH share of baseline clearance, p=P/P0 the changed production ratio, r the active variant enzyme abundance ratio, and a>0 an aggregate alternative first-order clearance coefficient ratio. Let x=s/s0 and q0=kcat_T/kcat_W*(s0+Km_W)/(s0+Km_T). The normalized new clearance is
+H(x)=f*r*q0*x*(Km_T+s0)/(Km_T+s0*x)+(1-f)*a*x.
+The steady state H(x)=p is unique for p>0 since H is strictly increasing from zero to infinity. This models one homogeneous compartment with fixed production, no feedback, separate clearance pathways, no competing substrates or receptor dynamics.
+
+Exact direction criterion: x>1 iff p>H(1)=(1-f)*a+f*r*q0. With the previous illustrative global q bounds L=0.647101812673 and U=1.505051600827, p>(1-f)*a+f*r*U guarantees increase, while p<(1-f)*a+f*r*L guarantees decrease. Between these sufficient bounds the direction is not certified by the global bounds; tighter concentration-specific bounds may resolve it. For unchanged production, a<(1-f*r*U)/(1-f) guarantees an increase. Equality is not claimed to guarantee strict increase.
+
+Examples at r=0.5, p=1; all fractions are hypothetical:
+| baseline FAAH fraction f | alternative clearance ratio upper threshold a | tolerated increase in alternative clearance |
+|---:|---:|---:|
+| 0.25 | 1.082491 | <8.249% |
+| 0.50 | 1.247474 | <24.747% |
+| 0.75 | 1.742423 | <74.242% |
+| 0.90 | 3.227268 | <222.727% |
+
+At f=0.5, r=0.8, a=1, the sufficient production interval boundaries are 0.758841 and 1.102021; p=1 is not certified. These are mathematical scenarios, not genotype-specific predictions. They distinguish a shift in catalytic activity from a shift in steady-state concentration and show why unchanged production/clearance cannot be taken for granted.
+
+Executed numerical check: 5,760 scenario/corner combinations with bisection; zero violations of sufficient direction criteria or residual tolerance 1e-10.
+```js
+const U=1.5050516008268893,L=.6471018126729782;
+const A=[[16.9,2.4],[5.8,1],[12.6,3.8],[4.3,.3]];
+let count=0;
+for(const f of [.25,.5,.75,.9])for(const r of [.5,.8])
+for(const a of [.5,1,1.5])for(const p of [.7,1,1.3])
+for(const s of [.01,1,10,100,1000])for(let m=0;m<16;m++){
+ let [kw,tw,kt,tt]=A.map(([v,d],i)=>v+((m>>i)&1?1:-1)*d/Math.sqrt(3));
+ let q=tt/tw*(s+kw)/(s+kt);
+ let H=x=>f*r*q*x*(kt+s)/(kt+s*x)+(1-f)*a*x;
+ let lo=0,hi=1;
+ while(H(hi)<p)hi*=2;
+ for(let i=0;i<60;i++){let mid=(lo+hi)/2;if(H(mid)<p)lo=mid;else hi=mid}
+ let x=(lo+hi)/2;
+ if(p>(1-f)*a+f*r*U&&!(x>1))throw Error("upper");
+ if(p<(1-f)*a+f*r*L&&!(x<1))throw Error("lower");
+ if(Math.abs(H(x)-p)>1e-10)throw Error("residual");
+ count++;
+}
+console.log(count); // 5760
+```
+
+Deutsch: Eine niedrigere FAAH-Aktivität allein garantiert keine höhere stationäre Anandamidkonzentration, wenn Produktion oder alternative Abbauwege verändert sind. Das Modell liefert eine hinreichende mathematische Bedingung, unter der der Konzentrationsanstieg trotz illustrativer kinetischer Unsicherheit bestehen bleibt. Die Beispielwerte sind keine experimentell gemessenen Fluxanteile oder physiologischen Schwellen. Nächster Schritt: gepaarte Messungen von AEA-Produktion, Hydrolyse und oxidativem Abbau im gleichen biologischen System; erst danach quantitative Rezeptormodelle kalibrieren. Keine Aussage zu CB1-Aktivierung oder klinischer Wirkung ohne zusätzliche Daten.
