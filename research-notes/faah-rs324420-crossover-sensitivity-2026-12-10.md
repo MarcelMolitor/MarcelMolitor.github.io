@@ -61,3 +61,39 @@ console.log(tests); // 31232
 The analytic monotonicity and coefficient signs establish the continuum result; grid checks are implementation checks, not biological replication. The box is not a joint confidence region and cannot quantify probabilities or biological uncertainty. No human threshold, new empirical discovery, or literature novelty is asserted. Authors reported no significant catalytic differences. Next: joint kinetic fit covariance or independently measured paired kinetic parameters.
 
 Deutsch: Die exakte punktweise Hüllkurve über den illustrativen kontinuierlichen Parameterraum umfasst bei jeder nichtnegativen Substratkonzentration beide Richtungen des relativen Substrateffekts. Der nominelle Schnittpunkt ist damit nicht nur hinsichtlich seiner Lage, sondern auch hinsichtlich der Richtung des Effekts nicht robust. Dies ist ein mathematischer Negativbefund, kein experimenteller Nachweis und keine physiologische Aussage.
+
+## 2026-12-11 extension 2 — active-enzyme abundance bound (exploratory)
+
+ID: MOL-FAAH-RS324420-ABUNDANCE-20261211 (internal audit). AI-assisted mathematical analysis. Same source, design and illustrative parameter box as above (Sipe 2002, Table 3; DOI 10.1073/pnas.082235799; PMID 12060782).
+
+For a single substrate under Michaelis–Menten assumptions, define q(s)=kcat_T/kcat_W*(s+Km_W)/(s+Km_T) and r=E_T/E_W, the ratio of catalytically competent enzyme concentrations. At equal substrate concentration s>0 the total velocity ratio is r*q(s); s=0 denotes its right-hand limit. The exact supremum of q over every s>=0 and the continuous box is U=(kcat_T,hi/kcat_W,lo)*max(1,Km_W,hi/Km_T,lo). This follows from monotonicity in the four kinetic parameters and monotonicity of (s+a)/(s+b) in s. Therefore r<1/U is sufficient for strictly lower modeled activity everywhere.
+
+| Substrate | U | Critical r=1/U | Sufficient active enzyme loss (strictly above) | Upper velocity ratio at r=0.5 | Upper velocity ratio at r=0.8 |
+|---|---:|---:|---:|---:|---:|
+| Oleamide | 1.080450 | 0.925540 | 7.44595% | 0.540225 | 0.864360 |
+| Anandamide | 1.505052 | 0.664429 | 33.55710% | 0.752526 | 1.204041 |
+
+Thus a hypothetical 50% active-enzyme reduction is sufficient for both modeled substrates across this box; 20% is sufficient for oleamide, not for anandamide. These are scenario inputs, not inferred genotype-specific enzyme quantities. A common enzyme abundance multiplier cancels from the previous relative substrate-effect ratio R; it cannot restore a directionally robust crossover. For mixed enzyme populations, under additive independent kinetics and a variant fraction f, the rate ratio is r*((1-f)+f*q). The bound becomes r*(1-f+f*U). No heterozygote inference without active variant fraction and evidence for additivity.
+
+Reproduction (JavaScript executed, 3,904 comparisons passed):
+```js
+const p=[[[33.3,4.4],[10.3,.9],[38.7,8.6],[9.6,.6]],[[16.9,2.4],[5.8,1],[12.6,3.8],[4.3,.3]]];
+let n=0;
+for(const a of p){
+ const h=a.map(([m,d])=>m+d/Math.sqrt(3)),l=a.map(([m,d])=>m-d/Math.sqrt(3));
+ const U=h[3]/l[1]*Math.max(1,h[0]/l[2]);
+ console.log(U,1/U,1-1/U,.5*U,.8*U);
+ for(const s of [0,...Array.from({length:121},(_,i)=>10**(-6+i/10))])
+ for(let mask=0;mask<16;mask++){
+  const [kw,tw,kt,tt]=a.map(([m,d],i)=>m+((mask>>i)&1?1:-1)*d/Math.sqrt(3));
+  const q=tt/tw*(s+kw)/(s+kt);
+  if(q>U+1e-12||.5*q>=1)throw Error("fail");
+  n++;
+ }
+}
+console.log(n); // 3904
+```
+
+Human context (not a model calibration): https://pmc.ncbi.nlm.nih.gov/articles/PMC4527995/ reports approximately 20% and 50% lower CURB/PET binding for A/C and A/A relative to C/C in a small human cohort (24 genotyped participants, only one A/A). Tracer binding is not an independently measured active enzyme concentration ratio; affinity effects cannot be ruled out. Do not substitute PET percentages as genotype-specific r or infer physiological substrate concentrations, lipid levels or clinical consequences. Rat truncated enzyme and human PET are distinct experiments. The illustrative box is not a joint confidence region. No novelty claim or human validation.
+
+Deutsch: Im mathematischen Modell ist eine Reduktion der aktiven Enzymkonzentration um mehr als 7,446% (Oleamid) beziehungsweise 33,557% (Anandamid) ausreichend, um trotz der angenommenen Parameterabweichungen eine geringere Abbaurate bei jeder positiven Substratkonzentration sicherzustellen. Das sind keine biologischen Schwellenwerte oder Aussagen zu einzelnen Genotypen. Die PET-Bindung darf nicht direkt mit der aktiven Enzymmenge gleichgesetzt werden. Nächster Schritt: gemeinsame Messung der aktiven Enzymkonzentration und Substratkinetik in demselben humanen Modellsystem.
