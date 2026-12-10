@@ -142,3 +142,39 @@ console.log(count); // 5760
 ```
 
 Deutsch: Eine niedrigere FAAH-Aktivität allein garantiert keine höhere stationäre Anandamidkonzentration, wenn Produktion oder alternative Abbauwege verändert sind. Das Modell liefert eine hinreichende mathematische Bedingung, unter der der Konzentrationsanstieg trotz illustrativer kinetischer Unsicherheit bestehen bleibt. Die Beispielwerte sind keine experimentell gemessenen Fluxanteile oder physiologischen Schwellen. Nächster Schritt: gepaarte Messungen von AEA-Produktion, Hydrolyse und oxidativem Abbau im gleichen biologischen System; erst danach quantitative Rezeptormodelle kalibrieren. Keine Aussage zu CB1-Aktivierung oder klinischer Wirkung ohne zusätzliche Daten.
+
+## 2026-12-11 extension 4 — flux-concentration decoupling (exploratory)
+
+ID MOL-FAAH-RS324420-FLUX-20261211. AI-assisted model derivation and executed numerical tests. Same kinetic source as above (Sipe 2002 Table 3, DOI 10.1073/pnas.082235799, PMID 12060782); no new biological samples. Literature prior art: Weber et al. 2004, PMID 14729864, DOI 10.1194/jlr.M300475-JLR200, reported higher tissue AEA and prostamides after exogenous AEA in FAAH-null mice (n=3 per group, 30 min). The general shunting concept is therefore not novel. Human family-based lipidomics (https://pmc.ncbi.nlm.nih.gov/articles/PMC8101358/) reports rs324420 associations with four NAE species, but these are plasma abundance measurements, not paired clearance fluxes or direct prostamide measurements.
+
+Let p=1 in the previous one-compartment model, f in (0,1), 0<=r<1/U, U=1.505051600827, L=0.647101812673, x the normalized AEA concentration, j=a*x the aggregate alternative clearance flux ratio. If x<=1, hydrolysis is no larger than its rate at baseline concentration, so mass balance gives j >= (1-f*r*U)/(1-f)>1. Hence unchanged or lower AEA concentration can coexist with a higher alternative clearance flux. For a>(1-f*r*L)/(1-f), x<1 is guaranteed regardless of the kinetic parameters in the illustrative box, and j is correspondingly increased. At x=1, the exact compensating a=(1-f*r*q0)/(1-f) also meets the same lower bound.
+
+Example at r=.5: for f=.5, a>1.676449 guarantees decreased AEA and alternative clearance flux at least 1.247474-fold; this is a sufficient condition, not an estimate or fitted parameter. For f=.25/.75/.9 the a thresholds are 1.225483/3.029347/7.088042 and the corresponding conservative flux lower bounds 1.082491/1.742423/3.227268. With more than one alternative pathway these are aggregate fluxes only; no individual COX-2 product concentration or flux can be inferred unless pathway fractions and product clearance are additionally constrained.
+
+Executed test (7,680 equilibrium scenarios, 3,269 with x<=1; 1,280 exact clamp scenarios; zero assertion failures):
+```js
+const L=.6471018126729782,U=1.5050516008268893,A=[[16.9,2.4],[5.8,1],[12.6,3.8],[4.3,.3]];
+let n=0,nDown=0,nClamp=0;
+for(let f of [.25,.5,.75,.9])for(let r of [.2,.4,.5,.66])
+for(let s of [.01,1,10,100,1000])for(let m=0;m<16;m++){
+ let [kw,tw,kt,tt]=A.map(([v,d],i)=>v+((m>>i)&1?1:-1)*d/Math.sqrt(3));
+ let q=tt/tw*(s+kw)/(s+kt);
+ let aClamp=(1-f*r*q)/(1-f),bound=(1-f*r*U)/(1-f);
+ if(aClamp<bound-1e-12||aClamp<=1)throw Error("clamp");
+ nClamp++;
+ for(let a of [.5,1,1.5,2,4,8]){
+  let H=x=>f*r*q*x*(kt+s)/(kt+s*x)+(1-f)*a*x;
+  let lo=0,hi=1;
+  while(H(hi)<1)hi*=2;
+  for(let i=0;i<60;i++){let mid=(lo+hi)/2;if(H(mid)<1)lo=mid;else hi=mid}
+  let x=(lo+hi)/2,J=a*x;
+  if(x<=1){if(J<bound-1e-10||J<=1)throw Error("flux");nDown++}
+  if(a>(1-f*r*L)/(1-f)&&x>=1)throw Error("direction");
+  n++;
+ }
+}
+console.log({n,nDown,nClamp});
+```
+A falsifiable candidate is a genotype-by-oxidative-clearance interaction in a human matched-cell system: measure AEA abundance and isotope-traced hydrolysis and oxidation fluxes under matched AEA synthesis, active FAAH protein, and defined COX-2 perturbation. Measure multiple products and account for their clearance; do not equate concentrations to flux. No empirical rs324420 interaction, universal novelty, or clinical conclusion established.
+
+Deutsch: Bei unveränderter Produktion und hinreichend reduziertem aktivem FAAH kann eine unveränderte oder sogar geringere AEA-Konzentration mit erhöhtem alternativem Abbaufluss einhergehen. Die mathematischen Schranken sind überprüft, der allgemeine Shunting-Mechanismus ist bereits aus der Literatur bekannt. Die spezielle Genotyp-Interaktion bleibt eine Hypothese; keine Aussage über individuelle COX-2-Produkte, solange andere Abbauwege nicht getrennt gemessen wurden.
