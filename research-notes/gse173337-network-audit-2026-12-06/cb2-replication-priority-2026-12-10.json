@@ -1,0 +1,97 @@
+{
+  "id": "MOL-ECS-001",
+  "date": "2026-12-10",
+  "source_accession": "GSE173337",
+  "source": "research-notes/gse173337-network-audit-2026-12-06/cb2-interaction-robustness-2026-12-08.json",
+  "source_blob_sha": "6f23842b711adb7af1edf14dcc4fba6c83d54a35",
+  "status": "exploratory candidate prioritization; AI-assisted",
+  "method": "Rank concordant genes with both archived panel BH q < 0.05 by smaller absolute interaction coefficient across nested models. Max q is descriptive, not a combined p-value.",
+  "code": "const calc = (rows)=>rows.map(x=>({gene:x.gene,min_abs_effect:Math.min(Math.abs(x.all),Math.abs(x.balanced)),max_q:Math.max(x.q_all,x.q_balanced),same_sign:Math.sign(x.all)===Math.sign(x.balanced)})).filter(x=>x.same_sign&&x.max_q<.05).sort((a,b)=>b.min_abs_effect-a.min_abs_effect); calc(JSON.parse(sourceText).results);",
+  "results": [
+    {
+      "gene": "Gbp2",
+      "min_abs_effect": 3.4128559,
+      "max_q": 0.00042948,
+      "same_sign": true
+    },
+    {
+      "gene": "Gbp3",
+      "min_abs_effect": 2.8642703,
+      "max_q": 0.0188206,
+      "same_sign": true
+    },
+    {
+      "gene": "Gbp5",
+      "min_abs_effect": 2.86166,
+      "max_q": 0.00706525,
+      "same_sign": true
+    },
+    {
+      "gene": "Isg15",
+      "min_abs_effect": 2.64434,
+      "max_q": 0.0000431464,
+      "same_sign": true
+    },
+    {
+      "gene": "Tap1",
+      "min_abs_effect": 1.81445,
+      "max_q": 0.000157696,
+      "same_sign": true
+    },
+    {
+      "gene": "Stat1",
+      "min_abs_effect": 1.07997,
+      "max_q": 0.00296882,
+      "same_sign": true
+    },
+    {
+      "gene": "Irf8",
+      "min_abs_effect": 0.983104,
+      "max_q": 0.00035354,
+      "same_sign": true
+    },
+    {
+      "gene": "Cd63",
+      "min_abs_effect": 0.923331,
+      "max_q": 0.0016851,
+      "same_sign": true
+    },
+    {
+      "gene": "B2m",
+      "min_abs_effect": 0.657247,
+      "max_q": 0.00706525,
+      "same_sign": true
+    },
+    {
+      "gene": "Ctsd",
+      "min_abs_effect": 0.6315086,
+      "max_q": 0.0403068,
+      "same_sign": true
+    },
+    {
+      "gene": "H2-K1",
+      "min_abs_effect": 0.547325,
+      "max_q": 0.0188206,
+      "same_sign": true
+    },
+    {
+      "gene": "Npc2",
+      "min_abs_effect": 0.528281,
+      "max_q": 0.00131544,
+      "same_sign": true
+    },
+    {
+      "gene": "Ctsc",
+      "min_abs_effect": 0.5099836,
+      "max_q": 0.0282333,
+      "same_sign": true
+    }
+  ],
+  "tests": {
+    "unique": true,
+    "count": true,
+    "invariant": true,
+    "excludes_discordant": true
+  },
+  "limitations": "Archived normalized-count OLS summaries only; organism and biological replicate metadata not independently verified in this run. No new confidence intervals, donor-level pseudobulk, confounder adjustment or independent replication. Ranking criterion chosen retrospectively; not a biological validation. Coefficient units inherited from source."
+}
