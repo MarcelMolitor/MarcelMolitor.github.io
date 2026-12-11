@@ -1,0 +1,65 @@
+{
+  "source_run": 48749561902,
+  "archive_checksum": "813be16230f8c4e23aefb9fe26385503074f7ee7492c882a4dba185733835030",
+  "root_keys": [
+    "X",
+    "obs",
+    "uns",
+    "var"
+  ],
+  "matrices": {
+    "X": {
+      "var_keys": [
+        "index",
+        "n_cells"
+      ],
+      "index": "index",
+      "genes": 22966,
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 1,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      },
+      "candidate_matches": {
+        "index": {
+          "Cnr1": 1,
+          "Cnr2": 1,
+          "Dagla": 1,
+          "Daglb": 1,
+          "Napepld": 1,
+          "Faah": 1,
+          "Mgll": 1,
+          "Abhd6": 1,
+          "Abhd12": 1
+        }
+      },
+      "matrix_shape": [
+        110824,
+        22966
+      ]
+    }
+  },
+  "obs_keys": [
+    "index",
+    "FACS.selection",
+    "age",
+    "cell",
+    "cell_ontology_class",
+    "cell_ontology_id",
+    "free_annotation",
+    "method",
+    "mouse.id",
+    "sex",
+    "subtissue",
+    "tissue",
+    "n_genes",
+    "n_counts"
+  ],
+  "limitations": "Schema and panel coverage only. No age-expression effects inspected. Verify raw counts, metadata join and batch before modeling."
+}
