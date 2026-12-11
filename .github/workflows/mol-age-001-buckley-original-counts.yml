@@ -8,15 +8,26 @@ permissions:
   contents: read
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: '4.4.3'
           use-public-rspm: true
-      - run: |
-          Rscript -e 'install.packages(c("Seurat","SeuratObject","jsonlite"), repos="https://packagemanager.posit.co/cran/latest")'
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcurl4-openssl-dev libpng-dev libssl-dev libxml2-dev
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::Seurat
+            any::SeuratObject
+            any::jsonlite
+      - name: Verify R dependencies before downloading data
+        run: |
+          Rscript -e 'for (p in c("Seurat","SeuratObject","jsonlite")) { stopifnot(requireNamespace(p, quietly=TRUE)); print(packageVersion(p)) }'
       - run: |
           curl --fail --location --retry 1 --max-time 480 --max-filesize 1100000000 -o cohort.rds 'https://zenodo.org/records/7145399/files/multi_intergrated_seurat_Dec2020.rds?download=1'
           echo 'd8951215916a253626a7f5b9f50b7582  cohort.rds' | md5sum -c
@@ -29,7 +40,7 @@ jobs:
           panel <- c("Cnr1","Cnr2","Dagla","Daglb","Napepld","Faah","Mgll","Abhd6","Abhd12")
           out <- list(object_class=class(a), assays=names(a@assays), metadata_columns=names(a@meta.data), cells=ncol(a))
           if ("RNA" %in% names(a@assays)) {
-            x <- tryCatch(GetAssayData(a, assay="RNA", layer="counts"), error=function(e) NULL)
+            x <- tryCatch(GetAssayData(a, assay="RNA", layer="counts"), error=function(e) stop("RNA counts extraction failed: ", conditionMessage(e)))
             if (!is.null(x)) {
               out$rna_shape <- dim(x)
               out$panel_exact <- as.list(setNames(vapply(panel,function(g) sum(rownames(x)==g),integer(1)),panel))
