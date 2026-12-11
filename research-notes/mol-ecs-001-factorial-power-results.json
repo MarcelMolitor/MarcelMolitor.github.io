@@ -1,0 +1,32 @@
+{
+  "0.25": {
+    "independent_n_per_cell": 1005,
+    "independent_total": 8040,
+    "blocked_donors": 128
+  },
+  "0.5": {
+    "independent_n_per_cell": 252,
+    "independent_total": 2016,
+    "blocked_donors": 34
+  },
+  "0.75": {
+    "independent_n_per_cell": 112,
+    "independent_total": 896,
+    "blocked_donors": 16
+  },
+  "1": {
+    "independent_n_per_cell": 64,
+    "independent_total": 512,
+    "blocked_donors": 10
+  },
+  "1.5": {
+    "independent_n_per_cell": 29,
+    "independent_total": 232,
+    "blocked_donors": 6
+  },
+  "2": {
+    "independent_n_per_cell": 16,
+    "independent_total": 128,
+    "blocked_donors": 5
+  }
+}
