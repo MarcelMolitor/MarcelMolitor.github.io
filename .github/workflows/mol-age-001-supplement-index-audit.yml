@@ -1,0 +1,44 @@
+name: MOL-AGE-001 supplement index audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-supplement-index-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - run: |
+          python - <<'PY'
+          import urllib.request,zipfile,io,json,hashlib,re,openpyxl
+          url="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11155174/supplementaryFiles"
+          with urllib.request.urlopen(url,timeout=60) as f:b=f.read(50000001)
+          assert len(b)<=50000000
+          assert hashlib.sha256(b).hexdigest()=="8356e563ed6fdec04de222180ce305251e06aa95fa0c6c658158820fa8ac79b0","Archive changed; review before proceeding"
+          out=[]
+          terms=re.compile(r"batch|randomi[sz]|sequencing lane|library preparation|RNA extraction|processing order|plate|sample id|donor id",re.I)
+          with zipfile.ZipFile(io.BytesIO(b)) as archive:
+              for item in archive.infolist():
+                  if not item.filename.endswith(".xlsx"):continue
+                  assert item.file_size<=20000000
+                  wb=openpyxl.load_workbook(io.BytesIO(archive.read(item)),read_only=True,data_only=True)
+                  d={"file":item.filename,"sheets":[]}
+                  for ws in wb:
+                      hits=[]
+                      # Limit to index text and first-row headers; do not read expression tables.
+                      for row in ws.iter_rows(min_row=1,max_row=min(ws.max_row or 1,100) if ws.title=="Index" else 1):
+                          for c in row:
+                              if isinstance(c.value,str) and terms.search(c.value):
+                                  hits.append({"cell":c.coordinate,"terms":sorted(set(m.group(0).lower() for m in terms.finditer(c.value)))})
+                      d["sheets"].append({"name":ws.title,"rows":ws.max_row,"columns":ws.max_column,"metadata_term_hits":hits})
+                  wb.close()
+                  out.append(d)
+          print(json.dumps({"source":url,"documents":out,"limitation":"Index and first-row headings only. No expression outcomes reported; no conclusion about batch allocation from absent terms. PDF remains unexamined."},indent=2))
+          PY
