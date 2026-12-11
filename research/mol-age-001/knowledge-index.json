@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-11",
+  "project": "MOL-AGE-001",
+  "scope": "Initial knowledge index, not exhaustive; existing versioned artifacts remain authoritative.",
+  "evidence": "E2 exploratory, not confirmed discovery",
+  "records": [
+    {
+      "path": "research/mol-age-001/buckley-microglia-audit.json",
+      "sha": "ae2761d094d9e49859fb7950fb16608c1a2495f4",
+      "verified": true,
+      "url": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research/mol-age-001/buckley-microglia-audit.json",
+      "type": "original-data aggregate audit",
+      "limitations": "Animal identity not independently confirmed"
+    },
+    {
+      "path": "research/mol-age-001/microglia-detection-summary.json",
+      "sha": "2305f4b74dbdb3774add61f8d13ebf2f7bbc4635",
+      "verified": true,
+      "url": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research/mol-age-001/microglia-detection-summary.json",
+      "type": "descriptive detection",
+      "limitations": "Pooled detection is not protein activity"
+    },
+    {
+      "path": "research/mol-age-001/microglia-exploratory-age-slopes.json",
+      "sha": "6877b422fe880e9a5211d1641fe56f4392191f6b",
+      "verified": true,
+      "url": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research/mol-age-001/microglia-exploratory-age-slopes.json",
+      "type": "exploratory regression",
+      "limitations": "No confirmatory inference"
+    },
+    {
+      "path": "research/mol-age-001/microglia-influence-sensitivity.json",
+      "sha": "284be9d37dd9c09f812332fa891f8de1b558aed2",
+      "verified": true,
+      "url": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research/mol-age-001/microglia-influence-sensitivity.json",
+      "type": "sensitivity checks",
+      "limitations": "Same source data, not replication"
+    },
+    {
+      "path": "research/mol-age-001/gse267529-replication-design.md",
+      "sha": "85b96ed925408c4a6a892512a092a9139939d948",
+      "verified": true,
+      "url": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research/mol-age-001/gse267529-replication-design.md",
+      "type": "comparison design",
+      "limitations": "Not approved protocol amendment"
+    },
+    {
+      "path": "research/mol-age-001/gse267529-technical-audit.json",
+      "sha": "19915dd198abb79a8e97e7f4df38a2cad0e743d3",
+      "verified": true,
+      "url": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research/mol-age-001/gse267529-technical-audit.json",
+      "type": "independent dataset technical audit",
+      "limitations": "Sample mapping and biological independence unverified; no inference authorized"
+    }
+  ],
+  "next_action": "Verify GEO sample metadata and count-column mapping, then gene identifier mapping and applicable prospective protocol approvals before inferential analysis."
+}
