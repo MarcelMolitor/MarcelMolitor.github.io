@@ -126,3 +126,17 @@ Ensembl's documented pairwise LD endpoint accepts rsIDs and an optional populati
 
 ### Status
 This addendum improves the reproducibility specification and acquisition plan. It does not report a new biological result, new statistical test, downloaded source workbook, or independent replication.
+
+
+## Addendum 3 — GPR55 residue-level HDX exception (2026-12-12)
+
+A focused re-read of the main article identified a specific local exception to the inactive construct's overall lower flexibility:
+- Peptide F276–C281 (7.41–7.46), containing N278, showed markedly increased deuterium uptake in the inactive-state-stabilized construct relative to all other samples.
+- The authors connect this to the structural model: N278 (7.43) forms a hydrogen bond with Y101 (3.32) in the active state, creating a lid over the peptide. In the inactive state the interaction is absent and ECL2 is displaced, potentially increasing extracellular solvent exposure.
+- This is a reported qualitative HDX observation plus the authors' structural interpretation. No numerical uptake values were extracted in this checkpoint.
+
+**New candidate question:** MOL-GPR55-005 — Is solvent exposure of F276–C281/N278 coupled to the Y101–N278 interaction and ECL2 position across ligand conditions? This remains unvalidated and requires peptide-level extraction from Supplementary Data 4 and structure-aware comparison.
+
+**Interpretation consequence:** Do not summarize the inactive construct as uniformly protected. Its global low-flexibility pattern coexists with a locally more exposed extracellular peptide.
+
+The detailed note is in `research/gpr55/gpr55-hdx-ms-cross-condition-analysis-2026-12-12.md`. No new biological discovery or independent statistical test is claimed.
