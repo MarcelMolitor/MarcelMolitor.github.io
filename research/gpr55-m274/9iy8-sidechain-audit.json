@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-11",
+  "pdb": "9IY8",
+  "source_sha256": "8f1da217d5104f771626d410d97146622d5e9da86db319e33b3bc50e5917c214",
+  "resolution_angstrom": 3.01,
+  "auth_chain": "R",
+  "model": 0,
+  "method": "Bio.PDB MMCIFParser; author residue numbers; minimum Euclidean distances among modeled non-H/non-D atoms; sidechain excludes N, CA, C, O, OXT",
+  "pairs": [
+    {
+      "residues": [
+        "MET274",
+        "PHE239"
+      ],
+      "ca": 9.02835750579834,
+      "heavy": 8.42665958404541,
+      "sidechain": 9.977087020874023,
+      "closest_sidechain_atoms": [
+        "SD",
+        "CE2"
+      ]
+    },
+    {
+      "residues": [
+        "ARG119",
+        "TYR288"
+      ],
+      "ca": 12.258618354797363,
+      "heavy": 3.4149985313415527,
+      "sidechain": 3.4149985313415527,
+      "closest_sidechain_atoms": [
+        "NH2",
+        "CD1"
+      ]
+    }
+  ],
+  "limitations": "Same deposited model as previous audit, computational repetition not independent replication. Model distances are not experimental precision or proof of energetic interaction. No new biological claim."
+}
