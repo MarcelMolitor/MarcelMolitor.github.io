@@ -21,25 +21,28 @@
 
 /* Preserve shared homepage section when switching language. No automatic redirect. */
 (()=>{
-  const shared=new Set(["ueber","latest-research-update","molitor-quick-access","projekte","project-finder","android-apps","windows-apps","research-projects","ecs-focus-title","ecs-program-directions","research-publications","ecs-research-frontier","microglia-research","research-project-catalog","digital-tools","editorial-title","bibliothek","ecs-news","unterstuetzen","molitor-safety-spotlight","molitor-dual"]);
+  const shared=new Set(["ueber","latest-research-update","molitor-quick-access","projekte","android-apps","windows-apps","research-projects","ecs-focus-title","ecs-program-directions","research-publications","ecs-research-frontier","microglia-research","research-project-catalog","digital-tools","editorial-title","bibliothek","ecs-news","unterstuetzen","molitor-safety-spotlight","molitor-dual"]);
   function sync(){
     const hash=location.hash.slice(1);
-    const target=shared.has(hash)?hash:"";
+    const target=hash==="project-finder"?"research-projects":shared.has(hash)?hash:"";
     document.querySelectorAll(".molitor-lang a[hreflang],a[data-language-fallback]").forEach(a=>{
       const lang=a.hreflang;
       if(lang!=="de"&&lang!=="en")return;
       const alternate=document.querySelector('link[rel="alternate"][hreflang="'+lang+'"]');
       if(!alternate)return;
       const url=new URL(alternate.href);
-      // Keep the project finder selection when moving between languages.
-      const current=new URLSearchParams(location.search);
-      for(const key of ["project-search","project-category"]){
-        if(current.has(key))url.searchParams.set(key,current.get(key));
-        else url.searchParams.delete(key);
-      }
-      url.hash=(current.has("project-search")||current.has("project-category"))?"project-finder":target;
+      url.hash=target;
       a.href=url.href;
     });
+  }
+  // Redirect legacy finder links to the research overview.
+  const current=new URL(location.href);
+  if(current.hash==="#project-finder"){
+    current.hash="research-projects";
+    current.searchParams.delete("project-search");
+    current.searchParams.delete("project-category");
+    history.replaceState(history.state,"",current);
+    document.getElementById("research-projects")?.scrollIntoView();
   }
   window.addEventListener("hashchange",sync);
   window.addEventListener("popstate",sync);
