@@ -218,7 +218,6 @@ body.mch-layout.mch-bounded-body>footer:not(:has(.wrap)){width:100%!important}
     const entries=[
       [de?'Forschungsfelder':'Research fields',de?'/research-fields/de.html':'/research-fields/index.html'],
       [de?'Hypothesen':'Hypotheses','/research-notes/?lang='+locale],
-      ['ECS Lab',de?'/ecs-cryo-em-lab/de.html':'/ecs-cryo-em-lab/'],
       [de?'Wissensatlanten':'Knowledge atlases',home+'#research-project-catalog'],
       [de?'Forschungsdaten':'Research data',de?'/research-fields/data-de.html':'/research-fields/data.html'],
       [de?'Publikationen':'Publications',home+'#research-publications'],
@@ -228,7 +227,7 @@ body.mch-layout.mch-bounded-body>footer:not(:has(.wrap)){width:100%!important}
       [de?'Archiv':'Archive',de?'/archiv/de.html':'/archiv/index.html']
     ];
     links.setAttribute('aria-label',de?'Hauptnavigation':'Main navigation');
-    links.replaceChildren(...entries.map(([label,href])=>{const a=document.createElement('a');a.href=href;a.textContent=label;if(label==='ECS Lab')a.title='ECS Cryo-EM Lab';if(!href.includes('#')&&samePage(href))a.setAttribute('aria-current','page');return a}));
+    links.replaceChildren(...entries.map(([label,href])=>{const a=document.createElement('a');a.href=href;a.textContent=label;if(!href.includes('#')&&samePage(href))a.setAttribute('aria-current','page');return a}));
     setOpen(links.dataset.open==='true');
   }
   const style=document.createElement('style');style.id='molitor-corporate-header-style';style.textContent=css;document.head.append(style);
