@@ -1,0 +1,57 @@
+name: MOL-AGE-001 GSE267529 metadata audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-gse267529-metadata-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch GEO family SOFT metadata
+        run: |
+          curl --fail --location --retry 1 --max-time 180 --max-filesize 30000000 -o family.soft.gz 'https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/soft/GSE267529_family.soft.gz'
+          gzip -t family.soft.gz
+      - name: Check individual sample records without expression analysis
+        run: |
+          python - <<'PY'
+          import gzip, json, hashlib, re, collections
+          from pathlib import Path
+          expected=json.loads(Path('research/mol-age-001/gse267529-sample-mapping.json').read_text())['rows']
+          records={}
+          current=None
+          with gzip.open('family.soft.gz','rt',encoding='utf-8',errors='strict') as f:
+              for line in f:
+                  line=line.rstrip('\r\n')
+                  if line.startswith('^'):
+                      current=None
+                      if line.startswith('^SAMPLE = '):
+                          current=line.split(' = ',1)[1]
+                          if current in records: raise ValueError('Duplicate sample '+current)
+                          records[current]=collections.defaultdict(list)
+                  elif current and line.startswith('!Sample_') and ' = ' in line:
+                      k,v=line.split(' = ',1)
+                      records[current][k].append(v)
+          checks=[]
+          fields=('!Sample_title','!Sample_geo_accession','!Sample_source_name_ch1','!Sample_organism_ch1','!Sample_characteristics_ch1','!Sample_extract_protocol_ch1','!Sample_relation','!Sample_supplementary_file')
+          for e in expected:
+              rec=records.get(e['geo_accession'],{})
+              selected={k:rec.get(k,[]) for k in fields}
+              chars=selected['!Sample_characteristics_ch1']
+              technical=[v for v in chars if re.search(r'\b(batch|lane|rin|pool|replicate|animal|mouse)\b',v,re.I)]
+              checks.append({'expected':e,'present':bool(rec),'metadata':selected,'possible_technical_fields':technical})
+          out={'source':'GSE267529','source_sha256':hashlib.sha256(Path('family.soft.gz').read_bytes()).hexdigest(),'expected_samples':len(expected),'source_sample_count':len(records),'present_samples':sum(x['present'] for x in checks),'unexpected_accessions':sorted(set(records)-{e['geo_accession'] for e in expected}),'checks':checks,'biological_independence_verified':False,'batch_verified':False,'inference_authorized':False,'limitations':'Raw metadata extraction for semantic review. Presence of an accession does not establish age, sex, independence or batch agreement.'}
+          Path('metadata-audit.json').write_text(json.dumps(out,indent=2))
+          print(json.dumps({k:v for k,v in out.items() if k!='checks'},indent=2))
+          for x in checks:
+              print(json.dumps({'accession':x['expected']['geo_accession'],'title':x['metadata']['!Sample_title'],'characteristics':x['metadata']['!Sample_characteristics_ch1'],'technical':x['possible_technical_fields'],'relations':x['metadata']['!Sample_relation']}))
+          if out['present_samples']!=20: raise ValueError('Missing expected sample')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gse267529-metadata-audit
+          path: metadata-audit.json
