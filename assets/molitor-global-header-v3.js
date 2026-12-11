@@ -120,6 +120,9 @@ body.mch-layout:not(.mch-bounded-body){width:auto!important;max-width:none!impor
 body.mch-layout.mch-bounded-body{box-sizing:border-box;width:var(--mch-layout-width)!important;max-width:var(--mch-layout-max)!important;margin-inline:auto!important;padding-inline:0!important}
 body.mch-layout .mch-content-width{box-sizing:border-box;width:var(--mch-layout-width)!important;max-width:var(--mch-layout-max)!important;margin-inline:auto!important;min-width:0}
 body.mch-layout .mch-content-width:not(.mch-hero){padding-inline:0!important}
+body.mch-home-grid{width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important}
+body.mch-home-grid>main#molitor-main-content{box-sizing:border-box!important;width:var(--mch-layout-width)!important;max-width:var(--mch-layout-max)!important;margin-inline:auto!important;padding-inline:0!important}
+body.mch-home-grid #molitor-corporate-header .mch-wrap,body.mch-home-grid #molitor-corporate-footer .mcf-wrap{box-sizing:border-box!important;width:var(--mch-layout-width)!important;max-width:var(--mch-layout-max)!important;margin-inline:auto!important;padding-inline:0!important}
 body.mch-layout.mch-bounded-body .mch-content-width{width:100%!important;max-width:none!important}
 body.mch-layout .mch-content-width:is(.shell,.wrap)>main{box-sizing:border-box;width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important;min-width:0}
 body.mch-layout>.mch-hero.mch-content-width{margin-inline:auto!important}
@@ -249,7 +252,8 @@ body.mch-layout.mch-bounded-body>footer:not(:has(.wrap)){width:100%!important}
       (computed.maxWidth!=='none'&&computed.maxWidth!=='100%')||
       body.getBoundingClientRect().width<document.documentElement.clientWidth-64;
     body.classList.add('mch-layout');
-    if(bounded)body.classList.add('mch-bounded-body');
+    if((onHome||path.startsWith('/archiv/'))&&main?.id==='molitor-main-content')body.classList.add('mch-home-grid');
+    if(bounded&&!body.classList.contains('mch-home-grid'))body.classList.add('mch-bounded-body');
     if(outer)outer.classList.add('mch-content-width');
     const pageTitle=body.querySelector('h1');
     const topHero=pageTitle?.closest('header,section,.hero');
@@ -270,6 +274,7 @@ body.mch-layout.mch-bounded-body>footer:not(:has(.wrap)){width:100%!important}
     const bodyRect=document.body.getBoundingClientRect();
     const pad=parseFloat(getComputedStyle(document.body).paddingLeft)||0;
     header.style.setProperty('--mch-viewport',document.documentElement.clientWidth+'px');
+    if(document.body.classList.contains('mch-home-grid'))document.body.style.setProperty('--mch-layout-width','min(var(--mch-layout-max),calc('+document.documentElement.clientWidth+'px - var(--mch-layout-gutter)))');
     header.style.setProperty('--mch-offset',-(bodyRect.left+pad)+'px');
     const pageFooter=document.getElementById('molitor-corporate-footer');
     if(pageFooter){
