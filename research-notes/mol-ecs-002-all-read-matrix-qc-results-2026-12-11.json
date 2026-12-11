@@ -1,0 +1,811 @@
+{
+  "source_run": 48744829093,
+  "groups": {
+    "WT": {
+      "columns": 3330,
+      "total_umi_quantiles": {
+        "50": 11692.5,
+        "90": 23475.3,
+        "95": 30765.3,
+        "99": 55632.480000000025,
+        "100": 134290
+      },
+      "results": [
+        {
+          "spot": "SRR27484505.60246",
+          "region": "outside_audited_exons",
+          "raw_barcode": "GCAGTTACATTCGATG",
+          "match": {
+            "barcode": "GCAGTTACATTCGATG-1",
+            "total_umi": 12748,
+            "detected_genes": 3961,
+            "mitochondrial_fraction": 0.016943834326953247,
+            "total_umi_percentile_le": 57.59759759759759,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 1,
+              "Gpr55": 0,
+              "P2ry12": 14,
+              "Tmem119": 10,
+              "Sall1": 6,
+              "Hexb": 58,
+              "Gpr34": 4,
+              "Aif1": 11,
+              "Ptprc": 1,
+              "Apoe": 1,
+              "Lyz2": 9,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 0,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484505.62672",
+          "region": "outside_audited_exons",
+          "raw_barcode": "ATGACCATCCTTATCA",
+          "match": {
+            "barcode": "ATGACCATCCTTATCA-1",
+            "total_umi": 29429,
+            "detected_genes": 5910,
+            "mitochondrial_fraction": 0.023446260491352067,
+            "total_umi_percentile_le": 94.2042042042042,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 5,
+              "Gpr55": 0,
+              "P2ry12": 13,
+              "Tmem119": 5,
+              "Sall1": 20,
+              "Hexb": 104,
+              "Gpr34": 9,
+              "Aif1": 17,
+              "Ptprc": 12,
+              "Apoe": 20,
+              "Lyz2": 3,
+              "Ccr2": 0,
+              "Mrc1": 1,
+              "Pecam1": 0,
+              "Mbp": 3,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484506.29896",
+          "region": "outside_audited_exons",
+          "raw_barcode": "GATCATGTCTCCTGAC",
+          "match": {
+            "barcode": "GATCATGTCTCCTGAC-1",
+            "total_umi": 4470,
+            "detected_genes": 1970,
+            "mitochondrial_fraction": 0.10447427293064877,
+            "total_umi_percentile_le": 13.513513513513514,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 1,
+              "Gpr55": 0,
+              "P2ry12": 3,
+              "Tmem119": 7,
+              "Sall1": 2,
+              "Hexb": 21,
+              "Gpr34": 0,
+              "Aif1": 0,
+              "Ptprc": 1,
+              "Apoe": 2,
+              "Lyz2": 1,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 0,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484506.37784",
+          "region": "post_stop_utr",
+          "raw_barcode": "GACCTTCGTCTGTGAT",
+          "match": {
+            "barcode": "GACCTTCGTCTGTGAT-1",
+            "total_umi": 19434,
+            "detected_genes": 4958,
+            "mitochondrial_fraction": 0.024132962848615828,
+            "total_umi_percentile_le": 83.993993993994,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 1,
+              "Gpr55": 0,
+              "P2ry12": 7,
+              "Tmem119": 4,
+              "Sall1": 9,
+              "Hexb": 91,
+              "Gpr34": 3,
+              "Aif1": 12,
+              "Ptprc": 10,
+              "Apoe": 134,
+              "Lyz2": 15,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 0,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484508.61058",
+          "region": "outside_audited_exons",
+          "raw_barcode": "CTCATGCCACTCGATA",
+          "match": {
+            "barcode": "CTCATGCCACTCGATA-1",
+            "total_umi": 8332,
+            "detected_genes": 3183,
+            "mitochondrial_fraction": 0.03444551128180509,
+            "total_umi_percentile_le": 25.105105105105107,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 1,
+              "Gpr55": 0,
+              "P2ry12": 0,
+              "Tmem119": 0,
+              "Sall1": 0,
+              "Hexb": 2,
+              "Gpr34": 0,
+              "Aif1": 1,
+              "Ptprc": 4,
+              "Apoe": 0,
+              "Lyz2": 262,
+              "Ccr2": 0,
+              "Mrc1": 6,
+              "Pecam1": 0,
+              "Mbp": 0,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484508.47122",
+          "region": "outside_audited_exons",
+          "raw_barcode": "TCAATTCAGGTTACAA",
+          "match": {
+            "barcode": "TCAATTCAGGTTACAA-1",
+            "total_umi": 35864,
+            "detected_genes": 6541,
+            "mitochondrial_fraction": 0.019601829132277492,
+            "total_umi_percentile_le": 96.81681681681683,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 1,
+              "Gpr55": 0,
+              "P2ry12": 31,
+              "Tmem119": 7,
+              "Sall1": 6,
+              "Hexb": 158,
+              "Gpr34": 18,
+              "Aif1": 15,
+              "Ptprc": 17,
+              "Apoe": 49,
+              "Lyz2": 8,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 1,
+              "Mbp": 2,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484508.96781",
+          "region": "outside_audited_exons",
+          "raw_barcode": "ATCGTGATCTAGTTCT",
+          "match": {
+            "barcode": "ATCGTGATCTAGTTCT-1",
+            "total_umi": 14870,
+            "detected_genes": 4148,
+            "mitochondrial_fraction": 0.030329522528581034,
+            "total_umi_percentile_le": 70.27027027027027,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 4,
+              "Gpr55": 0,
+              "P2ry12": 9,
+              "Tmem119": 3,
+              "Sall1": 4,
+              "Hexb": 56,
+              "Gpr34": 0,
+              "Aif1": 12,
+              "Ptprc": 12,
+              "Apoe": 4,
+              "Lyz2": 2,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 2,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484508.88204",
+          "region": "outside_audited_exons",
+          "raw_barcode": "TTCTTCCAGGTCCGAA",
+          "match": {
+            "barcode": "TTCTTCCAGGTCCGAA-1",
+            "total_umi": 4940,
+            "detected_genes": 2297,
+            "mitochondrial_fraction": 0.016194331983805668,
+            "total_umi_percentile_le": 14.414414414414415,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 2,
+              "Gpr55": 0,
+              "P2ry12": 4,
+              "Tmem119": 1,
+              "Sall1": 2,
+              "Hexb": 28,
+              "Gpr34": 3,
+              "Aif1": 3,
+              "Ptprc": 1,
+              "Apoe": 3,
+              "Lyz2": 3,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 1,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484508.98391",
+          "region": "outside_audited_exons",
+          "raw_barcode": "CATCGGGTCACAAGGG",
+          "match": {
+            "barcode": "CATCGGGTCACAAGGG-1",
+            "total_umi": 5460,
+            "detected_genes": 2452,
+            "mitochondrial_fraction": 0.019963369963369962,
+            "total_umi_percentile_le": 15.645645645645645,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 2,
+              "Gpr55": 0,
+              "P2ry12": 2,
+              "Tmem119": 1,
+              "Sall1": 2,
+              "Hexb": 44,
+              "Gpr34": 2,
+              "Aif1": 7,
+              "Ptprc": 2,
+              "Apoe": 3,
+              "Lyz2": 2,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 0,
+              "Gfap": 0
+            }
+          }
+        }
+      ]
+    },
+    "KO": {
+      "columns": 2926,
+      "total_umi_quantiles": {
+        "50": 11507,
+        "90": 24878.5,
+        "95": 33356.75,
+        "99": 74097.5,
+        "100": 160220
+      },
+      "results": [
+        {
+          "spot": "SRR27484501.7964",
+          "region": "outside_audited_exons",
+          "raw_barcode": "GGAATCTAGATTAGCA",
+          "match": null
+        },
+        {
+          "spot": "SRR27484501.7692",
+          "region": "outside_audited_exons",
+          "raw_barcode": "TCTGTCGAGAAGCGGG",
+          "match": {
+            "barcode": "TCTGTCGAGAAGCGGG-1",
+            "total_umi": 9164,
+            "detected_genes": 3417,
+            "mitochondrial_fraction": 0.023243125272806635,
+            "total_umi_percentile_le": 31.954887218045116,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 3,
+              "Gpr55": 0,
+              "P2ry12": 17,
+              "Tmem119": 8,
+              "Sall1": 4,
+              "Hexb": 50,
+              "Gpr34": 6,
+              "Aif1": 2,
+              "Ptprc": 5,
+              "Apoe": 1,
+              "Lyz2": 4,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 0,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484501.59430",
+          "region": "outside_audited_exons",
+          "raw_barcode": "CTGGTCTTCACCCTGT",
+          "match": {
+            "barcode": "CTGGTCTTCACCCTGT-1",
+            "total_umi": 13903,
+            "detected_genes": 4156,
+            "mitochondrial_fraction": 0.012874919082212471,
+            "total_umi_percentile_le": 66.54135338345864,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 2,
+              "Gpr55": 0,
+              "P2ry12": 3,
+              "Tmem119": 3,
+              "Sall1": 2,
+              "Hexb": 52,
+              "Gpr34": 6,
+              "Aif1": 3,
+              "Ptprc": 10,
+              "Apoe": 137,
+              "Lyz2": 3,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 0,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484501.11589",
+          "region": "post_stop_utr",
+          "raw_barcode": "TTGAACGTCAAGGTGG",
+          "match": {
+            "barcode": "TTGAACGTCAAGGTGG-1",
+            "total_umi": 63951,
+            "detected_genes": 8043,
+            "mitochondrial_fraction": 0.024346765492330065,
+            "total_umi_percentile_le": 98.63294600136705,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 1,
+              "Gpr55": 0,
+              "P2ry12": 94,
+              "Tmem119": 55,
+              "Sall1": 21,
+              "Hexb": 314,
+              "Gpr34": 24,
+              "Aif1": 44,
+              "Ptprc": 21,
+              "Apoe": 261,
+              "Lyz2": 29,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 2,
+              "Mbp": 3,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484502.62682",
+          "region": "outside_audited_exons",
+          "raw_barcode": "GCGAGAATCCCAGGAC",
+          "match": {
+            "barcode": "GCGAGAATCCCAGGAC-1",
+            "total_umi": 15058,
+            "detected_genes": 4344,
+            "mitochondrial_fraction": 0.014145304821357419,
+            "total_umi_percentile_le": 72.55639097744361,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 2,
+              "Gpr55": 0,
+              "P2ry12": 19,
+              "Tmem119": 6,
+              "Sall1": 1,
+              "Hexb": 66,
+              "Gpr34": 7,
+              "Aif1": 13,
+              "Ptprc": 9,
+              "Apoe": 2,
+              "Lyz2": 5,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 0,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484502.82851",
+          "region": "other_exon",
+          "raw_barcode": "ATACTTCGTCAACGCC",
+          "match": {
+            "barcode": "ATACTTCGTCAACGCC-1",
+            "total_umi": 30956,
+            "detected_genes": 6201,
+            "mitochondrial_fraction": 0.010595684196924667,
+            "total_umi_percentile_le": 93.98496240601504,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 4,
+              "Gpr55": 0,
+              "P2ry12": 49,
+              "Tmem119": 8,
+              "Sall1": 12,
+              "Hexb": 120,
+              "Gpr34": 2,
+              "Aif1": 6,
+              "Ptprc": 15,
+              "Apoe": 46,
+              "Lyz2": 4,
+              "Ccr2": 0,
+              "Mrc1": 1,
+              "Pecam1": 0,
+              "Mbp": 1,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484502.42187",
+          "region": "outside_audited_exons",
+          "raw_barcode": "ATTGTTCCACACACGC",
+          "match": {
+            "barcode": "ATTGTTCCACACACGC-1",
+            "total_umi": 30010,
+            "detected_genes": 5639,
+            "mitochondrial_fraction": 0.02149283572142619,
+            "total_umi_percentile_le": 93.57484620642515,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 5,
+              "Gpr55": 0,
+              "P2ry12": 17,
+              "Tmem119": 8,
+              "Sall1": 12,
+              "Hexb": 87,
+              "Gpr34": 4,
+              "Aif1": 12,
+              "Ptprc": 13,
+              "Apoe": 43,
+              "Lyz2": 8,
+              "Ccr2": 0,
+              "Mrc1": 2,
+              "Pecam1": 0,
+              "Mbp": 4,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484502.91231",
+          "region": "outside_audited_exons",
+          "raw_barcode": "CTACAGACATTAAAGG",
+          "match": {
+            "barcode": "CTACAGACATTAAAGG-1",
+            "total_umi": 43522,
+            "detected_genes": 6935,
+            "mitochondrial_fraction": 0.016773126235007582,
+            "total_umi_percentile_le": 97.2658920027341,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 3,
+              "Gpr55": 0,
+              "P2ry12": 45,
+              "Tmem119": 30,
+              "Sall1": 11,
+              "Hexb": 225,
+              "Gpr34": 18,
+              "Aif1": 17,
+              "Ptprc": 18,
+              "Apoe": 82,
+              "Lyz2": 11,
+              "Ccr2": 0,
+              "Mrc1": 1,
+              "Pecam1": 0,
+              "Mbp": 1,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484503.64370",
+          "region": "outside_audited_exons",
+          "raw_barcode": "TGCTCCATCTCTAGGA",
+          "match": {
+            "barcode": "TGCTCCATCTCTAGGA-1",
+            "total_umi": 37035,
+            "detected_genes": 7049,
+            "mitochondrial_fraction": 0.016146888078844335,
+            "total_umi_percentile_le": 96.03554340396445,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 4,
+              "Gpr55": 0,
+              "P2ry12": 36,
+              "Tmem119": 13,
+              "Sall1": 10,
+              "Hexb": 164,
+              "Gpr34": 7,
+              "Aif1": 13,
+              "Ptprc": 16,
+              "Apoe": 27,
+              "Lyz2": 7,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 3,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484503.82316",
+          "region": "outside_audited_exons",
+          "raw_barcode": "CCCATTGCACGCAGTC",
+          "match": {
+            "barcode": "CCCATTGCACGCAGTC-1",
+            "total_umi": 11876,
+            "detected_genes": 3669,
+            "mitochondrial_fraction": 0.0517009093971034,
+            "total_umi_percentile_le": 52.22146274777854,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 2,
+              "Gpr55": 0,
+              "P2ry12": 16,
+              "Tmem119": 8,
+              "Sall1": 2,
+              "Hexb": 51,
+              "Gpr34": 6,
+              "Aif1": 3,
+              "Ptprc": 5,
+              "Apoe": 58,
+              "Lyz2": 1,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 1,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484503.29562",
+          "region": "outside_audited_exons",
+          "raw_barcode": "GACATCACAGCTTCCT",
+          "match": {
+            "barcode": "GACATCACAGCTTCCT-1",
+            "total_umi": 138523,
+            "detected_genes": 9899,
+            "mitochondrial_fraction": 0.018964359709217962,
+            "total_umi_percentile_le": 99.89747095010253,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 12,
+              "Gpr55": 0,
+              "P2ry12": 165,
+              "Tmem119": 66,
+              "Sall1": 35,
+              "Hexb": 377,
+              "Gpr34": 29,
+              "Aif1": 50,
+              "Ptprc": 77,
+              "Apoe": 350,
+              "Lyz2": 49,
+              "Ccr2": 0,
+              "Mrc1": 9,
+              "Pecam1": 3,
+              "Mbp": 9,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484504.32603",
+          "region": "outside_audited_exons",
+          "raw_barcode": "ATTACTCAGTGGCAGT",
+          "match": {
+            "barcode": "ATTACTCAGTGGCAGT-1",
+            "total_umi": 23295,
+            "detected_genes": 5565,
+            "mitochondrial_fraction": 0.017986692423266795,
+            "total_umi_percentile_le": 88.27751196172248,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 1,
+              "Gpr55": 0,
+              "P2ry12": 29,
+              "Tmem119": 8,
+              "Sall1": 6,
+              "Hexb": 97,
+              "Gpr34": 8,
+              "Aif1": 11,
+              "Ptprc": 12,
+              "Apoe": 36,
+              "Lyz2": 2,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 3,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484504.71318",
+          "region": "outside_audited_exons",
+          "raw_barcode": "AGTCACACACACCGCA",
+          "match": {
+            "barcode": "AGTCACACACACCGCA-1",
+            "total_umi": 153194,
+            "detected_genes": 10238,
+            "mitochondrial_fraction": 0.020248834810762825,
+            "total_umi_percentile_le": 99.96582365003418,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 16,
+              "Gpr55": 0,
+              "P2ry12": 213,
+              "Tmem119": 72,
+              "Sall1": 48,
+              "Hexb": 477,
+              "Gpr34": 73,
+              "Aif1": 42,
+              "Ptprc": 75,
+              "Apoe": 190,
+              "Lyz2": 40,
+              "Ccr2": 0,
+              "Mrc1": 32,
+              "Pecam1": 2,
+              "Mbp": 6,
+              "Gfap": 1
+            }
+          }
+        },
+        {
+          "spot": "SRR27484504.21865",
+          "region": "other_exon",
+          "raw_barcode": "GGCTTGGAGAAGATCT",
+          "match": {
+            "barcode": "GGCTTGGAGAAGATCT-1",
+            "total_umi": 9652,
+            "detected_genes": 3618,
+            "mitochondrial_fraction": 0.028698715292167425,
+            "total_umi_percentile_le": 36.295283663704716,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 1,
+              "Gpr55": 0,
+              "P2ry12": 8,
+              "Tmem119": 8,
+              "Sall1": 3,
+              "Hexb": 27,
+              "Gpr34": 2,
+              "Aif1": 4,
+              "Ptprc": 4,
+              "Apoe": 0,
+              "Lyz2": 1,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 0,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484504.83908",
+          "region": "other_exon",
+          "raw_barcode": "TGGAACTAGAGTGGCT",
+          "match": {
+            "barcode": "TGGAACTAGAGTGGCT-1",
+            "total_umi": 17622,
+            "detected_genes": 5057,
+            "mitochondrial_fraction": 0.03756667801611622,
+            "total_umi_percentile_le": 80.75871496924128,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 1,
+              "Gpr55": 0,
+              "P2ry12": 15,
+              "Tmem119": 8,
+              "Sall1": 8,
+              "Hexb": 77,
+              "Gpr34": 11,
+              "Aif1": 10,
+              "Ptprc": 2,
+              "Apoe": 49,
+              "Lyz2": 2,
+              "Ccr2": 0,
+              "Mrc1": 1,
+              "Pecam1": 0,
+              "Mbp": 0,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484504.31780",
+          "region": "outside_audited_exons",
+          "raw_barcode": "GGAATCTAGGGCCCTT",
+          "match": {
+            "barcode": "GGAATCTAGGGCCCTT-1",
+            "total_umi": 21312,
+            "detected_genes": 5057,
+            "mitochondrial_fraction": 0.017454954954954954,
+            "total_umi_percentile_le": 86.50034176349965,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 5,
+              "Gpr55": 0,
+              "P2ry12": 14,
+              "Tmem119": 12,
+              "Sall1": 3,
+              "Hexb": 64,
+              "Gpr34": 8,
+              "Aif1": 9,
+              "Ptprc": 7,
+              "Apoe": 75,
+              "Lyz2": 2,
+              "Ccr2": 1,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 0,
+              "Gfap": 0
+            }
+          }
+        },
+        {
+          "spot": "SRR27484504.86709",
+          "region": "outside_audited_exons",
+          "raw_barcode": "AGGGTGACAGCGTGCT",
+          "match": {
+            "barcode": "AGGGTGACAGCGTGCT-1",
+            "total_umi": 41987,
+            "detected_genes": 7157,
+            "mitochondrial_fraction": 0.0128611236811394,
+            "total_umi_percentile_le": 97.09501025290498,
+            "qc200": true,
+            "marker_counts": {
+              "Cnr2": 4,
+              "Gpr55": 0,
+              "P2ry12": 57,
+              "Tmem119": 16,
+              "Sall1": 22,
+              "Hexb": 192,
+              "Gpr34": 19,
+              "Aif1": 20,
+              "Ptprc": 15,
+              "Apoe": 124,
+              "Lyz2": 14,
+              "Ccr2": 0,
+              "Mrc1": 0,
+              "Pecam1": 0,
+              "Mbp": 0,
+              "Gfap": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "limitations": "Exact raw barcode matches only. Marker counts and depth are descriptive; high UMI is not a doublet diagnosis. No proof read contributed to matrix counts."
+}
