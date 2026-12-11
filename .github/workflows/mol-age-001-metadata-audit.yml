@@ -1,0 +1,36 @@
+name: MOL-AGE-001 metadata audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-metadata-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request, csv, io, json, hashlib, collections
+          base="https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/Zeng-Aging-Mouse-10Xv3/20250131/"
+          out={}
+          for name in ("donor","library"):
+              url=base+name+".csv"
+              with urllib.request.urlopen(url,timeout=60) as response:
+                  data=response.read(20*1024*1024+1)
+              assert len(data)<=20*1024*1024
+              reader=csv.DictReader(io.StringIO(data.decode("utf-8-sig")))
+              rows=list(reader)
+              fields=reader.fieldnames
+              assert rows and fields
+              cols=[c for c in fields if any(k in c.lower() for k in ("age","sex","genotype","batch","donor","library","region","anatomical","sampling","pool"))]
+              profiles={}
+              for c in cols:
+                  counts=collections.Counter(r[c] for r in rows)
+                  profiles[c]={"unique":len(counts),"missing":counts.get("",0),"counts":dict(counts) if len(counts)<=40 else None}
+              selected=[c for c in fields if c in ("donor_label","donor_age","donor_age_category","donor_sex","donor_genotype","library_label")]
+              out[name]={"url":url,"sha256":hashlib.sha256(data).hexdigest(),"rows":len(rows),"columns":fields,"profiles":profiles,"selected_rows":[{c:r[c] for c in selected} for r in rows] if len(rows)<=500 else None}
+          print(json.dumps({"metadata":out,"limitations":"Donor and library tables only; actual independent donor counts per matched cell type and region require cell metadata and pooling audit. No expression outcomes inspected."},indent=2))
+          PY
