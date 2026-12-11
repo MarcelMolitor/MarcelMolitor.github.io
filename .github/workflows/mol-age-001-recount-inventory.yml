@@ -1,0 +1,26 @@
+name: MOL-AGE-001 recount3 availability
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-recount-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,json
+          project="SRP187108"
+          url=f"https://duffel.rail.bio/recount3/mouse/data_sources/sra/gene_sums/{project[-2:]}/{project}/sra.gene_sums.{project}.M023.gz"
+          out={"project":project,"candidate_url":url}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url,method="HEAD"),timeout=45) as f:
+                  out.update(status=f.status,content_length=f.headers.get("Content-Length"),content_type=f.headers.get("Content-Type"),resolved_url=f.url)
+          except Exception as e:out["error"]=str(e)
+          out["limitation"]="HEAD probe only; availability requires successful matrix and sample audit. No biological outcomes. Recount3 coverage sums are not original raw read counts."
+          print(json.dumps(out,indent=2))
+          PY
