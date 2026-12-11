@@ -14,10 +14,10 @@ jobs:
       - run: |
           python - <<'PY'
           import urllib.request,urllib.parse,csv,io,json,re
-          q=urllib.parse.urlencode({"accession":"PRJNA1111779","result":"read_run","fields":"study_accession,run_accession,experiment_accession","format":"tsv"})
+          q=urllib.parse.urlencode({"accession":"PRJNA1111779","result":"read_run","fields":"study_accession,secondary_study_accession,run_accession,experiment_accession","format":"tsv"})
           with urllib.request.urlopen("https://www.ebi.ac.uk/ena/portal/api/filereport?"+q,timeout=60) as f:
               rows=list(csv.DictReader(io.StringIO(f.read().decode()),delimiter="\t"))
-          studies=sorted({r["study_accession"] for r in rows})
+          studies=sorted({r[k] for r in rows for k in ("study_accession","secondary_study_accession") if r.get(k)})
           out={"bioproject":"PRJNA1111779","runs":len(rows),"studies":studies,"probes":[]}
           for p in studies:
               if not re.fullmatch(r"SRP[0-9]+",p):continue
@@ -29,6 +29,7 @@ jobs:
                           d.update(status=f.status,content_length=f.headers.get("Content-Length"))
                   except Exception as e:d["error"]=str(e)
                   out["probes"].append(d)
+          assert out["probes"], "No SRA study accession resolved; availability not tested"
           out["limitation"]="A missing object does not establish absence from all recount3 releases or ARCHS4. No expression outcomes examined."
           print(json.dumps(out,indent=2))
           PY
