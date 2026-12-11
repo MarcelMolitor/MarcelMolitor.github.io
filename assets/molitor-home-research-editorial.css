@@ -227,3 +227,57 @@ main.wrap>.software-spotlight .molitor-directory{border-radius:12px;border-color
 @media(prefers-reduced-motion:reduce){
  body main.wrap>.home-intro a,body main.wrap>.molitor-research-update a{transition:none!important}
 }
+
+/* Research library and catalogue: one editorial component system for both homepages. */
+main.wrap #projekte>.section-top{padding-block:22px 16px;align-items:baseline;gap:12px}
+main.wrap #projekte>.section-top h2{font:750 clamp(1.75rem,3vw,2.4rem)/1.2 system-ui,sans-serif;letter-spacing:-.035em;color:var(--home-ink)}
+main.wrap #projekte>.section-top p{font-size:.875rem;color:var(--home-muted);max-width:36ch}
+main.wrap #research-projects .ecs-learning-path{background:#fff!important;border:1px solid var(--home-border)!important;border-radius:16px;padding:clamp(16px,2.7vw,28px)}
+main.wrap #research-projects .ecs-learning-path>small{display:block;color:var(--home-teal)!important;font-size:.75rem;letter-spacing:.075em;font-weight:750;line-height:1.5}
+main.wrap #research-projects .ecs-learning-path>h4{font:750 clamp(1.3rem,2.4vw,1.9rem)/1.25 system-ui,sans-serif;letter-spacing:-.025em;color:var(--home-ink);margin:8px 0 14px}
+main.wrap #research-projects .ecs-learning-path>p{max-width:80ch;line-height:1.65;color:var(--home-muted)}
+main.wrap #research-projects .ecs-learning-path>p a{color:var(--home-action);text-underline-offset:4px}
+main.wrap #research-projects .ecs-learning-grid>a{background:var(--home-soft)!important;border:1px solid var(--home-border)!important;border-radius:10px;box-shadow:none;min-width:0;padding:14px 16px;line-height:1.5}
+main.wrap #research-projects .ecs-learning-grid>a strong{color:var(--home-ink);font-size:.95rem}
+main.wrap #research-projects .ecs-learning-grid>a span{color:var(--home-muted);font-size:.875rem;line-height:1.5}
+main.wrap #research-projects .ecs-learning-grid>a:hover{background:#eaf2fc!important;border-color:#89acd0!important}
+main.wrap #research-publications .publication-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;align-items:stretch}
+main.wrap #research-publications .publication-entry{display:flex;flex-direction:column;gap:8px;padding:clamp(14px,2vw,20px);background:var(--home-soft)!important;border:1px solid var(--home-border)!important;border-top:3px solid var(--home-teal)!important;box-shadow:none}
+main.wrap #research-publications .publication-status{align-self:flex-start;background:#fff!important;color:var(--home-ink)!important;border:1px solid var(--home-border);font-size:.75rem;font-weight:650;border-radius:6px;padding:4px 8px}
+main.wrap #research-publications .publication-entry h5{font-size:1.125rem;line-height:1.35;letter-spacing:-.015em;color:var(--home-ink);margin:0}
+main.wrap #research-publications .publication-entry p{margin:0;color:var(--home-muted);font-size:.9rem;line-height:1.6}
+main.wrap #research-publications .publication-links{margin-top:auto;padding-top:10px;border-top:1px solid var(--home-border)}
+main.wrap #research-publications .publication-links a{color:var(--home-action)!important;font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
+main.wrap .molitor-directory{background:#fff!important;border:1px solid var(--home-border)!important;border-radius:14px;box-shadow:none;min-width:0}
+main.wrap .molitor-directory>summary{padding:16px 20px;color:var(--home-ink)!important;background:var(--home-soft);border-radius:13px;min-height:48px;box-sizing:border-box}
+main.wrap .molitor-directory>summary::marker{color:var(--home-action)}
+main.wrap .molitor-directory[open]>summary{border-bottom:1px solid var(--home-border);border-radius:13px 13px 0 0}
+main.wrap .molitor-directory>summary:hover{background:#eaf2fc}
+main.wrap .molitor-directory>summary strong{font-size:1rem;line-height:1.4}
+main.wrap .molitor-directory>summary span{color:var(--home-muted);opacity:1;font-size:.875rem;line-height:1.5}
+main.wrap .molitor-directory>summary:focus-visible{outline:3px solid var(--home-action);outline-offset:-4px}
+main.wrap .molitor-directory-content{padding:clamp(12px,2vw,20px)}
+main.wrap .molitor-directory-content>section:first-child{margin-top:0}
+main.wrap .molitor-directory-content>section:last-child{margin-bottom:0}
+main.wrap #research-projects .research-catalog-group{background:#fff;border:1px solid var(--home-border);padding:clamp(14px,2.4vw,24px);border-radius:16px}
+main.wrap #research-projects .research-catalog-group>h5{font-size:clamp(1.15rem,2vw,1.4rem);color:var(--home-ink)}
+main.wrap #ecs-news :is(#radar-controls,#radar-extra) label{color:var(--home-ink);font-weight:650;line-height:1.4}
+main.wrap #ecs-news :is(#radar-controls,#radar-extra) :is(select,input:not([type=checkbox])){min-height:44px;max-width:100%;min-width:0;box-sizing:border-box;border:1px solid #b8c9dc!important;border-radius:9px;background:#fff!important;color:var(--home-ink)!important}
+main.wrap #ecs-news #radar-extra{padding:14px}
+main.wrap #ecs-news #radar-controls #radar-refresh{border-radius:9px}
+main.wrap #ecs-news #radar-controls #radar-refresh:hover{background:#143e70!important}
+main.wrap #ecs-news #radar-controls :is(select,button):focus-visible,main.wrap #ecs-news #radar-extra :is(select,input,button):focus-visible{outline:3px solid var(--home-action);outline-offset:3px}
+main.wrap #thema-des-monats{background:#fff!important;border:1px solid var(--home-border)!important;border-left:4px solid var(--home-teal)!important;border-radius:14px;color:var(--home-ink)!important;padding:clamp(16px,3vw,28px)}
+main.wrap #thema-des-monats>h2{font-size:clamp(1.45rem,2.5vw,2rem);line-height:1.25;color:var(--home-ink)!important}
+main.wrap #thema-des-monats>p{max-width:76ch;color:var(--home-muted)!important;line-height:1.65}
+main.wrap #thema-des-monats a{color:var(--home-action)!important;background:transparent!important;text-underline-offset:4px;overflow-wrap:anywhere}
+@media(max-width:600px){
+ main.wrap #projekte>.section-top{align-items:flex-start;flex-direction:column;gap:6px}
+ main.wrap #projekte>.section-top p{max-width:none;text-align:left}
+ main.wrap #research-projects .ecs-learning-path{padding:14px}
+ main.wrap #research-publications .publication-directory{grid-template-columns:minmax(0,1fr);gap:10px}
+ main.wrap .molitor-directory>summary{padding:13px}
+ main.wrap .molitor-directory-content{padding:10px}
+ main.wrap #research-projects .research-catalog-group{padding:12px}
+ main.wrap #ecs-news #radar-extra{padding:10px}
+}
