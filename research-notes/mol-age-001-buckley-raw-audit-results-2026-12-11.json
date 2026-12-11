@@ -1,0 +1,399 @@
+{
+  "source_run": 48859141698,
+  "raw_shape": [
+    3844,
+    18597
+  ],
+  "raw_panel_exact": {
+    "Cnr1": 1,
+    "Cnr2": 1,
+    "Dagla": 1,
+    "Daglb": 1,
+    "Napepld": 1,
+    "Faah": 1,
+    "Mgll": 1,
+    "Abhd6": 1,
+    "Abhd12": 1
+  },
+  "raw_var_columns": [
+    "sct.detection_rate",
+    "sct.gmean",
+    "sct.variance",
+    "sct.residual_mean",
+    "sct.residual_variance",
+    "sct.variable"
+  ],
+  "sample_metadata": [
+    {
+      "sample_id": "BC1-3.30-TGTGATGG",
+      "cells": 263,
+      "age": [
+        "young"
+      ],
+      "age_continuous": [
+        "3.3"
+      ],
+      "orig_ident": [
+        "Batch-3"
+      ]
+    },
+    {
+      "sample_id": "BC2-4.30-TCAATGGC",
+      "cells": 328,
+      "age": [
+        "adult"
+      ],
+      "age_continuous": [
+        "4.3"
+      ],
+      "orig_ident": [
+        "Batch-3"
+      ]
+    },
+    {
+      "sample_id": "BC3-8.40-CTCTAGAC",
+      "cells": 173,
+      "age": [
+        "adult"
+      ],
+      "age_continuous": [
+        "8.4"
+      ],
+      "orig_ident": [
+        "Batch-3"
+      ]
+    },
+    {
+      "sample_id": "BC4-10.43-ACCAATGC",
+      "cells": 268,
+      "age": [
+        "adult"
+      ],
+      "age_continuous": [
+        "10.43"
+      ],
+      "orig_ident": [
+        "Batch-3"
+      ]
+    },
+    {
+      "sample_id": "BC5-12.47-AGTTGCGT",
+      "cells": 147,
+      "age": [
+        "adult"
+      ],
+      "age_continuous": [
+        "12.47"
+      ],
+      "orig_ident": [
+        "Batch-3"
+      ]
+    },
+    {
+      "sample_id": "BC6-12.47-CGAACAAG",
+      "cells": 161,
+      "age": [
+        "adult"
+      ],
+      "age_continuous": [
+        "12.47"
+      ],
+      "orig_ident": [
+        "Batch-3"
+      ]
+    },
+    {
+      "sample_id": "BC7-21.57-GTACCTGT",
+      "cells": 150,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "21.57"
+      ],
+      "orig_ident": [
+        "Batch-3"
+      ]
+    },
+    {
+      "sample_id": "BC8-22.60-GAAGCTTG",
+      "cells": 125,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "22.6"
+      ],
+      "orig_ident": [
+        "Batch-3"
+      ]
+    },
+    {
+      "sample_id": "BC13-3.33-CAGTTAGG",
+      "cells": 43,
+      "age": [
+        "young"
+      ],
+      "age_continuous": [
+        "3.33"
+      ],
+      "orig_ident": [
+        "Batch-2"
+      ]
+    },
+    {
+      "sample_id": "BC14-5.40-AACCGAAC",
+      "cells": 186,
+      "age": [
+        "adult"
+      ],
+      "age_continuous": [
+        "5.4"
+      ],
+      "orig_ident": [
+        "Batch-2"
+      ]
+    },
+    {
+      "sample_id": "BC15-9.47-AAGCAGTC",
+      "cells": 217,
+      "age": [
+        "adult"
+      ],
+      "age_continuous": [
+        "9.47"
+      ],
+      "orig_ident": [
+        "Batch-2"
+      ]
+    },
+    {
+      "sample_id": "BC16-14.50-GAATCAGG",
+      "cells": 133,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "14.5"
+      ],
+      "orig_ident": [
+        "Batch-2"
+      ]
+    },
+    {
+      "sample_id": "BC17-3.60-ACTCGAAG",
+      "cells": 88,
+      "age": [
+        "young"
+      ],
+      "age_continuous": [
+        "3.6"
+      ],
+      "orig_ident": [
+        "Batch-4"
+      ]
+    },
+    {
+      "sample_id": "BC17-16.53-ACTCGAAG",
+      "cells": 21,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "16.53"
+      ],
+      "orig_ident": [
+        "Batch-2"
+      ]
+    },
+    {
+      "sample_id": "BC18-14.77-TTCCACGT",
+      "cells": 87,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "14.77"
+      ],
+      "orig_ident": [
+        "Batch-4"
+      ]
+    },
+    {
+      "sample_id": "BC18-18.58-TTCCACGT",
+      "cells": 34,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "18.58"
+      ],
+      "orig_ident": [
+        "Batch-2"
+      ]
+    },
+    {
+      "sample_id": "BC19-16.83-AACTGCAG",
+      "cells": 139,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "16.83"
+      ],
+      "orig_ident": [
+        "Batch-4"
+      ]
+    },
+    {
+      "sample_id": "BC19-20.60-AACTGCAG",
+      "cells": 7,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "20.6"
+      ],
+      "orig_ident": [
+        "Batch-2"
+      ]
+    },
+    {
+      "sample_id": "BC20-18.87-TAAGCAGC",
+      "cells": 153,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "18.87"
+      ],
+      "orig_ident": [
+        "Batch-4"
+      ]
+    },
+    {
+      "sample_id": "BC20-22.57-TAAGCAGC",
+      "cells": 15,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "22.57"
+      ],
+      "orig_ident": [
+        "Batch-2"
+      ]
+    },
+    {
+      "sample_id": "BC21-23.9-GAGAGACT",
+      "cells": 106,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "23.9"
+      ],
+      "orig_ident": [
+        "Batch-4"
+      ]
+    },
+    {
+      "sample_id": "BC22-24.9-CGATTAGC",
+      "cells": 161,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "24.9"
+      ],
+      "orig_ident": [
+        "Batch-4"
+      ]
+    },
+    {
+      "sample_id": "BC23-25.93-ATCTACGG",
+      "cells": 44,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "25.93"
+      ],
+      "orig_ident": [
+        "Batch-4"
+      ]
+    },
+    {
+      "sample_id": "BC24-25.93-TGTACCAG",
+      "cells": 79,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "25.93"
+      ],
+      "orig_ident": [
+        "Batch-4"
+      ]
+    },
+    {
+      "sample_id": "Sample1-TGTGATGG",
+      "cells": 47,
+      "age": [
+        "adult"
+      ],
+      "age_continuous": [
+        "4.7"
+      ],
+      "orig_ident": [
+        "Batch-1"
+      ]
+    },
+    {
+      "sample_id": "Sample2-TCAATGGC",
+      "cells": 159,
+      "age": [
+        "adult"
+      ],
+      "age_continuous": [
+        "6.7"
+      ],
+      "orig_ident": [
+        "Batch-1"
+      ]
+    },
+    {
+      "sample_id": "Sample3-CTCTAGAC",
+      "cells": 226,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "20.8"
+      ],
+      "orig_ident": [
+        "Batch-1"
+      ]
+    },
+    {
+      "sample_id": "Sample4-ACCAATGC",
+      "cells": 284,
+      "age": [
+        "old"
+      ],
+      "age_continuous": [
+        "29.0"
+      ],
+      "orig_ident": [
+        "Batch-1"
+      ]
+    }
+  ],
+  "raw_numeric_audit": {
+    "finite": true,
+    "nonnegative": true,
+    "integer_valued": false,
+    "stored_values_checked": 7014408
+  },
+  "limitation": "Integer values do not prove original molecular counts; sample identifiers do not prove independent animals. No age-expression associations or fitting."
+}
