@@ -1,0 +1,104 @@
+{
+  "dataset": "GSE252964",
+  "date": "2026-12-11",
+  "source_run": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/48742041449",
+  "reference_sha256": "d16d6ffb664df4c54de960199b31cf482945d2daeca27f14e2641c966dde7934",
+  "results": [
+    {
+      "run": "SRR27484505",
+      "group": "WT",
+      "reads": 5000,
+      "exact_forward": 4402,
+      "exact_reverse_complement": 0,
+      "distinct_raw_barcodes": 2710,
+      "umi_with_non_acgt": 428
+    },
+    {
+      "run": "SRR27484506",
+      "group": "WT",
+      "reads": 5000,
+      "exact_forward": 4295,
+      "exact_reverse_complement": 1,
+      "distinct_raw_barcodes": 2936,
+      "umi_with_non_acgt": 575
+    },
+    {
+      "run": "SRR27484507",
+      "group": "WT",
+      "reads": 5000,
+      "exact_forward": 3505,
+      "exact_reverse_complement": 0,
+      "distinct_raw_barcodes": 3445,
+      "umi_with_non_acgt": 980
+    },
+    {
+      "run": "SRR27484508",
+      "group": "WT",
+      "reads": 5000,
+      "exact_forward": 4414,
+      "exact_reverse_complement": 0,
+      "distinct_raw_barcodes": 2797,
+      "umi_with_non_acgt": 406
+    },
+    {
+      "run": "SRR27484501",
+      "group": "KO",
+      "reads": 5000,
+      "exact_forward": 4561,
+      "exact_reverse_complement": 0,
+      "distinct_raw_barcodes": 2504,
+      "umi_with_non_acgt": 293
+    },
+    {
+      "run": "SRR27484502",
+      "group": "KO",
+      "reads": 5000,
+      "exact_forward": 4339,
+      "exact_reverse_complement": 0,
+      "distinct_raw_barcodes": 2847,
+      "umi_with_non_acgt": 491
+    },
+    {
+      "run": "SRR27484503",
+      "group": "KO",
+      "reads": 5000,
+      "exact_forward": 4558,
+      "exact_reverse_complement": 2,
+      "distinct_raw_barcodes": 2594,
+      "umi_with_non_acgt": 263
+    },
+    {
+      "run": "SRR27484504",
+      "group": "KO",
+      "reads": 5000,
+      "exact_forward": 4567,
+      "exact_reverse_complement": 0,
+      "distinct_raw_barcodes": 2603,
+      "umi_with_non_acgt": 214
+    }
+  ],
+  "summary": {
+    "WT": {
+      "exact_forward_percent": 83.08,
+      "non_acgt_umi_percent": 11.945,
+      "range_exact_percent": [
+        70.1,
+        88.28
+      ]
+    },
+    "KO": {
+      "exact_forward_percent": 90.125,
+      "non_acgt_umi_percent": 6.305,
+      "range_exact_percent": [
+        86.78,
+        91.34
+      ]
+    }
+  },
+  "limitations": [
+    "Nonrandom prefixes from eight technical runs of two pooled libraries",
+    "Historical mirror reference identity with original Cell Ranger unverified",
+    "No biological replication or genotype-effect inference",
+    "No corrected barcodes or cell calling"
+  ]
+}
