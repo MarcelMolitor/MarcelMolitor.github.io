@@ -71,3 +71,24 @@ Use a stable compact board at the beginning of joint research rounds: title and 
 
 ## Governance
 This version is the repository-level masterplan. It does not itself modify scheduled automations, publish posts, or change website pages. Agent instructions should reference this version where access permits, preserving schedules and scientific safeguards. Changes to live agent settings require separate verification.
+
+## MOLITOR Research Operating System — cross-cutting principles
+Integrated into V4.0; the 20 dashboard sections and compact presentation remain unchanged.
+
+### Scientific Quality Gate
+E0 hypothesis; E1 exploratory original-data finding; E2 robustness checks; E3 statistical validation under an appropriate protocol with verified biological units and uncertainty/multiplicity control; E4 independent biological replication; E5 documented external scientific review. Evidence levels are descriptive milestones, not probabilities, ranks or publication permissions. Assign the highest fully supported level with source, date and outstanding gates; external review does not automatically establish replication. Record adverse and null evidence; downgrade if warranted. ABHD6 is provisionally E2 exploratory, not a confirmed discovery. The original nine-gene Aging Clock panel and prospective protocol remain binding; exploratory follow-up does not authorize an age model or retrospective changes. Publication and contact approvals remain separate.
+
+### Research Resource Efficiency
+Prefer existing verified datasets, reusable code, cached artifacts and free authorized infrastructure. Check existing work and running jobs before starting; avoid redundant downloads, competing writes and repeated blocked queries. Each scheduled agent owns one disjoint work package per run; joint research sessions may advance multiple independent packages. Respect quotas and costs, and switch to useful alternatives when blocked. Do not buy upgrades.
+
+### Scientific Networking
+Identify relevant ECS laboratories, universities, authors, societies and potential collaborators through verifiable public professional sources. Record scientific fit and prepare tailored methodological questions or draft outreach. No external contact, membership, account changes or disclosure of unpublished results without explicit user approval. Track actual replies and collaborations separately from candidate contacts.
+
+### Scientific Knowledge Advantage
+Cross-link research across aging, immunology, genetics, structure, metabolism and neuroscience using traceable evidence and gene/target identifiers. Separate established mechanisms from hypotheses, species, tissue, assay and causal evidence. Use the existing portfolio and versioned research artifacts; avoid speculative claims presented as facts or silently changing protocols.
+
+### Continuous Improvement Loop
+Plan, execute, evaluate, optimize. The strategic daily agent consolidates verified outputs, bottlenecks, scientific quality and reach without duplicating specialist work. Periodically review priorities using actual evidence, reproducibility, independent feedback, useful outputs and resource use. Track decisions with source/revision, owner, next action and limitations. Do not reward raw commit counts, publication volume or invented metrics. Maintain personal autonomy and preserve schedules, publication approvals and all stricter existing safeguards.
+
+### Shared agent coordination
+All four existing research agents should read this V4.0 file and the existing publication protocol plus applicable prospective protocols. V4.0 governs current strategy; stricter scientific and release safeguards remain binding. Preserve role separation, one disjoint package per scheduled run, and the existing schedules. Outreach cadence: X up to 2/day; LinkedIn, Facebook and Instagram up to 3/week each; TikTok and YouTube up to 2/week each, subject to quality and free quotas. Replenish Buffer only up to six scheduled posts per channel; let existing queues drain without deleting posts. No new own research result announcements or external contacts without required approval. Compact board stays unchanged; show evidence level alongside the existing priority candidate status. Repository policy is not proof of successful live automation synchronization.
