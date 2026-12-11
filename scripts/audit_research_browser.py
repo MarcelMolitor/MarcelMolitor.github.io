@@ -114,8 +114,11 @@ async def main():
                     legacy_visible = await page.locator(".mr-global-header:visible, .molitor-identity:visible, .research-network-brand:visible, body>header:has(.molitor-brand-lockup):visible").count()
                     if legacy_visible:
                         errors.append("Superseded global navigation is visible")
-                    if await masthead.locator(".mch-links > a").count() != 9:
-                        errors.append("Corporate navigation must contain nine links")
+                    nav_links = masthead.locator(".mch-links > a")
+                    if await nav_links.count() != 7:
+                        errors.append("Corporate navigation must contain seven links")
+                    elif any(not (await nav_links.nth(i).inner_text()).strip() for i in range(7)):
+                        errors.append("Corporate navigation contains an empty link label")
                     geometry = await masthead.evaluate("""e => ({x:e.getBoundingClientRect().left, w:e.getBoundingClientRect().width, vw:document.documentElement.clientWidth})""")
                     if abs(geometry["x"]) > 2 or abs(geometry["w"]-geometry["vw"]) > 2:
                         errors.append("Corporate header does not span the viewport")
