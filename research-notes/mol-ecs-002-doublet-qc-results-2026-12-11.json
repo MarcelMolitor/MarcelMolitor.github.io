@@ -1,0 +1,658 @@
+{
+  "source_run": 48745110998,
+  "groups": {
+    "WT": {
+      "columns": 3330,
+      "analyses": [
+        {
+          "assumed_rate": 0.02,
+          "threshold": 0.21449904425048816,
+          "called_fraction": 0,
+          "linked": [
+            {
+              "spot": "SRR27484505.60246",
+              "region": "outside_audited_exons",
+              "barcode": "GCAGTTACATTCGATG-1",
+              "score": 0.05629629629629629,
+              "percentile_le": 83.24324324324324,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484505.62672",
+              "region": "outside_audited_exons",
+              "barcode": "ATGACCATCCTTATCA-1",
+              "score": 0.06145251396648043,
+              "percentile_le": 86.6066066066066,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484506.29896",
+              "region": "outside_audited_exons",
+              "barcode": "GATCATGTCTCCTGAC-1",
+              "score": 0.01785155026620733,
+              "percentile_le": 19.60960960960961,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484506.37784",
+              "region": "post_stop_utr",
+              "barcode": "GACCTTCGTCTGTGAT-1",
+              "score": 0.03013945119208276,
+              "percentile_le": 42.94294294294294,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.61058",
+              "region": "outside_audited_exons",
+              "barcode": "CTCATGCCACTCGATA-1",
+              "score": 0.0479274611398964,
+              "percentile_le": 74.53453453453453,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.47122",
+              "region": "outside_audited_exons",
+              "barcode": "TCAATTCAGGTTACAA-1",
+              "score": 0.10677083333333331,
+              "percentile_le": 99.03903903903904,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.96781",
+              "region": "outside_audited_exons",
+              "barcode": "ATCGTGATCTAGTTCT-1",
+              "score": 0.05183137525915686,
+              "percentile_le": 78.4984984984985,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.88204",
+              "region": "outside_audited_exons",
+              "barcode": "TTCTTCCAGGTCCGAA-1",
+              "score": 0.031984948259642515,
+              "percentile_le": 46.606606606606604,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.98391",
+              "region": "outside_audited_exons",
+              "barcode": "CATCGGGTCACAAGGG-1",
+              "score": 0.034006899950714646,
+              "percentile_le": 50.93093093093093,
+              "predicted_doublet": false
+            }
+          ]
+        },
+        {
+          "assumed_rate": 0.04,
+          "threshold": 0.36143534444694136,
+          "called_fraction": 0,
+          "linked": [
+            {
+              "spot": "SRR27484505.60246",
+              "region": "outside_audited_exons",
+              "barcode": "GCAGTTACATTCGATG-1",
+              "score": 0.10857142857142854,
+              "percentile_le": 83.24324324324324,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484505.62672",
+              "region": "outside_audited_exons",
+              "barcode": "ATGACCATCCTTATCA-1",
+              "score": 0.1179173047473201,
+              "percentile_le": 86.6066066066066,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484506.29896",
+              "region": "outside_audited_exons",
+              "barcode": "GATCATGTCTCCTGAC-1",
+              "score": 0.03578154425612053,
+              "percentile_le": 19.60960960960961,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484506.37784",
+              "region": "post_stop_utr",
+              "barcode": "GACCTTCGTCTGTGAT-1",
+              "score": 0.05966162065894923,
+              "percentile_le": 42.94294294294294,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.61058",
+              "region": "outside_audited_exons",
+              "barcode": "CTCATGCCACTCGATA-1",
+              "score": 0.09319899244332494,
+              "percentile_le": 74.53453453453453,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.47122",
+              "region": "outside_audited_exons",
+              "barcode": "TCAATTCAGGTTACAA-1",
+              "score": 0.19617224880382783,
+              "percentile_le": 99.03903903903904,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.96781",
+              "region": "outside_audited_exons",
+              "barcode": "ATCGTGATCTAGTTCT-1",
+              "score": 0.1004016064257028,
+              "percentile_le": 78.4984984984985,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.88204",
+              "region": "outside_audited_exons",
+              "barcode": "TTCTTCCAGGTCCGAA-1",
+              "score": 0.06319702602230483,
+              "percentile_le": 46.606606606606604,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.98391",
+              "region": "outside_audited_exons",
+              "barcode": "CATCGGGTCACAAGGG-1",
+              "score": 0.06705539358600583,
+              "percentile_le": 50.93093093093093,
+              "predicted_doublet": false
+            }
+          ]
+        },
+        {
+          "assumed_rate": 0.06,
+          "threshold": 0.4646538886836611,
+          "called_fraction": 0,
+          "linked": [
+            {
+              "spot": "SRR27484505.60246",
+              "region": "outside_audited_exons",
+              "barcode": "GCAGTTACATTCGATG-1",
+              "score": 0.15724137931034474,
+              "percentile_le": 83.24324324324324,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484505.62672",
+              "region": "outside_audited_exons",
+              "barcode": "ATGACCATCCTTATCA-1",
+              "score": 0.16997792494481234,
+              "percentile_le": 86.6066066066066,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484506.29896",
+              "region": "outside_audited_exons",
+              "barcode": "GATCATGTCTCCTGAC-1",
+              "score": 0.05379050015728216,
+              "percentile_le": 19.60960960960961,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484506.37784",
+              "region": "post_stop_utr",
+              "barcode": "GACCTTCGTCTGTGAT-1",
+              "score": 0.08858527985896868,
+              "percentile_le": 42.94294294294294,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.61058",
+              "region": "outside_audited_exons",
+              "barcode": "CTCATGCCACTCGATA-1",
+              "score": 0.1360294117647059,
+              "percentile_le": 74.53453453453453,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.47122",
+              "region": "outside_audited_exons",
+              "barcode": "TCAATTCAGGTTACAA-1",
+              "score": 0.27212389380530966,
+              "percentile_le": 99.03903903903904,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.96781",
+              "region": "outside_audited_exons",
+              "barcode": "ATCGTGATCTAGTTCT-1",
+              "score": 0.1460090850097339,
+              "percentile_le": 78.4984984984985,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.88204",
+              "region": "outside_audited_exons",
+              "barcode": "TTCTTCCAGGTCCGAA-1",
+              "score": 0.09366391184573002,
+              "percentile_le": 46.606606606606604,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484508.98391",
+              "region": "outside_audited_exons",
+              "barcode": "CATCGGGTCACAAGGG-1",
+              "score": 0.09918543363679926,
+              "percentile_le": 50.93093093093093,
+              "predicted_doublet": false
+            }
+          ]
+        }
+      ]
+    },
+    "KO": {
+      "columns": 2926,
+      "analyses": [
+        {
+          "assumed_rate": 0.02,
+          "threshold": 0.12979314189070823,
+          "called_fraction": 0.0023923444976076554,
+          "linked": [
+            {
+              "spot": "SRR27484501.7692",
+              "region": "outside_audited_exons",
+              "barcode": "TCTGTCGAGAAGCGGG-1",
+              "score": 0.03114186851211073,
+              "percentile_le": 48.25700615174299,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484501.59430",
+              "region": "outside_audited_exons",
+              "barcode": "CTGGTCTTCACCCTGT-1",
+              "score": 0.0569366479550922,
+              "percentile_le": 86.02187286397812,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484501.11589",
+              "region": "post_stop_utr",
+              "barcode": "TTGAACGTCAAGGTGG-1",
+              "score": 0.06260869565217395,
+              "percentile_le": 90.43062200956938,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484502.62682",
+              "region": "outside_audited_exons",
+              "barcode": "GCGAGAATCCCAGGAC-1",
+              "score": 0.09973753280839887,
+              "percentile_le": 99.28229665071771,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484502.82851",
+              "region": "other_exon",
+              "barcode": "ATACTTCGTCAACGCC-1",
+              "score": 0.04421326397919375,
+              "percentile_le": 71.63362952836637,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484502.42187",
+              "region": "outside_audited_exons",
+              "barcode": "ATTGTTCCACACACGC-1",
+              "score": 0.015225334957369066,
+              "percentile_le": 18.215994531784006,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484502.91231",
+              "region": "outside_audited_exons",
+              "barcode": "CTACAGACATTAAAGG-1",
+              "score": 0.06260869565217395,
+              "percentile_le": 90.43062200956938,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484503.64370",
+              "region": "outside_audited_exons",
+              "barcode": "TGCTCCATCTCTAGGA-1",
+              "score": 0.052083333333333356,
+              "percentile_le": 81.16883116883116,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484503.82316",
+              "region": "outside_audited_exons",
+              "barcode": "CCCATTGCACGCAGTC-1",
+              "score": 0.052083333333333356,
+              "percentile_le": 81.16883116883116,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484503.29562",
+              "region": "outside_audited_exons",
+              "barcode": "GACATCACAGCTTCCT-1",
+              "score": 0.04097859327217127,
+              "percentile_le": 65.96035543403964,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.32603",
+              "region": "outside_audited_exons",
+              "barcode": "ATTACTCAGTGGCAGT-1",
+              "score": 0.0569366479550922,
+              "percentile_le": 86.02187286397812,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.71318",
+              "region": "outside_audited_exons",
+              "barcode": "AGTCACACACACCGCA-1",
+              "score": 0.0873108265424913,
+              "percentile_le": 98.1203007518797,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.21865",
+              "region": "other_exon",
+              "barcode": "GGCTTGGAGAAGATCT-1",
+              "score": 0.04421326397919375,
+              "percentile_le": 71.63362952836637,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.83908",
+              "region": "other_exon",
+              "barcode": "TGGAACTAGAGTGGCT-1",
+              "score": 0.0569366479550922,
+              "percentile_le": 86.02187286397812,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.31780",
+              "region": "outside_audited_exons",
+              "barcode": "GGAATCTAGGGCCCTT-1",
+              "score": 0.027514659449706814,
+              "percentile_le": 40.909090909090914,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.86709",
+              "region": "outside_audited_exons",
+              "barcode": "AGGGTGACAGCGTGCT-1",
+              "score": 0.06932573599240262,
+              "percentile_le": 93.81408065618592,
+              "predicted_doublet": false
+            }
+          ]
+        },
+        {
+          "assumed_rate": 0.04,
+          "threshold": 0.23582461400271884,
+          "called_fraction": 0.0023923444976076554,
+          "linked": [
+            {
+              "spot": "SRR27484501.7692",
+              "region": "outside_audited_exons",
+              "barcode": "TCTGTCGAGAAGCGGG-1",
+              "score": 0.06158357771260997,
+              "percentile_le": 48.25700615174299,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484501.59430",
+              "region": "outside_audited_exons",
+              "barcode": "CTGGTCTTCACCCTGT-1",
+              "score": 0.10973724884080364,
+              "percentile_le": 86.02187286397812,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484501.11589",
+              "region": "post_stop_utr",
+              "barcode": "TTGAACGTCAAGGTGG-1",
+              "score": 0.11999999999999998,
+              "percentile_le": 90.43062200956938,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484502.62682",
+              "region": "outside_audited_exons",
+              "barcode": "GCGAGAATCCCAGGAC-1",
+              "score": 0.18446601941747554,
+              "percentile_le": 99.28229665071771,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484502.82851",
+              "region": "other_exon",
+              "barcode": "ATACTTCGTCAACGCC-1",
+              "score": 0.0862944162436548,
+              "percentile_le": 71.63362952836637,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484502.42187",
+              "region": "outside_audited_exons",
+              "barcode": "ATTGTTCCACACACGC-1",
+              "score": 0.030599755201958394,
+              "percentile_le": 18.215994531784006,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484502.91231",
+              "region": "outside_audited_exons",
+              "barcode": "CTACAGACATTAAAGG-1",
+              "score": 0.11999999999999998,
+              "percentile_le": 90.43062200956938,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484503.64370",
+              "region": "outside_audited_exons",
+              "barcode": "TGCTCCATCTCTAGGA-1",
+              "score": 0.10086455331412109,
+              "percentile_le": 81.16883116883116,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484503.82316",
+              "region": "outside_audited_exons",
+              "barcode": "CCCATTGCACGCAGTC-1",
+              "score": 0.10086455331412109,
+              "percentile_le": 81.16883116883116,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484503.29562",
+              "region": "outside_audited_exons",
+              "barcode": "GACATCACAGCTTCCT-1",
+              "score": 0.08023952095808384,
+              "percentile_le": 65.96035543403964,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.32603",
+              "region": "outside_audited_exons",
+              "barcode": "ATTACTCAGTGGCAGT-1",
+              "score": 0.10973724884080364,
+              "percentile_le": 86.02187286397812,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.71318",
+              "region": "outside_audited_exons",
+              "barcode": "AGTCACACACACCGCA-1",
+              "score": 0.16339869281045757,
+              "percentile_le": 98.1203007518797,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.21865",
+              "region": "other_exon",
+              "barcode": "GGCTTGGAGAAGATCT-1",
+              "score": 0.0862944162436548,
+              "percentile_le": 71.63362952836637,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.83908",
+              "region": "other_exon",
+              "barcode": "TGGAACTAGAGTGGCT-1",
+              "score": 0.10973724884080364,
+              "percentile_le": 86.02187286397812,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.31780",
+              "region": "outside_audited_exons",
+              "barcode": "GGAATCTAGGGCCCTT-1",
+              "score": 0.05461056401074306,
+              "percentile_le": 40.909090909090914,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.86709",
+              "region": "outside_audited_exons",
+              "barcode": "AGGGTGACAGCGTGCT-1",
+              "score": 0.13200723327305597,
+              "percentile_le": 93.81408065618592,
+              "predicted_doublet": false
+            }
+          ]
+        },
+        {
+          "assumed_rate": 0.06,
+          "threshold": 0.32034979486164117,
+          "called_fraction": 0.0023923444976076554,
+          "linked": [
+            {
+              "spot": "SRR27484501.7692",
+              "region": "outside_audited_exons",
+              "barcode": "TCTGTCGAGAAGCGGG-1",
+              "score": 0.09134847752537456,
+              "percentile_le": 48.25700615174299,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484501.59430",
+              "region": "outside_audited_exons",
+              "barcode": "CTGGTCTTCACCCTGT-1",
+              "score": 0.1588366890380313,
+              "percentile_le": 86.02187286397812,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484501.11589",
+              "region": "post_stop_utr",
+              "barcode": "TTGAACGTCAAGGTGG-1",
+              "score": 0.1728,
+              "percentile_le": 90.43062200956938,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484502.62682",
+              "region": "outside_audited_exons",
+              "barcode": "GCGAGAATCCCAGGAC-1",
+              "score": 0.25733634311512404,
+              "percentile_le": 99.28229665071771,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484502.82851",
+              "region": "other_exon",
+              "barcode": "ATACTTCGTCAACGCC-1",
+              "score": 0.12639405204460963,
+              "percentile_le": 71.63362952836637,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484502.42187",
+              "region": "outside_audited_exons",
+              "barcode": "ATTGTTCCACACACGC-1",
+              "score": 0.04612546125461255,
+              "percentile_le": 18.215994531784006,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484502.91231",
+              "region": "outside_audited_exons",
+              "barcode": "CTACAGACATTAAAGG-1",
+              "score": 0.1728,
+              "percentile_le": 90.43062200956938,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484503.64370",
+              "region": "outside_audited_exons",
+              "barcode": "TGCTCCATCTCTAGGA-1",
+              "score": 0.14664804469273743,
+              "percentile_le": 81.16883116883116,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484503.82316",
+              "region": "outside_audited_exons",
+              "barcode": "CCCATTGCACGCAGTC-1",
+              "score": 0.14664804469273743,
+              "percentile_le": 81.16883116883116,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484503.29562",
+              "region": "outside_audited_exons",
+              "barcode": "GACATCACAGCTTCCT-1",
+              "score": 0.11788856304985341,
+              "percentile_le": 65.96035543403964,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.32603",
+              "region": "outside_audited_exons",
+              "barcode": "ATTACTCAGTGGCAGT-1",
+              "score": 0.1588366890380313,
+              "percentile_le": 86.02187286397812,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.71318",
+              "region": "outside_audited_exons",
+              "barcode": "AGTCACACACACCGCA-1",
+              "score": 0.2302968270214943,
+              "percentile_le": 98.1203007518797,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.21865",
+              "region": "other_exon",
+              "barcode": "GGCTTGGAGAAGATCT-1",
+              "score": 0.12639405204460963,
+              "percentile_le": 71.63362952836637,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.83908",
+              "region": "other_exon",
+              "barcode": "TGGAACTAGAGTGGCT-1",
+              "score": 0.1588366890380313,
+              "percentile_le": 86.02187286397812,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.31780",
+              "region": "outside_audited_exons",
+              "barcode": "GGAATCTAGGGCCCTT-1",
+              "score": 0.08129720124389161,
+              "percentile_le": 40.909090909090914,
+              "predicted_doublet": false
+            },
+            {
+              "spot": "SRR27484504.86709",
+              "region": "outside_audited_exons",
+              "barcode": "AGGGTGACAGCGTGCT-1",
+              "score": 0.1889559965487488,
+              "percentile_le": 93.81408065618592,
+              "predicted_doublet": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "limitations": "Exploratory simulation-based predictions, not confirmed doublets. Homotypic doublets may evade detection; no allele origin or original read assignment established."
+}
