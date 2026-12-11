@@ -1,0 +1,45 @@
+{
+  "id": "MOL-ECS-001",
+  "date": "2026-12-11",
+  "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE60903",
+  "organism": "Mus musculus",
+  "scope": "Correction of prior candidate assessment: GEO array series itself lists only WT cultures in overall design, despite knockout study title. Nine arrays; no KO arrays documented. Stimulus and duration confounded. Not a CTSD genotype replication dataset.",
+  "rows": [
+    {
+      "stimulus": "IL4",
+      "hours": 48,
+      "genotype": "WT",
+      "n": 3
+    },
+    {
+      "stimulus": "LPS_IFNg",
+      "hours": 16,
+      "genotype": "WT",
+      "n": 3
+    },
+    {
+      "stimulus": "unstimulated",
+      "hours": null,
+      "genotype": "WT",
+      "n": 3
+    }
+  ],
+  "result": {
+    "libraries": 9,
+    "genotypes": [
+      "WT"
+    ],
+    "matchedGenotypeTime": false,
+    "withinStimulusTime": false
+  },
+  "code": "rows=>({libraries:rows.reduce((s,x)=>s+x.n,0),genotypes:[...new Set(rows.map(x=>x.genotype))],matchedGenotypeTime:rows.some(x=>x.hours!==null&&rows.some(y=>y.stimulus===x.stimulus&&y.hours===x.hours&&y.genotype!==x.genotype)),withinStimulusTime:rows.some(x=>x.hours!==null&&rows.some(y=>y.stimulus===x.stimulus&&y.hours!==null&&y.hours!==x.hours))})",
+  "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "limitations": "Series-level metadata only; replicate animal/pool identities and individual sample genotype not independently verified. n counts arrays, not animals. No expression inference, CI or FDR. AI-assisted."
+}
