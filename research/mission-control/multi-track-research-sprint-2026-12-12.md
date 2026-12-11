@@ -98,3 +98,31 @@ The most useful near-term work is **data acquisition and provenance**, not addit
 
 ### Current checkpoint decision
 No new biological discovery or independent statistical result is claimed in this addendum. The work advanced source verification and narrowed the exact acquisition targets. The next decisive step is to obtain the original files in a direct-download-capable environment, checksum them, inspect their structure, and then perform reproducible analyses.
+
+
+## Addendum 2 — HDX-MS analysis specification and GEO acquisition route (2026-12-12)
+
+### GPR55 — methods detail verified against the article record
+The published article states that:
+- The HDX summary tables are Supplementary Tables 9 and 10; the underlying HDX tables are Supplementary Data 4.
+- Peptide isotope profiles were manually inspected and curated after automated processing with HDExaminer v3.4.2.
+- Back-exchange correction used an estimated 66% deuterium recovery based on maximally labeled model peptides.
+- Between-construct uptake differences were assessed using 99% confidence intervals, software-generated volcano plots with p<0.01 significance limits, and delta-number-of-deuteriums values based on replicate variance using Welch's unequal-variances t-test.
+- The article describes replicate measurements, but the independent biological replicate status of the HDX quadruplicates must not be assumed. The functional assays separately report at least three independent biological experiments; that statement must not be transferred to HDX-MS.
+- The six time points and 66% correction remain article-method facts, not values recalculated by MOLITOR Research.
+
+**Analysis plan refined:** first reproduce the article's reported peptide-level contrasts from Supplementary Data 4, including exact condition labels, peptide sequences, residue ranges, timepoints, missing observations, uptake units, confidence intervals and delta #D. Then independently test robustness to missingness and peptide coverage. Do not treat the article's 99% CI / p<0.01 threshold as a biological-replicate validation.
+
+### GSE208386 — acquisition details
+The GEO Series page confirms direct family downloads in SOFT and MINiML formats, Series Matrix and SRA Run Selector access, as well as a processed 411.1 KB CSV. NCBI's programmatic GEO access guide documents the standard series-family paths for SOFT and MINiML archives.
+- Series family SOFT path pattern: `https://ftp.ncbi.nlm.nih.gov/geo/series/GSEnnn/GSE208nnn/soft/GSE208386_family.soft.gz`
+- Series family MINiML path pattern: `https://ftp.ncbi.nlm.nih.gov/geo/series/GSEnnn/GSE208nnn/miniml/GSE208386_family.xml.tgz`
+- Supplementary directory pattern: `https://ftp.ncbi.nlm.nih.gov/geo/series/GSEnnn/GSE208nnn/suppl/`
+
+The web retrieval path did not expose the binary files in this session. These are documented acquisition paths, not confirmation that the files were downloaded. The next local acquisition should fetch the compact SOFT/MINiML metadata first, verify checksums, and parse all 64 records before considering the expression matrix.
+
+### FAAH — LD method boundary
+Ensembl's documented pairwise LD endpoint accepts rsIDs and an optional population_name; its population catalogue endpoint identifies populations with LD data. The documentation provides the API contract, not the pairwise results for rs324420 and rs2295632. No LD value is added in this checkpoint.
+
+### Status
+This addendum improves the reproducibility specification and acquisition plan. It does not report a new biological result, new statistical test, downloaded source workbook, or independent replication.
