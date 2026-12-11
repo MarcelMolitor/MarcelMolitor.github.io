@@ -1,0 +1,766 @@
+{
+  "source_run": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/48744007702",
+  "runs": [
+    {
+      "run": "SRR27484505",
+      "records": [
+        {
+          "spot": "SRR27484505.60246",
+          "chrom": "chr4",
+          "start_0based": 135904863,
+          "end_exclusive": 135904954,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135904863,
+              135904954
+            ]
+          ],
+          "sequence": "GTCCTGGCCACATTAGTGTGTGCATCTNAAAAGAAAAAAAGGGGGGGAGTGGATCTGGGGATATGATTTAGGTGGTATAGTGCTTACCTGG",
+          "tags": {
+            "NH": 1,
+            "NM": 1,
+            "AS": -1,
+            "MD": "27C63"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "GCAGTTACATTCGATG",
+          "raw_umi": "GCCTTCTCAAGT",
+          "barcode_quality": "EHEGC@FHEHFHCFEE",
+          "umi_quality": "EJJJGJGJEJFI"
+        },
+        {
+          "spot": "SRR27484505.62672",
+          "chrom": "chr4",
+          "start_0based": 135905830,
+          "end_exclusive": 135905921,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135905830,
+              135905921
+            ]
+          ],
+          "sequence": "GGGCTGGAGAGATGGCTCAGTGGTTAAGAGCACTGACTGCTCTTCCAGAGGTCCTGAGTTCAAATCCCAGTAGTCACATGGTGGTTCACAA",
+          "tags": {
+            "NH": 1,
+            "NM": 0,
+            "AS": 0,
+            "MD": "91"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "ATGACCATCCTTATCA",
+          "raw_umi": "ACGCCTTAGTCC",
+          "barcode_quality": "B?ABJHF@HIE=HFJA",
+          "umi_quality": "JJIJJD?CBHEF"
+        }
+      ]
+    },
+    {
+      "run": "SRR27484506",
+      "records": [
+        {
+          "spot": "SRR27484506.29896",
+          "chrom": "chr4",
+          "start_0based": 135904321,
+          "end_exclusive": 135904412,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135904321,
+              135904412
+            ]
+          ],
+          "sequence": "GTTCCCTTCCTACATAGAGCACATTATGGACAGAGTGGTGGTCACTCCAGGGATGGCCACACAATGGCAGTCTGCCACTCAGGTCCCCTCG",
+          "tags": {
+            "NH": 1,
+            "NM": 0,
+            "AS": 0,
+            "MD": "91"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "GATCATGTCTCCTGAC",
+          "raw_umi": "AAATGTTAACCG",
+          "barcode_quality": "EGHGDAEBHEIJDJCG",
+          "umi_quality": "DEIDFD?CHJCA"
+        },
+        {
+          "spot": "SRR27484506.37784",
+          "chrom": "chr4",
+          "start_0based": 135919943,
+          "end_exclusive": 135920034,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135919943,
+              135920034
+            ]
+          ],
+          "sequence": "GAAGCCAGCCTGAGCTAGTTGAGACCCCCTTACCTCAAAATAAATTTAAGTTACAATTCTAAATTAAATTAAAATGTCTAGGGCTGGAGAG",
+          "tags": {
+            "NH": 1,
+            "NM": 0,
+            "AS": 0,
+            "MD": "91"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 91,
+            "coding_sequence": 0,
+            "post_stop_utr": 91,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "GACCTTCGTCTGTGAT",
+          "raw_umi": "CCGGCAGGAAGC",
+          "barcode_quality": "EDGIFCHBAJBJ?CII",
+          "umi_quality": "IFBJJGJFEJHI"
+        }
+      ]
+    },
+    {
+      "run": "SRR27484508",
+      "records": [
+        {
+          "spot": "SRR27484508.61058",
+          "chrom": "chr4",
+          "start_0based": 135901145,
+          "end_exclusive": 135901234,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "89M2S",
+          "blocks": [
+            [
+              135901145,
+              135901234
+            ]
+          ],
+          "sequence": "TATTTATAATCATAAATAAATCTTTGGGCCAGAGCAAGCAGGGACTGAGCGAGCAGGGCCAACTGGAGCGAGCAGAGGTCCTAAATTCAAC",
+          "tags": {
+            "NH": 1,
+            "NM": 2,
+            "AS": -14,
+            "MD": "62A0C25"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "CTCATGCCACTCGATA",
+          "raw_umi": "ATTTTAAAACAC",
+          "barcode_quality": "HFGB@EHJCGFHBFEF",
+          "umi_quality": "JJHIEFIHGCFF"
+        },
+        {
+          "spot": "SRR27484508.47122",
+          "chrom": "chr4",
+          "start_0based": 135904462,
+          "end_exclusive": 135904553,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135904462,
+              135904553
+            ]
+          ],
+          "sequence": "AGGAGGGAGCCACCCCAGACAGCCTGTNCNACCTCTGCTCACCAAGTCTCTCTGGTGCTTTTTGGTTGTTTGGTTTGAGACAGGATCTCCC",
+          "tags": {
+            "NH": 1,
+            "NM": 2,
+            "AS": -2,
+            "MD": "27C1C61"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "TCAATTCAGGTTACAA",
+          "raw_umi": "TTAAAACGGTAG",
+          "barcode_quality": "EDBJGGJDJFEGHJ@H",
+          "umi_quality": "HDCJIF7CICCG"
+        },
+        {
+          "spot": "SRR27484508.96781",
+          "chrom": "chr4",
+          "start_0based": 135904538,
+          "end_exclusive": 135904629,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135904538,
+              135904629
+            ]
+          ],
+          "sequence": "GAGACAGGATCTCCCTTCCCTATGTGGCTCTGGTTGCTCTGCTCCTAGGTAGCCAAAAATAGTTACCATCTGAACATTACAAATGAATAAT",
+          "tags": {
+            "NH": 1,
+            "NM": 0,
+            "AS": 0,
+            "MD": "91"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "ATCGTGATCTAGTTCT",
+          "raw_umi": "TTCTTCATCGCC",
+          "barcode_quality": "@HDCADAJJ=@EFFIE",
+          "umi_quality": "HIFCEIBDGHDJ"
+        },
+        {
+          "spot": "SRR27484508.88204",
+          "chrom": "chr4",
+          "start_0based": 135904539,
+          "end_exclusive": 135904630,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135904539,
+              135904630
+            ]
+          ],
+          "sequence": "AGACAGGATCTCCCTTCCCTATGTGGCTCTGGTTGCTCTGCTCCTAGGTAGCCAAAAATAGTTACCATCTGAACATTACAAATGAATAATT",
+          "tags": {
+            "NH": 1,
+            "NM": 0,
+            "AS": 0,
+            "MD": "91"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "TTCTTCCAGGTCCGAA",
+          "raw_umi": "TTATGTTGATTG",
+          "barcode_quality": "CEGCCJJFICCFHEA=",
+          "umi_quality": "IBGFHDHJGJEC"
+        },
+        {
+          "spot": "SRR27484508.98391",
+          "chrom": "chr4",
+          "start_0based": 135913122,
+          "end_exclusive": 135913213,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135913122,
+              135913213
+            ]
+          ],
+          "sequence": "GGCAGTGTACTGAGCTGCCCCAAAAACACACAACAGAAGTCCTACATGTCACTGAAATTTTCCCTGTCTACATAGGGATGTGGAAATACAC",
+          "tags": {
+            "NH": 1,
+            "NM": 0,
+            "AS": 0,
+            "MD": "91"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "CATCGGGTCACAAGGG",
+          "raw_umi": "GTTTAACGATCT",
+          "barcode_quality": "IIEHAJFEHCJ?DGIJ",
+          "umi_quality": "GHJDEJDGGHDH"
+        }
+      ]
+    },
+    {
+      "run": "SRR27484502",
+      "records": [
+        {
+          "spot": "SRR27484502.62682",
+          "chrom": "chr4",
+          "start_0based": 135910494,
+          "end_exclusive": 135910585,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135910494,
+              135910585
+            ]
+          ],
+          "sequence": "GATGGCTTTGAACATATTTTGAGTTCTAAAATAGCCTGGACTAGATGTAGCCCTGATTCCGAAAGGACATGGCTCCGTGGGCGAAAGGGCT",
+          "tags": {
+            "NH": 1,
+            "NM": 1,
+            "AS": -6,
+            "MD": "56C34"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "GCGAGAATCCCAGGAC",
+          "raw_umi": "ATAAGCGCTGAG",
+          "barcode_quality": "ECCDACIHIJJCJGCJ",
+          "umi_quality": "DBDDHDFHIJGA"
+        },
+        {
+          "spot": "SRR27484502.82851",
+          "chrom": "chr4",
+          "start_0based": 135911903,
+          "end_exclusive": 135911994,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135911903,
+              135911994
+            ]
+          ],
+          "sequence": "AGCAAACATCTCTGCTGACTCAGACTGGGGTAAGGCATTCCCTAACAGTTAGTTAGGTAGGTAGGTAGGTAGGTAGTTTGAGACAGAGTTT",
+          "tags": {
+            "NH": 1,
+            "NM": 0,
+            "AS": 0,
+            "MD": "91"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 29
+          },
+          "raw_barcode": "ATACTTCGTCAACGCC",
+          "raw_umi": "TTACGTCGAATC",
+          "barcode_quality": "AFEDEDHDCJEGIGIJ",
+          "umi_quality": "EDBEHFIJAAGC"
+        },
+        {
+          "spot": "SRR27484502.42187",
+          "chrom": "chr4",
+          "start_0based": 135912005,
+          "end_exclusive": 135912096,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135912005,
+              135912096
+            ]
+          ],
+          "sequence": "CTAAGCTGGCCTTGAACTCATTATGTTACCCAACATTAAACTTACAGCAGCCCCAGCCTCAGAATTTACTAGATTCTGACACAGAGCAGTC",
+          "tags": {
+            "NH": 1,
+            "NM": 0,
+            "AS": 0,
+            "MD": "91"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "ATTGTTCCACACACGC",
+          "raw_umi": "GCAGGCTGGAAG",
+          "barcode_quality": "BJA@FEHJBI?JAEJE",
+          "umi_quality": "JJBIJJHJ:BEG"
+        },
+        {
+          "spot": "SRR27484502.91231",
+          "chrom": "chr4",
+          "start_0based": 135912354,
+          "end_exclusive": 135912445,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135912354,
+              135912445
+            ]
+          ],
+          "sequence": "GGTCTCTGGCTGAGCCCAGAGCTAGGCTGGCAGCCAGCAAACTCCAGTGAGCCTCTGTCTGCTCCAGACAGTGCTGAAGTTATGGGTGTGN",
+          "tags": {
+            "NH": 1,
+            "NM": 1,
+            "AS": -1,
+            "MD": "90T0"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "CTACAGACATTAAAGG",
+          "raw_umi": "TGAGTGTAAGTA",
+          "barcode_quality": "F@?JDG?CDJDBFCHD",
+          "umi_quality": "EJJJAJADII:J"
+        }
+      ]
+    },
+    {
+      "run": "SRR27484503",
+      "records": [
+        {
+          "spot": "SRR27484503.64370",
+          "chrom": "chr4",
+          "start_0based": 135897923,
+          "end_exclusive": 135898014,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135897923,
+              135898014
+            ]
+          ],
+          "sequence": "GCGTTTCCCTGCTGGGTCTGGCCTCACCATTTTGCTGGAATAGCTGTAGTCCCAGATTCATTGTCAAGACTTAAAACACCTATCTCGCTGG",
+          "tags": {
+            "NH": 1,
+            "NM": 0,
+            "AS": 0,
+            "MD": "91"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "TGCTCCATCTCTAGGA",
+          "raw_umi": "ATGACGGTATTG",
+          "barcode_quality": "BGHEEHHFFD@:>BAD",
+          "umi_quality": "HCDG=BCADHCG"
+        },
+        {
+          "spot": "SRR27484503.82316",
+          "chrom": "chr4",
+          "start_0based": 135900649,
+          "end_exclusive": 135900741,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "43M1D48M",
+          "blocks": [
+            [
+              135900649,
+              135900692
+            ],
+            [
+              135900693,
+              135900741
+            ]
+          ],
+          "sequence": "GAAGTGACCAGACTAACCAGAACAAAATGCTTGGCTATTTTGGTTTTTTTTAAGATACAGTATAGCCCAGGCCAACCTAAAATTCAAGATC",
+          "tags": {
+            "NH": 1,
+            "NM": 1,
+            "AS": -8,
+            "MD": "43^T48"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "CCCATTGCACGCAGTC",
+          "raw_umi": "GTTGTATACAGT",
+          "barcode_quality": "HIJEGCBGABHJEJEG",
+          "umi_quality": "GIDJADFFJCJG"
+        },
+        {
+          "spot": "SRR27484503.29562",
+          "chrom": "chr4",
+          "start_0based": 135901035,
+          "end_exclusive": 135901126,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135901035,
+              135901126
+            ]
+          ],
+          "sequence": "GCTCTTCCAGAGGTCCTGGGTTCATTCCCAGCAACCACACGAGCTCATGACTACCTGTAATGAGATCTGATATCCTCTTCTGGTGTGTCTG",
+          "tags": {
+            "NH": 1,
+            "NM": 0,
+            "AS": 0,
+            "MD": "91"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "GACATCACAGCTTCCT",
+          "raw_umi": "ATTAACTTTAGT",
+          "barcode_quality": "IDHCIJEJEIIFEJGB",
+          "umi_quality": "BIBHIFJIFIEI"
+        }
+      ]
+    },
+    {
+      "run": "SRR27484504",
+      "records": [
+        {
+          "spot": "SRR27484504.32603",
+          "chrom": "chr4",
+          "start_0based": 135906387,
+          "end_exclusive": 135906478,
+          "reverse": true,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135906387,
+              135906478
+            ]
+          ],
+          "sequence": "GGTCGTAGCTTTCAGCTCCCTAGGCTATGGCCCTGATCAGTCTTAGGGTGTACATTCAATAAAGCATCCCTGTCTAACTGAGATTGGTGTT",
+          "tags": {
+            "NH": 1,
+            "NM": 0,
+            "AS": 0,
+            "MD": "91"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "ATTACTCAGTGGCAGT",
+          "raw_umi": "AGAACGACAAGT",
+          "barcode_quality": "FGCFDCIFGBJGJ@J:",
+          "umi_quality": "CAHJ@IEEDHGD"
+        },
+        {
+          "spot": "SRR27484504.71318",
+          "chrom": "chr4",
+          "start_0based": 135910429,
+          "end_exclusive": 135910520,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135910429,
+              135910520
+            ]
+          ],
+          "sequence": "AAAGTGGAATGGCTTTTATTTGGTTCCTTCAATAATAATAATAGGAGGAGGATGAGAAGTTNGAGGATGGCTTTGAACATATTTTGAGTTC",
+          "tags": {
+            "NH": 1,
+            "NM": 1,
+            "AS": -1,
+            "MD": "61C29"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "AGTCACACACACCGCA",
+          "raw_umi": "TTGACGCAGTAA",
+          "barcode_quality": "DEDGBABGADEHDDAE",
+          "umi_quality": "GCDDBFFFEBEJ"
+        },
+        {
+          "spot": "SRR27484504.21865",
+          "chrom": "chr4",
+          "start_0based": 135911912,
+          "end_exclusive": 135912003,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135911912,
+              135912003
+            ]
+          ],
+          "sequence": "CTCTGCTGACTCAGACTGGGGTAAGGCATTCCCTAACAGTTAGTTAGGTAGGTAGGTAGGTAGTTAGTTTGAGACAGAGTTTTGCTATGTT",
+          "tags": {
+            "NH": 1,
+            "NM": 1,
+            "AS": -6,
+            "MD": "63G27"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 20
+          },
+          "raw_barcode": "GGCTTGGAGAAGATCT",
+          "raw_umi": "CCAAGCCCTACG",
+          "barcode_quality": "8CDC?FEFJFIIFHJF",
+          "umi_quality": "HJGAJJJJEDHE"
+        },
+        {
+          "spot": "SRR27484504.83908",
+          "chrom": "chr4",
+          "start_0based": 135911915,
+          "end_exclusive": 135912006,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135911915,
+              135912006
+            ]
+          ],
+          "sequence": "TGCTGACTCAGACTGGGGTAAGGCATTCCCTAACAGTTAGTTAGGTAGGTAGGTAGGTAGGTAGTTTGAGACAGAGTTTTGCTATGTTGTC",
+          "tags": {
+            "NH": 1,
+            "NM": 0,
+            "AS": 0,
+            "MD": "91"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 17
+          },
+          "raw_barcode": "TGGAACTAGAGTGGCT",
+          "raw_umi": "GCCGTGCCCCNT",
+          "barcode_quality": "@CFCEB?7BFG;FGJF",
+          "umi_quality": "J@DH@FDDJD'E"
+        },
+        {
+          "spot": "SRR27484504.31780",
+          "chrom": "chr4",
+          "start_0based": 135913323,
+          "end_exclusive": 135913414,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135913323,
+              135913414
+            ]
+          ],
+          "sequence": "GTGGTAAGGCTTTTGTGAATGTGCAAGGCCTTAGATTTGATTCCCCAGCACCACAAAAATAAATAAATACAAAACAGAGCTGGGCAGTAGT",
+          "tags": {
+            "NH": 1,
+            "NM": 0,
+            "AS": 0,
+            "MD": "91"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "GGAATCTAGGGCCCTT",
+          "raw_umi": "GGGACACCATCT",
+          "barcode_quality": "BFCEF@97GDD@EF@D",
+          "umi_quality": "JGHA@JAIJI@J"
+        },
+        {
+          "spot": "SRR27484504.86709",
+          "chrom": "chr4",
+          "start_0based": 135913774,
+          "end_exclusive": 135913865,
+          "reverse": false,
+          "mapq": 60,
+          "cigar": "91M",
+          "blocks": [
+            [
+              135913774,
+              135913865
+            ]
+          ],
+          "sequence": "GAGGTCTCCCTAGGCCATCAGGACTGGGCCTGAACTCAGTCAGTCTGTAATCCGGACAGGGCTCCTGAGTCGCTGAGACACAGACCTAGTC",
+          "tags": {
+            "NH": 1,
+            "NM": 0,
+            "AS": 0,
+            "MD": "91"
+          },
+          "region_overlap_nt": {
+            "terminal_exon": 0,
+            "coding_sequence": 0,
+            "post_stop_utr": 0,
+            "upstream_exon_202": 0,
+            "upstream_exon_201": 0
+          },
+          "raw_barcode": "AGGGTGACAGCGTGCT",
+          "raw_umi": "TCTCTCAGCGGC",
+          "barcode_quality": "=EDC?B@@>DCEBFDF",
+          "umi_quality": "FGCFEGBJJID;"
+        }
+      ]
+    }
+  ],
+  "limitations": "Nonrandom technical prefixes; two pooled libraries; no corrected cell assignment or allele provenance."
+}
