@@ -1,0 +1,34 @@
+name: MOL-AGE-001 TMS cell type feasibility
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-tms-celltype-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,gzip,csv,io,json,hashlib,collections
+          url="https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4505nnn/GSM4505405/suppl/GSM4505405_tabula-muris-senis-facs-official-raw-obj-metadata.csv.gz"
+          with urllib.request.urlopen(url,timeout=60) as f: b=f.read(10485761)
+          assert len(b)<=10485760
+          assert hashlib.sha256(b).hexdigest()=="6ee6f5f64ebdd5dc78b0383792d7a3073a32cf5a5814762217a9e0147988be35"
+          rows=[r for r in csv.DictReader(io.StringIO(gzip.decompress(b).decode("utf-8-sig"))) if r["tissue"] in ("Brain_Myeloid","Brain_Non-Myeloid")]
+          groups=collections.defaultdict(collections.Counter)
+          for r in rows:
+              if not r["cell_ontology_class"]: continue
+              groups[(r["tissue"],r["cell_ontology_class"])][(r["age"],r["sex"],r["mouse.id"])]+=1
+          result=[]
+          for (tissue,celltype),counts in sorted(groups.items()):
+              strata=[]
+              for cutoff in (20,50,100):
+                  eligible=collections.Counter((age,sex) for (age,sex,donor),n in counts.items() if n>=cutoff)
+                  strata.append({"minimum_cells_per_donor":cutoff,"eligible_donors":[{"age":a,"sex":s,"n":n} for (a,s),n in sorted(eligible.items())]})
+              result.append({"tissue":tissue,"cell_type":celltype,"cells":sum(counts.values()),"donor_cell_counts":[{"age":a,"sex":s,"donor":d,"cells":n} for (a,s,d),n in sorted(counts.items())],"sensitivity":strata})
+          print(json.dumps({"brain_rows":len(rows),"cell_types":result,"limitations":"Metadata feasibility only. Cell-count thresholds are prospective design choices, not validated biological criteria. No age-expression outcomes inspected; batch and sequencing QC remain unresolved."},indent=2))
+          PY
