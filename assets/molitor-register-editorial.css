@@ -1,5 +1,8 @@
 /* MOLITOR Research: register-specific editorial layer. */
-body.register-evidence{width:min(1160px,calc(100% - 32px));margin:20px auto 48px}
+/* Match the corporate homepage width before the shared header script initializes. */
+body.register-evidence{width:var(--mch-layout-width,min(1280px,calc(100% - 64px)));margin:20px auto 48px}
+@media(max-width:760px){body.register-evidence{width:var(--mch-layout-width,calc(100% - 30px))}}
+@media(max-width:600px){body.register-evidence{width:var(--mch-layout-width,calc(100% - 28px))}}
 .register-evidence .hero.mr-page-hero{background:linear-gradient(125deg,#fff,#eaf2fc)!important;color:#142c46!important;border:1px solid #cbdced;box-shadow:0 6px 24px #142c460a}
 .register-evidence .hero.mr-page-hero p{color:#40566e!important}
 .register-evidence .hero.mr-page-hero a{color:#0755a4!important}
