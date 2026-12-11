@@ -8,6 +8,57 @@ let library,viewer,model,rotating=false,revision=0,flight=0,loadedId=null;
 const palette=$('render-palette'),speed=$('render-speed'),tour=$('render-tour'),reset=$('render-reset');
 const mapFile=$('render-map-file'),mapLoad=$('render-map-load'),mapClear=$('render-map-clear'),mapLevel=$('render-map-level'),mapOpacity=$('render-map-opacity'),mapStatus=$('render-map-status');
 let volume=null,shape=null,mapRevision=0;
+const record=$('render-record'),recordStop=$('render-record-stop'),recordDuration=$('render-record-duration'),recordStatus=$('render-record-status');
+let recording=null;
+function recordingMessage(d,e){if(recordStatus)recordStatus.textContent=de?d:e;}
+function stopRecording(discard=false){
+ if(!recording)return;recording.discard=recording.discard||discard;
+ if(recording.recorder.state!=='inactive')recording.recorder.stop();
+}
+function lockRecording(on){
+ for(const el of [load,select,style,palette,speed,tour,reset,spin,save,mapFile,mapLoad,mapClear,mapLevel,mapOpacity,$('render-map-apply'),recordDuration,record]){
+ if(!el)continue;
+ if(on){el.dataset.recordWasDisabled=String(el.disabled);el.disabled=true;}
+ else if('recordWasDisabled' in el.dataset){el.disabled=el.dataset.recordWasDisabled==='true';delete el.dataset.recordWasDisabled;}
+ }
+ if(recordStop)recordStop.disabled=!on;
+ stage.style.pointerEvents=on?'none':'';
+}
+record?.addEventListener('click',()=>{
+ if(!viewer||!model||recording)return;
+ if(reduced.matches){recordingMessage('Reduzierte Bewegung ist aktiviert.','Reduced motion is enabled.');return;}
+ const canvas=stage.querySelector('canvas');
+ if(!canvas?.captureStream||!window.MediaRecorder){recordingMessage('Videoaufnahme wird von diesem Browser nicht unterstützt.','Video capture is not supported by this browser.');return;}
+ let stream;
+ try{
+ stopMotion();
+ const seconds=Number(recordDuration.value);if(![5,10,15].includes(seconds))throw Error('Invalid duration');
+ const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
+ if(!mime)throw Error('WebM unavailable');
+ stream=canvas.captureStream(30);
+ const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000});
+ const job={recorder,stream,chunks:[],discard:false,failed:false};recording=job;
+ const filename='ecs-'+loadedId+'-'+seconds+'s.webm';
+ recorder.ondataavailable=e=>{if(e.data.size)job.chunks.push(e.data);};
+ recorder.onerror=()=>{job.failed=true;stopRecording(true);};
+ recorder.onstop=()=>{
+ job.stream.getTracks().forEach(t=>t.stop());stopMotion();recording=null;lockRecording(false);
+ if(job.discard||job.failed||!job.chunks.length){recordingMessage('Aufnahme verworfen oder fehlgeschlagen.','Recording discarded or failed.');return;}
+ const blob=new Blob(job.chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ recordingMessage('WebM exportiert · '+(blob.size/1048576).toFixed(2)+' MiB.','WebM exported · '+(blob.size/1048576).toFixed(2)+' MiB.');
+ };
+ lockRecording(true);recorder.start(250);const start=performance.now();let previous=0;
+ function frame(now){
+ if(recording!==job||recorder.state!=='recording')return;
+ const t=Math.min(1,(now-start)/(seconds*1000)),angle=360*t;
+ try{viewer.rotate(angle-previous,'y',0);previous=angle;viewer.render();}catch(e){job.failed=true;stopRecording(true);return;}
+ recordingMessage('Aufnahme: '+Math.round(t*100)+' % · '+canvas.width+' × '+canvas.height,'Recording: '+Math.round(t*100)+'% · '+canvas.width+' × '+canvas.height);
+ if(t<1)requestAnimationFrame(frame);else stopRecording();
+ }
+ requestAnimationFrame(frame);
+ }catch(e){if(stream)stream.getTracks().forEach(t=>t.stop());recording=null;lockRecording(false);recordingMessage('Aufnahme fehlgeschlagen: '+e.message,'Recording failed: '+e.message);}
+});
+recordStop?.addEventListener('click',()=>stopRecording(true));
 function mapMessage(d,e){if(mapStatus)mapStatus.textContent=de?d:e;}
 function clearMap(){mapRevision++;if(shape&&viewer)viewer.removeShape(shape);shape=null;volume=null;if(mapClear)mapClear.disabled=true;if(viewer)viewer.render();}
 function drawMap(){
@@ -43,7 +94,7 @@ mapClear?.addEventListener('click',()=>{clearMap();mapMessage('Karte entfernt.',
 $('render-map-apply')?.addEventListener('click',()=>{try{drawMap();}catch(e){mapMessage('Kontur fehlgeschlagen: '+e.message,'Contour failed: '+e.message);}});
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 function stopMotion(){flight++;if(viewer)viewer.spin(false);rotating=false;spin.textContent=de?'Rotation starten':'Start rotation';}
-function controls(enabled){for(const b of [spin,save,tour,reset])if(b)b.disabled=!enabled;if(mapLoad)mapLoad.disabled=!enabled;}
+function controls(enabled){for(const b of [spin,save,tour,reset])if(b)b.disabled=!enabled;if(mapLoad)mapLoad.disabled=!enabled;if(record)record.disabled=!enabled;}
 const message=(d,e)=>status.textContent=de?d:e;
 function lib(){
  if(window.$3Dmol)return Promise.resolve();
@@ -111,6 +162,6 @@ tour?.addEventListener('click',()=>{
  }
  requestAnimationFrame(frame);
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMotion();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopRecording(true);stopMotion();}});
 window.addEventListener('resize',()=>{if(viewer){viewer.resize();viewer.render();}});
 })();
