@@ -1,0 +1,26 @@
+name: MOL-AGE-001 ARCHS4 API discovery
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-archs4-api-discovery.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install pyyaml==6.0.2
+      - run: |
+          python - <<'PY'
+          import urllib.request,json,yaml,hashlib
+          u="https://raw.githubusercontent.com/MaayanLab/archs4-api/main/openapi.yaml"
+          with urllib.request.urlopen(u,timeout=45) as f:b=f.read(500001)
+          assert len(b)<=500000
+          spec=yaml.safe_load(b)
+          out={"source":u,"sha256":hashlib.sha256(b).hexdigest(),"servers":spec.get("servers",[]),"paths":{}}
+          for path,methods in spec.get("paths",{}).items():
+              out["paths"][path]={method:{"summary":op.get("summary"),"description":op.get("description"),"parameters":op.get("parameters"),"requestBody":op.get("requestBody")} for method,op in methods.items() if isinstance(op,dict) and method in ("get","post")}
+          print(json.dumps(out,indent=2))
+          PY
