@@ -55,7 +55,24 @@ jobs:
             t <- table(v,useNA="ifany")
             list(unique=length(t),counts=if(length(t)<=100) as.list(t) else NULL)
           })
-          out$limitation <- "Inventory only. No age-expression associations, no model fitting. Sample identifiers and integer counts alone do not prove biological independence or count provenance."
+          stopifnot(identical(colnames(x), rownames(m)))
+          stopifnot(all(c("orig.ident","hash.ID","Age","Celltype") %in% names(m)))
+          keep <- which(m$Celltype == "Microglia" & !is.na(m$Age) & !is.na(m$hash.ID) & !is.na(m$orig.ident))
+          groups <- split(keep, interaction(m$orig.ident[keep], m$hash.ID[keep], drop=TRUE))
+          out$microglia_groups <- lapply(groups, function(idx) {
+            g <- intersect(c(panel,"Gpr55","Gpr18","Trem2","P2ry12","Aif1","Tmem119"),rownames(x))
+            z <- x[g,idx,drop=FALSE]
+            list(batch=unique(as.character(m$orig.ident[idx])),hash=unique(as.character(m$hash.ID[idx])),age=unique(as.character(m$Age[idx])),cells=length(idx),library_total=sum(x[,idx,drop=FALSE]),gene_counts=as.list(Matrix::rowSums(z)),detected_cells=as.list(Matrix::rowSums(z>0)))
+          })
+          out$excluded_microglia <- sum(m$Celltype=="Microglia",na.rm=TRUE)-length(keep)
+          out$limitation <- "Descriptive provisional batch/hash aggregates only. Hash identity and animal independence require external verification. No age-effect inference or p-values."
+          dir.create("audit-output",showWarnings=FALSE)
+          writeLines(toJSON(out,auto_unbox=TRUE,pretty=TRUE),"audit-output/buckley-microglia-audit.json")
           cat(toJSON(out,auto_unbox=TRUE,pretty=TRUE))
           cat("\n")
           RS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buckley-microglia-audit
+          path: audit-output/
+          if-no-files-found: error
