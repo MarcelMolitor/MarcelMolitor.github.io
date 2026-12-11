@@ -1,0 +1,166 @@
+{
+  "source": "buckley-microglia-audit.json",
+  "structural_errors": [],
+  "groups": 28,
+  "cells": 3844,
+  "animal_mapping_verified": false,
+  "method": "Exploratory unweighted within-batch centered regression of log2(1+CPM), provisional groups, no inference. Four genes selected by observed detection, not confirmatory.",
+  "genes": [
+    {
+      "gene": "Abhd12",
+      "all": {
+        "n": 28,
+        "slope_per_month": -0.004469982261141246,
+        "within_batch_r": -0.3205698512402077
+      },
+      "min50": {
+        "n": 21,
+        "slope_per_month": -0.00891852150301846,
+        "within_batch_r": -0.6065193280665786
+      },
+      "leave_one_batch_out": [
+        {
+          "batch": "Batch-3",
+          "n": 20,
+          "slope_per_month": -0.004082045194689951,
+          "within_batch_r": -0.31826964593469287
+        },
+        {
+          "batch": "Batch-2",
+          "n": 20,
+          "slope_per_month": -0.0057892348103504325,
+          "within_batch_r": -0.41266039502780766
+        },
+        {
+          "batch": "Batch-4",
+          "n": 20,
+          "slope_per_month": -0.0027452778235307366,
+          "within_batch_r": -0.19387212741239085
+        },
+        {
+          "batch": "Batch-1",
+          "n": 24,
+          "slope_per_month": -0.0052054427180786966,
+          "within_batch_r": -0.35323685728027354
+        }
+      ]
+    },
+    {
+      "gene": "Daglb",
+      "all": {
+        "n": 28,
+        "slope_per_month": -0.010394698979565336,
+        "within_batch_r": -0.22832478389737026
+      },
+      "min50": {
+        "n": 21,
+        "slope_per_month": -0.008821044910734321,
+        "within_batch_r": -0.4344493581658419
+      },
+      "leave_one_batch_out": [
+        {
+          "batch": "Batch-3",
+          "n": 20,
+          "slope_per_month": -0.014210250784951172,
+          "within_batch_r": -0.27618672867847466
+        },
+        {
+          "batch": "Batch-2",
+          "n": 20,
+          "slope_per_month": -0.007905279854541591,
+          "within_batch_r": -0.3665246676170886
+        },
+        {
+          "batch": "Batch-4",
+          "n": 20,
+          "slope_per_month": -0.012859058461968813,
+          "within_batch_r": -0.25084577490292026
+        },
+        {
+          "batch": "Batch-1",
+          "n": 24,
+          "slope_per_month": -0.006570746944653597,
+          "within_batch_r": -0.1287848979928527
+        }
+      ]
+    },
+    {
+      "gene": "Abhd6",
+      "all": {
+        "n": 28,
+        "slope_per_month": -0.021579045730798364,
+        "within_batch_r": -0.5526949324915674
+      },
+      "min50": {
+        "n": 21,
+        "slope_per_month": -0.02723248386061149,
+        "within_batch_r": -0.6806361725672554
+      },
+      "leave_one_batch_out": [
+        {
+          "batch": "Batch-3",
+          "n": 20,
+          "slope_per_month": -0.024916175655165063,
+          "within_batch_r": -0.5714571903973084
+        },
+        {
+          "batch": "Batch-2",
+          "n": 20,
+          "slope_per_month": -0.02321553919978479,
+          "within_batch_r": -0.6342489948784913
+        },
+        {
+          "batch": "Batch-4",
+          "n": 20,
+          "slope_per_month": -0.015742555389588558,
+          "within_batch_r": -0.49811133164288096
+        },
+        {
+          "batch": "Batch-1",
+          "n": 24,
+          "slope_per_month": -0.022170331793255282,
+          "within_batch_r": -0.5161148293726502
+        }
+      ]
+    },
+    {
+      "gene": "Mgll",
+      "all": {
+        "n": 28,
+        "slope_per_month": -0.01841395307123735,
+        "within_batch_r": -0.4851041623296869
+      },
+      "min50": {
+        "n": 21,
+        "slope_per_month": -0.026628630127954064,
+        "within_batch_r": -0.6917713105818123
+      },
+      "leave_one_batch_out": [
+        {
+          "batch": "Batch-3",
+          "n": 20,
+          "slope_per_month": -0.014864912889312562,
+          "within_batch_r": -0.3761353977687564
+        },
+        {
+          "batch": "Batch-2",
+          "n": 20,
+          "slope_per_month": -0.023768194529280987,
+          "within_batch_r": -0.6717918044504726
+        },
+        {
+          "batch": "Batch-4",
+          "n": 20,
+          "slope_per_month": -0.01662031680686154,
+          "within_batch_r": -0.4768228563439584
+        },
+        {
+          "batch": "Batch-1",
+          "n": 24,
+          "slope_per_month": -0.01829834833142831,
+          "within_batch_r": -0.4391331033814247
+        }
+      ]
+    }
+  ]
+}
