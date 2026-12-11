@@ -178,3 +178,34 @@ console.log({n,nDown,nClamp});
 A falsifiable candidate is a genotype-by-oxidative-clearance interaction in a human matched-cell system: measure AEA abundance and isotope-traced hydrolysis and oxidation fluxes under matched AEA synthesis, active FAAH protein, and defined COX-2 perturbation. Measure multiple products and account for their clearance; do not equate concentrations to flux. No empirical rs324420 interaction, universal novelty, or clinical conclusion established.
 
 Deutsch: Bei unveränderter Produktion und hinreichend reduziertem aktivem FAAH kann eine unveränderte oder sogar geringere AEA-Konzentration mit erhöhtem alternativem Abbaufluss einhergehen. Die mathematischen Schranken sind überprüft, der allgemeine Shunting-Mechanismus ist bereits aus der Literatur bekannt. Die spezielle Genotyp-Interaktion bleibt eine Hypothese; keine Aussage über individuelle COX-2-Produkte, solange andere Abbauwege nicht getrennt gemessen wurden.
+
+## 2026-12-11 extension 5 — matched-baseline recovery dynamics (exploratory)
+
+ID MOL-FAAH-RS324420-RECOVERY-20261211. AI-assisted analytic derivation and numerical checks; no new experimental samples. Source: Sipe 2002 Table 3 (DOI 10.1073/pnas.082235799; PMID 12060782). Calcium-related motivation: Cadas et al. 1996, DOI 10.1523/JNEUROSCI.16-12-03934.1996, report calcium-sensitive NAPE precursor synthesis in cultured rat cortical neurons; this does not calibrate an AEA pulse or human genotype response.
+
+Use the preceding normalized clearance model, fixed s0>0, f in (0,1), identical baseline production P0, and choose alternative clearance a=(1-f*r*q0)/(1-f)>0 to match baseline AEA concentration. Let time unit be s0/P0. Wild-type local relaxation slope dW=f*Kw/(Kw+s0)+1-f. Variant slope dT=f*r*q0*Kt/(Kt+s0)+(1-f)*a. For a small imposed AEA production perturbation, after production returns to baseline, local relaxation follows exp(-d*t) to first order. A calcium input is a hypothetical stimulus for production, not a measured calcium waveform or modeled feedback.
+
+At matched baseline, dT-dW=f*s0*[1/(Kw+s0)-r*(tt/tw)*(Kw+s0)/(Kt+s0)^2]. Thus dT>dW iff r<(tw/tt)*((Kt+s0)/(Kw+s0))^2. The exact minimum of this threshold at fixed s0 over the illustrative kinetic parameter box is B(s0)=(tw_lo/tt_hi)*((Kt_lo+s0)/(Kw_hi+s0))^2. The global infimum is 0.3781160650; r below this guarantees faster local relaxation for every positive s0, under matched-baseline compensation. For r=0.5, the sufficient threshold is s0>4.514609184 micromolar (illustrative, not physiological). For r=.4/.6 the corresponding values are .715967077/9.544450543. Positivity of a follows from r<1/U for the tested r values. At the same steady-state concentration and production, lower active FAAH can therefore coexist with faster recovery if compensated by linear alternative clearance. For parameters outside the sufficient bound, slower recovery is also possible. Neither an actual genotype effect nor calcium response is inferred.
+
+Executed checks: 2,688 combinations, 1,792 within guaranteed faster regime, 224 slower counterexamples overall. Zero failures of matched equilibrium, positive a, finite difference slope agreement or guaranteed direction.
+```js
+const A=[[16.9,2.4],[5.8,1],[12.6,3.8],[4.3,.3]];
+let n=0,g=0,rev=0;
+for(let f of [.25,.5,.75,.9])for(let r of [.2,.378,.4,.5,.6,.66])
+for(let s of [.01,.1,1,5,10,100,1000])for(let m=0;m<16;m++){
+ let [kw,tw,kt,tt]=A.map(([v,d],i)=>v+((m>>i)&1?1:-1)*d/Math.sqrt(3));
+ let q=tt/tw*(s+kw)/(s+kt),a=(1-f*r*q)/(1-f);
+ let dw=f*kw/(kw+s)+1-f,dt=f*r*q*kt/(kt+s)+(1-f)*a;
+ let B=(5.8-1/Math.sqrt(3))/(4.3+.3/Math.sqrt(3))*((s+12.6-3.8/Math.sqrt(3))/(s+16.9+2.4/Math.sqrt(3)))**2;
+ let H=x=>f*r*q*x*(kt+s)/(kt+s*x)+(1-f)*a*x;
+ let d=(H(1+1e-5)-H(1-1e-5))/2e-5;
+ if(Math.abs(d-dt)>1e-8||Math.abs(H(1)-1)>1e-12||a<=0)throw Error("numeric");
+ if(r<B){if(dt<=dw)throw Error("bound");g++}
+ if(dt<dw)rev++;
+ n++;
+}
+console.log({n,g,rev});
+```
+Limitations: local linearization only; saturable FAAH and linear aggregate alternative clearance, no spatial structure, feedback, receptor kinetics or measured calcium coupling. These bounds are not confidence intervals or physiological thresholds. Literature search on calcium-dependent NAPE synthesis and AEA clearance does not establish novelty of this specific mathematical condition. Falsification: paired matched-baseline human cell experiments with quantified synthesis, active FAAH, alternative flux and small transient AEA recovery; compare relaxation rates, independent replicates, and alternative nonlinear clearance models.
+
+Deutsch: Bei gleicher stationärer AEA-Konzentration und gleicher Produktion kann eine kompensierte Reduktion von aktivem FAAH mit schnellerer lokaler Erholung nach einem kleinen AEA-Impuls einhergehen. Die analytische Bedingung wurde rechnerisch geprüft; außerhalb des hinreichenden Bereichs sind Gegenbeispiele möglich. Die Verbindung zu Calciumpulsen ist eine prüfbare Hypothese, keine biologische Entdeckung oder Genotypvorhersage.
