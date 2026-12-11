@@ -1,0 +1,51 @@
+{
+  "source_run": 48762441789,
+  "synthetic_only": true,
+  "signal_present_key": {
+    "False": {
+      "loo": {
+        "balanced_accuracy": 0.7,
+        "auroc": 0.84,
+        "sex_baseline_ba": 0,
+        "sex_baseline_auroc": 0,
+        "control_count": 1000,
+        "control_ba_p95": 0.6499999999999999,
+        "descriptive_exceedance": 0.027972027972027972,
+        "pilot_threshold_met": true
+      },
+      "paired": {
+        "balanced_accuracy": 0.75,
+        "auroc": 0.8899999999999999,
+        "sex_baseline_ba": 0.5,
+        "sex_baseline_auroc": 0.5,
+        "control_count": 1000,
+        "control_ba_p95": 0.6499999999999999,
+        "descriptive_exceedance": 0.008991008991008992,
+        "pilot_threshold_met": true
+      }
+    },
+    "True": {
+      "loo": {
+        "balanced_accuracy": 1,
+        "auroc": 1,
+        "sex_baseline_ba": 0,
+        "sex_baseline_auroc": 0,
+        "control_count": 1000,
+        "control_ba_p95": 0.85,
+        "descriptive_exceedance": 0.000999000999000999,
+        "pilot_threshold_met": true
+      },
+      "paired": {
+        "balanced_accuracy": 1,
+        "auroc": 1,
+        "sex_baseline_ba": 0.5,
+        "sex_baseline_auroc": 0.5,
+        "control_count": 1000,
+        "control_ba_p95": 0.85,
+        "descriptive_exceedance": 0.000999000999000999,
+        "pilot_threshold_met": true
+      }
+    }
+  },
+  "note": "Single seeded null and positive scenarios; no calibration or biological validation."
+}
