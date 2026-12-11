@@ -1,0 +1,17 @@
+{
+  "source_run": 48761506537,
+  "code_commit": "f6e561e33775e1521c8e3d353fb36252d4fe5e3e",
+  "synthetic_only": true,
+  "result": {
+    "balanced_accuracy": 1,
+    "auroc": 1,
+    "sex_baseline_ba": 0,
+    "sex_baseline_auroc": 0,
+    "control_count": 1000,
+    "control_ba_p95": 0.85,
+    "descriptive_exceedance": 0.000999000999000999,
+    "pilot_threshold_met": true
+  },
+  "constant_target_test": "passed",
+  "limitations": "Positive signal deliberately inserted; not biological validation. Sex-only baseline 0 warrants audit of leave-one-out class-balance artifact. With exact age-sex balance, holding out an animal changes within-sex class proportions in training, potentially systematically reversing predictions. Audit with synthetic balanced paired holdouts and chance reference; no silent change of primary protocol. Real-data gate remains closed."
+}
