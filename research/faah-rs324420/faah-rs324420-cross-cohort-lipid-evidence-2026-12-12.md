@@ -67,6 +67,16 @@ CRIC participants had chronic kidney disease and the study was enriched for CKD-
 5. The Han Chinese N-myristoylglycine result remains a discovery-set association in this synthesis; do not describe it as independently replicated. The paper's replication section reports 115 metabolites also measured in GNHS, with 12 showing genome-wide significant signals; N-myristoylglycine is not listed among the four specifically named replicable metabolite findings.
 6. rs324420 is the missense C385A / Pro129Thr variant. Allele orientation must be harmonized before comparing reported betas across papers.
 
+## Existing FAAH-region LD evidence
+
+A targeted literature search identified one directly reported pairwise LD estimate involving rs324420: Müller et al. (2010) reported r²=0.69 between rs324420 and rs2295632 in their combined German childhood-obesity family analysis (603 families). rs2295632 is described as a 3′-region / 3′UTR variant in FAAH. The combined family analysis reported nominal associations for both markers (p=0.02 and p=0.03) and a nominal haplotype association (p=0.0387). The separate adult-obesity analyses did not show an association for these variants.
+
+Interpretation limits:
+- This r² estimate is specific to the study's German family sample and should not be treated as a universal LD value or transferred to HCHS/SOL, ARIC, JHS, CRIC or the British NAE cohort.
+- The study investigated childhood obesity, not circulating N-acyl lipids. It establishes a previously reported local correlation between two FAAH variants, not that rs2295632 explains the lipid associations.
+- The paper's combined association results were nominal and the independent family subset did not reproduce the initial signal; this is not strong evidence for an obesity effect.
+- A population-specific LD calculation using current reference haplotypes (for example 1000 Genomes through LDlink or Ensembl) and, ideally, cohort-specific genotypes is still required before tagging or fine-mapping conclusions.
+
 ## AZGP1 status
 
 No direct rs324420–AZGP1 eQTL or pQTL association was established in this literature pass. A previously checked deCODE plasma-protein query returned a non-significant rs324420 result for AZGP1 (β=-0.0092, p=0.393522, N=35,939). A targeted web search in this update did not identify a direct rs324420–AZGP1 result; this is not a comprehensive negative result and does not establish absence of an AZGP1 relationship.
@@ -76,6 +86,7 @@ The exploratory AZGP1 knockout/rescue observation in the user's cellular work is
 ## Next decisive analyses
 
 - Retrieve the HCHS/SOL supplementary Table S5 or underlying GWAS summary rows for rs324420 and N-oleoyltaurine; resolve the M/O definition and named beta-coded nucleotide in both HCHS/SOL and ARIC. The main article already confirms direction consistency by its generalized-effect criterion.
+- Calculate population-specific LD between rs324420, rs2295632 and other FAAH-region variants in 1000 Genomes reference panels; then seek cohort-specific genotype-level LD where access permits.
 - Retrieve JHS summary-statistic metadata for N-oleoylglycine and N-oleoylserine; identify effect allele and phenotype scale.
 - Check CRIC supplementary Table S1 / fine-mapping rows for FAAH locus, and retain its variant-specific allele representation.
 - Obtain Han Chinese GWAS summary-statistic metadata for rs324420 and N-myristoylglycine.
@@ -89,6 +100,7 @@ The exploratory AZGP1 knockout/rescue observation in the user's cellular work is
 - JHS N-acyl amino-acid study (2023), *CYP4F2 is a human-specific determinant of circulating N-acyl amino acid levels*: https://pmc.ncbi.nlm.nih.gov/articles/PMC10318452/
 - Rhee et al. (2022), CRIC GWAS, DOI: https://doi.org/10.1016/j.kint.2022.01.014 ; full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC8940669/
 - HCHS/SOL metabolome GWAS (2020): https://pmc.ncbi.nlm.nih.gov/articles/PMC7675000/
+- Müller et al. (2010), FAAH variants and childhood/adult obesity, *BMC Medical Genetics* 11:2, DOI: https://doi.org/10.1186/1471-2350-11-2 ; full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC2830932/
 - Han Chinese serum metabolome GWAS (2025), DOI: https://doi.org/10.1016/j.xgen.2024.100743 ; PMC: https://pmc.ncbi.nlm.nih.gov/articles/PMC11872534/
 
 ## Status and rights
