@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'research-notes/sync_publication_metrics.py'
+      - 'research-notes/test_sync_publication_metrics.py'
       - 'research-notes/publication-metrics.js'
       - 'research-notes/publications.json'
       - '.github/workflows/publication-metrics.yml'
@@ -22,6 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 -m py_compile research-notes/sync_publication_metrics.py
+      - name: Test DOI matching offline
+        run: python3 -m unittest discover -s research-notes -p test_sync_publication_metrics.py
       - name: Fetch public records
         id: fetch
         continue-on-error: true
