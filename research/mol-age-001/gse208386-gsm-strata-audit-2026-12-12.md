@@ -143,3 +143,35 @@ A defensible staged design is:
 
 ### Boundary
 This is a public-data resource/design discovery, not a new biological result. No expression counts, single-cell differential-expression tests, peak-level statistics, gene-set enrichment or cross-assay correlation were calculated in this checkpoint. The nine-gene panel is unchanged.
+
+
+## Addendum — replication-aware design limits and ATAC processing details (2026-12-12)
+
+### GSE207932 single-cell RNA-seq: inferential limit
+The GEO series contains exactly six GSM libraries: one library for each of the six female age-by-treatment cells (3/14/24 months × PBS/LPS). The sample-level record GSM6323474 confirms 10x Chromium Single Cell 3' v2, Cell Ranger v2.1.0, aggregation using CellRanger aggr without subsampling normalization, and downstream Seurat v3.2.0. It also links one BioSample (SAMN29634838) and one SRA experiment (SRX16119367) for that GSM.
+
+**Design consequence:** with one library per age-treatment cell, there is no biological replication within a cell in the public processed scRNA-seq design. Thousands of cells do not replace independent animals/libraries. Cell-level differential-expression tests treating cells as independent would be pseudoreplication. Use this dataset for descriptive cell-state annotation, marker patterns, and exploratory visualization; do not make confirmatory treatment-effect claims or conventional replicated differential-expression claims from the six libraries alone.
+
+### GSE208346 ATAC-seq: processing chain clarified
+The detailed GEO sample record GSM6341642 confirms:
+- frozen tissue nuclei preparation; 50,000 nuclei entered the ATAC reaction;
+- BGISEQ-500 sequencing;
+- adapter trimming with Cutadapt 2.8;
+- alignment to mm10 with Bowtie2 2.4.1;
+- duplicate removal with samtools markdup; mitochondrial and ENCODE blacklist filtering; peak calling with Genrich;
+- coverage visualization with deepTools 3.5.1;
+- peak-count matrix generation with Rsubread 2.0.1;
+- differential accessibility analysis with DESeq2 and region annotation with ChIPseeker using mm10 / org.Mm.eg.db;
+- deposited processed sample files are bigWig and narrowPeak.
+
+The series design has two GEO libraries per age-treatment cell (n=2). This is a small replication base: it can support a cautious exploratory reanalysis if independent biological units and sample metadata are confirmed, but effect estimates and dispersion are fragile. Do not treat peaks, genomic bins or reads as independent biological replicates.
+
+### Cross-assay design consequence
+- Bulk GSE208386: potentially strongest sample-level treatment design in the shared-age female subset (12 PBS, 11 LPS), conditional on unit provenance and matrix audit.
+- scRNA GSE207932: descriptive single-cell context; n=1 library per cell.
+- ATAC GSE208346: exploratory orthogonal chromatin evidence; n=2 libraries per cell.
+
+No animal-level cross-assay pairing has been established. A defensible integration should compare patterns at the age-treatment group level and explicitly label the unequal replication, not merge cells, peaks or samples as if matched.
+
+### Boundary
+These are design and provenance findings from GEO sample/series records. No raw FASTQ, count matrix, peak count matrix, differential expression or differential accessibility was reanalyzed in this update.
