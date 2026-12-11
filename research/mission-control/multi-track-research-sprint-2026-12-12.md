@@ -152,3 +152,21 @@ The current Ensembl REST documentation verifies:
 The live API endpoints could not be retrieved through the current access route during this sprint. **No new LD number has been measured.** The previously published rs324420–rs2295632 r²=0.69 remains restricted to the German childhood-obesity family cohort described in the literature; it must not be generalized to other ancestry panels or metabolomics cohorts.
 
 Next step: retrieve the current LD-capable population identifiers, execute and archive population-specific pairwise queries, normalize variant/build metadata, and keep reference-panel estimates distinct from study-cohort LD. A high reference-panel r² is not proof of cohort-specific LD or causality.
+
+
+## Addendum 5 — GSE208386 has a narrow female-only LPS comparison window (2026-12-12)
+
+The complete GEO sample listing reveals a useful refinement to the earlier feasibility assessment:
+
+| Age | Female PBS | Female LPS |
+|---|---:|---:|
+| 3 months | 4 | 3 |
+| 14 months | 5 | 5 |
+| 24 months | 3 | 3 |
+| **Total** | **12** | **11** |
+
+These cells correspond to GSM6342140–2143, GSM6342153–2157, GSM6342163–2165 (female PBS) and GSM6342193–2195, GSM6342196–2200, GSM6342201–2203 (female LPS). The public series listing contains no male LPS samples.
+
+**Revised decision:** conditional feasibility for a female-only, age-matched LPS-versus-PBS analysis at 3, 14 and 24 months, after checking unique biological units, batch, treatment protocol, matrix scale and annotation. No male treatment effect or sex-by-treatment interaction can be estimated from this dataset. A categorical age-by-treatment interaction is potentially specifiable but likely low-powered with n=3–5 per cell; it remains exploratory. The matrix filename indicates prior ComBat-seq processing, so its scale and provenance must be inspected before any model or additional batch correction.
+
+No expression analysis or gene-level result was produced. This is a sample-design discovery, not a biological discovery. Details and sample accession ranges are in research/mol-age-001/gse208386-gsm-strata-audit-2026-12-12.md.
