@@ -1,0 +1,93 @@
+{
+  "dataset": "GSE252964",
+  "source": "mol-ecs-002-barcode-replication-results-2026-12-11.json",
+  "all_difference_pp": 7.045000000000012,
+  "exclude_lowest_wt_run_difference_pp": 2.718333333333345,
+  "paired_leave_one_run_out_range_pp": [
+    2.313333333333345,
+    9.89333333333332
+  ],
+  "paired_leave_one_run_out": [
+    {
+      "exclude_wt": "SRR27484505",
+      "exclude_ko": "SRR27484501",
+      "difference_pp": 8.333333333333337
+    },
+    {
+      "exclude_wt": "SRR27484505",
+      "exclude_ko": "SRR27484502",
+      "difference_pp": 9.813333333333318
+    },
+    {
+      "exclude_wt": "SRR27484505",
+      "exclude_ko": "SRR27484503",
+      "difference_pp": 8.353333333333335
+    },
+    {
+      "exclude_wt": "SRR27484505",
+      "exclude_ko": "SRR27484504",
+      "difference_pp": 8.293333333333342
+    },
+    {
+      "exclude_wt": "SRR27484506",
+      "exclude_ko": "SRR27484501",
+      "difference_pp": 7.6200000000000045
+    },
+    {
+      "exclude_wt": "SRR27484506",
+      "exclude_ko": "SRR27484502",
+      "difference_pp": 9.099999999999985
+    },
+    {
+      "exclude_wt": "SRR27484506",
+      "exclude_ko": "SRR27484503",
+      "difference_pp": 7.640000000000002
+    },
+    {
+      "exclude_wt": "SRR27484506",
+      "exclude_ko": "SRR27484504",
+      "difference_pp": 7.580000000000009
+    },
+    {
+      "exclude_wt": "SRR27484507",
+      "exclude_ko": "SRR27484501",
+      "difference_pp": 2.3533333333333406
+    },
+    {
+      "exclude_wt": "SRR27484507",
+      "exclude_ko": "SRR27484502",
+      "difference_pp": 3.833333333333322
+    },
+    {
+      "exclude_wt": "SRR27484507",
+      "exclude_ko": "SRR27484503",
+      "difference_pp": 2.3733333333333384
+    },
+    {
+      "exclude_wt": "SRR27484507",
+      "exclude_ko": "SRR27484504",
+      "difference_pp": 2.313333333333345
+    },
+    {
+      "exclude_wt": "SRR27484508",
+      "exclude_ko": "SRR27484501",
+      "difference_pp": 8.41333333333334
+    },
+    {
+      "exclude_wt": "SRR27484508",
+      "exclude_ko": "SRR27484502",
+      "difference_pp": 9.89333333333332
+    },
+    {
+      "exclude_wt": "SRR27484508",
+      "exclude_ko": "SRR27484503",
+      "difference_pp": 8.433333333333337
+    },
+    {
+      "exclude_wt": "SRR27484508",
+      "exclude_ko": "SRR27484504",
+      "difference_pp": 8.373333333333344
+    }
+  ],
+  "limitations": "Descriptive sensitivity only. Nonrandom read prefixes, pooled libraries, unverified historical whitelist. Cannot estimate genotype effect or correct Cnr2 expression from aggregate barcode rates."
+}
