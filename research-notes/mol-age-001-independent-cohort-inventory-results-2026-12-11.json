@@ -1,0 +1,1674 @@
+{
+  "source_run": 48754292534,
+  "cohorts": {
+    "GSE207932": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207932/soft/GSE207932_family.soft.gz",
+      "sha256": "0728726b752b8f651f4bbc3bb9c648ab9edba424c81c528299ad5a8669cb2b40",
+      "samples": [
+        {
+          "accession": "GSM6323469",
+          "metadata": [
+            "!Sample_title = microglia,3month,female,PBS",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = age: 3 month",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29634843",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16119362",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323469/suppl/GSM6323469_F03PBSMG_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323469/suppl/GSM6323469_F03PBSMG_genes.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323469/suppl/GSM6323469_F03PBSMG_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM6323470",
+          "metadata": [
+            "!Sample_title = microglia,14month,female,PBS",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = age: 14 month",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29634842",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16119363",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323470/suppl/GSM6323470_F14PBSMG_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323470/suppl/GSM6323470_F14PBSMG_genes.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323470/suppl/GSM6323470_F14PBSMG_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM6323471",
+          "metadata": [
+            "!Sample_title = microglia,24month,female,PBS",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = age: 24 month",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29634841",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16119364",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323471/suppl/GSM6323471_F24PBSMG_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323471/suppl/GSM6323471_F24PBSMG_genes.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323471/suppl/GSM6323471_F24PBSMG_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM6323472",
+          "metadata": [
+            "!Sample_title = microglia,3month,female,LPS",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = age: 3 month",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: LPS",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29634840",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16119365",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323472/suppl/GSM6323472_F03LPSMG_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323472/suppl/GSM6323472_F03LPSMG_genes.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323472/suppl/GSM6323472_F03LPSMG_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM6323473",
+          "metadata": [
+            "!Sample_title = microglia,14month,female,LPS",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = age: 14 month",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: LPS",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29634839",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16119366",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323473/suppl/GSM6323473_F14LPSMG_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323473/suppl/GSM6323473_F14LPSMG_genes.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323473/suppl/GSM6323473_F14LPSMG_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM6323474",
+          "metadata": [
+            "!Sample_title = microglia,24month,female,LPS",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = age: 24 month",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: LPS",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29634838",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16119367",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323474/suppl/GSM6323474_F24LPSMG_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323474/suppl/GSM6323474_F24LPSMG_genes.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6323nnn/GSM6323474/suppl/GSM6323474_F24LPSMG_matrix.mtx.gz"
+          ]
+        }
+      ],
+      "series_files": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207932/suppl/GSE207932_RAW.tar"
+      ]
+    },
+    "GSE208386": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208386/soft/GSE208386_family.soft.gz",
+      "sha256": "1d4fa3f64508e3c29d3ce073efaa89ac119e77112a08c3e7241573b5e65a3395",
+      "samples": [
+        {
+          "accession": "GSM6342140",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 3month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 3 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795126",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315283",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342141",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 3month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 3 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795125",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315284",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342142",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 3month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 3 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795124",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315285",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342143",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 3month, rep4",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 3 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795123",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315286",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342144",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 6month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 6 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795122",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315287",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342145",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 6month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 6 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795121",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315288",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342146",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 9month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 9 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795120",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315289",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342147",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 9month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 9 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795119",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315290",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342148",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 9month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 9 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795118",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315291",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342149",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 12month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 12 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795117",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315300",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342150",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 12month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 12 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795116",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315301",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342151",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 12month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 12 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795115",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315302",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342152",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 12month, rep4",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 12 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795114",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315303",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342153",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 14month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 14 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795113",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315304",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342154",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 14month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 14 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795112",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315305",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342155",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 14month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 14 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795111",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315306",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342156",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 14month, rep4",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 14 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795110",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315307",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342157",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 14month, rep5",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 14 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795109",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315316",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342158",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 16month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 16 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795108",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315317",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342159",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 16month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 16 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795107",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315318",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342160",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 16month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 16 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795106",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315319",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342161",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 16month, rep4",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 16 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795105",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315320",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342162",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 16month, rep5",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 16 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795104",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315321",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342163",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 24month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 24 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795103",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315322",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342164",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 24month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 24 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795102",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315323",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342165",
+          "metadata": [
+            "!Sample_title = microglia, female, PBS, 24month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 24 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795101",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315332",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342166",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 3month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 3 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795100",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315333",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342167",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 3month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 3 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795099",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315334",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342168",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 3month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 3 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795098",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315335",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342169",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 3month, rep4",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 3 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795097",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315336",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342170",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 6month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 6 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795096",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315337",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342171",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 6month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 6 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795095",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315338",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342172",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 6month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 6 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795094",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315339",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342173",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 6month, rep4",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 6 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795093",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315292",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342174",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 9month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 9 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795092",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315293",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342175",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 9month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 9 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795091",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315294",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342176",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 9month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 9 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795090",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315295",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342177",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 9month, rep4",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 9 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795089",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315296",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342178",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 12month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 12 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795088",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315297",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342179",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 12month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 12 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795087",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315298",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342180",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 16month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 16 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795086",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315299",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342181",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 16month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 16 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795085",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315308",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342182",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 16month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 16 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795084",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315309",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342183",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 16month, rep4",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 16 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795083",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315310",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342184",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 19month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 19 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795082",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315311",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342185",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 19month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 19 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795081",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315312",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342186",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 19month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 19 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795080",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315313",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342187",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 19month, rep4",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 19 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795079",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315314",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342188",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 19month, rep5",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 19 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795078",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315315",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342189",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 24month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 24 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795077",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315324",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342190",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 24month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 24 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795076",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315325",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342191",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 24month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 24 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795075",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315326",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342192",
+          "metadata": [
+            "!Sample_title = microglia, male, PBS, 24month, rep4",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: PBS",
+            "!Sample_characteristics_ch1 = age: 24 month",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795074",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315327",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342193",
+          "metadata": [
+            "!Sample_title = microglia, female, LPS, 3month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: LPS",
+            "!Sample_characteristics_ch1 = age: 3 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795073",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315328",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342194",
+          "metadata": [
+            "!Sample_title = microglia, female, LPS, 3month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: LPS",
+            "!Sample_characteristics_ch1 = age: 3 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795072",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315329",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342195",
+          "metadata": [
+            "!Sample_title = microglia, female, LPS, 3month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: LPS",
+            "!Sample_characteristics_ch1 = age: 3 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795071",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315330",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342196",
+          "metadata": [
+            "!Sample_title = microglia, female, LPS, 14month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: LPS",
+            "!Sample_characteristics_ch1 = age: 14 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795070",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315331",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342197",
+          "metadata": [
+            "!Sample_title = microglia, female, LPS, 14month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: LPS",
+            "!Sample_characteristics_ch1 = age: 14 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795069",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315340",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342198",
+          "metadata": [
+            "!Sample_title = microglia, female, LPS, 14month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: LPS",
+            "!Sample_characteristics_ch1 = age: 14 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795068",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315341",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342199",
+          "metadata": [
+            "!Sample_title = microglia, female, LPS, 14month, rep4",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: LPS",
+            "!Sample_characteristics_ch1 = age: 14 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795067",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315342",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342200",
+          "metadata": [
+            "!Sample_title = microglia, female, LPS, 14month, rep5",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: LPS",
+            "!Sample_characteristics_ch1 = age: 14 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795066",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315343",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342201",
+          "metadata": [
+            "!Sample_title = microglia, female, LPS, 24month, rep1",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: LPS",
+            "!Sample_characteristics_ch1 = age: 24 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795065",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315344",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342202",
+          "metadata": [
+            "!Sample_title = microglia, female, LPS, 24month, rep2",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: LPS",
+            "!Sample_characteristics_ch1 = age: 24 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795064",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315345",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM6342203",
+          "metadata": [
+            "!Sample_title = microglia, female, LPS, 24month, rep3",
+            "!Sample_source_name_ch1 = brain",
+            "!Sample_characteristics_ch1 = tissue: brain",
+            "!Sample_characteristics_ch1 = cell type: microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = treatment: LPS",
+            "!Sample_characteristics_ch1 = age: 24 month",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN29795063",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX16315346",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        }
+      ],
+      "series_files": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208386/suppl/GSE208386_all_bulk_RNAseq_data_after_combatseq_20220630.csv.gz"
+      ]
+    },
+    "GSE267529": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/soft/GSE267529_family.soft.gz",
+      "sha256": "643718109bb10fc2673f9f66ec27243ae2873a988c41223b57ecf2c10286e22f",
+      "samples": [
+        {
+          "accession": "GSM8268247",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, old female, 25 mon, mouse #1",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_characteristics_ch1 = age: 25 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402719",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559289",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268248",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, old female, 25 mon, mouse #2",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_characteristics_ch1 = age: 25 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402718",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559290",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268249",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, old female, 25 mon, mouse #3",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_characteristics_ch1 = age: 25 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402717",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559291",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268250",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, old female, 25 mon, mouse #4",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_characteristics_ch1 = age: 25 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402716",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559292",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268251",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, old female, 25 mon, mouse #5",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_characteristics_ch1 = age: 25 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402715",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559293",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268252",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, old male, 25 mon, mouse #1",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_characteristics_ch1 = age: 25 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402714",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559294",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268253",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, old male, 25 mon, mouse #2",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_characteristics_ch1 = age: 25 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402713",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559295",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268254",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, old male, 25 mon, mouse #3",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_characteristics_ch1 = age: 25 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402712",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559296",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268255",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, old male, 25 mon, mouse #4",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_characteristics_ch1 = age: 25 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402711",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559297",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268256",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, old male, 25 mon, mouse #5",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_characteristics_ch1 = age: 25 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402710",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559298",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268257",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, young female, 4mon, mouse #1",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_characteristics_ch1 = age: 4 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402709",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559299",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268258",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, young female, 4mon, mouse #2",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_characteristics_ch1 = age: 4 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402708",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559300",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268259",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, young female, 4mon, mouse #3",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_characteristics_ch1 = age: 4 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402707",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559301",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268260",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, young female, 4mon, mouse #4",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_characteristics_ch1 = age: 4 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402706",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559302",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268261",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, young female, 4mon, mouse #5",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: female",
+            "!Sample_characteristics_ch1 = age: 4 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402705",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559303",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268262",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, young male, 4 mon, mouse #1",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_characteristics_ch1 = age: 4 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402704",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559304",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268263",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, young male, 4 mon, mouse #2",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_characteristics_ch1 = age: 4 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402703",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559305",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268264",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, young male, 4 mon, mouse #3",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_characteristics_ch1 = age: 4 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402702",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559306",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268265",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, young male, 4 mon, mouse #4",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_characteristics_ch1 = age: 4 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402701",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559307",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        },
+        {
+          "accession": "GSM8268266",
+          "metadata": [
+            "!Sample_title = hippocampal microglia, young male, 4 mon, mouse #5",
+            "!Sample_source_name_ch1 = Hippocampus",
+            "!Sample_characteristics_ch1 = strain: C57BL/6",
+            "!Sample_characteristics_ch1 = tissue: Hippocampus",
+            "!Sample_characteristics_ch1 = cell type: hippocampal microglia",
+            "!Sample_characteristics_ch1 = genotype: WT",
+            "!Sample_characteristics_ch1 = Sex: male",
+            "!Sample_characteristics_ch1 = age: 4 months",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402700",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559308",
+            "!Sample_supplementary_file_1 = NONE"
+          ]
+        }
+      ],
+      "series_files": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/suppl/GSE267529_hippocampal_microglia_COUNTS.csv.gz"
+      ]
+    },
+    "GSE290806": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE290nnn/GSE290806/soft/GSE290806_family.soft.gz",
+      "sha256": "489bdef94cce920e050801120de758978f917292282b21d23c6285912db0a2e1",
+      "samples": [
+        {
+          "accession": "GSM8822326",
+          "metadata": [
+            "!Sample_title = CB_12FN",
+            "!Sample_source_name_ch1 = Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = tissue: Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = age: 12",
+            "!Sample_characteristics_ch1 = cell type: NeuN+",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN47167216",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX27841826",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822326/suppl/GSM8822326_12FN_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822326/suppl/GSM8822326_12FN_features.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822326/suppl/GSM8822326_12FN_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM8822327",
+          "metadata": [
+            "!Sample_title = CB_12G",
+            "!Sample_source_name_ch1 = Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = tissue: Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = age: 12",
+            "!Sample_characteristics_ch1 = cell type: NeuN-",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN47167215",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX27841827",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822327/suppl/GSM8822327_12G_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822327/suppl/GSM8822327_12G_features.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822327/suppl/GSM8822327_12G_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM8822328",
+          "metadata": [
+            "!Sample_title = CB_12MN",
+            "!Sample_source_name_ch1 = Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = tissue: Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = age: 12",
+            "!Sample_characteristics_ch1 = cell type: NeuN+",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN47167214",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX27841816",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822328/suppl/GSM8822328_12MN_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822328/suppl/GSM8822328_12MN_features.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822328/suppl/GSM8822328_12MN_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM8822329",
+          "metadata": [
+            "!Sample_title = CB_18FN",
+            "!Sample_source_name_ch1 = Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = tissue: Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = age: 18",
+            "!Sample_characteristics_ch1 = cell type: NeuN+",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN47167213",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX27841817",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822329/suppl/GSM8822329_18FN_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822329/suppl/GSM8822329_18FN_features.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822329/suppl/GSM8822329_18FN_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM8822330",
+          "metadata": [
+            "!Sample_title = CB_18G",
+            "!Sample_source_name_ch1 = Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = tissue: Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = age: 18",
+            "!Sample_characteristics_ch1 = cell type: NeuN-",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN47167212",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX27841818",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822330/suppl/GSM8822330_18G_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822330/suppl/GSM8822330_18G_features.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822330/suppl/GSM8822330_18G_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM8822331",
+          "metadata": [
+            "!Sample_title = CB_18MN",
+            "!Sample_source_name_ch1 = Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = tissue: Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = age: 18",
+            "!Sample_characteristics_ch1 = cell type: NeuN+",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN47167211",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX27841819",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822331/suppl/GSM8822331_18MN_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822331/suppl/GSM8822331_18MN_features.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822331/suppl/GSM8822331_18MN_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM8822332",
+          "metadata": [
+            "!Sample_title = CB_24FN",
+            "!Sample_source_name_ch1 = Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = tissue: Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = age: 24",
+            "!Sample_characteristics_ch1 = cell type: NeuN+",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN47167210",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX27841820",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822332/suppl/GSM8822332_24FN_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822332/suppl/GSM8822332_24FN_features.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822332/suppl/GSM8822332_24FN_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM8822333",
+          "metadata": [
+            "!Sample_title = CB_24G",
+            "!Sample_source_name_ch1 = Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = tissue: Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = age: 24",
+            "!Sample_characteristics_ch1 = cell type: NeuN-",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN47167209",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX27841821",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822333/suppl/GSM8822333_24G_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822333/suppl/GSM8822333_24G_features.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822333/suppl/GSM8822333_24G_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM8822334",
+          "metadata": [
+            "!Sample_title = CB_24MN",
+            "!Sample_source_name_ch1 = Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = tissue: Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = age: 24",
+            "!Sample_characteristics_ch1 = cell type: NeuN+",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN47167208",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX27841822",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822334/suppl/GSM8822334_24MN_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822334/suppl/GSM8822334_24MN_features.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822334/suppl/GSM8822334_24MN_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM8822335",
+          "metadata": [
+            "!Sample_title = CB_3FN",
+            "!Sample_source_name_ch1 = Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = tissue: Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = age: 3",
+            "!Sample_characteristics_ch1 = cell type: NeuN+",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN47167207",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX27841823",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822335/suppl/GSM8822335_3FN_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822335/suppl/GSM8822335_3FN_features.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822335/suppl/GSM8822335_3FN_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM8822336",
+          "metadata": [
+            "!Sample_title = CB_3G",
+            "!Sample_source_name_ch1 = Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = tissue: Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = age: 3",
+            "!Sample_characteristics_ch1 = cell type: NeuN-",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN47167206",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX27841824",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822336/suppl/GSM8822336_3G_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822336/suppl/GSM8822336_3G_features.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822336/suppl/GSM8822336_3G_matrix.mtx.gz"
+          ]
+        },
+        {
+          "accession": "GSM8822337",
+          "metadata": [
+            "!Sample_title = CB_3MN",
+            "!Sample_source_name_ch1 = Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = tissue: Brain, Cerebellum",
+            "!Sample_characteristics_ch1 = age: 3",
+            "!Sample_characteristics_ch1 = cell type: NeuN+",
+            "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN47167205",
+            "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX27841825",
+            "!Sample_supplementary_file_1 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822337/suppl/GSM8822337_3MN_barcodes.tsv.gz",
+            "!Sample_supplementary_file_2 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822337/suppl/GSM8822337_3MN_features.tsv.gz",
+            "!Sample_supplementary_file_3 = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8822nnn/GSM8822337/suppl/GSM8822337_3MN_matrix.mtx.gz"
+          ]
+        }
+      ],
+      "series_files": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE290nnn/GSE290806/suppl/GSE290806_RAW.tar"
+      ]
+    }
+  },
+  "limitations": "Metadata inventory only; pooled donors, technical batch and gene coverage must be verified before modeling."
+}
