@@ -3,7 +3,9 @@ from pathlib import Path
 import urllib.request, hashlib, json
 from pymol import cmd
 from PIL import Image, ImageDraw, ImageFont
-P=Path(__file__).resolve().parent
+import os
+P=Path(os.environ['GITHUB_WORKSPACE']) / 'ecs-cryo-em-lab' / 'showcase' if 'GITHUB_WORKSPACE' in os.environ else Path.cwd() / 'ecs-cryo-em-lab' / 'showcase'
+P.mkdir(parents=True, exist_ok=True)
 manifest=[]
 for name,pdb in [('CB1','5TGZ'),('CB2','5ZTY')]:
     source='https://files.rcsb.org/download/'+pdb+'.cif'
