@@ -32,13 +32,13 @@ body.register-evidence:has(>#molitor-corporate-header){margin-top:0!important}
 #molitor-corporate-header .mch-language .mch-short{display:none}
 #molitor-corporate-header .mch-support{background:#1767bd!important;color:white!important;border:1px solid #1767bd!important;font-weight:750;padding-inline:16px;min-height:48px}
 #molitor-corporate-header .mch-support:hover{background:#143e70!important;color:white!important}
-#molitor-corporate-header .mch-links{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;border-top:1px solid #d5e0ed;padding-block:4px 0}
-#molitor-corporate-header .mch-links a{font-size:14px;font-weight:650;min-height:44px;padding:0 clamp(8px,1vw,14px);border:0}
+#molitor-corporate-header .mch-links{display:flex;flex-wrap:nowrap;gap:4px;align-items:center;justify-content:space-between;border-top:1px solid #d5e0ed;padding-block:4px 0;min-width:0}
+#molitor-corporate-header .mch-links a{font-size:13px;font-weight:650;min-height:44px;padding:0 clamp(5px,.55vw,8px);border:0;white-space:nowrap;overflow-wrap:normal;flex:none}
 #molitor-corporate-header .mch-links a[aria-current="page"]{background:#eaf2fc!important;color:#0755a4!important}
 #molitor-corporate-header .mch-links a:last-child{border:1px solid #d5e0ed;background:#f8fafc;color:#40566e!important}
 #molitor-corporate-header .mch-toggle{display:none}
 [data-mch-superseded="true"]{display:none!important}
-@media(max-width:1060px){
+@media(max-width:1200px){
  #molitor-corporate-header{padding:0!important}
  #molitor-corporate-header .mch-wrap{row-gap:0;width:calc(100% - 30px)}
  #molitor-corporate-header .mch-top{grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding-block:8px}
@@ -48,7 +48,7 @@ body.register-evidence:has(>#molitor-corporate-header){margin-top:0!important}
  #molitor-corporate-header .mch-support{grid-column:2;grid-row:2;justify-self:end;min-height:44px;font-size:13px;padding:8px 12px}
  #molitor-corporate-header .mch-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding-block:8px}
  #molitor-corporate-header .mch-links[data-open="false"]{display:none!important}
- #molitor-corporate-header .mch-links a{justify-content:flex-start;font-size:13px;background:#f5f8fc;padding:9px}
+ #molitor-corporate-header .mch-links a{justify-content:flex-start;font-size:13px;background:#f5f8fc;padding:9px;white-space:normal;overflow-wrap:anywhere;flex:initial}
 }
 @media(max-width:600px){
  #molitor-corporate-header .mch-language .mch-full{display:none}
@@ -218,7 +218,7 @@ body.mch-layout.mch-bounded-body>footer:not(:has(.wrap)){width:100%!important}
     const entries=[
       [de?'Forschungsfelder':'Research fields',de?'/research-fields/de.html':'/research-fields/index.html'],
       [de?'Hypothesen':'Hypotheses','/research-notes/?lang='+locale],
-      ['ECS Cryo-EM Lab',de?'/ecs-cryo-em-lab/de.html':'/ecs-cryo-em-lab/'],
+      ['ECS Lab',de?'/ecs-cryo-em-lab/de.html':'/ecs-cryo-em-lab/'],
       [de?'Wissensatlanten':'Knowledge atlases',home+'#research-project-catalog'],
       [de?'Forschungsdaten':'Research data',de?'/research-fields/data-de.html':'/research-fields/data.html'],
       [de?'Publikationen':'Publications',home+'#research-publications'],
@@ -228,7 +228,7 @@ body.mch-layout.mch-bounded-body>footer:not(:has(.wrap)){width:100%!important}
       [de?'Archiv':'Archive',de?'/archiv/de.html':'/archiv/index.html']
     ];
     links.setAttribute('aria-label',de?'Hauptnavigation':'Main navigation');
-    links.replaceChildren(...entries.map(([label,href])=>{const a=document.createElement('a');a.href=href;a.textContent=label;if(!href.includes('#')&&samePage(href))a.setAttribute('aria-current','page');return a}));
+    links.replaceChildren(...entries.map(([label,href])=>{const a=document.createElement('a');a.href=href;a.textContent=label;if(label==='ECS Lab')a.title='ECS Cryo-EM Lab';if(!href.includes('#')&&samePage(href))a.setAttribute('aria-current','page');return a}));
     setOpen(links.dataset.open==='true');
   }
   const style=document.createElement('style');style.id='molitor-corporate-header-style';style.textContent=css;document.head.append(style);
