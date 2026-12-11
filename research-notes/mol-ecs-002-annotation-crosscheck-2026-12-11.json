@@ -1,0 +1,15 @@
+{
+  "source": "mol-ecs-002-cnr2-gencode-m23.json",
+  "audit": "mol-ecs-002-cnr2-bam-audit.py",
+  "checks": {
+    "terminal_exon": true,
+    "upstream_exon_202": true,
+    "upstream_exon_201": true,
+    "coding_sequence": true,
+    "post_stop_utr": true,
+    "audit_coordinate_literals": true
+  },
+  "coordinate_system": "GTF 1-based inclusive converted to BAM 0-based half-open",
+  "post_stop_utr_note": "Starts immediately after annotated stop codon; GTF UTR feature includes stop codon coordinates.",
+  "limitations": "Unfiltered M23, not independently verified deletion boundaries or exact Cell Ranger filtered annotation."
+}
