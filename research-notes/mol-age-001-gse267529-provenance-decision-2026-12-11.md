@@ -1,0 +1,7 @@
+# MOL-AGE-001 — GSE267529 technical provenance decision
+
+2026-12-11. Based on audit run 48759634899 and archived commit 0a71e67466fb94c87def0183d08aee75f8dd0855. No age-specific biological gene outcomes inspected.
+
+All 92 unresolved rows are ERCC spike-in identifiers. Of 55,477 rows, 55,385 have parsed mouse Ensembl identifiers. Exclude all ERCC rows from biological library denominators, ECS features and matched control candidates; retain separately for technical QC. Twenty ENA run records map to twenty distinct GSM and BioSample accessions; all list NovaSeq 6000. Three older samples have first_public 2024-06-06 and the other 17 have 2024-06-30; public release dates are not sequencing or preparation dates and must not be interpreted as batches. No preparation batch or flowcell assignment is provided in these ENA fields.
+
+Next gate: inspect original methods and SRA experiment/run XML for preparation, sequencing batch and lane provenance. Quantify ERCC fraction, library sizes and zero-count fraction per sample as technical diagnostics, without examining ECS outcomes. ERCC fraction is not a validated batch correction variable; spike-in amounts and addition stage must be verified before interpretation. Do not select samples based on desired age classification. If age and batch cannot be distinguished, do not treat pilot as primary validation. No changes to success criteria or publication authorization.
