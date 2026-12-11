@@ -18,8 +18,13 @@ def outputs(rows):
     for lang in ("en", "de"):
         german = lang == "de"
         name = "publications-de.html" if german else "publications.html"
-        title = "MOLITOR Research – Publikationen" if german else "MOLITOR Research – Publications"
+        title = "Marcel Molitor – ECS-Publikationen und Forschungsdaten" if german else "Marcel Molitor – ECS Publications and Research Data"
         ld = {"@context":"https://schema.org","@type":"CollectionPage","name":title,"inLanguage":lang,"url":HOST+"/research-notes/"+name,"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"item":{"@type":"CreativeWork","name":r["title"],"url":r["report_url"],"author":{"@type":"Person","name":r["creator"],"sameAs":r["orcid"]}}} for i,r in enumerate(rows)]}}
+        ld["description"] = ("Publikationen von Marcel Molitor zur Endocannabinoid-Forschung: Forschungsberichte, offene Daten, DOI, BibTeX, RIS und reproduzierbare Analysen." if german else "Marcel Molitor’s endocannabinoid research publications: research reports, open data, DOI, BibTeX, RIS and reproducible analyses.")
+        for entry in ld["mainEntity"]["itemListElement"]:
+            entry["item"]["author"].update({"@id":HOST+"/#person","url":HOST+"/ueber-mich/"})
+        ld["author"] = {"@id":HOST+"/#person"}
+        ld["isPartOf"] = {"@id":HOST+"/#website"}
         cards = []
         for r in rows:
             report = r.get("report_url_de", r["report_url"]) if german else r["report_url"]
