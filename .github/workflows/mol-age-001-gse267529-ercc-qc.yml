@@ -1,0 +1,45 @@
+name: MOL-AGE-001 GSE267529 ERCC QC
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-gse267529-ercc-qc.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,gzip,csv,io,json,hashlib,re,statistics
+          base="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/"
+          with urllib.request.urlopen(base+"suppl/GSE267529_hippocampal_microglia_COUNTS.csv.gz",timeout=60) as f:b=f.read(50000001)
+          assert hashlib.sha256(b).hexdigest()=="940e630b29e9f60930a179f75ac651be648a9193f83eef527adeec04af7c5ff6"
+          r=csv.reader(io.StringIO(gzip.decompress(b).decode("utf-8-sig")));header=next(r)[1:]
+          n=len(header);assert n==20
+          total=[0]*n; ercc=[0]*n; detected=[0]*n; ed=[0]*n; genes=controls=0
+          for row in r:
+              assert len(row)==n+1
+              v=[int(float(x)) for x in row[1:]]
+              assert all(x>=0 for x in v)
+              if re.fullmatch(r"ERCC-\d+",row[0]):
+                  controls+=1
+                  for i,x in enumerate(v):ercc[i]+=x;ed[i]+=x>0
+              else:
+                  assert re.fullmatch(r"ENSMUSG[0-9]+(?:\.[0-9]+)?_.+",row[0])
+                  genes+=1
+                  for i,x in enumerate(v):total[i]+=x;detected[i]+=x>0
+          assert genes==55385 and controls==92 and min(total)>0
+          samples=[]
+          for i,h in enumerate(header):
+              m=re.fullmatch(r"([OY])-([FM])-(\d+)_R1_trimmed\.genes\.results",h);assert m
+              samples.append({"sample":h,"age_months":25 if m[1]=="O" else 4,"sex":m[2],"gene_counts":total[i],"ercc_counts":ercc[i],"ercc_fraction":ercc[i]/(total[i]+ercc[i]),"detected_genes":detected[i],"zero_gene_fraction":1-detected[i]/genes,"detected_ercc":ed[i]})
+          groups=[]
+          for age in (4,25):
+              for sex in ("F","M"):
+                  sub=[s for s in samples if s["age_months"]==age and s["sex"]==sex];assert len(sub)==5
+                  groups.append({"age":age,"sex":sex,"n":len(sub),"summary":{k:{"min":min(s[k] for s in sub),"median":statistics.median(s[k] for s in sub),"max":max(s[k] for s in sub)} for k in ("gene_counts","ercc_counts","ercc_fraction","detected_genes","zero_gene_fraction","detected_ercc")}})
+          print(json.dumps({"samples":samples,"groups":groups,"gene_rows":genes,"ercc_rows":controls,"limitations":"Descriptive technical diagnostics only; ERCC addition stage and amount, preparation batch and flowcell allocation not verified. No sample exclusion, no ECS gene-specific results, no classifier."},indent=2))
+          PY
