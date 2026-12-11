@@ -1,0 +1,163 @@
+{
+  "source": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M23/gencode.vM23.primary_assembly.annotation.gtf.gz",
+  "sha256": "155002ecddd128f78674322c7b096a0db05f2c38cbecb3167563ad52f50a79c7",
+  "bytes": 28446037,
+  "assembly": "GRCm38.p6",
+  "gene_id": "ENSMUSG00000062585",
+  "rows": [
+    {
+      "chromosome": "chr4",
+      "feature": "gene",
+      "start_1based": 135895394,
+      "end_1based": 135920207,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; level 2; mgi_id \"MGI:104650\"; havana_gene \"OTTMUSG00000009846.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "transcript",
+      "start_1based": 135895394,
+      "end_1based": 135920207,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000097843.8\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-202\"; level 2; protein_id \"ENSMUSP00000095454.2\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022818.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "exon",
+      "start_1based": 135895394,
+      "end_1based": 135895619,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000097843.8\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-202\"; exon_number 1; exon_id \"ENSMUSE00000630959.1\"; level 2; protein_id \"ENSMUSP00000095454.2\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022818.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "exon",
+      "start_1based": 135916567,
+      "end_1based": 135920207,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000097843.8\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-202\"; exon_number 2; exon_id \"ENSMUSE00000630958.2\"; level 2; protein_id \"ENSMUSP00000095454.2\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022818.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "CDS",
+      "start_1based": 135916613,
+      "end_1based": 135917653,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000097843.8\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-202\"; exon_number 2; exon_id \"ENSMUSE00000630958.2\"; level 2; protein_id \"ENSMUSP00000095454.2\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022818.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "start_codon",
+      "start_1based": 135916613,
+      "end_1based": 135916615,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000097843.8\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-202\"; exon_number 2; exon_id \"ENSMUSE00000630958.2\"; level 2; protein_id \"ENSMUSP00000095454.2\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022818.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "stop_codon",
+      "start_1based": 135917654,
+      "end_1based": 135917656,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000097843.8\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-202\"; exon_number 2; exon_id \"ENSMUSE00000630958.2\"; level 2; protein_id \"ENSMUSP00000095454.2\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022818.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "UTR",
+      "start_1based": 135895394,
+      "end_1based": 135895619,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000097843.8\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-202\"; exon_number 1; exon_id \"ENSMUSE00000630959.1\"; level 2; protein_id \"ENSMUSP00000095454.2\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022818.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "UTR",
+      "start_1based": 135916567,
+      "end_1based": 135916612,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000097843.8\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-202\"; exon_number 2; exon_id \"ENSMUSE00000630958.2\"; level 2; protein_id \"ENSMUSP00000095454.2\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022818.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "UTR",
+      "start_1based": 135917654,
+      "end_1based": 135920207,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000097843.8\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-202\"; exon_number 2; exon_id \"ENSMUSE00000630958.2\"; level 2; protein_id \"ENSMUSP00000095454.2\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022818.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "transcript",
+      "start_1based": 135911818,
+      "end_1based": 135920207,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000068830.3\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-201\"; level 2; protein_id \"ENSMUSP00000069957.3\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022819.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "exon",
+      "start_1based": 135911818,
+      "end_1based": 135911932,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000068830.3\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-201\"; exon_number 1; exon_id \"ENSMUSE00000389026.2\"; level 2; protein_id \"ENSMUSP00000069957.3\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022819.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "exon",
+      "start_1based": 135916567,
+      "end_1based": 135920207,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000068830.3\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-201\"; exon_number 2; exon_id \"ENSMUSE00000630958.2\"; level 2; protein_id \"ENSMUSP00000069957.3\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022819.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "CDS",
+      "start_1based": 135916613,
+      "end_1based": 135917653,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000068830.3\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-201\"; exon_number 2; exon_id \"ENSMUSE00000630958.2\"; level 2; protein_id \"ENSMUSP00000069957.3\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022819.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "start_codon",
+      "start_1based": 135916613,
+      "end_1based": 135916615,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000068830.3\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-201\"; exon_number 2; exon_id \"ENSMUSE00000630958.2\"; level 2; protein_id \"ENSMUSP00000069957.3\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022819.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "stop_codon",
+      "start_1based": 135917654,
+      "end_1based": 135917656,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000068830.3\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-201\"; exon_number 2; exon_id \"ENSMUSE00000630958.2\"; level 2; protein_id \"ENSMUSP00000069957.3\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022819.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "UTR",
+      "start_1based": 135911818,
+      "end_1based": 135911932,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000068830.3\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-201\"; exon_number 1; exon_id \"ENSMUSE00000389026.2\"; level 2; protein_id \"ENSMUSP00000069957.3\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022819.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "UTR",
+      "start_1based": 135916567,
+      "end_1based": 135916612,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000068830.3\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-201\"; exon_number 2; exon_id \"ENSMUSE00000630958.2\"; level 2; protein_id \"ENSMUSP00000069957.3\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022819.1\";"
+    },
+    {
+      "chromosome": "chr4",
+      "feature": "UTR",
+      "start_1based": 135917654,
+      "end_1based": 135920207,
+      "strand": "+",
+      "attributes_raw": "gene_id \"ENSMUSG00000062585.11\"; transcript_id \"ENSMUST00000068830.3\"; gene_type \"protein_coding\"; gene_name \"Cnr2\"; transcript_type \"protein_coding\"; transcript_name \"Cnr2-201\"; exon_number 2; exon_id \"ENSMUSE00000630958.2\"; level 2; protein_id \"ENSMUSP00000069957.3\"; transcript_support_level \"1\"; mgi_id \"MGI:104650\"; tag \"basic\"; tag \"appris_principal_1\"; tag \"CCDS\"; ccdsid \"CCDS18793.1\"; havana_gene \"OTTMUSG00000009846.1\"; havana_transcript \"OTTMUST00000022819.1\";"
+    }
+  ],
+  "limitation": "Unfiltered GENCODE M23 annotation; not the exact Cell Ranger filtered GTF, allele breakpoints or observed read alignments.",
+  "source_run": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/48738204748"
+}
