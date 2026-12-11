@@ -1,0 +1,5 @@
+# MOL-AGE-001 — prospective null calibration
+
+The synthetic run 48762441789 passed the exploratory threshold under both positive and null scenarios. The null result is one realization, not evidence that the nominal false positive rate exceeds 5%. The matched-panel exceedance fraction is descriptive and not an exchangeability-based p-value. No biological outcomes inspected.
+
+Next diagnostic: ten independently seeded synthetic null matrices (seeds 100–109), 20 animals, balanced age and sex, 250 independent Poisson(30) genes, first nine fixed targets, same-sex paired holdouts, 1000 matched panels per matrix, unchanged threshold BA >= 0.70 and strictly above panel p95. Report every result, number passing, and exact binomial 95% confidence interval. This small simulation is a smoke test, not precise error-rate calibration or proof of biological exchangeability. Do not select seeds or adjust thresholds based on this run. Further simulations with correlated genes and realistic library variation may be necessary. Original LOO protocol preserved, paired diagnostic separate. Real-data gate remains closed pending provenance and independent review.
