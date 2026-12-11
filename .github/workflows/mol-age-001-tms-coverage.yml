@@ -1,0 +1,42 @@
+name: MOL-AGE-001 TMS coverage
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-tms-coverage.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install h5py==3.11.0 numpy==1.26.4
+          curl -fL --max-time 900 --max-filesize 1200000000 -o facs.h5ad.gz https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4505nnn/GSM4505405/suppl/GSM4505405_tabula-muris-senis-facs-official-raw-obj.h5ad.gz
+          sha256sum facs.h5ad.gz
+          gzip -d facs.h5ad.gz
+          python - <<'PY'
+          import h5py,json,collections,numpy as np
+          panel="Cnr1 Cnr2 Dagla Daglb Napepld Faah Mgll Abhd6 Abhd12".split()
+          def strings(ds):
+              return [x.decode() if isinstance(x,bytes) else str(x) for x in ds[:]]
+          with h5py.File("facs.h5ad","r") as f:
+              out={"root_keys":list(f),"matrices":{}}
+              for prefix in ("","raw/"):
+                  if prefix+"var" not in f or prefix+"X" not in f: continue
+                  v=f[prefix+"var"]
+                  idx=v.attrs.get("_index","_index")
+                  if isinstance(idx,bytes):idx=idx.decode()
+                  if idx not in v: idx=next((k for k in ("index","_index","gene_symbol","gene_symbols") if k in v),None)
+                  assert idx is not None,list(v)
+                  genes=strings(v[idx])
+                  x=f[prefix+"X"]
+                  out["matrices"][prefix or "X"]={"var_keys":list(v),"index":idx,"genes":len(genes),"panel_occurrences":{g:genes.count(g) for g in panel},"matrix_shape":list(map(int,x.shape if isinstance(x,h5py.Dataset) else x.attrs.get("shape",[])))}
+              out["obs_keys"]=list(f["obs"])
+              out["limitations"]="Schema and panel coverage only. No age-expression effects inspected. Verify raw counts, metadata join and batch before modeling."
+              print(json.dumps(out,indent=2))
+          PY
