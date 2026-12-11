@@ -1,0 +1,355 @@
+{
+  "source_run": 48766889629,
+  "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127542/soft/GSE127542_family.soft.gz",
+  "sha256": "7b30056dff802bd0bc7feec326d39e29c086fb898c8d9226439ea6e2ddf84262",
+  "sample_count": 16,
+  "candidate_groups": {
+    "YH1": [
+      "GSM3635990"
+    ],
+    "YH2": [
+      "GSM3635991",
+      "GSM3635992"
+    ],
+    "YH3": [
+      "GSM3635993"
+    ],
+    "YH4": [
+      "GSM3635994",
+      "GSM3635995"
+    ],
+    "YH5": [
+      "GSM3635996"
+    ],
+    "YH6": [
+      "GSM3635997"
+    ],
+    "OH1": [
+      "GSM3635998"
+    ],
+    "OH2": [
+      "GSM3635999"
+    ],
+    "OH3": [
+      "GSM3636000",
+      "GSM3636001"
+    ],
+    "OH4": [
+      "GSM3636002"
+    ],
+    "OH5": [
+      "GSM3636003"
+    ],
+    "OH6": [
+      "GSM3636004",
+      "GSM3636005"
+    ]
+  },
+  "samples": [
+    {
+      "gsm": "GSM3635990",
+      "title": [
+        "YH1"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/6",
+        "age: 3 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038495",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444912"
+      ],
+      "description": [],
+      "candidate_group": "YH1"
+    },
+    {
+      "gsm": "GSM3635991",
+      "title": [
+        "YH2 technical replicate 1"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/6",
+        "age: 3 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038540",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444913"
+      ],
+      "description": [],
+      "candidate_group": "YH2"
+    },
+    {
+      "gsm": "GSM3635992",
+      "title": [
+        "YH2 technical replicate 2"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/6",
+        "age: 3 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038539",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444914"
+      ],
+      "description": [],
+      "candidate_group": "YH2"
+    },
+    {
+      "gsm": "GSM3635993",
+      "title": [
+        "YH3"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/6",
+        "age: 3 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038538",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444915"
+      ],
+      "description": [],
+      "candidate_group": "YH3"
+    },
+    {
+      "gsm": "GSM3635994",
+      "title": [
+        "YH4 technical replicate 1"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/6",
+        "age: 3 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038537",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444916"
+      ],
+      "description": [],
+      "candidate_group": "YH4"
+    },
+    {
+      "gsm": "GSM3635995",
+      "title": [
+        "YH4 technical replicate 2"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/6",
+        "age: 3 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038535",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444917"
+      ],
+      "description": [],
+      "candidate_group": "YH4"
+    },
+    {
+      "gsm": "GSM3635996",
+      "title": [
+        "YH5"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/6",
+        "age: 3 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038533",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444918"
+      ],
+      "description": [],
+      "candidate_group": "YH5"
+    },
+    {
+      "gsm": "GSM3635997",
+      "title": [
+        "YH6"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/6",
+        "age: 3 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038531",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444919"
+      ],
+      "description": [],
+      "candidate_group": "YH6"
+    },
+    {
+      "gsm": "GSM3635998",
+      "title": [
+        "OH1"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/6",
+        "age: 20 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038529",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444920"
+      ],
+      "description": [],
+      "candidate_group": "OH1"
+    },
+    {
+      "gsm": "GSM3635999",
+      "title": [
+        "OH2"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/6",
+        "age: 20 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038528",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444921"
+      ],
+      "description": [],
+      "candidate_group": "OH2"
+    },
+    {
+      "gsm": "GSM3636000",
+      "title": [
+        "OH3 technical replicate 1"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/6",
+        "age: 20 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038525",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444922"
+      ],
+      "description": [],
+      "candidate_group": "OH3"
+    },
+    {
+      "gsm": "GSM3636001",
+      "title": [
+        "OH3 technical replicate 2"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/6",
+        "age: 20 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038524",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444923"
+      ],
+      "description": [],
+      "candidate_group": "OH3"
+    },
+    {
+      "gsm": "GSM3636002",
+      "title": [
+        "OH4"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/6",
+        "age: 20 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038522",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444924"
+      ],
+      "description": [],
+      "candidate_group": "OH4"
+    },
+    {
+      "gsm": "GSM3636003",
+      "title": [
+        "OH5"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/7",
+        "age: 20 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038521",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444925"
+      ],
+      "description": [],
+      "candidate_group": "OH5"
+    },
+    {
+      "gsm": "GSM3636004",
+      "title": [
+        "OH6 technical replicate 1"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/8",
+        "age: 20 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038520",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444926"
+      ],
+      "description": [],
+      "candidate_group": "OH6"
+    },
+    {
+      "gsm": "GSM3636005",
+      "title": [
+        "OH6 technical replicate 2"
+      ],
+      "source_name_ch1": [
+        "microglia"
+      ],
+      "characteristics_ch1": [
+        "strain: C57BL/9",
+        "age: 20 months old"
+      ],
+      "relation": [
+        "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038518",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444927"
+      ],
+      "description": [],
+      "candidate_group": "OH6"
+    }
+  ],
+  "limitation": "Title-derived groups are not proof of individual donor identity or technical replicate provenance. Preserve exact characteristics including strain discrepancies. No expression outcomes examined."
+}
