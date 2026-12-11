@@ -6,9 +6,44 @@ if(!select||!stage)return;
 const de=document.documentElement.lang==='de', ids=new Set(['9TC7','5TGZ','5ZTY','8GFA','3PPM','3HJU']);
 let library,viewer,model,rotating=false,revision=0,flight=0,loadedId=null;
 const palette=$('render-palette'),speed=$('render-speed'),tour=$('render-tour'),reset=$('render-reset');
+const mapFile=$('render-map-file'),mapLoad=$('render-map-load'),mapClear=$('render-map-clear'),mapLevel=$('render-map-level'),mapOpacity=$('render-map-opacity'),mapStatus=$('render-map-status');
+let volume=null,shape=null,mapRevision=0;
+function mapMessage(d,e){if(mapStatus)mapStatus.textContent=de?d:e;}
+function clearMap(){mapRevision++;if(shape&&viewer)viewer.removeShape(shape);shape=null;volume=null;if(mapClear)mapClear.disabled=true;if(viewer)viewer.render();}
+function drawMap(){
+ if(!volume||!viewer)return;
+ const level=Number(mapLevel.value),opacity=Number(mapOpacity.value);
+ if(!Number.isFinite(level)||level<0.1||level>10||!Number.isFinite(opacity)||opacity<0.05||opacity>1)throw Error('Invalid contour or opacity');
+ if(shape)viewer.removeShape(shape);shape=null;
+ shape=viewer.addIsosurface(volume,{isoval:level,color:'#79dce8',opacity,smoothness:1});
+ viewer.render();
+}
+mapLoad?.addEventListener('click',async()=>{
+ if(!viewer||!model)return;
+ const file=mapFile.files[0];if(!file)return mapMessage('Bitte eine Karte auswählen.','Select a map file.');
+ clearMap();const token=mapRevision;mapLoad.disabled=true;
+ try{
+ if(!/\.(map|mrc|ccp4)$/i.test(file.name)||file.size<1024||file.size>40*1024*1024)throw Error('Uncompressed MRC/CCP4 only, max 40 MiB');
+ const buffer=await file.arrayBuffer();if(token!==mapRevision)return;
+ const h=new DataView(buffer);
+ if(String.fromCharCode(...new Uint8Array(buffer,208,4))!=='MAP ')throw Error('Missing MRC signature');
+ const dims=[0,4,8].map(i=>h.getInt32(i,true)),mode=h.getInt32(12,true),ext=h.getInt32(92,true);
+ const count=dims.reduce((a,b)=>a*b,1);
+ if(dims.some(v=>v<1||v>512)||count>8000000||mode!==2||ext<0||1024+ext+count*4>buffer.byteLength)throw Error('Requires little-endian float32 map, max 8 million voxels');
+ const values=new DataView(buffer,1024+ext,count*4);let min=Infinity,max=-Infinity;
+ for(let i=0;i<count;i++){const v=values.getFloat32(i*4,true);if(!Number.isFinite(v))throw Error('Non-finite density');min=Math.min(min,v);max=Math.max(max,v);}
+ if(!(max>min))throw Error('Constant map');
+ volume=new window.$3Dmol.VolumeData(buffer,'ccp4',{normalize:true});
+ drawMap();mapClear.disabled=false;
+ mapMessage('Karte geladen: '+dims.join(' × ')+' Voxel. Kontur in Standardabweichungen; Registrierung ungeprüft.','Map loaded: '+dims.join(' × ')+' voxels. Contour in standard deviations; registration unverified.');
+ }catch(e){if(token===mapRevision){clearMap();mapMessage('Karte fehlgeschlagen: '+e.message,'Map failed: '+e.message);}}
+ finally{mapLoad.disabled=!model;}
+});
+mapClear?.addEventListener('click',()=>{clearMap();mapMessage('Karte entfernt.','Map removed.');});
+$('render-map-apply')?.addEventListener('click',()=>{try{drawMap();}catch(e){mapMessage('Kontur fehlgeschlagen: '+e.message,'Contour failed: '+e.message);}});
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 function stopMotion(){flight++;if(viewer)viewer.spin(false);rotating=false;spin.textContent=de?'Rotation starten':'Start rotation';}
-function controls(enabled){for(const b of [spin,save,tour,reset])if(b)b.disabled=!enabled;}
+function controls(enabled){for(const b of [spin,save,tour,reset])if(b)b.disabled=!enabled;if(mapLoad)mapLoad.disabled=!enabled;}
 const message=(d,e)=>status.textContent=de?d:e;
 function lib(){
  if(window.$3Dmol)return Promise.resolve();
@@ -42,7 +77,7 @@ palette?.addEventListener('change',apply);
 speed?.addEventListener('change',()=>{if(rotating&&viewer)viewer.spin('y',Number(speed.value));});
 load.addEventListener('click',async()=>{
  const id=select.value;if(!ids.has(id))return;const token=++revision;
- load.disabled=true;controls(false);loadedId=null;stopMotion();
+ load.disabled=true;controls(false);loadedId=null;stopMotion();clearMap();mapMessage('','');
  if(viewer){viewer.spin(false);rotating=false;spin.textContent=de?'Rotation starten':'Start rotation';}
  message('Lade experimentelle Koordinaten …','Loading experimental coordinates …');
  try{
