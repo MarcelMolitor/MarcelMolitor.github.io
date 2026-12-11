@@ -1,0 +1,36 @@
+name: MOL-AGE-001 replication sample map
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-replication-sample-map.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,gzip,re,json,collections,hashlib
+          u="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127542/soft/GSE127542_family.soft.gz"
+          with urllib.request.urlopen(u,timeout=60) as f:b=f.read(5000001)
+          assert len(b)<=5000000
+          s=gzip.decompress(b).decode()
+          samples=[]
+          for block in re.split(r"(?m)^\^SAMPLE = ",s)[1:]:
+              lines=block.splitlines()
+              d={"gsm":lines[0].strip()}
+              for key in ["title","source_name_ch1","characteristics_ch1","relation","description"]:
+                  d[key]=[l.split(" = ",1)[1] for l in lines if l.startswith("!Sample_"+key+" = ")]
+              titles=" ".join(d["title"])
+              hits=set(re.findall(r"(?<![A-Za-z0-9])(?:YH|OH)[1-6](?![0-9])",titles,re.I))
+              d["candidate_group"]=next(iter(hits)).upper() if len(hits)==1 else None
+              samples.append(d)
+          groups=collections.defaultdict(list)
+          for d in samples:groups[d["candidate_group"] or "UNRESOLVED"].append(d["gsm"])
+          out={"source":u,"sha256":hashlib.sha256(b).hexdigest(),"sample_count":len(samples),"candidate_groups":dict(groups),"samples":samples,"limitation":"Title-derived groups are not proof of individual donor identity or technical replicate provenance. Preserve exact characteristics including strain discrepancies. No expression outcomes examined."}
+          assert len(samples)==16
+          print(json.dumps(out,indent=2))
+          PY
