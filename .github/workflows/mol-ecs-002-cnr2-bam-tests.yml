@@ -1,0 +1,22 @@
+name: MOL-ECS-002 Cnr2 BAM tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'research-notes/mol-ecs-002-cnr2-bam-audit.py'
+      - 'research-notes/test_mol_ecs_002_cnr2_bam.py'
+      - '.github/workflows/mol-ecs-002-cnr2-bam-tests.yml'
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pysam==0.23.3
+      - run: python -m unittest discover -s research-notes -p test_mol_ecs_002_cnr2_bam.py -v
