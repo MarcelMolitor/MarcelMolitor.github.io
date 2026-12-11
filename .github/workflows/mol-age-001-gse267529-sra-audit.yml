@@ -12,9 +12,36 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch public ENA run metadata
+      - name: Fetch public ENA run metadata by exact accession
         run: |
-          curl --fail --location --retry 1 --max-time 120 --get 'https://www.ebi.ac.uk/ena/portal/api/search' --data-urlencode 'result=read_run' --data-urlencode 'query=experiment_accession>=SRX24559289 AND experiment_accession<=SRX24559308' --data-urlencode 'fields=run_accession,experiment_accession,sample_accession,secondary_sample_accession,study_accession,instrument_platform,instrument_model,library_layout,library_strategy,library_source,library_selection,first_public,read_count,base_count' --data-urlencode 'format=tsv' --data-urlencode 'limit=1000' -o runs.tsv
+          python - <<'PY'
+          import urllib.request, urllib.parse, csv, io, time, json
+          from pathlib import Path
+          fields='run_accession,experiment_accession,sample_accession,secondary_sample_accession,study_accession,instrument_platform,instrument_model,library_layout,library_strategy,library_source,library_selection,first_public,read_count,base_count'
+          rows=[]
+          failures=[]
+          for i in range(24559289,24559309):
+              accession='SRX'+str(i)
+              url='https://www.ebi.ac.uk/ena/portal/api/filereport?'+urllib.parse.urlencode({'accession':accession,'result':'read_run','fields':fields,'format':'tsv'})
+              try:
+                  with urllib.request.urlopen(url,timeout=12) as response:
+                      data=response.read(2000001)
+                  if len(data)>2000000: raise ValueError('Response too large')
+                  reader=csv.DictReader(io.StringIO(data.decode('utf-8-sig')),delimiter='\t')
+                  if not set(fields.split(',')).issubset(reader.fieldnames or []): raise ValueError('Unexpected response header')
+                  batch=list(reader)
+                  if not batch or any(r['experiment_accession']!=accession for r in batch): raise ValueError('Missing or mismatched experiment')
+                  rows.extend(batch)
+              except Exception as e:
+                  failures.append({'accession':accession,'error':str(e)})
+              time.sleep(0.35)
+          with open('runs.tsv','w',newline='') as f:
+              w=csv.DictWriter(f,fieldnames=fields.split(','),delimiter='\t',extrasaction='ignore')
+              w.writeheader()
+              w.writerows(rows)
+          Path('fetch-failures.json').write_text(json.dumps(failures,indent=2))
+          print(json.dumps({'successful_experiments':20-len(failures),'failures':failures},indent=2))
+          PY
       - name: Audit technical metadata without expression analysis
         run: |
           python - <<'PY'
@@ -38,3 +65,4 @@ jobs:
           path: |
             runs.tsv
             sra-audit.json
+            fetch-failures.json
