@@ -1,0 +1,38 @@
+{
+  "author": "Marcel Molitor",
+  "date": "2026-12-11",
+  "source": "Transcribed project working notes; original deCODE file and effect allele convention unverified",
+  "script_commit": "9f9ec60b182175bcf0a4229a68fb8080f2793bf7",
+  "method": "Two-sided normal approximation; beta/SE; 95% normal confidence intervals",
+  "results": [
+    {
+      "rsid": "rs324420",
+      "beta": -0.0092,
+      "se": 0.010782,
+      "n": 35939,
+      "reported_p": 0.393522,
+      "recomputed_p": 0.39350738866904167,
+      "z": -0.8532739751437581,
+      "ci95": [
+        -0.030332331848,
+        0.011932331848
+      ],
+      "p_difference": -0.000014611330958314017
+    },
+    {
+      "rsid": "rs61381915",
+      "beta": 0.0097,
+      "se": 0.012807,
+      "n": 35936,
+      "reported_p": 0.448812,
+      "recomputed_p": 0.4488112756178246,
+      "z": 0.7573982978058874,
+      "ci95": [
+        -0.015401258948,
+        0.034801258948
+      ],
+      "p_difference": -7.243821754099322e-7
+    }
+  ],
+  "limitations": "Numerical consistency check only; no source-level reproduction, independent replication, variant pooling or biological novelty claim."
+}
