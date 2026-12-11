@@ -1,0 +1,143 @@
+{
+  "sha256": "473130e21e20d1733de3e37dea43df38b7a4d14ece552ac462c962e15f4b105d",
+  "marker_sets": {
+    "microglia": [
+      "P2ry12",
+      "Tmem119",
+      "Sall1",
+      "Hexb",
+      "Gpr34"
+    ],
+    "monocyte": [
+      "Ccr2",
+      "Ly6c2",
+      "Ly6i"
+    ],
+    "BAM": [
+      "Mrc1",
+      "Ms4a7",
+      "Lyve1",
+      "Cd163",
+      "Pf4"
+    ],
+    "Tcell": [
+      "Cd3d",
+      "Cd3e",
+      "Trac"
+    ]
+  },
+  "pools": {
+    "WT": {
+      "all": {
+        "n": 3137,
+        "cnr2_umi": 1687,
+        "cpm": 37.81217881641604,
+        "positive_fraction": 0.3034746573159069
+      },
+      "core4plus": {
+        "n": 2870,
+        "cnr2_umi": 1636,
+        "cpm": 38.360882629510016,
+        "positive_fraction": 0.31881533101045295
+      },
+      "core5": {
+        "n": 2390,
+        "cnr2_umi": 1450,
+        "cpm": 38.5992435666308,
+        "positive_fraction": 0.33263598326359833
+      },
+      "Sall1_positive": {
+        "n": 2684,
+        "cnr2_umi": 1542,
+        "cpm": 38.06351873138588,
+        "positive_fraction": 0.3185543964232489
+      },
+      "monocyte2plus": {
+        "n": 27,
+        "cnr2_umi": 42,
+        "cpm": 52.206858489581,
+        "positive_fraction": 0.5925925925925926
+      },
+      "BAM2plus": {
+        "n": 34,
+        "cnr2_umi": 41,
+        "cpm": 43.231752773422386,
+        "positive_fraction": 0.5
+      },
+      "Tcell2plus": {
+        "n": 13,
+        "cnr2_umi": 1,
+        "cpm": 5.473303959935415,
+        "positive_fraction": 0.07692307692307693
+      },
+      "core4_no_other2": {
+        "n": 2827,
+        "cnr2_umi": 1566,
+        "cpm": 37.93280825541928,
+        "positive_fraction": 0.3141139016625398
+      },
+      "core5_no_other2": {
+        "n": 2357,
+        "cnr2_umi": 1390,
+        "cpm": 38.18111853591946,
+        "positive_fraction": 0.32838353839626644
+      }
+    },
+    "KO": {
+      "all": {
+        "n": 2716,
+        "cnr2_umi": 2146,
+        "cpm": 53.653103832056686,
+        "positive_fraction": 0.36855670103092786
+      },
+      "core4plus": {
+        "n": 2410,
+        "cnr2_umi": 2065,
+        "cpm": 54.12206063154233,
+        "positive_fraction": 0.3946058091286307
+      },
+      "core5": {
+        "n": 1925,
+        "cnr2_umi": 1825,
+        "cpm": 55.28373292970857,
+        "positive_fraction": 0.4212987012987013
+      },
+      "Sall1_positive": {
+        "n": 2280,
+        "cnr2_umi": 1998,
+        "cpm": 54.690378823666336,
+        "positive_fraction": 0.4
+      },
+      "monocyte2plus": {
+        "n": 21,
+        "cnr2_umi": 40,
+        "cpm": 63.40802270007213,
+        "positive_fraction": 0.5238095238095238
+      },
+      "BAM2plus": {
+        "n": 33,
+        "cnr2_umi": 77,
+        "cpm": 66.03983145262757,
+        "positive_fraction": 0.5454545454545454
+      },
+      "Tcell2plus": {
+        "n": 17,
+        "cnr2_umi": 1,
+        "cpm": 4.082465809348847,
+        "positive_fraction": 0.058823529411764705
+      },
+      "core4_no_other2": {
+        "n": 2375,
+        "cnr2_umi": 1963,
+        "cpm": 53.35731685379601,
+        "positive_fraction": 0.3903157894736842
+      },
+      "core5_no_other2": {
+        "n": 1900,
+        "cnr2_umi": 1734,
+        "cpm": 54.520252434428315,
+        "positive_fraction": 0.4168421052631579
+      }
+    }
+  }
+}
