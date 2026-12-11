@@ -1,0 +1,40 @@
+name: MOL-AGE-001 SRA technical metadata audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-gse267529-sra-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch public ENA run metadata
+        run: |
+          curl --fail --location --retry 1 --max-time 120 --get 'https://www.ebi.ac.uk/ena/portal/api/search' --data-urlencode 'result=read_run' --data-urlencode 'query=experiment_accession>=SRX24559289 AND experiment_accession<=SRX24559308' --data-urlencode 'fields=run_accession,experiment_accession,sample_accession,secondary_sample_accession,study_accession,instrument_platform,instrument_model,library_layout,library_strategy,library_source,library_selection,first_public,read_count,base_count' --data-urlencode 'format=tsv' --data-urlencode 'limit=1000' -o runs.tsv
+      - name: Audit technical metadata without expression analysis
+        run: |
+          python - <<'PY'
+          import csv,json,hashlib,collections
+          from pathlib import Path
+          expected={'SRX'+str(i) for i in range(24559289,24559309)}
+          with open('runs.tsv',newline='') as f:
+              rows=list(csv.DictReader(f,delimiter='\t'))
+          matched=[r for r in rows if r.get('experiment_accession') in expected]
+          found={r['experiment_accession'] for r in matched}
+          fields=['instrument_platform','instrument_model','library_layout','library_strategy','library_source','library_selection','study_accession']
+          out={'source':'ENA public run metadata','sha256':hashlib.sha256(Path('runs.tsv').read_bytes()).hexdigest(),'expected_experiments':len(expected),'matched_experiments':len(found),'missing_experiments':sorted(expected-found),'run_count':len(matched),'unique_run_accessions':len({r['run_accession'] for r in matched}),'field_counts':{k:dict(collections.Counter(r.get(k) or 'unknown' for r in matched)) for k in fields},'runs':matched,'batch_verified':False,'inference_authorized':False,'limitations':'Run metadata can verify technical descriptors and accessions but does not establish lane, preparation batch, RNA integrity or biological independence. No expression effects inspected.'}
+          Path('sra-audit.json').write_text(json.dumps(out,indent=2))
+          print(json.dumps(out,indent=2))
+          if found!=expected: raise ValueError('Incomplete experiment coverage')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gse267529-sra-audit
+          path: |
+            runs.tsv
+            sra-audit.json
