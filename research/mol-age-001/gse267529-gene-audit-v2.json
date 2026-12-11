@@ -1,0 +1,148 @@
+{
+  "composite_rows": 55385,
+  "unparsed_rows": 92,
+  "duplicate_stable_ensembl_ids": 0,
+  "composite_symbol_matches": {
+    "Cnr1": [
+      {
+        "raw_id": "ENSMUSG00000044288.6_Cnr1",
+        "ensembl_id": "ENSMUSG00000044288",
+        "version": "6",
+        "symbol": "Cnr1"
+      }
+    ],
+    "Cnr2": [
+      {
+        "raw_id": "ENSMUSG00000062585.11_Cnr2",
+        "ensembl_id": "ENSMUSG00000062585",
+        "version": "11",
+        "symbol": "Cnr2"
+      }
+    ],
+    "Dagla": [
+      {
+        "raw_id": "ENSMUSG00000035735.10_Dagla",
+        "ensembl_id": "ENSMUSG00000035735",
+        "version": "10",
+        "symbol": "Dagla"
+      }
+    ],
+    "Daglb": [
+      {
+        "raw_id": "ENSMUSG00000039206.13_Daglb",
+        "ensembl_id": "ENSMUSG00000039206",
+        "version": "13",
+        "symbol": "Daglb"
+      }
+    ],
+    "Napepld": [
+      {
+        "raw_id": "ENSMUSG00000044968.16_Napepld",
+        "ensembl_id": "ENSMUSG00000044968",
+        "version": "16",
+        "symbol": "Napepld"
+      }
+    ],
+    "Faah": [
+      {
+        "raw_id": "ENSMUSG00000034171.13_Faah",
+        "ensembl_id": "ENSMUSG00000034171",
+        "version": "13",
+        "symbol": "Faah"
+      }
+    ],
+    "Mgll": [
+      {
+        "raw_id": "ENSMUSG00000033174.17_Mgll",
+        "ensembl_id": "ENSMUSG00000033174",
+        "version": "17",
+        "symbol": "Mgll"
+      }
+    ],
+    "Abhd6": [
+      {
+        "raw_id": "ENSMUSG00000025277.14_Abhd6",
+        "ensembl_id": "ENSMUSG00000025277",
+        "version": "14",
+        "symbol": "Abhd6"
+      }
+    ],
+    "Abhd12": [
+      {
+        "raw_id": "ENSMUSG00000032046.15_Abhd12",
+        "ensembl_id": "ENSMUSG00000032046",
+        "version": "15",
+        "symbol": "Abhd12"
+      }
+    ],
+    "Gpr55": [
+      {
+        "raw_id": "ENSMUSG00000049608.8_Gpr55",
+        "ensembl_id": "ENSMUSG00000049608",
+        "version": "8",
+        "symbol": "Gpr55"
+      }
+    ],
+    "Gpr18": [
+      {
+        "raw_id": "ENSMUSG00000050350.8_Gpr18",
+        "ensembl_id": "ENSMUSG00000050350",
+        "version": "8",
+        "symbol": "Gpr18"
+      }
+    ]
+  },
+  "unique_target_matches": 11,
+  "source": "GSE267529",
+  "matrix_sha256": "940e630b29e9f60930a179f75ac651be648a9193f83eef527adeec04af7c5ff6",
+  "row_count": 55477,
+  "identifier_types": {
+    "other": 55477
+  },
+  "first_identifiers": [
+    "ENSMUSG00000000001.4_Gnai3",
+    "ENSMUSG00000000003.15_Pbsn",
+    "ENSMUSG00000000028.15_Cdc45",
+    "ENSMUSG00000000031.16_H19",
+    "ENSMUSG00000000037.17_Scml2",
+    "ENSMUSG00000000049.11_Apoh",
+    "ENSMUSG00000000056.7_Narf",
+    "ENSMUSG00000000058.6_Cav2",
+    "ENSMUSG00000000078.7_Klf6",
+    "ENSMUSG00000000085.16_Scmh1",
+    "ENSMUSG00000000088.7_Cox5a",
+    "ENSMUSG00000000093.6_Tbx2",
+    "ENSMUSG00000000094.12_Tbx4",
+    "ENSMUSG00000000103.12_Zfy2",
+    "ENSMUSG00000000120.6_Ngfr"
+  ],
+  "exact_symbol_matches": {
+    "Cnr1": 0,
+    "Cnr2": 0,
+    "Dagla": 0,
+    "Daglb": 0,
+    "Napepld": 0,
+    "Faah": 0,
+    "Mgll": 0,
+    "Abhd6": 0,
+    "Abhd12": 0,
+    "Gpr55": 0,
+    "Gpr18": 0
+  },
+  "case_insensitive_matches": {
+    "Cnr1": [],
+    "Cnr2": [],
+    "Dagla": [],
+    "Daglb": [],
+    "Napepld": [],
+    "Faah": [],
+    "Mgll": [],
+    "Abhd6": [],
+    "Abhd12": [],
+    "Gpr55": [],
+    "Gpr18": []
+  },
+  "target_expression_inspected": false,
+  "inference_authorized": false,
+  "limitations": "Composite identifiers parsed from source matrix labels; external annotation and provenance remain to be verified. No expression values or effect estimates inspected."
+}
