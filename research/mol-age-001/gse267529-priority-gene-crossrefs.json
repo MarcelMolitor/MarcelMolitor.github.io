@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-11",
+  "source_blob": "46b3c50f6086447e6808a9c04607e96ccfc51da8",
+  "scope": "Independent public cross-reference of stable gene identities, not annotation-release verification",
+  "genes": [
+    {
+      "gene": "Abhd6",
+      "ensembl_id": "ENSMUSG00000025277",
+      "url": "https://www.ncbi.nlm.nih.gov/gene/66082",
+      "stable_identity_confirmed": true
+    },
+    {
+      "gene": "Mgll",
+      "ensembl_id": "ENSMUSG00000033174",
+      "url": "https://www.ncbi.nlm.nih.gov/gene/23945",
+      "stable_identity_confirmed": true
+    },
+    {
+      "gene": "Abhd12",
+      "ensembl_id": "ENSMUSG00000032046",
+      "url": "https://www.ncbi.nlm.nih.gov/gene/76192",
+      "stable_identity_confirmed": true
+    },
+    {
+      "gene": "Daglb",
+      "ensembl_id": "ENSMUSG00000039206",
+      "url": "https://www.bgee.org/gene/ENSMUSG00000039206",
+      "stable_identity_confirmed": true
+    }
+  ],
+  "remaining_genes": 7,
+  "annotation_release_verified": false,
+  "inference_authorized": false
+}
