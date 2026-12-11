@@ -1,0 +1,38 @@
+{
+  "id": "MOL-ECS-001",
+  "date": "2026-12-11",
+  "scope": "Source audit: time identifiability and CTSD replication eligibility",
+  "sources": [
+    "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173337",
+    "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5266050",
+    "https://doi.org/10.1186/s12974-024-03202-8"
+  ],
+  "rows": [
+    {
+      "source": "GSE173337",
+      "cb2Perturbation": true,
+      "times": [
+        16
+      ],
+      "ctsdMeasured": null
+    },
+    {
+      "source": "doi:10.1186/s12974-024-03202-8",
+      "cb2Perturbation": false,
+      "times": [
+        3,
+        24
+      ],
+      "ctsdMeasured": false
+    }
+  ],
+  "findings": "GEO series specifies 16h bulk RNA-seq only; sample protocol mentions 30 min or 16h but does not establish 30 min RNA-seq libraries. 27 libraries: 6 WT controls, 3 KO controls, 3 per genotype per each of three stimuli. Biological animal/pool independence not established here. Independent 2024 paper measures Cnr2 expression after LPS at 3 and 24h in enriched mouse microglia; not a CB2 perturbation CTSD replication. Neither source establishes a CTSD treatment-by-time interaction. CTSD measurement in original series not independently rechecked in this audit; false for second source refers to reported time-course panel only.",
+  "code": "x=>x.cb2Perturbation&&new Set(x.times).size>=2&&x.ctsdMeasured===true",
+  "tests": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "limitations": "Eligibility is necessary not sufficient: matched controls, biological replicate IDs, batch and time balance also required. No new effect estimates, CI or FDR. AI-assisted; targeted source audit, not systematic review."
+}
