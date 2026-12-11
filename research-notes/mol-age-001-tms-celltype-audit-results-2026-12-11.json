@@ -1,0 +1,2047 @@
+{
+  "source_run": 48749379904,
+  "brain_rows": 20666,
+  "cell_types": [
+    {
+      "tissue": "Brain_Myeloid",
+      "cell_type": "macrophage",
+      "cells": 287,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 20
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 24
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 21
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_53_M",
+          "cells": 21
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_58_M",
+          "cells": 38
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_59_M",
+          "cells": 28
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 42
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_61_M",
+          "cells": 49
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 11
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_39_F",
+          "cells": 2
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 21
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_8_M",
+          "cells": 6
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_9_M",
+          "cells": 4
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 2
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 4
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": []
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Myeloid",
+      "cell_type": "microglial cell",
+      "cells": 13130,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 1222
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 1186
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 1206
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_53_M",
+          "cells": 761
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_58_M",
+          "cells": 1215
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_59_M",
+          "cells": 1022
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 1153
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_61_M",
+          "cells": 877
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 1091
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_39_F",
+          "cells": 850
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_56_F",
+          "cells": 294
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 998
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_8_M",
+          "cells": 581
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_9_M",
+          "cells": 674
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 2
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 4
+            },
+            {
+              "age": "3m",
+              "sex": "female",
+              "n": 3
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 2
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 4
+            },
+            {
+              "age": "3m",
+              "sex": "female",
+              "n": 3
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 2
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 4
+            },
+            {
+              "age": "3m",
+              "sex": "female",
+              "n": 3
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "Bergmann glial cell",
+      "cells": 54,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 11
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 1
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 2
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 9
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_56_F",
+          "cells": 2
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 11
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_11_M",
+          "cells": 2
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_8_M",
+          "cells": 4
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_9_M",
+          "cells": 12
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": []
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": []
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "CD8-positive, alpha-beta T cell",
+      "cells": 104,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 42
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 3
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 4
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_53_M",
+          "cells": 7
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_59_M",
+          "cells": 1
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 36
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 8
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 2
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_8_M",
+          "cells": 1
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 1
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": []
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "T cell",
+      "cells": 67,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 20
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 5
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 3
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_53_M",
+          "cells": 2
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_58_M",
+          "cells": 4
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_59_M",
+          "cells": 3
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 20
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 1
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_39_F",
+          "cells": 2
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 5
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_8_M",
+          "cells": 1
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_9_M",
+          "cells": 1
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 1
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": []
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "astrocyte",
+      "cells": 592,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 47
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 35
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 14
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_53_M",
+          "cells": 11
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 31
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 13
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_39_F",
+          "cells": 56
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_56_F",
+          "cells": 33
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 125
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_11_M",
+          "cells": 7
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_8_M",
+          "cells": 64
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_9_M",
+          "cells": 156
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": [
+            {
+              "age": "3m",
+              "sex": "female",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": [
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "brain pericyte",
+      "cells": 484,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 91
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 53
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 58
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_53_M",
+          "cells": 63
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 40
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 28
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_39_F",
+          "cells": 3
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_56_F",
+          "cells": 2
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 86
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_11_M",
+          "cells": 17
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_8_M",
+          "cells": 15
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_9_M",
+          "cells": 28
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 2
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "female",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 2
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "endothelial cell",
+      "cells": 2232,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 541
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 397
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 273
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_53_M",
+          "cells": 147
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 151
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 216
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_39_F",
+          "cells": 50
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_56_F",
+          "cells": 2
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 190
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_11_M",
+          "cells": 142
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_8_M",
+          "cells": 47
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_9_M",
+          "cells": 76
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 2
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 2
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 2
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "female",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "ependymal cell",
+      "cells": 55,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 12
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 2
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 5
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_53_M",
+          "cells": 20
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 4
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 4
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_39_F",
+          "cells": 2
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 5
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_9_M",
+          "cells": 1
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": []
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "interneuron",
+      "cells": 240,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 18
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 63
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 17
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_58_M",
+          "cells": 4
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 55
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 9
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_39_F",
+          "cells": 6
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_56_F",
+          "cells": 14
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 15
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_8_M",
+          "cells": 8
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_9_M",
+          "cells": 31
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 1
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 1
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "macrophage",
+      "cells": 25,
+      "donor_cell_counts": [
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_59_M",
+          "cells": 12
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 13
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": []
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": []
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "mature NK T cell",
+      "cells": 17,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 2
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 1
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 1
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 7
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 5
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_11_M",
+          "cells": 1
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": []
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": []
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "medium spiny neuron",
+      "cells": 103,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 9
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 2
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 3
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 11
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 16
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_8_M",
+          "cells": 55
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_9_M",
+          "cells": 7
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": [
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "microglial cell",
+      "cells": 138,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 40
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 3
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 36
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_53_M",
+          "cells": 57
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_58_M",
+          "cells": 1
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 1
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 1
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "neuroepithelial cell",
+      "cells": 151,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 6
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 52
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 58
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_53_M",
+          "cells": 24
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 7
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 4
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 1
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 1
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "neuron",
+      "cells": 484,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 47
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 29
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 27
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_53_M",
+          "cells": 20
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_58_M",
+          "cells": 52
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_59_M",
+          "cells": 60
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 95
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 12
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_39_F",
+          "cells": 5
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_56_F",
+          "cells": 3
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 46
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_11_M",
+          "cells": 11
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_8_M",
+          "cells": 14
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_9_M",
+          "cells": 63
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 2
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 3
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": [
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 3
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "neuronal stem cell",
+      "cells": 97,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 1
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 6
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 3
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_53_M",
+          "cells": 2
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 1
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 5
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_39_F",
+          "cells": 4
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_56_F",
+          "cells": 3
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 42
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_11_M",
+          "cells": 6
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_8_M",
+          "cells": 17
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_9_M",
+          "cells": 7
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": []
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "oligodendrocyte",
+      "cells": 2094,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 159
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 230
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 101
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_53_M",
+          "cells": 74
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 134
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 42
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_39_F",
+          "cells": 82
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_56_F",
+          "cells": 38
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 404
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_11_M",
+          "cells": 42
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_8_M",
+          "cells": 340
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_9_M",
+          "cells": 448
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 2
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "female",
+              "n": 3
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 2
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "female",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 1
+            },
+            {
+              "age": "24m",
+              "sex": "male",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tissue": "Brain_Non-Myeloid",
+      "cell_type": "oligodendrocyte precursor cell",
+      "cells": 312,
+      "donor_cell_counts": [
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_46_F",
+          "cells": 29
+        },
+        {
+          "age": "18m",
+          "sex": "female",
+          "donor": "18_47_F",
+          "cells": 26
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_45_M",
+          "cells": 13
+        },
+        {
+          "age": "18m",
+          "sex": "male",
+          "donor": "18_53_M",
+          "cells": 26
+        },
+        {
+          "age": "24m",
+          "sex": "male",
+          "donor": "24_60_M",
+          "cells": 12
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_38_F",
+          "cells": 14
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_39_F",
+          "cells": 28
+        },
+        {
+          "age": "3m",
+          "sex": "female",
+          "donor": "3_56_F",
+          "cells": 9
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_10_M",
+          "cells": 46
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_11_M",
+          "cells": 24
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_8_M",
+          "cells": 35
+        },
+        {
+          "age": "3m",
+          "sex": "male",
+          "donor": "3_9_M",
+          "cells": 50
+        }
+      ],
+      "sensitivity": [
+        {
+          "minimum_cells_per_donor": 20,
+          "eligible_donors": [
+            {
+              "age": "18m",
+              "sex": "female",
+              "n": 2
+            },
+            {
+              "age": "18m",
+              "sex": "male",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "female",
+              "n": 1
+            },
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 50,
+          "eligible_donors": [
+            {
+              "age": "3m",
+              "sex": "male",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "minimum_cells_per_donor": 100,
+          "eligible_donors": []
+        }
+      ]
+    }
+  ],
+  "limitations": "Metadata feasibility only. Cell-count thresholds are prospective design choices, not validated biological criteria. No age-expression outcomes inspected; batch and sequencing QC remain unresolved."
+}
