@@ -107,3 +107,39 @@ A candidate design, only if the metadata support it, is a female-only model with
 
 ### Interpretation boundary
 This is a **design-feasibility refinement**, not a gene-expression result. No expression values, Cnr2/Gpr55 effect, p-value, FDR or differential-expression model was calculated. The fixed nine-gene panel remains unchanged.
+
+
+## Addendum — companion single-cell and ATAC-seq datasets (2026-12-12)
+
+### A. Single-cell RNA-seq: GSE207932
+The same publication links a companion GEO series, **GSE207932**, with six female microglia samples: one GEO sample each for PBS and LPS at 3, 14 and 24 months (GSM6323469–GSM6323474). GEO describes PBS or LPS administration for 1.5 hours before microglia purification. The processed data are deposited as 10x-style MTX/TSV files; one example sample record describes Cell Ranger v2.1.0, aggregation with CellRanger aggr without subsampling normalization, and Seurat v3.2.0 processing.
+
+**Use:** a cell-state and cell-composition exploration layer to contextualize the female age-matched bulk RNA-seq comparison. The six GEO samples are not six biological replicates per condition; cell counts within a library must not be treated as independent animal replicates. The sample-level biological replication / pooling structure must be checked before inferential comparisons.
+
+### B. ATAC-seq: GSE208346
+The companion **GSE208346** series contains 12 female microglia ATAC-seq samples, with two GEO samples per age-treatment cell:
+- 3 months: LPS GSM6341632–1633; PBS GSM6341634–1635.
+- 14 months: LPS GSM6341636–1637; PBS GSM6341638–1639.
+- 24 months: LPS GSM6341640–1641; PBS GSM6341642–1643.
+
+GEO reports PBS or LPS administration for 1.5 hours. Processed data are bigWig and narrowPeak files; the sample record describes an Rsubread peak-count matrix, DESeq2 for differential accessibility, and mm10 annotation. The full supplementary archive is approximately 3.9 GB. The public series listing indicates two samples per age-treatment cell; this is a small replication base and does not establish that the same animals were used in bulk RNA-seq.
+
+**Use:** an orthogonal chromatin-accessibility layer. Candidate regions near Cnr2, Gpr55 and the fixed nine-gene panel can be inspected, but peak overlap or motif enrichment is not by itself evidence of causal regulation or receptor activity.
+
+### C. Cross-assay design and interpretation
+These three accessions provide a potentially valuable multi-assay resource:
+- GSE208386: female bulk RNA-seq has 12 PBS and 11 LPS samples at the three shared ages.
+- GSE207932: female single-cell RNA-seq has six GEO sample libraries, one per age-treatment cell.
+- GSE208346: female ATAC-seq has 12 GEO sample libraries, two per age-treatment cell.
+
+All three belong to the same publication, but matching publication, ages and treatments does **not** prove that the assays used the same animals or biological pools. Do not call this matched multi-omics at the animal level unless BioSample, animal IDs and methods establish that link.
+
+### D. Revised research opportunity
+A defensible staged design is:
+1. Bulk RNA-seq: after verifying biological-unit provenance and matrix scale, assess the female age-matched LPS/PBS contrast.
+2. scRNA-seq: characterize cell-state composition and candidate gene expression descriptively, preserving sample/library as the biological unit.
+3. ATAC-seq: inspect accessibility at candidate loci and published differential peaks, retaining the low n=2-per-cell limitation.
+4. Integrate only at the level of concordant age-treatment patterns or genomic regions unless animal-level matching is documented.
+
+### Boundary
+This is a public-data resource/design discovery, not a new biological result. No expression counts, single-cell differential-expression tests, peak-level statistics, gene-set enrichment or cross-assay correlation were calculated in this checkpoint. The nine-gene panel is unchanged.
