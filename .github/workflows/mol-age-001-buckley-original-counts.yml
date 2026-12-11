@@ -9,19 +9,20 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: '4.4.3'
           use-public-rspm: true
       - run: |
-          Rscript -e 'install.packages(c("SeuratObject","jsonlite"), repos="https://packagemanager.posit.co/cran/latest")'
+          Rscript -e 'install.packages(c("Seurat","SeuratObject","jsonlite"), repos="https://packagemanager.posit.co/cran/latest")'
       - run: |
           curl --fail --location --retry 1 --max-time 480 --max-filesize 1100000000 -o cohort.rds 'https://zenodo.org/records/7145399/files/multi_intergrated_seurat_Dec2020.rds?download=1'
           echo 'd8951215916a253626a7f5b9f50b7582  cohort.rds' | md5sum -c
       - run: |
           Rscript - <<'RS'
+          library(Seurat)
           library(SeuratObject)
           library(jsonlite)
           a <- readRDS("cohort.rds")
