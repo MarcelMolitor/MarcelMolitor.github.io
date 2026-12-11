@@ -1,0 +1,69 @@
+name: MOL-ECS-002 HISAT2 pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-ecs-002-hisat2-pilot.yml'
+permissions:
+  contents: read
+jobs:
+  alignment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check resources and install tools
+        run: |
+          set -eu
+          free -h
+          df -h "$RUNNER_TEMP"
+          test "$(awk '/MemAvailable/{print $2}' /proc/meminfo)" -ge 6000000
+          test "$(df -Pk "$RUNNER_TEMP" | tail -1 | awk '{print $4}')" -ge 9000000
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends hisat2 samtools sra-toolkit
+          python -m pip install pysam==0.23.3
+          hisat2 --version
+          samtools --version
+          fastq-dump --version
+      - name: Retrieve reference and align bounded prefixes
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ecs-align"
+          cd "$RUNNER_TEMP/ecs-align"
+          curl --fail --location --max-time 700 --max-filesize 6000000000 -o mm10.tar.gz https://genome-idx.s3.amazonaws.com/hisat/mm10_genome.tar.gz
+          sha256sum mm10.tar.gz
+          tar -xzf mm10.tar.gz
+          rm mm10.tar.gz
+          first=$(find . -name '*.1.ht2' -o -name '*.1.ht2l' | head -1)
+          test -n "$first"
+          index="${first%.1.ht2*}"
+          hisat2-inspect -s "$index"
+          for run in SRR27484507 SRR27484501; do
+            timeout 300s fastq-dump -X 100000 --split-files --outdir . "$run"
+            python - "$run" <<'PY'
+          import sys
+          run=sys.argv[1]
+          with open(run+"_1.fastq") as a, open(run+"_2.fastq") as b:
+              n=0
+              while True:
+                  h1,h2=a.readline(),b.readline()
+                  if not h1 and not h2: break
+                  assert h1.startswith("@") and h2.startswith("@") and h1.split()[0]==h2.split()[0]
+                  for f,length in ((a,28),(b,91)):
+                      seq,plus,qual=(f.readline().rstrip() for _ in range(3))
+                      assert len(seq)==len(qual)==length and plus.startswith("+")
+                  n+=1
+              assert n==100000
+          PY
+            hisat2 -p 2 -k 5 -x "$index" -U "${run}_2.fastq" 2> "${run}.mapping.txt" | samtools sort -@ 1 -m 256M -o "${run}.bam"
+            cat "${run}.mapping.txt"
+            samtools index "${run}.bam"
+            samtools flagstat "${run}.bam"
+            python "$GITHUB_WORKSPACE/research-notes/mol-ecs-002-cnr2-bam-audit.py" "${run}.bam" --output "${run}.audit.json"
+            cat "${run}.audit.json"
+          done
+          # Raw R1 is retained in the temporary workspace only; CB/UB tags are not fabricated.
+          # This pilot reports read-level evidence, not corrected molecular counts.
