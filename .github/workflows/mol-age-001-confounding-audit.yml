@@ -1,0 +1,37 @@
+name: MOL-AGE-001 confounding audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-confounding-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,csv,io,json,collections,hashlib
+          base="https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/Zeng-Aging-Mouse-10Xv3/20250131/"
+          def read(name):
+              with urllib.request.urlopen(base+name+".csv",timeout=60) as f: b=f.read(20971521)
+              assert len(b)<=20971520
+              return list(csv.DictReader(io.StringIO(b.decode("utf-8-sig")))),hashlib.sha256(b).hexdigest()
+          donors,dh=read("donor")
+          libs,lh=read("library")
+          D={r["donor_label"]:r for r in donors}
+          assert len(D)==len(donors)
+          assert all(r["donor_label"] in D for r in libs)
+          def cross(rows,fields):
+              groups=collections.defaultdict(set)
+              for r in rows:
+                  groups[tuple(r[k] for k in fields)].add(r["donor_label"])
+              return [{"stratum":dict(zip(fields,k)),"adult":sum(D[d]["donor_age_category"]=="adult" for d in v),"aged":sum(D[d]["donor_age_category"]=="aged" for d in v)} for k,v in sorted(groups.items())]
+          joined=[{**D[r["donor_label"]],**r} for r in libs]
+          fields=["donor_in_wmb_study","library_in_wmb_study","donor_genotype","population_sampling","library_method","region_of_interest_label","donor_sex"]
+          full=cross(joined,fields)
+          out={"donor_hash":dh,"library_hash":lh,"donor_origin":cross(donors,["donor_in_wmb_study"]),"donor_genotype_sex":cross(donors,["donor_genotype","donor_sex"]),"library_origin":cross(joined,["library_in_wmb_study","population_sampling","library_method"]),"region_sampling":cross(joined,["region_of_interest_label","population_sampling"]),"fully_matched_strata":full,"overlapping_strata":[r for r in full if min(r["adult"],r["aged"])>0],"limitations":"Unique donor labels per stratum, not additive across strata. Metadata overlap is necessary but does not prove age is unconfounded; no expression outcomes inspected."}
+          print(json.dumps(out,indent=2))
+          PY
