@@ -1,0 +1,9 @@
+# MOLITOR Research — reach measurement protocol
+
+2026-12-11. Measure scientific impact separately from general audience reach. Raw account analytics remain private; this public file contains methods only.
+
+Weekly comparison: completed Monday–Sunday periods in Europe/Berlin; report per platform with extraction date, source, metric scope (posts published in period versus account activity during period), missingness and paid/organic distinction. Buffer: X, Instagram, TikTok; Metricool: Facebook, LinkedIn, YouTube. Keep impressions, video views, unique reach, reactions, comments, link clicks and followers separate. Never add unique reach across platforms; do not treat null as zero or infer ECS-only performance from account totals. Track GA4 consented sessions and Search Console clicks/impressions separately when accessible. Track verified DOI downloads and citations, independent reuse and expert feedback separately.
+
+Initial channel experiment: TikTok short educational clips and X concise source-linked explanations; LinkedIn professional research context; Instagram accessible scientific diagrams; YouTube reusable explainers; Facebook accessible ECS education. English-first. Use consistent UTM source/medium/campaign tags on legitimate links. Compare within each platform over several completed weeks and adjust format rather than maximizing posting volume. Small sample sizes do not establish channel superiority. No paid promotion, artificial engagement, or unapproved result announcements. Preserve user approval requirements, no outreach without approval.
+
+Existing Monday social analytics report and daily plan weekly reflection should use these definitions; this note does not change automation settings. Prioritize actual scientific contribution, quality of audience and independent feedback over raw reach.
