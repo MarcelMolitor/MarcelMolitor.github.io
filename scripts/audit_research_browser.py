@@ -69,6 +69,12 @@ async def main():
                 warnings = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 try:
+                    book_navigations = []
+                    def capture_book_request(request):
+                        if request.is_navigation_request() and request.frame == page.main_frame:
+                            book_navigations.append(request.url)
+                    if path in BOOK_PAGES:
+                        page.on("request", capture_book_request)
                     response = await page.goto(BASE + path, wait_until="domcontentloaded", timeout=20000)
                     if not response or response.status >= 400:
                         errors.append("HTTP navigation failed")
@@ -77,7 +83,11 @@ async def main():
                         # Check the redirect and edition, not retired HTML reader controls.
                         from urllib.parse import urlparse, parse_qs
                         await page.wait_for_url("**/epub-leser/**", timeout=10000)
-                        destination = urlparse(page.url)
+                        page.remove_listener("request", capture_book_request)
+                        destinations = [urlparse(url) for url in book_navigations if urlparse(url).path == "/epub-leser/"]
+                        if not destinations:
+                            errors.append("No actual EPUB navigation request captured")
+                        destination = destinations[0] if destinations else urlparse(page.url)
                         params = parse_qs(destination.query)
                         english = path.endswith("-en.html")
                         edition = path.rsplit("/", 1)[1].removesuffix(".html").removesuffix("-en")
@@ -129,7 +139,7 @@ async def main():
                     }""")
                     if layout and (abs(layout["contentLeft"]-layout["headerLeft"])>2 or
                                    abs(layout["contentRight"]-layout["headerRight"])>2):
-                        errors.append("Content grid does not align with homepage/header grid")
+                        errors.append("Content grid does not align with homepage/header grid: " + str(layout))
                     if layout and path not in ("/", "/de.html"):
                         footer = page.locator("#molitor-corporate-footer")
                         if await footer.count() != 1 or not await footer.is_visible():
