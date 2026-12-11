@@ -1,0 +1,52 @@
+name: MOL-ECS-002 doublet sensitivity
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-ecs-002-doublet-qc.yml'
+permissions:
+  contents: read
+jobs:
+  qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install 'numpy==1.26.4' 'scipy==1.13.1' 'scikit-learn==1.5.2' 'scikit-image==0.24.0' 'scrublet==0.2.3'
+          curl -fL --max-time 300 --max-filesize 1000000000 -o matrix.tar https://ftp.ncbi.nlm.nih.gov/geo/series/GSE252nnn/GSE252964/suppl/GSE252964_RAW.tar
+          echo '473130e21e20d1733de3e37dea43df38b7a4d14ece552ac462c962e15f4b105d  matrix.tar' | sha256sum -c -
+          OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 python - <<'PY'
+          import tarfile,gzip,io,json
+          import numpy as np
+          import scrublet as scr
+          from scipy.io import mmread
+          from pathlib import Path
+          records=json.loads(Path("research-notes/mol-ecs-002-cnr2-all-read-classification-2026-12-11.json").read_text())["records"]
+          output={}
+          with tarfile.open("matrix.tar") as t:
+              for group,prefix in [("WT","GSM8011198_WT_Microglia"),("KO","GSM8011199_CB2RKO_Microglia")]:
+                  def read(s): return gzip.decompress(t.extractfile(prefix+"_"+s+".gz").read())
+                  barcodes=read("barcodes.tsv").decode().splitlines()
+                  X=mmread(io.BytesIO(read("matrix.mtx"))).tocsc()
+                  assert X.shape[1]==len(barcodes)
+                  lookup={b.split("-")[0]:i for i,b in enumerate(barcodes)}
+                  assert len(lookup)==len(barcodes)
+                  result=[]
+                  for rate in (.02,.04,.06):
+                      model=scr.Scrublet(X.T.tocsc(),expected_doublet_rate=rate,random_state=42)
+                      scores,calls=model.scrub_doublets(min_counts=3,min_cells=3,min_gene_variability_pctl=85,n_prin_comps=30,use_approx_neighbors=False,verbose=False)
+                      assert np.isfinite(scores).all()
+                      linked=[]
+                      for r in records:
+                          if r["group"]!=group: continue
+                          i=lookup.get(r["raw_barcode"])
+                          if i is not None:
+                              linked.append({"spot":r["spot"],"region":r["region"],"barcode":barcodes[i],"score":float(scores[i]),"percentile_le":float(np.mean(scores<=scores[i])*100),"predicted_doublet":None if calls is None else bool(calls[i])})
+                      result.append({"assumed_rate":rate,"threshold":float(model.threshold_) if getattr(model,"threshold_",None) is not None else None,"called_fraction":None if calls is None else float(np.mean(calls)),"linked":linked})
+                  output[group]={"columns":len(barcodes),"analyses":result}
+          print(json.dumps({"groups":output,"limitations":"Exploratory simulation-based predictions, not confirmed doublets. Homotypic doublets may evade detection; no allele origin or original read assignment established."},indent=2,allow_nan=False))
+          PY
