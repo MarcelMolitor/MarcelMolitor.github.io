@@ -1,0 +1,32 @@
+name: MOL-AGE-001 independent cohort inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-independent-cohort-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,gzip,json,hashlib
+          out={}
+          for acc in ("GSE207932","GSE208386","GSE267529","GSE290806"):
+              url=f"https://ftp.ncbi.nlm.nih.gov/geo/series/{acc[:-3]}nnn/{acc}/soft/{acc}_family.soft.gz"
+              try:
+                  with urllib.request.urlopen(url,timeout=60) as f:b=f.read(20000001)
+                  assert len(b)<=20000000
+                  samples=[];series_files=[];cur=None
+                  for line in gzip.decompress(b).decode("utf-8",errors="replace").splitlines():
+                      if line.startswith("^SAMPLE = "):
+                          cur={"accession":line.split(" = ",1)[1],"metadata":[]};samples.append(cur)
+                      elif line.startswith("!Series_supplementary_file = "):series_files.append(line.split(" = ",1)[1])
+                      elif cur and line.startswith(("!Sample_title = ","!Sample_characteristics_ch","!Sample_source_name_ch","!Sample_supplementary_file","!Sample_relation")):cur["metadata"].append(line)
+                  out[acc]={"url":url,"sha256":hashlib.sha256(b).hexdigest(),"samples":samples,"series_files":series_files}
+              except Exception as e:out[acc]={"error":str(e)}
+          print(json.dumps({"cohorts":out,"limitations":"Metadata inventory only; pooled donors, technical batch and gene coverage must be verified before modeling."},indent=2))
+          PY
