@@ -1,0 +1,424 @@
+{
+  "source_run": 48748696061,
+  "archive_checksum": "038d70753beb199d6bc03a309f105cefcf8b85d5f4a9a0730300d4945b341608  counts.tar",
+  "matrices": [
+    {
+      "file": "GSM3722100_YX1L_10X.txt.gz",
+      "accession": "GSM3722100",
+      "header_columns": 1370,
+      "first_header_fields": [
+        "6_AAACCTGAGGCCCTTG",
+        "6_AAACGGGAGAGACGAA",
+        "6_AAAGTAGCAACGATCT",
+        "6_AACCGCGCAACAACCT"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "1371": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722101_YX2L_10X.txt.gz",
+      "accession": "GSM3722101",
+      "header_columns": 1666,
+      "first_header_fields": [
+        "7_AAACCTGGTTGGTGGA",
+        "7_AAAGATGAGCAATATG",
+        "7_AAAGATGCACATTCGA",
+        "7_AAAGTAGAGTTAACGA"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "1667": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722102_YX3R_10X.txt.gz",
+      "accession": "GSM3722102",
+      "header_columns": 1851,
+      "first_header_fields": [
+        "19_AAAGCAAAGATCCGAG",
+        "19_AAAGCAACACGGTTTA",
+        "19_AAAGCAAGTCACTTCC",
+        "19_AACACGTAGATCCTGT"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "1852": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722103_YX4R_10X.txt.gz",
+      "accession": "GSM3722103",
+      "header_columns": 2279,
+      "first_header_fields": [
+        "20_AACACGTAGTTAGCGG",
+        "20_AACCGCGGTATATGGA",
+        "20_AACGTTGGTTGTGGCC",
+        "20_AACTCAGTCAACTCTT"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "2280": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722104_YX5R_10X.txt.gz",
+      "accession": "GSM3722104",
+      "header_columns": 1856,
+      "first_header_fields": [
+        "21_AAAGCAAAGATCGGGT",
+        "21_AACACGTTCTATCGCC",
+        "21_AACGTTGGTCATATCG",
+        "21_AACGTTGTCAAACCAC"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "1857": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722105_YX6L_10X.txt.gz",
+      "accession": "GSM3722105",
+      "header_columns": 1839,
+      "first_header_fields": [
+        "22_AAAGTAGGTCTAACGT",
+        "22_AAATGCCCATTGTGCA",
+        "22_AACCGCGGTGTCCTCT",
+        "22_AACTCCCCACCATCCT"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "1840": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722106_YX7R_10X.txt.gz",
+      "accession": "GSM3722106",
+      "header_columns": 2519,
+      "first_header_fields": [
+        "27_AAACCTGCAAAGGTGC",
+        "27_AAAGATGGTGACTACT",
+        "27_AACACGTAGTGGGATC",
+        "27_AACCATGAGACAGACC"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "2520": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722107_YX8L_10X.txt.gz",
+      "accession": "GSM3722107",
+      "header_columns": 2648,
+      "first_header_fields": [
+        "28_AAACCTGCACAACGCC",
+        "28_AAACGGGAGCCAGTTT",
+        "28_AAAGCAAAGTGGGATC",
+        "28_AAAGCAATCTGTTTGT"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "2649": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722108_OX1X_10X.txt.gz",
+      "accession": "GSM3722108",
+      "header_columns": 1823,
+      "first_header_fields": [
+        "37_AAAGTAGGTTTAAGCC",
+        "37_AAATGCCCAAGGACTG",
+        "37_AACCATGTCCCTTGCA",
+        "37_AACCGCGAGCTAGTCT"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "1824": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722109_OX2X_10X.txt.gz",
+      "accession": "GSM3722109",
+      "header_columns": 1489,
+      "first_header_fields": [
+        "38_AACCGCGTCTTTAGGG",
+        "38_AACGTTGTCGGATGGA",
+        "38_AACTCTTCATCCTAGA",
+        "38_AAGGAGCCAGCTCCGA"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "1490": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722110_OX3X_10X.txt.gz",
+      "accession": "GSM3722110",
+      "header_columns": 3984,
+      "first_header_fields": [
+        "33_AAACCTGCATTCTTAC",
+        "33_AAAGATGAGTAATCCC",
+        "33_AAAGATGTCGCACTCT",
+        "33_AAAGCAAGTTCATGGT"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "3985": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722111_OX4X_10X.txt.gz",
+      "accession": "GSM3722111",
+      "header_columns": 3803,
+      "first_header_fields": [
+        "34_AAACCTGGTGGCCCTA",
+        "34_AAAGATGTCACAACGT",
+        "34_AAAGCAATCACGAAGG",
+        "34_AAATGCCTCCAAGTAC"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "3804": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722112_OX5X_10X.txt.gz",
+      "accession": "GSM3722112",
+      "header_columns": 2175,
+      "first_header_fields": [
+        "39_AAAGTAGTCCGCATCT",
+        "39_AAATGCCAGTGTCTCA",
+        "39_AAATGCCGTACAGTTC",
+        "39_AACTCCCAGGTTCCTA"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "2176": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722113_OX6X_10X.txt.gz",
+      "accession": "GSM3722113",
+      "header_columns": 2242,
+      "first_header_fields": [
+        "40_AAACGGGTCTCATTCA",
+        "40_AAAGATGCACTTAACG",
+        "40_AAAGTAGCAGTTTACG",
+        "40_AAATGCCCACTGTTAG"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "2243": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722114_OX7X_10X.txt.gz",
+      "accession": "GSM3722114",
+      "header_columns": 2597,
+      "first_header_fields": [
+        "43_AAACCTGGTGGTCCGT",
+        "43_AAAGCAAGTAAGGATT",
+        "43_AAATGCCTCATCGGAT",
+        "43_AACACGTGTTCTCATT"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "2598": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    },
+    {
+      "file": "GSM3722115_OX8X_10X.txt.gz",
+      "accession": "GSM3722115",
+      "header_columns": 2928,
+      "first_header_fields": [
+        "44_AAAGATGAGAATGTTG",
+        "44_AAAGTAGGTTAAGTAG",
+        "44_AAAGTAGTCTCCAACC",
+        "44_AAATGCCTCCAGAAGG"
+      ],
+      "gene_rows": 14699,
+      "row_widths": {
+        "2929": 14699
+      },
+      "panel_occurrences": {
+        "Cnr1": 1,
+        "Cnr2": 0,
+        "Dagla": 1,
+        "Daglb": 1,
+        "Napepld": 1,
+        "Faah": 1,
+        "Mgll": 1,
+        "Abhd6": 1,
+        "Abhd12": 1
+      }
+    }
+  ],
+  "all_panel_genes_unique": false,
+  "limitations": "Schema and gene coverage only; counts not used to inspect age effects. Barcode join and count semantics require separate audit."
+}
