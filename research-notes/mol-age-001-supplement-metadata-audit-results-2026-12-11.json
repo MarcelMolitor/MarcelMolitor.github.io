@@ -1,0 +1,21 @@
+{
+  "source_run": 48769554530,
+  "documents": [
+    {
+      "file": "12974_2024_3130_MOESM2_ESM.xlsx",
+      "url": "https://static-content.springer-cdn.net/esm/art%3A10.1186%2Fs12974-024-03130-7/MediaObjects/12974_2024_3130_MOESM2_ESM.xlsx",
+      "error": "<urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "file": "12974_2024_3130_MOESM3_ESM.xlsx",
+      "url": "https://static-content.springer-cdn.net/esm/art%3A10.1186%2Fs12974-024-03130-7/MediaObjects/12974_2024_3130_MOESM3_ESM.xlsx",
+      "error": "<urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "file": "12974_2024_3130_MOESM4_ESM.docx",
+      "url": "https://static-content.springer-cdn.net/esm/art%3A10.1186%2Fs12974-024-03130-7/MediaObjects/12974_2024_3130_MOESM4_ESM.docx",
+      "error": "<urlopen error [Errno -2] Name or service not known>"
+    }
+  ],
+  "limitation": "Workbook sheet names and document keyword counts only; no expression values reported. PDF not examined. Keyword hits require contextual review and cannot establish allocation."
+}
