@@ -1,0 +1,475 @@
+{
+  "workflow_run": 48880298241,
+  "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/soft/GSE267529_family.soft.gz",
+  "sha256": "643718109bb10fc2673f9f66ec27243ae2873a988c41223b57ecf2c10286e22f",
+  "mapping_blob": "81ca6019b87df6a69a7cef49dd7066f14e931b44",
+  "matched": 20,
+  "unique_biosamples": 20,
+  "unique_sra": 20,
+  "checks": [
+    {
+      "accession": "GSM8268247",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268247",
+        "title": [
+          "hippocampal microglia, old female, 25 mon, mouse #1"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: female",
+          "age: 25 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402719",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559289"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268248",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268248",
+        "title": [
+          "hippocampal microglia, old female, 25 mon, mouse #2"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: female",
+          "age: 25 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402718",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559290"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268249",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268249",
+        "title": [
+          "hippocampal microglia, old female, 25 mon, mouse #3"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: female",
+          "age: 25 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402717",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559291"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268250",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268250",
+        "title": [
+          "hippocampal microglia, old female, 25 mon, mouse #4"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: female",
+          "age: 25 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402716",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559292"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268251",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268251",
+        "title": [
+          "hippocampal microglia, old female, 25 mon, mouse #5"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: female",
+          "age: 25 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402715",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559293"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268252",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268252",
+        "title": [
+          "hippocampal microglia, old male, 25 mon, mouse #1"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: male",
+          "age: 25 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402714",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559294"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268253",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268253",
+        "title": [
+          "hippocampal microglia, old male, 25 mon, mouse #2"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: male",
+          "age: 25 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402713",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559295"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268254",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268254",
+        "title": [
+          "hippocampal microglia, old male, 25 mon, mouse #3"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: male",
+          "age: 25 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402712",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559296"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268255",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268255",
+        "title": [
+          "hippocampal microglia, old male, 25 mon, mouse #4"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: male",
+          "age: 25 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402711",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559297"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268256",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268256",
+        "title": [
+          "hippocampal microglia, old male, 25 mon, mouse #5"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: male",
+          "age: 25 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402710",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559298"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268257",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268257",
+        "title": [
+          "hippocampal microglia, young female, 4mon, mouse #1"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: female",
+          "age: 4 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402709",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559299"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268258",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268258",
+        "title": [
+          "hippocampal microglia, young female, 4mon, mouse #2"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: female",
+          "age: 4 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402708",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559300"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268259",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268259",
+        "title": [
+          "hippocampal microglia, young female, 4mon, mouse #3"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: female",
+          "age: 4 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402707",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559301"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268260",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268260",
+        "title": [
+          "hippocampal microglia, young female, 4mon, mouse #4"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: female",
+          "age: 4 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402706",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559302"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268261",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268261",
+        "title": [
+          "hippocampal microglia, young female, 4mon, mouse #5"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: female",
+          "age: 4 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402705",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559303"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268262",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268262",
+        "title": [
+          "hippocampal microglia, young male, 4 mon, mouse #1"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: male",
+          "age: 4 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402704",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559304"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268263",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268263",
+        "title": [
+          "hippocampal microglia, young male, 4 mon, mouse #2"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: male",
+          "age: 4 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402703",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559305"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268264",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268264",
+        "title": [
+          "hippocampal microglia, young male, 4 mon, mouse #3"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: male",
+          "age: 4 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402702",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559306"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268265",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268265",
+        "title": [
+          "hippocampal microglia, young male, 4 mon, mouse #4"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: male",
+          "age: 4 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402701",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559307"
+        ]
+      }
+    },
+    {
+      "accession": "GSM8268266",
+      "matched": true,
+      "source": {
+        "accession": "GSM8268266",
+        "title": [
+          "hippocampal microglia, young male, 4 mon, mouse #5"
+        ],
+        "characteristics": [
+          "strain: C57BL/6",
+          "tissue: Hippocampus",
+          "cell type: hippocampal microglia",
+          "genotype: WT",
+          "Sex: male",
+          "age: 4 months"
+        ],
+        "technical": [],
+        "relations": [
+          "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN41402700",
+          "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX24559308"
+        ]
+      }
+    }
+  ],
+  "batch_verified": false,
+  "biological_independence_verified": false,
+  "inference_authorized": false,
+  "limitations": "All source titles, age and sex fields agree with recorded sample mapping. Distinct BioSample and experiment accessions and animal labels support but do not alone prove biological independence; no technical batch field observed in extracted characteristics. No expression effects examined."
+}
