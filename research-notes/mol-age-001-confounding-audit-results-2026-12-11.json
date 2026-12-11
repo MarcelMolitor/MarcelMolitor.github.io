@@ -1,0 +1,2171 @@
+{
+  "source_run": 48748155593,
+  "donor_hash": "1f8b3c6721792b2e3806e5b55f01b99ef7fe8e73736abbe461575147ed369ba3",
+  "library_hash": "8138473b25c7653a72d50e80543ad85edb091459e726307fee82750deccd4842",
+  "donor_origin": [
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False"
+      },
+      "adult": 1,
+      "aged": 44
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True"
+      },
+      "adult": 63,
+      "aged": 0
+    }
+  ],
+  "donor_genotype_sex": [
+    {
+      "stratum": {
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "donor_sex": "F"
+      },
+      "adult": 2,
+      "aged": 5
+    },
+    {
+      "stratum": {
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "donor_sex": "M"
+      },
+      "adult": 4,
+      "aged": 7
+    },
+    {
+      "stratum": {
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "donor_sex": "F"
+      },
+      "adult": 29,
+      "aged": 14
+    },
+    {
+      "stratum": {
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "donor_sex": "M"
+      },
+      "adult": 29,
+      "aged": 16
+    },
+    {
+      "stratum": {
+        "donor_genotype": "wt/wt",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_genotype": "wt/wt",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    }
+  ],
+  "library_origin": [
+    {
+      "stratum": {
+        "library_in_wmb_study": "False",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3"
+      },
+      "adult": 1,
+      "aged": 27
+    },
+    {
+      "stratum": {
+        "library_in_wmb_study": "False",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10xV3.1"
+      },
+      "adult": 0,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "library_in_wmb_study": "False",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3"
+      },
+      "adult": 0,
+      "aged": 28
+    },
+    {
+      "stratum": {
+        "library_in_wmb_study": "False",
+        "population_sampling": "unbiased",
+        "library_method": "10xV3.1"
+      },
+      "adult": 0,
+      "aged": 4
+    },
+    {
+      "stratum": {
+        "library_in_wmb_study": "True",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3"
+      },
+      "adult": 39,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "library_in_wmb_study": "True",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3"
+      },
+      "adult": 26,
+      "aged": 0
+    }
+  ],
+  "region_sampling": [
+    {
+      "stratum": {
+        "region_of_interest_label": "HPF - ENT",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 0,
+      "aged": 4
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "HPF - ENT",
+        "population_sampling": "unbiased"
+      },
+      "adult": 2,
+      "aged": 6
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "HPF - HIP",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 0,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "HPF - HIP",
+        "population_sampling": "unbiased"
+      },
+      "adult": 4,
+      "aged": 5
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "HPF - PAR-POST-PRE-SUB-ProS",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 0,
+      "aged": 4
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "HPF - PAR-POST-PRE-SUB-ProS",
+        "population_sampling": "unbiased"
+      },
+      "adult": 2,
+      "aged": 4
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "HY - HY",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 8,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "HY - HY",
+        "population_sampling": "unbiased"
+      },
+      "adult": 7,
+      "aged": 4
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "Iscortex  - ACA",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 0,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "Iscortex  - ACA",
+        "population_sampling": "unbiased"
+      },
+      "adult": 3,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "Isocortex  - AI",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 1,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "Isocortex  - AI",
+        "population_sampling": "unbiased"
+      },
+      "adult": 2,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "Isocortex - PL-ILA-ORB",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 1,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "Isocortex - PL-ILA-ORB",
+        "population_sampling": "unbiased"
+      },
+      "adult": 1,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "Isocortex - RSP",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 0,
+      "aged": 4
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "Isocortex - RSP",
+        "population_sampling": "unbiased"
+      },
+      "adult": 2,
+      "aged": 4
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "MB - PAG-RAmb",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 6,
+      "aged": 4
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "MB - PAG-RAmb",
+        "population_sampling": "unbiased"
+      },
+      "adult": 2,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "MB - VTA-SN",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 6,
+      "aged": 4
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "MB - VTA-SN",
+        "population_sampling": "unbiased"
+      },
+      "adult": 2,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "P - Pmot/sat-ant",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 3,
+      "aged": 4
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "P - Pmot/sat-ant",
+        "population_sampling": "unbiased"
+      },
+      "adult": 2,
+      "aged": 4
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "P - Pmot/sat-post",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 3,
+      "aged": 4
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "P - Pmot/sat-post",
+        "population_sampling": "unbiased"
+      },
+      "adult": 2,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "PAL - PAL",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 6,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "PAL - PAL",
+        "population_sampling": "unbiased"
+      },
+      "adult": 2,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "STR - STRd",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 2,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "STR - STRd",
+        "population_sampling": "unbiased"
+      },
+      "adult": 2,
+      "aged": 4
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "STR - STRv",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 2,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "STR - STRv",
+        "population_sampling": "unbiased"
+      },
+      "adult": 3,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "STR - sAMY",
+        "population_sampling": "Snap25+ neurons"
+      },
+      "adult": 6,
+      "aged": 4
+    },
+    {
+      "stratum": {
+        "region_of_interest_label": "STR - sAMY",
+        "population_sampling": "unbiased"
+      },
+      "adult": 2,
+      "aged": 4
+    }
+  ],
+  "fully_matched_strata": [
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - ENT",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - HIP",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - HIP",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - PAR-POST-PRE-SUB-ProS",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HY - HY",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Iscortex  - ACA",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex  - AI",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex  - AI",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex - PL-ILA-ORB",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex - PL-ILA-ORB",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex - RSP",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - PAG-RAmb",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - VTA-SN",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - VTA-SN",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-ant",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-post",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRv",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - sAMY",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - sAMY",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10xV3.1",
+        "region_of_interest_label": "Iscortex  - ACA",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10xV3.1",
+        "region_of_interest_label": "STR - STRv",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - ENT",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - ENT",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - HIP",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - HIP",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - PAR-POST-PRE-SUB-ProS",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - PAR-POST-PRE-SUB-ProS",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HY - HY",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HY - HY",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Iscortex  - ACA",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Iscortex  - ACA",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex  - AI",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex - PL-ILA-ORB",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex - RSP",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex - RSP",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - PAG-RAmb",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - PAG-RAmb",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - VTA-SN",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - VTA-SN",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-ant",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-ant",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-post",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-post",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "PAL - PAL",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "PAL - PAL",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRd",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRd",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRv",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRv",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - sAMY",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - sAMY",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10xV3.1",
+        "region_of_interest_label": "HPF - ENT",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10xV3.1",
+        "region_of_interest_label": "HPF - HIP",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10xV3.1",
+        "region_of_interest_label": "HPF - PAR-POST-PRE-SUB-ProS",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10xV3.1",
+        "region_of_interest_label": "Isocortex - RSP",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10xV3.1",
+        "region_of_interest_label": "P - Pmot/sat-ant",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - ENT",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - ENT",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - PAR-POST-PRE-SUB-ProS",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HY - HY",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Iscortex  - ACA",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex  - AI",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex - PL-ILA-ORB",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex - RSP",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex - RSP",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - PAG-RAmb",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-ant",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-post",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "PAL - PAL",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "PAL - PAL",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 2
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRd",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRd",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 3
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRv",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - sAMY",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - sAMY",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10xV3.1",
+        "region_of_interest_label": "HPF - ENT",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10xV3.1",
+        "region_of_interest_label": "HPF - HIP",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10xV3.1",
+        "region_of_interest_label": "HPF - PAR-POST-PRE-SUB-ProS",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10xV3.1",
+        "region_of_interest_label": "Isocortex - RSP",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10xV3.1",
+        "region_of_interest_label": "MB - VTA-SN",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10xV3.1",
+        "region_of_interest_label": "P - Pmot/sat-ant",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "wt/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - HIP",
+        "donor_sex": "F"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "wt/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - HIP",
+        "donor_sex": "M"
+      },
+      "adult": 0,
+      "aged": 1
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - HIP",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - PAR-POST-PRE-SUB-ProS",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - PAR-POST-PRE-SUB-ProS",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HY - HY",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - PAG-RAmb",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - VTA-SN",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-ant",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-post",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRv",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HY - HY",
+        "donor_sex": "F"
+      },
+      "adult": 4,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HY - HY",
+        "donor_sex": "M"
+      },
+      "adult": 4,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex  - AI",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex - PL-ILA-ORB",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - PAG-RAmb",
+        "donor_sex": "F"
+      },
+      "adult": 3,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - PAG-RAmb",
+        "donor_sex": "M"
+      },
+      "adult": 3,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - VTA-SN",
+        "donor_sex": "F"
+      },
+      "adult": 3,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - VTA-SN",
+        "donor_sex": "M"
+      },
+      "adult": 3,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-ant",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-ant",
+        "donor_sex": "M"
+      },
+      "adult": 2,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-post",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-post",
+        "donor_sex": "M"
+      },
+      "adult": 2,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "PAL - PAL",
+        "donor_sex": "F"
+      },
+      "adult": 3,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "PAL - PAL",
+        "donor_sex": "M"
+      },
+      "adult": 3,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRd",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRv",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRv",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - sAMY",
+        "donor_sex": "F"
+      },
+      "adult": 3,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - sAMY",
+        "donor_sex": "M"
+      },
+      "adult": 3,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - ENT",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - ENT",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - HIP",
+        "donor_sex": "F"
+      },
+      "adult": 2,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HPF - HIP",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HY - HY",
+        "donor_sex": "F"
+      },
+      "adult": 3,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "HY - HY",
+        "donor_sex": "M"
+      },
+      "adult": 3,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Iscortex  - ACA",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Iscortex  - ACA",
+        "donor_sex": "M"
+      },
+      "adult": 2,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex  - AI",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex  - AI",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex - PL-ILA-ORB",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex - RSP",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "Isocortex - RSP",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - PAG-RAmb",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "MB - VTA-SN",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-ant",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "P - Pmot/sat-post",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "PAL - PAL",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "PAL - PAL",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRd",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRd",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRv",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRv",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - sAMY",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 0
+    },
+    {
+      "stratum": {
+        "donor_in_wmb_study": "True",
+        "library_in_wmb_study": "True",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "unbiased",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - sAMY",
+        "donor_sex": "M"
+      },
+      "adult": 1,
+      "aged": 0
+    }
+  ],
+  "overlapping_strata": [
+    {
+      "stratum": {
+        "donor_in_wmb_study": "False",
+        "library_in_wmb_study": "False",
+        "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+        "population_sampling": "Snap25+ neurons",
+        "library_method": "10Xv3",
+        "region_of_interest_label": "STR - STRd",
+        "donor_sex": "F"
+      },
+      "adult": 1,
+      "aged": 1
+    }
+  ],
+  "limitations": "Unique donor labels per stratum, not additive across strata. Metadata overlap is necessary but does not prove age is unconfounded; no expression outcomes inspected."
+}
