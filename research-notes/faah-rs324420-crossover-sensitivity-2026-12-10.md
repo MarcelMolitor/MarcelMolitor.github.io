@@ -209,3 +209,41 @@ console.log({n,g,rev});
 Limitations: local linearization only; saturable FAAH and linear aggregate alternative clearance, no spatial structure, feedback, receptor kinetics or measured calcium coupling. These bounds are not confidence intervals or physiological thresholds. Literature search on calcium-dependent NAPE synthesis and AEA clearance does not establish novelty of this specific mathematical condition. Falsification: paired matched-baseline human cell experiments with quantified synthesis, active FAAH, alternative flux and small transient AEA recovery; compare relaxation rates, independent replicates, and alternative nonlinear clearance models.
 
 Deutsch: Bei gleicher stationärer AEA-Konzentration und gleicher Produktion kann eine kompensierte Reduktion von aktivem FAAH mit schnellerer lokaler Erholung nach einem kleinen AEA-Impuls einhergehen. Die analytische Bedingung wurde rechnerisch geprüft; außerhalb des hinreichenden Bereichs sind Gegenbeispiele möglich. Die Verbindung zu Calciumpulsen ist eine prüfbare Hypothese, keine biologische Entdeckung oder Genotypvorhersage.
+
+## 2026-12-11 extension 6 — saturable alternative clearance (exploratory)
+
+ID MOL-FAAH-RS324420-SATURATION-20261211. AI-assisted analytic extension, not new experimental evidence. Source kinetics: Sipe 2002 Table 3, DOI 10.1073/pnas.082235799. Prior art: Benson et al. 2014, DOI 10.1038/psp.2013.72, modeled an additional AEA clearance process to explain human plasma AEA after FAAH inhibition; Table 1 lists literature Km values including CYP2D6 1–3, 12-LOX 6, COX-2 23.7, NAAA 40 µM. These are heterogeneous literature values, not matched human cell calibration. CYP2D6 primary evidence: https://pmc.ncbi.nlm.nih.gov/articles/PMC2704579/ reports product-specific apparent Km 1.3–2.8 µM. Prior literature establishes the general importance of alternative clearance; novelty of our particular matched-baseline criterion is unestablished.
+
+Replace linear alternative clearance with Michaelis–Menten shape G_K(x)=x*(K+s0)/(K+s0*x), with identical alternative Km Ka in both modeled conditions and changed capacity a=(1-f*q)/(1-f); here q=r*kcatT/kcatW*(s0+Kw)/(s0+Kt) includes active enzyme abundance r. Hold production and baseline concentration fixed. Define e_i=Ki/(Ki+s0). At x=1, dW=f*eW+(1-f)*eA and dT=f*q*eT+(1-f)*a*eA. Thus
+dT-dW=f*[q*eT+(1-q)*eA-eW].
+For 0<=q<1, faster relaxation iff eA>(eW-q*eT)/(1-q). This criterion recovers extension 5 as Ka tends to infinity. If the alternative pathway saturates strongly enough that Ka<=Kt<Kw, both eT and eA are below eW and relaxation is strictly slower despite matched baseline. This holds throughout the continuous illustrative parameter box for any 0<Ka<=6 µM, since Kt ranges 10.406–14.794 and Kw 15.514–18.286 µM, and for r<1/U where U=1.505051600827. The conclusion is conditional on unchanged Km, positive f, equal production and matched compartment concentration. It is not a pathway-specific or human genotype prediction.
+
+At r=0.5 and the following alternative Km scenarios, count corners (out of 16) with faster recovery:
+| baseline s0 (µM) | Ka=1 | Ka=6 | Ka=23.7 | Ka=40 | Ka=1e8 (near linear) |
+|---:|---:|---:|---:|---:|---:|
+| 0.1 | 0 | 0 | 7 | 10 | 13 |
+| 1 | 0 | 0 | 7 | 10 | 13 |
+| 5 | 0 | 0 | 9 | 12 | 16 |
+| 10 | 0 | 0 | 10 | 14 | 16 |
+| 100 | 0 | 0 | 14 | 16 | 16 |
+
+Corner counts are not probabilities or continuous-box certificates; the analytic slow-recovery result above is a continuum certificate. A reversal of timing between low- and high-Km alternative clearance is therefore a testable model prediction, but the literature values cannot identify the effective alternate Km in a given system. The 2014 clinical inhibitor response is not an rs324420 matched-baseline pulse experiment.
+
+Executed validation: 4,800 scenario/corner combinations, zero failures of positive capacity, equilibrium, finite-difference slope agreement (1e-8), and slower-recovery criterion for Ka<=6.
+```js
+const A=[[16.9,2.4],[5.8,1],[12.6,3.8],[4.3,.3]];
+let n=0;
+for(let f of [.25,.5,.75,.9])for(let r of [.2,.5,.66])
+for(let s of [.1,1,5,10,100])for(let k of [1,6,23.7,40,1e8])for(let m=0;m<16;m++){
+ let [kw,tw,kt,tt]=A.map(([v,d],i)=>v+((m>>i)&1?1:-1)*d/Math.sqrt(3));
+ let q=r*tt/tw*(s+kw)/(s+kt),a=(1-f*q)/(1-f);
+ let eA=k/(k+s),eW=kw/(kw+s),eT=kt/(kt+s),D=f*(q*eT+(1-q)*eA-eW);
+ let H=(x,K)=>x*(K+s)/(K+s*x);
+ let W=x=>f*H(x,kw)+(1-f)*H(x,k),T=x=>f*q*H(x,kt)+(1-f)*a*H(x,k);
+ let h=1e-5,d=(T(1+h)-T(1-h)-W(1+h)+W(1-h))/(2*h);
+ if(Math.abs(d-D)>1e-8||Math.abs(T(1)-1)>1e-12||a<=0||(k<=6&&!(D<0)))throw Error("failure");
+ n++;
+}
+console.log(n); // 4800
+```
+Deutsch: Bei gleicher Ausgangskonzentration und gleicher Produktion hängt die Richtung der Erholungsdynamik von der Sättigung des alternativen Abbaus ab. Für einen hinreichend niedrigeren Km des alternativen Weges ist die Erholung im illustrativen Modell zwingend langsamer; für einen höheren Km kann sie schneller sein. Die früher abgeleitete schnellere Erholung ist also keine allgemeine Folge reduzierter FAAH-Menge. Keine biologische Validierung, keine bestätigte Neuheit und keine physiologische Schwelle. Nächster Schritt: gepaarte Zeitreihen und getrennte Fluxmessungen mit geeigneten Kontrollen in einem gemeinsamen experimentellen System.
