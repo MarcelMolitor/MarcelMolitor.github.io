@@ -1,0 +1,7 @@
+# MOL-AGE-001 — CompCy source audit
+
+2026-12-11. Inspected https://api.github.com/repos/CompCy-lab/microglia-aging-clock/git/trees/main?recursive=1 and retrieved the actual package source at https://github.com/CompCy-lab/microglia-aging-clock/blob/main/microglia_aging_clock/clock.py. The previously attempted root module path was incorrect. Also inspected README and example classification/regression scripts in the preceding checkpoint.
+
+Frequency features aggregate metacluster proportions per sample. Pseudobulk++ uses Scanpy rank_genes_groups by leiden, ranks data-derived gene scores and aggregates weighted expressions by sample and cluster. Classical pseudobulk aggregates numeric expression features by sample and metacluster. None of these inspected definitions explicitly fixes the MOL-AGE-001 nine-gene panel. This does not establish that individual target genes were absent from fitted models. The repository tree contains example scripts and the feature package, not an obvious frozen coefficient table or complete fitted feature manifest. The fourth approach scLKME is described in README/examples; its underlying implementation was not independently audited here.
+
+MOL-AGE-001 differs by its prespecified pathway panel and matched control procedure. Novelty remains a candidate claim, not established by absence of a hard-coded panel. Full article supplements and fitted feature membership remain unresolved. No biological outcomes inspected or fitted. Existing provenance and independent review gate unchanged. No publication or outreach authorized.
