@@ -1,0 +1,97 @@
+/* MOLITOR Research: optional, shared analytics consent. */
+(() => {
+  'use strict';
+  if (window.molitorAnalyticsReady) return;
+  window.molitorAnalyticsReady = true;
+  const key = 'molitor-analytics-choice-v1', id = 'G-5GZ6WD99E1';
+  let choice = null, loaded = false;
+  try { choice = localStorage.getItem(key); } catch {}
+  if (choice !== 'yes' && choice !== 'no') choice = null;
+  const de = () => document.documentElement.lang.toLowerCase().startsWith('de');
+  const t = (g,e) => de() ? g : e;
+  const panel = document.createElement('section');
+  panel.id = 'molitor-analytics-settings';
+  panel.setAttribute('aria-label', 'Analytics / Datenschutz');
+  panel.style.cssText = 'box-sizing:border-box;max-width:960px;width:calc(100% - 32px);margin:12px auto;padding:14px 18px;border:1px solid #94a3b8;border-radius:12px;background:#fff;color:#172b43;font:16px/1.5 system-ui;overflow-wrap:anywhere';
+  const heading = document.createElement('strong');
+  const description = document.createElement('p');
+  const policy = document.createElement('a');
+  policy.href = '/datenschutz.html';
+  policy.style.color = '#17588b';
+  const actions = document.createElement('div');
+  actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin:8px 0';
+  const makeButton = id => {
+    const b = document.createElement('button'); b.type = 'button'; b.id = id;
+    b.style.cssText = 'font:inherit;color:#172b43;background:#fff;border:1px solid #64748b;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer;white-space:normal';
+    return b;
+  };
+  const yes = makeButton('analytics-yes'), no = makeButton('analytics-no'), toggle = makeButton('analytics-toggle');
+  const status = document.createElement('p'); status.id = 'analytics-state'; status.setAttribute('role','status');
+  actions.append(yes,no); description.append(document.createTextNode(''),policy);
+  panel.append(heading,description,actions,status,toggle);
+  function render() {
+    heading.textContent = t('Optionale Reichweitenmessung','Optional audience measurement');
+    description.firstChild.nodeValue = t('Mit deiner Zustimmung verwenden wir Google Analytics und Tag Manager. Nutzungsdaten können an Google übermittelt werden. Die Website funktioniert auch ohne Zustimmung. ','With your consent we use Google Analytics and Tag Manager. Usage data may be sent to Google. The website works without consent. ');
+    policy.textContent = t('Datenschutzerklärung','Privacy policy');
+    yes.textContent = t('Analytics erlauben','Allow analytics');
+    no.textContent = choice === 'yes' ? t('Widerrufen','Withdraw consent') : t('Ablehnen','Decline');
+    status.textContent = choice === 'yes' ? t('Analytics erlaubt','Analytics allowed') : choice === 'no' ? t('Analytics abgelehnt','Analytics declined') : t('Analytics deaktiviert bis zur Zustimmung','Analytics disabled until consent');
+    toggle.textContent = t('Datenschutzeinstellungen','Privacy settings');
+  }
+  function expand(open) {
+    heading.hidden = description.hidden = actions.hidden = status.hidden = !open;
+    actions.style.display = open ? 'flex' : 'none';
+    toggle.hidden = open; toggle.setAttribute('aria-expanded', String(open));
+  }
+  function save(v) {
+    choice = v;
+    try { localStorage.setItem(key,v); } catch {}
+  }
+  function start() {
+    if (choice !== 'yes' || loaded) return;
+    loaded = true; window['ga-disable-'+id] = false;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+    window.dataLayer.push({event:'molitor_analytics_consent'});
+    const script = document.createElement('script'); script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WCZN4MMV';
+    document.head.appendChild(script);
+  }
+  function clearCookies() {
+    for (const item of document.cookie.split(';')) {
+      const name = item.split('=')[0].trim();
+      if (/^_ga(?:_|$)/.test(name)) {
+        document.cookie = name+'=; Max-Age=0; path=/';
+        document.cookie = name+'=; Max-Age=0; path=/; domain='+location.hostname;
+      }
+    }
+  }
+  yes.addEventListener('click',()=>{save('yes'); start(); render(); expand(false); toggle.focus();});
+  no.addEventListener('click',()=>{
+    save('no'); window['ga-disable-'+id] = true;
+    clearCookies();
+    if (loaded) { location.reload(); return; }
+    render(); expand(false); toggle.focus();
+  });
+  toggle.addEventListener('click',()=>{expand(true); yes.focus();});
+  function openFromHash() {
+    if (['#molitor-analytics-settings','#analytics-yes','#analytics-no'].includes(location.hash)) { expand(true); panel.scrollIntoView({block:'nearest'}); }
+  }
+  document.addEventListener('click',event=>{
+    if(choice !== 'yes' || !loaded || window['ga-disable-'+id]) return;
+    const link=event.target.closest?.('a[href]'); if(!link)return;
+    let url;try{url=new URL(link.href,location.href)}catch{return}
+    if(url.origin!==location.origin)return;
+    const projectMap={'epub-leser':'epub_reader','tetherlume':'tetherlume','digitalcare':'digitalcare','fotolimit':'fotolimit','research-notes':'research_notes','ecs-hypothesen':'ecs_hypotheses','ecs-evidenzatlas':'ecs_evidence','ecs-food-atlas':'ecs_food_atlas','ecs-wissensatlas':'ecs_knowledge_atlas','downloads':'downloads'};
+    const project=projectMap[url.pathname.split('/')[1]];
+    if(project)window.dataLayer.push({event:'molitor_project_click',molitor_project:project,molitor_language:de()?'de':'en'});
+  });
+  document.body.prepend(panel);
+  render(); expand(choice === null);
+  window.addEventListener('hashchange',openFromHash);
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  if(choice==='yes')start(); else window['ga-disable-'+id]=true;
+  openFromHash();
+})();
