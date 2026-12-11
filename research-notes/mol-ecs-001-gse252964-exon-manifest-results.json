@@ -1,0 +1,43 @@
+{
+  "pools": {
+    "WT": {
+      "runs": [
+        "SRR27484505",
+        "SRR27484506",
+        "SRR27484507",
+        "SRR27484508"
+      ],
+      "biosamples": [
+        "SAMN39337905"
+      ],
+      "read_count": 228301594,
+      "paired_fastq_bytes": 14182886241,
+      "second_fastq_bytes": 9427334983,
+      "feature": "ENSMUSG00000062585\tCnr2\tGene Expression"
+    },
+    "KO": {
+      "runs": [
+        "SRR27484501",
+        "SRR27484502",
+        "SRR27484503",
+        "SRR27484504"
+      ],
+      "biosamples": [
+        "SAMN39337904"
+      ],
+      "read_count": 229092423,
+      "paired_fastq_bytes": 14218626830,
+      "second_fastq_bytes": 9454869480,
+      "feature": "ENSMUSG00000062585\tCnr2\tGene Expression"
+    }
+  },
+  "reference": {
+    "accession": "NM_009924.5",
+    "cds_1based": [
+      247,
+      1290
+    ]
+  },
+  "manifest_sha256": "307cd040d69674a0dba8537c3bf4a07b33a1e2fe8275cff8cca5454cedaeaab9",
+  "reference_sha256": "042adca632f6eceb143213ae00dfc16a53ecbfff15791aa771484cccea8a7d6c"
+}
