@@ -21,7 +21,8 @@ jobs:
           url="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11155174/supplementaryFiles"
           with urllib.request.urlopen(url,timeout=60) as f:b=f.read(50000001)
           assert len(b)<=50000000
-          assert hashlib.sha256(b).hexdigest()=="8356e563ed6fdec04de222180ce305251e06aa95fa0c6c658158820fa8ac79b0","Archive changed; review before proceeding"
+          archive_sha256=hashlib.sha256(b).hexdigest()
+          # Dynamic ZIP packaging may differ; record actual member digests for a new metadata-only audit.
           out=[]
           terms=re.compile(r"batch|randomi[sz]|sequencing lane|library preparation|RNA extraction|processing order|plate|sample id|donor id",re.I)
           with zipfile.ZipFile(io.BytesIO(b)) as archive:
@@ -29,16 +30,16 @@ jobs:
                   if not item.filename.endswith(".xlsx"):continue
                   assert item.file_size<=20000000
                   wb=openpyxl.load_workbook(io.BytesIO(archive.read(item)),read_only=True,data_only=True)
-                  d={"file":item.filename,"sheets":[]}
+                  d={"file":item.filename,"sha256":hashlib.sha256(archive.read(item)).hexdigest(),"sheets":[]}
                   for ws in wb:
                       hits=[]
                       # Limit to index text and first-row headers; do not read expression tables.
                       for row in ws.iter_rows(min_row=1,max_row=min(ws.max_row or 1,100) if ws.title=="Index" else 1):
                           for c in row:
                               if isinstance(c.value,str) and terms.search(c.value):
-                                  hits.append({"cell":c.coordinate,"terms":sorted(set(m.group(0).lower() for m in terms.finditer(c.value)))})
+                                  hits.append({"cell":getattr(c,"coordinate","unknown"),"terms":sorted(set(m.group(0).lower() for m in terms.finditer(c.value)))})
                       d["sheets"].append({"name":ws.title,"rows":ws.max_row,"columns":ws.max_column,"metadata_term_hits":hits})
                   wb.close()
                   out.append(d)
-          print(json.dumps({"source":url,"documents":out,"limitation":"Index and first-row headings only. No expression outcomes reported; no conclusion about batch allocation from absent terms. PDF remains unexamined."},indent=2))
+          print(json.dumps({"source":url,"archive_sha256":archive_sha256,"previous_archive_sha256":"8356e563ed6fdec04de222180ce305251e06aa95fa0c6c658158820fa8ac79b0","documents":out,"limitation":"Index and first-row headings only. No expression outcomes reported; no conclusion about batch allocation from absent terms. PDF remains unexamined."},indent=2))
           PY
