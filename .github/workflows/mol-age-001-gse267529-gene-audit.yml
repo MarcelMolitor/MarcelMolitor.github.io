@@ -15,7 +15,7 @@ jobs:
         run: |
           curl --fail --location --retry 1 --max-time 180 --max-filesize 10000000 -o counts.gz 'https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/suppl/GSE267529_hippocampal_microglia_COUNTS.csv.gz'
           echo '940e630b29e9f60930a179f75ac651be648a9193f83eef527adeec04af7c5ff6  counts.gz' | sha256sum -c -
-      - name: Inspect identifiers only
+      - name: Parse composite Ensembl identifiers without inspecting expression
         run: |
           python - <<'PY'
           import csv,gzip,re,json,collections
@@ -28,7 +28,10 @@ jobs:
               if re.fullmatch(r'ENSMUSG[0-9]+(?:\.[0-9]+)?',x): return 'ensembl_mouse_gene'
               if x.isdigit(): return 'numeric'
               return 'other'
-          result={'source':'GSE267529','matrix_sha256':'940e630b29e9f60930a179f75ac651be648a9193f83eef527adeec04af7c5ff6','row_count':len(ids),'identifier_types':dict(collections.Counter(map(kind,ids))),'first_identifiers':ids[:15],'exact_symbol_matches':{g:ids.count(g) for g in panel},'case_insensitive_matches':{g:[i for i in ids if i.casefold()==g.casefold()] for g in panel},'target_expression_inspected':False,'inference_authorized':False,'limitations':'Exact symbol matching is a technical check only; any missing or ambiguous symbols require source-compatible annotation. No effect estimates.'}
+          parsed=[(x,re.fullmatch(r'(ENSMUSG[0-9]+)(?:\.([0-9]+))?_(.+)',x)) for x in ids]
+          matches={g:[{'raw_id':x,'ensembl_id':m.group(1),'version':m.group(2),'symbol':m.group(3)} for x,m in parsed if m and m.group(3)==g] for g in panel}
+          stable=collections.Counter(m.group(1) for x,m in parsed if m)
+          result={'composite_rows':sum(m is not None for x,m in parsed),'unparsed_rows':sum(m is None for x,m in parsed),'duplicate_stable_ensembl_ids':sum(v>1 for v in stable.values()),'composite_symbol_matches':matches,'unique_target_matches':sum(len(v)==1 and stable[v[0]['ensembl_id']]==1 for v in matches.values()),'source':'GSE267529','matrix_sha256':'940e630b29e9f60930a179f75ac651be648a9193f83eef527adeec04af7c5ff6','row_count':len(ids),'identifier_types':dict(collections.Counter(map(kind,ids))),'first_identifiers':ids[:15],'exact_symbol_matches':{g:ids.count(g) for g in panel},'case_insensitive_matches':{g:[i for i in ids if i.casefold()==g.casefold()] for g in panel},'target_expression_inspected':False,'inference_authorized':False,'limitations':'Composite identifiers parsed from source matrix labels; external annotation and provenance remain to be verified. No expression values or effect estimates inspected.'}
           print(json.dumps(result,indent=2))
           open('gene-audit.json','w').write(json.dumps(result,indent=2))
           PY
