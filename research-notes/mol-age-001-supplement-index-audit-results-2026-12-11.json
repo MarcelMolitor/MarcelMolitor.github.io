@@ -1,0 +1,123 @@
+{
+  "source_run": 48771717610,
+  "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11155174/supplementaryFiles",
+  "archive_sha256": "0bc97c7bda5f5574f5030500dc7ad254fbac463ac789bd5ca21f2b0dabd51604",
+  "previous_archive_sha256": "8356e563ed6fdec04de222180ce305251e06aa95fa0c6c658158820fa8ac79b0",
+  "documents": [
+    {
+      "file": "12974_2024_3130_MOESM2_ESM.xlsx",
+      "sha256": "03e6d097152f99347eea112a67717c41e7d481e2d293355146f38e31f9e933db",
+      "sheets": [
+        {
+          "name": "Index",
+          "rows": 9,
+          "columns": 16,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 2a",
+          "rows": 663,
+          "columns": 5,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 2b",
+          "rows": 1138,
+          "columns": 5,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 2c",
+          "rows": 963,
+          "columns": 5,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 2d",
+          "rows": 507,
+          "columns": 5,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 2e",
+          "rows": 37,
+          "columns": 6,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 2f",
+          "rows": 28,
+          "columns": 6,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 2g",
+          "rows": 19,
+          "columns": 6,
+          "metadata_term_hits": []
+        }
+      ]
+    },
+    {
+      "file": "12974_2024_3130_MOESM3_ESM.xlsx",
+      "sha256": "2758ebb0ead3becd32397aa13f87925502ccc2a3d82fb09cd80d187f973490f9",
+      "sheets": [
+        {
+          "name": "Index",
+          "rows": 10,
+          "columns": 16,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 1a",
+          "rows": 44,
+          "columns": 7,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 1b",
+          "rows": 4293,
+          "columns": 7,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 1c",
+          "rows": 11,
+          "columns": 13,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 1d",
+          "rows": 6,
+          "columns": 7,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 1e",
+          "rows": 719,
+          "columns": 7,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 1f",
+          "rows": 913,
+          "columns": 13,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 1g",
+          "rows": 2707,
+          "columns": 7,
+          "metadata_term_hits": []
+        },
+        {
+          "name": "Additional File 1h",
+          "rows": 314,
+          "columns": 7,
+          "metadata_term_hits": []
+        }
+      ]
+    }
+  ],
+  "limitation": "Index and first-row headings only. No expression outcomes reported; no conclusion about batch allocation from absent terms. PDF remains unexamined."
+}
