@@ -1,0 +1,5 @@
+# MOL-AGE-001 — technical review status
+
+2026-12-11. All-fold synthetic regression audit run 48784035067 passed 10/10 paired folds and 100/100 training-input comparisons, eight controls per fold. Archive a5cc9e1d0801ca77186da3f1ee89a45e84eaf867. This complements 10 input and 3 regression tests and the passed real input audit. No exhaustive leakage guarantee, independent review, or biological validation claimed.
+
+Decision: internal technical testing is sufficiently mature to prepare a reviewer handoff; avoid repetitive synthetic tests without a specific failure or reviewer request. Remaining review issues include constant-feature tolerance, fold ordering, the LOO sex baseline artifact, interpretation of matched-panel exceedance and unresolved experimental batch allocation. Exploratory amendment remains a draft, not activated. No biological fitting under existing gate; no outreach or formal publication authorized. Independent review packet and author provenance query already prepared. Prioritize a genuinely independent review and explicit prospective decision rather than reporting internal tests as external validation.
