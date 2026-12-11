@@ -1,0 +1,43 @@
+{
+  "source_run": 48765661651,
+  "source": "https://raw.githubusercontent.com/MaayanLab/archs4-api/main/openapi.yaml",
+  "sha256": "6999cf38ca3292b258a7bef906cb07160da11ab07ab68cacf32a96791dc03f0c",
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/meta/samples/geo_accession",
+      "query": [
+        "series_id",
+        "q",
+        "skip",
+        "limit"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/data/expression",
+      "max_samples": 100,
+      "required": [
+        "geo_accession"
+      ],
+      "optional": [
+        "genes"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/meta/genes/gene_symbol",
+      "query": [
+        "q",
+        "skip",
+        "limit"
+      ]
+    }
+  ],
+  "decision": "Relative server URL does not identify a live public deployment. Locate documented deployment before requesting data. No expression outcomes retrieved. Verify mouse support, release, count units and sample independence. Full transcriptome needed for matched controls and normalization, not just nine target genes."
+}
