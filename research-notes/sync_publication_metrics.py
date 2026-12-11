@@ -25,6 +25,16 @@ def get_orcid():
     with urllib.request.urlopen(req, timeout=45) as response:
         return orcid_dois(json.load(response))
 
+def match_orcid(doi, dois, conceptdoi=None):
+    """Match only the registered DOI or a verified Zenodo concept DOI."""
+    if doi.lower() in dois:
+        return "present", "version"
+    if isinstance(conceptdoi, str):
+        concept = conceptdoi.strip().lower()
+        if re.fullmatch(r"10\.5281/zenodo\.[1-9][0-9]*", concept) and concept in dois:
+            return "present", "concept"
+    return "not_publicly_found", None
+
 def counters(stats):
     result = {}
     for key in ("views", "downloads", "unique_views", "unique_downloads"):
@@ -61,15 +71,21 @@ def main():
                 "orcid_status":("present" if doi.lower() in dois else "not_publicly_found") if orcid_status == "ok" else "unavailable",
                 "zenodo_status":"ok"}
         try:
-            actual = summarize_record(request("GET","/api/records/"+doi.rsplit(".",1)[1],token=False))
+            raw = request("GET","/api/records/"+doi.rsplit(".",1)[1],token=False)
+            actual = summarize_record(raw)
             if actual["doi"] != doi or clean_title(actual["title"]) != clean_title(r["title"]) or not actual["author_orcid_matches"]:
                 raise ValueError("Archive association requires review")
+            if orcid_status == "ok":
+                item["orcid_status"], item["orcid_match_type"] = match_orcid(
+                    doi, dois, raw.get("conceptdoi"))
             item["stats"] = counters(actual["stats"])
             item["stats_checked_at"] = now
         except Exception as exc:
             print("Zenodo read failed:",r["id"],type(exc).__name__)
             errors += 1
             item["zenodo_status"] = "stale"
+            if item["orcid_status"] != "present" and orcid_status == "ok":
+                item["orcid_status"] = "unavailable"
             item["stats"] = oldrow.get("stats",{})
             item["stats_checked_at"] = oldrow.get("stats_checked_at")
         records.append(item)
