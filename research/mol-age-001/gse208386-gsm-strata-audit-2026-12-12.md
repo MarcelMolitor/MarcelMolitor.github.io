@@ -75,3 +75,35 @@ The GEO accession page and individual GSM records are the sources for the enumer
 ## Rights and status
 
 Technical working note only; no protocol amendment, external contact, deposit, website change or research-result announcement. Third-party GEO/SRA data terms must be checked separately; no blanket CC BY 4.0 assumption.
+
+
+## Addendum — matched-age female LPS comparison (2026-12-12)
+
+### New design observation from the complete GEO sample listing
+The public GSE208386 listing contains 64 samples. Its female PBS and female LPS samples share three ages: 3, 14 and 24 months. The age-matched cells are:
+
+| Age | Female PBS | Female LPS |
+|---|---:|---:|
+| 3 months | 4 (GSM6342140–GSM6342143) | 3 (GSM6342193–GSM6342195) |
+| 14 months | 5 (GSM6342153–GSM6342157) | 5 (GSM6342196–GSM6342200) |
+| 24 months | 3 (GSM6342163–GSM6342165) | 3 (GSM6342201–GSM6342203) |
+| **Total** | **12** | **11** |
+
+The GEO listing shows no male LPS samples. The dataset therefore does not support a male LPS treatment effect or a sex-by-treatment interaction. It does, however, provide a potentially analyzable **female-only, age-matched LPS-versus-PBS subset** at 3, 14 and 24 months.
+
+### Revised feasibility decision
+- **Conditional GO:** evaluate a female-only LPS-versus-PBS contrast within the three shared ages, once biological-unit provenance, batch structure, count matrix scale, gene annotation and treatment protocol are verified.
+- **NO-GO:** pooled male/female treatment inference, sex-independent LPS claims, or sex-by-treatment interaction. Male samples are PBS-only.
+- **NO-GO for a simple age-wide LPS claim:** LPS exists only at the three shared female ages; it cannot be extrapolated to all ages in the series.
+
+A candidate design, only if the metadata support it, is a female-only model with age as a categorical factor and treatment plus age-by-treatment interaction. Batch may be included only if it is independently estimable and not confounded with age/treatment. Given 23 total samples and small cells (n=3–5), interaction estimates will be low-powered and should be treated as exploratory. No design formula should be finalized before the provenance and matrix audits.
+
+### Remaining blockers
+1. The GEO sample labels such as rep1 do not prove independent animals or clarify pooling.
+2. The series supplementary matrix filename includes after_combatseq; inspect the actual file, scale, integer/count properties, annotation and processing before selecting a differential-expression model. Do not blindly apply a second batch correction.
+3. Retrieve per-sample SRA run metadata and link each GSM to BioSample and run(s).
+4. Confirm LPS dose, route, exposure interval and sample collection timing from the primary methods/SOFT records.
+5. Check whether each biological unit is independent and whether there are hidden covariates or technical batches.
+
+### Interpretation boundary
+This is a **design-feasibility refinement**, not a gene-expression result. No expression values, Cnr2/Gpr55 effect, p-value, FDR or differential-expression model was calculated. The fixed nine-gene panel remains unchanged.
