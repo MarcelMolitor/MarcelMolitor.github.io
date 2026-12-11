@@ -1,0 +1,43 @@
+name: MOL-AGE-001 replication raw inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-gse127542-raw-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,urllib.parse,gzip,re,csv,io,json,hashlib
+          base="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127542/"
+          def get(url):
+              with urllib.request.urlopen(url,timeout=60) as f:b=f.read(10000001)
+              assert len(b)<=10000000
+              return b
+          b=get(base+"soft/GSE127542_family.soft.gz")
+          soft=gzip.decompress(b).decode()
+          relation=[l for l in soft.splitlines() if l.startswith("!Series_relation")]
+          links=[l for l in soft.splitlines() if l.startswith(("!Series_supplementary_file","!Sample_supplementary_file"))]
+          out={"soft_sha256":hashlib.sha256(b).hexdigest(),"relations":relation,"supplementary_files":sorted(set(links)),"ena_runs":[]}
+          acc=next((m.group() for l in relation for m in re.finditer(r"(?:PRJNA|SRP)[0-9]+",l)),None)
+          if acc:
+              q=urllib.parse.urlencode({"accession":acc,"result":"read_run","fields":"run_accession,experiment_accession,library_name,read_count,base_count,fastq_bytes,library_layout,instrument_model","format":"tsv"})
+              try:
+                  rows=list(csv.DictReader(io.StringIO(get("https://www.ebi.ac.uk/ena/portal/api/filereport?"+q).decode()),delimiter="\t"))
+                  out["ena_runs"]=rows
+                  sizes=[int(x) for r in rows for x in r.get("fastq_bytes","").split(";") if x.isdigit()]
+                  out["reported_fastq_bytes"]=sum(sizes)
+                  out["runs_with_sizes"]=sum(bool(r.get("fastq_bytes")) for r in rows)
+              except Exception as e:out["ena_error"]=str(e)
+          try:
+              html=get(base+"suppl/").decode()
+              out["directory_links"]=re.findall(r'href="([^"]+)"',html)
+          except Exception as e:out["directory_error"]=str(e)
+          out["limitation"]="Metadata inventory only; no FASTQ downloads or expression analysis. Verify biological units and original processing before any reanalysis."
+          print(json.dumps(out,indent=2))
+          PY
