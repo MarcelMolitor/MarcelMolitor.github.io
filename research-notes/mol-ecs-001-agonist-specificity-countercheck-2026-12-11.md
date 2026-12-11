@@ -1,0 +1,10 @@
+# MOL-ECS-001 — CB2 agonist specificity countercheck
+
+2026-12-11 · Exploratory source and graphical sensitivity audit · Marcel Molitor / MOLITOR Research · AI-assisted · Not peer reviewed.
+
+Taylor et al. [10.1038/srep10682](https://doi.org/10.1038/srep10682), PMID 26033291, Fig. 4–5. Deltagen Cnr2tm1Dgen macrophages in real-time migration assays. Authors report 4/12 tested ligands chemoattractant in their panel. In KO, JWH133, HU308 and L-759,656 retained migration responses (reported p=.0045, <.001, .0027); PTX reduced JWH133 and HU308 responses (p=.022, .0034). These are original reported statistics, not a new inferential interaction test. CB1/CB2 inverse agonist controls and receptor-transfected CHO assays strengthen the endpoint-specific specificity concern; authors also report GPR18/GPR55 assays did not explain these responses. Do not generalize to all CB2 responses or all concentrations.
+
+Fig 5C approximate graphical-summary values (not raw or independently digitized): vehicle medium 1.0, PTX 0.5; JWH133 medium 2.7, PTX 1.3; HU308 medium 2.7, PTX 1.35. Calculate (agonistPTX−vehiclePTX)−(agonistMedium−vehicleMedium). Nominal −0.90 (JWH133), −0.85 (HU308). With hypothetical ±0.1 independent bounded reading error per point, ranges −1.30 to −0.50 and −1.25 to −0.45; at ±0.2, −1.70 to −0.10 and −1.65 to −0.05. These are deterministic graphical sensitivity bounds, not confidence intervals. Fig 5C n=3 biological replicates; no raw covariance/variance available; no p-value for our contrast.
+
+DE: PTX-Sensitivität allein zeigt keine CB2-Abhängigkeit; in diesem genetischen Modell bestehen migrationsbezogene Ligandeneffekte trotz Cnr2-Knockout. Das ist ein Gegenbefund zur pauschalen Zuordnung von Agonistenreaktionen zu CB2. EN: A controlled ligand-by-state-by-duration experiment should additionally cross genotype or validated receptor-specific inhibition, and include vehicle at each time. This study contains time-course traces but no matched state × duration factorial test. No full MOL-ECS-001 validation or novelty claim. 
+[Python](mol-ecs-001-agonist-specificity.py) · [JSON](mol-ecs-001-agonist-specificity-results.json).
