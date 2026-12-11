@@ -1,0 +1,2090 @@
+{
+  "source_run": 48747873689,
+  "metadata": {
+    "donor": {
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/Zeng-Aging-Mouse-10Xv3/20250131/donor.csv",
+      "sha256": "1f8b3c6721792b2e3806e5b55f01b99ef7fe8e73736abbe461575147ed369ba3",
+      "rows": 108,
+      "columns": [
+        "donor_label",
+        "donor_genotype",
+        "donor_sex",
+        "donor_age",
+        "donor_age_category",
+        "donor_in_wmb_study"
+      ],
+      "profiles": {
+        "donor_label": {
+          "unique": 108,
+          "missing": 0,
+          "counts": null
+        },
+        "donor_genotype": {
+          "unique": 3,
+          "missing": 0,
+          "counts": {
+            "wt/wt": 2,
+            "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt": 88,
+            "Ai14(RCL-tdT)/wt": 18
+          }
+        },
+        "donor_sex": {
+          "unique": 2,
+          "missing": 0,
+          "counts": {
+            "M": 57,
+            "F": 51
+          }
+        },
+        "donor_age": {
+          "unique": 30,
+          "missing": 0,
+          "counts": {
+            "18M": 4,
+            "P549": 5,
+            "P56": 9,
+            "P547": 2,
+            "P540": 4,
+            "P550": 2,
+            "P543": 5,
+            "P542": 5,
+            "P546": 3,
+            "P553": 2,
+            "P544": 4,
+            "P69": 7,
+            "P541": 4,
+            "P68": 4,
+            "P551": 1,
+            "P67": 5,
+            "P62": 4,
+            "P545": 3,
+            "P64": 3,
+            "P58": 4,
+            "9 wks": 3,
+            "P53": 2,
+            "P59": 5,
+            "P66": 2,
+            "P57": 1,
+            "P65": 2,
+            "P54": 4,
+            "P61": 4,
+            "P55": 2,
+            "P60": 3
+          }
+        },
+        "donor_age_category": {
+          "unique": 2,
+          "missing": 0,
+          "counts": {
+            "aged": 44,
+            "adult": 64
+          }
+        },
+        "donor_in_wmb_study": {
+          "unique": 2,
+          "missing": 0,
+          "counts": {
+            "False": 45,
+            "True": 63
+          }
+        }
+      },
+      "selected_rows": [
+        {
+          "donor_label": "C57BL/6J-592557",
+          "donor_genotype": "wt/wt",
+          "donor_sex": "M",
+          "donor_age": "18M",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "C57BL/6J-592558",
+          "donor_genotype": "wt/wt",
+          "donor_sex": "F",
+          "donor_age": "18M",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-443008",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P549",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-450087",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P56",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-450091",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P547",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-450095",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P56",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-451986",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P540",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452095",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P540",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452096",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P540",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452709",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P550",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452710",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P543",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452711",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P542",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452712",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P542",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452714",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P542",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452716",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P543",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452717",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P549",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-453388",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P546",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454396",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P550",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454398",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P543",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454399",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P549",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455010",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P553",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455011",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P553",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455012",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P547",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455014",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P546",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459490",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P56",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459495",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P56",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459918",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P544",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459919",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P544",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-462433",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P69",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-462434",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P69",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463229",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "18M",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463230",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P549",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463232",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P541",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463235",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P541",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463942",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P56",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463943",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P56",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464324",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P68",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464325",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P551",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464327",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P68",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464328",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P69",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464751",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P542",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464753",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "18M",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464754",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P67",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464755",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P549",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464756",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P541",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464758",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P542",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464759",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P541",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468425",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P62",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468791",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P545",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468792",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P545",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-469515",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P64",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-469518",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P58",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-473084",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P68",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-473981",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "9 wks",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-482568",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P56",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-489429",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P53",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-490936",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P56",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-492080",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P56",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-499298",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P67",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-499307",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P543",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-500027",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P67",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-504230",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "9 wks",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-504535",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P67",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-506920",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P59",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-511457",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P545",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-511460",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P544",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-511895",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P543",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-512026",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P544",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-512279",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P546",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-513431",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P540",
+          "donor_age_category": "aged"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-536274",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P66",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-538745",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P57",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-539606",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P59",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-539609",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P65",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-540230",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P64",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-540565",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P54",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-540566",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P61",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-544400",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P58",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546762",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P55",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546799",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P62",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546812",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "9 wks",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546813",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P69",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546892",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P61",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546895",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P62",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-547122",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P67",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-548212",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P69",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-549927",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P58",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-549928",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P58",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-550468",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P69",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-550848",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P59",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-550850",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P53",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551016",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P59",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551628",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P62",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551629",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P61",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551639",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P54",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-553672",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P55",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-553676",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P54",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-553679",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P59",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-554815",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P54",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-556848",
+          "donor_genotype": "Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P60",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-566076",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P60",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-568464",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P68",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-604611",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P64",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-606115",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P61",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-608855",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P69",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-618176",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "M",
+          "donor_age": "P65",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-619870",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P60",
+          "donor_age_category": "adult"
+        },
+        {
+          "donor_label": "Snap25-IRES2-Cre;Ai14-621471",
+          "donor_genotype": "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt",
+          "donor_sex": "F",
+          "donor_age": "P66",
+          "donor_age_category": "adult"
+        }
+      ]
+    },
+    "library": {
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/Zeng-Aging-Mouse-10Xv3/20250131/library.csv",
+      "sha256": "8138473b25c7653a72d50e80543ad85edb091459e726307fee82750deccd4842",
+      "rows": 287,
+      "columns": [
+        "library_label",
+        "library_method",
+        "barcoded_cell_sample_label",
+        "enrichment_population",
+        "region_of_interest_label",
+        "anatomical_division_label",
+        "library_in_wmb_study",
+        "donor_label",
+        "population_sampling"
+      ],
+      "profiles": {
+        "library_label": {
+          "unique": 287,
+          "missing": 0,
+          "counts": null
+        },
+        "library_method": {
+          "unique": 2,
+          "missing": 0,
+          "counts": {
+            "10Xv3": 272,
+            "10xV3.1": 15
+          }
+        },
+        "region_of_interest_label": {
+          "unique": 16,
+          "missing": 0,
+          "counts": {
+            "PAL - PAL": 30,
+            "STR - sAMY": 27,
+            "MB - VTA-SN": 18,
+            "STR - STRd": 17,
+            "STR - STRv": 18,
+            "MB - PAG-RAmb": 28,
+            "P - Pmot/sat-ant": 16,
+            "P - Pmot/sat-post": 15,
+            "Iscortex  - ACA": 13,
+            "Isocortex - RSP": 13,
+            "HPF - ENT": 16,
+            "HPF - PAR-POST-PRE-SUB-ProS": 12,
+            "HPF - HIP": 16,
+            "Isocortex - PL-ILA-ORB": 10,
+            "Isocortex  - AI": 11,
+            "HY - HY": 27
+          }
+        },
+        "anatomical_division_label": {
+          "unique": 7,
+          "missing": 0,
+          "counts": {
+            "PAL": 30,
+            "STR": 62,
+            "MB": 46,
+            "P": 31,
+            "Isocortex": 47,
+            "HPF": 44,
+            "HY": 27
+          }
+        },
+        "library_in_wmb_study": {
+          "unique": 2,
+          "missing": 0,
+          "counts": {
+            "True": 144,
+            "False": 143
+          }
+        },
+        "donor_label": {
+          "unique": 108,
+          "missing": 0,
+          "counts": null
+        },
+        "population_sampling": {
+          "unique": 2,
+          "missing": 0,
+          "counts": {
+            "Snap25+ neurons": 143,
+            "unbiased": 144
+          }
+        }
+      },
+      "selected_rows": [
+        {
+          "library_label": "L8TX_190327_01_B04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-450087"
+        },
+        {
+          "library_label": "L8TX_190327_01_C04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-450087"
+        },
+        {
+          "library_label": "L8TX_190509_01_G09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459495"
+        },
+        {
+          "library_label": "L8TX_190509_01_H09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459495"
+        },
+        {
+          "library_label": "L8TX_190509_01_A10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459495"
+        },
+        {
+          "library_label": "L8TX_190327_01_D04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-450087"
+        },
+        {
+          "library_label": "L8TX_190327_01_E04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-450087"
+        },
+        {
+          "library_label": "L8TX_190327_01_F04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-450095"
+        },
+        {
+          "library_label": "L8TX_190327_01_G04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-450095"
+        },
+        {
+          "library_label": "L8TX_190509_01_E09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459490"
+        },
+        {
+          "library_label": "L8TX_190509_01_F09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459495"
+        },
+        {
+          "library_label": "L8TX_190509_01_C09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459490"
+        },
+        {
+          "library_label": "L8TX_190509_01_D09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459490"
+        },
+        {
+          "library_label": "L8TX_190531_01_A01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463943"
+        },
+        {
+          "library_label": "L8TX_190531_01_B01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463943"
+        },
+        {
+          "library_label": "L8TX_190531_01_C01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463942"
+        },
+        {
+          "library_label": "L8TX_190531_01_D01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463942"
+        },
+        {
+          "library_label": "L8TX_190531_01_E01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463942"
+        },
+        {
+          "library_label": "L8TX_190531_01_F01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463942"
+        },
+        {
+          "library_label": "L8TX_190531_01_G01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-462433"
+        },
+        {
+          "library_label": "L8TX_190531_01_H01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-462434"
+        },
+        {
+          "library_label": "L8TX_190531_01_A02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-462434"
+        },
+        {
+          "library_label": "L8TX_190531_01_B02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-462434"
+        },
+        {
+          "library_label": "L8TX_190531_01_C02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-462434"
+        },
+        {
+          "library_label": "L8TX_190614_01_A05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464754"
+        },
+        {
+          "library_label": "L8TX_190614_01_A07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464328"
+        },
+        {
+          "library_label": "L8TX_190614_01_A06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464324"
+        },
+        {
+          "library_label": "L8TX_190614_01_B06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464324"
+        },
+        {
+          "library_label": "L8TX_190614_01_C06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464324"
+        },
+        {
+          "library_label": "L8TX_190614_01_D06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464324"
+        },
+        {
+          "library_label": "L8TX_190614_01_E06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464327"
+        },
+        {
+          "library_label": "L8TX_190614_01_F06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464327"
+        },
+        {
+          "library_label": "L8TX_190614_01_G06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464327"
+        },
+        {
+          "library_label": "L8TX_190614_01_H06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464327"
+        },
+        {
+          "library_label": "L8TX_190627_01_E02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468425"
+        },
+        {
+          "library_label": "L8TX_190627_01_F02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468425"
+        },
+        {
+          "library_label": "L8TX_190627_01_B03",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-469518"
+        },
+        {
+          "library_label": "L8TX_190627_01_C03",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-469518"
+        },
+        {
+          "library_label": "L8TX_190627_01_D03",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-469518"
+        },
+        {
+          "library_label": "L8TX_190627_01_D02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468425"
+        },
+        {
+          "library_label": "L8TX_190716_01_H07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-469515"
+        },
+        {
+          "library_label": "L8TX_190716_01_A08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-469515"
+        },
+        {
+          "library_label": "L8TX_190716_01_B07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-469515"
+        },
+        {
+          "library_label": "L8TX_190716_01_C07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-473084"
+        },
+        {
+          "library_label": "L8TX_190716_01_D07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-473084"
+        },
+        {
+          "library_label": "L8TX_190716_01_G07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-473084"
+        },
+        {
+          "library_label": "L8TX_190822_01_H10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-482568"
+        },
+        {
+          "library_label": "L8TX_190822_01_A11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-482568"
+        },
+        {
+          "library_label": "L8TX_190725_01_A09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-473981"
+        },
+        {
+          "library_label": "L8TX_190725_01_B09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-473981"
+        },
+        {
+          "library_label": "L8TX_190725_01_C09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-473981"
+        },
+        {
+          "library_label": "L8TX_190725_01_D09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-473981"
+        },
+        {
+          "library_label": "L8TX_190822_01_G10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-482568"
+        },
+        {
+          "library_label": "L8TX_191003_01_D04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-489429"
+        },
+        {
+          "library_label": "L8TX_191015_01_D06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-490936"
+        },
+        {
+          "library_label": "L8TX_191015_01_E06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-492080"
+        },
+        {
+          "library_label": "L8TX_191217_01_H04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-499298"
+        },
+        {
+          "library_label": "L8TX_191217_01_A05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-499298"
+        },
+        {
+          "library_label": "L8TX_191217_01_B05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-499298"
+        },
+        {
+          "library_label": "L8TX_200106_01_C08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-500027"
+        },
+        {
+          "library_label": "L8TX_200114_01_C12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-504230"
+        },
+        {
+          "library_label": "L8TX_200130_01_F01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-506920"
+        },
+        {
+          "library_label": "L8TX_200122_01_F12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-504535"
+        },
+        {
+          "library_label": "L8TX_200130_01_D01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-506920"
+        },
+        {
+          "library_label": "L8TX_200130_01_G01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-506920"
+        },
+        {
+          "library_label": "L8TX_200702_01_A01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-443008"
+        },
+        {
+          "library_label": "L8TX_200702_01_B01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-443008"
+        },
+        {
+          "library_label": "L8TX_200702_01_C01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-443008"
+        },
+        {
+          "library_label": "L8TX_200702_01_D01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-443008"
+        },
+        {
+          "library_label": "L8TX_200723_01_B12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452096"
+        },
+        {
+          "library_label": "L8TX_200723_01_C09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452096"
+        },
+        {
+          "library_label": "L8TX_200723_01_E11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452096"
+        },
+        {
+          "library_label": "L8TX_200723_01_A09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452095"
+        },
+        {
+          "library_label": "L8TX_200723_01_B10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452095"
+        },
+        {
+          "library_label": "L8TX_200723_01_C10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452095"
+        },
+        {
+          "library_label": "L8TX_200723_01_D10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452095"
+        },
+        {
+          "library_label": "L8TX_200723_01_B09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452096"
+        },
+        {
+          "library_label": "L8TX_200730_01_G12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-451986"
+        },
+        {
+          "library_label": "L8TX_200730_01_C02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-450091"
+        },
+        {
+          "library_label": "L8TX_200730_01_D02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-450091"
+        },
+        {
+          "library_label": "L8TX_200730_01_B03",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-451986"
+        },
+        {
+          "library_label": "L8TX_200730_01_C03",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-451986"
+        },
+        {
+          "library_label": "L8TX_200730_01_E02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-450091"
+        },
+        {
+          "library_label": "L8TX_200730_01_H02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-450091"
+        },
+        {
+          "library_label": "L8TX_200810_01_D04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452712"
+        },
+        {
+          "library_label": "L8TX_200810_01_H04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452714"
+        },
+        {
+          "library_label": "L8TX_200810_01_B06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452714"
+        },
+        {
+          "library_label": "L8TX_200810_01_C06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452714"
+        },
+        {
+          "library_label": "L8TX_200810_01_A08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452712"
+        },
+        {
+          "library_label": "L8TX_200810_01_E06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452712"
+        },
+        {
+          "library_label": "L8TX_200810_01_F06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452712"
+        },
+        {
+          "library_label": "L8TX_200810_01_E04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452711"
+        },
+        {
+          "library_label": "L8TX_200810_01_F05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452711"
+        },
+        {
+          "library_label": "L8TX_200810_01_F04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452711"
+        },
+        {
+          "library_label": "L8TX_200810_01_G07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452711"
+        },
+        {
+          "library_label": "L8TX_200810_01_G04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452714"
+        },
+        {
+          "library_label": "L8TX_200810_01_E05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452710"
+        },
+        {
+          "library_label": "L8TX_200813_01_B09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452717"
+        },
+        {
+          "library_label": "L8TX_200810_01_D06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452710"
+        },
+        {
+          "library_label": "L8TX_200810_01_A05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452710"
+        },
+        {
+          "library_label": "L8TX_200810_01_H07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452710"
+        },
+        {
+          "library_label": "L8TX_200810_01_G06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452716"
+        },
+        {
+          "library_label": "L8TX_200810_01_B05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452716"
+        },
+        {
+          "library_label": "L8TX_200810_01_H06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452716"
+        },
+        {
+          "library_label": "L8TX_200813_01_C09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452717"
+        },
+        {
+          "library_label": "L8TX_200813_01_D09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452717"
+        },
+        {
+          "library_label": "L8TX_200813_01_F08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452717"
+        },
+        {
+          "library_label": "L8TX_200813_01_G08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-453388"
+        },
+        {
+          "library_label": "L8TX_200813_01_H08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-453388"
+        },
+        {
+          "library_label": "L8TX_200813_01_E09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-453388"
+        },
+        {
+          "library_label": "L8TX_200813_01_F09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-453388"
+        },
+        {
+          "library_label": "L8TX_200813_01_G10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-536274"
+        },
+        {
+          "library_label": "L8TX_200813_01_H10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454398"
+        },
+        {
+          "library_label": "L8TX_200813_01_B12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454398"
+        },
+        {
+          "library_label": "L8TX_200813_01_G09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454398"
+        },
+        {
+          "library_label": "L8TX_200813_01_A11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454398"
+        },
+        {
+          "library_label": "L8TX_200813_01_E11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452709"
+        },
+        {
+          "library_label": "L8TX_200813_01_H11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452709"
+        },
+        {
+          "library_label": "L8TX_200813_01_F11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452709"
+        },
+        {
+          "library_label": "L8TX_200813_01_A12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-452709"
+        },
+        {
+          "library_label": "L8TX_200820_01_H01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-538745"
+        },
+        {
+          "library_label": "L8TX_200820_01_D12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454399"
+        },
+        {
+          "library_label": "L8TX_200820_01_B01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454396"
+        },
+        {
+          "library_label": "L8TX_200820_01_F08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454399"
+        },
+        {
+          "library_label": "L8TX_200820_01_A02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454396"
+        },
+        {
+          "library_label": "L8TX_200820_01_G01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455014"
+        },
+        {
+          "library_label": "L8TX_200820_01_D03",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455014"
+        },
+        {
+          "library_label": "L8TX_200820_01_E03",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454399"
+        },
+        {
+          "library_label": "L8TX_200820_01_G02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455014"
+        },
+        {
+          "library_label": "L8TX_200820_01_G03",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-538745"
+        },
+        {
+          "library_label": "L8TX_200820_01_H02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455012"
+        },
+        {
+          "library_label": "L8TX_200820_01_E12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455012"
+        },
+        {
+          "library_label": "L8TX_200820_01_G12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454399"
+        },
+        {
+          "library_label": "L8TX_200820_01_F02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-538745"
+        },
+        {
+          "library_label": "L8TX_200820_01_H12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455012"
+        },
+        {
+          "library_label": "L8TX_200820_01_E01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454396"
+        },
+        {
+          "library_label": "L8TX_200820_01_F01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-454396"
+        },
+        {
+          "library_label": "L8TX_200820_01_F03",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-538745"
+        },
+        {
+          "library_label": "L8TX_200827_01_A10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455011"
+        },
+        {
+          "library_label": "L8TX_200827_01_H09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455010"
+        },
+        {
+          "library_label": "L8TX_200827_01_D10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455011"
+        },
+        {
+          "library_label": "L8TX_200827_01_G09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-539606"
+        },
+        {
+          "library_label": "L8TX_200827_01_A09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-540565"
+        },
+        {
+          "library_label": "L8TX_200827_01_B10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455011"
+        },
+        {
+          "library_label": "L8TX_200827_01_F10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-455011"
+        },
+        {
+          "library_label": "L8TX_200903_01_H11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-540230"
+        },
+        {
+          "library_label": "L8TX_200903_01_B12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-540565"
+        },
+        {
+          "library_label": "L8TX_200903_01_C01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-539609"
+        },
+        {
+          "library_label": "L8TX_200831_01_H10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-540565"
+        },
+        {
+          "library_label": "L8TX_200903_01_F11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-540566"
+        },
+        {
+          "library_label": "L8TX_200903_01_C12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-540566"
+        },
+        {
+          "library_label": "L8TX_200903_01_A12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-540230"
+        },
+        {
+          "library_label": "L8TX_200910_01_F02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459918"
+        },
+        {
+          "library_label": "L8TX_200909_01_F01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459918"
+        },
+        {
+          "library_label": "L8TX_200910_01_G02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459918"
+        },
+        {
+          "library_label": "L8TX_200909_01_G01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459919"
+        },
+        {
+          "library_label": "L8TX_200910_01_E03",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-459919"
+        },
+        {
+          "library_label": "L8TX_200924_01_F05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-544400"
+        },
+        {
+          "library_label": "L8TX_200924_01_G05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-544400"
+        },
+        {
+          "library_label": "L8TX_200924_01_D05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463235"
+        },
+        {
+          "library_label": "L8TX_200924_01_H05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463235"
+        },
+        {
+          "library_label": "L8TX_200924_01_A06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463235"
+        },
+        {
+          "library_label": "L8TX_200924_01_B06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463235"
+        },
+        {
+          "library_label": "L8TX_200924_01_A05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463232"
+        },
+        {
+          "library_label": "L8TX_200924_01_C06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463232"
+        },
+        {
+          "library_label": "L8TX_200924_01_E05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463232"
+        },
+        {
+          "library_label": "L8TX_201001_01_E07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464756"
+        },
+        {
+          "library_label": "L8TX_201001_01_B08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463229"
+        },
+        {
+          "library_label": "L8TX_201001_01_A09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464759"
+        },
+        {
+          "library_label": "L8TX_201001_01_F07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464759"
+        },
+        {
+          "library_label": "L8TX_201001_01_H07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463230"
+        },
+        {
+          "library_label": "L8TX_201001_01_C07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463230"
+        },
+        {
+          "library_label": "L8TX_201001_01_A08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463230"
+        },
+        {
+          "library_label": "L8TX_201001_01_H08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463229"
+        },
+        {
+          "library_label": "L8TX_201001_01_E08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463229"
+        },
+        {
+          "library_label": "L8TX_201001_01_G07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464759"
+        },
+        {
+          "library_label": "L8TX_201001_01_B09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464758"
+        },
+        {
+          "library_label": "L8TX_201001_01_C09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464758"
+        },
+        {
+          "library_label": "L8TX_201001_01_C08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464758"
+        },
+        {
+          "library_label": "L8TX_201002_01_D09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464759"
+        },
+        {
+          "library_label": "L8TX_201002_01_G09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-463230"
+        },
+        {
+          "library_label": "L8TX_201002_01_H09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464758"
+        },
+        {
+          "library_label": "L8TX_201002_01_E09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464751"
+        },
+        {
+          "library_label": "L8TX_201002_01_F09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464751"
+        },
+        {
+          "library_label": "L8TX_201008_01_B12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464753"
+        },
+        {
+          "library_label": "L8TX_201008_01_A11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464755"
+        },
+        {
+          "library_label": "L8TX_201009_01_B01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464755"
+        },
+        {
+          "library_label": "L8TX_201008_01_D10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464753"
+        },
+        {
+          "library_label": "L8TX_201008_01_E10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464753"
+        },
+        {
+          "library_label": "L8TX_201008_01_F10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546762"
+        },
+        {
+          "library_label": "L8TX_201009_01_A01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464755"
+        },
+        {
+          "library_label": "L8TX_201008_01_F11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464755"
+        },
+        {
+          "library_label": "L8TX_201009_01_C01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464325"
+        },
+        {
+          "library_label": "L8TX_201008_01_G11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464325"
+        },
+        {
+          "library_label": "L8TX_201008_01_H11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464325"
+        },
+        {
+          "library_label": "L8TX_201008_01_A12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-464325"
+        },
+        {
+          "library_label": "L8TX_201016_01_B04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546892"
+        },
+        {
+          "library_label": "L8TX_201015_01_E03",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546799"
+        },
+        {
+          "library_label": "L8TX_201015_01_H02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546799"
+        },
+        {
+          "library_label": "L8TX_201015_01_F02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546799"
+        },
+        {
+          "library_label": "L8TX_201015_01_A03",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546799"
+        },
+        {
+          "library_label": "L8TX_201016_01_E04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546895"
+        },
+        {
+          "library_label": "L8TX_201016_01_F04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546812"
+        },
+        {
+          "library_label": "L8TX_201016_01_C04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546812"
+        },
+        {
+          "library_label": "L8TX_201016_01_G04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546812"
+        },
+        {
+          "library_label": "L8TX_201023_01_A08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468791"
+        },
+        {
+          "library_label": "L8TX_201022_01_E06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546813"
+        },
+        {
+          "library_label": "L8TX_201022_01_D07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468791"
+        },
+        {
+          "library_label": "L8TX_201022_01_H07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468791"
+        },
+        {
+          "library_label": "L8TX_201022_01_A07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468792"
+        },
+        {
+          "library_label": "L8TX_201023_01_C09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468792"
+        },
+        {
+          "library_label": "L8TX_201023_01_F09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468792"
+        },
+        {
+          "library_label": "L8TX_201022_01_E07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468792"
+        },
+        {
+          "library_label": "L8TX_201023_01_C08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468792"
+        },
+        {
+          "library_label": "L8TX_201023_01_D08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468791"
+        },
+        {
+          "library_label": "L8TX_201022_01_F06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546813"
+        },
+        {
+          "library_label": "L8TX_201022_01_G06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546813"
+        },
+        {
+          "library_label": "L8TX_201022_01_C06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-546813"
+        },
+        {
+          "library_label": "L8TX_201022_01_D06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-547122"
+        },
+        {
+          "library_label": "L8TX_201023_01_H09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468791"
+        },
+        {
+          "library_label": "L8TX_201023_01_B08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-468791"
+        },
+        {
+          "library_label": "L8TX_201030_01_F11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-549927"
+        },
+        {
+          "library_label": "L8TX_201029_01_G10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-549927"
+        },
+        {
+          "library_label": "L8TX_201029_01_B10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-549928"
+        },
+        {
+          "library_label": "L8TX_201030_01_A12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-548212"
+        },
+        {
+          "library_label": "L8TX_201029_01_C10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-548212"
+        },
+        {
+          "library_label": "L8TX_201030_01_C12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-550850"
+        },
+        {
+          "library_label": "L8TX_201029_01_H10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-549928"
+        },
+        {
+          "library_label": "L8TX_201029_01_A11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-548212"
+        },
+        {
+          "library_label": "L8TX_201029_01_B11",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-548212"
+        },
+        {
+          "library_label": "L8TX_201029_01_A10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-550850"
+        },
+        {
+          "library_label": "L8TX_201106_01_D03",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-550848"
+        },
+        {
+          "library_label": "L8TX_201106_01_D04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-550848"
+        },
+        {
+          "library_label": "L8TX_201105_01_H02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-550848"
+        },
+        {
+          "library_label": "L8TX_201105_01_A02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-550848"
+        },
+        {
+          "library_label": "L8TX_201105_01_B02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551639"
+        },
+        {
+          "library_label": "L8TX_201106_01_C04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551016"
+        },
+        {
+          "library_label": "L8TX_201105_01_H01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551016"
+        },
+        {
+          "library_label": "L8TX_201106_01_E04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551016"
+        },
+        {
+          "library_label": "L8TX_201106_01_H12",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551016"
+        },
+        {
+          "library_label": "L8TX_201112_01_E05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551629"
+        },
+        {
+          "library_label": "L8TX_201112_01_A06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551629"
+        },
+        {
+          "library_label": "L8TX_201113_01_A07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-550468"
+        },
+        {
+          "library_label": "L8TX_201113_01_G06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551628"
+        },
+        {
+          "library_label": "L8TX_201112_01_A05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551629"
+        },
+        {
+          "library_label": "L8TX_201112_01_H05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551629"
+        },
+        {
+          "library_label": "L8TX_201113_01_F06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-550468"
+        },
+        {
+          "library_label": "L8TX_201113_01_E06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551628"
+        },
+        {
+          "library_label": "L8TX_201112_01_H04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551628"
+        },
+        {
+          "library_label": "L8TX_201112_01_G05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-551628"
+        },
+        {
+          "library_label": "L8TX_201119_01_A08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-553676"
+        },
+        {
+          "library_label": "L8TX_201119_01_D08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-553676"
+        },
+        {
+          "library_label": "L8TX_201120_01_F09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-553676"
+        },
+        {
+          "library_label": "L8TX_201120_01_B10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-553676"
+        },
+        {
+          "library_label": "L8TX_201120_01_C10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-553672"
+        },
+        {
+          "library_label": "L8TX_201119_01_A09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-553672"
+        },
+        {
+          "library_label": "L8TX_201119_01_E08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-553672"
+        },
+        {
+          "library_label": "L8TX_201120_01_G09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-553679"
+        },
+        {
+          "library_label": "L8TX_201204_01_H01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-554815"
+        },
+        {
+          "library_label": "L8TX_201217_01_F06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-556848"
+        },
+        {
+          "library_label": "L8TX_210304_01_F01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-566076"
+        },
+        {
+          "library_label": "L8TX_210325_01_H07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-568464"
+        },
+        {
+          "library_label": "L8TX_210408_01_H10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-499307"
+        },
+        {
+          "library_label": "L8TX_210408_01_C10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-499307"
+        },
+        {
+          "library_label": "L8TX_210624_01_H03",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-512026"
+        },
+        {
+          "library_label": "L8TX_210701_01_H04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-511460"
+        },
+        {
+          "library_label": "L8TX_210701_01_E06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-511460"
+        },
+        {
+          "library_label": "L8TX_210701_01_C07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-511895"
+        },
+        {
+          "library_label": "L8TX_210701_01_G04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-511457"
+        },
+        {
+          "library_label": "L8TX_210701_01_A05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-511457"
+        },
+        {
+          "library_label": "L8TX_210701_01_F07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-512026"
+        },
+        {
+          "library_label": "L8TX_210701_01_C06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-511895"
+        },
+        {
+          "library_label": "L8TX_210708_01_F08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-512279"
+        },
+        {
+          "library_label": "L8TX_210708_01_G08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-512279"
+        },
+        {
+          "library_label": "L8TX_210708_01_C08",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-513431"
+        },
+        {
+          "library_label": "L8TX_210805_01_F01",
+          "donor_label": "C57BL/6J-592557"
+        },
+        {
+          "library_label": "L8TX_210805_01_H01",
+          "donor_label": "C57BL/6J-592558"
+        },
+        {
+          "library_label": "L8TX_211216_01_D01",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-604611"
+        },
+        {
+          "library_label": "L8TX_211216_01_D04",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-604611"
+        },
+        {
+          "library_label": "L8TX_220106_03_F09",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-606115"
+        },
+        {
+          "library_label": "L8TX_220106_03_B10",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-606115"
+        },
+        {
+          "library_label": "L8TX_220120_01_D02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-608855"
+        },
+        {
+          "library_label": "L8TX_220120_01_A02",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-608855"
+        },
+        {
+          "library_label": "L8TX_220331_01_D05",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-618176"
+        },
+        {
+          "library_label": "L8TX_220407_01_E06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-619870"
+        },
+        {
+          "library_label": "L8TX_220407_01_D06",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-619870"
+        },
+        {
+          "library_label": "L8TX_220421_01_G07",
+          "donor_label": "Snap25-IRES2-Cre;Ai14-621471"
+        }
+      ]
+    }
+  },
+  "limitations": "Donor and library tables only; actual independent donor counts per matched cell type and region require cell metadata and pooling audit. No expression outcomes inspected."
+}
