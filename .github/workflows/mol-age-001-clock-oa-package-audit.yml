@@ -1,0 +1,45 @@
+name: MOL-AGE-001 clock OA package audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-clock-oa-package-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,xml.etree.ElementTree as ET,tarfile,zipfile,io,json,hashlib,csv
+          url="https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=PMC12341818"
+          with urllib.request.urlopen(url,timeout=45) as f:xml=f.read(1000000)
+          root=ET.fromstring(xml)
+          links=[x.attrib for x in root.iter("link")]
+          print(json.dumps({"oa_links":links}))
+          link=next(x["href"] for x in links if x.get("format")=="tgz")
+          link=link.replace("ftp://ftp.ncbi.nlm.nih.gov/","https://ftp.ncbi.nlm.nih.gov/")
+          assert link.startswith("https://ftp.ncbi.nlm.nih.gov/")
+          with urllib.request.urlopen(link,timeout=90) as f:b=f.read(150000001)
+          assert len(b)<=150000000
+          panel="Cnr1 Cnr2 Dagla Daglb Napepld Faah Mgll Abhd6 Abhd12".split()
+          out={"package":link,"sha256":hashlib.sha256(b).hexdigest(),"members":[],"tables":[]}
+          def inspect(n,raw,depth=0):
+              if n.lower().endswith(".zip") and depth<2:
+                  with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                      for x in z.infolist():
+                          out["members"].append(x.filename)
+                          if not x.is_dir() and x.file_size<=30000000:inspect(x.filename,z.read(x),depth+1)
+              elif n.lower().endswith((".csv",".tsv")):
+                  rows=list(csv.reader(io.StringIO(raw.decode("utf-8-sig")),delimiter="\t" if n.lower().endswith(".tsv") else ","))
+                  hits={g:sum(any(v.strip().casefold()==g.casefold() for v in r) for r in rows) for g in panel}
+                  out["tables"].append({"name":n,"sha256":hashlib.sha256(raw).hexdigest(),"rows":len(rows),"header":rows[:2],"exact_field_hits":hits})
+          with tarfile.open(fileobj=io.BytesIO(b),mode="r:gz") as t:
+              for m in t:
+                  out["members"].append(m.name)
+                  if m.isfile() and m.size<=30000000 and m.name.lower().endswith((".zip",".csv",".tsv")):inspect(m.name,t.extractfile(m).read())
+          print(json.dumps(out,indent=2))
+          assert out["tables"],"No CSV/TSV supplements found; inspect package inventory"
+          PY
