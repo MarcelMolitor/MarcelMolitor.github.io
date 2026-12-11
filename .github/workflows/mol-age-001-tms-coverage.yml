@@ -17,7 +17,7 @@ jobs:
       - run: |
           python -m pip install h5py==3.11.0 numpy==1.26.4
           curl -fL --max-time 900 --max-filesize 1200000000 -o facs.h5ad.gz https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4505nnn/GSM4505405/suppl/GSM4505405_tabula-muris-senis-facs-official-raw-obj.h5ad.gz
-          sha256sum facs.h5ad.gz
+          echo '813be16230f8c4e23aefb9fe26385503074f7ee7492c882a4dba185733835030  facs.h5ad.gz' | sha256sum -c -
           gzip -d facs.h5ad.gz
           python - <<'PY'
           import h5py,json,collections,numpy as np
@@ -29,14 +29,18 @@ jobs:
               for prefix in ("","raw/"):
                   if prefix+"var" not in f or prefix+"X" not in f: continue
                   v=f[prefix+"var"]
-                  idx=v.attrs.get("_index","_index")
-                  if isinstance(idx,bytes):idx=idx.decode()
-                  if idx not in v: idx=next((k for k in ("index","_index","gene_symbol","gene_symbols") if k in v),None)
-                  assert idx is not None,list(v)
-                  genes=strings(v[idx])
+                  if isinstance(v,h5py.Dataset):
+                      candidates={k:strings(v[k]) for k in v.dtype.names or () if v.dtype[k].kind in ("S","O","U")}
+                      keys=list(v.dtype.names or ())
+                  else:
+                      candidates={k:strings(v[k]) for k in v if isinstance(v[k],h5py.Dataset) and v[k].ndim==1 and v[k].dtype.kind in ("S","O","U")}
+                      keys=list(v)
+                  matches={k:{g:a.count(g) for g in panel} for k,a in candidates.items()}
+                  idx=max(matches,key=lambda k:sum(n==1 for n in matches[k].values())) if matches else None
                   x=f[prefix+"X"]
-                  out["matrices"][prefix or "X"]={"var_keys":list(v),"index":idx,"genes":len(genes),"panel_occurrences":{g:genes.count(g) for g in panel},"matrix_shape":list(map(int,x.shape if isinstance(x,h5py.Dataset) else x.attrs.get("shape",[])))}
-              out["obs_keys"]=list(f["obs"])
+                  out["matrices"][prefix or "X"]={"var_keys":keys,"index":idx,"genes":len(candidates[idx]) if idx else None,"panel_occurrences":matches[idx] if idx else {},"candidate_matches":matches,"matrix_shape":list(map(int,x.shape if isinstance(x,h5py.Dataset) else x.attrs.get("shape",x.attrs.get("h5sparse_shape",[]))))}
+              obs=f["obs"]
+              out["obs_keys"]=list(obs.dtype.names or ()) if isinstance(obs,h5py.Dataset) else list(obs)
               out["limitations"]="Schema and panel coverage only. No age-expression effects inspected. Verify raw counts, metadata join and batch before modeling."
               print(json.dumps(out,indent=2))
           PY
