@@ -1,0 +1,330 @@
+{
+  "source_run": 48745277555,
+  "groups": {
+    "WT": [
+      {
+        "depth_percentile_cap": 100,
+        "cap_umi": 134290,
+        "subset": "QC200",
+        "threshold": 1,
+        "n": 3137,
+        "cnr2": 952,
+        "gpr55": 6,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 100,
+        "cap_umi": 134290,
+        "subset": "QC200",
+        "threshold": 2,
+        "n": 3137,
+        "cnr2": 400,
+        "gpr55": 2,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 100,
+        "cap_umi": 134290,
+        "subset": "core5",
+        "threshold": 1,
+        "n": 2390,
+        "cnr2": 795,
+        "gpr55": 1,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 100,
+        "cap_umi": 134290,
+        "subset": "core5",
+        "threshold": 2,
+        "n": 2390,
+        "cnr2": 345,
+        "gpr55": 0,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 99,
+        "cap_umi": 56111.19999999995,
+        "subset": "QC200",
+        "threshold": 1,
+        "n": 3105,
+        "cnr2": 921,
+        "gpr55": 6,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 99,
+        "cap_umi": 56111.19999999995,
+        "subset": "QC200",
+        "threshold": 2,
+        "n": 3105,
+        "cnr2": 375,
+        "gpr55": 2,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 99,
+        "cap_umi": 56111.19999999995,
+        "subset": "core5",
+        "threshold": 1,
+        "n": 2358,
+        "cnr2": 764,
+        "gpr55": 1,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 99,
+        "cap_umi": 56111.19999999995,
+        "subset": "core5",
+        "threshold": 2,
+        "n": 2358,
+        "cnr2": 320,
+        "gpr55": 0,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 95,
+        "cap_umi": 31567.999999999975,
+        "subset": "QC200",
+        "threshold": 1,
+        "n": 2980,
+        "cnr2": 834,
+        "gpr55": 6,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 95,
+        "cap_umi": 31567.999999999975,
+        "subset": "QC200",
+        "threshold": 2,
+        "n": 2980,
+        "cnr2": 322,
+        "gpr55": 2,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 95,
+        "cap_umi": 31567.999999999975,
+        "subset": "core5",
+        "threshold": 1,
+        "n": 2240,
+        "cnr2": 681,
+        "gpr55": 1,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 95,
+        "cap_umi": 31567.999999999975,
+        "subset": "core5",
+        "threshold": 2,
+        "n": 2240,
+        "cnr2": 270,
+        "gpr55": 0,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 90,
+        "cap_umi": 23941.600000000006,
+        "subset": "QC200",
+        "threshold": 1,
+        "n": 2823,
+        "cnr2": 755,
+        "gpr55": 5,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 90,
+        "cap_umi": 23941.600000000006,
+        "subset": "QC200",
+        "threshold": 2,
+        "n": 2823,
+        "cnr2": 286,
+        "gpr55": 2,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 90,
+        "cap_umi": 23941.600000000006,
+        "subset": "core5",
+        "threshold": 1,
+        "n": 2101,
+        "cnr2": 610,
+        "gpr55": 1,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 90,
+        "cap_umi": 23941.600000000006,
+        "subset": "core5",
+        "threshold": 2,
+        "n": 2101,
+        "cnr2": 239,
+        "gpr55": 0,
+        "both": 0
+      }
+    ],
+    "KO": [
+      {
+        "depth_percentile_cap": 100,
+        "cap_umi": 160220,
+        "subset": "QC200",
+        "threshold": 1,
+        "n": 2716,
+        "cnr2": 1001,
+        "gpr55": 8,
+        "both": 1
+      },
+      {
+        "depth_percentile_cap": 100,
+        "cap_umi": 160220,
+        "subset": "QC200",
+        "threshold": 2,
+        "n": 2716,
+        "cnr2": 513,
+        "gpr55": 3,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 100,
+        "cap_umi": 160220,
+        "subset": "core5",
+        "threshold": 1,
+        "n": 1925,
+        "cnr2": 811,
+        "gpr55": 3,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 100,
+        "cap_umi": 160220,
+        "subset": "core5",
+        "threshold": 2,
+        "n": 1925,
+        "cnr2": 433,
+        "gpr55": 1,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 99,
+        "cap_umi": 76590.19999999975,
+        "subset": "QC200",
+        "threshold": 1,
+        "n": 2688,
+        "cnr2": 973,
+        "gpr55": 8,
+        "both": 1
+      },
+      {
+        "depth_percentile_cap": 99,
+        "cap_umi": 76590.19999999975,
+        "subset": "QC200",
+        "threshold": 2,
+        "n": 2688,
+        "cnr2": 486,
+        "gpr55": 3,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 99,
+        "cap_umi": 76590.19999999975,
+        "subset": "core5",
+        "threshold": 1,
+        "n": 1897,
+        "cnr2": 783,
+        "gpr55": 3,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 99,
+        "cap_umi": 76590.19999999975,
+        "subset": "core5",
+        "threshold": 2,
+        "n": 1897,
+        "cnr2": 406,
+        "gpr55": 1,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 95,
+        "cap_umi": 34415.25,
+        "subset": "QC200",
+        "threshold": 1,
+        "n": 2580,
+        "cnr2": 882,
+        "gpr55": 8,
+        "both": 1
+      },
+      {
+        "depth_percentile_cap": 95,
+        "cap_umi": 34415.25,
+        "subset": "QC200",
+        "threshold": 2,
+        "n": 2580,
+        "cnr2": 414,
+        "gpr55": 3,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 95,
+        "cap_umi": 34415.25,
+        "subset": "core5",
+        "threshold": 1,
+        "n": 1790,
+        "cnr2": 693,
+        "gpr55": 3,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 95,
+        "cap_umi": 34415.25,
+        "subset": "core5",
+        "threshold": 2,
+        "n": 1790,
+        "cnr2": 335,
+        "gpr55": 1,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 90,
+        "cap_umi": 25598,
+        "subset": "QC200",
+        "threshold": 1,
+        "n": 2444,
+        "cnr2": 804,
+        "gpr55": 7,
+        "both": 1
+      },
+      {
+        "depth_percentile_cap": 90,
+        "cap_umi": 25598,
+        "subset": "QC200",
+        "threshold": 2,
+        "n": 2444,
+        "cnr2": 363,
+        "gpr55": 2,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 90,
+        "cap_umi": 25598,
+        "subset": "core5",
+        "threshold": 1,
+        "n": 1661,
+        "cnr2": 618,
+        "gpr55": 3,
+        "both": 0
+      },
+      {
+        "depth_percentile_cap": 90,
+        "cap_umi": 25598,
+        "subset": "core5",
+        "threshold": 2,
+        "n": 1661,
+        "cnr2": 287,
+        "gpr55": 1,
+        "both": 0
+      }
+    ]
+  },
+  "limitations": "Descriptive upper-depth sensitivity; caps computed in QC200 within each library. Exclusions do not diagnose doublets. Two pooled libraries, not biological replicates."
+}
