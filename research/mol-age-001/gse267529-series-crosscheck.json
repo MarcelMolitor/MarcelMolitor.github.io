@@ -1,0 +1,153 @@
+{
+  "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE267529",
+  "source_access_date": "2026-12-11",
+  "mapping_blob": "81ca6019b87df6a69a7cef49dd7066f14e931b44",
+  "series_titles_checked": 20,
+  "matching": 20,
+  "checks": [
+    {
+      "geo_accession": "GSM8268247",
+      "age_months": 25,
+      "sex": "female",
+      "mouse_number": 1,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268248",
+      "age_months": 25,
+      "sex": "female",
+      "mouse_number": 2,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268249",
+      "age_months": 25,
+      "sex": "female",
+      "mouse_number": 3,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268250",
+      "age_months": 25,
+      "sex": "female",
+      "mouse_number": 4,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268251",
+      "age_months": 25,
+      "sex": "female",
+      "mouse_number": 5,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268252",
+      "age_months": 25,
+      "sex": "male",
+      "mouse_number": 1,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268253",
+      "age_months": 25,
+      "sex": "male",
+      "mouse_number": 2,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268254",
+      "age_months": 25,
+      "sex": "male",
+      "mouse_number": 3,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268255",
+      "age_months": 25,
+      "sex": "male",
+      "mouse_number": 4,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268256",
+      "age_months": 25,
+      "sex": "male",
+      "mouse_number": 5,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268257",
+      "age_months": 4,
+      "sex": "female",
+      "mouse_number": 1,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268258",
+      "age_months": 4,
+      "sex": "female",
+      "mouse_number": 2,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268259",
+      "age_months": 4,
+      "sex": "female",
+      "mouse_number": 3,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268260",
+      "age_months": 4,
+      "sex": "female",
+      "mouse_number": 4,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268261",
+      "age_months": 4,
+      "sex": "female",
+      "mouse_number": 5,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268262",
+      "age_months": 4,
+      "sex": "male",
+      "mouse_number": 1,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268263",
+      "age_months": 4,
+      "sex": "male",
+      "mouse_number": 2,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268264",
+      "age_months": 4,
+      "sex": "male",
+      "mouse_number": 3,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268265",
+      "age_months": 4,
+      "sex": "male",
+      "mouse_number": 4,
+      "matched": true
+    },
+    {
+      "geo_accession": "GSM8268266",
+      "age_months": 4,
+      "sex": "male",
+      "mouse_number": 5,
+      "matched": true
+    }
+  ],
+  "full_individual_metadata_verified": false,
+  "batch_verified": false,
+  "inference_authorized": false,
+  "limitations": "Series-level titles support group and mouse number, not technical batch or independent verification of every GSM description. No gene expression effects inspected."
+}
