@@ -1,0 +1,43 @@
+{
+  "source": "mol-ecs-002-cnr2-read-detail-results-2026-12-11.json",
+  "encoding": "Phred+33",
+  "rows": [
+    {
+      "spot": "SRR27484501.7964",
+      "mean_barcode_phred": 36.6875,
+      "mean_umi_phred": 39.75,
+      "min_barcode_phred": 30,
+      "min_umi_phred": 37,
+      "raw_barcode": "GGAATCTAGATTAGCA",
+      "raw_umi": "TTAAATTCTTCA"
+    },
+    {
+      "spot": "SRR27484501.7692",
+      "mean_barcode_phred": 35.5625,
+      "mean_umi_phred": 37,
+      "min_barcode_phred": 24,
+      "min_umi_phred": 26,
+      "raw_barcode": "TCTGTCGAGAAGCGGG",
+      "raw_umi": "CTAGAGGATGAG"
+    },
+    {
+      "spot": "SRR27484501.59430",
+      "mean_barcode_phred": 36.4375,
+      "mean_umi_phred": 34.916666666666664,
+      "min_barcode_phred": 33,
+      "min_umi_phred": 31,
+      "raw_barcode": "CTGGTCTTCACCCTGT",
+      "raw_umi": "CCGTCCGTTCTG"
+    },
+    {
+      "spot": "SRR27484501.11589",
+      "mean_barcode_phred": 36.25,
+      "mean_umi_phred": 36.75,
+      "min_barcode_phred": 30,
+      "min_umi_phred": 29,
+      "raw_barcode": "TTGAACGTCAAGGTGG",
+      "raw_umi": "TGAGGTAATGGG"
+    }
+  ],
+  "limitations": "Raw sequencing quality does not establish whitelist membership, called cell status, or allele origin."
+}
