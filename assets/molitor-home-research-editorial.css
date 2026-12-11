@@ -384,3 +384,63 @@ body>footer a:focus-visible{outline:3px solid #a8d1ff!important;outline-offset:3
  body main.wrap>.home-intro .molitor-international-links>a{min-height:46px}
  body main.wrap>.home-intro .intro-heading h1{font-size:clamp(24px,8vw,29px)!important}
 }
+
+/* MOLITOR Research: align research paths, evidence figures and tool navigation. */
+body main.wrap>.home-intro :is(.molitor-intro-paths,.molitor-international-links)>a:focus-visible,
+body main.wrap>.home-intro .molitor-hero-actions>a:focus-visible,
+body main.wrap>.molitor-research-update .mru-links>a:focus-visible,
+body main.wrap>.software-spotlight :is(nav,.spotlight-actions) a:focus-visible{
+ outline:3px solid var(--home-action);outline-offset:3px
+}
+body main.wrap>.home-intro :is(.molitor-intro-paths,.molitor-international-links)>a:hover{
+ border-color:var(--home-teal)!important;background:var(--home-soft)!important
+}
+body main.wrap>.molitor-research-update .mru-metrics{
+ min-width:0;gap:10px;align-content:start
+}
+body main.wrap>.molitor-research-update .mru-metrics>div{
+ min-width:0;padding:clamp(10px,1.5vw,18px)
+}
+body main.wrap>.molitor-research-update .mru-metrics strong{
+ font-size:clamp(1.125rem,1.9vw,1.65rem);line-height:1.22;letter-spacing:-.025em;
+ font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+}
+body main.wrap>.software-spotlight>nav{
+ display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;
+ margin-block:18px 20px
+}
+body main.wrap>.software-spotlight>nav a{text-underline-offset:3px}
+body main.wrap>.software-spotlight .spotlight-actions{
+ display:flex;flex-wrap:wrap;align-items:stretch;gap:8px
+}
+body main.wrap>.software-spotlight .spotlight-actions a{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:44px;min-width:0;padding:10px 16px;text-align:center;
+ font-size:.875rem;line-height:1.35;white-space:normal;
+ border:1px solid var(--home-border)!important;color:var(--home-action)!important;
+ background:#fff!important;box-shadow:none!important
+}
+body main.wrap>.software-spotlight .spotlight-actions a:hover{
+ background:var(--home-soft)!important;border-color:var(--home-action)!important
+}
+body main.wrap>.software-spotlight #ecs-program-directions{
+ grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch
+}
+@media(min-width:601px) and (max-width:799px){
+ body main.wrap>.home-intro :is(.molitor-intro-paths,.molitor-international-links){
+  grid-template-columns:repeat(2,minmax(0,1fr))!important
+ }
+ body main.wrap>.home-intro :is(.molitor-intro-paths,.molitor-international-links)>a:last-child{grid-column:1/-1}
+}
+@media(max-width:999px){
+ body main.wrap>.molitor-research-update{grid-template-columns:minmax(0,1fr)}
+ body main.wrap>.software-spotlight #ecs-program-directions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ body main.wrap>.software-spotlight #ecs-program-directions{grid-template-columns:minmax(0,1fr)}
+ body main.wrap>.software-spotlight>nav{row-gap:10px;margin-block:12px 16px}
+}
+@media(max-width:520px){
+ body main.wrap>.molitor-research-update .mru-metrics{grid-template-columns:minmax(0,1fr)}
+ body main.wrap>.software-spotlight .spotlight-actions a{flex:1 1 100%}
+}
