@@ -1,0 +1,30 @@
+name: MOL-AGE-001 recount matrix audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-recount-matrix-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,gzip,hashlib,json,re,collections
+          url="https://recount-opendata.s3.amazonaws.com/recount3/release/mouse/data_sources/sra/gene_sums/08/SRP187108/sra.gene_sums.SRP187108.M023.gz"
+          with urllib.request.urlopen(url,timeout=60) as f:b=f.read(5000001)
+          assert len(b)<=5000000
+          lines=gzip.decompress(b).decode().splitlines()
+          comments=[l for l in lines if l.startswith("#")]
+          rows=[l.split("\t") for l in lines if l and not l.startswith("#")]
+          header=rows[0]; data=rows[1:]
+          panel=dict(zip(["Cnr1","Cnr2","Dagla","Daglb","Napepld","Faah","Mgll","Abhd6","Abhd12"],["44288","62585","35735","39206","44968","34171","33174","25277","32046"]))
+          ids=collections.Counter(r[0].split(".")[0] for r in data)
+          expected={f"SRR{i}" for i in range(8647131,8647147)}
+          observed=set(re.findall(r"SRR[0-9]+"," ".join(header)))
+          out={"source":url,"sha256":hashlib.sha256(b).hexdigest(),"compressed_bytes":len(b),"comments":comments[:10],"header":header,"gene_rows":len(data),"row_widths":dict(collections.Counter(map(len,data))),"duplicate_base_gene_ids":sum(n>1 for n in ids.values()),"panel_coverage":{g:ids["ENSMUSG000000"+i] for g,i in panel.items()},"expected_runs":sorted(expected),"matched_runs":sorted(expected&observed),"missing_runs":sorted(expected-observed),"extra_runs":sorted(observed-expected),"limitation":"Identifiers and shape only. Coverage sums are not original raw read counts. No age-specific expression comparisons or model fitting."}
+          print(json.dumps(out,indent=2))
+          PY
