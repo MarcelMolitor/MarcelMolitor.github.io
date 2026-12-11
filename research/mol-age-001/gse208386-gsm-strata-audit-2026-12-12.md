@@ -175,3 +175,29 @@ No animal-level cross-assay pairing has been established. A defensible integrati
 
 ### Boundary
 These are design and provenance findings from GEO sample/series records. No raw FASTQ, count matrix, peak count matrix, differential expression or differential accessibility was reanalyzed in this update.
+
+
+## Correction addendum — distinguish GEO libraries from biological replicates (2026-12-12)
+
+This correction supersedes the earlier inference that six scRNA-seq GSM records imply n=1 biological replicate per age-treatment cell.
+
+### scRNA-seq: reporting summary states five mice per group
+The Nature reporting summary states: **for scRNA-seq (except the separate 3xDR-versus-control brain-cell experiment), each group contains five biological replicates (mice)**. This applies to the microglia scRNA-seq experiment associated with GSE207932. However, the GEO series contains six GSM records—one per age-treatment cell—and the sample records alone do not show how the five mice per group map to the deposited library (e.g. pooled input, multiplexing, or another aggregation scheme).
+
+**Correct interpretation:** the study reports five biological mice per group, but the public GEO sample/library representation does not yet expose five separately identifiable sample-level replicates per cell. Do not claim n=1 mouse per cell, and do not assume that individual mouse identities or replicate-level matrices are recoverable from the six GSMs. Before pseudobulk or differential-expression reanalysis, resolve the five-mouse-to-library mapping from the methods, raw SRA metadata and any sample/library design files. If mice were pooled into one library per cell, individual-mouse variance cannot be reconstructed from that pooled library. Cell-level tests still cannot be used as a substitute for biological replication.
+
+### ATAC-seq: two pooled libraries, not two individual mice
+The article explicitly states that microglia from **five mice were pooled into two ATAC-seq libraries**, with **2–3 mice per library**. Thus GEO's two libraries per age-treatment cell represent two pooled biological samples, not two single-animal replicates. This supports an exploratory library-level comparison, but animal-level variance is not estimable from the pooled material and the effective independent unit is the pool/library.
+
+### LPS timing: distinguish the article from GEO wording
+The article methods report systemic LPS at **0.5 mg/kg intraperitoneally** and euthanasia **2 hours after administration**. The GSE208346 GEO series overview describes PBS/LPS administration for **1.5 hours**. These descriptions are not identical; retain both source statements and resolve the exact interval used for each assay from the detailed protocol rather than silently harmonizing them.
+
+### Bulk RNA-seq replication
+The article's Fig. 4 reports n=3–5 mice for the female age-matched LPS/PBS bulk comparison. The exact GEO sample counts in the shared-age subset (PBS 4/5/3; LPS 3/5/3 at 3/14/24 months) align with that scale, but animal identity and any pooling must still be confirmed per GSM/BioSample/SRA record.
+
+### Updated assay interpretation
+- **Bulk:** strongest candidate for sample-level inference, subject to count-matrix scale, sample provenance and batch audit.
+- **scRNA:** five biological mice per group are reported in the paper, but the public GEO six-library structure does not yet reveal replicate-level identities; resolve before inferential reanalysis.
+- **ATAC:** two pooled libraries per group/cell, each representing 2–3 mice; exploratory pool-level evidence only.
+
+No new expression or accessibility reanalysis was performed in this correction.
