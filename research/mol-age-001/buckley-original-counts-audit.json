@@ -1,0 +1,182 @@
+{
+  "source_run": 48870630532,
+  "job": 150285821821,
+  "source_md5": "d8951215916a253626a7f5b9f50b7582",
+  "audit": {
+    "object_class": "Seurat",
+    "assays": [
+      "RNA",
+      "LMO",
+      "SCT"
+    ],
+    "metadata_columns": [
+      "orig.ident",
+      "nCount_RNA",
+      "nFeature_RNA",
+      "percent.mt",
+      "seurat_clusters",
+      "nCount_LMO",
+      "nFeature_LMO",
+      "LMO_maxID",
+      "LMO_secondID",
+      "LMO_margin",
+      "LMO_classification",
+      "LMO_classification.global",
+      "hash.ID",
+      "nCount_SCT",
+      "nFeature_SCT",
+      "Celltype",
+      "Celltype.LowRes",
+      "Age",
+      "S.Score",
+      "G2M.Score",
+      "Phase",
+      "SCT_snn_res.0.5",
+      "SCT_snn_res.0.2",
+      "SCT_snn_res.0.1",
+      "SCT_snn_res.0.15",
+      "SCT_snn_res.0.18",
+      "SCT_snn_res.0.19",
+      "SCT_snn_res.0.17",
+      "SCT_snn_res.0.3",
+      "SCT_snn_res.0.4",
+      "Prolif_Lineage_Fraction_of_SVZ"
+    ],
+    "cells": 21458,
+    "rna_shape": [
+      31053,
+      21458
+    ],
+    "panel_exact": {
+      "Cnr1": 1,
+      "Cnr2": 1,
+      "Dagla": 1,
+      "Daglb": 1,
+      "Napepld": 1,
+      "Faah": 1,
+      "Mgll": 1,
+      "Abhd6": 1,
+      "Abhd12": 1
+    },
+    "counts_audit": {
+      "stored_values": 46747719,
+      "finite": true,
+      "nonnegative": true,
+      "integer_valued": true
+    },
+    "metadata_summary": {
+      "orig.ident": {
+        "unique": 4,
+        "counts": {
+          "Batch-1": 4245,
+          "Batch-2": 4194,
+          "Batch-3": 9401,
+          "Batch-4": 3618
+        }
+      },
+      "Celltype": {
+        "unique": 16,
+        "counts": {
+          "Microglia": 3844,
+          "Oligodendro_1": 3107,
+          "Neuroblast_2": 2801,
+          "Astrocyte_qNSC": 2756,
+          "aNSC_NPC_2": 1665,
+          "Neuroblast_1": 1540,
+          "Oligodendro_3": 1475,
+          "Oligodendro_2": 1361,
+          "Endothelial": 939,
+          "aNSC_NPC_1": 731,
+          "Mural": 434,
+          "OPC": 274,
+          "Macrophage": 268,
+          "Neuron": 156,
+          "Ependymal": 107,
+          "Doublet": 0
+        }
+      },
+      "Celltype.LowRes": {
+        "unique": 12,
+        "counts": {
+          "Microglia": 3844,
+          "Oligodendro": 5943,
+          "Neuroblast": 4341,
+          "Astrocyte_qNSC": 2756,
+          "aNSC_NPC": 2396,
+          "Endothelial": 939,
+          "Mural": 434,
+          "OPC": 274,
+          "Macrophage": 268,
+          "Neuron": 156,
+          "Ependymal": 107,
+          "Doublet": 0
+        }
+      },
+      "Age": {
+        "unique": 26,
+        "counts": {
+          "29": 954,
+          "3.3": 1883,
+          "3.33": 495,
+          "3.6": 629,
+          "4.3": 1737,
+          "4.7": 908,
+          "5.4": 1246,
+          "6.7": 1285,
+          "8.4": 1123,
+          "9.47": 834,
+          "10.43": 1667,
+          "12.47": 1694,
+          "14.5": 910,
+          "14.77": 417,
+          "16.53": 131,
+          "16.83": 583,
+          "18.58": 285,
+          "18.87": 644,
+          "20.6": 116,
+          "20.8": 1098,
+          "21.57": 684,
+          "22.57": 177,
+          "22.6": 613,
+          "23.9": 295,
+          "24.9": 565,
+          "25.93": 485
+        }
+      },
+      "Prolif_Lineage_Fraction_of_SVZ": {
+        "unique": 28,
+        "counts": {
+          "0.0587002096436059": 954,
+          "0.0603448275862069": 116,
+          "0.0710382513661202": 1098,
+          "0.0831858407079646": 565,
+          "0.0847457627118644": 295,
+          "0.0912280701754386": 285,
+          "0.101694915254237": 177,
+          "0.102773246329527": 613,
+          "0.109243697478992": 119,
+          "0.114503816793893": 131,
+          "0.139088729016787": 834,
+          "0.14207650273224": 366,
+          "0.15527950310559": 644,
+          "0.157198443579767": 1285,
+          "0.160513643659711": 1246,
+          "0.171052631578947": 684,
+          "0.173965206958608": 1667,
+          "0.189421894218942": 813,
+          "0.189448441247002": 417,
+          "0.190692395005675": 881,
+          "0.193406593406593": 910,
+          "0.202401372212693": 583,
+          "0.208149779735683": 908,
+          "0.22439893143366": 1123,
+          "0.252525252525253": 495,
+          "0.268278641335636": 1737,
+          "0.28518321826872": 1883,
+          "0.327503974562798": 629
+        }
+      }
+    },
+    "limitation": "Inventory only. No age-expression associations, no model fitting. Sample identifiers and integer counts alone do not prove biological independence or count provenance."
+  }
+}
