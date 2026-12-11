@@ -12,8 +12,69 @@
 :root{color-scheme:light dark;--bg:#f3f7fc;--surface:#fff;--ink:#13273b;--muted:#536577;--line:#d4dfea;--accent:#246b73}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}main,nav,footer{max-width:960px;margin:auto;padding:clamp(16px,4vw,32px)}nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}a{color:var(--accent);overflow-wrap:anywhere}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}header{background:#102338;color:#eef7ff;padding:clamp(24px,5vw,48px);border-radius:16px}header small{color:#a8e7d8;letter-spacing:.12em;font-weight:700}h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:10px 0}h2{font-size:1.5rem;margin:28px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.metric{font-size:2rem;font-weight:750;color:var(--accent);display:block;line-height:1.2}.card h3{margin:0 0 8px}.download{display:inline-flex;align-items:center;min-height:44px;font-weight:650}.muted,footer{color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:.9rem;table-layout:fixed}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th:first-child{width:38%}pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86rem}code{overflow-wrap:anywhere;font-size:.85rem}.hash{display:grid;gap:6px;overflow-wrap:anywhere}.note{border-left:4px solid var(--accent);padding:10px 14px;background:var(--surface)}footer{border-top:1px solid var(--line)}@media(prefers-color-scheme:dark){:root{--bg:#081321;--surface:#101e31;--ink:#e7f2ff;--muted:#a9bfd5;--line:#30465e;--accent:#8bdde7}}@media(max-width:420px){table{font-size:.79rem}}@media print{body{background:#fff;color:#111}nav,footer{display:none}header{background:#fff;color:#111;border:1px solid #aaa}}
 </style>
-<script src="/assets/molitor-global-header-v3.js" defer></script></head>
-<body>
+<style id="molitor-corporate-header-style">
+#molitor-corporate-header{display:block!important;box-sizing:border-box!important;width:var(--mch-viewport,100%)!important;max-width:none!important;background:#fff!important;color:#142c46!important;border:0!important;border-top:3px solid #0755a4!important;border-bottom:1px solid #d5e0ed!important;border-radius:0!important;margin:0 0 20px!important;padding:12px 0!important;box-shadow:0 3px 15px #142c460a!important;position:relative!important;z-index:10;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif!important;text-align:left!important;direction:ltr!important}
+#molitor-corporate-header *,#molitor-corporate-header *::before,#molitor-corporate-header *::after{box-sizing:border-box}
+#molitor-corporate-header .mch-wrap{width:min(1280px,calc(100% - 32px));margin:auto;padding:0;display:grid;row-gap:6px}
+#molitor-corporate-header .mch-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;min-height:54px;padding-block:0}
+#molitor-corporate-header a,#molitor-corporate-header button{font:inherit;color:#142c46!important;text-decoration:none!important;border-radius:8px;background:transparent;box-shadow:none;text-transform:none;letter-spacing:normal;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border:1px solid transparent;max-width:100%;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+#molitor-corporate-header a:hover,#molitor-corporate-header button:hover{background:#edf4fc!important;color:#0755a4!important}
+#molitor-corporate-header :is(a,button):focus-visible{outline:3px solid #1767bd!important;outline-offset:3px}
+#molitor-corporate-header {margin-left:var(--mch-offset,0px)!important}
+body.register-evidence:has(>#molitor-corporate-header){margin-top:0!important}
+#molitor-corporate-header .mch-brand{justify-self:start;justify-content:flex-start;min-width:0;padding:0!important;gap:10px;background:transparent!important}
+#molitor-corporate-header .mch-brand img{display:block!important;flex:none;width:36px!important;height:36px!important;max-width:none!important;border:0!important;border-radius:8px!important;object-fit:contain!important;margin:0!important;padding:0!important}
+#molitor-corporate-header .mch-wordmark{display:grid;gap:3px;line-height:1.1;min-width:0}
+#molitor-corporate-header .mch-wordmark strong{font-size:20px!important;letter-spacing:.13em;color:#142c46!important;font-weight:800;white-space:nowrap}
+#molitor-corporate-header .mch-wordmark small{font-size:10px!important;letter-spacing:.12em;color:#52647a!important;font-weight:650}
+#molitor-corporate-header .mch-language{display:flex;align-items:center;gap:3px;border:1px solid #d5e0ed;background:#f1f4fa;border-radius:12px;padding:4px;min-width:0}
+#molitor-corporate-header .mch-language a{padding:6px 9px;font-size:13px;color:#52647a!important;white-space:nowrap}
+#molitor-corporate-header .mch-language a[aria-current="true"]{color:#0755a4!important;background:#fff!important;box-shadow:0 1px 5px #142c4614}
+#molitor-corporate-header .mch-globe{display:inline-flex;color:#52647a;margin-inline:4px 1px;flex:none}
+#molitor-corporate-header .mch-flag{display:inline-block;width:17px;height:12px;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px #142c4614}
+#molitor-corporate-header .mch-flag-de{background:linear-gradient(#171717 0 33.333%,#d82735 33.333% 66.666%,#ffce42 66.666%)}
+#molitor-corporate-header .mch-flag-en{background:#23477d}
+#molitor-corporate-header .mch-flag-en svg{display:block;width:100%;height:100%}
+#molitor-corporate-header .mch-language .mch-short{display:none}
+#molitor-corporate-header .mch-support{background:#1767bd!important;color:white!important;border:1px solid #1767bd!important;font-weight:750;padding-inline:16px;min-height:48px}
+#molitor-corporate-header .mch-support:hover{background:#143e70!important;color:white!important}
+#molitor-corporate-header .mch-links{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;border-top:1px solid #d5e0ed;padding-block:4px 0}
+#molitor-corporate-header .mch-links a{font-size:14px;font-weight:650;min-height:44px;padding:0 clamp(8px,1vw,14px);border:0}
+#molitor-corporate-header .mch-links a[aria-current="page"]{background:#eaf2fc!important;color:#0755a4!important}
+#molitor-corporate-header .mch-links a:last-child{border:1px solid #d5e0ed;background:#f8fafc;color:#40566e!important}
+#molitor-corporate-header .mch-toggle{display:none}
+[data-mch-superseded="true"]{display:none!important}
+@media(max-width:850px){
+ #molitor-corporate-header{padding:0!important}
+ #molitor-corporate-header .mch-wrap{row-gap:0}
+ #molitor-corporate-header .mch-wrap{width:calc(100% - 24px)}
+ #molitor-corporate-header .mch-top{grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding-block:8px}
+ #molitor-corporate-header .mch-brand{grid-column:1;grid-row:1}
+ #molitor-corporate-header .mch-language{grid-column:2;grid-row:1;justify-self:end}
+ #molitor-corporate-header .mch-toggle{display:inline-flex;grid-column:1;grid-row:2;justify-self:start;border-color:#c6d6e8;background:#fff}
+ #molitor-corporate-header .mch-support{grid-column:2;grid-row:2;justify-self:end;min-height:44px;font-size:13px;padding:8px 12px}
+ #molitor-corporate-header .mch-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding-block:8px}
+ #molitor-corporate-header .mch-links[data-open="false"]{display:none!important}
+ #molitor-corporate-header .mch-links a{justify-content:flex-start;font-size:13px;background:#f5f8fc;padding:9px}
+}
+@media(max-width:600px){
+ #molitor-corporate-header .mch-language .mch-full{display:none}
+ #molitor-corporate-header .mch-language .mch-short{display:inline}
+ #molitor-corporate-header .mch-language a{padding-inline:6px}
+ #molitor-corporate-header .mch-wordmark strong{font-size:18px!important}
+}
+@media(max-width:350px){
+ #molitor-corporate-header .mch-wrap{width:calc(100% - 16px)}
+ #molitor-corporate-header .mch-brand{gap:6px}
+ #molitor-corporate-header .mch-brand img{width:30px!important;height:30px!important}
+ #molitor-corporate-header .mch-wordmark strong{font-size:15px!important;letter-spacing:.1em}
+ #molitor-corporate-header .mch-language{padding:2px;gap:0}
+ #molitor-corporate-header .mch-globe{display:none}
+ #molitor-corporate-header .mch-language a{font-size:12px;padding-inline:5px}
+}
+@media print{#molitor-corporate-header{display:none!important}}
+#molitor-corporate-header .mch-brand svg{flex:none;width:36px;height:36px}@media(max-width:850px){#molitor-corporate-header .mch-top{grid-template-columns:1fr auto}#molitor-corporate-header .mch-support{grid-column:1/-1;grid-row:2;justify-self:end}}</style></head>
+<body><div id="molitor-corporate-header" role="banner"><div class="mch-wrap"><div class="mch-top"><a class="mch-brand" href="/de.html" aria-label="MOLITOR Research – Startseite"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#101c35"/><path d="M13 46V18H20L32 34L44 18H51V46H43V31L32 45L21 31V46Z" fill="#fff"/><path d="M44 18H51V26H44Z" fill="#4d9aff"/></svg><span class="mch-wordmark"><strong>MOLITOR</strong><small>RESEARCH</small></span></a><div class="mch-language" role="group" aria-label="Sprache auswählen"><a href="/de.html" lang="de" aria-current="true"><span class="mch-flag mch-flag-de" aria-hidden="true"></span><span class="mch-full">Deutsch</span><span class="mch-short">DE</span></a><a href="/" lang="en" aria-label="English homepage"><span class="mch-flag mch-flag-en" aria-hidden="true"><svg viewBox="0 0 60 40"><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#cb253b" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#cb253b" stroke-width="7" d="M30 0v40M0 20h60"/></svg></span><span class="mch-full">English</span><span class="mch-short">EN</span></a></div><a class="mch-support" href="/de.html#unterstuetzen">♡ Unterstützen</a></div><div class="mch-links" role="navigation" aria-label="Hauptnavigation" data-open="true"><a href="/research-fields/de.html">Forschungsfelder</a><a href="/research-notes/?lang=de">Hypothesen</a><a href="/de.html#research-project-catalog">Wissensatlanten</a><a href="/research-fields/data-de.html">Forschungsdaten</a><a href="/research-notes/publications-de.html">Publikationen</a><a href="/de.html#ecs-news">Forschungsradar</a><a href="/ecs-lesereihe/">Fachbibliothek</a><a href="/ueber-mich/">Über mich</a><a href="/archiv/de.html">Archiv</a></div></div></div>
 <nav aria-label="Navigation"><a href="./">← MOLITOR Safety</a><a href="./#regional-statistics">Regionalmonitor öffnen</a></nav>
 <main>
 <header><small>MOLITOR / REGIONAL DATA HUB</small><h1>Datendokumentation</h1><p>Registrierte Straftaten pro 100.000 Einwohner. Dokumentierter, abgeglichener Datenstand vom 4. Dezember 2026.</p></header>
