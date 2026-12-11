@@ -1,0 +1,40 @@
+name: ECS receptor rotations
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ecs-cryo-em-lab/showcase/render_receptor_rotations.py'
+      - '.github/workflows/ecs-receptor-rotations.yml'
+permissions:
+  contents: write
+concurrency:
+  group: ecs-receptor-rotations
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -y pymol python3-pil fonts-dejavu-core ffmpeg
+      - name: Render and validate camera rotations
+        run: |
+          /usr/bin/python3 -m pymol -cq ecs-cryo-em-lab/showcase/render_receptor_rotations.py
+          for name in CB1 CB2; do
+            file="ecs-cryo-em-lab/showcase/${name}_rotation.mp4"
+            test -s "$file"
+            ffmpeg -v error -xerror -i "$file" -f null -
+            ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of json "$file"
+          done
+      - name: Commit verified videos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ecs-cryo-em-lab/showcase/CB1_rotation.mp4 ecs-cryo-em-lab/showcase/CB2_rotation.mp4
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish CB1 and CB2 camera rotation videos"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
