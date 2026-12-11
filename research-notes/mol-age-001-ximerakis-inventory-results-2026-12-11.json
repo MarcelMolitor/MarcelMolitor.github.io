@@ -1,0 +1,235 @@
+{
+  "source_run": 48748504994,
+  "soft_sha256": "8dea53487925565dd6bc3882563dabad51eac5c73705856345afa5e5e565bb1a",
+  "metadata_sha256": "8b72e571f2b6af690b7af0e499091d42a7cd68d40ac56b2f5fb4a66e227b0db0",
+  "samples": [
+    {
+      "accession": "GSM3722100",
+      "!Sample_title": [
+        "YX1L: Young animal 1"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - young 1"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 2-3 months",
+        "cells: 1370"
+      ]
+    },
+    {
+      "accession": "GSM3722101",
+      "!Sample_title": [
+        "YX2L: Young animal 2"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - young 2"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 2-3 months",
+        "cells: 1666"
+      ]
+    },
+    {
+      "accession": "GSM3722102",
+      "!Sample_title": [
+        "YX3R: Young animal 3"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - young 3"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 2-3 months",
+        "cells: 1851"
+      ]
+    },
+    {
+      "accession": "GSM3722103",
+      "!Sample_title": [
+        "YX4R: Young animal 4"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - young 4"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 2-3 months",
+        "cells: 2279"
+      ]
+    },
+    {
+      "accession": "GSM3722104",
+      "!Sample_title": [
+        "YX5R: Young animal 5"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - young 5"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 2-3 months",
+        "cells: 1856"
+      ]
+    },
+    {
+      "accession": "GSM3722105",
+      "!Sample_title": [
+        "YX6L: Young animal 6"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - young 6"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 2-3 months",
+        "cells: 1839"
+      ]
+    },
+    {
+      "accession": "GSM3722106",
+      "!Sample_title": [
+        "YX7R: Young animal 7"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - young 7"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 2-3 months",
+        "cells: 2519"
+      ]
+    },
+    {
+      "accession": "GSM3722107",
+      "!Sample_title": [
+        "YX8L: Young animal 8"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - young 8"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 2-3 months",
+        "cells: 2648"
+      ]
+    },
+    {
+      "accession": "GSM3722108",
+      "!Sample_title": [
+        "OX1X: Old animal 1"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - old 8"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 21-22 months",
+        "cells: 1823"
+      ]
+    },
+    {
+      "accession": "GSM3722109",
+      "!Sample_title": [
+        "OX2X: Old animal 2"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - old 9"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 21-22 months",
+        "cells: 1489"
+      ]
+    },
+    {
+      "accession": "GSM3722110",
+      "!Sample_title": [
+        "OX3X: Old animal 3"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - old 10"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 21-22 months",
+        "cells: 3984"
+      ]
+    },
+    {
+      "accession": "GSM3722111",
+      "!Sample_title": [
+        "OX4X: Old animal 4"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - old 11"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 21-22 months",
+        "cells: 3803"
+      ]
+    },
+    {
+      "accession": "GSM3722112",
+      "!Sample_title": [
+        "OX5X: Old animal 5"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - old 12"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 21-22 months",
+        "cells: 2175"
+      ]
+    },
+    {
+      "accession": "GSM3722113",
+      "!Sample_title": [
+        "OX6X: Old animal 6"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - old 13"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 21-22 months",
+        "cells: 2242"
+      ]
+    },
+    {
+      "accession": "GSM3722114",
+      "!Sample_title": [
+        "OX7X: Old animal 7"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - old 14"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 21-22 months",
+        "cells: 2597"
+      ]
+    },
+    {
+      "accession": "GSM3722115",
+      "!Sample_title": [
+        "OX8X: Old animal 8"
+      ],
+      "!Sample_source_name_ch1": [
+        "10x of dissociated mouse brain - old 15"
+      ],
+      "!Sample_characteristics_ch1": [
+        "tissue: brain",
+        "age: 21-22 months",
+        "cells: 2928"
+      ]
+    }
+  ],
+  "cell_metadata_header": "NAME\tnGene\tnUMI\tcluster\tanimal_type\tcell_classes\tcell_type_age",
+  "cell_metadata_rows": 37070,
+  "first_row": "TYPE\tnumeric\tnumeric\tgroup\tgroup\tgroup\tgroup",
+  "limitations": "Inventory only. Verify animal mapping, age, batch and expression counts before modeling."
+}
