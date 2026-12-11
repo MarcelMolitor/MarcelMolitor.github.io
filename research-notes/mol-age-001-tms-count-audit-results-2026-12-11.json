@@ -1,0 +1,28 @@
+{
+  "source_run": 48753381346,
+  "exact_unique_metadata_join": true,
+  "microglia_rows": 13130,
+  "integer": true,
+  "finite": true,
+  "nonnegative": true,
+  "zero_count_rows": 0,
+  "n_counts_matches": 13126,
+  "eligible_donors": {
+    "18_47_F": 1186,
+    "18_46_F": 1222,
+    "18_45_M": 1206,
+    "18_53_M": 761,
+    "24_60_M": 1153,
+    "24_59_M": 1022,
+    "24_58_M": 1215,
+    "24_61_M": 877,
+    "3_39_F": 850,
+    "3_56_F": 294,
+    "3_38_F": 1091,
+    "3_8_M": 581,
+    "3_9_M": 674,
+    "3_10_M": 998
+  },
+  "matrix_storage": "sparse",
+  "limitations": "No age-specific gene expression inspected. Count properties alone do not prove raw read provenance; batch and plate mapping still require audit."
+}
