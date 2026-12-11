@@ -1,0 +1,10 @@
+{
+  "source_run": 48764100085,
+  "project": "SRP187108",
+  "candidate_url": "https://duffel.rail.bio/recount3/mouse/data_sources/sra/gene_sums/08/SRP187108/sra.gene_sums.SRP187108.M023.gz",
+  "status": 200,
+  "content_length": "1476655",
+  "content_type": "binary/octet-stream",
+  "resolved_url": "https://recount-opendata.s3.amazonaws.com/recount3/release/mouse/data_sources/sra/gene_sums/08/SRP187108/sra.gene_sums.SRP187108.M023.gz",
+  "limitation": "HEAD probe only; availability requires successful matrix and sample audit. No biological outcomes. Recount3 coverage sums are not original raw read counts."
+}
