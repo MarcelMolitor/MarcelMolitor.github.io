@@ -1,0 +1,35 @@
+name: MOL-AGE-001 SRA batch audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-sra-batch-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,xml.etree.ElementTree as ET,json,gzip,re
+          def get(url):
+              with urllib.request.urlopen(url,timeout=60) as f:
+                  b=f.read(10000001)
+              assert len(b)<=10000000
+              return b
+          root=ET.fromstring(get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=sra&term=PRJNA1111779&retmax=100"))
+          ids=[x.text for x in root.findall(".//IdList/Id")]
+          out={"sra_ids":ids,"experiments":[]}
+          if ids:
+              raw=get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&rettype=full&retmode=xml&id="+",".join(ids))
+              tree=ET.fromstring(raw)
+              for p in tree.findall(".//EXPERIMENT_PACKAGE"):
+                  exp=p.find("EXPERIMENT")
+                  out["experiments"].append({"experiment":exp.attrib if exp is not None else None,"runs":[x.attrib for x in p.findall(".//RUN")],"attributes":[{"tag":x.findtext("TAG"),"value":x.findtext("VALUE")} for x in p.findall(".//EXPERIMENT_ATTRIBUTE")+p.findall(".//RUN_ATTRIBUTE")],"design":p.findtext(".//DESIGN_DESCRIPTION")})
+          soft=gzip.decompress(get("https://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127542/soft/GSE127542_family.soft.gz")).decode()
+          out["independent_cohort_metadata"]=[l for l in soft.splitlines() if l.startswith(("!Sample_title","!Sample_geo_accession","!Sample_characteristics_ch1","!Series_supplementary_file"))]
+          out["limitation"]="Metadata only; release or upload dates do not establish preparation batch. No gene outcomes analyzed."
+          print(json.dumps(out,indent=2))
+          PY
