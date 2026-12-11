@@ -1,0 +1,56 @@
+name: ECS CryoBench density surface
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ecs-cryo-em-lab/cryobench/render_density.py'
+      - '.github/workflows/ecs-cryobench-surface.yml'
+permissions:
+  contents: write
+concurrency:
+  group: ecs-cryobench-surface
+  cancel-in-progress: false
+jobs:
+  surface:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6 mrcfile==1.5.4 scikit-image==0.25.2 matplotlib==3.10.3 pillow==11.2.1
+      - run: python ecs-cryo-em-lab/cryobench/render_density.py
+      - name: Validate surface outputs
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image, ImageStat
+          p=Path('ecs-cryo-em-lab/cryobench/results')
+          r=json.loads((p/'ecs-cb-001-surface.json').read_text())
+          assert r['vertices']>0 and r['triangles']>0
+          assert r['map_sha256']==json.loads((p/'ecs-cb-001.json').read_text())['map_sha256']
+          im=Image.open(p/r['image']).convert('RGB')
+          assert im.size==(1920,1080)
+          assert max(ImageStat.Stat(im.crop((650,120,1800,950))).stddev)>5
+          with (p/r['mesh']).open() as f:
+              v=t=0
+              for line in f:
+                  if line.startswith('v '): v+=1
+                  elif line.startswith('f '):
+                      ids=list(map(int,line.split()[1:]))
+                      assert len(ids)==3 and min(ids)>0 and max(ids)<=r['vertices']
+                      t+=1
+          assert (v,t)==(r['vertices'],r['triangles'])
+          PY
+      - name: Publish verified surface outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ecs-cryo-em-lab/cryobench/results/ecs-cb-001-surface.{json,obj,png}
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish experimental CB1 density surface"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
