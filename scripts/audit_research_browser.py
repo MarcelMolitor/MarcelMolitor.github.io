@@ -96,6 +96,18 @@ async def main():
                     if theme and (theme["paper"] != "rgb(245, 248, 252)" or
                                   theme["heading"] not in (None, "rgb(20, 44, 70)")):
                         errors.append("Homepage corporate color tokens diverge")
+
+                    layout = await page.evaluate("""() => {
+                        const body=document.body;
+                        if(!body.classList.contains('mch-layout'))return null;
+                        const root=body.querySelector(':scope>.mch-content-width:not(.mch-hero)')||body;
+                        const nav=document.querySelector('#molitor-corporate-header .mch-wrap');
+                        const a=root.getBoundingClientRect(),b=nav.getBoundingClientRect();
+                        return {contentLeft:a.left,contentRight:a.right,headerLeft:b.left,headerRight:b.right};
+                    }""")
+                    if layout and (abs(layout["contentLeft"]-layout["headerLeft"])>2 or
+                                   abs(layout["contentRight"]-layout["headerRight"])>2):
+                        errors.append("Content grid does not align with homepage/header grid")
                     if device != "desktop":
                         toggle = masthead.locator(".mch-toggle")
                         await toggle.click()

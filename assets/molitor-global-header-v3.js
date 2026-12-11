@@ -76,8 +76,6 @@ body.mch-editorial{
  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
  font-size:16px!important;line-height:1.6!important
 }
-body.mch-editorial.register-evidence{max-width:1280px!important;width:calc(100% - 40px)!important;margin-inline:auto!important}
-body.mch-editorial:not(.register-evidence)>main{box-sizing:border-box;width:min(1280px,calc(100% - 40px))!important;max-width:1280px!important;margin-inline:auto!important;min-width:0}
 body.mch-editorial .mch-hero{
  box-sizing:border-box;position:relative;min-width:0;background:linear-gradient(115deg,#fff 18%,#edf4fc 100%)!important;
  border:1px solid #ccd9e8!important;border-radius:16px!important;padding:clamp(18px,3vw,34px)!important;
@@ -110,12 +108,27 @@ body.mch-editorial :is(.panel,.methods,.field,#cards article) :is(p,li) a:not(.b
 body.mch-editorial :is(.panel,.methods,.field,#cards article) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select){min-height:44px;max-width:100%;min-width:0;border-radius:9px;font:inherit}
 body.mch-editorial :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #1767bd!important;outline-offset:3px}
 @media(max-width:600px){
- body.mch-editorial.register-evidence,body.mch-editorial:not(.register-evidence)>main{width:calc(100% - 28px)!important}
  body.mch-editorial .mch-hero{padding:18px!important;margin-bottom:16px!important}
  body.mch-editorial .mch-hero h1{font-size:clamp(27px,7.4vw,36px)!important;line-height:1.14!important;text-wrap:pretty}
  body.mch-editorial .mch-hero>p,body.mch-editorial .mch-hero>div>p{font-size:.9375rem}
 }
 @media print{body.mch-editorial .mch-hero{background:#fff!important;box-shadow:none!important}}
+/* One layout grid: the German homepage is the source of truth. */
+:root{--mch-layout-max:1280px;--mch-layout-gutter:64px;--mch-layout-width:min(var(--mch-layout-max),calc(100% - var(--mch-layout-gutter)))}
+#molitor-corporate-header .mch-wrap{width:var(--mch-layout-width)!important;max-width:var(--mch-layout-max)!important}
+body.mch-layout:not(.mch-bounded-body){width:auto!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important}
+body.mch-layout.mch-bounded-body{box-sizing:border-box;width:var(--mch-layout-width)!important;max-width:var(--mch-layout-max)!important;margin-inline:auto!important;padding-inline:0!important}
+body.mch-layout .mch-content-width{box-sizing:border-box;width:var(--mch-layout-width)!important;max-width:var(--mch-layout-max)!important;margin-inline:auto!important;min-width:0}
+body.mch-layout .mch-content-width:not(.mch-hero){padding-inline:0!important}
+body.mch-layout.mch-bounded-body .mch-content-width{width:100%!important;max-width:none!important}
+body.mch-layout .mch-content-width:is(.shell,.wrap)>main{box-sizing:border-box;width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important;min-width:0}
+body.mch-layout>.mch-hero.mch-content-width{margin-inline:auto!important}
+body.mch-layout .mch-content-width>.mch-hero{box-sizing:border-box;width:100%!important;max-width:none!important;margin-inline:0!important}
+body.mch-layout .mch-content-width:not(.grid)>:is(.panel,.methods,.mr-page-hero){box-sizing:border-box;max-width:none!important;width:100%!important;margin-inline:0!important}
+body.mch-layout.mch-bounded-body>section:not([hidden]){box-sizing:border-box;max-width:none!important;width:100%!important;margin-inline:0!important}
+@media(max-width:760px){:root{--mch-layout-gutter:30px}}
+@media(max-width:600px){:root{--mch-layout-gutter:28px}}
+
 
 `;
   const legacy = Array.from(document.querySelectorAll('.mr-global-header,.molitor-identity,.research-network-brand,.molitor-lang-fallback'));
@@ -201,6 +214,22 @@ body.mch-editorial :is(a,button,input,select,textarea,summary):focus-visible{out
     /^\/(?:impressum|datenschutz)\.html$/.test(path) ||
     /^\/(?:downloads|global|shop)\//.test(path) ||
     /^\/(?:android-desk|fotolimit|qr-bruecke|displayfit)\/(?:index\.html|de\.html|en\.html)?$/.test(path));
+  if(editorial||onHome){
+    const body=document.body;
+    const main=body.querySelector(':scope>main');
+    const shell=main?null:body.querySelector(':scope>.shell:has(main),:scope>.wrap:has(main)');
+    const outer=main||shell;
+    const computed=getComputedStyle(body);
+    const bounded=!outer||body.classList.contains('register-evidence')||
+      (computed.maxWidth!=='none'&&computed.maxWidth!=='100%')||
+      body.getBoundingClientRect().width<document.documentElement.clientWidth-64;
+    body.classList.add('mch-layout');
+    if(bounded)body.classList.add('mch-bounded-body');
+    if(outer)outer.classList.add('mch-content-width');
+    const pageTitle=body.querySelector('h1');
+    const topHero=pageTitle?.closest('header,section,.hero');
+    if(topHero?.parentElement===body&&!topHero.matches('.mr-global-header,.molitor-identity'))topHero.classList.add('mch-content-width');
+  }
   if(editorial){
     const light=window.matchMedia('(prefers-color-scheme: light)');
     const syncEditorial=()=>document.body.classList.toggle('mch-editorial',light.matches);
