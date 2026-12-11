@@ -1,0 +1,48 @@
+{
+  "dataset": "GSE252964",
+  "date": "2026-12-11",
+  "source_run": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/48741896422",
+  "index_sha256": "65130b97b801ff6779ad42b3da5d401f311887a2e2adb8a1d97731912fc1826d",
+  "results": [
+    {
+      "run": "SRR27484507",
+      "group": "WT",
+      "input_reads": 100000,
+      "unmapped": 17407,
+      "mapped_once": 76629,
+      "mapped_multiple": 5964,
+      "regions": {
+        "terminal_exon": 0,
+        "coding_sequence": 0,
+        "post_stop_utr": 0,
+        "upstream_exon_202": 0,
+        "upstream_exon_201": 0
+      }
+    },
+    {
+      "run": "SRR27484501",
+      "group": "KO",
+      "input_reads": 100000,
+      "unmapped": 15897,
+      "mapped_once": 78196,
+      "mapped_multiple": 5907,
+      "locus_overlapping_records": 4,
+      "unique_high_mapq_records": 4,
+      "records_without_corrected_cell_and_umi": 4,
+      "regions": {
+        "terminal_exon": 1,
+        "coding_sequence": 0,
+        "post_stop_utr": 1,
+        "upstream_exon_202": 0,
+        "upstream_exon_201": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Nonrandom prefixes of two pooled libraries",
+    "Region counts overlap; terminal exon and post-stop UTR count the same record",
+    "No corrected cell or UMI assignment",
+    "Read-level locus overlap does not establish transcript identity or allele origin",
+    "No biological genotype effect or receptor activity inferred"
+  ]
+}
