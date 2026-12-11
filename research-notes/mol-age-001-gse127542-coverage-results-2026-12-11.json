@@ -1,0 +1,453 @@
+{
+  "source_run": 48761088974,
+  "matrix_sha256": "e022750f23ac4160588694d76e6f8e6522ad47f7349e1c08b7cc7049b08beca1",
+  "soft_sha256": "7b30056dff802bd0bc7feec326d39e29c086fb898c8d9226439ea6e2ddf84262",
+  "header": [
+    "",
+    "YH1",
+    "YH2",
+    "YH3",
+    "YH4",
+    "YH5",
+    "YH6",
+    "OH1",
+    "OH2",
+    "OH3",
+    "OH4",
+    "OH5",
+    "OH6"
+  ],
+  "rows": 24015,
+  "row_widths": {
+    "13": 24015
+  },
+  "first_identifiers": [
+    "Xkr4",
+    "Rp1",
+    "Sox17",
+    "Mrpl15",
+    "Lypla1",
+    "Tcea1",
+    "Rgs20",
+    "Atp6v1h",
+    "Oprk1",
+    "Npbwr1"
+  ],
+  "panel_hits": {
+    "Cnr1": [
+      {
+        "row": 14299,
+        "identifier": "Cnr1"
+      }
+    ],
+    "Cnr2": [
+      {
+        "row": 15259,
+        "identifier": "Cnr2"
+      }
+    ],
+    "Dagla": [
+      {
+        "row": 10491,
+        "identifier": "Dagla"
+      }
+    ],
+    "Daglb": [
+      {
+        "row": 16863,
+        "identifier": "Daglb"
+      }
+    ],
+    "Napepld": [
+      {
+        "row": 15691,
+        "identifier": "Napepld"
+      }
+    ],
+    "Faah": [
+      {
+        "row": 14884,
+        "identifier": "Faah"
+      }
+    ],
+    "Mgll": [
+      {
+        "row": 17653,
+        "identifier": "Mgll"
+      }
+    ],
+    "Abhd6": [
+      {
+        "row": 5996,
+        "identifier": "Abhd6"
+      }
+    ],
+    "Abhd12": [
+      {
+        "row": 12577,
+        "identifier": "Abhd12"
+      }
+    ]
+  },
+  "sample_metadata": [
+    {
+      "accession": "GSM3635990",
+      "fields": [
+        "!Sample_title = YH1",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/6",
+        "!Sample_characteristics_ch1 = age: 3 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038495",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444912"
+      ]
+    },
+    {
+      "accession": "GSM3635991",
+      "fields": [
+        "!Sample_title = YH2 technical replicate 1",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/6",
+        "!Sample_characteristics_ch1 = age: 3 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038540",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444913"
+      ]
+    },
+    {
+      "accession": "GSM3635992",
+      "fields": [
+        "!Sample_title = YH2 technical replicate 2",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/6",
+        "!Sample_characteristics_ch1 = age: 3 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038539",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444914"
+      ]
+    },
+    {
+      "accession": "GSM3635993",
+      "fields": [
+        "!Sample_title = YH3",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/6",
+        "!Sample_characteristics_ch1 = age: 3 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038538",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444915"
+      ]
+    },
+    {
+      "accession": "GSM3635994",
+      "fields": [
+        "!Sample_title = YH4 technical replicate 1",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/6",
+        "!Sample_characteristics_ch1 = age: 3 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038537",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444916"
+      ]
+    },
+    {
+      "accession": "GSM3635995",
+      "fields": [
+        "!Sample_title = YH4 technical replicate 2",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/6",
+        "!Sample_characteristics_ch1 = age: 3 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038535",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444917"
+      ]
+    },
+    {
+      "accession": "GSM3635996",
+      "fields": [
+        "!Sample_title = YH5",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/6",
+        "!Sample_characteristics_ch1 = age: 3 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038533",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444918"
+      ]
+    },
+    {
+      "accession": "GSM3635997",
+      "fields": [
+        "!Sample_title = YH6",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/6",
+        "!Sample_characteristics_ch1 = age: 3 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038531",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444919"
+      ]
+    },
+    {
+      "accession": "GSM3635998",
+      "fields": [
+        "!Sample_title = OH1",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/6",
+        "!Sample_characteristics_ch1 = age: 20 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038529",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444920"
+      ]
+    },
+    {
+      "accession": "GSM3635999",
+      "fields": [
+        "!Sample_title = OH2",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/6",
+        "!Sample_characteristics_ch1 = age: 20 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038528",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444921"
+      ]
+    },
+    {
+      "accession": "GSM3636000",
+      "fields": [
+        "!Sample_title = OH3 technical replicate 1",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/6",
+        "!Sample_characteristics_ch1 = age: 20 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038525",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444922"
+      ]
+    },
+    {
+      "accession": "GSM3636001",
+      "fields": [
+        "!Sample_title = OH3 technical replicate 2",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/6",
+        "!Sample_characteristics_ch1 = age: 20 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038524",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444923"
+      ]
+    },
+    {
+      "accession": "GSM3636002",
+      "fields": [
+        "!Sample_title = OH4",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/6",
+        "!Sample_characteristics_ch1 = age: 20 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038522",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444924"
+      ]
+    },
+    {
+      "accession": "GSM3636003",
+      "fields": [
+        "!Sample_title = OH5",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/7",
+        "!Sample_characteristics_ch1 = age: 20 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038521",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444925"
+      ]
+    },
+    {
+      "accession": "GSM3636004",
+      "fields": [
+        "!Sample_title = OH6 technical replicate 1",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/8",
+        "!Sample_characteristics_ch1 = age: 20 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038520",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444926"
+      ]
+    },
+    {
+      "accession": "GSM3636005",
+      "fields": [
+        "!Sample_title = OH6 technical replicate 2",
+        "!Sample_source_name_ch1 = microglia",
+        "!Sample_characteristics_ch1 = strain: C57BL/9",
+        "!Sample_characteristics_ch1 = age: 20 months old",
+        "!Sample_extract_protocol_ch1 = Primary mouse microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation.",
+        "!Sample_extract_protocol_ch1 = cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a NovaSeq 6000 (Illumina) using paired-end 150bp reads.",
+        "!Sample_data_processing = bcl2fastq",
+        "!Sample_data_processing = STAR",
+        "!Sample_data_processing = samtools",
+        "!Sample_data_processing = DESeq2",
+        "!Sample_data_processing = Genome_build: mm10",
+        "!Sample_data_processing = Supplementary_files_format_and_content: .csv normalized counts",
+        "!Sample_library_selection = cDNA",
+        "!Sample_library_source = transcriptomic",
+        "!Sample_library_strategy = RNA-Seq",
+        "!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN11038518",
+        "!Sample_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX5444927"
+      ]
+    }
+  ],
+  "series_metadata": [
+    "!Series_title = RNA-seq of microglia isolated from the hippocampi of young and aged mice",
+    "!Series_pubmed_id = 30944478",
+    "!Series_summary = Sequencing data related to the manuscript entitled, \"CD22 blockade restores homeostatic microglial phagocytosis in the aging brain.\"",
+    "!Series_overall_design = Hippocampi from young (3 month old) and aged (20 month old) mice were microdissected following perfusion. Primary microglia were isolated by gentle dounce homogenization of the brain, magentic myelin removal, and FACS-purification of ~20,000 live CD11b+CD45lo cells. Microglia were sorted into RLT Plus buffer (Qiagen) containing beta-mercaptoethanol. RNA was extracted using a RNeasy Micro Plus kit (Qiagen) according the manufacturer’s protocol. RNA integrity was assessed on a Bioanalyzer (Agilent), and high quality samples were used for library preparation. cDNA synthesis and amplification was performed using the SmartSeq v4 Ultra-low input kit (Takara), and libraries were tagmented, adaptor ligated, and indexed using the Nextera XT kit (Illumina). After normalization and pooling, libraries were sequenced on a Novaseq 6000 (Illumina) using paired-end 150bp reads. Raw sequencing files were demultiplexed with bcl2fastq, trimmed with fastx_trimmer, reads were aligned using STAR, the count matrix was generated using samtools, and differential expression analysis was performed using DESeq2 with standard settings."
+  ],
+  "limitations": "Identifier and metadata audit only. Normalized counts are not raw counts. No age-specific gene expression or classification calculated. Confirm donor independence, pooling, sex, strain anomalies, normalization and replicate mapping before model transfer."
+}
