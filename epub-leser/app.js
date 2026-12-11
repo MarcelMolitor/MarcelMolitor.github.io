@@ -9,6 +9,29 @@
   var englishUI = new URLSearchParams(location.search).get('lang') === 'en' || location.pathname.indexOf('/epub-leser/en/') !== -1;
   function uiText(de,en){return englishUI?en:de;}
 
+  // Preserve the page that opened a catalog book; never navigate to another origin.
+  function getReturnTarget() {
+    var initial = new URL(location.href);
+    if (!initial.searchParams.has('book') && !initial.searchParams.has('edition')) return null;
+    var requested = initial.searchParams.get('return');
+    function safe(value, explicit) {
+      if (!value) return null;
+      try {
+        var u = new URL(value, location.origin);
+        if (u.origin !== location.origin || u.username || u.password || !/^https?:$/.test(u.protocol)) return null;
+        if (/^\/epub-leser(?:\/|$)/.test(u.pathname)) return null;
+        if (explicit && !['/','/index.html','/de.html','/ecs-lesereihe/','/ecs-lesereihe/index.html','/ecs-lesereihe/en.html'].includes(u.pathname)) return null;
+        if (/^\/ecs-lesereihe\/(?:kuechenlabor|ecs-grundlagen|ecs-darm|ecs-rezeptoren)(?:-en)?\.html$/.test(u.pathname)) return null;
+        return u;
+      } catch(e) { return null; }
+    }
+    var ref = safe(document.referrer, false);
+    var target = safe(requested, true) || ref;
+    if (!target) return null;
+    return {url:target.href, back:!!ref && ref.pathname === target.pathname && ref.search === target.search && history.length > 1};
+  }
+  var returnTarget = getReturnTarget();
+
   var LIBRARY_DE = [
     { file: 'kuechenlabor-v2.epub', title: 'Küchenlabor ohne Labor', sub: '25 Lebensmittel, Forschungswerkstatt und Quellen', cover: 'c1' },
     { file: 'gegenprobe.epub', title: 'Die Gegenprobe', sub: 'Forschungsnotizbuch mit Fallakten und Prüfaufgaben', cover: 'c2' },
@@ -1265,7 +1288,8 @@ var LIBRARY = englishUI ? LIBRARY_EN : LIBRARY_DE;
     home.hidden = true;
     reader.hidden = false;
     document.body.classList.add('reading');
-    try { if (!(history.state && history.state.epubReader)) history.pushState({ epubReader: true }, ''); } catch (e) { /* egal */ }
+    try { if (!returnTarget && !(history.state && history.state.epubReader)) history.pushState({ epubReader: true }, ''); } catch (e) { /* egal */ }
+    if(returnTarget){btnClose.setAttribute('aria-label',uiText('Buch schließen und zur Ausgangsseite zurückkehren','Close book and return to previous page'));btnClose.title=uiText('Zurück zur Ausgangsseite','Back to previous page');}
     btnClose.focus();
   }
   function resetReaderUi() {
@@ -1313,10 +1337,19 @@ var LIBRARY = englishUI ? LIBRARY_EN : LIBRARY_DE;
     home.hidden = false;
     document.body.classList.remove('reading');
     document.title = baseTitle;
+    if (returnTarget && !opts.silent && !opts.fromPop) {
+      var destination = returnTarget; returnTarget = null;
+      if (destination.back) history.back();
+      else location.replace(destination.url);
+      return;
+    }
+    returnTarget = null;
+    btnClose.setAttribute('aria-label',uiText('Buch schließen, zurück zur Startseite','Close book and return home'));
+    btnClose.title=uiText('Zurück zur Startseite','Back to home');
     // ?book= entfernen, damit ein Neuladen nicht erneut öffnet
     try {
       var u = new URL(location.href);
-      if (u.searchParams.has('book') || u.searchParams.has('edition')) { u.searchParams.delete('book'); u.searchParams.delete('edition'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
+      if (u.searchParams.has('book') || u.searchParams.has('edition')) { u.searchParams.delete('book'); u.searchParams.delete('edition'); u.searchParams.delete('return'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
     } catch (e) { /* egal */ }
     if (!opts.fromPop) {
       try { if (history.state && history.state.epubReader) { ignorePop = true; history.back(); } } catch (e) { /* egal */ }
