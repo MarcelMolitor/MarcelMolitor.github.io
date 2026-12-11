@@ -1,0 +1,36 @@
+name: MOL-AGE-001 supplementary metadata inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-supplement-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,urllib.parse,xml.etree.ElementTree as ET,json,hashlib
+          q=urllib.parse.urlencode({"query":"EXT_ID:38840206 AND SRC:MED","format":"json","resultType":"core"})
+          def get(u):
+              with urllib.request.urlopen(u,timeout=45) as f:b=f.read(8000001)
+              assert len(b)<=8000000
+              return b
+          records=json.loads(get("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+q))["resultList"]["result"]
+          assert len(records)==1
+          r=records[0]
+          out={"pmid":r.get("id"),"pmcid":r.get("pmcid"),"doi":r.get("doi"),"title":r.get("title"),"supplementary_inventory":[]}
+          try:
+              b=get("https://www.ebi.ac.uk/europepmc/webservices/rest/"+r["pmcid"]+"/fullTextXML")
+              root=ET.fromstring(b)
+              out["xml_sha256"]=hashlib.sha256(b).hexdigest()
+              for el in root.iter():
+                  if el.tag.split("}")[-1]=="supplementary-material":
+                      out["supplementary_inventory"].append({"id":el.get("id"),"label":el.findtext("label"),"caption":" ".join(el.find("caption").itertext())[:500] if el.find("caption") is not None else None,"links":[v for e in el.iter() for k,v in e.attrib.items() if k.endswith("href")]})
+          except Exception as e:out["error"]=str(e)
+          out["limitation"]="Inventory of article identifiers and supplementary file descriptions only. No supplementary expression tables downloaded, no age classifier fitted. Batch allocation not inferred from absence of a supplement."
+          print(json.dumps(out,indent=2))
+          PY
