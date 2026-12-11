@@ -1,0 +1,16 @@
+{
+  "source_run": 48765021243,
+  "bioproject": "PRJNA1111779",
+  "runs": 20,
+  "studies": [
+    "PRJNA1111779",
+    "SRP507797"
+  ],
+  "probes": [
+    {
+      "url": "https://recount-opendata.s3.amazonaws.com/recount3/release/mouse/data_sources/sra/gene_sums/97/SRP507797/sra.gene_sums.SRP507797.M023.gz",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "limitation": "A missing object does not establish absence from all recount3 releases or ARCHS4. No expression outcomes examined."
+}
