@@ -1,0 +1,22 @@
+name: MOL-AGE-001 clock Zenodo inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-clock-zenodo-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,json,hashlib
+          url="https://zenodo.org/api/records/12811383"
+          with urllib.request.urlopen(url,timeout=60) as f:b=f.read(2000001)
+          assert len(b)<=2000000
+          r=json.loads(b)
+          print(json.dumps({"source":url,"metadata_sha256":hashlib.sha256(b).hexdigest(),"title":r.get("metadata",{}).get("title"),"doi":r.get("doi"),"files":[{"name":x.get("key"),"size":x.get("size"),"checksum":x.get("checksum")} for x in r.get("files",[])],"limitation":"File inventory only. Dataset availability does not establish fitted model feature membership or novelty. No biological outcomes examined."},indent=2))
+          PY
