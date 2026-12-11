@@ -1,0 +1,9 @@
+cell_type,cell_line,treatment,n_libraries,both_positive,CNR2_only,GPR55_only,neither_positive
+ExVivo,NA,NA,2,2,0,0,0
+InVitro,AICS-0036 (Coriell),NA,6,4,2,0,0
+iMGL,AICS-0036 (Coriell),"24hrs, 100ng/mL LPS",3,0,3,0,0
+iMGL,AICS-0036 (Coriell),DPBS,3,2,1,0,0
+xMG,AICS-0036 (Coriell),Intraperitoneal 2mg/kg LPS (3X),5,2,3,0,0
+xMG,AICS-0036 (Coriell),Intraperitoneal DPBS,3,3,0,0,0
+xMG,BIONi010-C (EBiSC),NA,4,4,0,0,0
+xMG,iCell Hematopoietic Progenitor Cells (CDI),NA,6,6,0,0,0
