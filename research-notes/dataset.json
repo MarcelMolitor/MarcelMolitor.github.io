@@ -31,7 +31,7 @@
     },
     {
       "id": "MOL-ECS-004",
-      "en": "Endocannabinoid and eicosanoid flux jointly predicts inflammatory outcomes.",
+      "en": "Endocannabinoid and eicosanoid flux may jointly explain inflammatory outcomes.",
       "de": "Endocannabinoid- und Eicosanoid-Umsatz könnten gemeinsam Entzündungsantworten erklären.",
       "endpoints": "lipidomics, prostaglandins",
       "status": "unvalidated",
@@ -42,7 +42,7 @@
     },
     {
       "id": "MOL-ECS-005",
-      "en": "Oxidative lipid metabolism modifies cannabinoid signaling.",
+      "en": "Oxidative lipid metabolism may influence cannabinoid signaling.",
       "de": "Oxidativer Lipidstoffwechsel beeinflusst möglicherweise Cannabinoidsignale.",
       "endpoints": "COX-2, LOX, PPAR activity",
       "status": "unvalidated",
@@ -66,7 +66,7 @@
     },
     {
       "id": "MOL-ECS-008",
-      "en": "Timing of 2-AG signaling modifies reward-related circuits.",
+      "en": "Temporal 2-AG signals may modulate reward-related circuits.",
       "de": "Zeitliche 2-AG-Signale könnten Belohnungsnetzwerke modulieren.",
       "endpoints": "dopamine, synaptic activity",
       "status": "unvalidated",
@@ -84,7 +84,7 @@
     },
     {
       "id": "MOL-ECS-MITO-001",
-      "en": "mtCB1 effects vary by age and energetic state.",
+      "en": "mtCB1 effects may vary by age and energetic state.",
       "de": "mtCB1-Effekte variieren möglicherweise mit Alter und Energiezustand.",
       "endpoints": "respiration, ATP",
       "status": "unvalidated",
@@ -100,7 +100,7 @@
     },
     {
       "id": "MOL-ECS-SEN-001",
-      "en": "Cell type modifies cannabinoid-associated senescence outcomes.",
+      "en": "Cell type may influence senescence outcomes.",
       "de": "Der Zelltyp könnte Seneszenzeffekte beeinflussen.",
       "endpoints": "multiple senescence markers",
       "status": "unvalidated",
