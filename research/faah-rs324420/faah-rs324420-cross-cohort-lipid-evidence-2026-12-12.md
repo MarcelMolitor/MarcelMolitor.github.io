@@ -4,7 +4,7 @@
 - Workstream: FAAH rs324420
 - Scope: literature synthesis of human circulating lipid associations; no new genotype or metabolomics analysis performed.
 - Evidence stage: published association evidence; not a new discovery by MOLITOR Research.
-- Revision: source-table verification corrected the HCHS/SOL and ARIC beta/MAF transcription; CRIC oleoylglycine evidence added; allele-coding audit added.
+- Revision: source-table verification corrected the HCHS/SOL and ARIC beta/MAF transcription; CRIC oleoylglycine evidence added; HCHS/SOL–ARIC replication criteria rechecked against full article text.
 
 ## Executive finding
 
@@ -36,7 +36,7 @@ The two rows use different variants and different allele representations. Do not
 
 ### HCHS/SOL and ARIC
 
-The inspected Table 1 provides the allele pair A/C in its M/O column, followed by MAF, beta and p-value for each cohort. It does not, in the inspected table text, explicitly state which allele the beta is coded to. The paper's association workflow uses inverse-normal transformed metabolite residuals and linear mixed models in HCHS/SOL; the replication cohort uses its own analysis pipeline. Until the relevant supplement or summary-statistic rows confirm effect-allele coding, the two positive betas must not be assigned to A or C or used in a directional meta-analysis.
+The inspected Table 1 provides the allele pair A/C in its M/O column, followed by MAF, beta and p-value for each cohort. The article text does not define the M/O abbreviation or explicitly identify the allele to which beta is coded. Crucially, the Methods state that a 'generalized effect' required p≤2.48×10⁻⁴ in at least one European-ancestry replication dataset AND consistent effect direction between discovery and replication. Since N-oleoyltaurine is listed in Table 1 as a generalized-effect association and ARIC meets the p threshold, the authors' analysis therefore supports directionally consistent effects across HCHS/SOL and ARIC under their internal allele coding. What remains unresolved from the published table alone is which nucleotide (A or C) is the coded effect allele. Thus we can report the authors' direction-consistency conclusion, but cannot yet translate the beta sign to a named nucleotide or harmonize it with other papers. The paper's HCHS/SOL association workflow uses inverse-normal transformed metabolite residuals and a linear mixed model; ARIC is an independent replication cohort.
 
 ### JHS
 
@@ -75,7 +75,7 @@ The exploratory AZGP1 knockout/rescue observation in the user's cellular work is
 
 ## Next decisive analyses
 
-- Retrieve the HCHS/SOL supplementary table / GWAS summary row for rs324420 and N-oleoyltaurine; identify beta-coded allele in both HCHS/SOL and ARIC.
+- Retrieve the HCHS/SOL supplementary Table S5 or underlying GWAS summary rows for rs324420 and N-oleoyltaurine; resolve the M/O definition and named beta-coded nucleotide in both HCHS/SOL and ARIC. The main article already confirms direction consistency by its generalized-effect criterion.
 - Retrieve JHS summary-statistic metadata for N-oleoylglycine and N-oleoylserine; identify effect allele and phenotype scale.
 - Check CRIC supplementary Table S1 / fine-mapping rows for FAAH locus, and retain its variant-specific allele representation.
 - Obtain Han Chinese GWAS summary-statistic metadata for rs324420 and N-myristoylglycine.
