@@ -1,0 +1,56 @@
+{
+  "dataset": "GSE252964",
+  "date": "2026-12-11",
+  "source_run": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/48744394817",
+  "matrix_sha256": "473130e21e20d1733de3e37dea43df38b7a4d14ece552ac462c962e15f4b105d",
+  "matrix_columns": 2926,
+  "results": [
+    {
+      "spot": "SRR27484501.7964",
+      "raw_barcode": "GGAATCTAGATTAGCA",
+      "matches": []
+    },
+    {
+      "spot": "SRR27484501.7692",
+      "raw_barcode": "TCTGTCGAGAAGCGGG",
+      "matches": [
+        {
+          "barcode": "TCTGTCGAGAAGCGGG-1",
+          "Cnr2": 3,
+          "Gpr55": 0,
+          "total_umi": 9164
+        }
+      ]
+    },
+    {
+      "spot": "SRR27484501.59430",
+      "raw_barcode": "CTGGTCTTCACCCTGT",
+      "matches": [
+        {
+          "barcode": "CTGGTCTTCACCCTGT-1",
+          "Cnr2": 2,
+          "Gpr55": 0,
+          "total_umi": 13903
+        }
+      ]
+    },
+    {
+      "spot": "SRR27484501.11589",
+      "raw_barcode": "TTGAACGTCAAGGTGG",
+      "matches": [
+        {
+          "barcode": "TTGAACGTCAAGGTGG-1",
+          "Cnr2": 1,
+          "Gpr55": 0,
+          "total_umi": 63951
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Exact raw barcode matches only",
+    "No proof individual reads contributed to matrix counts",
+    "No proof KO allele origin or intact transcript",
+    "High total UMI requires comparison against library distribution; not a doublet diagnosis"
+  ]
+}
