@@ -1,0 +1,20 @@
+{
+  "dataset": "prot-a-208",
+  "trait": "Zinc-alpha-2-glycoprotein",
+  "study": "Sun BB et al. 2018",
+  "n": 3301,
+  "population": "European",
+  "url": "https://opengwas.io/datasets/prot-a-208",
+  "variants": [
+    "rs324420",
+    "rs61381915"
+  ],
+  "status": "Catalogue match; variant effects not retrieved",
+  "access": "Automated API requests require JWT; do not commit credentials",
+  "checks": [
+    "Confirm assay identity and effect scale",
+    "Verify genome build and effect allele",
+    "Extract beta, SE, p and variant-specific N if available",
+    "Do not use proxy variants silently or pool distinct variants"
+  ]
+}
