@@ -87,6 +87,15 @@ async def main():
                     geometry = await masthead.evaluate("""e => ({x:e.getBoundingClientRect().left, w:e.getBoundingClientRect().width, vw:document.documentElement.clientWidth})""")
                     if abs(geometry["x"]) > 2 or abs(geometry["w"]-geometry["vw"]) > 2:
                         errors.append("Corporate header does not span the viewport")
+                    theme = await page.evaluate("""() => {
+                        if(!document.body.classList.contains('mch-editorial')) return null;
+                        const h=document.querySelector('.mch-hero h1');
+                        return {paper:getComputedStyle(document.body).backgroundColor,
+                                heading:h?getComputedStyle(h).color:null};
+                    }""")
+                    if theme and (theme["paper"] != "rgb(245, 248, 252)" or
+                                  theme["heading"] not in (None, "rgb(20, 44, 70)")):
+                        errors.append("Homepage corporate color tokens diverge")
                     if device != "desktop":
                         toggle = masthead.locator(".mch-toggle")
                         await toggle.click()

@@ -66,6 +66,57 @@ body.register-evidence:has(>#molitor-corporate-header){margin-top:0!important}
  #molitor-corporate-header .mch-language a{font-size:12px;padding-inline:5px}
 }
 @media print{#molitor-corporate-header{display:none!important}}
+
+/* Corporate editorial system derived from the German homepage. Scientific content
+   remains untouched; body classes opt only editorial pages into these rules. */
+body.mch-editorial{
+ --mch-paper:#f5f8fc;--mch-ink:#142c46;--mch-text:#172b43;--mch-muted:#455b73;
+ --mch-line:#d5e0ed;--mch-action:#0755a4;--mch-accent:#176e68;--mch-radius:16px;
+ background:var(--mch-paper)!important;color:var(--mch-text)!important;
+ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ font-size:16px!important;line-height:1.6!important
+}
+body.mch-editorial.register-evidence{max-width:1280px!important;width:calc(100% - 40px)!important;margin-inline:auto!important}
+body.mch-editorial:not(.register-evidence)>main{box-sizing:border-box;width:min(1280px,calc(100% - 40px))!important;max-width:1280px!important;margin-inline:auto!important;min-width:0}
+body.mch-editorial .mch-hero{
+ box-sizing:border-box;position:relative;min-width:0;background:linear-gradient(115deg,#fff 18%,#edf4fc 100%)!important;
+ border:1px solid #ccd9e8!important;border-radius:16px!important;padding:clamp(18px,3vw,34px)!important;
+ color:var(--mch-ink)!important;box-shadow:0 3px 18px #142c460a!important;
+ margin-bottom:24px!important;overflow-wrap:anywhere
+}
+body.mch-editorial .mch-hero h1{
+ font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;
+ font-size:clamp(30px,3.8vw,52px)!important;line-height:1.13!important;
+ font-weight:760!important;letter-spacing:-.035em!important;color:var(--mch-ink)!important;
+ margin:12px 0 10px!important;text-wrap:balance;overflow-wrap:anywhere
+}
+body.mch-editorial .mch-hero :is(.kicker,.mr-kicker,.mr-bio-kicker,.mr-structure-kicker,.mr-dashboard-kicker,.mr-contact-kicker,.mr-calculator-kicker,.eyebrow),
+body.mch-editorial .mch-hero>small{
+ color:var(--mch-accent)!important;background:transparent!important;border:0!important;
+ padding:0!important;font-size:.75rem!important;letter-spacing:.075em;font-weight:750!important
+}
+body.mch-editorial .mch-hero>p,body.mch-editorial .mch-hero>div>p{
+ color:var(--mch-muted)!important;max-width:76ch;font-size:clamp(1rem,1.4vw,1.125rem);line-height:1.6!important
+}
+body.mch-editorial .mch-hero h1 em{color:var(--mch-action)!important;font-style:normal}
+body.mch-editorial :is(main,section,article).mch-editorial-surface,
+body.mch-editorial :is(.panel,.methods,.field,.publication-entry,.mr-report-card,.mr-pub-card,#cards article):not(.mch-hero){
+ background:#fff!important;color:var(--mch-text)!important;border:1px solid var(--mch-line)!important;
+ border-radius:16px!important;box-shadow:0 3px 15px #142c4608;min-width:0
+}
+body.mch-editorial :is(h2,h3):not(#molitor-corporate-header *){font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.025em;line-height:1.3;color:var(--mch-ink)}
+body.mch-editorial :is(.panel,.methods,.field,#cards article) :is(p,li){line-height:1.65}
+body.mch-editorial :is(.panel,.methods,.field,#cards article) :is(p,li) a:not(.button):not(.btn){text-underline-offset:3px}
+body.mch-editorial :is(.panel,.methods,.field,#cards article) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select){min-height:44px;max-width:100%;min-width:0;border-radius:9px;font:inherit}
+body.mch-editorial :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #1767bd!important;outline-offset:3px}
+@media(max-width:600px){
+ body.mch-editorial.register-evidence,body.mch-editorial:not(.register-evidence)>main{width:calc(100% - 28px)!important}
+ body.mch-editorial .mch-hero{padding:18px!important;margin-bottom:16px!important}
+ body.mch-editorial .mch-hero h1{font-size:clamp(27px,7.4vw,36px)!important;line-height:1.14!important;text-wrap:pretty}
+ body.mch-editorial .mch-hero>p,body.mch-editorial .mch-hero>div>p{font-size:.9375rem}
+}
+@media print{body.mch-editorial .mch-hero{background:#fff!important;box-shadow:none!important}}
+
 `;
   const legacy = Array.from(document.querySelectorAll('.mr-global-header,.molitor-identity,.research-network-brand,.molitor-lang-fallback'));
   const current = () => document.documentElement.lang.toLowerCase().startsWith('de') ? 'de' : 'en';
@@ -142,6 +193,22 @@ body.register-evidence:has(>#molitor-corporate-header){margin-top:0!important}
     setOpen(links.dataset.open==='true');
   }
   const style=document.createElement('style');style.id='molitor-corporate-header-style';style.textContent=css;document.head.append(style);
+  // Research, profile and informational pages share the homepage's editorial design.
+  // Readers, interactive applications and their local dark modes retain application styling.
+  const editorial = !onHome && (/^\/(?:research-notes|research-fields|ueber-mich|hilfe|social|archiv)\//.test(path) ||
+    /^\/ecs-(?:evidenzatlas|hypothesen|signalwege|rezeptorenkarte|lipidnetz|bioinformatik|forschungslabor|food-atlas)\//.test(path) ||
+    /^\/ecs-lesereihe\/(?:index\.html|en\.html)?$/.test(path) ||
+    /^\/(?:impressum|datenschutz)\.html$/.test(path) ||
+    /^\/(?:downloads|global|shop)\//.test(path) ||
+    /^\/(?:android-desk|fotolimit|qr-bruecke|displayfit)\/(?:index\.html|de\.html|en\.html)?$/.test(path));
+  if(editorial){
+    const light=window.matchMedia('(prefers-color-scheme: light)');
+    const syncEditorial=()=>document.body.classList.toggle('mch-editorial',light.matches);
+    syncEditorial();light.addEventListener?.('change',syncEditorial);
+    const heading=document.querySelector('h1');
+    const hero=heading?.closest('.hero,.mr-page-hero,.research-hero,.books-hero,.mr-contact-hero,.mr-calculator-hero,header');
+    if(hero&&!hero.matches('.mr-global-header,.molitor-identity')&&!hero.querySelector('table,canvas,form'))hero.classList.add('mch-hero');
+  }
   render();
   const skip=document.querySelector('body>a.skip,body>a#molitor-skip-link,body>a.skip-link');
   if(skip)skip.after(header);else document.body.prepend(header);
