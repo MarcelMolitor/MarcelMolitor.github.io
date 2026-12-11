@@ -194,3 +194,15 @@ A detailed review of GEO sample records sharpens the analysis plan:
 - **GSE208386 bulk:** the 23-sample female shared-age subset (12 PBS, 11 LPS) remains the strongest potential inferential branch, subject to unique biological units, batch and matrix-scale audit.
 
 Cross-assay animal-level matching is not established. Do not use cells, peaks, reads or genomic bins as independent biological replicates. No expression or accessibility reanalysis has been performed; this is a design refinement, not a biological discovery.
+
+
+## Correction addendum — MOL-AGE biological replication (2026-12-12)
+
+The previous sprint note inferred n=1 biological replicate per scRNA age-treatment cell from the six GEO GSM records. That inference was too strong and is corrected here.
+
+- The Nature reporting summary states **five biological mice per group** for scRNA-seq (excluding the separate 3xDR/control brain-cell experiment). GSE207932 nevertheless exposes six GSM/library records, one per age-treatment cell. The mapping of five mice to each deposited library is unresolved from the GEO records alone. Do not call this n=1 mouse per cell; do not assume five separately analyzable sample-level libraries either. Resolve pooling/multiplexing and mouse-to-library provenance before inferential reanalysis.
+- For ATAC-seq, the article explicitly states five mice were pooled into two libraries (2–3 mice per library). Thus n=2 libraries means two pooled biological samples, not two individual mice; pool-level analysis is exploratory and cannot recover individual-animal variance.
+- The article methods specify LPS 0.5 mg/kg i.p. and euthanasia 2 h after administration. The GSE208346 series overview uses 1.5 h wording. Preserve this source discrepancy until the assay-specific protocol resolves it.
+- Bulk Fig. 4 reports n=3–5 mice in the age-matched female LPS/PBS comparison; GEO GSM counts align with this range, but BioSample/SRA and methods must still confirm sample-level identity and pooling.
+
+**Updated decision:** bulk remains the primary inferential candidate after matrix/provenance checks; scRNA has five mice/group reported by the article but unresolved GEO library representation; ATAC has two pooled libraries per cell and remains exploratory. No new expression or accessibility analysis was performed.
