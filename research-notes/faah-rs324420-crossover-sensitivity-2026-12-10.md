@@ -247,3 +247,34 @@ for(let s of [.1,1,5,10,100])for(let k of [1,6,23.7,40,1e8])for(let m=0;m<16;m++
 console.log(n); // 4800
 ```
 Deutsch: Bei gleicher Ausgangskonzentration und gleicher Produktion hängt die Richtung der Erholungsdynamik von der Sättigung des alternativen Abbaus ab. Für einen hinreichend niedrigeren Km des alternativen Weges ist die Erholung im illustrativen Modell zwingend langsamer; für einen höheren Km kann sie schneller sein. Die früher abgeleitete schnellere Erholung ist also keine allgemeine Folge reduzierter FAAH-Menge. Keine biologische Validierung, keine bestätigte Neuheit und keine physiologische Schwelle. Nächster Schritt: gepaarte Zeitreihen und getrennte Fluxmessungen mit geeigneten Kontrollen in einem gemeinsamen experimentellen System.
+
+## 2026-12-11 extension 7 — curvature identifiability and experimental eligibility (exploratory)
+
+ID MOL-FAAH-RS324420-IDENTIFIABILITY-20261211. AI-assisted analytic derivation and numerical verification, no new experimental samples. Source kinetics as above. Literature screening: https://pmc.ncbi.nlm.nih.gov/articles/PMC9663203/ reports 4–48 h bicuculline-induced homeostatic adaptation in cultured rat cortical neurons, FAAH protein decreased from 12 h and AEA increased at 24 h onward; this is chronic changing synthesis/clearance, not a matched-baseline local pulse experiment. https://pmc.ncbi.nlm.nih.gov/articles/PMC423268/ reports exogenous tracer uptake in WT and FAAH-null murine neurons, not endogenous AEA clearance. Benson 2014 (DOI 10.1038/psp.2013.72) models systemic pharmacological inhibitor responses, not matched rs324420 pulse recovery. No eligible paired human genotype pulse dataset identified in this limited search; this is not evidence of absence. Search queries: anandamide FAAH degradation time course isotope LC MS cells anandamide pulse washout COX2; FAAH rs324420 anandamide time course stress genotype plasma anandamide repeated measurements; anandamide FAAH COX2 clearance kinetic model relaxation pulse matched baseline.
+
+In extension 6 notation, define eW=Kw/(Kw+s0), eT=Kt/(Kt+s0), eA=Ka/(Ka+s0), q=effective mutant-to-WT hydrolysis ratio at baseline including active enzyme abundance. The measured dimensionless slopes are dW=f*eW+(1-f)*eA and dT=f*q*eT+(1-f*q)*eA. If s0, normalized production P0 and Kw,Kt are known, but f,q,Ka are unknown, these two slopes alone are insufficient: for any eligible f, eA=(dW-f*eW)/(1-f), q=(dT-eA)/(f*(eT-eA)), Ka=s0*eA/(1-eA). Filter 0<eA<1, 0<=q<1 and a>0. Example synthetic dW=.70, dT=.72, s0=10, Kw=16.9, Kt=12.6:
+| f | q | Ka (µM) | a |
+|---:|---:|---:|---:|
+| .30 | .206835 | 27.140039 | 1.339928 |
+| .50 | .483111 | 33.811075 | 1.516889 |
+| .70 | .679555 | 65.420561 | 1.747705 |
+All three give exactly the same baseline and local slopes in both conditions. They need not give the same finite-amplitude trajectory.
+
+For a single shared saturable alternative pathway, the WT clearance curvature at baseline resolves the ambiguity in the nondegenerate noiseless case. For G_K(x)=x*(K+s0)/(K+s0*x), G'_K(1)=e and G''_K(1)=-2e(1-e). Set c=-H_W''(1)/2 and m2=dW-c. Then m2=f*eW²+(1-f)*eA². Algebra yields eA=(m2-eW*dW)/(dW-eW); f=(eA-dW)/(eA-eW); q=(dT-eA)/(f*(eT-eA)). This is a structural identifiability result only, assuming known normalization, both FAAH Km values, shared single alternative Km, fixed production and accurate slopes/curvature of clearance. In a recovery ODE x'=1-H(x), clearance derivatives can be estimated from the vector field rather than equating them to time derivatives of x. Degeneracy at eA=eW or eA=eT prevents this inversion; near-degeneracy amplifies noise. Multiple alternative pathways are not individually identified by single moments.
+
+Executed grid check: 700 synthetic configurations; 500 nondegenerate reconstructions passed, maximum absolute reconstruction error 9.485e-11; 200 degenerate configurations deliberately excluded, not successful identifications.
+```js
+let n=0,deg=0,maxerr=0;
+for(let s of [.1,1,10,100])for(let f of [.1,.3,.5,.7,.9])
+for(let q of [.1,.3,.5,.7,.9])for(let ka of [1,6,12.6,16.9,23.7,40,100]){
+ let ew=16.9/(16.9+s),et=12.6/(12.6+s),ea=ka/(ka+s);
+ let dw=f*ew+(1-f)*ea,dt=f*q*et+(1-f*q)*ea;
+ let c=f*ew*(1-ew)+(1-f)*ea*(1-ea),m2=dw-c;
+ if(Math.abs(dw-ew)<1e-10||Math.abs(et-ea)<1e-10){deg++;continue}
+ let ee=(m2-ew*dw)/(dw-ew),ff=(ee-dw)/(ee-ew),qq=(dt-ee)/(ff*(et-ee));
+ let err=Math.max(Math.abs(ee-ea),Math.abs(ff-f),Math.abs(qq-q));
+ maxerr=Math.max(maxerr,err);if(err>1e-7)throw Error("bad");n++;
+}
+console.log({n,deg,maxerr});
+```
+Deutsch: Identische Ausgangskonzentrationen und lokale Erholungsraten können verschiedene FAAH- und alternative Abbaukonfigurationen verbergen. Im idealisierten Zweipfadmodell kann zusätzliche Information über die Krümmung der Wildtyp-Abbaufunktion die Parameter rechnerisch identifizierbar machen, sofern die genannten Voraussetzungen erfüllt sind. Kein direkter Nachweis eines Genotypeffekts. Die gesichteten Zeitreihen sind nicht als direkte Validierung geeignet; eine spezifische Neuheitsprüfung bleibt offen. Nächster Schritt: realistische Messfehler, praktische Identifizierbarkeit und externe Dateneignung prüfen.
