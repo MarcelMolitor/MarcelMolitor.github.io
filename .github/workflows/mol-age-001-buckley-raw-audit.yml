@@ -1,0 +1,53 @@
+name: MOL-AGE-001 Buckley raw audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-buckley-raw-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install anndata==0.11.4 numpy==2.2.6 pandas==2.2.3 h5py==3.13.0 scipy==1.15.3
+      - run: |
+          python - <<'PY'
+          import urllib.request,hashlib,json,collections
+          import anndata as ad
+          import numpy as np
+          import scipy.sparse as sp
+          url="https://zenodo.org/records/12811383/files/Buckley_adata_merge.h5ad?download=1"
+          h=hashlib.md5();n=0
+          with urllib.request.urlopen(url,timeout=60) as f,open("buckley.h5ad","wb") as w:
+              while True:
+                  b=f.read(1024**2)
+                  if not b:break
+                  n+=len(b);assert n<=200000000
+                  h.update(b);w.write(b)
+          assert n==185016704 and h.hexdigest()=="9f13f8f3e50f3e29fd47cf407bc42a02"
+          a=ad.read_h5ad("buckley.h5ad",backed="r")
+          r=a.raw
+          panel=["Cnr1","Cnr2","Dagla","Daglb","Napepld","Faah","Mgll","Abhd6","Abhd12"]
+          ids=collections.Counter(map(str,r.var_names))
+          out={"raw_shape":list(r.shape),"raw_panel_exact":{g:ids[g] for g in panel},"raw_var_columns":list(r.var.columns),"sample_metadata":[]}
+          x=r.X
+          finite=True;nonnegative=True;integer=True;total=0
+          for i in range(0,r.shape[0],128):
+              b=x[i:i+128]
+              v=b.data if sp.issparse(b) else np.asarray(b).ravel()
+              finite &= bool(np.isfinite(v).all())
+              nonnegative &= bool((v>=0).all())
+              integer &= bool((v==np.floor(v)).all())
+              total+=int(v.size)
+          out["raw_numeric_audit"]={"finite":finite,"nonnegative":nonnegative,"integer_valued":integer,"stored_values_checked":total}
+          for s,g in a.obs.groupby("sample_id",observed=True):
+              out["sample_metadata"].append({"sample_id":str(s),"cells":len(g),"age":sorted(set(map(str,g.age))),"age_continuous":sorted(set(map(str,g.age_continuous))),"orig_ident":sorted(set(map(str,g["orig.ident"])))})
+          a.file.close()
+          out["limitation"]="Integer values do not prove original molecular counts; sample identifiers do not prove independent animals. No age-expression associations or fitting."
+          print(json.dumps(out,indent=2))
+          PY
