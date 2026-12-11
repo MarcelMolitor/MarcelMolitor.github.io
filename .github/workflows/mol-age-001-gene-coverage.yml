@@ -1,0 +1,36 @@
+name: MOL-AGE-001 gene coverage
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-gene-coverage.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: |
+          curl -fL --max-time 600 --max-filesize 600000000 -o counts.tar https://ftp.ncbi.nlm.nih.gov/geo/series/GSE129nnn/GSE129788/suppl/GSE129788_RAW.tar
+          sha256sum counts.tar
+          python - <<'PY'
+          import tarfile,gzip,io,json,re,collections
+          panel="Cnr1 Cnr2 Dagla Daglb Napepld Faah Mgll Abhd6 Abhd12".split()
+          result=[]
+          with tarfile.open("counts.tar") as t:
+              for m in t:
+                  if not m.isfile(): continue
+                  raw=t.extractfile(m)
+                  stream=gzip.GzipFile(fileobj=raw) if m.name.endswith(".gz") else raw
+                  with io.TextIOWrapper(stream,encoding="utf-8-sig") as f:
+                      header=f.readline().rstrip("\r\n").split("\t")
+                      genes=collections.Counter()
+                      width=collections.Counter()
+                      for line in f:
+                          fields=line.rstrip("\r\n").split("\t")
+                          genes[fields[0].strip('"')]+=1
+                          width[len(fields)]+=1
+                      result.append({"file":m.name,"accession":re.search(r"GSM\d+",m.name).group(0) if re.search(r"GSM\d+",m.name) else None,"header_columns":len(header),"first_header_fields":header[:4],"gene_rows":sum(genes.values()),"row_widths":dict(width),"panel_occurrences":{g:genes[g] for g in panel}})
+          print(json.dumps({"matrices":result,"all_panel_genes_unique":len(result)==16 and all(all(v==1 for v in r["panel_occurrences"].values()) for r in result),"limitations":"Schema and gene coverage only; counts not used to inspect age effects. Barcode join and count semantics require separate audit."},indent=2))
+          PY
