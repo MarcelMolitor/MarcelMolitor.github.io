@@ -4,6 +4,8 @@ import gzip
 import io
 import json
 import urllib.request
+import urllib.error
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -13,8 +15,16 @@ MAX_BYTES = 16 * 1024 * 1024
 
 def prefix(url):
     request = urllib.request.Request(url, headers={"Range": f"bytes=0-{MAX_BYTES-1}"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        payload = response.read(MAX_BYTES)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                payload = response.read(MAX_BYTES)
+            break
+        except (urllib.error.URLError, TimeoutError) as exc:
+            print(f"Transfer attempt {attempt+1}/3 failed: {url}: {exc}", flush=True)
+            if attempt == 2:
+                raise
+            time.sleep(2**attempt)
     rows = []
     with gzip.GzipFile(fileobj=io.BytesIO(payload)) as stream:
         for _ in range(LIMIT):
