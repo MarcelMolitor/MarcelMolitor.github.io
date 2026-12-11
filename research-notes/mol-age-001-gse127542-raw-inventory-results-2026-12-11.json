@@ -1,0 +1,182 @@
+{
+  "source_run": 48763491192,
+  "soft_sha256": "7b30056dff802bd0bc7feec326d39e29c086fb898c8d9226439ea6e2ddf84262",
+  "relations": [
+    "!Series_relation = BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA524906",
+    "!Series_relation = SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRP187108"
+  ],
+  "supplementary_files": [
+    "!Sample_supplementary_file_1 = NONE",
+    "!Series_supplementary_file = ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127542/suppl/GSE127542_normalized_counts_aging.csv.gz"
+  ],
+  "ena_runs": [
+    {
+      "run_accession": "SRR8647133",
+      "experiment_accession": "SRX5444914",
+      "library_name": "",
+      "read_count": "36605768",
+      "base_count": "10981730400",
+      "fastq_bytes": "2324503269;2442509873",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647136",
+      "experiment_accession": "SRX5444917",
+      "library_name": "",
+      "read_count": "42115318",
+      "base_count": "12634595400",
+      "fastq_bytes": "2663735946;2812265871",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647146",
+      "experiment_accession": "SRX5444927",
+      "library_name": "",
+      "read_count": "31939633",
+      "base_count": "9581889900",
+      "fastq_bytes": "2048947091;2140500337",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647131",
+      "experiment_accession": "SRX5444912",
+      "library_name": "",
+      "read_count": "13216500",
+      "base_count": "3964950000",
+      "fastq_bytes": "1002121603;1027224755",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647134",
+      "experiment_accession": "SRX5444915",
+      "library_name": "",
+      "read_count": "51522574",
+      "base_count": "15456772200",
+      "fastq_bytes": "3129077859;3248527408",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647135",
+      "experiment_accession": "SRX5444916",
+      "library_name": "",
+      "read_count": "25928794",
+      "base_count": "7778638200",
+      "fastq_bytes": "1662039574;1725069308",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647142",
+      "experiment_accession": "SRX5444923",
+      "library_name": "",
+      "read_count": "36216799",
+      "base_count": "10865039700",
+      "fastq_bytes": "2322843096;2417197275",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647143",
+      "experiment_accession": "SRX5444924",
+      "library_name": "",
+      "read_count": "28995486",
+      "base_count": "8698645800",
+      "fastq_bytes": "1819490161;1922935999",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647138",
+      "experiment_accession": "SRX5444919",
+      "library_name": "",
+      "read_count": "27536235",
+      "base_count": "8260870500",
+      "fastq_bytes": "1848000116;1875964102",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647139",
+      "experiment_accession": "SRX5444920",
+      "library_name": "",
+      "read_count": "38431084",
+      "base_count": "11529325200",
+      "fastq_bytes": "2403244858;2491787664",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647140",
+      "experiment_accession": "SRX5444921",
+      "library_name": "",
+      "read_count": "32493001",
+      "base_count": "9747900300",
+      "fastq_bytes": "2005083573;2057331197",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647141",
+      "experiment_accession": "SRX5444922",
+      "library_name": "",
+      "read_count": "25871889",
+      "base_count": "7761566700",
+      "fastq_bytes": "1760472792;1759413608",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647144",
+      "experiment_accession": "SRX5444925",
+      "library_name": "",
+      "read_count": "30591907",
+      "base_count": "9177572100",
+      "fastq_bytes": "2000826113;2048422352",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647137",
+      "experiment_accession": "SRX5444918",
+      "library_name": "",
+      "read_count": "61560026",
+      "base_count": "18468007800",
+      "fastq_bytes": "3703324533;3786190969",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647132",
+      "experiment_accession": "SRX5444913",
+      "library_name": "",
+      "read_count": "27459002",
+      "base_count": "8237700600",
+      "fastq_bytes": "1780528752;1836172722",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    },
+    {
+      "run_accession": "SRR8647145",
+      "experiment_accession": "SRX5444926",
+      "library_name": "",
+      "read_count": "40865544",
+      "base_count": "12259663200",
+      "fastq_bytes": "2416734478;2486793080",
+      "library_layout": "PAIRED",
+      "instrument_model": "Illumina NovaSeq 6000"
+    }
+  ],
+  "reported_fastq_bytes": 70969280334,
+  "runs_with_sizes": 16,
+  "directory_links": [
+    "/geo/series/GSE127nnn/GSE127542/",
+    "GSE127542_normalized_counts_aging.csv.gz",
+    "https://www.hhs.gov/vulnerability-disclosure-policy/index.html"
+  ],
+  "limitation": "Metadata inventory only; no FASTQ downloads or expression analysis. Verify biological units and original processing before any reanalysis."
+}
