@@ -1,0 +1,28 @@
+[
+  {
+    "pdb": "9TC7",
+    "state": "Inactive",
+    "sha256": "dea23daaf7459970520cd0e31b9a24f0797d80ad870b074b609cc16519cb8eca",
+    "selection": "chain A and polymer.protein and resi 274 and resn MET",
+    "uniprot": "Q9Y2T6",
+    "canonical_position": 274,
+    "author_chain": "A",
+    "author_residue": "274",
+    "reference_sha256": "297988839ed24115cd9d203012d438b827760d5d7edeaccd88356fedf7d7922a",
+    "mapping_source": "https://www.ebi.ac.uk/pdbe/api/mappings/uniprot/9tc7",
+    "image": "GPR55_9TC7_M274.png"
+  },
+  {
+    "pdb": "9TC9",
+    "state": "Active N171Q mutant / G13",
+    "sha256": "f53ef71e348337b07e797fca765d1f76b400b5f78c5b245cf02af83676c0adda",
+    "selection": "chain R and polymer.protein and resi 274 and resn MET",
+    "uniprot": "Q9Y2T6",
+    "canonical_position": 274,
+    "author_chain": "R",
+    "author_residue": "274",
+    "reference_sha256": "297988839ed24115cd9d203012d438b827760d5d7edeaccd88356fedf7d7922a",
+    "mapping_source": "https://www.ebi.ac.uk/pdbe/api/mappings/uniprot/9tc9",
+    "image": "GPR55_9TC9_M274.png"
+  }
+]
