@@ -1,0 +1,36 @@
+name: MOL-AGE-001 provenance audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-gse267529-provenance-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,gzip,csv,io,json,hashlib,re,collections
+          url="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/suppl/GSE267529_hippocampal_microglia_COUNTS.csv.gz"
+          with urllib.request.urlopen(url,timeout=60) as f:b=f.read(50000001)
+          assert hashlib.sha256(b).hexdigest()=="940e630b29e9f60930a179f75ac651be648a9193f83eef527adeec04af7c5ff6"
+          r=csv.reader(io.StringIO(gzip.decompress(b).decode("utf-8-sig")));header=next(r)
+          unresolved=[row[0] for row in r if not re.fullmatch(r"ENSMUSG[0-9]+(?:\.[0-9]+)?_.+",row[0])]
+          query="https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP510975&result=read_run&fields=run_accession,experiment_accession,sample_accession,library_name,instrument_model,first_public,center_name,run_alias,experiment_alias&format=tsv"
+          # Discover the study accession from GEO SOFT rather than assuming it.
+          with urllib.request.urlopen("https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/soft/GSE267529_family.soft.gz",timeout=60) as f:s=f.read(5000001)
+          assert hashlib.sha256(s).hexdigest()=="643718109bb10fc2673f9f66ec27243ae2873a988c41223b57ecf2c10286e22f"
+          soft=gzip.decompress(s).decode()
+          relations=[line for line in soft.splitlines() if line.startswith("!Series_relation")]
+          out={"unresolved_labels":unresolved,"series_relations":relations,"ena_runs":None,"limitation":"Run metadata may not identify sample preparation batch; absence of a batch field is not evidence of balance. No age-expression outcomes inspected."}
+          acc=next((m.group(0) for line in relations for m in re.finditer(r"(?:SRP|PRJNA)[0-9]+",line)),None)
+          if acc:
+              try:
+                  with urllib.request.urlopen(query.replace("SRP510975",acc),timeout=45) as f:t=f.read(5000001).decode()
+                  out["ena_runs"]=list(csv.DictReader(io.StringIO(t),delimiter="\t"))
+              except Exception as e:out["ena_error"]=str(e)
+          print(json.dumps(out,indent=2))
+          PY
