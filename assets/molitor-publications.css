@@ -1,6 +1,8 @@
 /* MOLITOR Research: bilingual publication catalogue, editorial presentation. */
 body{margin:0;background:#f5f8fc;color:#142c46}
-main{width:min(1120px,calc(100% - 32px));max-width:none;margin:24px auto 48px;padding:0;box-sizing:border-box}
+main{width:var(--mch-layout-width,min(1280px,calc(100% - 64px)));max-width:none;margin:24px auto 48px;padding:0;box-sizing:border-box;min-width:0}
+@media(max-width:760px){main{width:var(--mch-layout-width,calc(100% - 30px))}}
+@media(max-width:600px){main{width:var(--mch-layout-width,calc(100% - 28px))}}
 .mr-publication-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#fff;border:1px solid #d5e0ed;border-radius:14px;padding:16px;margin:20px 0}
 .mr-publication-toolbar strong{margin-right:auto;font-size:.95rem}
 .mr-publication-toolbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid #cbdced;border-radius:8px;color:#0755a4;font-weight:650;text-decoration:none}
@@ -46,3 +48,10 @@ main>section[aria-labelledby="metrics-title"] h2{color:#142c46;letter-spacing:-.
 .mr-publication-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.mr-publication-overview button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:88px;padding:16px;background:#fff;border:1px solid #d5e0ed;border-radius:12px;text-align:left;color:#142c46;font:inherit;cursor:pointer;min-width:0}.mr-publication-overview button strong{font-size:clamp(24px,4vw,36px);line-height:1.15;color:#176e68;font-variant-numeric:tabular-nums}.mr-publication-overview button span{font-size:.875rem;overflow-wrap:anywhere}.mr-publication-overview button[aria-pressed=true]{border-color:#1767bd;box-shadow:inset 0 0 0 1px #1767bd;background:#edf5ff}.mr-publication-overview button:hover{background:#edf5ff}.mr-publication-overview button:focus-visible{outline:3px solid #1767bd;outline-offset:3px}@media(max-width:520px){.mr-publication-overview{grid-template-columns:1fr;gap:8px}.mr-publication-overview button{min-height:60px;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}}@media print{.mr-publication-overview{display:none!important}}
 
 #publication-filters{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:720px){#publication-filters{grid-template-columns:1fr}}
+
+/* Keep publication resources distinct from bibliographic metadata. */
+.mr-publication-grid .mr-pub-links a:first-child{background:#eaf2fc;border-color:#b7c9dc;font-weight:650}
+.mr-publication-grid .mr-pub-links a[href^="https://doi.org/"]{overflow-wrap:anywhere;min-width:0;word-break:normal}
+#publication-reset:hover,#publication-share:hover{background:#eaf2fc}
+#publication-share:focus-visible,#publication-reset:focus-visible{outline:3px solid #1767bd;outline-offset:3px}
+@media print{main{width:100%;margin:0}}
