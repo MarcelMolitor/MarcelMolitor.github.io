@@ -1,0 +1,50 @@
+name: ECS receptor showcase
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ecs-cryo-em-lab/showcase/render_receptors.py'
+      - '.github/workflows/ecs-receptor-showcase.yml'
+permissions:
+  contents: write
+concurrency:
+  group: ecs-receptor-showcase
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install system PyMOL and image tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y pymol python3-pil fonts-dejavu-core
+      - name: Generate receptor graphics
+        run: |
+          /usr/bin/python3 -m pymol -cq ecs-cryo-em-lab/showcase/render_receptors.py
+          /usr/bin/python3 - <<'PY'
+          from pathlib import Path
+          import json, hashlib
+          from PIL import Image, ImageStat
+          p=Path('ecs-cryo-em-lab/showcase')
+          entries=json.loads((p/'receptor-manifest.json').read_text())
+          assert {e['pdb'] for e in entries}=={'5TGZ','5ZTY'}
+          for e in entries:
+              assert hashlib.sha256((p/(e['pdb']+'.cif')).read_bytes()).hexdigest()==e['sha256']
+              assert e['protein_atoms']>1000
+              im=Image.open(p/e['image']).convert('RGB')
+              assert im.size==(1920,1080)
+              assert max(ImageStat.Stat(im.crop((400,100,1800,950))).stddev)>10
+              print(e['protein'],im.size,e['sha256'])
+          PY
+      - name: Commit verified output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ecs-cryo-em-lab/showcase/{CB1_MOLITOR.png,CB2_MOLITOR.png,5TGZ.cif,5ZTY.cif,receptor-manifest.json}
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish generated CB1 and CB2 receptor renderings"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
