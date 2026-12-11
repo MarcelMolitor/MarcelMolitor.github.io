@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-11",
+  "source_blob": "46b3c50f6086447e6808a9c04607e96ccfc51da8",
+  "genes": [
+    {
+      "gene": "Cnr1",
+      "matrix_id": "ENSMUSG00000044288.6_Cnr1",
+      "external_stable_id": "ENSMUSG00000044288",
+      "source": "https://www.ncbi.nlm.nih.gov/gene/12801",
+      "match": true
+    },
+    {
+      "gene": "Cnr2",
+      "matrix_id": "ENSMUSG00000062585.11_Cnr2",
+      "external_stable_id": "ENSMUSG00000062585",
+      "source": "https://www.informatics.jax.org/sequence/ENSMUSG00000062585",
+      "match": true
+    },
+    {
+      "gene": "Dagla",
+      "matrix_id": "ENSMUSG00000035735.10_Dagla",
+      "external_stable_id": "ENSMUSG00000035735",
+      "source": "https://www.bgee.org/gene/ENSMUSG00000035735",
+      "match": true
+    },
+    {
+      "gene": "Daglb",
+      "matrix_id": "ENSMUSG00000039206.13_Daglb",
+      "external_stable_id": "ENSMUSG00000039206",
+      "source": "https://www.bgee.org/gene/ENSMUSG00000039206",
+      "match": true
+    },
+    {
+      "gene": "Napepld",
+      "matrix_id": "ENSMUSG00000044968.16_Napepld",
+      "external_stable_id": "ENSMUSG00000044968",
+      "source": "https://www.ncbi.nlm.nih.gov/gene/242864",
+      "match": true
+    },
+    {
+      "gene": "Faah",
+      "matrix_id": "ENSMUSG00000034171.13_Faah",
+      "external_stable_id": "ENSMUSG00000034171",
+      "source": "https://www.ncbi.nlm.nih.gov/gene/14073",
+      "match": true
+    },
+    {
+      "gene": "Mgll",
+      "matrix_id": "ENSMUSG00000033174.17_Mgll",
+      "external_stable_id": "ENSMUSG00000033174",
+      "source": "https://www.ncbi.nlm.nih.gov/gene/23945",
+      "match": true
+    },
+    {
+      "gene": "Abhd6",
+      "matrix_id": "ENSMUSG00000025277.14_Abhd6",
+      "external_stable_id": "ENSMUSG00000025277",
+      "source": "https://www.ncbi.nlm.nih.gov/gene/66082",
+      "match": true
+    },
+    {
+      "gene": "Abhd12",
+      "matrix_id": "ENSMUSG00000032046.15_Abhd12",
+      "external_stable_id": "ENSMUSG00000032046",
+      "source": "https://www.ncbi.nlm.nih.gov/gene/76192",
+      "match": true
+    },
+    {
+      "gene": "Gpr55",
+      "matrix_id": "ENSMUSG00000049608.8_Gpr55",
+      "external_stable_id": "ENSMUSG00000049608",
+      "source": "https://www.ncbi.nlm.nih.gov/gene/227326",
+      "match": true
+    },
+    {
+      "gene": "Gpr18",
+      "matrix_id": "ENSMUSG00000050350.8_Gpr18",
+      "external_stable_id": "ENSMUSG00000050350",
+      "source": "https://www.ncbi.nlm.nih.gov/gene/110168",
+      "match": true
+    }
+  ],
+  "matched": 11,
+  "annotation_release_verified": false,
+  "inference_authorized": false,
+  "limitations": "Stable identity cross-reference from public database entries retrieved 2026-12-11. Does not verify original annotation version or gene counts."
+}
