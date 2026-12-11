@@ -36,3 +36,6 @@ Strategic daily agent: prioritize and coordinate. Research development: literatu
 
 ## Operational reporting
 Maintain concrete next action, blocker, output link, evidence status and timestamp for each project. Report actual commits, analyses, publications and outreach outcomes separately from plans. Do not incur additional costs without approval.
+
+## Maximum productivity — execution policy
+Complete as many useful, non-duplicative and independently actionable tasks as feasible per work session across Discover, Validate, Publish, Reach and Infrastructure. When one project is blocked by data access, credentials or a running workflow, advance another project instead of repeatedly polling. Prioritize substantive verified outputs over activity counts; parallelize independent tasks where supported. Preserve scientific safeguards, avoid unapproved costs and duplicate outreach. Report completed work, output references, remaining blockers and unverified claims separately. This policy is a repository-level specification, not confirmation of agent configuration changes.
