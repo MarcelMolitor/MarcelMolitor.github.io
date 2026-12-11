@@ -1,72 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://marcelmolitor.github.io/de.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-hypothesen/</loc></url>
-  <url><loc>https://marcelmolitor.github.io/</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-lesereihe/</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-forschungslabor/</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-lipidnetz/</loc></url>
-  
-  
-  
-  <url><loc>https://marcelmolitor.github.io/ecs-rezeptorenkarte/</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-signalwege/</loc></url>
-  
-  
-  <url><loc>https://marcelmolitor.github.io/ecs-lesereihe/en.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-evidenzatlas/</loc></url>
-  
-  <url><loc>https://marcelmolitor.github.io/ecs-forschungslabor/en.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-evidenzatlas/en.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-hypothesen/en.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-bioinformatik/</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-notes/gpr55-publication-de.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-bioinformatik/en.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://marcelmolitor.github.io/de.html</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-hypothesen/</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-hypothesen/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-hypothesen/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-lesereihe/</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-lesereihe/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-lesereihe/en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/ecs-lesereihe/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-forschungslabor/</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-forschungslabor/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-forschungslabor/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-lipidnetz/</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-lipidnetz/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-lipidnetz/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-rezeptorenkarte/</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-rezeptorenkarte/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-rezeptorenkarte/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-signalwege/</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-signalwege/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-signalwege/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-lesereihe/en.html</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-lesereihe/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-lesereihe/en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/ecs-lesereihe/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-evidenzatlas/</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-evidenzatlas/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-evidenzatlas/en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/ecs-evidenzatlas/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-forschungslabor/en.html</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-forschungslabor/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-forschungslabor/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-evidenzatlas/en.html</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-evidenzatlas/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-evidenzatlas/en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/ecs-evidenzatlas/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-hypothesen/en.html</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-hypothesen/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-hypothesen/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-bioinformatik/</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-bioinformatik/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-bioinformatik/en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/ecs-bioinformatik/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-notes/gpr55-publication-de.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-notes/gpr55-publication.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-notes/gpr55-publication-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-notes/gpr55-publication.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-bioinformatik/en.html</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-bioinformatik/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-bioinformatik/en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/ecs-bioinformatik/en.html"/></url>
   <url><loc>https://marcelmolitor.github.io/research-notes/research-standards.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-notes/microglia-research.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-notes/</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-notes/gpr55-publication.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-signalwege/en.html</loc></url>
+  <url><loc>https://marcelmolitor.github.io/research-notes/microglia-research.html</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-notes/microglia-research.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-notes/microglia-research-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-notes/microglia-research.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-notes/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://marcelmolitor.github.io/research-notes/gpr55-publication.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-notes/gpr55-publication.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-notes/gpr55-publication-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-notes/gpr55-publication.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-signalwege/en.html</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-signalwege/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-signalwege/en.html"/></url>
   <url><loc>https://marcelmolitor.github.io/research-notes/bio-003.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-notes/gpr55-quality-dashboard.html</loc></url>
+  <url><loc>https://marcelmolitor.github.io/research-notes/gpr55-quality-dashboard.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://marcelmolitor.github.io/research-notes/bio-008.html</loc></url>
   <url><loc>https://marcelmolitor.github.io/ecs-bioinformatik/expression.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-notes/microglia-research-de.html</loc></url>
+  <url><loc>https://marcelmolitor.github.io/research-notes/microglia-research-de.html</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-notes/microglia-research.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-notes/microglia-research-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-notes/microglia-research.html"/></url>
   <url><loc>https://marcelmolitor.github.io/ecs-bioinformatik/variants.html</loc></url>
   <url><loc>https://marcelmolitor.github.io/ecs-bioinformatik/gpr55-contact-comparison.html</loc></url>
   <url><loc>https://marcelmolitor.github.io/research-notes/mol-ecs-004.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/de.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/index.html</loc></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/de.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/index.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/index.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/index.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/index.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/index.html"/></url>
   <url><loc>https://marcelmolitor.github.io/research-notes/tools.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-notes/publications.html</loc></url>
+  <url><loc>https://marcelmolitor.github.io/research-notes/publications.html</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-notes/publications.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-notes/publications-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-notes/publications.html"/></url>
   <url><loc>https://marcelmolitor.github.io/research-notes/gpr55-transcript-report.html</loc></url>
-  
-  <url><loc>https://marcelmolitor.github.io/research-notes/mol-ecs-004-sample-calculator.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-notes/publications-de.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/lipid-metabolism.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/genetics.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/receptor-biology.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/genetics-de.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/neuroimmunology.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/receptor-biology-de.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/neuroimmunology-de.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/lipid-metabolism-de.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/nutrition.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/systems-biology.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/systems-biology-de.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/data.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/data-de.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-fields/nutrition-de.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-notes/rs324420.html</loc></url>
+  <url><loc>https://marcelmolitor.github.io/research-notes/mol-ecs-004-sample-calculator.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://marcelmolitor.github.io/research-notes/publications-de.html</loc><lastmod>2026-12-11</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-notes/publications.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-notes/publications-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-notes/publications.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/lipid-metabolism.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/lipid-metabolism.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/lipid-metabolism-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/lipid-metabolism.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/genetics.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/genetics.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/genetics-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/genetics.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/receptor-biology.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/receptor-biology.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/receptor-biology-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/receptor-biology.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/genetics-de.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/genetics.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/genetics-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/genetics.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/neuroimmunology.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/neuroimmunology.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/neuroimmunology-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/neuroimmunology.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/receptor-biology-de.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/receptor-biology.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/receptor-biology-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/receptor-biology.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/neuroimmunology-de.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/neuroimmunology.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/neuroimmunology-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/neuroimmunology.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/lipid-metabolism-de.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/lipid-metabolism.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/lipid-metabolism-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/lipid-metabolism.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/nutrition.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/nutrition.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/nutrition-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/nutrition.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/systems-biology.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/systems-biology.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/systems-biology-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/systems-biology.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/systems-biology-de.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/systems-biology.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/systems-biology-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/systems-biology.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/data.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/data.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/data-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/data.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/data-de.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/data.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/data-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/data.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-fields/nutrition-de.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-fields/nutrition.html"/><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-fields/nutrition-de.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-fields/nutrition.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-notes/rs324420.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://marcelmolitor.github.io/research-notes/gse173337-network-audit-2026-12-06/</loc></url>
   <url><loc>https://marcelmolitor.github.io/research-notes/cb2-endosomal-tlr-lysosome-axis.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-rezeptorenkarte/en.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-lipidnetz/en.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/epub-leser/</loc></url>
-  <url><loc>https://marcelmolitor.github.io/epub-leser/english.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-food-atlas/</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-food-atlas/en.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-wissensatlas/</loc></url>
-  <url><loc>https://marcelmolitor.github.io/ecs-wissensatlas/en.html</loc></url>
-  <url><loc>https://marcelmolitor.github.io/research-notes/mol-ecs-001-abschlussbericht.html</loc></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-rezeptorenkarte/en.html</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-rezeptorenkarte/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-rezeptorenkarte/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-lipidnetz/en.html</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-lipidnetz/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-lipidnetz/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/epub-leser/</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/epub-leser/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/epub-leser/english.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/epub-leser/english.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/epub-leser/english.html</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/epub-leser/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/epub-leser/english.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/epub-leser/english.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-food-atlas/</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-food-atlas/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-food-atlas/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-food-atlas/en.html</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-food-atlas/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-food-atlas/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-wissensatlas/</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-wissensatlas/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-wissensatlas/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/ecs-wissensatlas/en.html</loc><xhtml:link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/ecs-wissensatlas/"/><xhtml:link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/ecs-wissensatlas/en.html"/></url>
+  <url><loc>https://marcelmolitor.github.io/research-notes/mol-ecs-001-abschlussbericht.html</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>
