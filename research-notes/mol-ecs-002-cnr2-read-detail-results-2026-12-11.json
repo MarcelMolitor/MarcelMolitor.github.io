@@ -1,0 +1,142 @@
+{
+  "dataset": "GSE252964",
+  "source_run": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/48743348057",
+  "WT_records": [],
+  "KO": {
+    "records": [
+      {
+        "spot": "SRR27484501.7964",
+        "chrom": "chr4",
+        "start_0based": 135910269,
+        "end_exclusive": 135910360,
+        "reverse": false,
+        "mapq": 60,
+        "cigar": "91M",
+        "blocks": [
+          [
+            135910269,
+            135910360
+          ]
+        ],
+        "sequence": "CCTTAGGAACATGTCTTTGTGGTACACCTATCCTGCTCCCATTGGTTGGGGTATTCAGCAGTGGCAGGGGACTTGCCTAGCATTCATGTCT",
+        "tags": {
+          "NH": 1,
+          "NM": 0,
+          "AS": 0,
+          "MD": "91"
+        },
+        "region_overlap_nt": {
+          "terminal_exon": 0,
+          "coding_sequence": 0,
+          "post_stop_utr": 0,
+          "upstream_exon_202": 0,
+          "upstream_exon_201": 0
+        },
+        "raw_barcode": "GGAATCTAGATTAGCA",
+        "raw_umi": "TTAAATTCTTCA",
+        "barcode_quality": "HAGHGEAB?JHDHFHI",
+        "umi_quality": "JFJJJJGGJHGJ"
+      },
+      {
+        "spot": "SRR27484501.7692",
+        "chrom": "chr4",
+        "start_0based": 135912249,
+        "end_exclusive": 135912340,
+        "reverse": false,
+        "mapq": 60,
+        "cigar": "91M",
+        "blocks": [
+          [
+            135912249,
+            135912340
+          ]
+        ],
+        "sequence": "ATTAGTGTGTGTGTGGGGGGGGAAGATGTATATGTGGGTGTGGGTGNATGTATCAGATATCGTGTGTCCTGCTCTGCTGATGTCTAACGTA",
+        "tags": {
+          "NH": 1,
+          "NM": 1,
+          "AS": -1,
+          "MD": "46C44"
+        },
+        "region_overlap_nt": {
+          "terminal_exon": 0,
+          "coding_sequence": 0,
+          "post_stop_utr": 0,
+          "upstream_exon_202": 0,
+          "upstream_exon_201": 0
+        },
+        "raw_barcode": "TCTGTCGAGAAGCGGG",
+        "raw_umi": "CTAGAGGATGAG",
+        "barcode_quality": "FGAI?>FDEDEJG9JI",
+        "umi_quality": "J@>JEJ;DJJJJ"
+      },
+      {
+        "spot": "SRR27484501.59430",
+        "chrom": "chr4",
+        "start_0based": 135914543,
+        "end_exclusive": 135914634,
+        "reverse": false,
+        "mapq": 60,
+        "cigar": "91M",
+        "blocks": [
+          [
+            135914543,
+            135914634
+          ]
+        ],
+        "sequence": "ACCTGTGGAGCTATCTCAATCACCTCTGGCCTTTAGTTAGTTAGTTAGTTAGTCAATTAGTTAATTTTAGAGTTTTGGNGTAGCATTGGCT",
+        "tags": {
+          "NH": 1,
+          "NM": 1,
+          "AS": -1,
+          "MD": "78G12"
+        },
+        "region_overlap_nt": {
+          "terminal_exon": 0,
+          "coding_sequence": 0,
+          "post_stop_utr": 0,
+          "upstream_exon_202": 0,
+          "upstream_exon_201": 0
+        },
+        "raw_barcode": "CTGGTCTTCACCCTGT",
+        "raw_umi": "CCGTCCGTTCTG",
+        "barcode_quality": "ICHEBBGIEBDGGEIC",
+        "umi_quality": "E@DDGCCG@CCH"
+      },
+      {
+        "spot": "SRR27484501.11589",
+        "chrom": "chr4",
+        "start_0based": 135918602,
+        "end_exclusive": 135918693,
+        "reverse": false,
+        "mapq": 60,
+        "cigar": "91M",
+        "blocks": [
+          [
+            135918602,
+            135918693
+          ]
+        ],
+        "sequence": "GGGAGGGAAGACTTCCTGCTGCAAACCAGGCATCCTAGGTCCACAGCCCCACGCTGTGTCTCTGGGTGCCTGCCTTTGCCCTTCAGTAAAG",
+        "tags": {
+          "NH": 1,
+          "NM": 0,
+          "AS": 0,
+          "MD": "91"
+        },
+        "region_overlap_nt": {
+          "terminal_exon": 91,
+          "coding_sequence": 0,
+          "post_stop_utr": 91,
+          "upstream_exon_202": 0,
+          "upstream_exon_201": 0
+        },
+        "raw_barcode": "TTGAACGTCAAGGTGG",
+        "raw_umi": "TGAGGTAATGGG",
+        "barcode_quality": "DCDCGDD?DFGHIHJD",
+        "umi_quality": "BJHCJ>AJHFGF"
+      }
+    ],
+    "limitations": "Raw spot-linked R1 only; no corrected cell assignment, gene assignment or allele provenance. Coordinates are zero-based half-open."
+  }
+}
