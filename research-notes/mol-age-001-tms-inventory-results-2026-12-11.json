@@ -1,0 +1,164 @@
+{
+  "source_run": 48749023576,
+  "metadata": {
+    "facs": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4505nnn/GSM4505405/suppl/GSM4505405_tabula-muris-senis-facs-official-raw-obj-metadata.csv.gz",
+      "sha256": "6ee6f5f64ebdd5dc78b0383792d7a3073a32cf5a5814762217a9e0147988be35",
+      "columns": [
+        "index",
+        "FACS.selection",
+        "age",
+        "cell",
+        "cell_ontology_class",
+        "cell_ontology_id",
+        "free_annotation",
+        "method",
+        "mouse.id",
+        "sex",
+        "subtissue",
+        "tissue",
+        "n_genes",
+        "n_counts"
+      ],
+      "total_rows": 110824,
+      "brain_rows": 20666,
+      "donor_field": "mouse.id",
+      "missing_donor": 0,
+      "strata": [
+        {
+          "tissue": "Brain_Myeloid",
+          "age": "18m",
+          "sex": "female",
+          "donors": [
+            "18_46_F",
+            "18_47_F"
+          ],
+          "n_donors": 2
+        },
+        {
+          "tissue": "Brain_Myeloid",
+          "age": "18m",
+          "sex": "male",
+          "donors": [
+            "18_45_M",
+            "18_53_M"
+          ],
+          "n_donors": 2
+        },
+        {
+          "tissue": "Brain_Myeloid",
+          "age": "24m",
+          "sex": "male",
+          "donors": [
+            "24_58_M",
+            "24_59_M",
+            "24_60_M",
+            "24_61_M"
+          ],
+          "n_donors": 4
+        },
+        {
+          "tissue": "Brain_Myeloid",
+          "age": "3m",
+          "sex": "female",
+          "donors": [
+            "3_38_F",
+            "3_39_F",
+            "3_56_F"
+          ],
+          "n_donors": 3
+        },
+        {
+          "tissue": "Brain_Myeloid",
+          "age": "3m",
+          "sex": "male",
+          "donors": [
+            "3_10_M",
+            "3_8_M",
+            "3_9_M"
+          ],
+          "n_donors": 3
+        },
+        {
+          "tissue": "Brain_Non-Myeloid",
+          "age": "18m",
+          "sex": "female",
+          "donors": [
+            "18_46_F",
+            "18_47_F"
+          ],
+          "n_donors": 2
+        },
+        {
+          "tissue": "Brain_Non-Myeloid",
+          "age": "18m",
+          "sex": "male",
+          "donors": [
+            "18_45_M",
+            "18_53_M"
+          ],
+          "n_donors": 2
+        },
+        {
+          "tissue": "Brain_Non-Myeloid",
+          "age": "24m",
+          "sex": "male",
+          "donors": [
+            "24_58_M",
+            "24_59_M",
+            "24_60_M"
+          ],
+          "n_donors": 3
+        },
+        {
+          "tissue": "Brain_Non-Myeloid",
+          "age": "3m",
+          "sex": "female",
+          "donors": [
+            "3_38_F",
+            "3_39_F",
+            "3_56_F"
+          ],
+          "n_donors": 3
+        },
+        {
+          "tissue": "Brain_Non-Myeloid",
+          "age": "3m",
+          "sex": "male",
+          "donors": [
+            "3_10_M",
+            "3_11_M",
+            "3_8_M",
+            "3_9_M"
+          ],
+          "n_donors": 4
+        }
+      ]
+    },
+    "droplet": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4505nnn/GSM4505404/suppl/GSM4505404_tabula-muris-senis-droplet-official-raw-obj-metadata.csv.gz",
+      "sha256": "18a84d0e425ad0384ffb72ff8a9c83c0275468e7bdba31baec85dc4fd5cedea0",
+      "columns": [
+        "index",
+        "age",
+        "cell",
+        "cell_ontology_class",
+        "cell_ontology_id",
+        "free_annotation",
+        "method",
+        "mouse.id",
+        "n_genes",
+        "sex",
+        "subtissue",
+        "tissue",
+        "tissue_free_annotation"
+      ],
+      "total_rows": 245389,
+      "brain_rows": 0,
+      "donor_field": "mouse.id",
+      "missing_donor": 0,
+      "strata": []
+    }
+  },
+  "limitations": "Metadata only. Verify batch, donor provenance, matched cell classes and nine-gene coverage before fitting."
+}
