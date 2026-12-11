@@ -1,0 +1,32 @@
+name: MOL-AGE-001 Ximerakis inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-ximerakis-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,gzip,json,hashlib,collections
+          base="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE129nnn/GSE129788/"
+          def fetch(path,limit):
+              with urllib.request.urlopen(base+path,timeout=60) as f: b=f.read(limit+1)
+              assert len(b)<=limit
+              return b
+          b=fetch("soft/GSE129788_family.soft.gz",20*1024*1024)
+          samples=[]
+          for line in gzip.decompress(b).decode().splitlines():
+              if line.startswith("^SAMPLE = "): samples.append({"accession":line.split(" = ",1)[1]})
+              elif samples and line.startswith(("!Sample_title = ","!Sample_characteristics_ch1 = ","!Sample_supplementary_file = ","!Sample_source_name_ch1 = ")):
+                  k,v=line.split(" = ",1)
+                  samples[-1].setdefault(k,[]).append(v)
+          m=fetch("suppl/GSE129788_Supplementary_meta_data_Cell_Types_Etc.txt.gz",20*1024*1024)
+          lines=gzip.decompress(m).decode().splitlines()
+          print(json.dumps({"soft_sha256":hashlib.sha256(b).hexdigest(),"metadata_sha256":hashlib.sha256(m).hexdigest(),"samples":samples,"cell_metadata_header":lines[0],"cell_metadata_rows":len(lines)-1,"first_row":lines[1],"limitations":"Inventory only. Verify animal mapping, age, batch and expression counts before modeling."},indent=2))
+          PY
