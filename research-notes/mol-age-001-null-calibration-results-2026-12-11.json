@@ -1,0 +1,124 @@
+{
+  "source_run": 48763153430,
+  "synthetic_only": true,
+  "null_results": [
+    {
+      "seed": 100,
+      "balanced_accuracy": 0.55,
+      "auroc": 0.5700000000000001,
+      "sex_baseline_ba": 0.5,
+      "sex_baseline_auroc": 0.5,
+      "control_count": 1000,
+      "control_ba_p95": 0.7,
+      "descriptive_exceedance": 0.4945054945054945,
+      "pilot_threshold_met": false
+    },
+    {
+      "seed": 101,
+      "balanced_accuracy": 0.4,
+      "auroc": 0.39999999999999997,
+      "sex_baseline_ba": 0.5,
+      "sex_baseline_auroc": 0.5,
+      "control_count": 1000,
+      "control_ba_p95": 0.7,
+      "descriptive_exceedance": 0.8921078921078921,
+      "pilot_threshold_met": false
+    },
+    {
+      "seed": 102,
+      "balanced_accuracy": 0.45,
+      "auroc": 0.56,
+      "sex_baseline_ba": 0.5,
+      "sex_baseline_auroc": 0.5,
+      "control_count": 1000,
+      "control_ba_p95": 0.7,
+      "descriptive_exceedance": 0.6763236763236763,
+      "pilot_threshold_met": false
+    },
+    {
+      "seed": 103,
+      "balanced_accuracy": 0.5,
+      "auroc": 0.54,
+      "sex_baseline_ba": 0.5,
+      "sex_baseline_auroc": 0.5,
+      "control_count": 1000,
+      "control_ba_p95": 0.7,
+      "descriptive_exceedance": 0.6453546453546454,
+      "pilot_threshold_met": false
+    },
+    {
+      "seed": 104,
+      "balanced_accuracy": 0.6,
+      "auroc": 0.55,
+      "sex_baseline_ba": 0.5,
+      "sex_baseline_auroc": 0.5,
+      "control_count": 1000,
+      "control_ba_p95": 0.6,
+      "descriptive_exceedance": 0.08591408591408592,
+      "pilot_threshold_met": false
+    },
+    {
+      "seed": 105,
+      "balanced_accuracy": 0.7,
+      "auroc": 0.73,
+      "sex_baseline_ba": 0.5,
+      "sex_baseline_auroc": 0.5,
+      "control_count": 1000,
+      "control_ba_p95": 0.7,
+      "descriptive_exceedance": 0.053946053946053944,
+      "pilot_threshold_met": false
+    },
+    {
+      "seed": 106,
+      "balanced_accuracy": 0.5,
+      "auroc": 0.48,
+      "sex_baseline_ba": 0.5,
+      "sex_baseline_auroc": 0.5,
+      "control_count": 1000,
+      "control_ba_p95": 0.7,
+      "descriptive_exceedance": 0.7112887112887113,
+      "pilot_threshold_met": false
+    },
+    {
+      "seed": 107,
+      "balanced_accuracy": 0.7,
+      "auroc": 0.58,
+      "sex_baseline_ba": 0.5,
+      "sex_baseline_auroc": 0.5,
+      "control_count": 1000,
+      "control_ba_p95": 0.7,
+      "descriptive_exceedance": 0.06393606393606394,
+      "pilot_threshold_met": false
+    },
+    {
+      "seed": 108,
+      "balanced_accuracy": 0.6499999999999999,
+      "auroc": 0.65,
+      "sex_baseline_ba": 0.5,
+      "sex_baseline_auroc": 0.5,
+      "control_count": 1000,
+      "control_ba_p95": 0.7,
+      "descriptive_exceedance": 0.13086913086913088,
+      "pilot_threshold_met": false
+    },
+    {
+      "seed": 109,
+      "balanced_accuracy": 0.5,
+      "auroc": 0.5599999999999999,
+      "sex_baseline_ba": 0.5,
+      "sex_baseline_auroc": 0.5,
+      "control_count": 1000,
+      "control_ba_p95": 0.7,
+      "descriptive_exceedance": 0.5514485514485514,
+      "pilot_threshold_met": false
+    }
+  ],
+  "threshold_passes": 0,
+  "n": 10,
+  "fraction": 0,
+  "exact_95_ci": [
+    0,
+    0.3084971078187629
+  ],
+  "limitation": "Ten synthetic realizations only; not a calibrated biological p-value or proof of exchangeability."
+}
