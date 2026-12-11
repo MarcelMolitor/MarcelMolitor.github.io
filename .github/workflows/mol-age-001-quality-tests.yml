@@ -1,0 +1,21 @@
+name: MOL-AGE-001 quality tests
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/mol-age-001/*.py'
+      - '.github/workflows/mol-age-001-quality-tests.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run regression tests
+        working-directory: research/mol-age-001
+        run: python -m unittest -v test_validate_microglia_groups
