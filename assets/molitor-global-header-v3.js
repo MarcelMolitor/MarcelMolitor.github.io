@@ -279,7 +279,7 @@ body.mch-layout.mch-bounded-body>footer:not(:has(.wrap)){width:100%!important}
   }
   fitMasthead();window.addEventListener('resize',fitMasthead,{passive:true});
   if('ResizeObserver' in window)new ResizeObserver(fitMasthead).observe(document.body);
-  const suppress=el=>{if(el&&!header.contains(el))el.dataset.mchSuperseded='true'};
+  const suppress=el=>{if(el&&!header.contains(el)){el.dataset.mchSuperseded='true';el.style.setProperty('display','none','important');}};
   legacy.forEach(suppress);
   // Archive and product pages sometimes have a second site-wide header.
   for(const nav of document.querySelectorAll('body>header>nav.nav')){
