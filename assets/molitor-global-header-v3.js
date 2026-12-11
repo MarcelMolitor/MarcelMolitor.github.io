@@ -128,6 +128,31 @@ body.mch-layout .mch-content-width:not(.grid)>:is(.panel,.methods,.mr-page-hero)
 body.mch-layout.mch-bounded-body>section:not([hidden]){box-sizing:border-box;max-width:none!important;width:100%!important;margin-inline:0!important}
 @media(max-width:760px){:root{--mch-layout-gutter:30px}}
 @media(max-width:600px){:root{--mch-layout-gutter:28px}}
+/* Common page ending that matches the homepage's dark-navy footer. */
+#molitor-corporate-footer{box-sizing:border-box;display:block;width:var(--mch-viewport,100%)!important;max-width:none!important;margin:48px 0 0 var(--mch-offset,0px)!important;padding:clamp(28px,4vw,44px) 0 20px!important;background:#142c46!important;border:0;border-top:3px solid #176e68;color:#dce7f3!important;font:14px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+#molitor-corporate-footer *,#molitor-corporate-footer *::before,#molitor-corporate-footer *::after{box-sizing:border-box}
+#molitor-corporate-footer .mcf-wrap{width:var(--mch-layout-width);max-width:var(--mch-layout-max);margin:auto}
+#molitor-corporate-footer .mcf-columns{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:24px;border-bottom:1px solid #ffffff30;padding-bottom:24px}
+#molitor-corporate-footer .mcf-columns> *{min-width:0}
+#molitor-corporate-footer .mcf-brand{display:flex;align-items:center;gap:10px;color:white!important;text-decoration:none!important;font-size:21px;font-weight:800;letter-spacing:.13em}
+#molitor-corporate-footer .mcf-brand img{width:36px!important;height:36px!important;object-fit:contain;border-radius:8px;flex:none}
+#molitor-corporate-footer .mcf-column-title{color:#fff!important;font-size:.95rem;font-weight:750;margin:0 0 8px;letter-spacing:normal}
+#molitor-corporate-footer p{color:#dce7f3!important;font-size:.875rem;line-height:1.65;max-width:34ch;margin:8px 0}
+#molitor-corporate-footer .mcf-column{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#molitor-corporate-footer a{display:inline-flex;align-items:center;min-height:44px;color:#e5eef8!important;font-weight:550;line-height:1.45;text-decoration:none!important;overflow-wrap:anywhere;max-width:100%}
+#molitor-corporate-footer a:hover{color:#fff!important;text-decoration:underline!important;text-underline-offset:4px}
+#molitor-corporate-footer a:focus-visible{outline:3px solid #a8d1ff!important;outline-offset:3px;border-radius:4px}
+#molitor-corporate-footer .mcf-legal{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding-top:10px;font-size:.8125rem}
+#molitor-corporate-footer .mcf-legal span{margin-right:auto}
+body.mch-layout>footer>.wrap{width:var(--mch-layout-width)!important;max-width:var(--mch-layout-max)!important}
+body.mch-layout.mch-bounded-body>footer>.wrap{width:100%!important}
+body.mch-layout>footer:not(:has(.wrap)):not(.mch-content-width){box-sizing:border-box;width:var(--mch-layout-width)!important;max-width:var(--mch-layout-max)!important;margin-inline:auto!important}
+body.mch-layout.mch-bounded-body>footer:not(:has(.wrap)){width:100%!important}
+@media(max-width:850px){#molitor-corporate-footer .mcf-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media(max-width:600px){#molitor-corporate-footer{margin-top:32px!important}#molitor-corporate-footer .mcf-columns>div:first-child{grid-column:1/-1}#molitor-corporate-footer .mcf-legal span{flex-basis:100%}}
+@media(max-width:360px){#molitor-corporate-footer .mcf-columns{grid-template-columns:1fr}}
+@media print{#molitor-corporate-footer{display:none!important}}
+
 
 
 `;
@@ -246,6 +271,11 @@ body.mch-layout.mch-bounded-body>section:not([hidden]){box-sizing:border-box;max
     const pad=parseFloat(getComputedStyle(document.body).paddingLeft)||0;
     header.style.setProperty('--mch-viewport',document.documentElement.clientWidth+'px');
     header.style.setProperty('--mch-offset',-(bodyRect.left+pad)+'px');
+    const pageFooter=document.getElementById('molitor-corporate-footer');
+    if(pageFooter){
+      pageFooter.style.setProperty('--mch-viewport',document.documentElement.clientWidth+'px');
+      pageFooter.style.setProperty('--mch-offset',-(bodyRect.left+pad)+'px');
+    }
   }
   fitMasthead();window.addEventListener('resize',fitMasthead,{passive:true});
   if('ResizeObserver' in window)new ResizeObserver(fitMasthead).observe(document.body);
@@ -270,5 +300,30 @@ body.mch-layout.mch-bounded-body>section:not([hidden]){box-sizing:border-box;max
   if(/^\/ecs-hypothesen\/(?:index\.html)?$/.test(path))suppress(document.querySelector('body>header:has(.header-links)'));
   if(useToggle)suppress(localeToggle);
   if(/^\/sprachwerk-uebersetzer\//.test(path))for(const a of document.querySelectorAll('body>header .topactions a[lang]'))suppress(a);
-  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
+  function renderCorporateFooter(){
+    if(!editorial||onHome)return;
+    let f=document.getElementById('molitor-corporate-footer');
+    if(!f){f=document.createElement('div');f.id='molitor-corporate-footer';f.setAttribute('role','contentinfo');document.body.append(f);}
+    const de=current()==='de',home=de?'/de.html':'/';
+    const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
+    const a=(label,href)=>{const n=el('a','',label);n.href=href;return n};
+    const wrap=el('div','mcf-wrap'),cols=el('div','mcf-columns'),brand=el('div','');
+    const logo=a('MOLITOR',home);logo.className='mcf-brand';const image=el('img','');image.src='/molitor-logo.svg';image.alt='';logo.prepend(image);
+    brand.append(logo,el('p','',de?'Unabhängige Endocannabinoid-Forschung und offenes Wissen aus Deutschland.':'Independent endocannabinoid research and open knowledge from Germany.'),el('p','','Marcel Molitor'));cols.append(brand);
+    const sections=[
+      [de?'Forschung':'Research',[[de?'Forschungsfelder':'Research fields',de?'/research-fields/de.html':'/research-fields/index.html'],[de?'Hypothesenregister':'Hypothesis register','/research-notes/?lang='+(de?'de':'en')],[de?'Forschungsdaten':'Research data',de?'/research-fields/data-de.html':'/research-fields/data.html'],[de?'Publikationen':'Publications',de?'/research-notes/publications-de.html':'/research-notes/publications.html'],[de?'Forschungsstandards':'Research standards','/research-notes/research-standards.html']]],
+      [de?'Wissen':'Knowledge',[[de?'Wissensatlanten':'Knowledge atlases',home+'#research-project-catalog'],[de?'Forschungsradar':'Research radar',home+'#ecs-news'],[de?'Fachbibliothek':'Science library',de?'/ecs-lesereihe/':'/ecs-lesereihe/en.html'],[de?'Projektarchiv':'Project archive',de?'/archiv/de.html':'/archiv/index.html']]],
+      ['MOLITOR',[[de?'Über mich':'About',de?'/ueber-mich/':'/ueber-mich/en.html'],[de?'Hilfe':'Help',de?'/hilfe/':'/hilfe/en.html'],['Social Media',de?'/social/de.html':'/social/'],[de?'Unterstützen':'Support',home+'#unterstuetzen']]]
+    ];
+    for(const [title,list] of sections){const col=el('div','mcf-column');col.setAttribute('role','navigation');col.setAttribute('aria-label',title);col.append(el('div','mcf-column-title',title),...list.map(([label,href])=>a(label,href)));cols.append(col)}
+    const legal=el('div','mcf-legal');legal.append(el('span','','© '+new Date().getFullYear()+' Marcel Molitor'),a(de?'Impressum':'Legal notice','/impressum.html'),a(de?'Datenschutz':'Privacy',de?'/datenschutz.html':'/datenschutz.html#english'),a(de?'Zurück nach oben ↑':'Back to top ↑','#'));
+    wrap.append(cols,legal);f.replaceChildren(wrap);
+    // Replace only the old global footer, never scientific citations or local notes.
+    for(const old of document.querySelectorAll('.mr-site-end'))suppress(old);
+    fitMasthead();
+  }
+  renderCorporateFooter();
+  new MutationObserver(()=>{render();renderCorporateFooter()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
+

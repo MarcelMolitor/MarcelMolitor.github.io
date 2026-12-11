@@ -108,6 +108,16 @@ async def main():
                     if layout and (abs(layout["contentLeft"]-layout["headerLeft"])>2 or
                                    abs(layout["contentRight"]-layout["headerRight"])>2):
                         errors.append("Content grid does not align with homepage/header grid")
+                    if layout and path not in ("/", "/de.html"):
+                        footer = page.locator("#molitor-corporate-footer")
+                        if await footer.count() != 1 or not await footer.is_visible():
+                            errors.append("Corporate footer missing or duplicated")
+                        elif await footer.locator(".mcf-wrap").count() == 1:
+                            footer_geometry = await footer.locator(".mcf-wrap").evaluate("""e => ({left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right})""")
+                            if abs(footer_geometry["left"]-layout["headerLeft"])>2 or abs(footer_geometry["right"]-layout["headerRight"])>2:
+                                errors.append("Footer grid differs from homepage/header grid")
+                        if await page.locator(".mr-site-end:visible").count():
+                            errors.append("Superseded global footer is visible")
                     if device != "desktop":
                         toggle = masthead.locator(".mch-toggle")
                         await toggle.click()
