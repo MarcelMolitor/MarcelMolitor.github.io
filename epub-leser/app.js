@@ -9,7 +9,7 @@
   var englishUI = new URLSearchParams(location.search).get('lang') === 'en' || location.pathname.indexOf('/epub-leser/en/') !== -1;
   function uiText(de,en){return englishUI?en:de;}
 
-  var LIBRARY = [
+  var LIBRARY_DE = [
     { file: 'kuechenlabor-v2.epub', title: 'Küchenlabor ohne Labor', sub: '25 Lebensmittel, Forschungswerkstatt und Quellen', cover: 'c1' },
     { file: 'gegenprobe.epub', title: 'Die Gegenprobe', sub: 'Forschungsnotizbuch mit Fallakten und Prüfaufgaben', cover: 'c2' },
     { file: 'bildatlas.epub', title: 'Vom Pfefferzweig zum Hippocampus', sub: 'Sieben botanische und wissenschaftliche Bildtafeln', cover: 'c3' },
@@ -17,6 +17,8 @@
     { file: 'ecs-darm.epub', title: 'Darm, Immunsystem und Endocannabinoide', sub: 'Darmbarriere, Immunantwort und Lipidtransport', cover: 'c2' },
     { file: 'ecs-rezeptoren.epub', title: 'Die Rezeptoren der Zukunft', sub: 'GPR55, TRP-Kanäle und strukturelle Forschung', cover: 'c3' }
   ];
+var LIBRARY_EN = [{"file":"kuechenlabor-en.epub","title":"Kitchen Science Without a Lab","sub":"Twenty-five foods, research exercises and source links.","cover":"c1"},{"file":"gegenprobe-en.epub","title":"The Countercheck","sub":"Research cases and exercises for testing scientific hypotheses.","cover":"c2"},{"file":"bildatlas-en.epub","title":"From Pepper to the Hippocampus","sub":"Seven botanical and scientific illustrations with observation exercises.","cover":"c3"},{"file":"ecs-grundlagen-en.epub","title":"Understanding the Endocannabinoid System","sub":"Receptors, lipid messengers, signaling and genetic variation.","cover":"c1"},{"file":"ecs-darm-en.epub","title":"The Gut, Immunity and Endocannabinoids","sub":"The intestinal barrier, immunity and lipid transport.","cover":"c2"},{"file":"ecs-rezeptoren-en.epub","title":"Beyond CB1 and CB2","sub":"GPR55, TRP channels and structural research.","cover":"c3"}];
+var LIBRARY = englishUI ? LIBRARY_EN : LIBRARY_DE;
   var LIB_BASE = '/ecs-lesereihe/';
 
   var THEMES = {
@@ -475,7 +477,7 @@
       finishDownload();
       if (request !== openRequest || reader.hidden || !buf) return;
       var path = u.pathname;
-      var libEntry = LIBRARY.some(function (b) { return LIB_BASE + b.file === path; });
+      var libEntry = LIBRARY_DE.concat(LIBRARY_EN).some(function (b) { return LIB_BASE + b.file === path; });
       return openBook(buf, { name: decodeURIComponent(path.split('/').pop() || 'buch.epub'), libUrl: libEntry ? path : null, storeRecent: !libEntry });
     }).catch(function (e) {
       finishDownload();
@@ -1546,5 +1548,5 @@
 
   var param = null;
   try { param = new URL(location.href).searchParams.get('book'); } catch (e) { param = null; }
-  var edition=new URLSearchParams(location.search).get('edition');if(edition){try{var cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('edition');history.replaceState(history.state,'',cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);}catch(e){}if(typeof window.molitorBuildEnglishEpub==='function'&&['ecs-grundlagen','ecs-darm','ecs-rezeptoren'].indexOf(edition)!==-1){var editionRequest=++openRequest;showReader();setLoading(true,uiText('EPUB wird vorbereitet …','Preparing EPUB …'));Promise.resolve().then(function(){return window.molitorBuildEnglishEpub(edition);}).then(function(blob){if(editionRequest!==openRequest||reader.hidden)return;openFile(new File([blob],edition+'-en.epub',{type:'application/epub+zip'}));}).catch(function(){if(editionRequest!==openRequest||reader.hidden)return;failOpen(uiText('Die Ausgabe konnte nicht geladen werden.','Could not load the edition.'));});}else homeMessage(uiText('Die Ausgabe ist nicht verfügbar.','This edition is unavailable.'),true);}else if(param)openFromUrl(param);
+  var edition=new URLSearchParams(location.search).get('edition');if(edition){try{var cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('edition');history.replaceState(history.state,'',cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);}catch(e){}if(typeof window.molitorBuildEnglishEpub==='function'&&['ecs-grundlagen','ecs-darm','ecs-rezeptoren','kuechenlabor','gegenprobe','bildatlas'].indexOf(edition)!==-1){var editionRequest=++openRequest;showReader();setLoading(true,uiText('EPUB wird vorbereitet …','Preparing EPUB …'));Promise.resolve().then(function(){return window.molitorBuildEnglishEpub(edition);}).then(function(blob){if(editionRequest!==openRequest||reader.hidden)return;openFile(new File([blob],edition+'-en.epub',{type:'application/epub+zip'}));}).catch(function(){if(editionRequest!==openRequest||reader.hidden)return;failOpen(uiText('Die Ausgabe konnte nicht geladen werden.','Could not load the edition.'));});}else homeMessage(uiText('Die Ausgabe ist nicht verfügbar.','This edition is unavailable.'),true);}else if(param)openFromUrl(param);
 })();
