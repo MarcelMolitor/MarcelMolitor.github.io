@@ -1,0 +1,43 @@
+{
+  "source_run": 48769279344,
+  "pmid": "38840206",
+  "pmcid": "PMC11155174",
+  "doi": "10.1186/s12974-024-03130-7",
+  "title": "Microglia undergo sex-dimorphic transcriptional and metabolic rewiring during aging.",
+  "supplementary_inventory": [
+    {
+      "id": "MOESM1",
+      "label": null,
+      "caption": null,
+      "links": [
+        "12974_2024_3130_MOESM1_ESM.pdf"
+      ]
+    },
+    {
+      "id": "MOESM2",
+      "label": null,
+      "caption": null,
+      "links": [
+        "12974_2024_3130_MOESM2_ESM.xlsx"
+      ]
+    },
+    {
+      "id": "MOESM3",
+      "label": null,
+      "caption": null,
+      "links": [
+        "12974_2024_3130_MOESM3_ESM.xlsx"
+      ]
+    },
+    {
+      "id": "MOESM4",
+      "label": null,
+      "caption": null,
+      "links": [
+        "12974_2024_3130_MOESM4_ESM.docx"
+      ]
+    }
+  ],
+  "xml_sha256": "1d522d6cca708a1b41eeb0d36ee9c1efe42da61e02159bdb7cd931f1705282fe",
+  "limitation": "Inventory of article identifiers and supplementary file descriptions only. No supplementary expression tables downloaded, no age classifier fitted. Batch allocation not inferred from absence of a supplement."
+}
