@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-11",
+  "dataset": "GSE252964",
+  "source_run": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/48741509711",
+  "reference": {
+    "source": "https://raw.githubusercontent.com/f0t1h/3M-february-2018/master/3M-february-2018.txt.gz",
+    "sha256": "d16d6ffb664df4c54de960199b31cf482945d2daeca27f14e2641c966dde7934",
+    "rows": 6794880,
+    "original_cellranger_reference_identity_verified": false
+  },
+  "results": [
+    {
+      "run": "SRR27484507",
+      "group": "WT",
+      "reads": 5000,
+      "exact_forward": 3505,
+      "exact_reverse_complement": 0,
+      "distinct_raw_barcodes": 3445,
+      "umi_with_non_acgt": 980
+    },
+    {
+      "run": "SRR27484501",
+      "group": "KO",
+      "reads": 5000,
+      "exact_forward": 4561,
+      "exact_reverse_complement": 0,
+      "distinct_raw_barcodes": 2504,
+      "umi_with_non_acgt": 293
+    }
+  ],
+  "limitations": [
+    "Nonrandom prefix from one technical run per pooled library",
+    "Third-party archived barcode reference, exact original Cell Ranger reference identity unverified",
+    "No barcode correction or cell calling",
+    "Technical difference is not a genotype effect or biological discovery"
+  ]
+}
