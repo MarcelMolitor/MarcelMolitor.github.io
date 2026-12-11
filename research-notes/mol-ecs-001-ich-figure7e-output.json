@@ -1,0 +1,28 @@
+{
+  "effect_6h": -0.4,
+  "effect_24h": -1.1,
+  "difference_in_differences": -0.7,
+  "sensitivity": [
+    {
+      "per_mean_error": 0.05,
+      "lower": -0.9,
+      "upper": -0.5
+    },
+    {
+      "per_mean_error": 0.1,
+      "lower": -1.1,
+      "upper": -0.3
+    },
+    {
+      "per_mean_error": 0.15,
+      "lower": -1.3,
+      "upper": -0.1
+    },
+    {
+      "per_mean_error": 0.2,
+      "lower": -1.5,
+      "upper": 0.1
+    }
+  ],
+  "ratio_of_ratios": 0.5294
+}

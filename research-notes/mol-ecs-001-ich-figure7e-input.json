@@ -1,0 +1,22 @@
+{
+  "source": "10.3389/fimmu.2017.00112 Figure 7E",
+  "estimate": "manual visual reading rounded to nearest ~0.1 relative unit; not raw values",
+  "rows": [
+    {
+      "time_h": 6,
+      "vehicle": 1.2,
+      "jwh133": 0.8
+    },
+    {
+      "time_h": 24,
+      "vehicle": 1.7,
+      "jwh133": 0.6
+    }
+  ],
+  "bounds": [
+    0.05,
+    0.1,
+    0.15,
+    0.2
+  ]
+}
