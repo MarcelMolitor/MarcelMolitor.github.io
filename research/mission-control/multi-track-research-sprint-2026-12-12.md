@@ -170,3 +170,16 @@ These cells correspond to GSM6342140–2143, GSM6342153–2157, GSM6342163–216
 **Revised decision:** conditional feasibility for a female-only, age-matched LPS-versus-PBS analysis at 3, 14 and 24 months, after checking unique biological units, batch, treatment protocol, matrix scale and annotation. No male treatment effect or sex-by-treatment interaction can be estimated from this dataset. A categorical age-by-treatment interaction is potentially specifiable but likely low-powered with n=3–5 per cell; it remains exploratory. The matrix filename indicates prior ComBat-seq processing, so its scale and provenance must be inspected before any model or additional batch correction.
 
 No expression analysis or gene-level result was produced. This is a sample-design discovery, not a biological discovery. Details and sample accession ranges are in research/mol-age-001/gse208386-gsm-strata-audit-2026-12-12.md.
+
+
+## Addendum 6 — expand MOL-AGE-001 into a three-assay resource map (2026-12-12)
+
+A search of the source publication's data availability statement identified two companion GEO series in addition to GSE208386:
+
+- **GSE207932 (single-cell RNA-seq):** six female microglia libraries, one PBS and one LPS sample at each of 3, 14 and 24 months; PBS/LPS exposure reported as 1.5 hours. Processed MTX/TSV data. Cell counts are not biological replicates; sample-level replication and pooling need verification.
+- **GSE208346 (ATAC-seq):** 12 female microglia libraries, two per age-treatment cell at 3, 14 and 24 months; 1.5-hour PBS/LPS exposure. Processed bigWig/narrowPeak data, mm10; GEO describes Rsubread peak-count matrix and DESeq2 differential accessibility. The supplementary archive is ~3.9 GB.
+- **GSE208386 (bulk RNA-seq):** 23 female samples in the shared-age subset (12 PBS, 11 LPS), subject to provenance and matrix-scale audit.
+
+These series are from the same publication but animal-level matching across assays is not established by shared paper, age or treatment. The resource therefore supports staged, cautiously integrated analysis—not a claim of matched multi-omics.
+
+**Priority:** verify biological units/pooling and sample-level metadata; then use bulk for the primary age-matched treatment contrast, scRNA-seq for descriptive cell-state context, and ATAC-seq for orthogonal locus accessibility. No new biological result or cross-assay test is claimed.
