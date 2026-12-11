@@ -509,14 +509,14 @@ async def main():
                         try:
                             await registry.goto(BASE+publication_path, wait_until="domcontentloaded")
                             archived = await registry.locator('article[data-publication-status="archived"]').evaluate_all("(nodes) => nodes.map(n => ({id:n.id,title:n.querySelector('h2').textContent,doi:n.querySelector('a[href^=\\\"https://doi.org/\\\"]').getAttribute('href')}))")
-                            profile_publications = await page.locator(".mr-profile-publications li").evaluate_all("(nodes) => nodes.map(n => ({title:n.querySelector('strong').textContent,doi:n.querySelector('a[href^=\\\"https://doi.org/\\\"]').getAttribute('href'),entry:n.querySelector('a[href^=\\\"/research-notes/publications\\\"]').getAttribute('href')}))")
+                            profile_publications = await page.locator('section[aria-labelledby="profile-publications-title"] .mr-profile-publications li').evaluate_all("(nodes) => nodes.map(n => ({title:n.querySelector('strong').textContent,doi:n.querySelector('a[href^=\\\"https://doi.org/\\\"]').getAttribute('href'),entry:n.querySelector('a[href^=\\\"/research-notes/publications\\\"]').getAttribute('href')}))")
                             expected_publications = [{"title": item["title"], "doi": item["doi"], "entry": publication_path+"#"+item["id"]} for item in archived]
                             if not archived or profile_publications != expected_publications:
                                 errors.append("Research profile archived publications differ from registry")
                         finally:
                             await registry.close()
                         toc_targets = await page.locator(".mr-profile-toc a").evaluate_all("(nodes) => nodes.map(n => ({href:n.getAttribute('href'),count:[...document.querySelectorAll('[id]')].filter(e => '#'+e.id===n.getAttribute('href')).length}))")
-                        if len(toc_targets) != (7 if suffix else 6) or any(t["count"] != 1 for t in toc_targets) or len({t["href"] for t in toc_targets}) != len(toc_targets):
+                        if len(toc_targets) != (8 if suffix else 7) or any(t["count"] != 1 for t in toc_targets) or len({t["href"] for t in toc_targets}) != len(toc_targets):
                             errors.append("Research profile navigation targets missing or ambiguous")
                     dimensions = await page.evaluate("""() => ({
                         viewport: document.documentElement.clientWidth,
