@@ -3,7 +3,8 @@
 const $=id=>document.getElementById(id);
 const select=$('render-protein'), style=$('render-style'), load=$('render-load'), spin=$('render-spin'), save=$('render-save'), stage=$('render-stage'), status=$('render-status');
 if(!select||!stage)return;
-const de=document.documentElement.lang==='de', ids=new Set(['9TC7','5TGZ','5ZTY','8GFA','3PPM','3HJU']);
+const de=document.documentElement.lang==='de', ids=new Set(['9TC7','5TGZ','5ZTY','8GFA','3PPM','3HJU','THC','CBD']);
+const compounds={THC:16078,CBD:644019};
 let library,viewer,model,rotating=false,revision=0,flight=0,loadedId=null;
 const palette=$('render-palette'),speed=$('render-speed'),tour=$('render-tour'),reset=$('render-reset');
 const mapFile=$('render-map-file'),mapLoad=$('render-map-load'),mapClear=$('render-map-clear'),mapLevel=$('render-map-level'),mapOpacity=$('render-map-opacity'),mapStatus=$('render-map-status');
@@ -100,7 +101,7 @@ function drawMap(){
  viewer.render();
 }
 mapLoad?.addEventListener('click',async()=>{
- if(!viewer||!model)return;
+ if(!viewer||!model||compounds[loadedId])return;
  const file=mapFile.files[0];if(!file)return mapMessage('Bitte eine Karte auswählen.','Select a map file.');
  clearMap();const token=mapRevision;mapLoad.disabled=true;
  try{
@@ -124,7 +125,7 @@ mapClear?.addEventListener('click',()=>{clearMap();mapMessage('Karte entfernt.',
 $('render-map-apply')?.addEventListener('click',()=>{try{drawMap();}catch(e){mapMessage('Kontur fehlgeschlagen: '+e.message,'Contour failed: '+e.message);}});
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 function stopMotion(){flight++;if(viewer)viewer.spin(false);rotating=false;spin.textContent=de?'Rotation starten':'Start rotation';}
-function controls(enabled){for(const b of [spin,save,tour,reset])if(b)b.disabled=!enabled;if(mapLoad)mapLoad.disabled=!enabled;if(record)record.disabled=!enabled;if(hdSave)hdSave.disabled=!enabled;}
+function controls(enabled){for(const b of [spin,save,tour,reset])if(b)b.disabled=!enabled;if(mapLoad)mapLoad.disabled=!enabled||!!compounds[loadedId];if(record)record.disabled=!enabled;if(hdSave)hdSave.disabled=!enabled;}
 const message=(d,e)=>status.textContent=de?d:e;
 function lib(){
  if(window.$3Dmol)return Promise.resolve();
@@ -141,6 +142,7 @@ function apply(){
  if(!viewer||!model)return;
  viewer.setStyle({},{});
  const mode=style.value;
+ if(compounds[loadedId]){viewer.setStyle({},mode==='sticks'?{stick:{radius:0.19,colorscheme:'Jmol'}}:{stick:{radius:0.15,colorscheme:'Jmol'},sphere:{scale:0.30,colorscheme:'Jmol'}});viewer.render();return;}
  const colors={ocean:['#50d5d0','#82aaff','#b5a2ff','#ffbf69'],ember:['#ff9b63','#f6d365','#e77cae','#9bb9e7'],ice:['#b8e4ff','#6ea8fe','#e0e7ff','#70c1b3']};
  const scheme=colors[palette?.value]||colors.ocean;
  viewer.setBackgroundColor('#101d2d');
@@ -163,15 +165,16 @@ load.addEventListener('click',async()=>{
  message('Lade experimentelle Koordinaten …','Loading experimental coordinates …');
  try{
  await lib();
- const response=await fetch('https://files.rcsb.org/download/'+id+'.cif',{signal:AbortSignal.timeout(30000)});
+ const cid=compounds[id],url=cid?'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/'+cid+'/SDF?record_type=3d':'https://files.rcsb.org/download/'+id+'.cif';
+ const response=await fetch(url,{signal:AbortSignal.timeout(30000)});
  if(!response.ok)throw Error('HTTP '+response.status);
- const cif=await response.text();if(!cif.startsWith('data_'))throw Error('Invalid mmCIF');
+ const cif=await response.text();if(cid?!cif.includes('M  END'):!cif.startsWith('data_'))throw Error('Invalid structure response');
  if(token!==revision)return;
  if(!viewer){stage.hidden=false;viewer=window.$3Dmol.createViewer(stage,{backgroundColor:'#101d2d',antialias:true});}
- viewer.removeAllModels();model=viewer.addModel(cif,'cif');
+ viewer.removeAllModels();model=viewer.addModel(cif,cid?'sdf':'cif');
  if(!model||!model.selectedAtoms({}).length)throw Error('No atoms');
- apply();viewer.zoomTo();viewer.render();loadedId=id;controls(true);
- message('Modell '+id+' geladen · '+model.selectedAtoms({}).length+' Atome.','Model '+id+' loaded · '+model.selectedAtoms({}).length+' atoms.');
+ loadedId=id;apply();viewer.zoomTo();viewer.render();controls(true);
+ message('Modell '+id+' geladen · '+model.selectedAtoms({}).length+' Atome.'+(cid?' · Berechneter PubChem-3D-Konformer, keine Cryo-EM-Struktur.':''),'Model '+id+' loaded · '+model.selectedAtoms({}).length+' atoms.'+(cid?' · Computed PubChem 3D conformer, not a cryo-EM structure.':''));
  }catch(e){if(token===revision){if(viewer){viewer.removeAllModels();viewer.render();}model=null;message('Darstellung fehlgeschlagen: '+e.message,'Rendering failed: '+e.message);}}
  finally{if(token===revision)load.disabled=false;}
 });
