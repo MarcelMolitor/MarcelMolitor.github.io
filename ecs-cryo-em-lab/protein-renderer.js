@@ -10,13 +10,42 @@ const mapFile=$('render-map-file'),mapLoad=$('render-map-load'),mapClear=$('rend
 let volume=null,shape=null,mapRevision=0;
 const record=$('render-record'),recordStop=$('render-record-stop'),recordDuration=$('render-record-duration'),recordStatus=$('render-record-status');
 let recording=null;
+const resolution=$('render-resolution'),hdSave=$('render-hd-save');
+const dimensions={hd:[1920,1080],uhd:[3840,2160]};
+function setExportResolution(){
+ if(!viewer||!model||recording)return;
+ const target=dimensions[resolution?.value];if(!target)return;
+ const canvas=stage.querySelector('canvas');if(!canvas)throw Error('Canvas unavailable');
+ const ratio=window.devicePixelRatio||1;
+ stage.style.width=(target[0]/ratio)+'px';stage.style.height=(target[1]/ratio)+'px';
+ stage.style.maxWidth='none';viewer.resize();viewer.zoomTo();viewer.render();
+ if(canvas.width!==target[0]||canvas.height!==target[1])throw Error('Requested '+target.join(' × ')+'; actual '+canvas.width+' × '+canvas.height);
+}
+function restoreResolution(){
+ stage.style.width='';stage.style.height='';stage.style.maxWidth='';
+ if(viewer){viewer.resize();viewer.render();}
+}
+hdSave?.addEventListener('click',async()=>{
+ if(!viewer||!model||recording)return;
+ stopMotion();hdSave.disabled=true;
+ try{
+ setExportResolution();
+ const canvas=stage.querySelector('canvas'),width=canvas.width,height=canvas.height;
+ const uri=viewer.pngURI();
+ const img=new Image();img.src=uri;await img.decode();
+ if(img.naturalWidth!==width||img.naturalHeight!==height)throw Error('PNG dimensions differ');
+ const a=document.createElement('a');a.href=uri;a.download='ecs-'+loadedId+'-'+width+'x'+height+'.png';a.click();
+ message('PNG exportiert: '+width+' × '+height,'PNG exported: '+width+' × '+height);
+ }catch(e){message('HD-Export fehlgeschlagen: '+e.message,'HD export failed: '+e.message);}
+ finally{restoreResolution();hdSave.disabled=false;}
+});
 function recordingMessage(d,e){if(recordStatus)recordStatus.textContent=de?d:e;}
 function stopRecording(discard=false){
  if(!recording)return;recording.discard=recording.discard||discard;
  if(recording.recorder.state!=='inactive')recording.recorder.stop();
 }
 function lockRecording(on){
- for(const el of [load,select,style,palette,speed,tour,reset,spin,save,mapFile,mapLoad,mapClear,mapLevel,mapOpacity,$('render-map-apply'),recordDuration,record]){
+ for(const el of [load,select,style,palette,speed,tour,reset,spin,save,mapFile,mapLoad,mapClear,mapLevel,mapOpacity,$('render-map-apply'),recordDuration,record,resolution,hdSave]){
  if(!el)continue;
  if(on){el.dataset.recordWasDisabled=String(el.disabled);el.disabled=true;}
  else if('recordWasDisabled' in el.dataset){el.disabled=el.dataset.recordWasDisabled==='true';delete el.dataset.recordWasDisabled;}
@@ -32,17 +61,18 @@ record?.addEventListener('click',()=>{
  let stream;
  try{
  stopMotion();
+ if(resolution?.value!=='native')setExportResolution();
  const seconds=Number(recordDuration.value);if(![5,10,15].includes(seconds))throw Error('Invalid duration');
  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
  if(!mime)throw Error('WebM unavailable');
  stream=canvas.captureStream(30);
- const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000});
+ const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:canvas.width>=3840?24000000:8000000});
  const job={recorder,stream,chunks:[],discard:false,failed:false};recording=job;
- const filename='ecs-'+loadedId+'-'+seconds+'s.webm';
+ const filename='ecs-'+loadedId+'-'+canvas.width+'x'+canvas.height+'-'+seconds+'s.webm';
  recorder.ondataavailable=e=>{if(e.data.size)job.chunks.push(e.data);};
  recorder.onerror=()=>{job.failed=true;stopRecording(true);};
  recorder.onstop=()=>{
- job.stream.getTracks().forEach(t=>t.stop());stopMotion();recording=null;lockRecording(false);
+ job.stream.getTracks().forEach(t=>t.stop());stopMotion();recording=null;restoreResolution();lockRecording(false);
  if(job.discard||job.failed||!job.chunks.length){recordingMessage('Aufnahme verworfen oder fehlgeschlagen.','Recording discarded or failed.');return;}
  const blob=new Blob(job.chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
  recordingMessage('WebM exportiert · '+(blob.size/1048576).toFixed(2)+' MiB.','WebM exported · '+(blob.size/1048576).toFixed(2)+' MiB.');
@@ -56,7 +86,7 @@ record?.addEventListener('click',()=>{
  if(t<1)requestAnimationFrame(frame);else stopRecording();
  }
  requestAnimationFrame(frame);
- }catch(e){if(stream)stream.getTracks().forEach(t=>t.stop());recording=null;lockRecording(false);recordingMessage('Aufnahme fehlgeschlagen: '+e.message,'Recording failed: '+e.message);}
+ }catch(e){if(stream)stream.getTracks().forEach(t=>t.stop());recording=null;restoreResolution();lockRecording(false);recordingMessage('Aufnahme fehlgeschlagen: '+e.message,'Recording failed: '+e.message);}
 });
 recordStop?.addEventListener('click',()=>stopRecording(true));
 function mapMessage(d,e){if(mapStatus)mapStatus.textContent=de?d:e;}
@@ -94,7 +124,7 @@ mapClear?.addEventListener('click',()=>{clearMap();mapMessage('Karte entfernt.',
 $('render-map-apply')?.addEventListener('click',()=>{try{drawMap();}catch(e){mapMessage('Kontur fehlgeschlagen: '+e.message,'Contour failed: '+e.message);}});
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 function stopMotion(){flight++;if(viewer)viewer.spin(false);rotating=false;spin.textContent=de?'Rotation starten':'Start rotation';}
-function controls(enabled){for(const b of [spin,save,tour,reset])if(b)b.disabled=!enabled;if(mapLoad)mapLoad.disabled=!enabled;if(record)record.disabled=!enabled;}
+function controls(enabled){for(const b of [spin,save,tour,reset])if(b)b.disabled=!enabled;if(mapLoad)mapLoad.disabled=!enabled;if(record)record.disabled=!enabled;if(hdSave)hdSave.disabled=!enabled;}
 const message=(d,e)=>status.textContent=de?d:e;
 function lib(){
  if(window.$3Dmol)return Promise.resolve();
@@ -163,5 +193,5 @@ tour?.addEventListener('click',()=>{
  requestAnimationFrame(frame);
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopRecording(true);stopMotion();}});
-window.addEventListener('resize',()=>{if(viewer){viewer.resize();viewer.render();}});
+window.addEventListener('resize',()=>{if(recording){stopRecording(true);return;}if(viewer){viewer.resize();viewer.render();}});
 })();
