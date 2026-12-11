@@ -12,6 +12,7 @@ def audit(data):
     errors = []
     ages, batches = [], Counter()
     cells = 0
+    identities = set()
     panel = set("Cnr1 Cnr2 Gpr55 Gpr18 Dagla Daglb Napepld Faah Mgll Abhd6 Abhd12 Trem2 P2ry12 Aif1 Tmem119".split())
     for name, g in groups.items():
         try:
@@ -21,11 +22,17 @@ def audit(data):
             batch, tag = g["batch"], g["hash"]
             if not isinstance(batch, str) or not isinstance(tag, str) or not batch.strip() or not tag.strip():
                 raise ValueError("Ambiguous group identity")
+            identity = (batch, tag)
+            if identity in identities:
+                raise ValueError("Duplicate batch/hash identity")
+            identities.add(identity)
             if not math.isfinite(age) or age <= 0 or not isinstance(n, int) or n <= 0 or not math.isfinite(lib) or lib <= 0:
                 raise ValueError("Invalid age, cell count or library size")
             counts, detected = g["gene_counts"], g["detected_cells"]
             if set(counts) != panel or set(detected) != panel:
                 raise ValueError("Missing or unexpected genes")
+            if sum(counts.values()) > lib:
+                raise ValueError("Panel counts exceed total library counts")
             for gene in panel:
                 c, d = counts[gene], detected[gene]
                 if not all(math.isfinite(v) and v >= 0 and v == int(v) for v in (c,d)) or d > n or d > c or c > lib or (c > 0) != (d > 0):
