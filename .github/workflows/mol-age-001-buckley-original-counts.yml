@@ -1,0 +1,49 @@
+name: MOL-AGE-001 Buckley original counts
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-buckley-original-counts.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4.3'
+          use-public-rspm: true
+      - run: |
+          Rscript -e 'install.packages(c("SeuratObject","jsonlite"), repos="https://packagemanager.posit.co/cran/latest")'
+      - run: |
+          curl --fail --location --retry 1 --max-time 480 --max-filesize 1100000000 -o cohort.rds 'https://zenodo.org/records/7145399/files/multi_intergrated_seurat_Dec2020.rds?download=1'
+          echo 'd8951215916a253626a7f5b9f50b7582  cohort.rds' | md5sum -c
+      - run: |
+          Rscript - <<'RS'
+          library(SeuratObject)
+          library(jsonlite)
+          a <- readRDS("cohort.rds")
+          panel <- c("Cnr1","Cnr2","Dagla","Daglb","Napepld","Faah","Mgll","Abhd6","Abhd12")
+          out <- list(object_class=class(a), assays=names(a@assays), metadata_columns=names(a@meta.data), cells=ncol(a))
+          if ("RNA" %in% names(a@assays)) {
+            x <- tryCatch(GetAssayData(a, assay="RNA", layer="counts"), error=function(e) NULL)
+            if (!is.null(x)) {
+              out$rna_shape <- dim(x)
+              out$panel_exact <- as.list(setNames(vapply(panel,function(g) sum(rownames(x)==g),integer(1)),panel))
+              if (inherits(x,"sparseMatrix") && "x" %in% slotNames(x)) {
+                v <- x@x
+                out$counts_audit <- list(stored_values=length(v),finite=all(is.finite(v)),nonnegative=all(v>=0),integer_valued=all(v==floor(v)))
+              }
+            }
+          }
+          m <- a@meta.data
+          out$metadata_summary <- lapply(m[grep("sample|donor|mouse|age|batch|ident|celltype|sex",names(m),ignore.case=TRUE)],function(v) {
+            t <- table(v,useNA="ifany")
+            list(unique=length(t),counts=if(length(t)<=100) as.list(t) else NULL)
+          })
+          out$limitation <- "Inventory only. No age-expression associations, no model fitting. Sample identifiers and integer counts alone do not prove biological independence or count provenance."
+          cat(toJSON(out,auto_unbox=TRUE,pretty=TRUE))
+          cat("\n")
+          RS
