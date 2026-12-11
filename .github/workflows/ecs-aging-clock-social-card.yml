@@ -13,6 +13,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends librsvg2-bin fonts-dejavu-core
@@ -23,4 +26,10 @@ jobs:
           git add assets/ecs-aging-clock-cover.png
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Render ECS Aging Clock social preview PNG"
-          git push
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
