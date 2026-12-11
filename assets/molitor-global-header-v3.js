@@ -220,7 +220,7 @@ body.mch-layout.mch-bounded-body>footer:not(:has(.wrap)){width:100%!important}
     }
     const entries=[
       [de?'Forschungsprojekte':'Research projects','/research-notes/?lang='+locale],
-      [de?'Ergebnisse':'Results',home+'#latest-research-update'],
+      [de?'Ergebnisse':'Results',home+'#research-publications'],
       [de?'Forschungsradar':'Research radar',home+'#ecs-news'],
       [de?'Wissen':'Knowledge',de?'/ecs-wissensatlas/':'/ecs-wissensatlas/en.html'],
       [de?'Publikationen':'Publications',home+'#research-publications'],
