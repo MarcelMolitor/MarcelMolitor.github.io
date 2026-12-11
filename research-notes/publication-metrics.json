@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-10T23:29:30.606522+00:00",
+  "checked_at": "2026-12-11T07:17:11.296385+00:00",
   "orcid": "0009-0001-4573-3131",
   "orcid_api_status": "ok",
   "records": [
@@ -11,43 +11,46 @@
       "label_de": "Exploratives Hypothesenregister",
       "orcid_status": "present",
       "zenodo_status": "ok",
+      "orcid_match_type": "version",
       "stats": {
         "views": 35,
         "downloads": 12,
         "unique_views": 18,
         "unique_downloads": 12
       },
-      "stats_checked_at": "2026-12-10T23:29:30.606522+00:00"
+      "stats_checked_at": "2026-12-11T07:17:11.296385+00:00"
     },
     {
       "id": "MOL-PUB-002",
       "doi": "10.5281/zenodo.24772145",
       "label_en": "GPR55 structural descriptors",
       "label_de": "GPR55-Strukturdeskriptoren",
-      "orcid_status": "not_publicly_found",
+      "orcid_status": "present",
       "zenodo_status": "ok",
+      "orcid_match_type": "concept",
       "stats": {
-        "views": 36,
+        "views": 38,
         "downloads": 23,
-        "unique_views": 23,
+        "unique_views": 25,
         "unique_downloads": 18
       },
-      "stats_checked_at": "2026-12-10T23:29:30.606522+00:00"
+      "stats_checked_at": "2026-12-11T07:17:11.296385+00:00"
     },
     {
       "id": "MOL-PUB-003",
       "doi": "10.5281/zenodo.24850339",
       "label_en": "GPR55 single-cell RNA",
       "label_de": "GPR55-Einzelzell-RNA",
-      "orcid_status": "not_publicly_found",
+      "orcid_status": "present",
       "zenodo_status": "ok",
+      "orcid_match_type": "concept",
       "stats": {
         "views": 11,
         "downloads": 4,
         "unique_views": 6,
         "unique_downloads": 4
       },
-      "stats_checked_at": "2026-12-10T23:29:30.606522+00:00"
+      "stats_checked_at": "2026-12-11T07:17:11.296385+00:00"
     }
   ]
 }
