@@ -1,0 +1,54 @@
+{
+  "source": "GSE267529",
+  "matrix_sha256": "940e630b29e9f60930a179f75ac651be648a9193f83eef527adeec04af7c5ff6",
+  "row_count": 55477,
+  "identifier_types": {
+    "other": 55477
+  },
+  "first_identifiers": [
+    "ENSMUSG00000000001.4_Gnai3",
+    "ENSMUSG00000000003.15_Pbsn",
+    "ENSMUSG00000000028.15_Cdc45",
+    "ENSMUSG00000000031.16_H19",
+    "ENSMUSG00000000037.17_Scml2",
+    "ENSMUSG00000000049.11_Apoh",
+    "ENSMUSG00000000056.7_Narf",
+    "ENSMUSG00000000058.6_Cav2",
+    "ENSMUSG00000000078.7_Klf6",
+    "ENSMUSG00000000085.16_Scmh1",
+    "ENSMUSG00000000088.7_Cox5a",
+    "ENSMUSG00000000093.6_Tbx2",
+    "ENSMUSG00000000094.12_Tbx4",
+    "ENSMUSG00000000103.12_Zfy2",
+    "ENSMUSG00000000120.6_Ngfr"
+  ],
+  "exact_symbol_matches": {
+    "Cnr1": 0,
+    "Cnr2": 0,
+    "Dagla": 0,
+    "Daglb": 0,
+    "Napepld": 0,
+    "Faah": 0,
+    "Mgll": 0,
+    "Abhd6": 0,
+    "Abhd12": 0,
+    "Gpr55": 0,
+    "Gpr18": 0
+  },
+  "case_insensitive_matches": {
+    "Cnr1": [],
+    "Cnr2": [],
+    "Dagla": [],
+    "Daglb": [],
+    "Napepld": [],
+    "Faah": [],
+    "Mgll": [],
+    "Abhd6": [],
+    "Abhd12": [],
+    "Gpr55": [],
+    "Gpr18": []
+  },
+  "target_expression_inspected": false,
+  "inference_authorized": false,
+  "limitations": "Exact symbol matching is a technical check only; any missing or ambiguous symbols require source-compatible annotation. No effect estimates."
+}
