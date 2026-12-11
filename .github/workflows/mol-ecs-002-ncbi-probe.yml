@@ -1,0 +1,45 @@
+name: MOL-ECS-002 NCBI spot probe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-ecs-002-ncbi-probe.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Install SRA toolkit
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y sra-toolkit
+          fastq-dump --version
+      - name: Extract first 5000 spots from each run
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/sra-probe"
+          cd "$RUNNER_TEMP/sra-probe"
+          for run in SRR27484507 SRR27484501; do
+            timeout 150s fastq-dump -X 5000 --split-files --outdir . "$run"
+          done
+          python3 - <<'PY'
+          import collections, json, pathlib
+          result={}
+          for run in ("SRR27484507","SRR27484501"):
+              mates=[]
+              for file in sorted(pathlib.Path(".").glob(run+"*.fastq")):
+                  ids=[]; lengths=collections.Counter()
+                  with file.open() as f:
+                      while h:=f.readline():
+                          s,p,q=(f.readline().rstrip() for _ in range(3))
+                          assert h.startswith("@") and p.startswith("+") and s and len(s)==len(q)
+                          ids.append(h.split()[0])
+                          lengths[len(s)]+=1
+                  mates.append((file.name,ids,dict(lengths)))
+              assert len(mates)==2 and len(mates[0][1])==len(mates[1][1])==5000
+              assert mates[0][1]==mates[1][1], "Spot names disagree"
+              result[run]=[{"file":m[0],"records":len(m[1]),"lengths":m[2]} for m in mates]
+          print(json.dumps(result,indent=2))
+          PY
