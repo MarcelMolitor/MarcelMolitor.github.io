@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get update -q
-          sudo apt-get install -y pymol python3-pil fonts-dejavu-core
+          sudo apt-get install -y pymol python3-pil python3-biopython fonts-dejavu-core
       - name: Render and validate M274 views
         run: |
           rm -f ecs-cryo-em-lab/showcase/gpr55-m274-manifest.json
