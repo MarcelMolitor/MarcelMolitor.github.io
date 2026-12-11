@@ -74,6 +74,28 @@ async def main():
                         errors.append("HTTP navigation failed")
                     await page.locator("h1").first.wait_for(state="visible", timeout=5000)
                     await page.evaluate("document.fonts.ready")
+                    # Corporate navigation must be the same single visible header on all portal pages.
+                    masthead = page.locator("#molitor-corporate-header")
+                    await masthead.wait_for(state="visible", timeout=5000)
+                    if await masthead.count() != 1:
+                        errors.append("Corporate header missing or duplicated")
+                    legacy_visible = await page.locator(".mr-global-header:visible, .molitor-identity:visible, .research-network-brand:visible, body>header:has(.molitor-brand-lockup):visible").count()
+                    if legacy_visible:
+                        errors.append("Superseded global navigation is visible")
+                    if await masthead.locator(".mch-links > a").count() != 9:
+                        errors.append("Corporate navigation must contain nine links")
+                    geometry = await masthead.evaluate("""e => ({x:e.getBoundingClientRect().left, w:e.getBoundingClientRect().width, vw:document.documentElement.clientWidth})""")
+                    if abs(geometry["x"]) > 2 or abs(geometry["w"]-geometry["vw"]) > 2:
+                        errors.append("Corporate header does not span the viewport")
+                    if device != "desktop":
+                        toggle = masthead.locator(".mch-toggle")
+                        await toggle.click()
+                        if not await masthead.locator(".mch-links").is_visible() or await toggle.get_attribute("aria-expanded") != "true":
+                            errors.append("Corporate mobile navigation did not open")
+                        await toggle.click()
+                        if await masthead.locator(".mch-links").is_visible() or await toggle.get_attribute("aria-expanded") != "false":
+                            errors.append("Corporate mobile navigation did not close")
+
                     missing_css = await page.evaluate("""() => [...document.querySelectorAll('link[rel=stylesheet]')]
                         .filter(l => new URL(l.href).origin === location.origin && !l.sheet).map(l => l.href)""")
                     errors.extend("Local stylesheet not loaded: " + url for url in missing_css)
@@ -727,7 +749,7 @@ async def main():
                             errors.append("Molecular viewer fallback link mismatch")
                         await page.locator("#compare-load").click()
                         await page.wait_for_function("['a','b'].every(k => document.querySelector('#cmp-status-'+k).textContent.includes('Load failed'))", timeout=10000)
-                        await page.locator("#lang").click()
+                        await page.locator("#molitor-corporate-header .mch-language a:not([aria-current])").click()
                         if await page.locator("html").get_attribute("lang") != "de":
                             errors.append("Structure library language switch failed")
                     if path == RECEPTOR_COMPARISON:
@@ -753,7 +775,7 @@ async def main():
                             pair_rows = list(csv.DictReader(stream))
                         if len(pair_rows) != 1 or pair_rows[0]["receptor_a"] != "CB1" or pair_rows[0]["receptor_b"] != "CB2" or float(pair_rows[0]["identity_percent"]) != expected[("CB1","CB2")]:
                             errors.append("Receptor pair CSV export mismatch")
-                        await page.locator("#lang").click()
+                        await page.locator("#molitor-corporate-header .mch-language a:not([aria-current])").click()
                         if await page.locator("html").get_attribute("lang") != "de":
                             errors.append("Receptor comparison language switch failed")
                     if path == GPR55_DASHBOARD:
@@ -778,7 +800,7 @@ async def main():
                             errors.append("Dashboard distance sorting or display mismatch")
                         if await page.locator("#chart svg rect").count() != len(register):
                             errors.append("Dashboard chart bar count differs from register")
-                        await page.locator("#lang").click()
+                        await page.locator("#molitor-corporate-header .mch-language a:not([aria-current])").click()
                         if await page.locator("html").get_attribute("lang") != "de" or "Strukturqualitätsdashboard" not in await page.locator("#title").inner_text():
                             errors.append("Dashboard language switch failed")
                     if path == CALCULATOR:
@@ -788,7 +810,7 @@ async def main():
                         await page.locator("#d1").fill("0.4")
                         if "75" not in await result.inner_text() or "94" not in await result.inner_text():
                             errors.append("Sample size did not update for changed margin")
-                        await page.locator("#lang").click()
+                        await page.locator("#molitor-corporate-header .mch-language a:not([aria-current])").click()
                         if await page.locator("html").get_attribute("lang") != "en" or "Complete validation units" not in await result.inner_text():
                             errors.append("Calculator language switch failed")
                         await page.locator("#power-n").fill("500")

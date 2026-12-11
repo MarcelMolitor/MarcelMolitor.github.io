@@ -1,8 +1,9 @@
-/* Shared MOLITOR Research header — all participating subpages, bilingual; no tracking. */
+/* Shared MOLITOR Research header — homepage and participating subpages, bilingual; no tracking. */
 (() => {
   'use strict';
   const path = location.pathname;
-  if (/^\/ecs-(wissensatlas|tonus-check)(?:\/|$)/i.test(path) || /^\/(?:index\.html|de\.html)?$/.test(path)) return;
+  if (/^\/ecs-(wissensatlas|tonus-check)(?:\/|$)/i.test(path)) return;
+  const onHome=/^\/(?:index\.html|de\.html)?$/.test(path);
   if (document.getElementById('molitor-corporate-header')) return;
   const css = `
 #molitor-corporate-header{display:block!important;box-sizing:border-box!important;width:var(--mch-viewport,100%)!important;max-width:none!important;background:#fff!important;color:#142c46!important;border:0!important;border-top:3px solid #0755a4!important;border-bottom:1px solid #d5e0ed!important;border-radius:0!important;margin:0 0 20px!important;padding:12px 0!important;box-shadow:0 3px 15px #142c460a!important;position:relative!important;z-index:10;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif!important;text-align:left!important;direction:ltr!important}
@@ -14,6 +15,7 @@
 #molitor-corporate-header :is(a,button):focus-visible{outline:3px solid #1767bd!important;outline-offset:3px}
 #molitor-corporate-header {margin-left:var(--mch-offset,0px)!important}
 body.register-evidence:has(>#molitor-corporate-header){margin-top:0!important}
+#molitor-corporate-header[data-mch-home="true"]{margin-bottom:0!important}
 #molitor-corporate-header .mch-brand{justify-self:start;justify-content:flex-start;min-width:0;padding:0!important;gap:10px;background:transparent!important}
 #molitor-corporate-header .mch-brand img{display:block!important;flex:none;width:36px!important;height:36px!important;max-width:none!important;border:0!important;border-radius:8px!important;object-fit:contain!important;margin:0!important;padding:0!important}
 #molitor-corporate-header .mch-wordmark{display:grid;gap:3px;line-height:1.1;min-width:0}
@@ -36,10 +38,9 @@ body.register-evidence:has(>#molitor-corporate-header){margin-top:0!important}
 #molitor-corporate-header .mch-links a:last-child{border:1px solid #d5e0ed;background:#f8fafc;color:#40566e!important}
 #molitor-corporate-header .mch-toggle{display:none}
 [data-mch-superseded="true"]{display:none!important}
-@media(max-width:850px){
+@media(max-width:1060px){
  #molitor-corporate-header{padding:0!important}
- #molitor-corporate-header .mch-wrap{row-gap:0}
- #molitor-corporate-header .mch-wrap{width:calc(100% - 24px)}
+ #molitor-corporate-header .mch-wrap{row-gap:0;width:calc(100% - 30px)}
  #molitor-corporate-header .mch-top{grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding-block:8px}
  #molitor-corporate-header .mch-brand{grid-column:1;grid-row:1}
  #molitor-corporate-header .mch-language{grid-column:2;grid-row:1;justify-self:end}
@@ -85,7 +86,7 @@ body.register-evidence:has(>#molitor-corporate-header){margin-top:0!important}
   // Pages with a genuine in-place language control keep their own logic.
   const localeToggle=document.querySelector('button#lang,button#language-toggle');
   const useToggle=!!localeToggle && /^\/(research-notes|ecs-bioinformatik|qr-bruecke|displayfit|fotolimit)\//.test(path);
-  const header=document.createElement('div');header.id='molitor-corporate-header';header.setAttribute('role','banner');
+  const header=document.createElement('div');header.id='molitor-corporate-header';header.setAttribute('role','banner');if(onHome)header.dataset.mchHome='true';
   const wrap=document.createElement('div');wrap.className='mch-wrap';
   const top=document.createElement('div');top.className='mch-top';
   const brand=document.createElement('a');brand.className='mch-brand';
@@ -130,9 +131,9 @@ body.register-evidence:has(>#molitor-corporate-header){margin-top:0!important}
       [de?'Hypothesen':'Hypotheses','/research-notes/?lang='+locale],
       [de?'Wissensatlanten':'Knowledge atlases',home+'#research-project-catalog'],
       [de?'Forschungsdaten':'Research data',de?'/research-fields/data-de.html':'/research-fields/data.html'],
-      [de?'Publikationen':'Publications',de?'/research-notes/publications-de.html':'/research-notes/publications.html'],
+      [de?'Publikationen':'Publications',home+'#research-publications'],
       [de?'Forschungsradar':'Research radar',home+'#ecs-news'],
-      [de?'Fachbibliothek':'Science library',de?'/ecs-lesereihe/':'/ecs-lesereihe/en.html'],
+      [de?'Fachbibliothek':'Science library',home+'#bibliothek'],
       [de?'Über mich':'About',de?'/ueber-mich/':'/ueber-mich/en.html'],
       [de?'Archiv':'Archive',de?'/archiv/de.html':'/archiv/index.html']
     ];
@@ -172,5 +173,6 @@ body.register-evidence:has(>#molitor-corporate-header){margin-top:0!important}
   if(/^\/global\//.test(path))suppress(document.querySelector('body>header'));
   if(/^\/ecs-hypothesen\/(?:index\.html)?$/.test(path))suppress(document.querySelector('body>header:has(.header-links)'));
   if(useToggle)suppress(localeToggle);
+  if(/^\/sprachwerk-uebersetzer\//.test(path))for(const a of document.querySelectorAll('body>header .topactions a[lang]'))suppress(a);
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
