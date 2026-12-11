@@ -1,0 +1,63 @@
+name: MOL-AGE-001 TMS count audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-tms-count-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install numpy==1.26.4 h5py==3.11.0
+          curl -fsSL --max-time 900 --max-filesize 1200000000 -o facs.h5ad.gz https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4505nnn/GSM4505405/suppl/GSM4505405_tabula-muris-senis-facs-official-raw-obj.h5ad.gz
+          echo '813be16230f8c4e23aefb9fe26385503074f7ee7492c882a4dba185733835030  facs.h5ad.gz' | sha256sum -c -
+          gzip -d facs.h5ad.gz
+          curl -fsSL --max-time 60 -o metadata.csv.gz https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4505nnn/GSM4505405/suppl/GSM4505405_tabula-muris-senis-facs-official-raw-obj-metadata.csv.gz
+          echo '6ee6f5f64ebdd5dc78b0383792d7a3073a32cf5a5814762217a9e0147988be35  metadata.csv.gz' | sha256sum -c -
+          python - <<'PY'
+          import h5py,numpy as np,csv,gzip,json,collections
+          def strings(a):return [v.decode() if isinstance(v,bytes) else str(v) for v in a]
+          with gzip.open("metadata.csv.gz","rt",encoding="utf-8-sig") as f: rows=list(csv.DictReader(f))
+          D={r["index"]:r for r in rows}
+          assert len(D)==len(rows)
+          with h5py.File("facs.h5ad") as f:
+              obs=f["obs"]
+              ids=strings(obs["index"][:])
+              assert len(set(ids))==len(ids) and set(ids)==set(D)
+              sel=[i for i,k in enumerate(ids) if D[k]["tissue"]=="Brain_Myeloid" and D[k]["cell_ontology_class"]=="microglial cell"]
+              assert len(sel)==13130
+              x=f["X"]
+              integer=True
+              finite=True
+              nonnegative=True
+              totals=[]
+              if isinstance(x,h5py.Dataset):
+                  for start in range(0,len(sel),64):
+                      a=x[sel[start:start+64],:]
+                      finite &= bool(np.isfinite(a).all())
+                      nonnegative &= bool((a>=0).all())
+                      integer &= bool((a==np.floor(a)).all())
+                      totals.extend(a.sum(axis=1).tolist())
+              else:
+                  shape=tuple(x.attrs.get("shape",x.attrs.get("h5sparse_shape",[])))
+                  ptr=x["indptr"][:]
+                  assert len(ptr)==shape[0]+1,"Expected CSR matrix"
+                  for i in sel:
+                      a=x["data"][ptr[i]:ptr[i+1]]
+                      finite &= bool(np.isfinite(a).all())
+                      nonnegative &= bool((a>=0).all())
+                      integer &= bool((a==np.floor(a)).all())
+                      totals.append(float(a.sum()))
+              donor_counts=collections.Counter()
+              for i,n in zip(sel,totals):
+                  if n>0:donor_counts[D[ids[i]]["mouse.id"]]+=1
+              out={"exact_unique_metadata_join":True,"microglia_rows":len(sel),"integer":integer,"finite":finite,"nonnegative":nonnegative,"zero_count_rows":sum(n==0 for n in totals),"n_counts_matches":sum(np.isclose(n,float(D[ids[i]]["n_counts"]),rtol=0,atol=.01) for i,n in zip(sel,totals)),"eligible_donors":dict(donor_counts),"matrix_storage":"dense" if isinstance(x,h5py.Dataset) else "sparse","limitations":"No age-specific gene expression inspected. Count properties alone do not prove raw read provenance; batch and plate mapping still require audit."}
+              print(json.dumps(out,indent=2))
+          PY
