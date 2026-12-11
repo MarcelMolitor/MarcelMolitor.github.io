@@ -1,0 +1,47 @@
+name: MOL-AGE-001 GSE127542 coverage
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-gse127542-coverage.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,gzip,csv,io,json,hashlib,re,collections,math
+          base="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127542/"
+          def get(path):
+              with urllib.request.urlopen(base+path,timeout=60) as f:b=f.read(50000001)
+              assert len(b)<=50000000
+              return b
+          b=get("suppl/GSE127542_normalized_counts_aging.csv.gz")
+          s=get("soft/GSE127542_family.soft.gz")
+          soft=gzip.decompress(s).decode()
+          raw=gzip.decompress(b).decode("utf-8-sig")
+          dialect=csv.Sniffer().sniff(raw[:8192],delimiters=",\t;")
+          reader=csv.reader(io.StringIO(raw),dialect);header=next(reader)
+          panel="Cnr1 Cnr2 Dagla Daglb Napepld Faah Mgll Abhd6 Abhd12".split()
+          ids=dict(zip(panel,["ENSMUSG00000044288","ENSMUSG00000062585","ENSMUSG00000035735","ENSMUSG00000039206","ENSMUSG00000044968","ENSMUSG00000034171","ENSMUSG00000033174","ENSMUSG00000025277","ENSMUSG00000032046"]))
+          hits={g:[] for g in panel};widths=collections.Counter();labels=[];rows=0
+          for row in reader:
+              rows+=1; widths[len(row)]+=1
+              if not row:continue
+              label=row[0].strip()
+              if len(labels)<10:labels.append(label)
+              for g in panel:
+                  if label.casefold()==g.casefold() or re.fullmatch(re.escape(ids[g])+r"(?:\.\d+)?(?:_.*)?",label):
+                      hits[g].append({"row":rows,"identifier":label})
+          metadata=[]; current=None
+          for line in soft.splitlines():
+              if line.startswith("^SAMPLE = "):
+                  current={"accession":line.split(" = ",1)[1],"fields":[]};metadata.append(current)
+              elif current and line.startswith(("!Sample_title","!Sample_characteristics_ch1","!Sample_source_name_ch1","!Sample_extract_protocol_ch1","!Sample_library","!Sample_data_processing","!Sample_relation")):
+                  current["fields"].append(line)
+          out={"matrix_sha256":hashlib.sha256(b).hexdigest(),"soft_sha256":hashlib.sha256(s).hexdigest(),"header":header,"rows":rows,"row_widths":dict(widths),"first_identifiers":labels,"panel_hits":hits,"sample_metadata":metadata,"series_metadata":[l for l in soft.splitlines() if l.startswith(("!Series_title","!Series_summary","!Series_overall_design","!Series_pubmed_id"))],"limitations":"Identifier and metadata audit only. Normalized counts are not raw counts. No age-specific gene expression or classification calculated. Confirm donor independence, pooling, sex, strain anomalies, normalization and replicate mapping before model transfer."}
+          print(json.dumps(out,indent=2))
+          PY
