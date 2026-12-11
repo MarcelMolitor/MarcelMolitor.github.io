@@ -1,0 +1,102 @@
+{
+  "source_run": 48745586885,
+  "archive_members": [
+    "GSM8011196_BM_Immunecells_barcodes.tsv.gz",
+    "GSM8011196_BM_Immunecells_features.tsv.gz",
+    "GSM8011196_BM_Immunecells_matrix.mtx.gz",
+    "GSM8011197_GVHD_Immunecells_barcodes.tsv.gz",
+    "GSM8011197_GVHD_Immunecells_features.tsv.gz",
+    "GSM8011197_GVHD_Immunecells_matrix.mtx.gz",
+    "GSM8011198_WT_Microglia_barcodes.tsv.gz",
+    "GSM8011198_WT_Microglia_features.tsv.gz",
+    "GSM8011198_WT_Microglia_matrix.mtx.gz",
+    "GSM8011199_CB2RKO_Microglia_barcodes.tsv.gz",
+    "GSM8011199_CB2RKO_Microglia_features.tsv.gz",
+    "GSM8011199_CB2RKO_Microglia_matrix.mtx.gz"
+  ],
+  "groups": {
+    "WT": {
+      "columns": 3330,
+      "columns_total_umi_le_10": 0,
+      "columns_total_umi_le_100": 0,
+      "qc_columns": 3137,
+      "fitted_cnr2_umi_fraction": 0.000037812178816416044,
+      "observed_positive": 952,
+      "expected_positive": 1201.4452842791654,
+      "observed_2plus": 400,
+      "expected_2plus": 347.10399720376006,
+      "depth_quartiles": [
+        {
+          "n": 785,
+          "observed_positive": 125,
+          "expected_positive": 149.83431508258377,
+          "observed_2plus": 37,
+          "expected_2plus": 18.21573710092783
+        },
+        {
+          "n": 784,
+          "observed_positive": 199,
+          "expected_positive": 257.78636313574714,
+          "observed_2plus": 61,
+          "expected_2plus": 48.27488709295427
+        },
+        {
+          "n": 784,
+          "observed_positive": 237,
+          "expected_positive": 321.4710438262043,
+          "observed_2plus": 87,
+          "expected_2plus": 77.89567944685743
+        },
+        {
+          "n": 784,
+          "observed_positive": 391,
+          "expected_positive": 472.3535622346301,
+          "observed_2plus": 215,
+          "expected_2plus": 202.71769356302053
+        }
+      ]
+    },
+    "KO": {
+      "columns": 2926,
+      "columns_total_umi_le_10": 0,
+      "columns_total_umi_le_100": 0,
+      "qc_columns": 2716,
+      "fitted_cnr2_umi_fraction": 0.000053653103832056684,
+      "observed_positive": 1001,
+      "expected_positive": 1302.1526616689325,
+      "observed_2plus": 513,
+      "expected_2plus": 497.838121220419,
+      "depth_quartiles": [
+        {
+          "n": 679,
+          "observed_positive": 117,
+          "expected_positive": 157.85272040819157,
+          "observed_2plus": 31,
+          "expected_2plus": 25.273004441092027
+        },
+        {
+          "n": 679,
+          "observed_positive": 223,
+          "expected_positive": 290.92971381433085,
+          "observed_2plus": 106,
+          "expected_2plus": 74.28488305782196
+        },
+        {
+          "n": 679,
+          "observed_positive": 255,
+          "expected_positive": 355.02867907770656,
+          "observed_2plus": 114,
+          "expected_2plus": 115.94621327360716
+        },
+        {
+          "n": 679,
+          "observed_positive": 406,
+          "expected_positive": 498.34154836870346,
+          "observed_2plus": 262,
+          "expected_2plus": 282.33402044789784
+        }
+      ]
+    }
+  },
+  "limitations": "Fitted homogeneous Poisson exposure model is a descriptive countermodel, not an ambient RNA estimator. Rate fitted to observed counts; endogenous expression and variable contamination are not distinguished. No biological inference or decontaminated counts."
+}
