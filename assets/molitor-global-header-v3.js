@@ -218,6 +218,7 @@ body.mch-layout.mch-bounded-body>footer:not(:has(.wrap)){width:100%!important}
     const entries=[
       [de?'Forschungsfelder':'Research fields',de?'/research-fields/de.html':'/research-fields/index.html'],
       [de?'Hypothesen':'Hypotheses','/research-notes/?lang='+locale],
+      ['ECS Cryo-EM Lab',de?'/ecs-cryo-em-lab/de.html':'/ecs-cryo-em-lab/'],
       [de?'Wissensatlanten':'Knowledge atlases',home+'#research-project-catalog'],
       [de?'Forschungsdaten':'Research data',de?'/research-fields/data-de.html':'/research-fields/data.html'],
       [de?'Publikationen':'Publications',home+'#research-publications'],
