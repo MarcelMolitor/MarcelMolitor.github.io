@@ -1,0 +1,96 @@
+{
+  "source_run": 48766541874,
+  "source": "https://s3.dev.maayanlab.cloud/archs4/files/mouse_gene_v2.6.h5",
+  "expected": {
+    "GSE267529": 20,
+    "GSE127542": 16
+  },
+  "root": [
+    "data",
+    "meta"
+  ],
+  "metadata": [
+    "alignedreads",
+    "channel_count",
+    "characteristics_ch1",
+    "contact_address",
+    "contact_city",
+    "contact_country",
+    "contact_institute",
+    "contact_name",
+    "contact_zip",
+    "data_processing",
+    "extract_protocol_ch1",
+    "geo_accession",
+    "instrument_model",
+    "last_update_date",
+    "library_selection",
+    "library_source",
+    "library_strategy",
+    "molecule_ch1",
+    "organism_ch1",
+    "platform_id",
+    "relation",
+    "sample",
+    "series_id",
+    "singlecellprobability",
+    "source_name_ch1",
+    "status",
+    "submission_date",
+    "taxid_ch1",
+    "title",
+    "type"
+  ],
+  "sample_shape": [
+    922906
+  ],
+  "matched": {
+    "GSE267529": [],
+    "GSE127542": []
+  },
+  "missing": {
+    "GSE267529": [
+      "GSM8268247",
+      "GSM8268248",
+      "GSM8268249",
+      "GSM8268250",
+      "GSM8268251",
+      "GSM8268252",
+      "GSM8268253",
+      "GSM8268254",
+      "GSM8268255",
+      "GSM8268256",
+      "GSM8268257",
+      "GSM8268258",
+      "GSM8268259",
+      "GSM8268260",
+      "GSM8268261",
+      "GSM8268262",
+      "GSM8268263",
+      "GSM8268264",
+      "GSM8268265",
+      "GSM8268266"
+    ],
+    "GSE127542": [
+      "GSM3635990",
+      "GSM3635991",
+      "GSM3635992",
+      "GSM3635993",
+      "GSM3635994",
+      "GSM3635995",
+      "GSM3635996",
+      "GSM3635997",
+      "GSM3635998",
+      "GSM3635999",
+      "GSM3636000",
+      "GSM3636001",
+      "GSM3636002",
+      "GSM3636003",
+      "GSM3636004",
+      "GSM3636005"
+    ]
+  },
+  "bytes_read": 31681307,
+  "range_requests": 1301,
+  "limitation": "Metadata only; no expression values inspected. Budget failure is not evidence of missing samples."
+}
