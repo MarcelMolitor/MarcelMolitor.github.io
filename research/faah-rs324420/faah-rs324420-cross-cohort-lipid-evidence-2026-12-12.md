@@ -4,7 +4,7 @@
 - Workstream: FAAH rs324420
 - Scope: literature synthesis of human circulating lipid associations; no new genotype or metabolomics analysis performed.
 - Evidence stage: published association evidence; not a new discovery by MOLITOR Research.
-- Revision: source-table verification corrected the HCHS/SOL and ARIC beta/MAF transcription; CRIC oleoylglycine evidence added.
+- Revision: source-table verification corrected the HCHS/SOL and ARIC beta/MAF transcription; CRIC oleoylglycine evidence added; allele-coding audit added.
 
 ## Executive finding
 
@@ -19,10 +19,32 @@ Two same-metabolite cross-cohort patterns are now visible:
 | Cohort / study | Sample | Reported FAAH-locus result | Interpretation |
 |---|---:|---|---|
 | British family NAE GWAS (McGurk et al., 2021) | 999 participants, 196 families | rs324420 associated at GWAS significance with DHEA, PEA, LEA, VEA and sumNAE | Direct NAE evidence in a family-based cohort |
-| JHS N-acyl amino-acid GWAS (2023) | N=2,463 for N-oleoylglycine; N=2,101 for N-oleoylserine | rs324420: N-oleoylglycine p=5.7×10⁻⁶⁴, β=0.54; N-oleoylserine p=3.6×10⁻³², β=0.38 | Strong association for two distinct N-acyl amino acids |
-| CRIC metabolomics GWAS (2022) | 822 White and 687 Black participants with CKD | Oleoylglycine: White cohort rs324420 C/A, coded-allele frequency 0.21, β=0.39, SE=0.05, p=1.7×10⁻¹⁴; Black cohort nearby rs35686500 C/CAG, coded-allele frequency 0.58, β=−0.34, SE=0.05, p=8.2×10⁻¹³ | Independent FAAH-locus / same-metabolite support; not the same index variant in both ancestry groups |
-| HCHS/SOL and ARIC metabolomics GWAS (2020) | HCHS/SOL n=3,926; ARIC n=1,509 | N-oleoyltaurine, rs324420: HCHS/SOL MAF=0.319, β=0.28, p=2.05×10⁻³¹; ARIC MAF=0.202, β=0.19, p=5.84×10⁻⁵ | Same-metabolite, same-rsID cross-cohort association; ARIC meets the study's generalized-effect replication threshold |
+| JHS N-acyl amino-acid GWAS (2023) | N=2,463 for N-oleoylglycine; N=2,101 for N-oleoylserine | rs324420: N-oleoylglycine p=5.7×10⁻⁶⁴, β=0.54; N-oleoylserine p=3.6×10⁻³², β=0.38 | Strong association for two distinct N-acyl amino acids; beta allele coding not explicit in the inspected article passage |
+| CRIC metabolomics GWAS (2022) | 822 White and 687 Black participants with CKD | Oleoylglycine: White cohort rs324420 C/A, CAF=0.21, β=0.39, SE=0.05, p=1.7×10⁻¹⁴; Black cohort nearby rs35686500 C/CAG, CAF=0.58, β=−0.34, SE=0.05, p=8.2×10⁻¹³ | Independent FAAH-locus / same-metabolite support; not the same index variant in both ancestry groups |
+| HCHS/SOL and ARIC metabolomics GWAS (2020) | HCHS/SOL n=3,926; ARIC n=1,509 | N-oleoyltaurine, rs324420: HCHS/SOL MAF=0.319, β=0.28, p=2.05×10⁻³¹; ARIC MAF=0.202, β=0.19, p=5.84×10⁻⁵ | Same-metabolite, same-rsID cross-cohort association; ARIC meets the study's generalized-effect replication threshold; beta allele coding remains unresolved from inspected table |
 | Han Chinese serum metabolome GWAS (2025) | pooled discovery cohorts; N=2,887 for this trait | rs324420-A associated with N-myristoylglycine, β=0.79, p=1.34×10⁻¹⁰⁷ | Strong discovery association; N-myristoylglycine is not among the four metabolites explicitly reported as replicated in the independent GNHS cohort |
+
+## Allele-coding audit — current limits
+
+### CRIC
+
+The CRIC Table 2 explicitly labels the frequency column as CAF (coded allele frequency), and its footnote states that CAF refers to the second allele listed for each SNP. Therefore:
+- White cohort rs324420 C/A: coded allele A, CAF=0.21, beta=+0.39, SE=0.05, p=1.7×10⁻¹⁴.
+- Black cohort rs35686500 C/CAG: coded allele CAG, CAF=0.58, beta=−0.34, SE=0.05, p=8.2×10⁻¹³.
+
+The two rows use different variants and different allele representations. Do not compare the signs as if they were effects of the same allele at the same SNP. The authors define cross-cohort sharing by a corresponding association within 500 kb at p<0.001; this is locus-level evidence, not same-rsID replication. CRIC metabolite values were log2-transformed, then residualized for age, sex, metabolite PCs and genetic PCs before GWAS. The cohort was enriched for CKD.
+
+### HCHS/SOL and ARIC
+
+The inspected Table 1 provides the allele pair A/C in its M/O column, followed by MAF, beta and p-value for each cohort. It does not, in the inspected table text, explicitly state which allele the beta is coded to. The paper's association workflow uses inverse-normal transformed metabolite residuals and linear mixed models in HCHS/SOL; the replication cohort uses its own analysis pipeline. Until the relevant supplement or summary-statistic rows confirm effect-allele coding, the two positive betas must not be assigned to A or C or used in a directional meta-analysis.
+
+### JHS
+
+The inspected article reports rs324420 as chr1:46405089 C>A and gives beta values for N-oleoylglycine and N-oleoylserine. The inspected passage does not explicitly identify the beta's coded allele. Treat beta direction as unresolved until the underlying GWAS summary-statistic metadata are checked.
+
+### Han Chinese cohort
+
+The article reports an rs324420-A association for N-myristoylglycine. The effect allele and phenotype transformation should still be confirmed from the underlying summary-statistic record before cross-study beta harmonization.
 
 ## HCHS/SOL–ARIC table correction and interpretation
 
@@ -30,11 +52,9 @@ The published Table 1 header gives the order MAF, Beta, p Value for each cohort.
 - HCHS/SOL: MAF 0.319; beta 0.28; p=2.05×10⁻³¹.
 - ARIC: MAF 0.202; beta 0.19; p=5.84×10⁻⁵.
 
-An earlier internal version transcribed the MAF values as betas. That was incorrect and is corrected here. The table labels the allele pair as A/C under its M/O column; the exact beta allele coding should be confirmed from the full model/supplement before any cross-study effect-direction meta-analysis. The paper's replication section defines generalized effect using p≤2.48×10⁻⁴ in either European-ancestry replication dataset and consistent direction in discovery and replication. ARIC's p=5.84×10⁻⁵ meets that criterion. The authors describe the discovery population as Hispanic/Latino and the ARIC replication population as European ancestry.
+An earlier internal version transcribed the MAF values as betas. That was incorrect and is corrected here. The paper's replication section defines generalized effect using p≤2.48×10⁻⁴ in either European-ancestry replication dataset and consistent direction in discovery and replication. ARIC's p=5.84×10⁻⁵ meets that criterion. The authors describe the discovery population as Hispanic/Latino and the ARIC replication population as European ancestry. Since the beta allele coding remains unresolved from the inspected table, the article's own generalized-effect designation should be reported, but independent direction harmonization should wait for the supplement or summary statistics.
 
 ## CRIC interpretation controls
-
-The CRIC paper reports oleoylglycine as a novel FAAH-locus association. In its Table 2, the White cohort's lead marker is rs324420 (C/A; coded allele A frequency 0.21; beta 0.39; SE 0.05; p=1.7×10⁻¹⁴). In the Black cohort, the associated marker is rs35686500 (C/CAG; coded allele CAG frequency 0.58; beta −0.34; SE 0.05; p=8.2×10⁻¹³). The authors describe the association as shared across cohorts based on a corresponding signal within 500 kb at p<0.001, not as the same rsID in both groups. The opposite beta signs must not be interpreted without harmonizing variant representation and coded alleles.
 
 CRIC participants had chronic kidney disease and the study was enriched for CKD-related metabolic correlates. Its result is valuable independent locus/trait support, but transportability to a general healthy population should not be assumed. The CRIC authors report that association strengths were not attenuated after additional adjustment for eGFR and proteinuria.
 
@@ -55,8 +75,11 @@ The exploratory AZGP1 knockout/rescue observation in the user's cellular work is
 
 ## Next decisive analyses
 
-- Harmonize rs324420 alleles and effect directions across HCHS/SOL, ARIC, JHS, CRIC, British family and Han Chinese results.
-- Obtain the underlying GWAS summary-statistic rows and confirm phenotype transformations, covariates, ancestry, imputation quality and correction thresholds.
+- Retrieve the HCHS/SOL supplementary table / GWAS summary row for rs324420 and N-oleoyltaurine; identify beta-coded allele in both HCHS/SOL and ARIC.
+- Retrieve JHS summary-statistic metadata for N-oleoylglycine and N-oleoylserine; identify effect allele and phenotype scale.
+- Check CRIC supplementary Table S1 / fine-mapping rows for FAAH locus, and retain its variant-specific allele representation.
+- Obtain Han Chinese GWAS summary-statistic metadata for rs324420 and N-myristoylglycine.
+- Only after allele and scale harmonization, assess whether any quantitative cross-study synthesis is defensible.
 - Search a defined set of human plasma pQTL/eQTL resources for AZGP1 with explicit variant or LD-proxy matching; report each resource and ancestry rather than infer a null from an unsuccessful search.
 - Keep FAAH→N-acyl lipid associations and AZGP1 KO/rescue observations as separate lines until a direct molecular bridge is tested.
 
