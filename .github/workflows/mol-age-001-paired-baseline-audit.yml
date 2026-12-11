@@ -1,0 +1,47 @@
+name: MOL-AGE-001 paired baseline audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-paired-baseline-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scikit-learn==1.6.1 scipy==1.15.3
+      - run: |
+          python - <<'PY'
+          import numpy as np,json,warnings
+          from sklearn.linear_model import LogisticRegression
+          from sklearn.preprocessing import StandardScaler
+          from sklearn.metrics import balanced_accuracy_score,roc_auc_score
+          from sklearn.exceptions import ConvergenceWarning
+          warnings.simplefilter("error",ConvergenceWarning)
+          y=np.repeat([0,1],10)
+          sex=np.tile([0,1],10)
+          x=sex.reshape(-1,1)
+          def fit(tr,te):
+              s=StandardScaler().fit(x[tr])
+              m=LogisticRegression(C=1,penalty="l2",solver="lbfgs",class_weight="balanced",max_iter=2000)
+              m.fit(s.transform(x[tr]),y[tr])
+              return m.predict_proba(s.transform(x[te]))[:,1]
+          def evaluate(folds):
+              p=np.full(20,np.nan); seen=[]
+              for te in folds:
+                  tr=np.setdiff1d(np.arange(20),te)
+                  p[te]=fit(tr,te);seen.extend(te)
+              assert sorted(seen)==list(range(20))
+              return {"ba":float(balanced_accuracy_score(y,p>0.5)),"auroc":float(roc_auc_score(y,p)),"probabilities":p.tolist()}
+          loo=evaluate([[i] for i in range(20)])
+          paired=evaluate([[i,i+10] for i in range(10)])
+          assert all(sex[i]==sex[i+10] and y[i]!=y[i+10] for i in range(10))
+          assert np.allclose(paired["probabilities"],0.5,atol=1e-8)
+          assert np.isclose(paired["auroc"],0.5)
+          print(json.dumps({"synthetic_only":True,"loo":loo,"same_sex_paired":paired,"constant_reference":{"ba":0.5,"auroc":0.5},"interpretation":"Paired holdouts preserve exact age-sex balance; this is a diagnostic of validation design, not biological evidence. No changes to primary protocol."},indent=2))
+          PY
