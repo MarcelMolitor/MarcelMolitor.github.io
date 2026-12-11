@@ -1,0 +1,58 @@
+{
+  "source_run": 48784035067,
+  "synthetic_only": true,
+  "folds_passed": 10,
+  "results": [
+    {
+      "fold": 0,
+      "training_inputs_invariant": true,
+      "model_calls_checked": 10
+    },
+    {
+      "fold": 1,
+      "training_inputs_invariant": true,
+      "model_calls_checked": 10
+    },
+    {
+      "fold": 2,
+      "training_inputs_invariant": true,
+      "model_calls_checked": 10
+    },
+    {
+      "fold": 3,
+      "training_inputs_invariant": true,
+      "model_calls_checked": 10
+    },
+    {
+      "fold": 4,
+      "training_inputs_invariant": true,
+      "model_calls_checked": 10
+    },
+    {
+      "fold": 5,
+      "training_inputs_invariant": true,
+      "model_calls_checked": 10
+    },
+    {
+      "fold": 6,
+      "training_inputs_invariant": true,
+      "model_calls_checked": 10
+    },
+    {
+      "fold": 7,
+      "training_inputs_invariant": true,
+      "model_calls_checked": 10
+    },
+    {
+      "fold": 8,
+      "training_inputs_invariant": true,
+      "model_calls_checked": 10
+    },
+    {
+      "fold": 9,
+      "training_inputs_invariant": true,
+      "model_calls_checked": 10
+    }
+  ],
+  "limitation": "Synthetic perturbation test with eight control panels per fold; not exhaustive leakage proof or independent review. No biological outcomes fitted."
+}
