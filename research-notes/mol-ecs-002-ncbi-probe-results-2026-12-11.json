@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-11",
+  "dataset": "GSE252964",
+  "source_run": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/48741111553",
+  "results": [
+    {
+      "run": "SRR27484507",
+      "group": "WT",
+      "paired_records": 5000,
+      "read1_lengths": {
+        "28": 5000
+      },
+      "read2_lengths": {
+        "91": 5000
+      }
+    },
+    {
+      "run": "SRR27484501",
+      "group": "KO",
+      "paired_records": 5000,
+      "read1_lengths": {
+        "28": 5000
+      },
+      "read2_lengths": {
+        "91": 5000
+      }
+    }
+  ],
+  "pair_identifiers_match": true,
+  "fastq_structure_pass": true,
+  "interpretation": "Lengths consistent with 10x 3-prime v3 barcode/UMI and cDNA layout; barcode identity not verified.",
+  "limitations": [
+    "Nonrandom prefix",
+    "No full-file checksum",
+    "No genome alignment",
+    "No biological inference",
+    "Two pooled libraries, not biological replicates"
+  ]
+}
