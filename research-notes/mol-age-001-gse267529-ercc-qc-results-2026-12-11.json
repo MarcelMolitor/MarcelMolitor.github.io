@@ -1,0 +1,378 @@
+{
+  "source_run": 48760139607,
+  "samples": [
+    {
+      "sample": "O-F-1_R1_trimmed.genes.results",
+      "age_months": 25,
+      "sex": "F",
+      "gene_counts": 18157033,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 22282,
+      "zero_gene_fraction": 0.5976889049381602,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "O-F-2_R1_trimmed.genes.results",
+      "age_months": 25,
+      "sex": "F",
+      "gene_counts": 18998738,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 22478,
+      "zero_gene_fraction": 0.5941500406247179,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "O-F-3_R1_trimmed.genes.results",
+      "age_months": 25,
+      "sex": "F",
+      "gene_counts": 17620121,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 22619,
+      "zero_gene_fraction": 0.5916042249706599,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "O-F-4_R1_trimmed.genes.results",
+      "age_months": 25,
+      "sex": "F",
+      "gene_counts": 17822656,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 21759,
+      "zero_gene_fraction": 0.6071318949173964,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "O-F-5_R1_trimmed.genes.results",
+      "age_months": 25,
+      "sex": "F",
+      "gene_counts": 17491876,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 22933,
+      "zero_gene_fraction": 0.5859348198970841,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "O-M-1_R1_trimmed.genes.results",
+      "age_months": 25,
+      "sex": "M",
+      "gene_counts": 17570623,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 23229,
+      "zero_gene_fraction": 0.5805904125665794,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "O-M-2_R1_trimmed.genes.results",
+      "age_months": 25,
+      "sex": "M",
+      "gene_counts": 20591248,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 22969,
+      "zero_gene_fraction": 0.5852848244109417,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "O-M-3_R1_trimmed.genes.results",
+      "age_months": 25,
+      "sex": "M",
+      "gene_counts": 18298116,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 22803,
+      "zero_gene_fraction": 0.5882820258192651,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "O-M-4_R1_trimmed.genes.results",
+      "age_months": 25,
+      "sex": "M",
+      "gene_counts": 21865816,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 22945,
+      "zero_gene_fraction": 0.5857181547350365,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "O-M-5_R1_trimmed.genes.results",
+      "age_months": 25,
+      "sex": "M",
+      "gene_counts": 21534939,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 23160,
+      "zero_gene_fraction": 0.5818362372483524,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "Y-F-1_R1_trimmed.genes.results",
+      "age_months": 4,
+      "sex": "F",
+      "gene_counts": 19986735,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 23353,
+      "zero_gene_fraction": 0.578351539225422,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "Y-F-2_R1_trimmed.genes.results",
+      "age_months": 4,
+      "sex": "F",
+      "gene_counts": 23861911,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 21487,
+      "zero_gene_fraction": 0.6120429719238061,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "Y-F-3_R1_trimmed.genes.results",
+      "age_months": 4,
+      "sex": "F",
+      "gene_counts": 20776384,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 17722,
+      "zero_gene_fraction": 0.6800216665162048,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "Y-F-4_R1_trimmed.genes.results",
+      "age_months": 4,
+      "sex": "F",
+      "gene_counts": 17441785,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 23335,
+      "zero_gene_fraction": 0.5786765369684932,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "Y-F-5_R1_trimmed.genes.results",
+      "age_months": 4,
+      "sex": "F",
+      "gene_counts": 21167730,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 23422,
+      "zero_gene_fraction": 0.577105714543649,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "Y-M-1_R1_trimmed.genes.results",
+      "age_months": 4,
+      "sex": "M",
+      "gene_counts": 17275616,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 27161,
+      "zero_gene_fraction": 0.5095964611356866,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "Y-M-2_R1_trimmed.genes.results",
+      "age_months": 4,
+      "sex": "M",
+      "gene_counts": 18597456,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 23333,
+      "zero_gene_fraction": 0.5787126478288345,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "Y-M-3_R1_trimmed.genes.results",
+      "age_months": 4,
+      "sex": "M",
+      "gene_counts": 19781107,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 20505,
+      "zero_gene_fraction": 0.6297734043513586,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "Y-M-4_R1_trimmed.genes.results",
+      "age_months": 4,
+      "sex": "M",
+      "gene_counts": 18014818,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 23606,
+      "zero_gene_fraction": 0.5737835153922541,
+      "detected_ercc": 0
+    },
+    {
+      "sample": "Y-M-5_R1_trimmed.genes.results",
+      "age_months": 4,
+      "sex": "M",
+      "gene_counts": 18535064,
+      "ercc_counts": 0,
+      "ercc_fraction": 0,
+      "detected_genes": 17956,
+      "zero_gene_fraction": 0.6757966958562788,
+      "detected_ercc": 0
+    }
+  ],
+  "groups": [
+    {
+      "age": 4,
+      "sex": "F",
+      "n": 5,
+      "summary": {
+        "gene_counts": {
+          "min": 17441785,
+          "median": 20776384,
+          "max": 23861911
+        },
+        "ercc_counts": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "ercc_fraction": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "detected_genes": {
+          "min": 17722,
+          "median": 23335,
+          "max": 23422
+        },
+        "zero_gene_fraction": {
+          "min": 0.577105714543649,
+          "median": 0.5786765369684932,
+          "max": 0.6800216665162048
+        },
+        "detected_ercc": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "age": 4,
+      "sex": "M",
+      "n": 5,
+      "summary": {
+        "gene_counts": {
+          "min": 17275616,
+          "median": 18535064,
+          "max": 19781107
+        },
+        "ercc_counts": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "ercc_fraction": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "detected_genes": {
+          "min": 17956,
+          "median": 23333,
+          "max": 27161
+        },
+        "zero_gene_fraction": {
+          "min": 0.5095964611356866,
+          "median": 0.5787126478288345,
+          "max": 0.6757966958562788
+        },
+        "detected_ercc": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "age": 25,
+      "sex": "F",
+      "n": 5,
+      "summary": {
+        "gene_counts": {
+          "min": 17491876,
+          "median": 17822656,
+          "max": 18998738
+        },
+        "ercc_counts": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "ercc_fraction": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "detected_genes": {
+          "min": 21759,
+          "median": 22478,
+          "max": 22933
+        },
+        "zero_gene_fraction": {
+          "min": 0.5859348198970841,
+          "median": 0.5941500406247179,
+          "max": 0.6071318949173964
+        },
+        "detected_ercc": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "age": 25,
+      "sex": "M",
+      "n": 5,
+      "summary": {
+        "gene_counts": {
+          "min": 17570623,
+          "median": 20591248,
+          "max": 21865816
+        },
+        "ercc_counts": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "ercc_fraction": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "detected_genes": {
+          "min": 22803,
+          "median": 22969,
+          "max": 23229
+        },
+        "zero_gene_fraction": {
+          "min": 0.5805904125665794,
+          "median": 0.5852848244109417,
+          "max": 0.5882820258192651
+        },
+        "detected_ercc": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        }
+      }
+    }
+  ],
+  "gene_rows": 55385,
+  "ercc_rows": 92,
+  "limitations": "Descriptive technical diagnostics only; ERCC addition stage and amount, preparation batch and flowcell allocation not verified. No sample exclusion, no ECS gene-specific results, no classifier."
+}
