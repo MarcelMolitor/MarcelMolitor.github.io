@@ -12,7 +12,8 @@
   const panel = document.createElement('section');
   panel.id = 'molitor-analytics-settings';
   panel.setAttribute('aria-label', 'Analytics / Datenschutz');
-  panel.style.cssText = 'box-sizing:border-box;max-width:960px;width:calc(100% - 32px);margin:12px auto;padding:14px 18px;border:1px solid #94a3b8;border-radius:12px;background:#fff;color:#172b43;font:16px/1.5 system-ui;overflow-wrap:anywhere';
+  const panelBase = 'box-sizing:border-box;max-width:960px;width:calc(100% - 32px);margin:12px auto;font:14px/1.5 system-ui;overflow-wrap:anywhere';
+  panel.style.cssText = panelBase;
   const heading = document.createElement('strong');
   const description = document.createElement('p');
   const policy = document.createElement('a');
@@ -36,12 +37,16 @@
     yes.textContent = t('Analytics erlauben','Allow analytics');
     no.textContent = choice === 'yes' ? t('Widerrufen','Withdraw consent') : t('Ablehnen','Decline');
     status.textContent = choice === 'yes' ? t('Analytics erlaubt','Analytics allowed') : choice === 'no' ? t('Analytics abgelehnt','Analytics declined') : t('Analytics deaktiviert bis zur Zustimmung','Analytics disabled until consent');
-    toggle.textContent = t('Datenschutzeinstellungen','Privacy settings');
+    toggle.textContent = toggle.getAttribute('aria-expanded') === 'true' ? t('Einstellungen schließen','Close settings') : t('Datenschutzeinstellungen','Privacy settings');
   }
   function expand(open) {
     heading.hidden = description.hidden = actions.hidden = status.hidden = !open;
+    heading.style.display = description.style.display = status.style.display = open ? '' : 'none';
     actions.style.display = open ? 'flex' : 'none';
-    toggle.hidden = open; toggle.setAttribute('aria-expanded', String(open));
+    panel.style.cssText = panelBase + (open ? ';padding:14px 18px;border:1px solid #94a3b8;border-radius:12px;background:#fff;color:#172b43;text-align:left' : ';padding:0 0 8px;border:0;background:transparent;text-align:center;color:inherit');
+    toggle.style.cssText = 'font:inherit;min-height:44px;padding:6px 8px;border:0;background:transparent;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px';
+    toggle.hidden = false; toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? t('Einstellungen schließen','Close settings') : t('Datenschutzeinstellungen','Privacy settings');
   }
   function save(v) {
     choice = v;
@@ -75,7 +80,7 @@
     if (loaded) { location.reload(); return; }
     render(); expand(false); toggle.focus();
   });
-  toggle.addEventListener('click',()=>{expand(true); yes.focus();});
+  toggle.addEventListener('click',()=>{const open = toggle.getAttribute('aria-expanded') !== 'true'; expand(open); if(open) yes.focus();});
   function openFromHash() {
     if (['#molitor-analytics-settings','#analytics-yes','#analytics-no'].includes(location.hash)) { expand(true); panel.scrollIntoView({block:'nearest'}); }
   }
@@ -88,8 +93,8 @@
     const project=projectMap[url.pathname.split('/')[1]];
     if(project)window.dataLayer.push({event:'molitor_project_click',molitor_project:project,molitor_language:de()?'de':'en'});
   });
-  document.body.prepend(panel);
-  render(); expand(choice === null);
+  document.body.append(panel);
+  render(); expand(false);
   window.addEventListener('hashchange',openFromHash);
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   if(choice==='yes')start(); else window['ga-disable-'+id]=true;
