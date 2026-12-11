@@ -1,0 +1,25 @@
+name: MOL-ECS-002 Cnr2 annotation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'research-notes/mol-ecs-002-cnr2-gtf.py'
+      - '.github/workflows/mol-ecs-002-cnr2-gtf.yml'
+permissions:
+  contents: read
+jobs:
+  annotation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile research-notes/mol-ecs-002-cnr2-gtf.py
+      - run: |
+          python3 research-notes/mol-ecs-002-cnr2-gtf.py > cnr2-annotation.json
+          python3 -m json.tool cnr2-annotation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cnr2-gencode-m23
+          path: cnr2-annotation.json
+          retention-days: 30
