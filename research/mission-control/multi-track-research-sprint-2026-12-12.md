@@ -76,3 +76,25 @@ The most useful near-term work is **data acquisition and provenance**, not addit
 - GEO MINiML specification: https://www.ncbi.nlm.nih.gov/geo/info/MINiML.html
 - GEO download documentation: https://www.ncbi.nlm.nih.gov/geo/info/download.html
 - GPR55 supplementary-file description: https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-026-78538-1/MediaObjects/41467_2026_78538_MOESM2_ESM.pdf
+
+
+## Addendum — source-locator and endpoint verification (2026-12-12)
+
+### Track A — FAAH population-specific LD endpoint check
+- Rechecked the current Ensembl REST documentation. The pairwise endpoint accepts two rsIDs and an optional population_name; Ensembl separately exposes the LD-capable population list. The API documentation gives the query contract but does not itself provide the requested rs324420–rs2295632 values.
+- Direct retrieval of the live endpoint through the available web reader failed, so **no EUR/AFR/AMR/EAS/SAS LD values were obtained**. This is a tooling/access limitation, not evidence that the variants are absent or in low LD.
+- Next: query Ensembl using a direct HTTP client or LDlink in a session that can access the API; retain request URL, response body, timestamp, panel and population labels as provenance.
+
+### Track B — GSE208386 design source recheck
+- The live GEO Series record independently confirms the series title, mouse microglia, BGISEQ-500 platform, 64 samples, PRJNA859785, the processed ComBat-seq CSV, and the availability of SOFT, MINiML, Series Matrix and SRA Run Selector downloads.
+- The sample-title listing itself confirms that the LPS series is female-only and includes three age strata (3, 14 and 24 months); PBS controls include both sexes and a broader but uneven age grid. The record's title-level rep labels remain insufficient to prove animal-level independence.
+- Direct access to the MINiML archive was not available through the current retrieval path; no claim is made that the full XML metadata were parsed.
+
+### Track C — GPR55 official supplementary package locator verified
+- The PMC full-text record for the 2026 Nature Communications paper explicitly lists Supplementary Data 4 as 41467_2026_78538_MOESM6_ESM.xlsx and Source Data as 41467_2026_78538_MOESM10_ESM.xlsx.
+- The official supplementary-file description identifies Data 4 as the HDX-MS data table for GPR55 and Gγ₂–Gα₁₃ peptides. It separately identifies Data 1 as GPR55 glycopeptide MS/MS spectra, Data 2 as receptor HDX plots, and Data 3 as Gγ₂–Gα₁₃ HDX plots.
+- The PMC record therefore establishes that the numerical workbook is part of the article's supplementary package. However, the workbook bytes could not be retrieved through the current web reader; **no numerical peptide-level reanalysis has yet been performed**.
+- The article methods specify six labeling time points (30, 100, 1,000, 10,000, 28,800 and 43,200 s), quadruplicate measurements, manual curation of peptide isotope profiles and 66% deuterium recovery correction. These details guide the planned parsing but do not replace inspection of the workbook itself.
+
+### Current checkpoint decision
+No new biological discovery or independent statistical result is claimed in this addendum. The work advanced source verification and narrowed the exact acquisition targets. The next decisive step is to obtain the original files in a direct-download-capable environment, checksum them, inspect their structure, and then perform reproducible analyses.
