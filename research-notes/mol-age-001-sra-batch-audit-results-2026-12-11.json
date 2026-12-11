@@ -1,0 +1,655 @@
+{
+  "source_run": 48760614000,
+  "sra_ids": [
+    "32877308",
+    "32877307",
+    "32877306",
+    "32877305",
+    "32877304",
+    "32877303",
+    "32877302",
+    "32877301",
+    "32877300",
+    "32877299",
+    "32877298",
+    "32877297",
+    "32877296",
+    "32877295",
+    "32877294",
+    "32877293",
+    "32877292",
+    "32877291",
+    "32877290",
+    "32877289"
+  ],
+  "experiments": [
+    {
+      "experiment": {
+        "accession": "SRX24559308",
+        "alias": "GSM8268266_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034187",
+          "alias": "GSM8268266_r1",
+          "total_spots": "49034406",
+          "total_bases": "3690483101",
+          "size": "1268249969",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559307",
+        "alias": "GSM8268265_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034188",
+          "alias": "GSM8268265_r1",
+          "total_spots": "49083120",
+          "total_bases": "3708148576",
+          "size": "1277856381",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559306",
+        "alias": "GSM8268264_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034189",
+          "alias": "GSM8268264_r1",
+          "total_spots": "55119447",
+          "total_bases": "4147665330",
+          "size": "1408725302",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559305",
+        "alias": "GSM8268263_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034190",
+          "alias": "GSM8268263_r1",
+          "total_spots": "52041158",
+          "total_bases": "3936819013",
+          "size": "1359707392",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559304",
+        "alias": "GSM8268262_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034191",
+          "alias": "GSM8268262_r1",
+          "total_spots": "50844132",
+          "total_bases": "3843890460",
+          "size": "1284414620",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559303",
+        "alias": "GSM8268261_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034192",
+          "alias": "GSM8268261_r1",
+          "total_spots": "57929734",
+          "total_bases": "4369223578",
+          "size": "1479175388",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559302",
+        "alias": "GSM8268260_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034193",
+          "alias": "GSM8268260_r1",
+          "total_spots": "50290059",
+          "total_bases": "3778658920",
+          "size": "1259945714",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559301",
+        "alias": "GSM8268259_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034194",
+          "alias": "GSM8268259_r1",
+          "total_spots": "58999040",
+          "total_bases": "4408017784",
+          "size": "1521824256",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559300",
+        "alias": "GSM8268258_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034195",
+          "alias": "GSM8268258_r1",
+          "total_spots": "61420774",
+          "total_bases": "4639996206",
+          "size": "1586216413",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559299",
+        "alias": "GSM8268257_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034196",
+          "alias": "GSM8268257_r1",
+          "total_spots": "53985741",
+          "total_bases": "4079904831",
+          "size": "1357222857",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559298",
+        "alias": "GSM8268256_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034197",
+          "alias": "GSM8268256_r1",
+          "total_spots": "57243699",
+          "total_bases": "4328432349",
+          "size": "1487533412",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559297",
+        "alias": "GSM8268255_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034198",
+          "alias": "GSM8268255_r1",
+          "total_spots": "59693445",
+          "total_bases": "4504540624",
+          "size": "1546083891",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559296",
+        "alias": "GSM8268254_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034199",
+          "alias": "GSM8268254_r1",
+          "total_spots": "50956718",
+          "total_bases": "3848470139",
+          "size": "1308184161",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559295",
+        "alias": "GSM8268253_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034200",
+          "alias": "GSM8268253_r1",
+          "total_spots": "57271739",
+          "total_bases": "4322616336",
+          "size": "1467147681",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559294",
+        "alias": "GSM8268252_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034201",
+          "alias": "GSM8268252_r1",
+          "total_spots": "51426032",
+          "total_bases": "3874883911",
+          "size": "1323208885",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559293",
+        "alias": "GSM8268251_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034202",
+          "alias": "GSM8268251_r1",
+          "total_spots": "48561577",
+          "total_bases": "3670693686",
+          "size": "1258665286",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559292",
+        "alias": "GSM8268250_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034203",
+          "alias": "GSM8268250_r1",
+          "total_spots": "49832172",
+          "total_bases": "3769702103",
+          "size": "1251077237",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559291",
+        "alias": "GSM8268249_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034204",
+          "alias": "GSM8268249_r1",
+          "total_spots": "48925253",
+          "total_bases": "3701884812",
+          "size": "1259265333",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559290",
+        "alias": "GSM8268248_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034205",
+          "alias": "GSM8268248_r1",
+          "total_spots": "51319326",
+          "total_bases": "3880890405",
+          "size": "1337001746",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    },
+    {
+      "experiment": {
+        "accession": "SRX24559289",
+        "alias": "GSM8268247_r1"
+      },
+      "runs": [
+        {
+          "accession": "SRR29034206",
+          "alias": "GSM8268247_r1",
+          "total_spots": "49891639",
+          "total_bases": "3766565414",
+          "size": "1255168072",
+          "load_done": "true",
+          "published": "2024-06-05 16:03:58",
+          "is_public": "true",
+          "cluster_name": "public",
+          "has_taxanalysis": "1",
+          "static_data_available": "1"
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "loader",
+          "value": "fastq-load.py"
+        }
+      ],
+      "design": ""
+    }
+  ],
+  "independent_cohort_metadata": [
+    "!Series_supplementary_file = ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127542/suppl/GSE127542_normalized_counts_aging.csv.gz",
+    "!Sample_title = YH1",
+    "!Sample_geo_accession = GSM3635990",
+    "!Sample_characteristics_ch1 = strain: C57BL/6",
+    "!Sample_characteristics_ch1 = age: 3 months old",
+    "!Sample_title = YH2 technical replicate 1",
+    "!Sample_geo_accession = GSM3635991",
+    "!Sample_characteristics_ch1 = strain: C57BL/6",
+    "!Sample_characteristics_ch1 = age: 3 months old",
+    "!Sample_title = YH2 technical replicate 2",
+    "!Sample_geo_accession = GSM3635992",
+    "!Sample_characteristics_ch1 = strain: C57BL/6",
+    "!Sample_characteristics_ch1 = age: 3 months old",
+    "!Sample_title = YH3",
+    "!Sample_geo_accession = GSM3635993",
+    "!Sample_characteristics_ch1 = strain: C57BL/6",
+    "!Sample_characteristics_ch1 = age: 3 months old",
+    "!Sample_title = YH4 technical replicate 1",
+    "!Sample_geo_accession = GSM3635994",
+    "!Sample_characteristics_ch1 = strain: C57BL/6",
+    "!Sample_characteristics_ch1 = age: 3 months old",
+    "!Sample_title = YH4 technical replicate 2",
+    "!Sample_geo_accession = GSM3635995",
+    "!Sample_characteristics_ch1 = strain: C57BL/6",
+    "!Sample_characteristics_ch1 = age: 3 months old",
+    "!Sample_title = YH5",
+    "!Sample_geo_accession = GSM3635996",
+    "!Sample_characteristics_ch1 = strain: C57BL/6",
+    "!Sample_characteristics_ch1 = age: 3 months old",
+    "!Sample_title = YH6",
+    "!Sample_geo_accession = GSM3635997",
+    "!Sample_characteristics_ch1 = strain: C57BL/6",
+    "!Sample_characteristics_ch1 = age: 3 months old",
+    "!Sample_title = OH1",
+    "!Sample_geo_accession = GSM3635998",
+    "!Sample_characteristics_ch1 = strain: C57BL/6",
+    "!Sample_characteristics_ch1 = age: 20 months old",
+    "!Sample_title = OH2",
+    "!Sample_geo_accession = GSM3635999",
+    "!Sample_characteristics_ch1 = strain: C57BL/6",
+    "!Sample_characteristics_ch1 = age: 20 months old",
+    "!Sample_title = OH3 technical replicate 1",
+    "!Sample_geo_accession = GSM3636000",
+    "!Sample_characteristics_ch1 = strain: C57BL/6",
+    "!Sample_characteristics_ch1 = age: 20 months old",
+    "!Sample_title = OH3 technical replicate 2",
+    "!Sample_geo_accession = GSM3636001",
+    "!Sample_characteristics_ch1 = strain: C57BL/6",
+    "!Sample_characteristics_ch1 = age: 20 months old",
+    "!Sample_title = OH4",
+    "!Sample_geo_accession = GSM3636002",
+    "!Sample_characteristics_ch1 = strain: C57BL/6",
+    "!Sample_characteristics_ch1 = age: 20 months old",
+    "!Sample_title = OH5",
+    "!Sample_geo_accession = GSM3636003",
+    "!Sample_characteristics_ch1 = strain: C57BL/7",
+    "!Sample_characteristics_ch1 = age: 20 months old",
+    "!Sample_title = OH6 technical replicate 1",
+    "!Sample_geo_accession = GSM3636004",
+    "!Sample_characteristics_ch1 = strain: C57BL/8",
+    "!Sample_characteristics_ch1 = age: 20 months old",
+    "!Sample_title = OH6 technical replicate 2",
+    "!Sample_geo_accession = GSM3636005",
+    "!Sample_characteristics_ch1 = strain: C57BL/9",
+    "!Sample_characteristics_ch1 = age: 20 months old"
+  ],
+  "limitation": "Metadata only; release or upload dates do not establish preparation batch. No gene outcomes analyzed."
+}
