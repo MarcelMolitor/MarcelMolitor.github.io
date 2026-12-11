@@ -117,7 +117,7 @@ async def main():
                     nav_links = masthead.locator(".mch-links > a")
                     if await nav_links.count() != 7:
                         errors.append("Corporate navigation must contain seven links")
-                    elif any(not (await nav_links.nth(i).inner_text()).strip() for i in range(7)):
+                    elif any(not label.strip() for label in await nav_links.all_text_contents()):
                         errors.append("Corporate navigation contains an empty link label")
                     geometry = await masthead.evaluate("""e => ({x:e.getBoundingClientRect().left, w:e.getBoundingClientRect().width, vw:document.documentElement.clientWidth})""")
                     if abs(geometry["x"]) > 2 or abs(geometry["w"]-geometry["vw"]) > 2:
