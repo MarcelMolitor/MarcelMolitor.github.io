@@ -1,4 +1,5 @@
 "id","en","de","endpoints","status","audit_ids"
+"MOL-AGE-001","ECS Aging Clock — Can nine core ECS genes distinguish young and old mouse microglia better than matched random gene panels?","ECS Aging Clock — Können neun ECS-Kerngene junge und alte Maus-Mikroglia besser unterscheiden als vergleichbare zufällige Genpanels?","Donor-held-out balanced accuracy, AUROC, 1,000 expression- and detection-matched control panels; 3 vs 18 months","unvalidated",""
 "MOL-ECS-001","CB2 effects depend on cell state and intervention duration.","CB2-Effekte hängen vom Zellzustand und der Interventionsdauer ab.","cytokines, phagocytosis","unvalidated","1"
 "MOL-ECS-002","CB2 and GPR55 activity may interact in microglia.","CB2- und GPR55-Aktivität könnten in Mikroglia interagieren.","factorial receptor perturbation","unvalidated",""
 "MOL-ECS-003","Calcium signal dynamics may modify inflammatory outcomes.","Calcium-Signaldynamik könnte Entzündungsantworten beeinflussen.","calcium imaging, cytokines","unvalidated",""
