@@ -299,6 +299,11 @@
           "path_de": "https://github.com/MarcelMolitor/ecs-food-atlas/blob/main/evidence/hypotheses.v0.2.json",
           "path_en": "https://github.com/MarcelMolitor/ecs-food-atlas/blob/main/evidence/hypotheses.v0.2.json",
           "publication_id": null
+        },
+        {
+          "path_de": "research-fields/nutrition-de.html",
+          "path_en": "research-fields/nutrition.html",
+          "publication_id": null
         }
       ],
       "legacy_food_hypotheses": [
@@ -309,12 +314,12 @@
       "next_step": {
         "status": "proposed",
         "de": [
-          "Genistein–FAAH: freie Exposition und Assaybedingungen anhand der Primärliteratur abgleichen.",
+          "Genistein–FAAH: erster Vergleich von unkonjugierter Plasmaexposition und tierischem Assay abgeschlossen; humane Zielaktivität prüfen.",
           "Gesamt- und ungebundene Konzentrationen, Metaboliten und Zielaktivität getrennt dokumentieren.",
           "Keine passende Expositions-Aktivitäts-Messung; keine Ableitung einer wirksamen Ernährungsintervention."
         ],
         "en": [
-          "Genistein–FAAH: compare free exposure and assay conditions using primary literature.",
+          "Genistein–FAAH: initial comparison of unconjugated plasma exposure and animal assay completed; examine human target activity.",
           "Document total and unbound concentrations, metabolites and target activity separately.",
           "No matched exposure–activity measurement; no inference of an effective dietary intervention."
         ]
