@@ -22,7 +22,8 @@ with tempfile.TemporaryDirectory() as tmp:
     with mrcfile.open(path,mode="r") as m:
         assert tuple(m.data.shape)==tuple(baseline["shape_storage_zyx"])
         assert [int(m.header[k]) for k in ("mapc","mapr","maps")]==[1,2,3]
-        a=np.asarray(m.data,dtype=np.float32)
+        a=np.array(m.data,dtype=np.float32,order='C',copy=True)
+        assert a.flags.writeable and a.flags.c_contiguous
         # Explicit exploratory threshold, not depositor-recommended contour.
         level=baseline["density"]["mean"]+3*baseline["density"]["std"]
         assert float(a.min())<level<float(a.max())
