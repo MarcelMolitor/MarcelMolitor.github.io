@@ -21,7 +21,7 @@
 
 /* Preserve shared homepage section when switching language. No automatic redirect. */
 (()=>{
-  const shared=new Set(["ueber","latest-research-update","molitor-quick-access","projekte","android-apps","windows-apps","research-projects","ecs-focus-title","ecs-program-directions","research-publications","ecs-research-frontier","microglia-research","research-project-catalog","digital-tools","editorial-title","bibliothek","ecs-news","unterstuetzen","molitor-safety-spotlight","molitor-dual"]);
+  const shared=new Set(["ueber","aging-clock-feature","future-research-concepts","latest-research-update","molitor-quick-access","projekte","android-apps","windows-apps","research-projects","ecs-focus-title","ecs-program-directions","research-publications","ecs-research-frontier","microglia-research","research-project-catalog","digital-tools","editorial-title","bibliothek","ecs-news","unterstuetzen","molitor-safety-spotlight","molitor-dual"]);
   function sync(){
     const hash=location.hash.slice(1);
     const target=hash==="project-finder"?"research-projects":shared.has(hash)?hash:"";
