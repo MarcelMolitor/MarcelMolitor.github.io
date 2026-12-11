@@ -141,8 +141,8 @@ main.wrap #bibliothek .book-card:focus-within{border-color:#1767bd!important}
 main.wrap>.home-intro{position:relative;isolation:isolate}
 main.wrap>.home-intro .intro-heading{min-width:0}
 main.wrap>.home-intro .eyebrow{letter-spacing:.075em;overflow-wrap:anywhere}
-main.wrap>.home-intro .molitor-path-label{font-size:.75rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em;color:var(--home-muted)}
-main.wrap>.home-intro .molitor-intro-paths>a{padding-right:36px!important;min-height:88px}
+main.wrap>.home-intro .intro-copy>.molitor-path-label{font-size:.75rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em;color:var(--home-muted)}
+main.wrap>.home-intro .molitor-intro-paths>a{padding-right:36px!important;min-height:76px}
 main.wrap>.home-intro .molitor-intro-paths>a>span{right:13px;color:var(--home-action)}
 main.wrap>.home-intro .molitor-intro-paths>a:first-child{border-color:#8cb3d7!important;background:#f0f6fd!important}
 main.wrap>.home-intro .molitor-international-links{margin-block:12px}
@@ -184,4 +184,46 @@ body>footer .molitor-footer-brand nav a:hover{text-decoration:underline;text-und
 @media(max-width:380px){
  main.wrap>.molitor-research-update .mru-metrics{grid-template-columns:1fr}
  main.wrap>.home-intro #molitor-developer-links{gap:2px 12px}
+}
+
+/* Research-first masthead: remove decorative brand drift and give results more space. */
+body>header:has(.molitor-brand-lockup) .nav>.navlinks{gap:4px 10px;align-items:center}
+body>header:has(.molitor-brand-lockup) .nav>.navlinks>a{padding-inline:clamp(8px,1vw,14px);font-size:.875rem;font-weight:650}
+body>header:has(.molitor-brand-lockup) .nav>.navlinks>a[href*="/archiv/"]{color:var(--home-muted)!important;border-color:var(--home-border)}
+body main.wrap>.home-intro{padding:clamp(18px,3vw,34px)!important;row-gap:6px}
+body main.wrap>.home-intro::before{background:linear-gradient(90deg,var(--home-action),var(--home-teal))!important;height:3px}
+body main.wrap>.home-intro::after{opacity:.45;pointer-events:none}
+body main.wrap>.home-intro .intro-heading h1{font-size:clamp(30px,3.8vw,52px)!important;line-height:1.13;text-wrap:balance}
+body main.wrap>.home-intro .intro-heading h1 em{font-weight:650}
+body main.wrap>.home-intro .molitor-hero-lead{font-size:clamp(1rem,1.4vw,1.125rem);line-height:1.6;margin:10px 0 0}
+body main.wrap>.home-intro .molitor-hero-actions{margin:10px 0 16px}
+body main.wrap>.home-intro .molitor-hero-actions>a{gap:10px}
+body main.wrap>.home-intro .molitor-hero-actions>a:first-child:hover{background:#143e70!important;border-color:#143e70!important}
+body main.wrap>.home-intro .molitor-hero-actions>a+ a:hover{background:#edf4fc!important;color:var(--home-action)!important}
+body main.wrap>.home-intro .molitor-intro-paths{margin:0 0 12px}
+body main.wrap>.home-intro .molitor-international-links{margin:0}
+body main.wrap>.home-intro .molitor-international-links>a{min-height:56px;padding-block:9px;box-shadow:none}
+body main.wrap>.home-intro #molitor-developer-links{margin-top:12px;padding-top:3px}
+body main.wrap>.home-intro #molitor-developer-links a{font-weight:600;text-underline-offset:4px}
+body main.wrap>.molitor-research-update{margin-block:18px 26px}
+body main.wrap>.molitor-research-update h2{font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.24}
+body main.wrap>.molitor-research-update .mru-metrics span{color:var(--home-muted)!important;font-size:.825rem;line-height:1.45}
+main.wrap>.software-spotlight>h2{font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.25;letter-spacing:-.025em}
+main.wrap>.software-spotlight>h3{font-size:clamp(1.25rem,2.1vw,1.6rem);line-height:1.3;margin:24px 0 8px}
+main.wrap>.software-spotlight>p{max-width:80ch;line-height:1.65;color:var(--home-muted)!important}
+main.wrap>.software-spotlight .spotlight-actions a{border-radius:9px}
+main.wrap>.software-spotlight .molitor-directory{border-radius:12px;border-color:var(--home-border)}
+@media(min-width:1000px){
+ body main.wrap>.home-intro .molitor-intro-paths>a{min-height:72px}
+ body main.wrap>.home-intro .molitor-international-links>a{min-height:58px}
+}
+@media(max-width:600px){
+ body main.wrap>.home-intro{padding:clamp(14px,4vw,22px)!important}
+ body main.wrap>.home-intro .intro-heading h1{font-size:clamp(26px,7.5vw,38px)!important;text-wrap:pretty}
+ body>header:has(.molitor-brand-lockup) .nav>.navlinks>a{font-size:.8125rem;padding:8px}
+ body main.wrap>.home-intro .molitor-intro-paths>a{min-height:64px}
+ body main.wrap>.home-intro .molitor-international-links>a{min-height:58px}
+}
+@media(prefers-reduced-motion:reduce){
+ body main.wrap>.home-intro a,body main.wrap>.molitor-research-update a{transition:none!important}
 }
