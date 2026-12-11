@@ -11,7 +11,7 @@ Proposed description: Marcel Molitor — Independent Endocannabinoid System Rese
 1. Identity: bilingual factual biography and verified author/DOI links.
 2. Research landscape: reproducible literature queries, feature-list audits and gap register; no novelty from absence of search hits.
 3. Network: read relevant work, map methodological complementarity, prepare individualized requests for critique only after evidence; no unsolicited automated outreach.
-4. Skills: daily statistics, Python/R, molecular biology and scientific writing, applied to current project.
+4. Weekly research reflection: no fixed learning plan, daily lessons or examinations. Each Monday summarize the previous week's work, verified findings, lessons in plain German, available reach metrics and next priorities.
 5. Publication: dated prospective protocol, versioned data/code, provenance, uncertainty, negative results, license and AI assistance disclosure, independent review; distinguish repository deposits from peer-reviewed papers. Consider OSF preregistration (https://osf.io/) subject to user approval.
 6. Reach: track verified citations, independent reuse, downloads, search clicks and social metrics separately; monthly baseline, no fabricated or purchased engagement.
 7. Focus: MOL-AGE-001 first. Retain prior projects; activate new programs only with evidence, feasibility and an explicit decision.
@@ -32,7 +32,7 @@ Proposed description: Marcel Molitor — Independent Endocannabinoid System Rese
 Week 1: profile and provenance audit; fix genuine gaps; finalize novelty and cohort feasibility gates; prepare executable analysis with tests. Week 2: perform prespecified pilot if gates permit; otherwise find alternative data. Week 3: independent code and literature review, robustness and replication feasibility. Week 4: assess evidence and prepare a review package; publish only with explicit approval. Avoid artificial deadlines for positive results.
 
 ## Daily voluntary budget
-5h research, 1h skills, 1h literature/quality review, 30min networking preparation, 30min website/metrics. Flexible, up to 8 hours, breaks and rest chosen by Marcel. Agent time not counted. Daily results separated from estimates. No new paid tools. Existing agent schedules unchanged unless explicitly requested.
+5h research, 1h quality review, 2h international reach, website, networking and science communication. No compulsory learning block. Flexible, up to 8 hours, breaks and rest chosen by Marcel. Agent time not counted. Daily results separated from estimates. No new paid tools. Existing agent schedules unchanged unless explicitly requested.
 
 ## Governance
 Existing PUBLICATION-PROTOCOL.md remains applicable. No formal publication, new result promotion, outreach, account changes or purchases without specific approval. Technical working notes in public GitHub are publicly accessible, not peer-reviewed publications. This strategy does not change MOL-AGE-001 analysis criteria, website navigation, or automation configuration.
