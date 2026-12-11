@@ -72,6 +72,28 @@ async def main():
                     response = await page.goto(BASE + path, wait_until="domcontentloaded", timeout=20000)
                     if not response or response.status >= 400:
                         errors.append("HTTP navigation failed")
+                    if path in BOOK_PAGES:
+                        # These legacy URLs now intentionally redirect to the shared EPUB app.
+                        # Check the redirect and edition, not retired HTML reader controls.
+                        from urllib.parse import urlparse, parse_qs
+                        await page.wait_for_url("**/epub-leser/**", timeout=10000)
+                        destination = urlparse(page.url)
+                        params = parse_qs(destination.query)
+                        english = path.endswith("-en.html")
+                        edition = path.rsplit("/", 1)[1].removesuffix(".html").removesuffix("-en")
+                        if destination.path != "/epub-leser/" or params.get("lang") != ["en" if english else "de"]:
+                            errors.append("Book redirect language or reader route mismatch")
+                        if english:
+                            if params.get("edition") != [edition]:
+                                errors.append("Book redirect edition mismatch")
+                        elif params.get("book") != ["/ecs-lesereihe/" + edition + ".epub"]:
+                            errors.append("Book redirect EPUB path mismatch")
+                        if not await page.locator("#reader").count():
+                            errors.append("Shared EPUB reader shell missing")
+                        # External EPUB engines are intentionally blocked in this offline audit.
+                        # Actual book rendering and reader controls require a separate online test.
+                        await page.screenshot(path=str(OUT / f"{device}-{i:02d}-epub-route.png"), timeout=10000, animations="disabled")
+                        continue
                     await page.locator("h1").first.wait_for(state="visible", timeout=5000)
                     await page.evaluate("document.fonts.ready")
                     # Corporate navigation must be the same single visible header on all portal pages.
@@ -874,26 +896,6 @@ async def main():
                         if "75" not in await result.inner_text():
                             errors.append("Calculator did not recover after valid input")
 
-                    if path in BOOK_PAGES:
-                        theme = page.locator("#theme, #theme-toggle")
-                        initial_dark = await page.locator("body").evaluate("(el) => el.classList.contains('dark')")
-                        await theme.click()
-                        changed_dark = await page.locator("body").evaluate("(el) => el.classList.contains('dark')")
-                        if initial_dark == changed_dark:
-                            errors.append("Book theme toggle did not change mode")
-                        await page.screenshot(path=str(OUT / f"{device}-{i:02d}-alternate-theme.png"), timeout=10000, animations="disabled")
-                        await theme.click()
-                        initial_size = await page.locator("body").evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)")
-                        larger = page.locator("#larger, #font-larger")
-                        smaller = page.locator("#smaller, #font-smaller")
-                        await larger.click()
-                        new_size = await page.locator("body").evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)")
-                        if new_size <= initial_size:
-                            errors.append("Book font enlargement did not increase font size")
-                        await smaller.click()
-                        restored_size = await page.locator("body").evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)")
-                        if restored_size != initial_size:
-                            errors.append("Book font size did not restore")
                     if path.startswith("/ecs-forschungslabor/"):
                         search = page.locator("#query")
                         await search.fill("zz_no_matching_study_zz")
