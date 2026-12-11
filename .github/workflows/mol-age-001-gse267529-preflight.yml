@@ -1,0 +1,64 @@
+name: MOL-AGE-001 GSE267529 technical preflight
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-gse267529-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch public GEO count matrix
+        run: |
+          curl --fail --location --retry 1 --connect-timeout 20 --max-time 180 --max-filesize 10000000 -o counts.gz 'https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/suppl/GSE267529_hippocampal_microglia_COUNTS.csv.gz'
+          gzip -t counts.gz
+      - name: Audit matrix structure without inspecting target effects
+        run: |
+          python - <<'PY'
+          import csv, gzip, hashlib, json, math, collections
+          from pathlib import Path
+          with gzip.open('counts.gz', 'rt', encoding='utf-8-sig', newline='') as f:
+              prefix = f.read(8192)
+              f.seek(0)
+              dialect = csv.Sniffer().sniff(prefix, delimiters=',\t;')
+              reader = csv.reader(f, dialect)
+              header = next(reader)
+              n = len(header)-1
+              ids = set()
+              duplicate_ids = 0
+              bad_width = 0
+              invalid_counts = 0
+              library = [0]*n
+              rows = 0
+              for row in reader:
+                  rows += 1
+                  if len(row) != len(header):
+                      bad_width += 1
+                      continue
+                  if row[0] in ids:
+                      duplicate_ids += 1
+                  ids.add(row[0])
+                  for i, val in enumerate(row[1:]):
+                      try:
+                          v = float(val)
+                          if not math.isfinite(v) or v < 0 or not v.is_integer():
+                              raise ValueError()
+                          library[i] += int(v)
+                      except (ValueError, OverflowError):
+                          invalid_counts += 1
+              report = dict(source='GSE267529', sha256=hashlib.sha256(Path('counts.gz').read_bytes()).hexdigest(), delimiter=dialect.delimiter, header=header, rows=rows, candidate_sample_columns=n, duplicate_gene_ids=duplicate_ids, malformed_rows=bad_width, invalid_count_fields=invalid_counts, library_totals=library, sample_mapping_verified=False, inferential_analysis_authorized=False)
+              print(json.dumps(report, indent=2))
+              Path('audit.json').write_text(json.dumps(report, indent=2))
+              if n != 20 or len(set(header[1:])) != n or not rows or bad_width or invalid_counts or any(v <= 0 for v in library):
+                  raise SystemExit('Matrix needs manual review')
+          PY
+      - name: Preserve technical audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gse267529-technical-audit
+          path: audit.json
+          if-no-files-found: warn
