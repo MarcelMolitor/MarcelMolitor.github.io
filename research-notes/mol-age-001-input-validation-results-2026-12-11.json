@@ -1,0 +1,18 @@
+{
+  "source_run": 48768210549,
+  "synthetic_only": true,
+  "tests_passed": 10,
+  "tests": [
+    "valid input and ERCC exclusion",
+    "fractional count",
+    "negative count",
+    "nonfinite count",
+    "duplicate donor",
+    "misordered metadata",
+    "fractional label",
+    "missing target",
+    "duplicate gene versions",
+    "empty biological library"
+  ],
+  "limitation": "Input validation only; no batch inference, model fitting or biological evidence."
+}
