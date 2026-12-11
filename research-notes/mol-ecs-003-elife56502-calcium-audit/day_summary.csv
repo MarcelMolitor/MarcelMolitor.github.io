@@ -1,0 +1,29 @@
+metric,compartment,day,n_area_labels,median,median_change_vs_baseline,higher,lower,tied
+percent_active,somata,Baseline,9,25.0,0.0,0,0,9
+percent_active,somata,Day 1,9,63.0,33.0,9,0,0
+percent_active,somata,Day 2,9,60.0,31.0,9,0,0
+percent_active,somata,Day 3,9,67.0,38.0,8,1,0
+percent_active,somata,Day 7,9,67.0,43.0,8,0,1
+percent_active,somata,Day 10,9,67.0,20.0,8,1,0
+percent_active,somata,Day 14,9,29.0,11.0,6,1,2
+percent_active,processes,Baseline,9,40.0,0.0,0,0,9
+percent_active,processes,Day 1,9,79.0,38.0,9,0,0
+percent_active,processes,Day 2,9,71.0,25.0,9,0,0
+percent_active,processes,Day 3,9,67.0,32.0,9,0,0
+percent_active,processes,Day 7,9,58.0,25.0,9,0,0
+percent_active,processes,Day 10,9,63.0,25.0,7,2,0
+percent_active,processes,Day 14,9,53.0,17.0,6,3,0
+signal_area,somata,Baseline,9,3.646527,0.0,0,0,9
+signal_area,somata,Day 1,9,41.88492,35.833138,9,0,0
+signal_area,somata,Day 2,9,48.88181,45.118590000000005,9,0,0
+signal_area,somata,Day 3,9,70.52535,67.330508,9,0,0
+signal_area,somata,Day 7,9,29.76513,26.118603,9,0,0
+signal_area,somata,Day 10,9,55.28292,52.631673,9,0,0
+signal_area,somata,Day 14,9,5.652059,3.1826910000000006,8,1,0
+signal_area,processes,Baseline,9,6.460346,0.0,0,0,9
+signal_area,processes,Day 1,9,77.78021,73.916337,9,0,0
+signal_area,processes,Day 2,9,62.3995,56.366444,9,0,0
+signal_area,processes,Day 3,9,57.03139,54.541124,9,0,0
+signal_area,processes,Day 7,9,21.90078,18.268113999999997,9,0,0
+signal_area,processes,Day 10,9,43.14047,39.095593,8,1,0
+signal_area,processes,Day 14,9,14.01869,11.528424,7,2,0
