@@ -1,0 +1,190 @@
+{
+  "sha256": "473130e21e20d1733de3e37dea43df38b7a4d14ece552ac462c962e15f4b105d",
+  "depth_edges": [
+    8927.0,
+    12058.0,
+    16433.0
+  ],
+  "pools": {
+    "WT": {
+      "all": {
+        "n": 3137,
+        "positive": 952,
+        "positive_fraction": 0.3034746573159069,
+        "sum": 1687,
+        "cpm": 37.81217881641604,
+        "mean_positive": 1.7720588235294117
+      },
+      "histogram": {
+        "0": 2185,
+        "1": 552,
+        "2": 234,
+        "3": 81,
+        "4": 44,
+        "5": 25
+      },
+      "ge6": 16,
+      "trim": {
+        "0.01": {
+          "removed_count_share": 0.12033195020746888,
+          "n": 3105,
+          "positive": 920,
+          "positive_fraction": 0.2962962962962963,
+          "sum": 1484,
+          "cpm": 34.214666877795445,
+          "mean_positive": 1.6130434782608696
+        },
+        "0.05": {
+          "removed_count_share": 0.3793716656787196,
+          "n": 2980,
+          "positive": 795,
+          "positive_fraction": 0.26677852348993286,
+          "sum": 1047,
+          "cpm": 26.217424380697235,
+          "mean_positive": 1.3169811320754716
+        },
+        "0.1": {
+          "removed_count_share": 0.5708358032009484,
+          "n": 2823,
+          "positive": 638,
+          "positive_fraction": 0.22600070846617074,
+          "sum": 724,
+          "cpm": 19.60346044399401,
+          "mean_positive": 1.134796238244514
+        }
+      },
+      "marker_double_positive": {
+        "n": 2891,
+        "positive": 920,
+        "positive_fraction": 0.3182289865098582,
+        "sum": 1638,
+        "cpm": 38.26126873199189,
+        "mean_positive": 1.7804347826086957
+      },
+      "depth_bins": [
+        {
+          "n": 774,
+          "positive": 123,
+          "positive_fraction": 0.15891472868217055,
+          "sum": 174,
+          "cpm": 39.61195762066907,
+          "mean_positive": 1.4146341463414633
+        },
+        {
+          "n": 788,
+          "positive": 200,
+          "positive_fraction": 0.25380710659898476,
+          "sum": 287,
+          "cpm": 34.61180330027765,
+          "mean_positive": 1.435
+        },
+        {
+          "n": 779,
+          "positive": 232,
+          "positive_fraction": 0.29781771501925547,
+          "sum": 360,
+          "cpm": 33.177845972587356,
+          "mean_positive": 1.5517241379310345
+        },
+        {
+          "n": 796,
+          "positive": 397,
+          "positive_fraction": 0.49874371859296485,
+          "sum": 866,
+          "cpm": 41.08147894652477,
+          "mean_positive": 2.181360201511335
+        }
+      ]
+    },
+    "KO": {
+      "all": {
+        "n": 2716,
+        "positive": 1001,
+        "positive_fraction": 0.36855670103092786,
+        "sum": 2146,
+        "cpm": 53.653103832056686,
+        "mean_positive": 2.143856143856144
+      },
+      "histogram": {
+        "0": 1715,
+        "1": 488,
+        "2": 259,
+        "3": 99,
+        "4": 64,
+        "5": 45
+      },
+      "ge6": 46,
+      "trim": {
+        "0.01": {
+          "removed_count_share": 0.11835973904939422,
+          "n": 2688,
+          "positive": 973,
+          "positive_fraction": 0.3619791666666667,
+          "sum": 1892,
+          "cpm": 49.485266912596934,
+          "mean_positive": 1.9445015416238438
+        },
+        "0.05": {
+          "removed_count_share": 0.3574091332712022,
+          "n": 2580,
+          "positive": 865,
+          "positive_fraction": 0.33527131782945735,
+          "sum": 1379,
+          "cpm": 40.03594350942887,
+          "mean_positive": 1.5942196531791908
+        },
+        "0.1": {
+          "removed_count_share": 0.5479962721342032,
+          "n": 2444,
+          "positive": 729,
+          "positive_fraction": 0.29828150572831424,
+          "sum": 970,
+          "cpm": 30.86280306795353,
+          "mean_positive": 1.3305898491083676
+        }
+      },
+      "marker_double_positive": {
+        "n": 2457,
+        "positive": 961,
+        "positive_fraction": 0.39112739112739114,
+        "sum": 2084,
+        "cpm": 54.08831625407369,
+        "mean_positive": 2.1685744016649324
+      },
+      "depth_bins": [
+        {
+          "n": 689,
+          "positive": 120,
+          "positive_fraction": 0.1741654571843251,
+          "sum": 161,
+          "cpm": 45.14773966859876,
+          "mean_positive": 1.3416666666666666
+        },
+        {
+          "n": 674,
+          "positive": 221,
+          "positive_fraction": 0.327893175074184,
+          "sum": 391,
+          "cpm": 55.335017442559845,
+          "mean_positive": 1.7692307692307692
+        },
+        {
+          "n": 685,
+          "positive": 262,
+          "positive_fraction": 0.38248175182481753,
+          "sum": 485,
+          "cpm": 51.00047688074774,
+          "mean_positive": 1.8511450381679388
+        },
+        {
+          "n": 668,
+          "positive": 398,
+          "positive_fraction": 0.5958083832335329,
+          "sum": 1109,
+          "cpm": 55.85255449388696,
+          "mean_positive": 2.78643216080402
+        }
+      ]
+    }
+  }
+}
