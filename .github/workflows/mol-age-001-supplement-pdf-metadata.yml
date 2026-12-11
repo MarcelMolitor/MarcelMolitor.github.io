@@ -1,0 +1,36 @@
+name: MOL-AGE-001 supplement PDF provenance
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-supplement-pdf-metadata.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pypdf==5.4.0
+      - run: |
+          python - <<'PY'
+          import urllib.request,zipfile,io,json,hashlib,re
+          from pypdf import PdfReader
+          url="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11155174/supplementaryFiles"
+          with urllib.request.urlopen(url,timeout=60) as f:b=f.read(50000001)
+          assert len(b)<=50000000
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+              members=[i for i in z.infolist() if i.filename.endswith("12974_2024_3130_MOESM1_ESM.pdf")]
+              assert len(members)==1 and members[0].file_size<=20000000
+              p=z.read(members[0])
+          reader=PdfReader(io.BytesIO(p))
+          terms=re.compile(r"batch|randomi[sz]|sequencing lane|library preparation|RNA extraction|processing order|sample allocation",re.I)
+          pages=[]
+          for i,page in enumerate(reader.pages,1):
+              t=page.extract_text() or ""
+              pages.append({"page":i,"characters":len(t),"term_counts":{k:len(re.findall(k,t,re.I)) for k in ["batch","randomi[sz]","sequencing lane","library preparation","RNA extraction","processing order","sample allocation"]}})
+          print(json.dumps({"source":url,"pdf_sha256":hashlib.sha256(p).hexdigest(),"pages":pages,"limitation":"Text-only keyword screen; visual content and image-only text not evaluated. No biological outcomes reported. Missing terms cannot establish batch allocation."},indent=2))
+          PY
