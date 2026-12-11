@@ -1,0 +1,16 @@
+name: MOL-ECS-002 FASTQ prefix probe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-ecs-002-fastq-probe.yml'
+      - 'research-notes/mol-ecs-002-fastq-probe.py'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research-notes/mol-ecs-002-fastq-probe.py
