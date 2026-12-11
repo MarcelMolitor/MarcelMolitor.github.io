@@ -1,0 +1,21 @@
+gene,genotype,batch,vehicle_raw,LPS_raw,vehicle_CPM,LPS_CPM,delta_CPM
+CNR2,PILRA knockout,59 days in vitro,1,0,0.15,0,-0.15
+CNR2,PILRA knockout,63 days in vitro,1,0,0.17,0,-0.17
+CNR2,PILRA knockout,70 days in vitro,0,0,0,0,0
+CNR2,PILRA knockout,73 days in vitro,4,0,0.55,0,-0.55
+CNR2,PILRA knockout,77 days in vitro,2,2,0.36,0.32,-0.04
+CNR2,WT,59 days in vitro,2,0,0.42,0,-0.42
+CNR2,WT,63 days in vitro,0,0,0,0,0
+CNR2,WT,70 days in vitro,0,0,0,0,0
+CNR2,WT,73 days in vitro,1,0,0.21,0,-0.21
+CNR2,WT,77 days in vitro,0,1,0,0.18,0.18
+GPR55,PILRA knockout,59 days in vitro,2,1,0.3,0.2,-0.1
+GPR55,PILRA knockout,63 days in vitro,0,0,0,0,0
+GPR55,PILRA knockout,70 days in vitro,0,0,0,0,0
+GPR55,PILRA knockout,73 days in vitro,2,2,0.27,0.28,0.01
+GPR55,PILRA knockout,77 days in vitro,0,0,0,0,0
+GPR55,WT,59 days in vitro,1,0,0.21,0,-0.21
+GPR55,WT,63 days in vitro,0.99,0,0.2,0,-0.2
+GPR55,WT,70 days in vitro,0,0,0,0,0
+GPR55,WT,73 days in vitro,0,2,0,0.43,0.43
+GPR55,WT,77 days in vitro,1,0,0.18,0,-0.18

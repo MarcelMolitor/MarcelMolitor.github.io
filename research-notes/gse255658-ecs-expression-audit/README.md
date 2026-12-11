@@ -1,0 +1,13 @@
+# GSE255658 — independent LPS direction check / unabhängiger Richtungscheck
+Marcel Molitor · 2026-12-11 · AI-assisted exploratory secondary analysis, not peer-reviewed.
+Source: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE255658
+Input: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE255nnn/GSE255658/suppl/GSE255658_processed_counts.xlsx
+SHA256 c8fcf7644bcee48a56a4e8796e545e24865754b79c63dfea958afce0d8abd756
+
+DE: 30 humane iPSC-Mikroglia-RNA-Bibliotheken; 2 Genotypen (WT, PILRA-KO) × 3 Behandlungen (Vehikel, LPS, IFNγ) × 5 Kulturzeit-/Chargenlabels. Einmalige exakte Zuordnung jedes Vehikel/LPS-Paares nach Genotyp und Charge; kein Nachweis unabhängiger Donoren. Getestete Gene und Ensembl-IDs stimmen mit Originalmatrix überein. TMM-normalisierte CPM aus Originaldatei übernommen; Rohmatrix enthält auch Bruchteile (z. B. GPR55 0,99), nicht als unveränderte Integer-Counts interpretiert.
+
+WT GPR55: positive Werte in 3/5 Vehikel- und 1/5 LPS-Bibliotheken. CPM-Differenzen (LPS minus Vehikel, Chargen 59,63,70,73,77 Tage): −0,21; −0,20; 0; +0,43; −0,18. Also 3 niedriger, 1 höher, 1 gleich; Median −0,18. WT CNR2: 2/5 vs. 1/5 positiv; 2 niedriger, 1 höher, 2 gleich. PILRA-KO GPR55: 2/5 vs. 2/5 positiv, 1 niedriger, 1 höher, 3 gleich. PILRA-KO CNR2: 4/5 vs. 1/5 positiv; 4 niedriger, 1 gleich. Kleine absolute Messwerte, viele Nullen. Richtungsübereinstimmung mit GSE133432 nur deskriptiv, nicht robuste unabhängige statistische Replikation; unterschiedliche Modelle und Studienbedingungen. Kein direkter CNR2/GPR55-Perturbationstest, keine Kausalität, keine neue Entdeckung.
+
+EN: 30 human iPSC microglia libraries, two genotypes (WT, PILRA KO), three treatments (vehicle, LPS, IFNγ), five culture-day/batch labels. Each vehicle–LPS pair uniquely matched by genotype and batch; no established independent donor-level replication. Gene symbols and Ensembl IDs matched. Used supplied TMM CPM; fractional raw-matrix values not treated as unaltered integer counts. WT GPR55 positive in 3/5 vehicle vs 1/5 LPS; paired CPM differences −0.21, −0.20, 0, +0.43, −0.18; median −0.18. WT CNR2 2/5 vs 1/5; 2 lower, 1 higher, 2 tied. PILRA KO GPR55 2/5 versus 2/5; 1 lower, 1 higher, 3 tied. PILRA KO CNR2 4/5 versus 1/5; 4 lower, 1 tied. Sparse values and tiny groups; descriptive agreement with GSE133432 only, no robust independent statistical replication. No direct receptor perturbations or functional interaction evidence; no novel biological claim.
+
+Reproduce: python audit.py data.xlsx output_directory (openpyxl). Executed successfully; 36 gene/group rows and 20 paired batch contrasts. Original workbook not redistributed. No p-values calculated. Next: seek higher-depth dataset with independent donor-level design and receptor-specific perturbations.
