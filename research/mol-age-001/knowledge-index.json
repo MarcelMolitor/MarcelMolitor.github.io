@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "updated": "2026-12-11",
   "project": "MOL-AGE-001",
-  "scope": "Initial knowledge index, not exhaustive; existing versioned artifacts remain authoritative.",
+  "scope": "Versioned working index, not exhaustive; verification denotes retrieved artifact identity, not independent validation of its scientific claims.",
   "evidence": "E2 exploratory, not confirmed discovery",
   "records": [
     {
@@ -52,7 +52,47 @@
       "url": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research/mol-age-001/gse267529-technical-audit.json",
       "type": "independent dataset technical audit",
       "limitations": "Sample mapping and biological independence unverified; no inference authorized"
+    },
+    {
+      "path": "research/mol-age-001/gse267529-sample-mapping.json",
+      "sha": "81ca6019b87df6a69a7cef49dd7066f14e931b44",
+      "verified": true,
+      "url": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research/mol-age-001/gse267529-sample-mapping.json",
+      "type": "sample mapping",
+      "limitations": "Initial inferred mapping; superseded by individual metadata audit"
+    },
+    {
+      "path": "research/mol-age-001/gse267529-series-crosscheck.json",
+      "sha": "6a6bc763c3068ea9a6551f1fd716a50b6de6fd71",
+      "verified": true,
+      "url": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research/mol-age-001/gse267529-series-crosscheck.json",
+      "type": "series-level crosscheck",
+      "limitations": "Not individual technical metadata"
+    },
+    {
+      "path": "research/mol-age-001/gse267529-gene-audit-v2.json",
+      "sha": "46b3c50f6086447e6808a9c04607e96ccfc51da8",
+      "verified": true,
+      "url": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research/mol-age-001/gse267529-gene-audit-v2.json",
+      "type": "gene identity audit",
+      "limitations": "11 unique source labels; 92 unparsed rows; annotation release not verified"
+    },
+    {
+      "path": "research/mol-age-001/gse267529-methods-audit.md",
+      "sha": "f76a94214ebef253966e78d80f26e94d42472aaa",
+      "verified": true,
+      "url": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research/mol-age-001/gse267529-methods-audit.md",
+      "type": "source methods working note",
+      "limitations": "Source claims require original-source verification; no inference approval"
+    },
+    {
+      "path": "research/mol-age-001/gse267529-individual-metadata-audit.json",
+      "sha": "0c5c2e481d24cec659290e9c20df3299ec213537",
+      "verified": true,
+      "url": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research/mol-age-001/gse267529-individual-metadata-audit.json",
+      "type": "individual GEO metadata audit",
+      "limitations": "20 matching age/sex/mouse labels; batch and biological independence not independently established"
     }
   ],
-  "next_action": "Verify GEO sample metadata and count-column mapping, then gene identifier mapping and applicable prospective protocol approvals before inferential analysis."
+  "next_action": "Audit SRA technical metadata and annotation provenance; obtain applicable prospective protocol approval or independent methods review before inference."
 }
