@@ -350,3 +350,37 @@ body>footer a:focus-visible{outline:3px solid #a8d1ff!important;outline-offset:3
 }
 @media(max-width:360px){main.wrap>#molitor-share .global-share-actions,body>footer .molitor-footer-brand{grid-template-columns:1fr}}
 @media print{body>footer{background:#fff!important;color:#142c46!important}body>footer :is(.molitor-footer-brand,.foot) a,body>footer .molitor-footer-brand :is(strong,p,h2){color:#142c46!important}}
+
+/* Mobile reading rhythm — measured on the live EN/DE homepages at 390 and 320 px. */
+@media(max-width:600px){
+ body>main.wrap{padding-inline:0!important;width:calc(100% - 28px);min-width:0;max-width:100%}
+ body main.wrap>.home-intro{margin-block:12px 18px;padding:clamp(14px,3.8vw,20px)!important;row-gap:6px}
+ body main.wrap>.home-intro .intro-heading h1{font-size:clamp(27px,7.4vw,36px)!important;line-height:1.14;hyphens:auto}
+ body main.wrap>.home-intro .intro-heading .eyebrow{font-size:.6875rem;letter-spacing:.055em;line-height:1.5}
+ body main.wrap>.home-intro .molitor-hero-lead{font-size:.9375rem;line-height:1.55;margin:10px 0 0}
+ body main.wrap>.home-intro .molitor-hero-actions{gap:8px;margin:8px 0 14px}
+ body main.wrap>.home-intro .molitor-hero-actions a{min-height:44px;padding:10px 12px;font-size:.875rem}
+ body main.wrap>.home-intro .intro-copy>.molitor-path-label{font-size:.72rem;letter-spacing:.06em;margin-bottom:7px}
+ body main.wrap>.home-intro .molitor-intro-paths{gap:7px;margin:0 0 10px}
+ body main.wrap>.home-intro .molitor-intro-paths>a{min-height:58px;padding:10px 32px 10px 12px!important}
+ body main.wrap>.home-intro .molitor-intro-paths>a strong{font-size:.875rem}
+ body main.wrap>.home-intro .molitor-intro-paths>a small{font-size:.75rem;line-height:1.4}
+ body main.wrap>.home-intro .molitor-international-links{gap:6px;margin-top:0}
+ body main.wrap>.home-intro .molitor-international-links>a{min-height:52px;padding:9px 10px!important;border-radius:9px!important}
+ body main.wrap>.home-intro .molitor-international-links>a strong{font-size:.8125rem;line-height:1.35}
+ body main.wrap>.home-intro .molitor-international-links>a small{font-size:.6875rem;line-height:1.4}
+ body main.wrap>.home-intro #molitor-developer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;margin-top:10px;padding-top:4px}
+ body main.wrap>.home-intro #molitor-developer-links a{min-height:44px;line-height:1.35;overflow-wrap:anywhere;font-size:.8125rem}
+ body main.wrap>.molitor-research-update{padding-inline:14px}
+ body main.wrap>.molitor-research-update .mru-metrics>div{min-width:0}
+ body main.wrap #projekte .research-catalog-group{min-width:0}
+}
+@media(min-width:370px) and (max-width:600px){
+ body main.wrap>.home-intro .molitor-international-links{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body main.wrap>.home-intro .molitor-international-links>a:last-child{grid-column:1/-1}
+}
+@media(max-width:369px){
+ body main.wrap>.home-intro .molitor-international-links{grid-template-columns:minmax(0,1fr)!important}
+ body main.wrap>.home-intro .molitor-international-links>a{min-height:46px}
+ body main.wrap>.home-intro .intro-heading h1{font-size:clamp(24px,8vw,29px)!important}
+}
