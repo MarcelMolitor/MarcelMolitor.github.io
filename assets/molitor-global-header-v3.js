@@ -20,6 +20,11 @@
 #molitor-corporate-header .mch-language{display:flex;align-items:center;gap:3px;border:1px solid #d5e0ed;background:#f1f4fa;border-radius:12px;padding:4px;min-width:0}
 #molitor-corporate-header .mch-language a{padding:6px 9px;font-size:13px;color:#52647a!important;white-space:nowrap}
 #molitor-corporate-header .mch-language a[aria-current="true"]{color:#0755a4!important;background:#fff!important;box-shadow:0 1px 5px #142c4614}
+#molitor-corporate-header .mch-globe{display:inline-flex;color:#52647a;margin-inline:4px 1px;flex:none}
+#molitor-corporate-header .mch-flag{display:inline-block;width:17px;height:12px;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px #142c4614}
+#molitor-corporate-header .mch-flag-de{background:linear-gradient(#171717 0 33.333%,#d82735 33.333% 66.666%,#ffce42 66.666%)}
+#molitor-corporate-header .mch-flag-en{background:#23477d}
+#molitor-corporate-header .mch-flag-en svg{display:block;width:100%;height:100%}
 #molitor-corporate-header .mch-language .mch-short{display:none}
 #molitor-corporate-header .mch-support{background:#1767bd!important;color:white!important;border:1px solid #1767bd!important;font-weight:750;padding-inline:16px;min-height:48px}
 #molitor-corporate-header .mch-support:hover{background:#143e70!important;color:white!important}
@@ -52,6 +57,7 @@
  #molitor-corporate-header .mch-brand img{width:30px!important;height:30px!important}
  #molitor-corporate-header .mch-wordmark strong{font-size:15px!important;letter-spacing:.1em}
  #molitor-corporate-header .mch-language{padding:2px;gap:0}
+ #molitor-corporate-header .mch-globe{display:none}
  #molitor-corporate-header .mch-language a{font-size:12px;padding-inline:5px}
 }
 @media print{#molitor-corporate-header{display:none!important}}
@@ -83,10 +89,12 @@
   const word=document.createElement('span');word.className='mch-wordmark';word.innerHTML='<strong>MOLITOR</strong><small>RESEARCH</small>';
   brand.append(mark,word);
   const languages=document.createElement('div');languages.className='mch-language';languages.setAttribute('role','group');
+  const globe=document.createElement('span');globe.className='mch-globe';globe.setAttribute('aria-hidden','true');globe.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>';languages.append(globe);
   const langLinks={};
   for(const code of ['de','en']){
     const a=document.createElement('a');a.lang=code;a.hreflang=code;
-    const flag=document.createElement('span');flag.setAttribute('aria-hidden','true');flag.textContent=code==='de'?'🇩🇪':'🇬🇧';
+    const flag=document.createElement('span');flag.className='mch-flag mch-flag-'+code;flag.setAttribute('aria-hidden','true');
+    if(code==='en')flag.innerHTML='<svg viewBox="0 0 60 40" preserveAspectRatio="none"><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#cb253b" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#cb253b" stroke-width="7" d="M30 0v40M0 20h60"/></svg>';
     const full=document.createElement('span');full.className='mch-full';full.textContent=code==='de'?'Deutsch':'English';
     const short=document.createElement('span');short.className='mch-short';short.textContent=code.toUpperCase();
     a.append(flag,full,short);langLinks[code]=a;languages.append(a);
@@ -129,7 +137,9 @@
     setOpen(links.dataset.open==='true');
   }
   const style=document.createElement('style');style.id='molitor-corporate-header-style';style.textContent=css;document.head.append(style);
-  render();document.body.prepend(header);
+  render();
+  const skip=document.querySelector('body>a.skip,body>a#molitor-skip-link,body>a.skip-link');
+  if(skip)skip.after(header);else document.body.prepend(header);
   const suppress=el=>{if(el&&!header.contains(el))el.dataset.mchSuperseded='true'};
   legacy.forEach(suppress);
   // Archive and product pages sometimes have a second site-wide header.
@@ -139,7 +149,7 @@
   // Only suppress generic top-level navigation if all its links are site navigation
   // or language links. Never hide app controls, in-page navigation or content headers.
   const siteWide=a=>{try{const u=new URL(a.href,location.href);return u.origin===location.origin&&(
-    /^\/(?:index\.html|de\.html)?$/.test(u.pathname)||/^\/(?:ueber-mich|downloads|hilfe|archiv|research-fields|research-notes|social)\//.test(u.pathname)||/^(de|en)$/.test((a.hreflang||a.lang).toLowerCase())
+    /^\/(?:index\.html|de\.html)?$/.test(u.pathname)||/^\/(?:ueber-mich|downloads|hilfe|archiv|social)\/(?:index\.html|de\.html|en\.html)?$|^\/research-fields\/(?:index\.html|de\.html|data(?:-de)?\.html)?$|^\/research-notes\/(?:index\.html|publications(?:-de)?\.html)?$/.test(u.pathname)||/^(de|en)$/.test((a.hreflang||a.lang).toLowerCase())
     )}catch{return false}};
   for(const nav of document.querySelectorAll('body>nav,body>header>nav')){
     if(nav.closest('[data-mch-superseded]')||nav.querySelector('button,input,select,textarea')||nav.id)continue;
