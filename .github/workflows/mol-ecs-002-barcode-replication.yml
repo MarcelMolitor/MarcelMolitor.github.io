@@ -1,0 +1,56 @@
+name: MOL-ECS-002 barcode technical replication
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-ecs-002-barcode-replication.yml'
+permissions:
+  contents: read
+jobs:
+  barcode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y sra-toolkit
+          mkdir -p "$RUNNER_TEMP/barcodes"
+          cd "$RUNNER_TEMP/barcodes"
+          curl --fail --location --max-time 90 --max-filesize 50000000 -o whitelist.gz https://raw.githubusercontent.com/10XGenomics/cellranger/main/lib/python/cellranger/barcodes/3M-february-2018.txt.gz || curl --fail --location --max-time 90 --max-filesize 50000000 -o whitelist.gz https://raw.githubusercontent.com/f0t1h/3M-february-2018/master/3M-february-2018.txt.gz
+          gzip -t whitelist.gz
+          echo 'd16d6ffb664df4c54de960199b31cf482945d2daeca27f14e2641c966dde7934  whitelist.gz' | sha256sum -c -
+          for run in SRR27484505 SRR27484506 SRR27484507 SRR27484508 SRR27484501 SRR27484502 SRR27484503 SRR27484504; do
+            timeout 150s fastq-dump -X 5000 --split-files --outdir . "$run"
+          done
+          python3 - <<'PY'
+          import gzip, json, collections
+          from pathlib import Path
+          trans=str.maketrans("ACGT","TGCA")
+          samples={}
+          candidates=set()
+          for run in ("SRR27484505","SRR27484506","SRR27484507","SRR27484508","SRR27484501","SRR27484502","SRR27484503","SRR27484504"):
+              with open(run+"_1.fastq") as f:
+                  reads=[]
+                  while h:=f.readline():
+                      s,p,q=(f.readline().rstrip() for _ in range(3))
+                      assert h.startswith("@") and p.startswith("+") and len(s)==len(q)==28
+                      reads.append((s[:16],s[16:]))
+              assert len(reads)==5000
+              samples[run]=reads
+              for cb,umi in reads:
+                  candidates.update((cb,cb.translate(trans)[::-1]))
+          hits=set()
+          count=0
+          with gzip.open("whitelist.gz","rt") as f:
+              for line in f:
+                  barcode=line.strip()
+                  assert len(barcode)==16 and set(barcode)<=set("ACGT")
+                  count+=1
+                  if barcode in candidates:
+                      hits.add(barcode)
+          assert count>1000000
+          result={}
+          for run,reads in samples.items():
+              result[run]={"reads":len(reads),"exact_forward":sum(cb in hits for cb,u in reads),"exact_reverse_complement":sum(cb.translate(trans)[::-1] in hits for cb,u in reads),"distinct_raw_barcodes":len({cb for cb,u in reads}),"umi_with_non_acgt":sum(not set(u)<=set("ACGT") for cb,u in reads)}
+          print(json.dumps({"whitelist_rows":count,"results":result,"limitations":"Exact matches only; nonrandom prefixes across eight technical runs of two pooled libraries, not biological replicates; historical mirror identity with original Cell Ranger reference unverified."},indent=2))
+          PY
