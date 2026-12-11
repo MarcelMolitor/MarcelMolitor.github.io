@@ -1,0 +1,42 @@
+{
+  "nominal_contrast": 0.5,
+  "sensitivity": [
+    {
+      "read_error": 0,
+      "lower": 0.5,
+      "upper": 0.5,
+      "strict_positive": true
+    },
+    {
+      "read_error": 0.05,
+      "lower": 0.3,
+      "upper": 0.7,
+      "strict_positive": true
+    },
+    {
+      "read_error": 0.1,
+      "lower": 0.1,
+      "upper": 0.9,
+      "strict_positive": true
+    },
+    {
+      "read_error": 0.125,
+      "lower": 0.0,
+      "upper": 1.0,
+      "strict_positive": false
+    },
+    {
+      "read_error": 0.15,
+      "lower": -0.1,
+      "upper": 1.1,
+      "strict_positive": false
+    },
+    {
+      "read_error": 0.2,
+      "lower": -0.3,
+      "upper": 1.3,
+      "strict_positive": false
+    }
+  ],
+  "data_type": "approximate visual-summary values, not individual data"
+}
