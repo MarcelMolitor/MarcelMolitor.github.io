@@ -1,0 +1,106 @@
+{
+  "source": "buckley-microglia-audit.json",
+  "source_run": 48873138742,
+  "groups": 28,
+  "total_cells": 3844,
+  "excluded": 0,
+  "batches": {
+    "Batch-3": 8,
+    "Batch-2": 8,
+    "Batch-4": 8,
+    "Batch-1": 4
+  },
+  "genes": [
+    {
+      "gene": "Cnr1",
+      "counts": 15,
+      "detected": 15,
+      "groups": 10
+    },
+    {
+      "gene": "Cnr2",
+      "counts": 45,
+      "detected": 45,
+      "groups": 22
+    },
+    {
+      "gene": "Dagla",
+      "counts": 137,
+      "detected": 130,
+      "groups": 25
+    },
+    {
+      "gene": "Daglb",
+      "counts": 4014,
+      "detected": 2274,
+      "groups": 28
+    },
+    {
+      "gene": "Napepld",
+      "counts": 24,
+      "detected": 24,
+      "groups": 16
+    },
+    {
+      "gene": "Faah",
+      "counts": 2,
+      "detected": 2,
+      "groups": 2
+    },
+    {
+      "gene": "Mgll",
+      "counts": 1404,
+      "detected": 1104,
+      "groups": 28
+    },
+    {
+      "gene": "Abhd6",
+      "counts": 2009,
+      "detected": 1473,
+      "groups": 28
+    },
+    {
+      "gene": "Abhd12",
+      "counts": 9305,
+      "detected": 3284,
+      "groups": 28
+    },
+    {
+      "gene": "Gpr55",
+      "counts": 0,
+      "detected": 0,
+      "groups": 0
+    },
+    {
+      "gene": "Gpr18",
+      "counts": 14,
+      "detected": 14,
+      "groups": 11
+    },
+    {
+      "gene": "Trem2",
+      "counts": 66844,
+      "detected": 3840,
+      "groups": 28
+    },
+    {
+      "gene": "P2ry12",
+      "counts": 39285,
+      "detected": 3732,
+      "groups": 28
+    },
+    {
+      "gene": "Aif1",
+      "counts": 17522,
+      "detected": 3647,
+      "groups": 28
+    },
+    {
+      "gene": "Tmem119",
+      "counts": 13485,
+      "detected": 3503,
+      "groups": 28
+    }
+  ],
+  "interpretation": "Descriptive pooled detection only; not age effects, independent biological replication, or evidence of protein activity. Animal identity remains unverified."
+}
