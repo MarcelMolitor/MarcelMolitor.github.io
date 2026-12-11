@@ -1,0 +1,11 @@
+[
+  {
+    "protein": "FAAH",
+    "pdb": "3PPM",
+    "source": "https://files.rcsb.org/download/3PPM.cif",
+    "sha256": "63019ada0746c8f6bf3e9c4d6c953bf20e222ebe6ae833c080bc3c88b7ecb369",
+    "image": "FAAH_MOLITOR.png",
+    "protein_atoms": 8613,
+    "representation": "Deposited protein construct; organic molecules shown as sticks; no docking or alignment"
+  }
+]
