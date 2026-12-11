@@ -1,0 +1,28 @@
+name: MOL-AGE-001 TMS plate inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-tms-plate-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,gzip,csv,io,hashlib,collections,json,re
+          url="https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4505nnn/GSM4505405/suppl/GSM4505405_tabula-muris-senis-facs-official-raw-obj-metadata.csv.gz"
+          with urllib.request.urlopen(url,timeout=60) as f:b=f.read(10485761)
+          assert hashlib.sha256(b).hexdigest()=="6ee6f5f64ebdd5dc78b0383792d7a3073a32cf5a5814762217a9e0147988be35"
+          rows=[r for r in csv.DictReader(io.StringIO(gzip.decompress(b).decode("utf-8-sig"))) if r["tissue"]=="Brain_Myeloid" and r["cell_ontology_class"]=="microglial cell"]
+          assert len(rows)==13130
+          groups=collections.defaultdict(list)
+          for r in rows:groups[r["mouse.id"]].append(r)
+          output=[]
+          for donor,items in sorted(groups.items()):
+              output.append({"donor":donor,"age":items[0]["age"],"sex":items[0]["sex"],"cells":len(items),"index_examples":[r["index"] for r in items[:8]],"cell_examples":[r["cell"] for r in items[:8]],"facs_selection":dict(collections.Counter(r["FACS.selection"] for r in items)),"subtissue":dict(collections.Counter(r["subtissue"] for r in items))})
+          print(json.dumps({"donors":output,"metadata_columns":list(rows[0]),"limitation":"Identifier inventory only; plate identifiers must be mapped and verified against original documentation before any batch-confounding conclusion. No gene outcomes read."},indent=2))
+          PY
