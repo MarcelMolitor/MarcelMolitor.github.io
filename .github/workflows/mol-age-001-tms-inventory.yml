@@ -1,0 +1,36 @@
+name: MOL-AGE-001 TMS inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-tms-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,gzip,csv,io,json,hashlib,collections
+          out={}
+          for method,acc in [("facs","GSM4505405"),("droplet","GSM4505404")]:
+              url=f"https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4505nnn/{acc}/suppl/{acc}_tabula-muris-senis-{method}-official-raw-obj-metadata.csv.gz"
+              with urllib.request.urlopen(url,timeout=60) as f: b=f.read(10485761)
+              assert len(b)<=10485760
+              reader=csv.DictReader(io.StringIO(gzip.decompress(b).decode("utf-8-sig")))
+              rows=list(reader)
+              fields=reader.fieldnames
+              tissue=next(c for c in fields if c.lower()=="tissue")
+              brain=[r for r in rows if "brain" in r[tissue].lower()]
+              age=next(c for c in fields if c.lower()=="age")
+              donor=next((c for c in fields if c.lower() in ("mouse.id","mouse_id","mouse","donor_id","donor")),None)
+              assert donor,fields
+              sex=next((c for c in fields if c.lower()=="sex"),None)
+              groups=collections.defaultdict(set)
+              for r in brain:
+                  groups[(r[tissue],r[age],r[sex] if sex else "unknown")].add(r[donor])
+              out[method]={"url":url,"sha256":hashlib.sha256(b).hexdigest(),"columns":fields,"total_rows":len(rows),"brain_rows":len(brain),"donor_field":donor,"missing_donor":sum(not r[donor] for r in brain),"strata":[{"tissue":k[0],"age":k[1],"sex":k[2],"donors":sorted(v),"n_donors":len(v)} for k,v in sorted(groups.items())]}
+          print(json.dumps({"metadata":out,"limitations":"Metadata only. Verify batch, donor provenance, matched cell classes and nine-gene coverage before fitting."},indent=2))
+          PY
