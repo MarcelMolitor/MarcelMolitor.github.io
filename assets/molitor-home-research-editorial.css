@@ -41,7 +41,7 @@ main.wrap .research-catalog-group .projects{grid-template-columns:repeat(auto-fi
 main.wrap .research-catalog-group .card{min-width:0;overflow:hidden}
 main.wrap .research-catalog-group .card .body{padding:20px;min-width:0}
 main.wrap .research-catalog-group .card .tag{color:#176e68!important;background:#eaf5f3!important;border-color:#cce5e1!important;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
-main.wrap .research-catalog-group .card .cardlink{color:#0755a4!important;min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere;line-height:1.4}
+main.wrap .research-catalog-group .card .cardlink{min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere;line-height:1.4}
 main.wrap .research-catalog-group .card .visual .word{color:white!important;overflow-wrap:anywhere;line-height:1.15}
 main.wrap .research-catalog-group .card .visual :is(.index,.caption){color:#e1ebf8!important}
 main.wrap .research-catalog-group .card:focus-within{border-color:#1767bd}
@@ -134,4 +134,54 @@ main.wrap #bibliothek .book-card:focus-within{border-color:#1767bd!important}
  main.wrap #bibliothek .book-actions{flex-direction:column;align-items:stretch}
  main.wrap #bibliothek .book-actions a{justify-content:center;text-align:center}
  body>footer .molitor-footer-brand{grid-template-columns:1fr}
+}
+
+/* 2026-12-11 — homepage editorial polish, shared EN/DE. */
+:root{--home-ink:#142c46;--home-muted:#455b73;--home-action:#0755a4;--home-teal:#176e68;--home-border:#d5e0ed;--home-soft:#f5f8fc}
+main.wrap>.home-intro{position:relative;isolation:isolate}
+main.wrap>.home-intro .intro-heading{min-width:0}
+main.wrap>.home-intro .eyebrow{letter-spacing:.075em;overflow-wrap:anywhere}
+main.wrap>.home-intro .molitor-path-label{font-size:.75rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em;color:var(--home-muted)}
+main.wrap>.home-intro .molitor-intro-paths>a{padding-right:36px!important;min-height:88px}
+main.wrap>.home-intro .molitor-intro-paths>a>span{right:13px;color:var(--home-action)}
+main.wrap>.home-intro .molitor-intro-paths>a:first-child{border-color:#8cb3d7!important;background:#f0f6fd!important}
+main.wrap>.home-intro .molitor-international-links{margin-block:12px}
+main.wrap>.home-intro #molitor-developer-links{border-top:1px solid var(--home-border);padding-top:8px;gap:4px 18px}
+main.wrap>.home-intro #molitor-developer-links a{color:var(--home-action);font-size:.875rem}
+main.wrap>.molitor-research-update .mru-kicker{color:var(--home-teal)!important}
+main.wrap>.molitor-research-update .mru-metrics strong{font-size:clamp(1.25rem,2.2vw,1.8rem);overflow-wrap:normal}
+main.wrap>.molitor-research-update .mru-links a:first-child{background:var(--home-action)!important;color:#fff!important;border-color:var(--home-action)!important;text-decoration:none}
+main.wrap>.molitor-research-update .mru-links a:first-child:hover{background:#143e70!important}
+main.wrap>.molitor-research-update .mru-note{font-size:.85rem;line-height:1.6}
+main.wrap .software-spotlight>small{color:var(--home-teal)!important}
+main.wrap #ecs-program-directions>a{display:flex;flex-direction:column;gap:8px;min-height:112px}
+main.wrap #ecs-program-directions>a:focus-visible{outline:3px solid var(--home-action);outline-offset:3px}
+main.wrap #projekte .research-catalog-group .card[data-family] .cardlink{background:#fff!important;color:var(--home-action)!important;border:1px solid var(--home-border)!important;text-decoration:none;min-height:44px}
+main.wrap #projekte .research-catalog-group .card[data-family] .cardlink:first-of-type{background:var(--home-action)!important;color:#fff!important;border-color:var(--home-action)!important}
+main.wrap #projekte .research-catalog-group .card[data-family] .cardlink:hover{background:#143e70!important;color:#fff!important;border-color:#143e70!important}
+main.wrap #research-publications .publication-entry{min-width:0;overflow-wrap:anywhere}
+main.wrap #research-publications .publication-links{gap:8px 12px;flex-wrap:wrap}
+main.wrap #research-publications .publication-links a{min-height:44px;align-content:center;overflow-wrap:anywhere}
+main.wrap #research-publications .publication-status{line-height:1.45;white-space:normal}
+main.wrap #projekte .project-filters button{min-height:44px}
+main.wrap #projekte .project-finder input[type=search]{min-height:48px;max-width:100%}
+main.wrap #projekte .project-filters button[aria-pressed=true]{background:var(--home-action)!important;border-color:var(--home-action)!important;color:#fff!important}
+main.wrap #projekte .research-catalog-group .card .body p{font-size:.9375rem;line-height:1.65}
+body>footer .molitor-footer-brand nav a{min-height:44px}
+body>footer .molitor-footer-brand nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:1000px){
+ main.wrap>.home-intro .molitor-intro-paths{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ main.wrap>.home-intro .molitor-international-links{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+ main.wrap>.home-intro .molitor-intro-paths>a{min-height:68px;padding-block:12px}
+ main.wrap>.home-intro .molitor-international-links>a{min-height:62px}
+ main.wrap>.home-intro .molitor-hero-actions a{white-space:normal;overflow-wrap:anywhere}
+ main.wrap>.molitor-research-update .mru-metrics strong{font-size:clamp(1.1rem,5.2vw,1.5rem)}
+ main.wrap #ecs-program-directions>a{min-height:0;padding:14px!important}
+ main.wrap #research-publications .publication-links a{max-width:100%}
+}
+@media(max-width:380px){
+ main.wrap>.molitor-research-update .mru-metrics{grid-template-columns:1fr}
+ main.wrap>.home-intro #molitor-developer-links{gap:2px 12px}
 }
