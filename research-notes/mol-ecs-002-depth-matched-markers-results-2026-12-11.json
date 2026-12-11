@@ -1,0 +1,4072 @@
+{
+  "source_run": 48745839926,
+  "groups": {
+    "WT": {
+      "qc_columns": 3137,
+      "results": [
+        {
+          "marker": "P2ry12",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 36,
+              "n_neg": 278,
+              "detection_pos": 0.9166666666666666,
+              "detection_neg": 0.8561151079136691,
+              "difference_pp": 6.055155875299755
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 259,
+              "detection_pos": 1,
+              "detection_neg": 0.9806949806949807,
+              "difference_pp": 1.9305019305019266
+            },
+            {
+              "n_pos": 66,
+              "n_neg": 248,
+              "detection_pos": 0.9696969696969697,
+              "detection_neg": 0.9879032258064516,
+              "difference_pp": -1.82062561094819
+            },
+            {
+              "n_pos": 86,
+              "n_neg": 228,
+              "detection_pos": 1,
+              "detection_neg": 0.9868421052631579,
+              "difference_pp": 1.3157894736842146
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 233,
+              "detection_pos": 1,
+              "detection_neg": 0.9871244635193133,
+              "difference_pp": 1.2875536480686733
+            },
+            {
+              "n_pos": 96,
+              "n_neg": 218,
+              "detection_pos": 0.9895833333333334,
+              "detection_neg": 0.9678899082568807,
+              "difference_pp": 2.1693425076452666
+            },
+            {
+              "n_pos": 90,
+              "n_neg": 224,
+              "detection_pos": 0.9777777777777777,
+              "detection_neg": 0.9910714285714286,
+              "difference_pp": -1.3293650793650857
+            },
+            {
+              "n_pos": 107,
+              "n_neg": 206,
+              "detection_pos": 0.9906542056074766,
+              "detection_neg": 0.9805825242718447,
+              "difference_pp": 1.0071681335631966
+            },
+            {
+              "n_pos": 138,
+              "n_neg": 175,
+              "detection_pos": 1,
+              "detection_neg": 0.9885714285714285,
+              "difference_pp": 1.1428571428571455
+            },
+            {
+              "n_pos": 197,
+              "n_neg": 116,
+              "detection_pos": 0.9898477157360406,
+              "detection_neg": 0.9913793103448276,
+              "difference_pp": -0.15315946087870458
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 1.1605218560428199,
+          "positive_strata": 7
+        },
+        {
+          "marker": "Tmem119",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 36,
+              "n_neg": 278,
+              "detection_pos": 0.6944444444444444,
+              "detection_neg": 0.6402877697841727,
+              "difference_pp": 5.415667466027174
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 259,
+              "detection_pos": 0.9636363636363636,
+              "detection_neg": 0.918918918918919,
+              "difference_pp": 4.471744471744465
+            },
+            {
+              "n_pos": 66,
+              "n_neg": 248,
+              "detection_pos": 0.9696969696969697,
+              "detection_neg": 0.9435483870967742,
+              "difference_pp": 2.614858260019548
+            },
+            {
+              "n_pos": 86,
+              "n_neg": 228,
+              "detection_pos": 0.9883720930232558,
+              "detection_neg": 0.956140350877193,
+              "difference_pp": 3.2231742146062836
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 233,
+              "detection_pos": 0.9753086419753086,
+              "detection_neg": 0.9527896995708155,
+              "difference_pp": 2.2518942404493147
+            },
+            {
+              "n_pos": 96,
+              "n_neg": 218,
+              "detection_pos": 1,
+              "detection_neg": 0.9587155963302753,
+              "difference_pp": 4.128440366972475
+            },
+            {
+              "n_pos": 90,
+              "n_neg": 224,
+              "detection_pos": 1,
+              "detection_neg": 0.9955357142857143,
+              "difference_pp": 0.44642857142856984
+            },
+            {
+              "n_pos": 107,
+              "n_neg": 206,
+              "detection_pos": 0.9719626168224299,
+              "detection_neg": 0.9660194174757282,
+              "difference_pp": 0.5943199346701733
+            },
+            {
+              "n_pos": 138,
+              "n_neg": 175,
+              "detection_pos": 1,
+              "detection_neg": 0.9771428571428571,
+              "difference_pp": 2.285714285714291
+            },
+            {
+              "n_pos": 197,
+              "n_neg": 116,
+              "detection_pos": 0.9796954314720813,
+              "detection_neg": 0.9568965517241379,
+              "difference_pp": 2.279887974794337
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 2.771212978642663,
+          "positive_strata": 10
+        },
+        {
+          "marker": "Sall1",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 36,
+              "n_neg": 278,
+              "detection_pos": 0.6388888888888888,
+              "detection_neg": 0.4748201438848921,
+              "difference_pp": 16.406874500399677
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 259,
+              "detection_pos": 0.8545454545454545,
+              "detection_neg": 0.7606177606177607,
+              "difference_pp": 9.392769392769384
+            },
+            {
+              "n_pos": 66,
+              "n_neg": 248,
+              "detection_pos": 0.8484848484848485,
+              "detection_neg": 0.8629032258064516,
+              "difference_pp": -1.4418377321603115
+            },
+            {
+              "n_pos": 86,
+              "n_neg": 228,
+              "detection_pos": 0.8837209302325582,
+              "detection_neg": 0.9035087719298246,
+              "difference_pp": -1.978784169726644
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 233,
+              "detection_pos": 0.9012345679012346,
+              "detection_neg": 0.9356223175965666,
+              "difference_pp": -3.438774969533198
+            },
+            {
+              "n_pos": 96,
+              "n_neg": 218,
+              "detection_pos": 0.96875,
+              "detection_neg": 0.8715596330275229,
+              "difference_pp": 9.719036697247708
+            },
+            {
+              "n_pos": 90,
+              "n_neg": 224,
+              "detection_pos": 0.9222222222222223,
+              "detection_neg": 0.9375,
+              "difference_pp": -1.5277777777777724
+            },
+            {
+              "n_pos": 107,
+              "n_neg": 206,
+              "detection_pos": 0.8504672897196262,
+              "detection_neg": 0.9174757281553398,
+              "difference_pp": -6.700843843571369
+            },
+            {
+              "n_pos": 138,
+              "n_neg": 175,
+              "detection_pos": 0.9130434782608695,
+              "detection_neg": 0.9314285714285714,
+              "difference_pp": -1.8385093167701871
+            },
+            {
+              "n_pos": 197,
+              "n_neg": 116,
+              "detection_pos": 0.949238578680203,
+              "detection_neg": 0.9482758620689655,
+              "difference_pp": 0.09627166112374796
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 1.8688424442001033,
+          "positive_strata": 4
+        },
+        {
+          "marker": "Hexb",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 36,
+              "n_neg": 278,
+              "detection_pos": 0.9722222222222222,
+              "detection_neg": 0.960431654676259,
+              "difference_pp": 1.1790567545963193
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 259,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 66,
+              "n_neg": 248,
+              "detection_pos": 1,
+              "detection_neg": 0.9919354838709677,
+              "difference_pp": 0.8064516129032251
+            },
+            {
+              "n_pos": 86,
+              "n_neg": 228,
+              "detection_pos": 1,
+              "detection_neg": 0.9912280701754386,
+              "difference_pp": 0.8771929824561431
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 233,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 96,
+              "n_neg": 218,
+              "detection_pos": 1,
+              "detection_neg": 0.9908256880733946,
+              "difference_pp": 0.917431192660545
+            },
+            {
+              "n_pos": 90,
+              "n_neg": 224,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 107,
+              "n_neg": 206,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 138,
+              "n_neg": 175,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 197,
+              "n_neg": 116,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.37801325426162324,
+          "positive_strata": 4
+        },
+        {
+          "marker": "Gpr34",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 36,
+              "n_neg": 278,
+              "detection_pos": 0.4166666666666667,
+              "detection_neg": 0.5107913669064749,
+              "difference_pp": -9.412470023980818
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 259,
+              "detection_pos": 0.9636363636363636,
+              "detection_neg": 0.8223938223938224,
+              "difference_pp": 14.12425412425412
+            },
+            {
+              "n_pos": 66,
+              "n_neg": 248,
+              "detection_pos": 0.9242424242424242,
+              "detection_neg": 0.9193548387096774,
+              "difference_pp": 0.4887585532746819
+            },
+            {
+              "n_pos": 86,
+              "n_neg": 228,
+              "detection_pos": 0.9534883720930233,
+              "detection_neg": 0.9342105263157895,
+              "difference_pp": 1.9277845777233793
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 233,
+              "detection_pos": 0.8888888888888888,
+              "detection_neg": 0.9141630901287554,
+              "difference_pp": -2.5274201239866567
+            },
+            {
+              "n_pos": 96,
+              "n_neg": 218,
+              "detection_pos": 0.9479166666666666,
+              "detection_neg": 0.8990825688073395,
+              "difference_pp": 4.883409785932713
+            },
+            {
+              "n_pos": 90,
+              "n_neg": 224,
+              "detection_pos": 0.9333333333333333,
+              "detection_neg": 0.9151785714285714,
+              "difference_pp": 1.8154761904761951
+            },
+            {
+              "n_pos": 107,
+              "n_neg": 206,
+              "detection_pos": 0.897196261682243,
+              "detection_neg": 0.9077669902912622,
+              "difference_pp": -1.0570728609019198
+            },
+            {
+              "n_pos": 138,
+              "n_neg": 175,
+              "detection_pos": 0.9420289855072463,
+              "detection_neg": 0.8914285714285715,
+              "difference_pp": 5.060041407867488
+            },
+            {
+              "n_pos": 197,
+              "n_neg": 116,
+              "detection_pos": 0.9593908629441624,
+              "detection_neg": 0.9224137931034483,
+              "difference_pp": 3.697706984071414
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 1.9000468614730597,
+          "positive_strata": 7
+        },
+        {
+          "marker": "Apoe",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 36,
+              "n_neg": 278,
+              "detection_pos": 0.7222222222222222,
+              "detection_neg": 0.6654676258992805,
+              "difference_pp": 5.675459632294166
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 259,
+              "detection_pos": 0.8363636363636363,
+              "detection_neg": 0.8532818532818532,
+              "difference_pp": -1.6918216918216933
+            },
+            {
+              "n_pos": 66,
+              "n_neg": 248,
+              "detection_pos": 0.803030303030303,
+              "detection_neg": 0.8870967741935484,
+              "difference_pp": -8.406647116324539
+            },
+            {
+              "n_pos": 86,
+              "n_neg": 228,
+              "detection_pos": 0.7906976744186046,
+              "detection_neg": 0.9254385964912281,
+              "difference_pp": -13.474092207262345
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 233,
+              "detection_pos": 0.9012345679012346,
+              "detection_neg": 0.9055793991416309,
+              "difference_pp": -0.43448312403963074
+            },
+            {
+              "n_pos": 96,
+              "n_neg": 218,
+              "detection_pos": 0.9270833333333334,
+              "detection_neg": 0.9403669724770642,
+              "difference_pp": -1.3283639143730874
+            },
+            {
+              "n_pos": 90,
+              "n_neg": 224,
+              "detection_pos": 0.9444444444444444,
+              "detection_neg": 0.9598214285714286,
+              "difference_pp": -1.5376984126984183
+            },
+            {
+              "n_pos": 107,
+              "n_neg": 206,
+              "detection_pos": 0.9439252336448598,
+              "detection_neg": 0.9466019417475728,
+              "difference_pp": -0.26767081027130324
+            },
+            {
+              "n_pos": 138,
+              "n_neg": 175,
+              "detection_pos": 0.9855072463768116,
+              "detection_neg": 0.9828571428571429,
+              "difference_pp": 0.2650103519668767
+            },
+            {
+              "n_pos": 197,
+              "n_neg": 116,
+              "detection_pos": 0.9847715736040609,
+              "detection_neg": 0.9913793103448276,
+              "difference_pp": -0.6607736740766756
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -2.186108096660665,
+          "positive_strata": 2
+        },
+        {
+          "marker": "Lyz2",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 36,
+              "n_neg": 278,
+              "detection_pos": 0.5555555555555556,
+              "detection_neg": 0.44244604316546765,
+              "difference_pp": 11.310951239008793
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 259,
+              "detection_pos": 0.8,
+              "detection_neg": 0.861003861003861,
+              "difference_pp": -6.100386100386091
+            },
+            {
+              "n_pos": 66,
+              "n_neg": 248,
+              "detection_pos": 0.8181818181818182,
+              "detection_neg": 0.8629032258064516,
+              "difference_pp": -4.472140762463339
+            },
+            {
+              "n_pos": 86,
+              "n_neg": 228,
+              "detection_pos": 0.872093023255814,
+              "detection_neg": 0.9035087719298246,
+              "difference_pp": -3.1415748674010646
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 233,
+              "detection_pos": 0.9506172839506173,
+              "detection_neg": 0.9227467811158798,
+              "difference_pp": 2.7870502834737465
+            },
+            {
+              "n_pos": 96,
+              "n_neg": 218,
+              "detection_pos": 0.9583333333333334,
+              "detection_neg": 0.9220183486238532,
+              "difference_pp": 3.6314984709480136
+            },
+            {
+              "n_pos": 90,
+              "n_neg": 224,
+              "detection_pos": 0.9333333333333333,
+              "detection_neg": 0.9508928571428571,
+              "difference_pp": -1.7559523809523747
+            },
+            {
+              "n_pos": 107,
+              "n_neg": 206,
+              "detection_pos": 0.9626168224299065,
+              "detection_neg": 0.9757281553398058,
+              "difference_pp": -1.3111332909899298
+            },
+            {
+              "n_pos": 138,
+              "n_neg": 175,
+              "detection_pos": 0.9782608695652174,
+              "detection_neg": 0.9828571428571429,
+              "difference_pp": -0.4596273291925468
+            },
+            {
+              "n_pos": 197,
+              "n_neg": 116,
+              "detection_pos": 0.9949238578680203,
+              "detection_neg": 0.9827586206896551,
+              "difference_pp": 1.2165237178365151
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.17052089798817222,
+          "positive_strata": 4
+        },
+        {
+          "marker": "Aif1",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 36,
+              "n_neg": 278,
+              "detection_pos": 0.5277777777777778,
+              "detection_neg": 0.5359712230215827,
+              "difference_pp": -0.8193445243804942
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 259,
+              "detection_pos": 0.8909090909090909,
+              "detection_neg": 0.918918918918919,
+              "difference_pp": -2.8009828009828097
+            },
+            {
+              "n_pos": 66,
+              "n_neg": 248,
+              "detection_pos": 0.9696969696969697,
+              "detection_neg": 0.967741935483871,
+              "difference_pp": 0.19550342130987275
+            },
+            {
+              "n_pos": 86,
+              "n_neg": 228,
+              "detection_pos": 0.9651162790697675,
+              "detection_neg": 0.9780701754385965,
+              "difference_pp": -1.2953896368829043
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 233,
+              "detection_pos": 0.9753086419753086,
+              "detection_neg": 0.9871244635193133,
+              "difference_pp": -1.1815821544004623
+            },
+            {
+              "n_pos": 96,
+              "n_neg": 218,
+              "detection_pos": 0.9583333333333334,
+              "detection_neg": 0.963302752293578,
+              "difference_pp": -0.4969418960244609
+            },
+            {
+              "n_pos": 90,
+              "n_neg": 224,
+              "detection_pos": 0.9777777777777777,
+              "detection_neg": 1,
+              "difference_pp": -2.2222222222222254
+            },
+            {
+              "n_pos": 107,
+              "n_neg": 206,
+              "detection_pos": 0.9906542056074766,
+              "detection_neg": 0.9902912621359223,
+              "difference_pp": 0.03629434715543001
+            },
+            {
+              "n_pos": 138,
+              "n_neg": 175,
+              "detection_pos": 0.9927536231884058,
+              "detection_neg": 0.9885714285714285,
+              "difference_pp": 0.41821946169772195
+            },
+            {
+              "n_pos": 197,
+              "n_neg": 116,
+              "detection_pos": 0.9949238578680203,
+              "detection_neg": 0.9913793103448276,
+              "difference_pp": 0.3544547523192665
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -0.7811991252411064,
+          "positive_strata": 4
+        },
+        {
+          "marker": "Trem2",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 36,
+              "n_neg": 278,
+              "detection_pos": 0.7777777777777778,
+              "detection_neg": 0.7482014388489209,
+              "difference_pp": 2.9576338928856916
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 259,
+              "detection_pos": 0.9818181818181818,
+              "detection_neg": 0.9884169884169884,
+              "difference_pp": -0.6598806598806628
+            },
+            {
+              "n_pos": 66,
+              "n_neg": 248,
+              "detection_pos": 1,
+              "detection_neg": 0.9798387096774194,
+              "difference_pp": 2.0161290322580627
+            },
+            {
+              "n_pos": 86,
+              "n_neg": 228,
+              "detection_pos": 1,
+              "detection_neg": 0.9868421052631579,
+              "difference_pp": 1.3157894736842146
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 233,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 96,
+              "n_neg": 218,
+              "detection_pos": 1,
+              "detection_neg": 0.9770642201834863,
+              "difference_pp": 2.2935779816513735
+            },
+            {
+              "n_pos": 90,
+              "n_neg": 224,
+              "detection_pos": 0.9888888888888889,
+              "detection_neg": 1,
+              "difference_pp": -1.1111111111111072
+            },
+            {
+              "n_pos": 107,
+              "n_neg": 206,
+              "detection_pos": 0.9813084112149533,
+              "detection_neg": 0.9951456310679612,
+              "difference_pp": -1.3837219853007898
+            },
+            {
+              "n_pos": 138,
+              "n_neg": 175,
+              "detection_pos": 0.9927536231884058,
+              "detection_neg": 0.9885714285714285,
+              "difference_pp": 0.41821946169772195
+            },
+            {
+              "n_pos": 197,
+              "n_neg": 116,
+              "detection_pos": 1,
+              "detection_neg": 0.9913793103448276,
+              "difference_pp": 0.8620689655172376
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.6708705051401742,
+          "positive_strata": 6
+        },
+        {
+          "marker": "Tyrobp",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 36,
+              "n_neg": 278,
+              "detection_pos": 0.75,
+              "detection_neg": 0.7230215827338129,
+              "difference_pp": 2.6978417266187105
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 259,
+              "detection_pos": 1,
+              "detection_neg": 0.9884169884169884,
+              "difference_pp": 1.158301158301156
+            },
+            {
+              "n_pos": 66,
+              "n_neg": 248,
+              "detection_pos": 1,
+              "detection_neg": 0.9919354838709677,
+              "difference_pp": 0.8064516129032251
+            },
+            {
+              "n_pos": 86,
+              "n_neg": 228,
+              "detection_pos": 1,
+              "detection_neg": 0.9868421052631579,
+              "difference_pp": 1.3157894736842146
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 233,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 96,
+              "n_neg": 218,
+              "detection_pos": 1,
+              "detection_neg": 0.9908256880733946,
+              "difference_pp": 0.917431192660545
+            },
+            {
+              "n_pos": 90,
+              "n_neg": 224,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 107,
+              "n_neg": 206,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 138,
+              "n_neg": 175,
+              "detection_pos": 1,
+              "detection_neg": 0.9942857142857143,
+              "difference_pp": 0.5714285714285672
+            },
+            {
+              "n_pos": 197,
+              "n_neg": 116,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.7467243735596417,
+          "positive_strata": 6
+        },
+        {
+          "marker": "Ccr2",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 36,
+              "n_neg": 278,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 259,
+              "detection_pos": 0,
+              "detection_neg": 0.003861003861003861,
+              "difference_pp": -0.3861003861003861
+            },
+            {
+              "n_pos": 66,
+              "n_neg": 248,
+              "detection_pos": 0.030303030303030304,
+              "detection_neg": 0.016129032258064516,
+              "difference_pp": 1.4173998044965788
+            },
+            {
+              "n_pos": 86,
+              "n_neg": 228,
+              "detection_pos": 0.011627906976744186,
+              "detection_neg": 0,
+              "difference_pp": 1.1627906976744187
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 233,
+              "detection_pos": 0.024691358024691357,
+              "detection_neg": 0.02145922746781116,
+              "difference_pp": 0.3232130556880198
+            },
+            {
+              "n_pos": 96,
+              "n_neg": 218,
+              "detection_pos": 0,
+              "detection_neg": 0.013761467889908258,
+              "difference_pp": -1.3761467889908259
+            },
+            {
+              "n_pos": 90,
+              "n_neg": 224,
+              "detection_pos": 0.011111111111111112,
+              "detection_neg": 0.004464285714285714,
+              "difference_pp": 0.6646825396825398
+            },
+            {
+              "n_pos": 107,
+              "n_neg": 206,
+              "detection_pos": 0.028037383177570093,
+              "detection_neg": 0.019417475728155338,
+              "difference_pp": 0.8619907449414755
+            },
+            {
+              "n_pos": 138,
+              "n_neg": 175,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 197,
+              "n_neg": 116,
+              "detection_pos": 0.05583756345177665,
+              "detection_neg": 0.0603448275862069,
+              "difference_pp": -0.4507264134430249
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.2217103253948795,
+          "positive_strata": 5
+        },
+        {
+          "marker": "Mrc1",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 36,
+              "n_neg": 278,
+              "detection_pos": 0.027777777777777776,
+              "detection_neg": 0.06474820143884892,
+              "difference_pp": -3.6970423661071146
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 259,
+              "detection_pos": 0.12727272727272726,
+              "detection_neg": 0.11583011583011583,
+              "difference_pp": 1.1442611442611426
+            },
+            {
+              "n_pos": 66,
+              "n_neg": 248,
+              "detection_pos": 0.13636363636363635,
+              "detection_neg": 0.13709677419354838,
+              "difference_pp": -0.07331378299120228
+            },
+            {
+              "n_pos": 86,
+              "n_neg": 228,
+              "detection_pos": 0.20930232558139536,
+              "detection_neg": 0.15350877192982457,
+              "difference_pp": 5.579355365157079
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 233,
+              "detection_pos": 0.18518518518518517,
+              "detection_neg": 0.14163090128755365,
+              "difference_pp": 4.355428389763152
+            },
+            {
+              "n_pos": 96,
+              "n_neg": 218,
+              "detection_pos": 0.17708333333333334,
+              "detection_neg": 0.1926605504587156,
+              "difference_pp": -1.5577217125382266
+            },
+            {
+              "n_pos": 90,
+              "n_neg": 224,
+              "detection_pos": 0.2,
+              "detection_neg": 0.16964285714285715,
+              "difference_pp": 3.035714285714286
+            },
+            {
+              "n_pos": 107,
+              "n_neg": 206,
+              "detection_pos": 0.2523364485981308,
+              "detection_neg": 0.1941747572815534,
+              "difference_pp": 5.816169131657742
+            },
+            {
+              "n_pos": 138,
+              "n_neg": 175,
+              "detection_pos": 0.2536231884057971,
+              "detection_neg": 0.25142857142857145,
+              "difference_pp": 0.21946169772256718
+            },
+            {
+              "n_pos": 197,
+              "n_neg": 116,
+              "detection_pos": 0.4365482233502538,
+              "detection_neg": 0.3103448275862069,
+              "difference_pp": 12.620339576404687
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 2.744265172904411,
+          "positive_strata": 7
+        },
+        {
+          "marker": "Gpr55",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 36,
+              "n_neg": 278,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 259,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 66,
+              "n_neg": 248,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 86,
+              "n_neg": 228,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 233,
+              "detection_pos": 0,
+              "detection_neg": 0.004291845493562232,
+              "difference_pp": -0.4291845493562232
+            },
+            {
+              "n_pos": 96,
+              "n_neg": 218,
+              "detection_pos": 0,
+              "detection_neg": 0.009174311926605505,
+              "difference_pp": -0.9174311926605505
+            },
+            {
+              "n_pos": 90,
+              "n_neg": 224,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 107,
+              "n_neg": 206,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 138,
+              "n_neg": 175,
+              "detection_pos": 0,
+              "detection_neg": 0.011428571428571429,
+              "difference_pp": -1.1428571428571428
+            },
+            {
+              "n_pos": 197,
+              "n_neg": 116,
+              "detection_pos": 0,
+              "detection_neg": 0.008620689655172414,
+              "difference_pp": -0.8620689655172413
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -0.33515418503911576,
+          "positive_strata": 0
+        },
+        {
+          "marker": "P2ry12",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 8,
+              "n_neg": 278,
+              "detection_pos": 0.75,
+              "detection_neg": 0.8561151079136691,
+              "difference_pp": -10.611510791366907
+            },
+            {
+              "n_pos": 17,
+              "n_neg": 259,
+              "detection_pos": 1,
+              "detection_neg": 0.9806949806949807,
+              "difference_pp": 1.9305019305019266
+            },
+            {
+              "n_pos": 21,
+              "n_neg": 248,
+              "detection_pos": 1,
+              "detection_neg": 0.9879032258064516,
+              "difference_pp": 1.2096774193548376
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 228,
+              "detection_pos": 1,
+              "detection_neg": 0.9868421052631579,
+              "difference_pp": 1.3157894736842146
+            },
+            {
+              "n_pos": 28,
+              "n_neg": 233,
+              "detection_pos": 1,
+              "detection_neg": 0.9871244635193133,
+              "difference_pp": 1.2875536480686733
+            },
+            {
+              "n_pos": 36,
+              "n_neg": 218,
+              "detection_pos": 0.9722222222222222,
+              "detection_neg": 0.9678899082568807,
+              "difference_pp": 0.43323139653415055
+            },
+            {
+              "n_pos": 32,
+              "n_neg": 224,
+              "detection_pos": 1,
+              "detection_neg": 0.9910714285714286,
+              "difference_pp": 0.8928571428571397
+            },
+            {
+              "n_pos": 50,
+              "n_neg": 206,
+              "detection_pos": 0.98,
+              "detection_neg": 0.9805825242718447,
+              "difference_pp": -0.05825242718446866
+            },
+            {
+              "n_pos": 70,
+              "n_neg": 175,
+              "detection_pos": 1,
+              "detection_neg": 0.9885714285714285,
+              "difference_pp": 1.1428571428571455
+            },
+            {
+              "n_pos": 114,
+              "n_neg": 116,
+              "detection_pos": 0.9824561403508771,
+              "detection_neg": 0.9913793103448276,
+              "difference_pp": -0.8923169993950486
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -0.33496120640883376,
+          "positive_strata": 7
+        },
+        {
+          "marker": "Tmem119",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 8,
+              "n_neg": 278,
+              "detection_pos": 0.625,
+              "detection_neg": 0.6402877697841727,
+              "difference_pp": -1.5287769784172678
+            },
+            {
+              "n_pos": 17,
+              "n_neg": 259,
+              "detection_pos": 1,
+              "detection_neg": 0.918918918918919,
+              "difference_pp": 8.108108108108103
+            },
+            {
+              "n_pos": 21,
+              "n_neg": 248,
+              "detection_pos": 1,
+              "detection_neg": 0.9435483870967742,
+              "difference_pp": 5.645161290322576
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 228,
+              "detection_pos": 1,
+              "detection_neg": 0.956140350877193,
+              "difference_pp": 4.385964912280704
+            },
+            {
+              "n_pos": 28,
+              "n_neg": 233,
+              "detection_pos": 1,
+              "detection_neg": 0.9527896995708155,
+              "difference_pp": 4.72103004291845
+            },
+            {
+              "n_pos": 36,
+              "n_neg": 218,
+              "detection_pos": 1,
+              "detection_neg": 0.9587155963302753,
+              "difference_pp": 4.128440366972475
+            },
+            {
+              "n_pos": 32,
+              "n_neg": 224,
+              "detection_pos": 1,
+              "detection_neg": 0.9955357142857143,
+              "difference_pp": 0.44642857142856984
+            },
+            {
+              "n_pos": 50,
+              "n_neg": 206,
+              "detection_pos": 0.96,
+              "detection_neg": 0.9660194174757282,
+              "difference_pp": -0.6019417475728206
+            },
+            {
+              "n_pos": 70,
+              "n_neg": 175,
+              "detection_pos": 1,
+              "detection_neg": 0.9771428571428571,
+              "difference_pp": 2.285714285714291
+            },
+            {
+              "n_pos": 114,
+              "n_neg": 116,
+              "detection_pos": 0.9736842105263158,
+              "detection_neg": 0.9568965517241379,
+              "difference_pp": 1.6787658802177918
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 2.9268894731972876,
+          "positive_strata": 8
+        },
+        {
+          "marker": "Sall1",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 8,
+              "n_neg": 278,
+              "detection_pos": 0.625,
+              "detection_neg": 0.4748201438848921,
+              "difference_pp": 15.017985611510792
+            },
+            {
+              "n_pos": 17,
+              "n_neg": 259,
+              "detection_pos": 0.7647058823529411,
+              "detection_neg": 0.7606177606177607,
+              "difference_pp": 0.4088121735180472
+            },
+            {
+              "n_pos": 21,
+              "n_neg": 248,
+              "detection_pos": 0.7619047619047619,
+              "detection_neg": 0.8629032258064516,
+              "difference_pp": -10.099846390168976
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 228,
+              "detection_pos": 0.9166666666666666,
+              "detection_neg": 0.9035087719298246,
+              "difference_pp": 1.3157894736842035
+            },
+            {
+              "n_pos": 28,
+              "n_neg": 233,
+              "detection_pos": 0.9285714285714286,
+              "detection_neg": 0.9356223175965666,
+              "difference_pp": -0.7050889025137952
+            },
+            {
+              "n_pos": 36,
+              "n_neg": 218,
+              "detection_pos": 0.9722222222222222,
+              "detection_neg": 0.8715596330275229,
+              "difference_pp": 10.066258919469927
+            },
+            {
+              "n_pos": 32,
+              "n_neg": 224,
+              "detection_pos": 0.9375,
+              "detection_neg": 0.9375,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 50,
+              "n_neg": 206,
+              "detection_pos": 0.86,
+              "detection_neg": 0.9174757281553398,
+              "difference_pp": -5.747572815533985
+            },
+            {
+              "n_pos": 70,
+              "n_neg": 175,
+              "detection_pos": 0.9571428571428572,
+              "detection_neg": 0.9314285714285714,
+              "difference_pp": 2.57142857142858
+            },
+            {
+              "n_pos": 114,
+              "n_neg": 116,
+              "detection_pos": 0.9473684210526315,
+              "detection_neg": 0.9482758620689655,
+              "difference_pp": -0.09074410163339985
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 1.2737022539761393,
+          "positive_strata": 5
+        },
+        {
+          "marker": "Hexb",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 8,
+              "n_neg": 278,
+              "detection_pos": 1,
+              "detection_neg": 0.960431654676259,
+              "difference_pp": 3.9568345323740983
+            },
+            {
+              "n_pos": 17,
+              "n_neg": 259,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 21,
+              "n_neg": 248,
+              "detection_pos": 1,
+              "detection_neg": 0.9919354838709677,
+              "difference_pp": 0.8064516129032251
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 228,
+              "detection_pos": 1,
+              "detection_neg": 0.9912280701754386,
+              "difference_pp": 0.8771929824561431
+            },
+            {
+              "n_pos": 28,
+              "n_neg": 233,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 36,
+              "n_neg": 218,
+              "detection_pos": 1,
+              "detection_neg": 0.9908256880733946,
+              "difference_pp": 0.917431192660545
+            },
+            {
+              "n_pos": 32,
+              "n_neg": 224,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 50,
+              "n_neg": 206,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 70,
+              "n_neg": 175,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 114,
+              "n_neg": 116,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.6557910320394011,
+          "positive_strata": 4
+        },
+        {
+          "marker": "Gpr34",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 8,
+              "n_neg": 278,
+              "detection_pos": 0.5,
+              "detection_neg": 0.5107913669064749,
+              "difference_pp": -1.0791366906474864
+            },
+            {
+              "n_pos": 17,
+              "n_neg": 259,
+              "detection_pos": 1,
+              "detection_neg": 0.8223938223938224,
+              "difference_pp": 17.76061776061776
+            },
+            {
+              "n_pos": 21,
+              "n_neg": 248,
+              "detection_pos": 0.9523809523809523,
+              "detection_neg": 0.9193548387096774,
+              "difference_pp": 3.302611367127495
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 228,
+              "detection_pos": 0.9166666666666666,
+              "detection_neg": 0.9342105263157895,
+              "difference_pp": -1.7543859649122862
+            },
+            {
+              "n_pos": 28,
+              "n_neg": 233,
+              "detection_pos": 0.8571428571428571,
+              "detection_neg": 0.9141630901287554,
+              "difference_pp": -5.702023298589831
+            },
+            {
+              "n_pos": 36,
+              "n_neg": 218,
+              "detection_pos": 1,
+              "detection_neg": 0.8990825688073395,
+              "difference_pp": 10.09174311926605
+            },
+            {
+              "n_pos": 32,
+              "n_neg": 224,
+              "detection_pos": 0.90625,
+              "detection_neg": 0.9151785714285714,
+              "difference_pp": -0.8928571428571397
+            },
+            {
+              "n_pos": 50,
+              "n_neg": 206,
+              "detection_pos": 0.9,
+              "detection_neg": 0.9077669902912622,
+              "difference_pp": -0.7766990291262155
+            },
+            {
+              "n_pos": 70,
+              "n_neg": 175,
+              "detection_pos": 0.9428571428571428,
+              "detection_neg": 0.8914285714285715,
+              "difference_pp": 5.142857142857138
+            },
+            {
+              "n_pos": 114,
+              "n_neg": 116,
+              "detection_pos": 0.9473684210526315,
+              "detection_neg": 0.9224137931034483,
+              "difference_pp": 2.495462794918324
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 2.8588190058653806,
+          "positive_strata": 5
+        },
+        {
+          "marker": "Apoe",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 8,
+              "n_neg": 278,
+              "detection_pos": 0.875,
+              "detection_neg": 0.6654676258992805,
+              "difference_pp": 20.953237410071946
+            },
+            {
+              "n_pos": 17,
+              "n_neg": 259,
+              "detection_pos": 0.7647058823529411,
+              "detection_neg": 0.8532818532818532,
+              "difference_pp": -8.857597092891211
+            },
+            {
+              "n_pos": 21,
+              "n_neg": 248,
+              "detection_pos": 0.7619047619047619,
+              "detection_neg": 0.8870967741935484,
+              "difference_pp": -12.519201228878652
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 228,
+              "detection_pos": 0.875,
+              "detection_neg": 0.9254385964912281,
+              "difference_pp": -5.0438596491228065
+            },
+            {
+              "n_pos": 28,
+              "n_neg": 233,
+              "detection_pos": 0.8928571428571429,
+              "detection_neg": 0.9055793991416309,
+              "difference_pp": -1.2722256284487976
+            },
+            {
+              "n_pos": 36,
+              "n_neg": 218,
+              "detection_pos": 0.8888888888888888,
+              "detection_neg": 0.9403669724770642,
+              "difference_pp": -5.1478083588175405
+            },
+            {
+              "n_pos": 32,
+              "n_neg": 224,
+              "detection_pos": 0.90625,
+              "detection_neg": 0.9598214285714286,
+              "difference_pp": -5.35714285714286
+            },
+            {
+              "n_pos": 50,
+              "n_neg": 206,
+              "detection_pos": 0.92,
+              "detection_neg": 0.9466019417475728,
+              "difference_pp": -2.66019417475728
+            },
+            {
+              "n_pos": 70,
+              "n_neg": 175,
+              "detection_pos": 0.9714285714285714,
+              "detection_neg": 0.9828571428571429,
+              "difference_pp": -1.1428571428571455
+            },
+            {
+              "n_pos": 114,
+              "n_neg": 116,
+              "detection_pos": 0.9912280701754386,
+              "detection_neg": 0.9913793103448276,
+              "difference_pp": -0.015124016938905527
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -2.1062772739783258,
+          "positive_strata": 1
+        },
+        {
+          "marker": "Lyz2",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 8,
+              "n_neg": 278,
+              "detection_pos": 0.375,
+              "detection_neg": 0.44244604316546765,
+              "difference_pp": -6.744604316546765
+            },
+            {
+              "n_pos": 17,
+              "n_neg": 259,
+              "detection_pos": 0.6470588235294118,
+              "detection_neg": 0.861003861003861,
+              "difference_pp": -21.394503747444915
+            },
+            {
+              "n_pos": 21,
+              "n_neg": 248,
+              "detection_pos": 0.7619047619047619,
+              "detection_neg": 0.8629032258064516,
+              "difference_pp": -10.099846390168976
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 228,
+              "detection_pos": 0.8333333333333334,
+              "detection_neg": 0.9035087719298246,
+              "difference_pp": -7.017543859649122
+            },
+            {
+              "n_pos": 28,
+              "n_neg": 233,
+              "detection_pos": 0.9642857142857143,
+              "detection_neg": 0.9227467811158798,
+              "difference_pp": 4.1538933169834475
+            },
+            {
+              "n_pos": 36,
+              "n_neg": 218,
+              "detection_pos": 0.9444444444444444,
+              "detection_neg": 0.9220183486238532,
+              "difference_pp": 2.2426095820591185
+            },
+            {
+              "n_pos": 32,
+              "n_neg": 224,
+              "detection_pos": 0.90625,
+              "detection_neg": 0.9508928571428571,
+              "difference_pp": -4.46428571428571
+            },
+            {
+              "n_pos": 50,
+              "n_neg": 206,
+              "detection_pos": 0.96,
+              "detection_neg": 0.9757281553398058,
+              "difference_pp": -1.5728155339805872
+            },
+            {
+              "n_pos": 70,
+              "n_neg": 175,
+              "detection_pos": 0.9857142857142858,
+              "detection_neg": 0.9828571428571429,
+              "difference_pp": 0.28571428571428914
+            },
+            {
+              "n_pos": 114,
+              "n_neg": 116,
+              "detection_pos": 0.9912280701754386,
+              "detection_neg": 0.9827586206896551,
+              "difference_pp": 0.8469449485783431
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -4.376443742874087,
+          "positive_strata": 4
+        },
+        {
+          "marker": "Aif1",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 8,
+              "n_neg": 278,
+              "detection_pos": 0.5,
+              "detection_neg": 0.5359712230215827,
+              "difference_pp": -3.597122302158273
+            },
+            {
+              "n_pos": 17,
+              "n_neg": 259,
+              "detection_pos": 0.8823529411764706,
+              "detection_neg": 0.918918918918919,
+              "difference_pp": -3.656597774244841
+            },
+            {
+              "n_pos": 21,
+              "n_neg": 248,
+              "detection_pos": 0.9047619047619048,
+              "detection_neg": 0.967741935483871,
+              "difference_pp": -6.298003072196623
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 228,
+              "detection_pos": 1,
+              "detection_neg": 0.9780701754385965,
+              "difference_pp": 2.1929824561403466
+            },
+            {
+              "n_pos": 28,
+              "n_neg": 233,
+              "detection_pos": 0.9642857142857143,
+              "detection_neg": 0.9871244635193133,
+              "difference_pp": -2.2838749233598965
+            },
+            {
+              "n_pos": 36,
+              "n_neg": 218,
+              "detection_pos": 1,
+              "detection_neg": 0.963302752293578,
+              "difference_pp": 3.669724770642202
+            },
+            {
+              "n_pos": 32,
+              "n_neg": 224,
+              "detection_pos": 0.96875,
+              "detection_neg": 1,
+              "difference_pp": -3.125
+            },
+            {
+              "n_pos": 50,
+              "n_neg": 206,
+              "detection_pos": 1,
+              "detection_neg": 0.9902912621359223,
+              "difference_pp": 0.9708737864077666
+            },
+            {
+              "n_pos": 70,
+              "n_neg": 175,
+              "detection_pos": 0.9857142857142858,
+              "detection_neg": 0.9885714285714285,
+              "difference_pp": -0.28571428571427804
+            },
+            {
+              "n_pos": 114,
+              "n_neg": 116,
+              "detection_pos": 1,
+              "detection_neg": 0.9913793103448276,
+              "difference_pp": 0.8620689655172376
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -1.155066237896636,
+          "positive_strata": 4
+        },
+        {
+          "marker": "Trem2",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 8,
+              "n_neg": 278,
+              "detection_pos": 0.75,
+              "detection_neg": 0.7482014388489209,
+              "difference_pp": 0.17985611510791255
+            },
+            {
+              "n_pos": 17,
+              "n_neg": 259,
+              "detection_pos": 1,
+              "detection_neg": 0.9884169884169884,
+              "difference_pp": 1.158301158301156
+            },
+            {
+              "n_pos": 21,
+              "n_neg": 248,
+              "detection_pos": 1,
+              "detection_neg": 0.9798387096774194,
+              "difference_pp": 2.0161290322580627
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 228,
+              "detection_pos": 1,
+              "detection_neg": 0.9868421052631579,
+              "difference_pp": 1.3157894736842146
+            },
+            {
+              "n_pos": 28,
+              "n_neg": 233,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 36,
+              "n_neg": 218,
+              "detection_pos": 1,
+              "detection_neg": 0.9770642201834863,
+              "difference_pp": 2.2935779816513735
+            },
+            {
+              "n_pos": 32,
+              "n_neg": 224,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 50,
+              "n_neg": 206,
+              "detection_pos": 0.96,
+              "detection_neg": 0.9951456310679612,
+              "difference_pp": -3.5145631067961203
+            },
+            {
+              "n_pos": 70,
+              "n_neg": 175,
+              "detection_pos": 1,
+              "detection_neg": 0.9885714285714285,
+              "difference_pp": 1.1428571428571455
+            },
+            {
+              "n_pos": 114,
+              "n_neg": 116,
+              "detection_pos": 1,
+              "detection_neg": 0.9913793103448276,
+              "difference_pp": 0.8620689655172376
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.5454016762580982,
+          "positive_strata": 7
+        },
+        {
+          "marker": "Tyrobp",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 8,
+              "n_neg": 278,
+              "detection_pos": 0.75,
+              "detection_neg": 0.7230215827338129,
+              "difference_pp": 2.6978417266187105
+            },
+            {
+              "n_pos": 17,
+              "n_neg": 259,
+              "detection_pos": 1,
+              "detection_neg": 0.9884169884169884,
+              "difference_pp": 1.158301158301156
+            },
+            {
+              "n_pos": 21,
+              "n_neg": 248,
+              "detection_pos": 1,
+              "detection_neg": 0.9919354838709677,
+              "difference_pp": 0.8064516129032251
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 228,
+              "detection_pos": 1,
+              "detection_neg": 0.9868421052631579,
+              "difference_pp": 1.3157894736842146
+            },
+            {
+              "n_pos": 28,
+              "n_neg": 233,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 36,
+              "n_neg": 218,
+              "detection_pos": 1,
+              "detection_neg": 0.9908256880733946,
+              "difference_pp": 0.917431192660545
+            },
+            {
+              "n_pos": 32,
+              "n_neg": 224,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 50,
+              "n_neg": 206,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 70,
+              "n_neg": 175,
+              "detection_pos": 1,
+              "detection_neg": 0.9942857142857143,
+              "difference_pp": 0.5714285714285672
+            },
+            {
+              "n_pos": 114,
+              "n_neg": 116,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.7467243735596417,
+          "positive_strata": 6
+        },
+        {
+          "marker": "Ccr2",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 8,
+              "n_neg": 278,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 17,
+              "n_neg": 259,
+              "detection_pos": 0,
+              "detection_neg": 0.003861003861003861,
+              "difference_pp": -0.3861003861003861
+            },
+            {
+              "n_pos": 21,
+              "n_neg": 248,
+              "detection_pos": 0.047619047619047616,
+              "detection_neg": 0.016129032258064516,
+              "difference_pp": 3.14900153609831
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 228,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 28,
+              "n_neg": 233,
+              "detection_pos": 0.03571428571428571,
+              "detection_neg": 0.02145922746781116,
+              "difference_pp": 1.4255058246474555
+            },
+            {
+              "n_pos": 36,
+              "n_neg": 218,
+              "detection_pos": 0,
+              "detection_neg": 0.013761467889908258,
+              "difference_pp": -1.3761467889908259
+            },
+            {
+              "n_pos": 32,
+              "n_neg": 224,
+              "detection_pos": 0.03125,
+              "detection_neg": 0.004464285714285714,
+              "difference_pp": 2.678571428571429
+            },
+            {
+              "n_pos": 50,
+              "n_neg": 206,
+              "detection_pos": 0.02,
+              "detection_neg": 0.019417475728155338,
+              "difference_pp": 0.05825242718446623
+            },
+            {
+              "n_pos": 70,
+              "n_neg": 175,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 114,
+              "n_neg": 116,
+              "detection_pos": 0.07017543859649122,
+              "detection_neg": 0.0603448275862069,
+              "difference_pp": 0.9830611010284325
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.6532145142438882,
+          "positive_strata": 5
+        },
+        {
+          "marker": "Mrc1",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 8,
+              "n_neg": 278,
+              "detection_pos": 0,
+              "detection_neg": 0.06474820143884892,
+              "difference_pp": -6.474820143884892
+            },
+            {
+              "n_pos": 17,
+              "n_neg": 259,
+              "detection_pos": 0.29411764705882354,
+              "detection_neg": 0.11583011583011583,
+              "difference_pp": 17.828753122870772
+            },
+            {
+              "n_pos": 21,
+              "n_neg": 248,
+              "detection_pos": 0.09523809523809523,
+              "detection_neg": 0.13709677419354838,
+              "difference_pp": -4.185867895545314
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 228,
+              "detection_pos": 0.16666666666666666,
+              "detection_neg": 0.15350877192982457,
+              "difference_pp": 1.315789473684209
+            },
+            {
+              "n_pos": 28,
+              "n_neg": 233,
+              "detection_pos": 0.14285714285714285,
+              "detection_neg": 0.14163090128755365,
+              "difference_pp": 0.12262415695891982
+            },
+            {
+              "n_pos": 36,
+              "n_neg": 218,
+              "detection_pos": 0.19444444444444445,
+              "detection_neg": 0.1926605504587156,
+              "difference_pp": 0.17838939857288405
+            },
+            {
+              "n_pos": 32,
+              "n_neg": 224,
+              "detection_pos": 0.25,
+              "detection_neg": 0.16964285714285715,
+              "difference_pp": 8.035714285714285
+            },
+            {
+              "n_pos": 50,
+              "n_neg": 206,
+              "detection_pos": 0.38,
+              "detection_neg": 0.1941747572815534,
+              "difference_pp": 18.58252427184466
+            },
+            {
+              "n_pos": 70,
+              "n_neg": 175,
+              "detection_pos": 0.2857142857142857,
+              "detection_neg": 0.25142857142857145,
+              "difference_pp": 3.4285714285714253
+            },
+            {
+              "n_pos": 114,
+              "n_neg": 116,
+              "detection_pos": 0.49122807017543857,
+              "detection_neg": 0.3103448275862069,
+              "difference_pp": 18.088324258923166
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 5.692000235771011,
+          "positive_strata": 8
+        },
+        {
+          "marker": "Gpr55",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 8,
+              "n_neg": 278,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 17,
+              "n_neg": 259,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 21,
+              "n_neg": 248,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 228,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 28,
+              "n_neg": 233,
+              "detection_pos": 0,
+              "detection_neg": 0.004291845493562232,
+              "difference_pp": -0.4291845493562232
+            },
+            {
+              "n_pos": 36,
+              "n_neg": 218,
+              "detection_pos": 0,
+              "detection_neg": 0.009174311926605505,
+              "difference_pp": -0.9174311926605505
+            },
+            {
+              "n_pos": 32,
+              "n_neg": 224,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 50,
+              "n_neg": 206,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 70,
+              "n_neg": 175,
+              "detection_pos": 0,
+              "detection_neg": 0.011428571428571429,
+              "difference_pp": -1.1428571428571428
+            },
+            {
+              "n_pos": 114,
+              "n_neg": 116,
+              "detection_pos": 0,
+              "detection_neg": 0.008620689655172414,
+              "difference_pp": -0.8620689655172413
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -0.33515418503911576,
+          "positive_strata": 0
+        }
+      ]
+    },
+    "KO": {
+      "qc_columns": 2716,
+      "results": [
+        {
+          "marker": "P2ry12",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 28,
+              "n_neg": 244,
+              "detection_pos": 0.8214285714285714,
+              "detection_neg": 0.7090163934426229,
+              "difference_pp": 11.24121779859485
+            },
+            {
+              "n_pos": 63,
+              "n_neg": 209,
+              "detection_pos": 0.9841269841269841,
+              "detection_neg": 0.9521531100478469,
+              "difference_pp": 3.197387407913721
+            },
+            {
+              "n_pos": 74,
+              "n_neg": 198,
+              "detection_pos": 1,
+              "detection_neg": 0.98989898989899,
+              "difference_pp": 1.0101010101010055
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 191,
+              "detection_pos": 1,
+              "detection_neg": 0.9842931937172775,
+              "difference_pp": 1.5706806282722474
+            },
+            {
+              "n_pos": 95,
+              "n_neg": 177,
+              "detection_pos": 1,
+              "detection_neg": 0.9887005649717514,
+              "difference_pp": 1.1299435028248594
+            },
+            {
+              "n_pos": 100,
+              "n_neg": 172,
+              "detection_pos": 0.99,
+              "detection_neg": 0.9593023255813954,
+              "difference_pp": 3.0697674418604604
+            },
+            {
+              "n_pos": 102,
+              "n_neg": 169,
+              "detection_pos": 1,
+              "detection_neg": 0.9881656804733728,
+              "difference_pp": 1.1834319526627168
+            },
+            {
+              "n_pos": 112,
+              "n_neg": 159,
+              "detection_pos": 1,
+              "detection_neg": 0.9622641509433962,
+              "difference_pp": 3.7735849056603765
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 121,
+              "detection_pos": 0.9866666666666667,
+              "detection_neg": 0.9752066115702479,
+              "difference_pp": 1.1460055096418786
+            },
+            {
+              "n_pos": 196,
+              "n_neg": 75,
+              "detection_pos": 1,
+              "detection_neg": 0.9866666666666667,
+              "difference_pp": 1.3333333333333308
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 2.8655453490865446,
+          "positive_strata": 10
+        },
+        {
+          "marker": "Tmem119",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 28,
+              "n_neg": 244,
+              "detection_pos": 0.5,
+              "detection_neg": 0.5081967213114754,
+              "difference_pp": -0.8196721311475419
+            },
+            {
+              "n_pos": 63,
+              "n_neg": 209,
+              "detection_pos": 0.9047619047619048,
+              "detection_neg": 0.9138755980861244,
+              "difference_pp": -0.9113693324219629
+            },
+            {
+              "n_pos": 74,
+              "n_neg": 198,
+              "detection_pos": 0.972972972972973,
+              "detection_neg": 0.9797979797979798,
+              "difference_pp": -0.6825006825006752
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 191,
+              "detection_pos": 0.9629629629629629,
+              "detection_neg": 0.9633507853403142,
+              "difference_pp": -0.03878223773512435
+            },
+            {
+              "n_pos": 95,
+              "n_neg": 177,
+              "detection_pos": 0.9894736842105263,
+              "detection_neg": 0.9717514124293786,
+              "difference_pp": 1.7722271781147714
+            },
+            {
+              "n_pos": 100,
+              "n_neg": 172,
+              "detection_pos": 0.96,
+              "detection_neg": 0.9476744186046512,
+              "difference_pp": 1.2325581395348784
+            },
+            {
+              "n_pos": 102,
+              "n_neg": 169,
+              "detection_pos": 0.9705882352941176,
+              "detection_neg": 0.9585798816568047,
+              "difference_pp": 1.2008353637312896
+            },
+            {
+              "n_pos": 112,
+              "n_neg": 159,
+              "detection_pos": 0.9821428571428571,
+              "detection_neg": 0.9622641509433962,
+              "difference_pp": 1.987870619946086
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 121,
+              "detection_pos": 0.9866666666666667,
+              "detection_neg": 0.9669421487603306,
+              "difference_pp": 1.9724517906336114
+            },
+            {
+              "n_pos": 196,
+              "n_neg": 75,
+              "detection_pos": 1,
+              "detection_neg": 0.9866666666666667,
+              "difference_pp": 1.3333333333333308
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.7046952041488662,
+          "positive_strata": 6
+        },
+        {
+          "marker": "Sall1",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 28,
+              "n_neg": 244,
+              "detection_pos": 0.4642857142857143,
+              "detection_neg": 0.4016393442622951,
+              "difference_pp": 6.264637002341922
+            },
+            {
+              "n_pos": 63,
+              "n_neg": 209,
+              "detection_pos": 0.7936507936507936,
+              "detection_neg": 0.7464114832535885,
+              "difference_pp": 4.723931039720508
+            },
+            {
+              "n_pos": 74,
+              "n_neg": 198,
+              "detection_pos": 0.8783783783783784,
+              "detection_neg": 0.8585858585858586,
+              "difference_pp": 1.9792519792519836
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 191,
+              "detection_pos": 0.8765432098765432,
+              "detection_neg": 0.8638743455497382,
+              "difference_pp": 1.266886432680503
+            },
+            {
+              "n_pos": 95,
+              "n_neg": 177,
+              "detection_pos": 0.8736842105263158,
+              "detection_neg": 0.8587570621468926,
+              "difference_pp": 1.4927148379423216
+            },
+            {
+              "n_pos": 100,
+              "n_neg": 172,
+              "detection_pos": 0.97,
+              "detection_neg": 0.8662790697674418,
+              "difference_pp": 10.372093023255813
+            },
+            {
+              "n_pos": 102,
+              "n_neg": 169,
+              "detection_pos": 0.9411764705882353,
+              "detection_neg": 0.9112426035502958,
+              "difference_pp": 2.9933867037939432
+            },
+            {
+              "n_pos": 112,
+              "n_neg": 159,
+              "detection_pos": 0.9285714285714286,
+              "detection_neg": 0.8867924528301887,
+              "difference_pp": 4.17789757412399
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 121,
+              "detection_pos": 0.94,
+              "detection_neg": 0.8925619834710744,
+              "difference_pp": 4.743801652892554
+            },
+            {
+              "n_pos": 196,
+              "n_neg": 75,
+              "detection_pos": 0.9795918367346939,
+              "detection_neg": 1,
+              "difference_pp": -2.0408163265306145
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 3.5973783919472924,
+          "positive_strata": 9
+        },
+        {
+          "marker": "Hexb",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 28,
+              "n_neg": 244,
+              "detection_pos": 0.8571428571428571,
+              "detection_neg": 0.9508196721311475,
+              "difference_pp": -9.36768149882904
+            },
+            {
+              "n_pos": 63,
+              "n_neg": 209,
+              "detection_pos": 0.9841269841269841,
+              "detection_neg": 0.9904306220095693,
+              "difference_pp": -0.6303637882585256
+            },
+            {
+              "n_pos": 74,
+              "n_neg": 198,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 191,
+              "detection_pos": 1,
+              "detection_neg": 0.9895287958115183,
+              "difference_pp": 1.0471204188481686
+            },
+            {
+              "n_pos": 95,
+              "n_neg": 177,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 100,
+              "n_neg": 172,
+              "detection_pos": 1,
+              "detection_neg": 0.9941860465116279,
+              "difference_pp": 0.5813953488372103
+            },
+            {
+              "n_pos": 102,
+              "n_neg": 169,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 112,
+              "n_neg": 159,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 121,
+              "detection_pos": 1,
+              "detection_neg": 0.9917355371900827,
+              "difference_pp": 0.8264462809917328
+            },
+            {
+              "n_pos": 196,
+              "n_neg": 75,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -0.7543083238410454,
+          "positive_strata": 3
+        },
+        {
+          "marker": "Gpr34",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 28,
+              "n_neg": 244,
+              "detection_pos": 0.21428571428571427,
+              "detection_neg": 0.36065573770491804,
+              "difference_pp": -14.637002341920377
+            },
+            {
+              "n_pos": 63,
+              "n_neg": 209,
+              "detection_pos": 0.746031746031746,
+              "detection_neg": 0.7607655502392344,
+              "difference_pp": -1.4733804207488377
+            },
+            {
+              "n_pos": 74,
+              "n_neg": 198,
+              "detection_pos": 0.8513513513513513,
+              "detection_neg": 0.8383838383838383,
+              "difference_pp": 1.2967512967512973
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 191,
+              "detection_pos": 0.8888888888888888,
+              "detection_neg": 0.8795811518324608,
+              "difference_pp": 0.9307737056428067
+            },
+            {
+              "n_pos": 95,
+              "n_neg": 177,
+              "detection_pos": 0.8842105263157894,
+              "detection_neg": 0.864406779661017,
+              "difference_pp": 1.980374665477247
+            },
+            {
+              "n_pos": 100,
+              "n_neg": 172,
+              "detection_pos": 0.9,
+              "detection_neg": 0.8081395348837209,
+              "difference_pp": 9.18604651162791
+            },
+            {
+              "n_pos": 102,
+              "n_neg": 169,
+              "detection_pos": 0.8823529411764706,
+              "detection_neg": 0.8698224852071006,
+              "difference_pp": 1.253045596936997
+            },
+            {
+              "n_pos": 112,
+              "n_neg": 159,
+              "detection_pos": 0.8839285714285714,
+              "detection_neg": 0.8742138364779874,
+              "difference_pp": 0.9714734950583948
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 121,
+              "detection_pos": 0.8733333333333333,
+              "detection_neg": 0.8429752066115702,
+              "difference_pp": 3.035812672176308
+            },
+            {
+              "n_pos": 196,
+              "n_neg": 75,
+              "detection_pos": 0.9948979591836735,
+              "detection_neg": 0.96,
+              "difference_pp": 3.4897959183673555
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.6033691099369103,
+          "positive_strata": 8
+        },
+        {
+          "marker": "Apoe",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 28,
+              "n_neg": 244,
+              "detection_pos": 0.6428571428571429,
+              "detection_neg": 0.5901639344262295,
+              "difference_pp": 5.269320843091341
+            },
+            {
+              "n_pos": 63,
+              "n_neg": 209,
+              "detection_pos": 0.8571428571428571,
+              "detection_neg": 0.8421052631578947,
+              "difference_pp": 1.5037593984962405
+            },
+            {
+              "n_pos": 74,
+              "n_neg": 198,
+              "detection_pos": 0.8108108108108109,
+              "detection_neg": 0.8232323232323232,
+              "difference_pp": -1.2421512421512348
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 191,
+              "detection_pos": 0.8641975308641975,
+              "detection_neg": 0.8691099476439791,
+              "difference_pp": -0.4912416779781603
+            },
+            {
+              "n_pos": 95,
+              "n_neg": 177,
+              "detection_pos": 0.9157894736842105,
+              "detection_neg": 0.8418079096045198,
+              "difference_pp": 7.39815640796907
+            },
+            {
+              "n_pos": 100,
+              "n_neg": 172,
+              "detection_pos": 0.93,
+              "detection_neg": 0.8546511627906976,
+              "difference_pp": 7.534883720930241
+            },
+            {
+              "n_pos": 102,
+              "n_neg": 169,
+              "detection_pos": 0.8725490196078431,
+              "detection_neg": 0.9112426035502958,
+              "difference_pp": -3.8693583942452703
+            },
+            {
+              "n_pos": 112,
+              "n_neg": 159,
+              "detection_pos": 0.9375,
+              "detection_neg": 0.8553459119496856,
+              "difference_pp": 8.215408805031444
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 121,
+              "detection_pos": 0.96,
+              "detection_neg": 0.9090909090909091,
+              "difference_pp": 5.09090909090909
+            },
+            {
+              "n_pos": 196,
+              "n_neg": 75,
+              "detection_pos": 0.9795918367346939,
+              "detection_neg": 0.9733333333333334,
+              "difference_pp": 0.6258503401360471
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 3.003553729218881,
+          "positive_strata": 7
+        },
+        {
+          "marker": "Lyz2",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 28,
+              "n_neg": 244,
+              "detection_pos": 0.25,
+              "detection_neg": 0.28688524590163933,
+              "difference_pp": -3.688524590163933
+            },
+            {
+              "n_pos": 63,
+              "n_neg": 209,
+              "detection_pos": 0.6666666666666666,
+              "detection_neg": 0.722488038277512,
+              "difference_pp": -5.582137161084533
+            },
+            {
+              "n_pos": 74,
+              "n_neg": 198,
+              "detection_pos": 0.8378378378378378,
+              "detection_neg": 0.8181818181818182,
+              "difference_pp": 1.9656019656019597
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 191,
+              "detection_pos": 0.9135802469135802,
+              "detection_neg": 0.8691099476439791,
+              "difference_pp": 4.447029926960111
+            },
+            {
+              "n_pos": 95,
+              "n_neg": 177,
+              "detection_pos": 0.9368421052631579,
+              "detection_neg": 0.8926553672316384,
+              "difference_pp": 4.418673803151951
+            },
+            {
+              "n_pos": 100,
+              "n_neg": 172,
+              "detection_pos": 0.9,
+              "detection_neg": 0.8953488372093024,
+              "difference_pp": 0.46511627906976605
+            },
+            {
+              "n_pos": 102,
+              "n_neg": 169,
+              "detection_pos": 0.8921568627450981,
+              "detection_neg": 0.9230769230769231,
+              "difference_pp": -3.092006033182504
+            },
+            {
+              "n_pos": 112,
+              "n_neg": 159,
+              "detection_pos": 0.9732142857142857,
+              "detection_neg": 0.9433962264150944,
+              "difference_pp": 2.9818059299191346
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 121,
+              "detection_pos": 0.94,
+              "detection_neg": 0.9421487603305785,
+              "difference_pp": -0.21487603305785363
+            },
+            {
+              "n_pos": 196,
+              "n_neg": 75,
+              "detection_pos": 1,
+              "detection_neg": 0.96,
+              "difference_pp": 4.0000000000000036
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.5700684087214103,
+          "positive_strata": 6
+        },
+        {
+          "marker": "Aif1",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 28,
+              "n_neg": 244,
+              "detection_pos": 0.25,
+              "detection_neg": 0.3729508196721312,
+              "difference_pp": -12.295081967213118
+            },
+            {
+              "n_pos": 63,
+              "n_neg": 209,
+              "detection_pos": 0.873015873015873,
+              "detection_neg": 0.8373205741626795,
+              "difference_pp": 3.5695298853193558
+            },
+            {
+              "n_pos": 74,
+              "n_neg": 198,
+              "detection_pos": 0.9864864864864865,
+              "detection_neg": 0.9696969696969697,
+              "difference_pp": 1.678951678951679
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 191,
+              "detection_pos": 0.9382716049382716,
+              "detection_neg": 0.9581151832460733,
+              "difference_pp": -1.9843578307801701
+            },
+            {
+              "n_pos": 95,
+              "n_neg": 177,
+              "detection_pos": 1,
+              "detection_neg": 0.9887005649717514,
+              "difference_pp": 1.1299435028248594
+            },
+            {
+              "n_pos": 100,
+              "n_neg": 172,
+              "detection_pos": 0.96,
+              "detection_neg": 0.9767441860465116,
+              "difference_pp": -1.6744186046511622
+            },
+            {
+              "n_pos": 102,
+              "n_neg": 169,
+              "detection_pos": 0.9901960784313726,
+              "detection_neg": 0.9881656804733728,
+              "difference_pp": 0.20303979579997522
+            },
+            {
+              "n_pos": 112,
+              "n_neg": 159,
+              "detection_pos": 1,
+              "detection_neg": 0.9937106918238994,
+              "difference_pp": 0.6289308176100628
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 121,
+              "detection_pos": 1,
+              "detection_neg": 0.9917355371900827,
+              "difference_pp": 0.8264462809917328
+            },
+            {
+              "n_pos": 196,
+              "n_neg": 75,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -0.7917016441146786,
+          "positive_strata": 6
+        },
+        {
+          "marker": "Trem2",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 28,
+              "n_neg": 244,
+              "detection_pos": 0.5357142857142857,
+              "detection_neg": 0.5450819672131147,
+              "difference_pp": -0.936768149882905
+            },
+            {
+              "n_pos": 63,
+              "n_neg": 209,
+              "detection_pos": 0.9682539682539683,
+              "detection_neg": 0.9473684210526315,
+              "difference_pp": 2.088554720133673
+            },
+            {
+              "n_pos": 74,
+              "n_neg": 198,
+              "detection_pos": 1,
+              "detection_neg": 0.9949494949494949,
+              "difference_pp": 0.5050505050505083
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 191,
+              "detection_pos": 1,
+              "detection_neg": 0.9738219895287958,
+              "difference_pp": 2.617801047120416
+            },
+            {
+              "n_pos": 95,
+              "n_neg": 177,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 100,
+              "n_neg": 172,
+              "detection_pos": 1,
+              "detection_neg": 0.9767441860465116,
+              "difference_pp": 2.3255813953488413
+            },
+            {
+              "n_pos": 102,
+              "n_neg": 169,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 112,
+              "n_neg": 159,
+              "detection_pos": 1,
+              "detection_neg": 0.9811320754716981,
+              "difference_pp": 1.8867924528301883
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 121,
+              "detection_pos": 0.9933333333333333,
+              "detection_neg": 0.9834710743801653,
+              "difference_pp": 0.9862258953167946
+            },
+            {
+              "n_pos": 196,
+              "n_neg": 75,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.9473237865917516,
+          "positive_strata": 6
+        },
+        {
+          "marker": "Tyrobp",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 28,
+              "n_neg": 244,
+              "detection_pos": 0.5357142857142857,
+              "detection_neg": 0.5819672131147541,
+              "difference_pp": -4.625292740046838
+            },
+            {
+              "n_pos": 63,
+              "n_neg": 209,
+              "detection_pos": 0.9365079365079365,
+              "detection_neg": 0.9330143540669856,
+              "difference_pp": 0.3493582440950882
+            },
+            {
+              "n_pos": 74,
+              "n_neg": 198,
+              "detection_pos": 1,
+              "detection_neg": 0.98989898989899,
+              "difference_pp": 1.0101010101010055
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 191,
+              "detection_pos": 1,
+              "detection_neg": 0.9895287958115183,
+              "difference_pp": 1.0471204188481686
+            },
+            {
+              "n_pos": 95,
+              "n_neg": 177,
+              "detection_pos": 1,
+              "detection_neg": 0.9943502824858758,
+              "difference_pp": 0.5649717514124242
+            },
+            {
+              "n_pos": 100,
+              "n_neg": 172,
+              "detection_pos": 1,
+              "detection_neg": 0.9825581395348837,
+              "difference_pp": 1.744186046511631
+            },
+            {
+              "n_pos": 102,
+              "n_neg": 169,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 112,
+              "n_neg": 159,
+              "detection_pos": 0.9910714285714286,
+              "detection_neg": 1,
+              "difference_pp": -0.8928571428571397
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 121,
+              "detection_pos": 1,
+              "detection_neg": 0.9917355371900827,
+              "difference_pp": 0.8264462809917328
+            },
+            {
+              "n_pos": 196,
+              "n_neg": 75,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.002403386905607219,
+          "positive_strata": 6
+        },
+        {
+          "marker": "Ccr2",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 28,
+              "n_neg": 244,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 63,
+              "n_neg": 209,
+              "detection_pos": 0,
+              "detection_neg": 0.009569377990430622,
+              "difference_pp": -0.9569377990430622
+            },
+            {
+              "n_pos": 74,
+              "n_neg": 198,
+              "detection_pos": 0.013513513513513514,
+              "detection_neg": 0.005050505050505051,
+              "difference_pp": 0.8463008463008462
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 191,
+              "detection_pos": 0.012345679012345678,
+              "detection_neg": 0,
+              "difference_pp": 1.2345679012345678
+            },
+            {
+              "n_pos": 95,
+              "n_neg": 177,
+              "detection_pos": 0,
+              "detection_neg": 0.011299435028248588,
+              "difference_pp": -1.1299435028248588
+            },
+            {
+              "n_pos": 100,
+              "n_neg": 172,
+              "detection_pos": 0.02,
+              "detection_neg": 0.023255813953488372,
+              "difference_pp": -0.3255813953488371
+            },
+            {
+              "n_pos": 102,
+              "n_neg": 169,
+              "detection_pos": 0.0196078431372549,
+              "detection_neg": 0.011834319526627219,
+              "difference_pp": 0.7773523610627683
+            },
+            {
+              "n_pos": 112,
+              "n_neg": 159,
+              "detection_pos": 0.017857142857142856,
+              "detection_neg": 0.012578616352201259,
+              "difference_pp": 0.5278526504941597
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 121,
+              "detection_pos": 0.04666666666666667,
+              "detection_neg": 0.04132231404958678,
+              "difference_pp": 0.534435261707989
+            },
+            {
+              "n_pos": 196,
+              "n_neg": 75,
+              "detection_pos": 0.061224489795918366,
+              "detection_neg": 0.05333333333333334,
+              "difference_pp": 0.789115646258503
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.2297161969842076,
+          "positive_strata": 6
+        },
+        {
+          "marker": "Mrc1",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 28,
+              "n_neg": 244,
+              "detection_pos": 0,
+              "detection_neg": 0.06147540983606557,
+              "difference_pp": -6.147540983606557
+            },
+            {
+              "n_pos": 63,
+              "n_neg": 209,
+              "detection_pos": 0.07936507936507936,
+              "detection_neg": 0.0861244019138756,
+              "difference_pp": -0.6759322548796243
+            },
+            {
+              "n_pos": 74,
+              "n_neg": 198,
+              "detection_pos": 0.12162162162162163,
+              "detection_neg": 0.10606060606060606,
+              "difference_pp": 1.5561015561015565
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 191,
+              "detection_pos": 0.1728395061728395,
+              "detection_neg": 0.1256544502617801,
+              "difference_pp": 4.71850559110594
+            },
+            {
+              "n_pos": 95,
+              "n_neg": 177,
+              "detection_pos": 0.18947368421052632,
+              "detection_neg": 0.1694915254237288,
+              "difference_pp": 1.9982158786797517
+            },
+            {
+              "n_pos": 100,
+              "n_neg": 172,
+              "detection_pos": 0.11,
+              "detection_neg": 0.16279069767441862,
+              "difference_pp": -5.279069767441862
+            },
+            {
+              "n_pos": 102,
+              "n_neg": 169,
+              "detection_pos": 0.13725490196078433,
+              "detection_neg": 0.17159763313609466,
+              "difference_pp": -3.434273117531034
+            },
+            {
+              "n_pos": 112,
+              "n_neg": 159,
+              "detection_pos": 0.19642857142857142,
+              "detection_neg": 0.15723270440251572,
+              "difference_pp": 3.919586702605571
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 121,
+              "detection_pos": 0.20666666666666667,
+              "detection_neg": 0.23140495867768596,
+              "difference_pp": -2.473829201101929
+            },
+            {
+              "n_pos": 196,
+              "n_neg": 75,
+              "detection_pos": 0.4642857142857143,
+              "detection_neg": 0.37333333333333335,
+              "difference_pp": 9.095238095238095
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.32770024991699065,
+          "positive_strata": 5
+        },
+        {
+          "marker": "Gpr55",
+          "cnr2_threshold": 1,
+          "strata": [
+            {
+              "n_pos": 28,
+              "n_neg": 244,
+              "detection_pos": 0,
+              "detection_neg": 0.004098360655737705,
+              "difference_pp": -0.4098360655737705
+            },
+            {
+              "n_pos": 63,
+              "n_neg": 209,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 74,
+              "n_neg": 198,
+              "detection_pos": 0.013513513513513514,
+              "detection_neg": 0,
+              "difference_pp": 1.3513513513513513
+            },
+            {
+              "n_pos": 81,
+              "n_neg": 191,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 95,
+              "n_neg": 177,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 100,
+              "n_neg": 172,
+              "detection_pos": 0,
+              "detection_neg": 0.005813953488372093,
+              "difference_pp": -0.5813953488372093
+            },
+            {
+              "n_pos": 102,
+              "n_neg": 169,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 112,
+              "n_neg": 159,
+              "detection_pos": 0,
+              "detection_neg": 0.006289308176100629,
+              "difference_pp": -0.628930817610063
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 121,
+              "detection_pos": 0,
+              "detection_neg": 0.024793388429752067,
+              "difference_pp": -2.479338842975207
+            },
+            {
+              "n_pos": 196,
+              "n_neg": 75,
+              "detection_pos": 0,
+              "detection_neg": 0.013333333333333334,
+              "difference_pp": -1.3333333333333335
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -0.40814830569782323,
+          "positive_strata": 1
+        },
+        {
+          "marker": "P2ry12",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 2,
+              "n_neg": 244,
+              "detection_pos": 1,
+              "detection_neg": 0.7090163934426229,
+              "difference_pp": 29.09836065573771
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 209,
+              "detection_pos": 1,
+              "detection_neg": 0.9521531100478469,
+              "difference_pp": 4.784688995215314
+            },
+            {
+              "n_pos": 30,
+              "n_neg": 198,
+              "detection_pos": 1,
+              "detection_neg": 0.98989898989899,
+              "difference_pp": 1.0101010101010055
+            },
+            {
+              "n_pos": 39,
+              "n_neg": 191,
+              "detection_pos": 1,
+              "detection_neg": 0.9842931937172775,
+              "difference_pp": 1.5706806282722474
+            },
+            {
+              "n_pos": 42,
+              "n_neg": 177,
+              "detection_pos": 1,
+              "detection_neg": 0.9887005649717514,
+              "difference_pp": 1.1299435028248594
+            },
+            {
+              "n_pos": 38,
+              "n_neg": 172,
+              "detection_pos": 0.9736842105263158,
+              "detection_neg": 0.9593023255813954,
+              "difference_pp": 1.4381884944920431
+            },
+            {
+              "n_pos": 48,
+              "n_neg": 169,
+              "detection_pos": 1,
+              "detection_neg": 0.9881656804733728,
+              "difference_pp": 1.1834319526627168
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 159,
+              "detection_pos": 1,
+              "detection_neg": 0.9622641509433962,
+              "difference_pp": 3.7735849056603765
+            },
+            {
+              "n_pos": 85,
+              "n_neg": 121,
+              "detection_pos": 1,
+              "detection_neg": 0.9752066115702479,
+              "difference_pp": 2.4793388429752095
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 75,
+              "detection_pos": 1,
+              "detection_neg": 0.9866666666666667,
+              "difference_pp": 1.3333333333333308
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 4.780165232127482,
+          "positive_strata": 10
+        },
+        {
+          "marker": "Tmem119",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 2,
+              "n_neg": 244,
+              "detection_pos": 0.5,
+              "detection_neg": 0.5081967213114754,
+              "difference_pp": -0.8196721311475419
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 209,
+              "detection_pos": 0.875,
+              "detection_neg": 0.9138755980861244,
+              "difference_pp": -3.8875598086124397
+            },
+            {
+              "n_pos": 30,
+              "n_neg": 198,
+              "detection_pos": 0.9666666666666667,
+              "detection_neg": 0.9797979797979798,
+              "difference_pp": -1.3131313131313105
+            },
+            {
+              "n_pos": 39,
+              "n_neg": 191,
+              "detection_pos": 0.9487179487179487,
+              "detection_neg": 0.9633507853403142,
+              "difference_pp": -1.4632836622365475
+            },
+            {
+              "n_pos": 42,
+              "n_neg": 177,
+              "detection_pos": 1,
+              "detection_neg": 0.9717514124293786,
+              "difference_pp": 2.824858757062143
+            },
+            {
+              "n_pos": 38,
+              "n_neg": 172,
+              "detection_pos": 0.9736842105263158,
+              "detection_neg": 0.9476744186046512,
+              "difference_pp": 2.600979192166464
+            },
+            {
+              "n_pos": 48,
+              "n_neg": 169,
+              "detection_pos": 0.9583333333333334,
+              "detection_neg": 0.9585798816568047,
+              "difference_pp": -0.02465483234713739
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 159,
+              "detection_pos": 1,
+              "detection_neg": 0.9622641509433962,
+              "difference_pp": 3.7735849056603765
+            },
+            {
+              "n_pos": 85,
+              "n_neg": 121,
+              "detection_pos": 0.9764705882352941,
+              "detection_neg": 0.9669421487603306,
+              "difference_pp": 0.9528439474963513
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 75,
+              "detection_pos": 1,
+              "detection_neg": 0.9866666666666667,
+              "difference_pp": 1.3333333333333308
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.39772983882436874,
+          "positive_strata": 5
+        },
+        {
+          "marker": "Sall1",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 2,
+              "n_neg": 244,
+              "detection_pos": 0.5,
+              "detection_neg": 0.4016393442622951,
+              "difference_pp": 9.836065573770492
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 209,
+              "detection_pos": 0.7916666666666666,
+              "detection_neg": 0.7464114832535885,
+              "difference_pp": 4.52551834130781
+            },
+            {
+              "n_pos": 30,
+              "n_neg": 198,
+              "detection_pos": 0.8666666666666667,
+              "detection_neg": 0.8585858585858586,
+              "difference_pp": 0.8080808080808133
+            },
+            {
+              "n_pos": 39,
+              "n_neg": 191,
+              "detection_pos": 0.8974358974358975,
+              "detection_neg": 0.8638743455497382,
+              "difference_pp": 3.356155188615928
+            },
+            {
+              "n_pos": 42,
+              "n_neg": 177,
+              "detection_pos": 0.9285714285714286,
+              "detection_neg": 0.8587570621468926,
+              "difference_pp": 6.981436642453598
+            },
+            {
+              "n_pos": 38,
+              "n_neg": 172,
+              "detection_pos": 0.9473684210526315,
+              "detection_neg": 0.8662790697674418,
+              "difference_pp": 8.108935128518969
+            },
+            {
+              "n_pos": 48,
+              "n_neg": 169,
+              "detection_pos": 0.9166666666666666,
+              "detection_neg": 0.9112426035502958,
+              "difference_pp": 0.5424063116370781
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 159,
+              "detection_pos": 0.9818181818181818,
+              "detection_neg": 0.8867924528301887,
+              "difference_pp": 9.502572898799311
+            },
+            {
+              "n_pos": 85,
+              "n_neg": 121,
+              "detection_pos": 0.9529411764705882,
+              "detection_neg": 0.8925619834710744,
+              "difference_pp": 6.037919299951378
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 75,
+              "detection_pos": 0.9733333333333334,
+              "detection_neg": 1,
+              "difference_pp": -2.6666666666666616
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 4.703242352646871,
+          "positive_strata": 9
+        },
+        {
+          "marker": "Hexb",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 2,
+              "n_neg": 244,
+              "detection_pos": 1,
+              "detection_neg": 0.9508196721311475,
+              "difference_pp": 4.918032786885251
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 209,
+              "detection_pos": 1,
+              "detection_neg": 0.9904306220095693,
+              "difference_pp": 0.9569377990430672
+            },
+            {
+              "n_pos": 30,
+              "n_neg": 198,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 39,
+              "n_neg": 191,
+              "detection_pos": 1,
+              "detection_neg": 0.9895287958115183,
+              "difference_pp": 1.0471204188481686
+            },
+            {
+              "n_pos": 42,
+              "n_neg": 177,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 38,
+              "n_neg": 172,
+              "detection_pos": 1,
+              "detection_neg": 0.9941860465116279,
+              "difference_pp": 0.5813953488372103
+            },
+            {
+              "n_pos": 48,
+              "n_neg": 169,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 159,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 85,
+              "n_neg": 121,
+              "detection_pos": 1,
+              "detection_neg": 0.9917355371900827,
+              "difference_pp": 0.8264462809917328
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 75,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.832993263460543,
+          "positive_strata": 5
+        },
+        {
+          "marker": "Gpr34",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 2,
+              "n_neg": 244,
+              "detection_pos": 0.5,
+              "detection_neg": 0.36065573770491804,
+              "difference_pp": 13.934426229508196
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 209,
+              "detection_pos": 0.75,
+              "detection_neg": 0.7607655502392344,
+              "difference_pp": -1.0765550239234423
+            },
+            {
+              "n_pos": 30,
+              "n_neg": 198,
+              "detection_pos": 0.8666666666666667,
+              "detection_neg": 0.8383838383838383,
+              "difference_pp": 2.8282828282828354
+            },
+            {
+              "n_pos": 39,
+              "n_neg": 191,
+              "detection_pos": 0.8974358974358975,
+              "detection_neg": 0.8795811518324608,
+              "difference_pp": 1.7854745603436695
+            },
+            {
+              "n_pos": 42,
+              "n_neg": 177,
+              "detection_pos": 0.8333333333333334,
+              "detection_neg": 0.864406779661017,
+              "difference_pp": -3.1073446327683607
+            },
+            {
+              "n_pos": 38,
+              "n_neg": 172,
+              "detection_pos": 0.9210526315789473,
+              "detection_neg": 0.8081395348837209,
+              "difference_pp": 11.291309669522642
+            },
+            {
+              "n_pos": 48,
+              "n_neg": 169,
+              "detection_pos": 0.8541666666666666,
+              "detection_neg": 0.8698224852071006,
+              "difference_pp": -1.5655818540433963
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 159,
+              "detection_pos": 0.8545454545454545,
+              "detection_neg": 0.8742138364779874,
+              "difference_pp": -1.9668381932532952
+            },
+            {
+              "n_pos": 85,
+              "n_neg": 121,
+              "detection_pos": 0.8941176470588236,
+              "detection_neg": 0.8429752066115702,
+              "difference_pp": 5.114244044725336
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 75,
+              "detection_pos": 0.9933333333333333,
+              "detection_neg": 0.96,
+              "difference_pp": 3.3333333333333326
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 3.0570750961727517,
+          "positive_strata": 6
+        },
+        {
+          "marker": "Apoe",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 2,
+              "n_neg": 244,
+              "detection_pos": 0,
+              "detection_neg": 0.5901639344262295,
+              "difference_pp": -59.01639344262295
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 209,
+              "detection_pos": 0.875,
+              "detection_neg": 0.8421052631578947,
+              "difference_pp": 3.289473684210531
+            },
+            {
+              "n_pos": 30,
+              "n_neg": 198,
+              "detection_pos": 0.8333333333333334,
+              "detection_neg": 0.8232323232323232,
+              "difference_pp": 1.0101010101010166
+            },
+            {
+              "n_pos": 39,
+              "n_neg": 191,
+              "detection_pos": 0.8461538461538461,
+              "detection_neg": 0.8691099476439791,
+              "difference_pp": -2.295610149013294
+            },
+            {
+              "n_pos": 42,
+              "n_neg": 177,
+              "detection_pos": 0.8809523809523809,
+              "detection_neg": 0.8418079096045198,
+              "difference_pp": 3.9144471347861143
+            },
+            {
+              "n_pos": 38,
+              "n_neg": 172,
+              "detection_pos": 0.9210526315789473,
+              "detection_neg": 0.8546511627906976,
+              "difference_pp": 6.640146878824971
+            },
+            {
+              "n_pos": 48,
+              "n_neg": 169,
+              "detection_pos": 0.8541666666666666,
+              "detection_neg": 0.9112426035502958,
+              "difference_pp": -5.7075936883629215
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 159,
+              "detection_pos": 0.9454545454545454,
+              "detection_neg": 0.8553459119496856,
+              "difference_pp": 9.010863350485987
+            },
+            {
+              "n_pos": 85,
+              "n_neg": 121,
+              "detection_pos": 0.9411764705882353,
+              "detection_neg": 0.9090909090909091,
+              "difference_pp": 3.208556149732622
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 75,
+              "detection_pos": 0.98,
+              "detection_neg": 0.9733333333333334,
+              "difference_pp": 0.6666666666666599
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -3.9279342405191264,
+          "positive_strata": 7
+        },
+        {
+          "marker": "Lyz2",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 2,
+              "n_neg": 244,
+              "detection_pos": 0,
+              "detection_neg": 0.28688524590163933,
+              "difference_pp": -28.688524590163933
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 209,
+              "detection_pos": 0.6666666666666666,
+              "detection_neg": 0.722488038277512,
+              "difference_pp": -5.582137161084533
+            },
+            {
+              "n_pos": 30,
+              "n_neg": 198,
+              "detection_pos": 0.9,
+              "detection_neg": 0.8181818181818182,
+              "difference_pp": 8.18181818181818
+            },
+            {
+              "n_pos": 39,
+              "n_neg": 191,
+              "detection_pos": 0.9487179487179487,
+              "detection_neg": 0.8691099476439791,
+              "difference_pp": 7.96080010739696
+            },
+            {
+              "n_pos": 42,
+              "n_neg": 177,
+              "detection_pos": 0.9285714285714286,
+              "detection_neg": 0.8926553672316384,
+              "difference_pp": 3.5916061339790195
+            },
+            {
+              "n_pos": 38,
+              "n_neg": 172,
+              "detection_pos": 0.9210526315789473,
+              "detection_neg": 0.8953488372093024,
+              "difference_pp": 2.5703794369644983
+            },
+            {
+              "n_pos": 48,
+              "n_neg": 169,
+              "detection_pos": 0.9375,
+              "detection_neg": 0.9230769230769231,
+              "difference_pp": 1.4423076923076872
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 159,
+              "detection_pos": 0.9818181818181818,
+              "detection_neg": 0.9433962264150944,
+              "difference_pp": 3.842195540308746
+            },
+            {
+              "n_pos": 85,
+              "n_neg": 121,
+              "detection_pos": 0.9411764705882353,
+              "detection_neg": 0.9421487603305785,
+              "difference_pp": -0.0972289742343202
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 75,
+              "detection_pos": 1,
+              "detection_neg": 0.96,
+              "difference_pp": 4.0000000000000036
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -0.2778783632707694,
+          "positive_strata": 7
+        },
+        {
+          "marker": "Aif1",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 2,
+              "n_neg": 244,
+              "detection_pos": 1,
+              "detection_neg": 0.3729508196721312,
+              "difference_pp": 62.704918032786885
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 209,
+              "detection_pos": 0.7916666666666666,
+              "detection_neg": 0.8373205741626795,
+              "difference_pp": -4.565390749601283
+            },
+            {
+              "n_pos": 30,
+              "n_neg": 198,
+              "detection_pos": 0.9666666666666667,
+              "detection_neg": 0.9696969696969697,
+              "difference_pp": -0.303030303030305
+            },
+            {
+              "n_pos": 39,
+              "n_neg": 191,
+              "detection_pos": 0.8717948717948718,
+              "detection_neg": 0.9581151832460733,
+              "difference_pp": -8.632031145120145
+            },
+            {
+              "n_pos": 42,
+              "n_neg": 177,
+              "detection_pos": 1,
+              "detection_neg": 0.9887005649717514,
+              "difference_pp": 1.1299435028248594
+            },
+            {
+              "n_pos": 38,
+              "n_neg": 172,
+              "detection_pos": 0.9473684210526315,
+              "detection_neg": 0.9767441860465116,
+              "difference_pp": -2.937576499388006
+            },
+            {
+              "n_pos": 48,
+              "n_neg": 169,
+              "detection_pos": 0.9791666666666666,
+              "detection_neg": 0.9881656804733728,
+              "difference_pp": -0.8999013806706202
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 159,
+              "detection_pos": 1,
+              "detection_neg": 0.9937106918238994,
+              "difference_pp": 0.6289308176100628
+            },
+            {
+              "n_pos": 85,
+              "n_neg": 121,
+              "detection_pos": 1,
+              "detection_neg": 0.9917355371900827,
+              "difference_pp": 0.8264462809917328
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 75,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 4.795230855640318,
+          "positive_strata": 4
+        },
+        {
+          "marker": "Trem2",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 2,
+              "n_neg": 244,
+              "detection_pos": 1,
+              "detection_neg": 0.5450819672131147,
+              "difference_pp": 45.49180327868852
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 209,
+              "detection_pos": 0.9583333333333334,
+              "detection_neg": 0.9473684210526315,
+              "difference_pp": 1.0964912280701844
+            },
+            {
+              "n_pos": 30,
+              "n_neg": 198,
+              "detection_pos": 1,
+              "detection_neg": 0.9949494949494949,
+              "difference_pp": 0.5050505050505083
+            },
+            {
+              "n_pos": 39,
+              "n_neg": 191,
+              "detection_pos": 1,
+              "detection_neg": 0.9738219895287958,
+              "difference_pp": 2.617801047120416
+            },
+            {
+              "n_pos": 42,
+              "n_neg": 177,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 38,
+              "n_neg": 172,
+              "detection_pos": 1,
+              "detection_neg": 0.9767441860465116,
+              "difference_pp": 2.3255813953488413
+            },
+            {
+              "n_pos": 48,
+              "n_neg": 169,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 159,
+              "detection_pos": 1,
+              "detection_neg": 0.9811320754716981,
+              "difference_pp": 1.8867924528301883
+            },
+            {
+              "n_pos": 85,
+              "n_neg": 121,
+              "detection_pos": 0.9882352941176471,
+              "detection_neg": 0.9834710743801653,
+              "difference_pp": 0.47642197374817563
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 75,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 5.439994188085683,
+          "positive_strata": 7
+        },
+        {
+          "marker": "Tyrobp",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 2,
+              "n_neg": 244,
+              "detection_pos": 0.5,
+              "detection_neg": 0.5819672131147541,
+              "difference_pp": -8.196721311475407
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 209,
+              "detection_pos": 0.9583333333333334,
+              "detection_neg": 0.9330143540669856,
+              "difference_pp": 2.531897926634774
+            },
+            {
+              "n_pos": 30,
+              "n_neg": 198,
+              "detection_pos": 1,
+              "detection_neg": 0.98989898989899,
+              "difference_pp": 1.0101010101010055
+            },
+            {
+              "n_pos": 39,
+              "n_neg": 191,
+              "detection_pos": 1,
+              "detection_neg": 0.9895287958115183,
+              "difference_pp": 1.0471204188481686
+            },
+            {
+              "n_pos": 42,
+              "n_neg": 177,
+              "detection_pos": 1,
+              "detection_neg": 0.9943502824858758,
+              "difference_pp": 0.5649717514124242
+            },
+            {
+              "n_pos": 38,
+              "n_neg": 172,
+              "detection_pos": 1,
+              "detection_neg": 0.9825581395348837,
+              "difference_pp": 1.744186046511631
+            },
+            {
+              "n_pos": 48,
+              "n_neg": 169,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 159,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 85,
+              "n_neg": 121,
+              "detection_pos": 1,
+              "detection_neg": 0.9917355371900827,
+              "difference_pp": 0.8264462809917328
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 75,
+              "detection_pos": 1,
+              "detection_neg": 1,
+              "difference_pp": 0
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -0.04719978769756712,
+          "positive_strata": 6
+        },
+        {
+          "marker": "Ccr2",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 2,
+              "n_neg": 244,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 209,
+              "detection_pos": 0,
+              "detection_neg": 0.009569377990430622,
+              "difference_pp": -0.9569377990430622
+            },
+            {
+              "n_pos": 30,
+              "n_neg": 198,
+              "detection_pos": 0,
+              "detection_neg": 0.005050505050505051,
+              "difference_pp": -0.5050505050505051
+            },
+            {
+              "n_pos": 39,
+              "n_neg": 191,
+              "detection_pos": 0.02564102564102564,
+              "detection_neg": 0,
+              "difference_pp": 2.564102564102564
+            },
+            {
+              "n_pos": 42,
+              "n_neg": 177,
+              "detection_pos": 0,
+              "detection_neg": 0.011299435028248588,
+              "difference_pp": -1.1299435028248588
+            },
+            {
+              "n_pos": 38,
+              "n_neg": 172,
+              "detection_pos": 0.02631578947368421,
+              "detection_neg": 0.023255813953488372,
+              "difference_pp": 0.30599755201958373
+            },
+            {
+              "n_pos": 48,
+              "n_neg": 169,
+              "detection_pos": 0.020833333333333332,
+              "detection_neg": 0.011834319526627219,
+              "difference_pp": 0.8999013806706113
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 159,
+              "detection_pos": 0.03636363636363636,
+              "detection_neg": 0.012578616352201259,
+              "difference_pp": 2.3785020011435103
+            },
+            {
+              "n_pos": 85,
+              "n_neg": 121,
+              "detection_pos": 0.047058823529411764,
+              "detection_neg": 0.04132231404958678,
+              "difference_pp": 0.5736509479824986
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 75,
+              "detection_pos": 0.06666666666666667,
+              "detection_neg": 0.05333333333333334,
+              "difference_pp": 1.3333333333333328
+            }
+          ],
+          "equal_stratum_mean_difference_pp": 0.5463555972333675,
+          "positive_strata": 6
+        },
+        {
+          "marker": "Mrc1",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 2,
+              "n_neg": 244,
+              "detection_pos": 0,
+              "detection_neg": 0.06147540983606557,
+              "difference_pp": -6.147540983606557
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 209,
+              "detection_pos": 0.125,
+              "detection_neg": 0.0861244019138756,
+              "difference_pp": 3.8875598086124397
+            },
+            {
+              "n_pos": 30,
+              "n_neg": 198,
+              "detection_pos": 0.1,
+              "detection_neg": 0.10606060606060606,
+              "difference_pp": -0.6060606060606057
+            },
+            {
+              "n_pos": 39,
+              "n_neg": 191,
+              "detection_pos": 0.10256410256410256,
+              "detection_neg": 0.1256544502617801,
+              "difference_pp": -2.309034769767754
+            },
+            {
+              "n_pos": 42,
+              "n_neg": 177,
+              "detection_pos": 0.16666666666666666,
+              "detection_neg": 0.1694915254237288,
+              "difference_pp": -0.28248587570621486
+            },
+            {
+              "n_pos": 38,
+              "n_neg": 172,
+              "detection_pos": 0.10526315789473684,
+              "detection_neg": 0.16279069767441862,
+              "difference_pp": -5.752753977968178
+            },
+            {
+              "n_pos": 48,
+              "n_neg": 169,
+              "detection_pos": 0.125,
+              "detection_neg": 0.17159763313609466,
+              "difference_pp": -4.659763313609466
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 159,
+              "detection_pos": 0.16363636363636364,
+              "detection_neg": 0.15723270440251572,
+              "difference_pp": 0.6403659233847919
+            },
+            {
+              "n_pos": 85,
+              "n_neg": 121,
+              "detection_pos": 0.17647058823529413,
+              "detection_neg": 0.23140495867768596,
+              "difference_pp": -5.493437044239183
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 75,
+              "detection_pos": 0.49333333333333335,
+              "detection_neg": 0.37333333333333335,
+              "difference_pp": 12
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -0.8723150838960727,
+          "positive_strata": 3
+        },
+        {
+          "marker": "Gpr55",
+          "cnr2_threshold": 2,
+          "strata": [
+            {
+              "n_pos": 2,
+              "n_neg": 244,
+              "detection_pos": 0,
+              "detection_neg": 0.004098360655737705,
+              "difference_pp": -0.4098360655737705
+            },
+            {
+              "n_pos": 24,
+              "n_neg": 209,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 30,
+              "n_neg": 198,
+              "detection_pos": 0.03333333333333333,
+              "detection_neg": 0,
+              "difference_pp": 3.3333333333333335
+            },
+            {
+              "n_pos": 39,
+              "n_neg": 191,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 42,
+              "n_neg": 177,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 38,
+              "n_neg": 172,
+              "detection_pos": 0,
+              "detection_neg": 0.005813953488372093,
+              "difference_pp": -0.5813953488372093
+            },
+            {
+              "n_pos": 48,
+              "n_neg": 169,
+              "detection_pos": 0,
+              "detection_neg": 0,
+              "difference_pp": 0
+            },
+            {
+              "n_pos": 55,
+              "n_neg": 159,
+              "detection_pos": 0,
+              "detection_neg": 0.006289308176100629,
+              "difference_pp": -0.628930817610063
+            },
+            {
+              "n_pos": 85,
+              "n_neg": 121,
+              "detection_pos": 0,
+              "detection_neg": 0.024793388429752067,
+              "difference_pp": -2.479338842975207
+            },
+            {
+              "n_pos": 150,
+              "n_neg": 75,
+              "detection_pos": 0,
+              "detection_neg": 0.013333333333333334,
+              "difference_pp": -1.3333333333333335
+            }
+          ],
+          "equal_stratum_mean_difference_pp": -0.20995010749962492,
+          "positive_strata": 1
+        }
+      ]
+    }
+  },
+  "limitations": "Descriptive within-library detection contrasts in ten depth strata; no independent biological replicates, no p-values, no causal or contamination inference. Cnr2 counts removed from depth variable; residual depth and cell-state confounding remain."
+}
