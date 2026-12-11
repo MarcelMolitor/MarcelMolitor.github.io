@@ -1,0 +1,173 @@
+{
+  "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE267529",
+  "matrix_sha256": "940e630b29e9f60930a179f75ac651be648a9193f83eef527adeec04af7c5ff6",
+  "source_audit_blob": "19915dd198abb79a8e97e7f4df38a2cad0e743d3",
+  "series_design_verified": true,
+  "individual_description_spot_checks": 5,
+  "full_individual_metadata_verified": false,
+  "biological_independence_verified": false,
+  "inference_authorized": false,
+  "rows": [
+    {
+      "column": "O-F-1_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268247",
+      "age_months": 25,
+      "sex": "female",
+      "mouse_number": 1,
+      "individual_description_checked": true
+    },
+    {
+      "column": "O-F-2_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268248",
+      "age_months": 25,
+      "sex": "female",
+      "mouse_number": 2,
+      "individual_description_checked": false
+    },
+    {
+      "column": "O-F-3_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268249",
+      "age_months": 25,
+      "sex": "female",
+      "mouse_number": 3,
+      "individual_description_checked": true
+    },
+    {
+      "column": "O-F-4_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268250",
+      "age_months": 25,
+      "sex": "female",
+      "mouse_number": 4,
+      "individual_description_checked": false
+    },
+    {
+      "column": "O-F-5_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268251",
+      "age_months": 25,
+      "sex": "female",
+      "mouse_number": 5,
+      "individual_description_checked": false
+    },
+    {
+      "column": "O-M-1_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268252",
+      "age_months": 25,
+      "sex": "male",
+      "mouse_number": 1,
+      "individual_description_checked": true
+    },
+    {
+      "column": "O-M-2_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268253",
+      "age_months": 25,
+      "sex": "male",
+      "mouse_number": 2,
+      "individual_description_checked": false
+    },
+    {
+      "column": "O-M-3_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268254",
+      "age_months": 25,
+      "sex": "male",
+      "mouse_number": 3,
+      "individual_description_checked": false
+    },
+    {
+      "column": "O-M-4_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268255",
+      "age_months": 25,
+      "sex": "male",
+      "mouse_number": 4,
+      "individual_description_checked": false
+    },
+    {
+      "column": "O-M-5_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268256",
+      "age_months": 25,
+      "sex": "male",
+      "mouse_number": 5,
+      "individual_description_checked": false
+    },
+    {
+      "column": "Y-F-1_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268257",
+      "age_months": 4,
+      "sex": "female",
+      "mouse_number": 1,
+      "individual_description_checked": false
+    },
+    {
+      "column": "Y-F-2_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268258",
+      "age_months": 4,
+      "sex": "female",
+      "mouse_number": 2,
+      "individual_description_checked": false
+    },
+    {
+      "column": "Y-F-3_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268259",
+      "age_months": 4,
+      "sex": "female",
+      "mouse_number": 3,
+      "individual_description_checked": false
+    },
+    {
+      "column": "Y-F-4_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268260",
+      "age_months": 4,
+      "sex": "female",
+      "mouse_number": 4,
+      "individual_description_checked": false
+    },
+    {
+      "column": "Y-F-5_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268261",
+      "age_months": 4,
+      "sex": "female",
+      "mouse_number": 5,
+      "individual_description_checked": false
+    },
+    {
+      "column": "Y-M-1_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268262",
+      "age_months": 4,
+      "sex": "male",
+      "mouse_number": 1,
+      "individual_description_checked": true
+    },
+    {
+      "column": "Y-M-2_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268263",
+      "age_months": 4,
+      "sex": "male",
+      "mouse_number": 2,
+      "individual_description_checked": false
+    },
+    {
+      "column": "Y-M-3_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268264",
+      "age_months": 4,
+      "sex": "male",
+      "mouse_number": 3,
+      "individual_description_checked": false
+    },
+    {
+      "column": "Y-M-4_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268265",
+      "age_months": 4,
+      "sex": "male",
+      "mouse_number": 4,
+      "individual_description_checked": false
+    },
+    {
+      "column": "Y-M-5_R1_trimmed.genes.results",
+      "geo_accession": "GSM8268266",
+      "age_months": 4,
+      "sex": "male",
+      "mouse_number": 5,
+      "individual_description_checked": true
+    }
+  ],
+  "limitations": "Mapping inferred from matching group and mouse number in GEO series and matrix header; five individual descriptions verified via public search results. Batch and all individual identifiers still require audit."
+}
