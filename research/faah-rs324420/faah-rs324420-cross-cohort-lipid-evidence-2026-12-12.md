@@ -106,3 +106,24 @@ The exploratory AZGP1 knockout/rescue observation in the user's cellular work is
 ## Status and rights
 
 Internal literature synthesis only. No raw cohort data were downloaded or reanalyzed; no meta-analysis, new p-value, causal inference or independent validation was performed. No public claim, journal submission or external contact was made. Third-party study data and summary statistics retain their respective source terms.
+
+
+## Addendum — population-specific LD retrieval checkpoint (2026-12-12)
+
+### What is verified
+The current Ensembl REST documentation confirms two relevant routes:
+- `GET /info/variation/populations/homo_sapiens?filter=LD` to enumerate populations for which LD data are available.
+- `GET /ld/human/pairwise/:id1/:id2` to calculate pairwise LD, with an optional `population_name` parameter. The documented output includes `population_name`, `variation1`, `variation2`, `r2`, and `d_prime`.
+
+### What was attempted and what remains unknown
+The live Ensembl API URLs could not be retrieved through the current research-access route in this session. Therefore no new LD values for rs324420–rs2295632 were obtained. In particular, do not report CEU, EUR, AFR, AMR, EAS, or SAS values based on an unexecuted request.
+
+### Next reproducible procedure
+1. Retrieve the current Ensembl LD-capable population list rather than assuming legacy 1000 Genomes population IDs.
+2. Select clearly labeled population panels (e.g. CEU/FIN/GBR/IBS/TSI only where available, and separately AFR/AMR/EAS/SAS comparison panels).
+3. Query rs324420 against rs2295632 and, after variant normalization, other common FAAH-region variants.
+4. Save the unmodified API response, request URL, retrieval date, reference assembly/panel metadata, r2 and D-prime.
+5. Keep the published German-family r2=0.69 as a cohort-specific literature observation, not a proxy for any 1000 Genomes population or the metabolic cohorts in the evidence table.
+
+### Interpretation boundary
+LD is population-panel-specific and measures correlation between alleles, not functional causality. Even a high r2 in a reference panel would not prove the same LD in the British family, HCHS/SOL, ARIC, JHS, or CRIC cohorts. Cohort-level genotype data or a matching cohort reference panel would be needed for that.
