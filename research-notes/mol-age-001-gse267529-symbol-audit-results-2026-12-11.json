@@ -1,0 +1,128 @@
+{
+  "source_run": 48755290886,
+  "panel_identifiers": {
+    "Cnr1": [
+      "ENSMUSG00000044288.6_Cnr1"
+    ],
+    "Cnr2": [
+      "ENSMUSG00000062585.11_Cnr2"
+    ],
+    "Dagla": [
+      "ENSMUSG00000035735.10_Dagla"
+    ],
+    "Daglb": [
+      "ENSMUSG00000039206.13_Daglb"
+    ],
+    "Napepld": [
+      "ENSMUSG00000044968.16_Napepld"
+    ],
+    "Faah": [
+      "ENSMUSG00000034171.13_Faah"
+    ],
+    "Mgll": [
+      "ENSMUSG00000033174.17_Mgll"
+    ],
+    "Abhd6": [
+      "ENSMUSG00000025277.14_Abhd6"
+    ],
+    "Abhd12": [
+      "ENSMUSG00000032046.15_Abhd12"
+    ]
+  },
+  "unique_panel_genes": 9,
+  "unparsed_gene_labels": 92,
+  "duplicate_ensembl_ids": 0,
+  "column_mapping": {
+    "O-F-1_R1_trimmed.genes.results": {
+      "gsm": "GSM8268247",
+      "title": "hippocampal microglia, old female, 25 mon, mouse #1"
+    },
+    "O-F-2_R1_trimmed.genes.results": {
+      "gsm": "GSM8268248",
+      "title": "hippocampal microglia, old female, 25 mon, mouse #2"
+    },
+    "O-F-3_R1_trimmed.genes.results": {
+      "gsm": "GSM8268249",
+      "title": "hippocampal microglia, old female, 25 mon, mouse #3"
+    },
+    "O-F-4_R1_trimmed.genes.results": {
+      "gsm": "GSM8268250",
+      "title": "hippocampal microglia, old female, 25 mon, mouse #4"
+    },
+    "O-F-5_R1_trimmed.genes.results": {
+      "gsm": "GSM8268251",
+      "title": "hippocampal microglia, old female, 25 mon, mouse #5"
+    },
+    "O-M-1_R1_trimmed.genes.results": {
+      "gsm": "GSM8268252",
+      "title": "hippocampal microglia, old male, 25 mon, mouse #1"
+    },
+    "O-M-2_R1_trimmed.genes.results": {
+      "gsm": "GSM8268253",
+      "title": "hippocampal microglia, old male, 25 mon, mouse #2"
+    },
+    "O-M-3_R1_trimmed.genes.results": {
+      "gsm": "GSM8268254",
+      "title": "hippocampal microglia, old male, 25 mon, mouse #3"
+    },
+    "O-M-4_R1_trimmed.genes.results": {
+      "gsm": "GSM8268255",
+      "title": "hippocampal microglia, old male, 25 mon, mouse #4"
+    },
+    "O-M-5_R1_trimmed.genes.results": {
+      "gsm": "GSM8268256",
+      "title": "hippocampal microglia, old male, 25 mon, mouse #5"
+    },
+    "Y-F-1_R1_trimmed.genes.results": {
+      "gsm": "GSM8268257",
+      "title": "hippocampal microglia, young female, 4mon, mouse #1"
+    },
+    "Y-F-2_R1_trimmed.genes.results": {
+      "gsm": "GSM8268258",
+      "title": "hippocampal microglia, young female, 4mon, mouse #2"
+    },
+    "Y-F-3_R1_trimmed.genes.results": {
+      "gsm": "GSM8268259",
+      "title": "hippocampal microglia, young female, 4mon, mouse #3"
+    },
+    "Y-F-4_R1_trimmed.genes.results": {
+      "gsm": "GSM8268260",
+      "title": "hippocampal microglia, young female, 4mon, mouse #4"
+    },
+    "Y-F-5_R1_trimmed.genes.results": {
+      "gsm": "GSM8268261",
+      "title": "hippocampal microglia, young female, 4mon, mouse #5"
+    },
+    "Y-M-1_R1_trimmed.genes.results": {
+      "gsm": "GSM8268262",
+      "title": "hippocampal microglia, young male, 4 mon, mouse #1"
+    },
+    "Y-M-2_R1_trimmed.genes.results": {
+      "gsm": "GSM8268263",
+      "title": "hippocampal microglia, young male, 4 mon, mouse #2"
+    },
+    "Y-M-3_R1_trimmed.genes.results": {
+      "gsm": "GSM8268264",
+      "title": "hippocampal microglia, young male, 4 mon, mouse #3"
+    },
+    "Y-M-4_R1_trimmed.genes.results": {
+      "gsm": "GSM8268265",
+      "title": "hippocampal microglia, young male, 4 mon, mouse #4"
+    },
+    "Y-M-5_R1_trimmed.genes.results": {
+      "gsm": "GSM8268266",
+      "title": "hippocampal microglia, young male, 4 mon, mouse #5"
+    }
+  },
+  "provenance": [
+    "!Series_overall_design = mRNA profiles (bulk RNAseq) of hippocampal microglia isolated from healthy young (4-month) and old (25-month) mice of both sexes (4 groups, 5 mice per group).",
+    "!Sample_extract_protocol_ch1 = Total RNA was extracted using RNeasy Plus Micro kit (QIAGEN).",
+    "!Sample_extract_protocol_ch1 = The SMART-Seq V4 Ultra Low RNA Input Kit for Sequencing (Takara Bio USA, Inc., Mountain View, CA) was used for reverse transcription and generation of double stranded cDNA for subsequent library preparation using the Nextera XT Library Preparation kit (Illumina, San Diego, CA).",
+    "!Sample_data_processing = Indexed libraries were pooled and cleaned up, and the pooled library size was verified on a 2100 Bioanalyzer (Agilent Technologies, Santa Clara, CA) and quantified via Qubit (Thermo Fisher Scientific).",
+    "!Sample_data_processing = Sample libraries were sequenced on a NovaSeq 6000 (Illumina) with a 1x75 bp read length and coverage of over 30M reads/sample.",
+    "!Sample_data_processing = Sequence reads were aligned to the mouse reference genome (mm10) using STAR (v.2.7.7a).",
+    "!Sample_data_processing = Assembly: mm10",
+    "!Sample_data_processing = Supplementary files format and content: Tab-delimited csv file incudes raw counts for each sample"
+  ],
+  "limitation": "Mapping based on matching explicit title and filename labels; independent original batch audit still required. No expression outcomes inspected."
+}
