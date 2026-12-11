@@ -278,3 +278,51 @@ for(let q of [.1,.3,.5,.7,.9])for(let ka of [1,6,12.6,16.9,23.7,40,100]){
 console.log({n,deg,maxerr});
 ```
 Deutsch: Identische Ausgangskonzentrationen und lokale Erholungsraten können verschiedene FAAH- und alternative Abbaukonfigurationen verbergen. Im idealisierten Zweipfadmodell kann zusätzliche Information über die Krümmung der Wildtyp-Abbaufunktion die Parameter rechnerisch identifizierbar machen, sofern die genannten Voraussetzungen erfüllt sind. Kein direkter Nachweis eines Genotypeffekts. Die gesichteten Zeitreihen sind nicht als direkte Validierung geeignet; eine spezifische Neuheitsprüfung bleibt offen. Nächster Schritt: realistische Messfehler, praktische Identifizierbarkeit und externe Dateneignung prüfen.
+
+## 2026-12-11 extension 8 — practical identifiability noise audit (exploratory)
+
+ID MOL-FAAH-RS324420-NOISE-20261211. AI-assisted synthetic sensitivity analysis, not empirical measurement. Source model extension 7; nominal Sipe 2002 AEA Km values 16.9 and 12.6 µM. Rakers et al. 2012 (DOI 10.1016/j.ab.2011.11.003, PMID 22146559) describe stable-isotope LC–MS/MS FAAH activity measurement; this motivates independent flux measurements but does not supply the baseline flux fraction f or model calibration.
+
+Fix s0=10, f=.5, q=.5, nominal Km values; synthetic Ka values 6,12.6,16,23.7,40,100 µM. Apply independent zero-mean multiplicative Gaussian errors to dW,dT,c, with relative SD .1%, .5%, 1%, 2%; 5,000 draws per condition, deterministic PRNG. These noise levels are illustrative, not estimates of actual assay precision. Compare the unconstrained algebraic curvature inversion with an optimistic comparator given exact f independently. On identical noisy draws the latter uses eA=(dW-f*eW)/(1-f), q=(dT-eA)/(f*(eT-eA)). Valid means 0<eA<1, 0<f<1, 0<=q<1; accurate means valid plus maximum of absolute f and q error and relative Ka error <=.1. Invalid estimates count as failures, not discarded from denominator.
+
+At 1% synthetic error, accurate reconstructions / 5000:
+| Ka (µM) | curvature only | exact f known |
+|---:|---:|---:|
+|6|2829|3518|
+|12.6|13|109|
+|16|4|1041|
+|23.7|375|2235|
+|40|1192|2825|
+|100|1002|2001|
+
+Ka=12.6 is exactly structurally degenerate (eA=eT); noisy apparent estimates within tolerance do not establish identifiability. Ka=16 is near the eA=eW singularity; the curvature formula amplifies error in dW-eW. Exact f removes that singularity but does not resolve eA=eT. At Ka=23.7, exact f improves valid reconstruction from 3142 to 4972 / 5000 and accurate from 375 to 2235 / 5000. The comparator assumes error-free f, an optimistic idealization; actual isotope-based inference must account for substrate compartment, turnover, specificity and uncertainty. No measured assay precision or genotype-specific claim.
+
+Executed code, 120,000 shared noisy draws (two inversions each):
+```js
+let seed=20261211;
+const u=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return(seed+.5)/4294967296};
+const z=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u());
+const s=10,f=.5,q=.5,ew=16.9/26.9,et=12.6/22.6;
+let rows=[];
+for(let ka of [6,12.6,16,23.7,40,100])
+for(let noise of [.001,.005,.01,.02]){
+ let ea=ka/(ka+s),dw=f*ew+(1-f)*ea,dt=f*q*et+(1-f*q)*ea;
+ let c=f*ew*(1-ew)+(1-f)*ea*(1-ea);
+ let counts=[{valid:0,accurate:0},{valid:0,accurate:0}];
+ for(let i=0;i<5000;i++){
+  let w=dw*(1+noise*z()),t=dt*(1+noise*z()),cc=c*(1+noise*z());
+  let ee=(w-cc-ew*w)/(w-ew),ff=(ee-w)/(ee-ew),qq=(t-ee)/(ff*(et-ee));
+  let e2=(w-f*ew)/(1-f),q2=(t-e2)/(f*(et-e2));
+  [[ee,ff,qq],[e2,f,q2]].forEach(([e,F,Q],j)=>{
+   if(e>0&&e<1&&F>0&&F<1&&Q>=0&&Q<1){
+    counts[j].valid++;
+    if(Math.max(Math.abs(F-f),Math.abs(Q-q),Math.abs(s*e/(1-e)/ka-1))<=.1)counts[j].accurate++;
+   }
+  });
+ }
+ rows.push({ka,noise,counts});
+}
+console.log(rows);
+```
+
+Deutsch: Die formal eindeutige Rekonstruktion ist bei verrauschten synthetischen Daten teilweise sehr instabil. Eine unabhängige, in diesem Vergleich idealisiert fehlerfreie Bestimmung des FAAH-Abbauanteils verbessert die Ergebnisse erheblich, beseitigt aber nicht jede strukturelle Mehrdeutigkeit. Keine empirischen Fehlerraten oder nachgewiesene weltweite Neuheit. Priorität: gemeinsame Flux- und Konzentrationszeitreihen statt weiterer rein synthetischer Modelloptimierung; Unsicherheit von f explizit in experimentellen Fits berücksichtigen.
