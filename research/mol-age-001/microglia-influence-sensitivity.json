@@ -1,0 +1,43 @@
+{
+  "source": "buckley-microglia-audit.json",
+  "method": "Exploratory within-batch centered slopes; leave-one-provisional-group-out and alternate detection fraction outcome. No inference, animal mapping not independently verified.",
+  "groups": 28,
+  "genes": [
+    {
+      "gene": "Abhd6",
+      "full": -0.021579045730798364,
+      "loo_min": -0.024829252357435737,
+      "loo_max": -0.01922196791817256,
+      "loo_negative": 28,
+      "detection_fraction_slope": -0.0010089347827737494,
+      "detection_min50": -0.001029293952322968
+    },
+    {
+      "gene": "Mgll",
+      "full": -0.01841395307123735,
+      "loo_min": -0.021085072122620795,
+      "loo_max": -0.016487193713166946,
+      "loo_negative": 28,
+      "detection_fraction_slope": 0.00010974743653911003,
+      "detection_min50": -0.0011413722529402138
+    },
+    {
+      "gene": "Daglb",
+      "full": -0.010394698979565336,
+      "loo_min": -0.013089975219139523,
+      "loo_max": -0.006521470713051146,
+      "loo_negative": 28,
+      "detection_fraction_slope": 0.0022342419267176433,
+      "detection_min50": 0.0024912158322300307
+    },
+    {
+      "gene": "Abhd12",
+      "full": -0.004469982261141246,
+      "loo_min": -0.0062109531787544634,
+      "loo_max": -0.002843708420410932,
+      "loo_negative": 28,
+      "detection_fraction_slope": -0.000004725312714004585,
+      "detection_min50": 0.0019207827154643878
+    }
+  ]
+}
