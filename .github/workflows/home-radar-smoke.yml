@@ -1,0 +1,29 @@
+name: Research radar smoke test
+on:
+  push:
+    paths:
+      - 'assets/molitor-home-radar-*.js'
+      - 'scripts/test-home-radar.cjs'
+      - 'de.html'
+      - 'index.html'
+      - '.github/workflows/home-radar-smoke.yml'
+  pull_request:
+    paths:
+      - 'assets/molitor-home-radar-*.js'
+      - 'scripts/test-home-radar.cjs'
+      - 'de.html'
+      - 'index.html'
+      - '.github/workflows/home-radar-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check assets/molitor-home-radar-de.js
+      - run: node --check assets/molitor-home-radar-en.js
+      - run: node scripts/test-home-radar.cjs
