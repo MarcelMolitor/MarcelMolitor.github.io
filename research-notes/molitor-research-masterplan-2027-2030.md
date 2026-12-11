@@ -31,8 +31,8 @@ Proposed description: Marcel Molitor — Independent Endocannabinoid System Rese
 ## First 30 days
 Week 1: profile and provenance audit; fix genuine gaps; finalize novelty and cohort feasibility gates; prepare executable analysis with tests. Week 2: perform prespecified pilot if gates permit; otherwise find alternative data. Week 3: independent code and literature review, robustness and replication feasibility. Week 4: assess evidence and prepare a review package; publish only with explicit approval. Avoid artificial deadlines for positive results.
 
-## Daily voluntary budget
-5h research, 1h quality review, 2h international reach, website, networking and science communication. No compulsory learning block. Flexible, up to 8 hours, breaks and rest chosen by Marcel. Agent time not counted. Daily results separated from estimates. No new paid tools. Existing agent schedules unchanged unless explicitly requested.
+## Flexible work and strategic execution
+Marcel works whenever he chooses, without compulsory hours, daily quotas or a fixed personal schedule. Prioritize concrete research outputs, quality review, international reach and scientific exchange according to the seven pillars. Track project milestones and verified results rather than elapsed attendance; estimate joint active work only when supported by session information. Weekly Monday reflection remains. Existing automated agent schedules remain separate from personal working hours and unchanged unless explicitly requested. No new paid tools.
 
 ## Governance
 Existing PUBLICATION-PROTOCOL.md remains applicable. No formal publication, new result promotion, outreach, account changes or purchases without specific approval. Technical working notes in public GitHub are publicly accessible, not peer-reviewed publications. This strategy does not change MOL-AGE-001 analysis criteria, website navigation, or automation configuration.
