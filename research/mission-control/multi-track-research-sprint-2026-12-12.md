@@ -183,3 +183,14 @@ A search of the source publication's data availability statement identified two 
 These series are from the same publication but animal-level matching across assays is not established by shared paper, age or treatment. The resource therefore supports staged, cautiously integrated analysis—not a claim of matched multi-omics.
 
 **Priority:** verify biological units/pooling and sample-level metadata; then use bulk for the primary age-matched treatment contrast, scRNA-seq for descriptive cell-state context, and ATAC-seq for orthogonal locus accessibility. No new biological result or cross-assay test is claimed.
+
+
+## Addendum 7 — MOL-AGE assay-level replication and processing audit (2026-12-12)
+
+A detailed review of GEO sample records sharpens the analysis plan:
+
+- **GSE207932 scRNA-seq:** exactly one GSM/library per female age-treatment cell (3, 14, 24 months × PBS/LPS). GSM6323474 documents 10x Chromium 3' v2, Cell Ranger 2.1.0, CellRanger aggr without subsampling normalization, Seurat 3.2.0, and a single BioSample/SRA experiment. Thus n=1 library per cell: use for descriptive cell states/markers only; cell-level tests cannot substitute for biological replication and would risk pseudoreplication.
+- **GSE208346 ATAC-seq:** two GSM libraries per age-treatment cell. Detailed GSM6341642 processing: Cutadapt 2.8 → Bowtie2 2.4.1/mm10 → samtools markdup and mitochondrial/blacklist filtering → Genrich peaks → deepTools coverage → Rsubread peak counts → DESeq2; ChIPseeker annotation. This is exploratory n=2/cell, with fragile dispersion/effect estimates.
+- **GSE208386 bulk:** the 23-sample female shared-age subset (12 PBS, 11 LPS) remains the strongest potential inferential branch, subject to unique biological units, batch and matrix-scale audit.
+
+Cross-assay animal-level matching is not established. Do not use cells, peaks, reads or genomic bins as independent biological replicates. No expression or accessibility reanalysis has been performed; this is a design refinement, not a biological discovery.
