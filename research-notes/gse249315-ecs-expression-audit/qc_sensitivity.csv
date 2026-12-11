@@ -1,0 +1,13 @@
+gene,scenario,pseudocount,n_common_labels,SVZ_minus_GFM_median,higher,lower,ties
+CNR2,all,0.1,16,-0.48517541831016664,6,10,0
+CNR2,omit_documented_ambiguous_prefixes,0.1,16,-0.48517541831016664,6,10,0
+CNR2,all,0.5,16,-0.43241912079310535,6,10,0
+CNR2,omit_documented_ambiguous_prefixes,0.5,16,-0.43241912079310535,6,10,0
+CNR2,all,1.0,16,-0.49597714954439814,6,10,0
+CNR2,omit_documented_ambiguous_prefixes,1.0,16,-0.49597714954439814,6,10,0
+GPR55,all,0.1,16,0.8167134063104695,11,5,0
+GPR55,omit_documented_ambiguous_prefixes,0.1,16,0.8167134063104695,11,5,0
+GPR55,all,0.5,16,1.0021570926168728,11,5,0
+GPR55,omit_documented_ambiguous_prefixes,0.5,16,1.0021570926168728,11,5,0
+GPR55,all,1.0,16,0.7333078133439056,11,5,0
+GPR55,omit_documented_ambiguous_prefixes,1.0,16,0.7333078133439056,11,5,0
