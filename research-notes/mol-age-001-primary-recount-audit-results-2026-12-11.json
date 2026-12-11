@@ -1,0 +1,10 @@
+{
+  "source_run": 48764801593,
+  "bioproject": "PRJNA1111779",
+  "runs": 20,
+  "studies": [
+    "PRJNA1111779"
+  ],
+  "probes": [],
+  "limitation": "A missing object does not establish absence from all recount3 releases or ARCHS4. No expression outcomes examined."
+}
