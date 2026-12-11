@@ -1,0 +1,48 @@
+name: MOL-AGE-001 GSE267529 feasibility
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-gse267529-feasibility.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,gzip,csv,io,json,hashlib,collections,math
+          base="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/"
+          panel="Cnr1 Cnr2 Dagla Daglb Napepld Faah Mgll Abhd6 Abhd12".split()
+          def get(path):
+              with urllib.request.urlopen(base+path,timeout=60) as f:b=f.read(50000001)
+              assert len(b)<=50000000
+              return b
+          b=get("suppl/GSE267529_hippocampal_microglia_COUNTS.csv.gz")
+          reader=csv.reader(io.StringIO(gzip.decompress(b).decode("utf-8-sig")))
+          header=next(reader); rows=list(reader)
+          widths=collections.Counter(map(len,rows))
+          labels=[r[0] for r in rows if r]
+          soft=get("soft/GSE267529_family.soft.gz")
+          samples=[];cur=None
+          for line in gzip.decompress(soft).decode("utf-8",errors="replace").splitlines():
+              if line.startswith("^SAMPLE = "):
+                  cur={"id":line.split(" = ",1)[1]};samples.append(cur)
+              elif cur is not None and line.startswith("!Sample_title = "):cur["title"]=line.split(" = ",1)[1]
+              elif cur is not None and line.startswith("!Sample_characteristics_ch1 = "):
+                  k,sep,v=line.split(" = ",1)[1].partition(":")
+                  if sep:cur[k.strip().lower()]=v.strip()
+          groups=collections.Counter((s.get("age"),s.get("sex")) for s in samples)
+          numeric=0;bad=0;noninteger=0
+          for row in rows:
+              for v in row[1:]:
+                  try:
+                      x=float(v);numeric+=1
+                      if not math.isfinite(x) or x<0:bad+=1
+                      elif not x.is_integer():noninteger+=1
+                  except ValueError:bad+=1
+          out={"source":base,"counts_sha256":hashlib.sha256(b).hexdigest(),"soft_sha256":hashlib.sha256(soft).hexdigest(),"header":header,"row_count":len(rows),"row_widths":dict(widths),"first_column_examples":labels[:10],"panel_occurrences_first_column":{g:labels.count(g) for g in panel},"numeric_entries":numeric,"invalid_entries":bad,"noninteger_entries":noninteger,"metadata_strata":[{"age":a,"sex":s,"samples":n} for (a,s),n in sorted(groups.items())],"sample_titles":[{"id":s["id"],"title":s.get("title")} for s in samples],"limitations":"Schema audit only. No age-specific expression outcomes inspected. Verify sample-column mapping, gene identifiers and original batch design. Bulk isolated microglia cannot supply per-cell detection matching; any bulk pilot requires a prospective protocol amendment and separate interpretation."}
+          print(json.dumps(out,indent=2))
+          PY
