@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-11",
+  "pdb_id": "9IY8",
+  "source": "Previously uploaded 9IY8.cif, entry ID and title verified directly from mmCIF",
+  "public_reference": "https://www.rcsb.org/structure/9IY8",
+  "sha256": "8f1da217d5104f771626d410d97146622d5e9da86db319e33b3bc50e5917c214",
+  "title": "Cryo-EM structure of apo-GPR55-G13 complex",
+  "resolution_angstrom": 3.01,
+  "receptor_auth_chain": "R",
+  "receptor_label_asym_id": "C",
+  "method": "Bio.PDB MMCIFParser, model 0, author residue numbers, C-alpha Euclidean distance and minimum distance over modeled non-H/non-D atom pairs",
+  "measurements": [
+    {
+      "residues": [
+        "MET274",
+        "PHE239"
+      ],
+      "ca_angstrom": 9.02835750579834,
+      "min_heavy_angstrom": 8.42665958404541,
+      "closest_atoms": [
+        "N",
+        "O"
+      ]
+    },
+    {
+      "residues": [
+        "ARG119",
+        "TYR288"
+      ],
+      "ca_angstrom": 12.258618354797363,
+      "min_heavy_angstrom": 3.4149985313415527,
+      "closest_atoms": [
+        "NH2",
+        "CD1"
+      ]
+    }
+  ],
+  "ligand_contact": null,
+  "limitations": "Single deposited coordinate model; no independent biological validation or inference about activity. Compare with correctly classified structures using identical atom definitions. No claim of novelty."
+}
