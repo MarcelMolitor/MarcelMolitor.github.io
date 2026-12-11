@@ -1,0 +1,24 @@
+{
+  "source_run": 48766364212,
+  "probes": [
+    {
+      "candidate_url": "https://s3.dev.maayanlab.cloud/archs4/files/mouse_gene_v2.5.h5",
+      "status": 206,
+      "content_range": "bytes 0-65535/38960132574",
+      "content_length": "65536",
+      "etag": "\"c61ebd79ad205eaeb1ee1d233e1ca751-581\"",
+      "bytes_read": 65536,
+      "hdf5_signature": true
+    },
+    {
+      "candidate_url": "https://s3.dev.maayanlab.cloud/archs4/files/mouse_gene_v2.6.h5",
+      "status": 206,
+      "content_range": "bytes 0-65535/50012896427",
+      "content_length": "65536",
+      "etag": "\"d97837b6f288ef2569c1dcd9670a7d13-746\"",
+      "bytes_read": 65536,
+      "hdf5_signature": true
+    }
+  ],
+  "limitation": "Candidate release URLs only; no full download, sample availability or expression analysis."
+}
