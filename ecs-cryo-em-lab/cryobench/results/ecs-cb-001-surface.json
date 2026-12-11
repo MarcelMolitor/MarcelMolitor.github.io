@@ -1,0 +1,13 @@
+{
+  "task": "ECS-CB-001",
+  "map_sha256": "c9c9078e85af6b5fa88c21f8644954b39348c282da12402364c132c896a5375f",
+  "contour": 0.00683652226869278,
+  "contour_method": "global mean + 3 standard deviations (exploratory)",
+  "step_size": 2,
+  "vertices": 38929,
+  "triangles": 78838,
+  "mesh_coordinates": "local grid, angstrom; not registered to atomic model",
+  "mesh": "ecs-cb-001-surface.obj",
+  "image": "ecs-cb-001-surface.png",
+  "limitations": "Deposited map isosurface only; no reconstruction, FSC or model validation."
+}
