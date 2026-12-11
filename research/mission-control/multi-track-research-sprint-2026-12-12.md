@@ -140,3 +140,15 @@ A focused re-read of the main article identified a specific local exception to t
 **Interpretation consequence:** Do not summarize the inactive construct as uniformly protected. Its global low-flexibility pattern coexists with a locally more exposed extracellular peptide.
 
 The detailed note is in `research/gpr55/gpr55-hdx-ms-cross-condition-analysis-2026-12-12.md`. No new biological discovery or independent statistical test is claimed.
+
+
+## Addendum 4 — FAAH population-specific LD checkpoint (2026-12-12)
+
+The current Ensembl REST documentation verifies:
+- a population-list endpoint filtered to populations with LD data;
+- a pairwise LD endpoint accepting two variant IDs and an optional population name;
+- returned pairwise fields include population name, variant IDs, r² and D′.
+
+The live API endpoints could not be retrieved through the current access route during this sprint. **No new LD number has been measured.** The previously published rs324420–rs2295632 r²=0.69 remains restricted to the German childhood-obesity family cohort described in the literature; it must not be generalized to other ancestry panels or metabolomics cohorts.
+
+Next step: retrieve the current LD-capable population identifiers, execute and archive population-specific pairwise queries, normalize variant/build metadata, and keep reference-panel estimates distinct from study-cohort LD. A high reference-panel r² is not proof of cohort-specific LD or causality.
