@@ -1,0 +1,25 @@
+{
+  "source_run": 48846632800,
+  "source": "https://zenodo.org/api/records/12811383",
+  "metadata_sha256": "b72108f8a593dc02f18d45ebee1441feb047e0f0e506d5fcc7389fcf74423eff",
+  "title": "Microglia single-cell RNA-seq enables robust and applicable markers of biological aging",
+  "doi": "10.5281/zenodo.12811383",
+  "files": [
+    {
+      "name": "Buckley_adata_merge.h5ad",
+      "size": 185016704,
+      "checksum": "md5:9f13f8f3e50f3e29fd47cf407bc42a02"
+    },
+    {
+      "name": "Kracht_adata_merge_with_donors.h5ad",
+      "size": 229083673,
+      "checksum": "md5:abbae0eb056299df8d25356703f82825"
+    },
+    {
+      "name": "Hammond_adata_merge_with_donors.h5ad",
+      "size": 851569644,
+      "checksum": "md5:4f139a5a1c06228a3b327eed8173c43e"
+    }
+  ],
+  "limitation": "File inventory only. Dataset availability does not establish fitted model feature membership or novelty. No biological outcomes examined."
+}
