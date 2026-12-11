@@ -1,0 +1,23 @@
+{
+  "id": "ECS-CB-001",
+  "version": 1,
+  "category": "deposited-map characterization",
+  "pdb": "23IW",
+  "emdb": "EMD-69006",
+  "map_url": "https://ftp.ebi.ac.uk/pub/databases/emdb/structures/EMD-69006/map/emd_69006.map.gz",
+  "metadata_url": "https://www.ebi.ac.uk/emdb/api/entry/EMD-69006",
+  "outputs": [
+    "SHA-256",
+    "dimensions",
+    "voxel spacing",
+    "density statistics",
+    "axis mapping"
+  ],
+  "acceptance": [
+    "finite density values",
+    "positive voxel spacing",
+    "nonconstant map",
+    "EMDB metadata confirms PDB association"
+  ],
+  "limitations": "Baseline inspection of a deposited map; not reconstruction, independent resolution estimation, or official CryoAnalysisBench score."
+}
