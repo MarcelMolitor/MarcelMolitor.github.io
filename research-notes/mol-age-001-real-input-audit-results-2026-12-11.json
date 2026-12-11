@@ -1,0 +1,19 @@
+{
+  "source_run": 48768486327,
+  "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/suppl/GSE267529_hippocampal_microglia_COUNTS.csv.gz",
+  "sha256": "940e630b29e9f60930a179f75ac651be648a9193f83eef527adeec04af7c5ff6",
+  "validation_passed": true,
+  "sample_count": 20,
+  "groups": {
+    "old_F": 5,
+    "old_M": 5,
+    "young_F": 5,
+    "young_M": 5
+  },
+  "original_features": 55477,
+  "biological_features": 55385,
+  "ercc_excluded": 92,
+  "panel_coverage": 9,
+  "model_fitted": false,
+  "limitation": "GEO sample IDs serve as donor proxies based on original study design; laboratory batch allocation remains unresolved. No age-specific expression outcomes reported."
+}
