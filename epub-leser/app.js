@@ -10,9 +10,12 @@
   function uiText(de,en){return englishUI?en:de;}
 
   var LIBRARY = [
-    { file: 'kuechenlabor.epub', title: 'Küchenlabor ohne Labor', sub: 'Vier Gewürze und die Kunst, einen Rezeptorbefund zu lesen', cover: 'c1' },
-    { file: 'gegenprobe.epub', title: 'Die Gegenprobe', sub: 'Ein Forschungsnotizbuch mit vier Fällen aus dem Endocannabinoid Hypothesenatlas', cover: 'c2' },
-    { file: 'bildatlas.epub', title: 'Vom Pfefferzweig zum Hippocampus', sub: 'Ein Bildspaziergang durch die Endocannabinoid-Forschung', cover: 'c3' }
+    { file: 'kuechenlabor-v2.epub', title: 'Küchenlabor ohne Labor', sub: '25 Lebensmittel, Forschungswerkstatt und Quellen', cover: 'c1' },
+    { file: 'gegenprobe.epub', title: 'Die Gegenprobe', sub: 'Forschungsnotizbuch mit Fallakten und Prüfaufgaben', cover: 'c2' },
+    { file: 'bildatlas.epub', title: 'Vom Pfefferzweig zum Hippocampus', sub: 'Sieben botanische und wissenschaftliche Bildtafeln', cover: 'c3' },
+    { file: 'ecs-grundlagen.epub', title: 'Das Endocannabinoid-System verstehen', sub: 'Grundlagen, Signalwege und genetische Variation', cover: 'c1' },
+    { file: 'ecs-darm.epub', title: 'Darm, Immunsystem und Endocannabinoide', sub: 'Darmbarriere, Immunantwort und Lipidtransport', cover: 'c2' },
+    { file: 'ecs-rezeptoren.epub', title: 'Die Rezeptoren der Zukunft', sub: 'GPR55, TRP-Kanäle und strukturelle Forschung', cover: 'c3' }
   ];
   var LIB_BASE = '/ecs-lesereihe/';
 
