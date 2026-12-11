@@ -444,3 +444,12 @@ body main.wrap>.software-spotlight #ecs-program-directions{
  body main.wrap>.molitor-research-update .mru-metrics{grid-template-columns:minmax(0,1fr)}
  body main.wrap>.software-spotlight .spotlight-actions a{flex:1 1 100%}
 }
+
+/* Fit the register title to its actual card width without splitting words. */
+body main.wrap #projekte .research-catalog-group .card[data-family="research"]:has(>.body>a.cardlink[href="/research-notes/?lang=de"],>.body>a.cardlink[href="/research-notes/?lang=en"])>.visual{
+ container-type:inline-size
+}
+body main.wrap #projekte .research-catalog-group .card[data-family="research"]:has(>.body>a.cardlink[href="/research-notes/?lang=de"],>.body>a.cardlink[href="/research-notes/?lang=en"])>.visual .word{
+ max-width:100%!important;font-size:18px!important;font-size:clamp(12px,8.2cqi,25px)!important;
+ white-space:nowrap;overflow-wrap:normal!important;word-break:normal;letter-spacing:-.025em
+}
