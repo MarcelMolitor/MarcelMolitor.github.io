@@ -1,0 +1,37 @@
+name: MOL-ECS-002 matrix barcode link
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-ecs-002-matrix-barcode-link.yml'
+permissions:
+  contents: read
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -m pip install numpy scipy
+          curl -fL --max-time 300 --max-filesize 1000000000 -o matrix.tar https://ftp.ncbi.nlm.nih.gov/geo/series/GSE252nnn/GSE252964/suppl/GSE252964_RAW.tar
+          echo '473130e21e20d1733de3e37dea43df38b7a4d14ece552ac462c962e15f4b105d  matrix.tar' | sha256sum -c -
+          python - <<'PY'
+          import tarfile,gzip,io,json
+          from scipy.io import mmread
+          from pathlib import Path
+          records=json.loads(Path("research-notes/mol-ecs-002-cnr2-read-detail-results-2026-12-11.json").read_text())["KO"]["records"]
+          prefix="GSM8011199_CB2RKO_Microglia"
+          with tarfile.open("matrix.tar") as t:
+              def read(s): return gzip.decompress(t.extractfile(prefix+"_"+s+".gz").read())
+              barcodes=read("barcodes.tsv").decode().splitlines()
+              genes=[x.split("\t")[1] for x in read("features.tsv").decode().splitlines()]
+              X=mmread(io.BytesIO(read("matrix.mtx"))).tocsc()
+              assert X.shape==(len(genes),len(barcodes))
+              assert genes.count("Cnr2")==1 and genes.count("Gpr55")==1
+              out=[]
+              for r in records:
+                  matches=[i for i,b in enumerate(barcodes) if b.split("-")[0]==r["raw_barcode"]]
+                  out.append({"spot":r["spot"],"raw_barcode":r["raw_barcode"],"matches":[{"barcode":barcodes[i],"Cnr2":int(X[genes.index("Cnr2"),i]),"Gpr55":int(X[genes.index("Gpr55"),i]),"total_umi":int(X[:,i].sum())} for i in matches]})
+              print(json.dumps({"matrix_columns":len(barcodes),"results":out,"limitations":"Exact raw barcode match only; no error correction, no proof individual read was counted or originates from KO allele."},indent=2))
+          PY
