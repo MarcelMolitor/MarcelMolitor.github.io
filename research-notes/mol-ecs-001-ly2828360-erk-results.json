@@ -1,0 +1,24 @@
+{
+  "mouse": {
+    "minutes": [
+      5,
+      20
+    ],
+    "early_magnitude_gap": -132.1,
+    "late_magnitude_gap": 23.3,
+    "change_in_magnitude_gap": 155.4,
+    "late_CP_negative_scenario": 196.0,
+    "covariance_free_se_upper_bound": 12.3
+  },
+  "human": {
+    "minutes": [
+      5,
+      30
+    ],
+    "early_magnitude_gap": -73.6,
+    "late_magnitude_gap": -17.1,
+    "change_in_magnitude_gap": 56.5,
+    "late_CP_negative_scenario": 155.3,
+    "covariance_free_se_upper_bound": 18.4
+  }
+}
