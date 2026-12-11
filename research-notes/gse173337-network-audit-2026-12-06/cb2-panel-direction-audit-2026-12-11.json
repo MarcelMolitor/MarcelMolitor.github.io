@@ -1,0 +1,50 @@
+{
+  "id": "MOL-ECS-001",
+  "date": "2026-12-11",
+  "source": "https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research-notes/gse173337-network-audit-2026-12-06/cb2-interaction-robustness-2026-12-08.json",
+  "source_blob_sha": "6f23842b711adb7af1edf14dcc4fba6c83d54a35",
+  "accession": "GSE173337",
+  "organism": "mouse (gene nomenclature; metadata not rechecked)",
+  "scope": "Retrospective verification of previously unsaved panel finding; nested normalized-count OLS models, not independent replication",
+  "result": {
+    "panel_positive": [
+      "Ctsd"
+    ],
+    "groups": {
+      "lysosomal": {
+        "n": 7,
+        "negative": 6,
+        "positive": 1,
+        "both_q": 4
+      },
+      "immune": {
+        "n": 12,
+        "negative": 12,
+        "positive": 0,
+        "both_q": 9
+      }
+    },
+    "excluded": [
+      "Gpr18"
+    ]
+  },
+  "ctsd": {
+    "gene": "Ctsd",
+    "all": 0.6315086,
+    "balanced": 0.730602,
+    "q_all": 0.0403068,
+    "q_balanced": 0.00620883,
+    "same_sign": true,
+    "both_q_below_005": true,
+    "absolute_shift": 0.0990934
+  },
+  "tests": {
+    "unique": true,
+    "positive": true,
+    "lysosomal": true,
+    "immune": true,
+    "coverage": true
+  },
+  "code": "function audit(rows){const groups={lysosomal:[\"Ctsd\",\"Ctsb\",\"Ctsc\",\"Lamp1\",\"Cd63\",\"Hexb\",\"Npc2\"],immune:[\"Nlrc5\",\"Isg15\",\"Ciita\",\"Gbp2\",\"Gbp3\",\"Gbp5\",\"Stat1\",\"Irf1\",\"Irf8\",\"Tap1\",\"B2m\",\"H2-K1\"]};return {panel_positive:rows.filter(x=>x.all>0&&x.balanced>0).map(x=>x.gene),groups:Object.fromEntries(Object.entries(groups).map(([k,g])=>{const a=rows.filter(x=>g.includes(x.gene));return [k,{n:a.length,negative:a.filter(x=>x.all<0&&x.balanced<0).length,positive:a.filter(x=>x.all>0&&x.balanced>0).length,both_q:a.filter(x=>Math.max(x.q_all,x.q_balanced)<.05&&Math.sign(x.all)===Math.sign(x.balanced)).length}]})),excluded:rows.filter(x=>!Object.values(groups).flat().includes(x.gene)).map(x=>x.gene)}}",
+  "limitations": "Retrospective grouping, panel BH only, no enrichment inference, no new confidence intervals or biological replicate metadata audit. AI-assisted analysis."
+}
