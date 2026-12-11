@@ -1,0 +1,49 @@
+{
+  "source_run": 48769735645,
+  "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11155174/supplementaryFiles",
+  "documents": [
+    {
+      "file": "12974_2024_3130_MOESM4_ESM.docx",
+      "paragraph_count": 41,
+      "term_hits": {
+        "batch": 0,
+        "randomiz": 0,
+        "randomis": 0,
+        "sequencing lane": 0,
+        "library preparation": 0,
+        "RNA extraction": 0,
+        "processing order": 0
+      }
+    },
+    {
+      "file": "12974_2024_3130_MOESM2_ESM.xlsx",
+      "sheet_names": [
+        "Index",
+        "Additional File 2a",
+        "Additional File 2b",
+        "Additional File 2c",
+        "Additional File 2d",
+        "Additional File 2e",
+        "Additional File 2f",
+        "Additional File 2g"
+      ]
+    },
+    {
+      "file": "12974_2024_3130_MOESM3_ESM.xlsx",
+      "sheet_names": [
+        "Index",
+        "Additional File 1a",
+        "Additional File 1b",
+        "Additional File 1c",
+        "Additional File 1d",
+        "Additional File 1e",
+        "Additional File 1f",
+        "Additional File 1g",
+        "Additional File 1h"
+      ]
+    }
+  ],
+  "bytes": 4424421,
+  "sha256": "8356e563ed6fdec04de222180ce305251e06aa95fa0c6c658158820fa8ac79b0",
+  "limitation": "Metadata screening only; no expression values inspected. Missing keyword hits do not prove balanced or confounded batch allocation."
+}
