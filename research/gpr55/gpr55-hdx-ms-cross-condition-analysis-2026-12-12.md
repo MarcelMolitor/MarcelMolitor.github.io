@@ -55,3 +55,24 @@ This is a candidate question, not a validated hypothesis or discovery. Test it o
 - Main article: https://www.nature.com/articles/s41467-026-78538-1
 - Supplementary file description: https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-026-78538-1/MediaObjects/41467_2026_78538_MOESM2_ESM.pdf
 - PMC supplementary file index: https://pmc.ncbi.nlm.nih.gov/articles/PMC13695653/
+
+
+## Addendum — residue-level exception in the inactive construct (2026-12-12)
+
+### Direct article observation
+The article identifies peptide **F276–C281 (7.41–7.46)** as an exception to the overall low-flexibility pattern of the inactive-state-stabilized construct: this peptide showed markedly increased deuterium uptake in that construct compared with all other samples. The segment includes **N278 (7.43)**. In the active-state structural model, N278 engages in a hydrogen bond with **Y101 (3.32)**, forming a lid over the peptide. In the inactive state, this interaction is absent and ECL2 is displaced from the binding pocket; the authors suggest that this may increase solvent exposure from the extracellular side.
+
+### Why this matters
+This is a region-specific exception to any simple model in which the inactive construct is uniformly more protected. The same construct can be globally less flexible while one extracellular peptide is more solvent-exposed. This strengthens the need to analyze HDX by mapped peptide region and not by a single receptor-wide flexibility score.
+
+### Testable MOLITOR research question (candidate, not validated)
+**MOL-GPR55-005:** Is the solvent exposure of the F276–C281 / N278 region coupled to the Y101–N278 interaction and ECL2 position, and does that local relationship persist across ligand conditions?
+
+A valid test requires:
+1. Extracting the F276–C281 uptake values and uncertainty at all six time points across all six conditions from Supplementary Data 4.
+2. Mapping the peptide and N278/Y101 geometry consistently onto the relevant deposited structures, while recording construct mutations and missing residues.
+3. Comparing local uptake with the ECL2-adjacent peptide set (#37–47) and the I292–E294 VII/VIII kink peptide.
+4. Avoiding causal language: HDX reports exchange/protection, while the structural hydrogen bond is a static model observation. The combined evidence can motivate a coupling model but does not prove that the hydrogen bond causes the uptake difference.
+
+### Boundary
+No peptide-level values were extracted in this update, no new statistical test was run, and this candidate must not be presented as a discovery. The source supports the qualitative observation and structural rationale; the quantitative reproduction remains pending.
