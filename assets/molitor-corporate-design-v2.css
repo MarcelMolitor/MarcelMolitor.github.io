@@ -1,0 +1,102 @@
+/* MOLITOR Research — shared corporate design 2026-12-11.
+   Scoped to opted-in research pages; no chart, evidence or application data changes. */
+:root{
+  --mr-ink:#142c46;--mr-muted:#455b73;--mr-blue:#0755a4;--mr-accent:#176e68;
+  --mr-surface:#fff;--mr-paper:#f4f7fb;--mr-line:#ccd9e8;
+  --mr-radius:16px;--mr-shadow:0 3px 18px rgba(20,44,70,.06);
+  --mr-gutter:clamp(16px,4vw,40px);
+}
+/* One recognisable, light masthead across main pages and research modules. */
+body>header:has(.nav .molitor-brand-lockup),body>.mr-global-header,
+body>.molitor-identity{
+  background:#fff!important;color:var(--mr-ink)!important;
+  border-top:3px solid var(--mr-blue)!important;
+  border-bottom:1px solid var(--mr-line)!important;
+  box-shadow:var(--mr-shadow)!important;
+}
+body>header:has(.nav .molitor-brand-lockup) .nav,
+body>.mr-global-header .mr-global-nav{
+  column-gap:clamp(8px,1.15vw,18px);row-gap:6px;align-items:center;
+}
+body>.mr-global-header .mr-global-nav{width:min(1200px,calc(100% - 32px));padding-block:12px;min-height:70px}
+body>.mr-global-header .mr-global-nav .mr-brand{margin-right:auto}
+body>header .molitor-brand-lockup strong,.mr-global-nav .mr-brand strong{
+  color:var(--mr-ink)!important;font-weight:800;letter-spacing:.135em;font-size:19px;line-height:1.1
+}
+body>header .molitor-brand-lockup small,.mr-global-nav .mr-brand small{
+  color:var(--mr-muted)!important;font-size:10px;letter-spacing:.13em;font-weight:650
+}
+body>header .navlinks a,.mr-global-nav a:not(.mr-brand),.molitor-identity .mi-links a{
+  font-size:.875rem;line-height:1.35;min-height:44px;font-weight:650;
+  border-radius:8px;text-decoration:none;overflow-wrap:anywhere
+}
+body>header .navlinks a:hover,.mr-global-nav a:not(.mr-brand):hover,
+.molitor-identity .mi-links a:hover{background:#eaf2fc!important;color:var(--mr-blue)!important;text-decoration:none!important}
+body>header .navlinks a[aria-current=page],.mr-global-nav a[aria-current=page],
+.molitor-identity a[aria-current=page]{background:#eaf2fc!important;color:var(--mr-blue)!important}
+body>header .support-link{background:var(--mr-blue)!important;border-color:var(--mr-blue)!important;color:#fff!important;border-radius:9px}
+body>header .support-link:hover{background:#143e70!important}
+body>.molitor-identity{border-inline:1px solid var(--mr-line)!important;border-radius:12px;margin-block:12px}
+body>.molitor-identity:after{display:none}
+body>.molitor-identity a{color:var(--mr-ink)!important}
+body>.molitor-identity .mi-brand{font-size:19px;letter-spacing:.135em}
+body>.molitor-identity .mi-mark{background:transparent url('/molitor-logo.svg') center/contain no-repeat!important;color:transparent!important}
+body>.molitor-identity .mi-links a{padding-inline:8px}
+.research-network-brand{background:#fff!important;border:1px solid var(--mr-line)!important;border-radius:12px!important;
+  box-shadow:none!important;color:var(--mr-ink)!important;gap:8px 14px;min-width:0}
+.research-network-brand strong{color:var(--mr-ink)!important;font-weight:750}
+.research-network-brand a{color:var(--mr-blue)!important;min-height:40px;text-underline-offset:3px}
+.mr-global-nav a:focus-visible,body>header .nav :is(a,button):focus-visible,
+.molitor-identity a:focus-visible,.research-network-brand a:focus-visible{
+  outline:3px solid #1767bd!important;outline-offset:3px
+}
+/* Editorial hierarchy: same visual rhythm across home, register, fields and reports. */
+main.wrap>.home-intro,.hero.mr-page-hero,main#mr-report-content>header.hero{
+  border:1px solid var(--mr-line)!important;border-radius:var(--mr-radius)!important;
+  background:linear-gradient(115deg,#fff 18%,#edf4fc 100%)!important;
+  box-shadow:var(--mr-shadow)!important;padding:clamp(20px,4vw,42px)!important
+}
+main.wrap>.home-intro h1,.mr-page-hero h1,main#mr-report-content>header.hero h1{
+  color:var(--mr-ink)!important;font-weight:760;line-height:1.14;letter-spacing:-.035em;
+  text-wrap:balance;overflow-wrap:anywhere
+}
+main.wrap>.home-intro h1{font-size:clamp(31px,4.5vw,56px)!important;max-width:27ch}
+main.wrap>.home-intro .molitor-hero-lead,.mr-page-hero p,main#mr-report-content>header.hero>p:not(.notice){
+  color:var(--mr-muted)!important;line-height:1.72;max-width:75ch
+}
+main.wrap>.home-intro .molitor-hero-actions a{min-height:48px;border-radius:9px!important}
+main.wrap>.home-intro :is(.molitor-intro-paths,.molitor-international-links)>a,
+main.wrap .research-catalog-group .card,main.wrap #research-publications .publication-entry,
+.register-evidence #cards article,main#mr-report-content :is(section.panel,nav.research-toc),
+main#content section.panel{
+  border-color:var(--mr-line)!important;border-radius:var(--mr-radius)!important;box-shadow:var(--mr-shadow)
+}
+main.wrap>.home-intro :is(.molitor-intro-paths,.molitor-international-links)>a:hover{
+  border-color:var(--mr-blue)!important;background:#f6f9fd!important
+}
+main.wrap :is(#research-projects,#research-publications,#ecs-news,#bibliothek) h2,
+.register-evidence #register-overview h2,main#mr-report-content h2,main#content>section>h2{
+  letter-spacing:-.025em;line-height:1.28
+}
+/* The Evidence Atlas keeps its research-specific hero, tables, colors and controls. */
+body.mr-evidence main>header.hero{border-radius:var(--mr-radius)!important;overflow-wrap:anywhere}
+body.mr-evidence .controls{gap:12px}
+body.mr-evidence .controls :is(input,select){min-height:44px;max-width:100%;min-width:0}
+body.mr-evidence .panel{border-radius:var(--mr-radius);min-width:0}
+body.mr-evidence .controls label{font-weight:650}
+body.mr-evidence .controls :is(input,select):focus-visible{outline:3px solid #1767bd;outline-offset:2px}
+/* Legacy tools and readers retain their own controls and dark mode. */
+.mr-bio-nav,.mr-explorer-nav,.reader-tools{gap:8px 14px;flex-wrap:wrap;min-width:0}
+.mr-bio-nav a,.mr-explorer-nav a,.reader-tools :is(a,button){min-height:44px;align-content:center;overflow-wrap:anywhere}
+#molitor-analytics-settings{box-sizing:border-box;max-width:100%}
+@media(max-width:700px){
+  body>.mr-global-header .mr-global-nav{width:calc(100% - 24px);min-height:0;padding:10px 0;gap:4px 8px}
+  body>.mr-global-header .mr-global-nav .mr-brand{flex-basis:100%;padding-block:4px}
+  .mr-global-nav a:not(.mr-brand),body>header .navlinks a,.molitor-identity .mi-links a{font-size:.8125rem}
+  body>.molitor-identity{width:calc(100% - 24px);padding:10px 12px}
+  main.wrap>.home-intro,.hero.mr-page-hero,main#mr-report-content>header.hero{padding:clamp(16px,4vw,24px)!important}
+  main.wrap>.home-intro h1,.mr-page-hero h1,main#mr-report-content>header.hero h1{text-wrap:pretty}
+}
+@media(max-width:380px){main.wrap>.home-intro h1{font-size:clamp(25px,8.4vw,31px)!important}}
+@media(prefers-reduced-motion:reduce){.mr-global-nav a,.molitor-identity a,body>header .navlinks a{transition:none!important}}
+@media print{body>.mr-global-header,body>.molitor-identity,.research-network-brand,#molitor-analytics-settings{display:none!important}main#mr-report-content>header.hero,.mr-page-hero{background:white!important;box-shadow:none!important}}
