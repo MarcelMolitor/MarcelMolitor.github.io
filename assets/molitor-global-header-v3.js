@@ -291,7 +291,16 @@ body.mch-layout.mch-bounded-body>footer:not(:has(.wrap)){width:100%!important}
       pageFooter.style.setProperty('--mch-offset',-(bodyRect.left+pad)+'px');
     }
   }
+  // A reserved desktop scrollbar gutter changes the body content origin.
+  // Re-measure after all page styles, fonts and load-time layout changes.
   fitMasthead();window.addEventListener('resize',fitMasthead,{passive:true});
+  window.addEventListener('load',fitMasthead,{once:true});
+  document.fonts?.ready.then(()=>requestAnimationFrame(fitMasthead));
+  if(document.body.classList.contains('mch-home-grid')){
+    const root=document.documentElement;
+    root.style.setProperty('scrollbar-gutter','auto','important');
+    requestAnimationFrame(fitMasthead);
+  }
   if('ResizeObserver' in window)new ResizeObserver(fitMasthead).observe(document.body);
   const suppress=el=>{if(el&&!header.contains(el)){el.dataset.mchSuperseded='true';el.style.setProperty('display','none','important');}};
   legacy.forEach(suppress);
