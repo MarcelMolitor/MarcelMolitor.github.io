@@ -1,0 +1,38 @@
+name: MOL-AGE-001 GSE267529 gene identity audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-gse267529-gene-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch and verify previously audited matrix
+        run: |
+          curl --fail --location --retry 1 --max-time 180 --max-filesize 10000000 -o counts.gz 'https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/suppl/GSE267529_hippocampal_microglia_COUNTS.csv.gz'
+          echo '940e630b29e9f60930a179f75ac651be648a9193f83eef527adeec04af7c5ff6  counts.gz' | sha256sum -c -
+      - name: Inspect identifiers only
+        run: |
+          python - <<'PY'
+          import csv,gzip,re,json,collections
+          with gzip.open('counts.gz','rt',encoding='utf-8-sig',newline='') as f:
+              r=csv.reader(f)
+              next(r)
+              ids=[row[0] for row in r]
+          panel=['Cnr1','Cnr2','Dagla','Daglb','Napepld','Faah','Mgll','Abhd6','Abhd12','Gpr55','Gpr18']
+          def kind(x):
+              if re.fullmatch(r'ENSMUSG[0-9]+(?:\.[0-9]+)?',x): return 'ensembl_mouse_gene'
+              if x.isdigit(): return 'numeric'
+              return 'other'
+          result={'source':'GSE267529','matrix_sha256':'940e630b29e9f60930a179f75ac651be648a9193f83eef527adeec04af7c5ff6','row_count':len(ids),'identifier_types':dict(collections.Counter(map(kind,ids))),'first_identifiers':ids[:15],'exact_symbol_matches':{g:ids.count(g) for g in panel},'case_insensitive_matches':{g:[i for i in ids if i.casefold()==g.casefold()] for g in panel},'target_expression_inspected':False,'inference_authorized':False,'limitations':'Exact symbol matching is a technical check only; any missing or ambiguous symbols require source-compatible annotation. No effect estimates.'}
+          print(json.dumps(result,indent=2))
+          open('gene-audit.json','w').write(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gse267529-gene-audit
+          path: gene-audit.json
