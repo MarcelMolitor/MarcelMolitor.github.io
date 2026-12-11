@@ -1,0 +1,61 @@
+name: MOL-AGE-001 real input audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-real-input-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: |
+          python - <<'PY'
+          import sys,urllib.request,gzip,hashlib,csv,io,re,json,collections
+          import numpy as np
+          sys.path.insert(0,"research-notes")
+          from mol_age_001_input_validation import validate,PANEL
+          url="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/suppl/GSE267529_hippocampal_microglia_COUNTS.csv.gz"
+          with urllib.request.urlopen(url,timeout=60) as f:b=f.read(20000001)
+          assert len(b)<=20000000
+          digest=hashlib.sha256(b).hexdigest()
+          assert digest=="940e630b29e9f60930a179f75ac651be648a9193f83eef527adeec04af7c5ff6"
+          mapping=json.load(open("research-notes/mol-age-001-gse267529-symbol-audit-results-2026-12-11.json"))["column_mapping"]
+          raw=gzip.decompress(b).decode("utf-8-sig")
+          dialect=csv.Sniffer().sniff(raw[:8192],delimiters=",\t")
+          reader=csv.reader(io.StringIO(raw),dialect)
+          header=next(reader)
+          assert len(header)==21 and set(header[1:])==set(mapping)
+          samples=header[1:]
+          meta=[]
+          for s in samples:
+              m=re.fullmatch(r"([OY])-([FM])-([1-5])_R1_trimmed.genes.results",s)
+              assert m
+              age,sex,num=m.groups()
+              title=mapping[s]["title"]
+              assert ("old" if age=="O" else "young") in title
+              assert re.search(r"\b"+("female" if sex=="F" else "male")+r"\b",title)
+              assert title.endswith("mouse #"+num)
+              meta.append({"sample_id":s,"donor_id":mapping[s]["gsm"],"age_group":int(age=="O"),"sex":sex})
+          genes=[];values=[]
+          for row in reader:
+              assert len(row)==21
+              gene=re.fullmatch(r"(ENSMUSG[0-9]{11}(?:\.[0-9]+)?)_.+",row[0])
+              ercc=re.fullmatch(r"(ERCC-[0-9]+)(?:_.*)?",row[0])
+              assert gene or ercc, "Unrecognized feature identifier"
+              genes.append((gene or ercc).group(1))
+              values.append([float(v) for v in row[1:]])
+          x=np.asarray(values).T
+          bio,ids=validate(x,genes,samples,meta)
+          groups=collections.Counter(("old" if m["age_group"] else "young")+"_"+m["sex"] for m in meta)
+          assert groups=={"old_F":5,"old_M":5,"young_F":5,"young_M":5}
+          assert bio.shape==(20,55385) and len(genes)-len(ids)==92
+          print(json.dumps({"source":url,"sha256":digest,"validation_passed":True,"sample_count":len(samples),"groups":dict(groups),"original_features":len(genes),"biological_features":len(ids),"ercc_excluded":len(genes)-len(ids),"panel_coverage":len(set(PANEL)&set(ids)),"model_fitted":False,"limitation":"GEO sample IDs serve as donor proxies based on original study design; laboratory batch allocation remains unresolved. No age-specific expression outcomes reported."},indent=2))
+          PY
