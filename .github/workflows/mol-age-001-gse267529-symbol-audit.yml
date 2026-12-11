@@ -1,0 +1,47 @@
+name: MOL-AGE-001 GSE267529 symbol audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-gse267529-symbol-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,gzip,csv,io,json,hashlib,collections,re
+          base="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/"
+          panel="Cnr1 Cnr2 Dagla Daglb Napepld Faah Mgll Abhd6 Abhd12".split()
+          def get(path,sha):
+              with urllib.request.urlopen(base+path,timeout=60) as f:b=f.read(50000001)
+              assert len(b)<=50000000 and hashlib.sha256(b).hexdigest()==sha
+              return gzip.decompress(b).decode("utf-8-sig")
+          reader=csv.reader(io.StringIO(get("suppl/GSE267529_hippocampal_microglia_COUNTS.csv.gz","940e630b29e9f60930a179f75ac651be648a9193f83eef527adeec04af7c5ff6")))
+          header=next(reader)[1:]
+          symbols=collections.defaultdict(list); unmatched=0; ids=[]
+          for row in reader:
+              m=re.fullmatch(r"(ENSMUSG[0-9]+)(?:\.[0-9]+)?_(.+)",row[0])
+              if not m:unmatched+=1;continue
+              ids.append(m[1]);symbols[m[2]].append(row[0])
+          soft=get("soft/GSE267529_family.soft.gz","643718109bb10fc2673f9f66ec27243ae2873a988c41223b57ecf2c10286e22f")
+          samples={};cur=None; provenance=[]
+          for line in soft.splitlines():
+              if line.startswith("^SAMPLE = "):cur=line.split(" = ",1)[1]
+              elif cur and line.startswith("!Sample_title = "):
+                  title=line.split(" = ",1)[1]
+                  m=re.search(r"(old|young) (female|male),.*mouse #(\d+)",title)
+                  if m:
+                      key=m[1][0].upper()+"-"+m[2][0].upper()+"-"+m[3]
+                      assert key not in samples
+                      samples[key]={"gsm":cur,"title":title}
+              if line.startswith(("!Series_overall_design = ","!Sample_data_processing = ","!Sample_extract_protocol_ch1 = ","!Sample_library_construction_protocol_ch1 = ")):
+                  if line not in provenance:provenance.append(line)
+          keys=[re.fullmatch(r"([OY]-[FM]-\d+)_R1_trimmed\.genes\.results",h).group(1) for h in header]
+          assert len(keys)==len(set(keys))==len(samples)==20 and set(keys)==set(samples)
+          out={"panel_identifiers":{g:symbols[g] for g in panel},"unique_panel_genes":sum(len(symbols[g])==1 for g in panel),"unparsed_gene_labels":unmatched,"duplicate_ensembl_ids":sum(n>1 for n in collections.Counter(ids).values()),"column_mapping":{h:samples[k] for h,k in zip(header,keys)},"provenance":provenance,"limitation":"Mapping based on matching explicit title and filename labels; independent original batch audit still required. No expression outcomes inspected."}
+          print(json.dumps(out,indent=2))
+          PY
