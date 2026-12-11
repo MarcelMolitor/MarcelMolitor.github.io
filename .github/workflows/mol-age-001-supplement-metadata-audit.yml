@@ -1,0 +1,41 @@
+name: MOL-AGE-001 supplement metadata audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mol-age-001-supplement-metadata-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,xml.etree.ElementTree as ET,zipfile,io,json,re,hashlib
+          names=["12974_2024_3130_MOESM2_ESM.xlsx","12974_2024_3130_MOESM3_ESM.xlsx","12974_2024_3130_MOESM4_ESM.docx"]
+          base="https://static-content.springer-cdn.net/esm/art%3A10.1186%2Fs12974-024-03130-7/MediaObjects/"
+          out=[]
+          for name in names:
+              d={"file":name,"url":base+name}
+              try:
+                  with urllib.request.urlopen(d["url"],timeout=45) as f:b=f.read(20000001)
+                  assert len(b)<=20000000
+                  d.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+                  with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      if name.endswith(".xlsx"):
+                          root=ET.fromstring(z.read("xl/workbook.xml"))
+                          d["sheet_names"]=[e.get("name") for e in root.iter() if e.tag.endswith("}sheet")]
+                      else:
+                          root=ET.fromstring(z.read("word/document.xml"))
+                          ns="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+                          paras=["".join(t.text or "" for t in p.iter(ns+"t")) for p in root.iter(ns+"p")]
+                          terms=["batch","randomiz","randomis","sequencing lane","library preparation","RNA extraction","processing order"]
+                          d["paragraph_count"]=len(paras)
+                          d["term_hits"]={t:sum(t.lower() in p.lower() for p in paras) for t in terms}
+                          d["matching_paragraph_indices"]=[i for i,p in enumerate(paras) if any(t in p.lower() for t in terms)]
+              except Exception as e:d["error"]=str(e)
+              out.append(d)
+          print(json.dumps({"documents":out,"limitation":"Workbook sheet names and document keyword counts only; no expression values reported. PDF not examined. Keyword hits require contextual review and cannot establish allocation."},indent=2))
+          PY
