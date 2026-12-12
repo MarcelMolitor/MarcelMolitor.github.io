@@ -80,3 +80,18 @@ This is a stronger repository-level lead for the targeted N-acyl metabolomics th
 
 Study record: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
 JHS substudy index: https://ega-archive.org/studies/phs000286
+
+
+## 2026-12-12 update — public metadata check and next exact retrieval route
+
+The phs002369.v1.p2 public study page reports 2,706 consented subjects and says the study will include metabolomics datasets and GWAS summary statistics. The SSTR report for phs000964.v5.p1 lists 2,697 overlapping subjects with phs002369.v2.p2. Neither number is the analyte-specific n for the four Tanzo phenotypes.
+
+dbGaP documentation explains that phenotype datasets have associated data dictionaries and public variable summaries; individual-level values may require Authorized Access. The current phs002369 dataset list, variable report, data dictionary and file manifest have not been inspected: direct legacy-page retrieval was blocked by browser verification and the FTP directory could not be read by the available web reader.
+
+**Next exact route:** dbGaP Advanced Search → search phs002369 → choose Phenotype Datasets → open Variable Report and Data Dictionary; inspect N-oleoylglycine, N-oleoylserine, N-oleoylleucine, N-oleoylphenylalanine and aliases. No controlled-access request, author contact or data download without explicit user approval.
+
+Sources:
+- https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
+- https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs000964.v5.p1
+- https://dbgap.ncbi.nlm.nih.gov/beta/search/
+- https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/GetZip.cgi?zip_name=dbGaP_SubmissionPackage.zip
