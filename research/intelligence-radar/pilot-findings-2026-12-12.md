@@ -122,3 +122,8 @@ Detailed report: [AEA / 2-AG primary evidence pilot](../ecs-chemical-identity-va
 The four-edge pilot was extended with IUPHAR/BPS activity-chart crosswalks to ChEMBL molecule identifiers and species-specific targets. AEA maps to CHEMBL15848; human CNR1/CNR2 targets are CHEMBL218/P21554 and CHEMBL253/P34972. 2-AG maps to CHEMBL122972; human/rat CNR1 targets include CHEMBL218/P21554 and CHEMBL3571/P20272; human/mouse/rat CNR2 targets include CHEMBL253/P34972, CHEMBL5373/P47936 and CHEMBL2470/Q9QZN9. The 2-AG IUPHAR identity page cross-references PubChem CID 5282280 and ChEBI CHEBI:52392.
 
 This is a target/molecule crosswalk and literature lead list, **not** individual ChEMBL activity/assay-ID reconciliation. The activity and assay ID fields remain blank pending retrieval of the underlying records. Binding and functional assays, species, and model systems are not pooled. See the [detailed pilot report](../ecs-chemical-identity-validator/aea-2ag-cnr1-cnr2-evidence-pilot-2026-12-12.md) and [updated register](../ecs-chemical-identity-validator/interaction_evidence_register.csv).
+
+
+## FAAH state–genotype–lipid–imaging synthesis
+
+New integrated review separates rs324420-associated lipid genetics from short-term cannabis abstinence PET and plasma studies. It identifies unresolved cohort overlap and explicitly blocks claims of genotype-specific PET trajectories pending larger longitudinal data. See `research/faah-rs324420/faah-state-genotype-lipid-imaging-synthesis-2026-12-12.md`.
