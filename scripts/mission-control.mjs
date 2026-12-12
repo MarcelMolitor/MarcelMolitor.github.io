@@ -24,8 +24,49 @@ function derive(registry,scoring,opts={}){
  return {selected,projects,limits:["Advisory queue; not a distributed lock or task assignment.","Review current protocols and verified agent handoffs before work.","Historical group scores, not discovery probabilities.","Provenance-only excludes inference; no release permission."]};
 }
 function selfTest(reg,scoring){let n=0;function check(x,m){if(!x)throw Error(m);n++;}const a=derive(reg,scoring);check(a.selected.join(",")==="MOL-FAAH-001,MOL-GPR55-HDX,MOL-AGE-001","priority ordering: "+a.selected);check(a.projects.find(p=>p.id==="MOL-GPR55-STRUCT").state==="concluded","closed");check(a.projects.find(p=>p.id==="MOL-AGE-001").state==="provenance-only","gate");check(!derive(reg,scoring,{occupied:["MOL-GPR55-GLYCO"]}).selected.some(id=>id.startsWith("MOL-GPR55")),"occupied");check(!derive(reg,scoring,{completed:["MOL-FAAH-001"]}).selected.includes("MOL-FAAH-001"),"completed");check(derive(reg,scoring,{blocked:["MOL-GPR55-HDX"]}).selected.includes("MOL-GPR55-GLYCO"),"pivot");check(a.selected.length<=3,"capacity");check(a.projects.filter(p=>p.score===null).every(p=>!a.selected.includes(p.id)),"unscored");check(!derive(reg.replace("Resolve animal/pool mapping, matrix scale","Perform expression modeling"),scoring).selected.includes("MOL-AGE-001"),"unsafe gate");for(const fn of [()=>derive(reg,scoring,{occupied:["UNKNOWN"]}),()=>derive(reg.replace("## Active project register","## Missing"),scoring),()=>derive(reg,scoring.replace("**3.65**","**3.66**"))]){let rejected=false;try{fn()}catch{rejected=true}check(rejected,"fail closed");}return n;}
+// Structured private handoff assessment; no persistent store or inferred scientific evidence.
+function assessRun(r){
+ if(!r||!["completed","failed","in_progress","no_update"].includes(r.status))throw Error("Invalid run status");
+ if(r.status==="in_progress")return "running";
+ if(r.status==="failed")return "technical-failure";
+ if(r.status==="no_update")return "no-update";
+ if(!["blocked","partial","completed","coordination","no-update"].includes(r.outcome))return "unverified";
+ if(r.outcome==="blocked")return r.blocker&&r.reopenTrigger?"blocked":"unverified";
+ if(r.outcome==="no-update")return "no-update";
+ return typeof r.evidence==="string"&&r.evidence.trim()&&r.verified===true&&typeof r.limitations==="string"&&r.limitations.trim()?r.outcome:"unverified";
+}
+function recovery(r){
+ if(r.gate==="closed")return "pause";
+ const state=assessRun(r);
+ if(state==="running")return "wait";
+ if(state==="blocked"||state==="technical-failure"){
+  if(r.newEvidence===true)return "review-reopen";
+  if(state==="technical-failure"&&r.transient===true&&r.retryCount===0)return "retry-once";
+  return "pivot";
+ }
+ return state==="completed"?"reuse":state==="partial"?"continue":"review";
+}
+function reliabilityTests(){
+ let n=0;const check=(x)=>{if(!x)throw Error("Reliability regression "+n);n++};
+ const good={status:"completed",outcome:"completed",evidence:"test fixture",verified:true,limitations:"synthetic"};
+ check(assessRun(good)==="completed");
+ check(assessRun({...good,verified:false})==="unverified");
+ check(assessRun({...good,evidence:""})==="unverified");
+ check(assessRun({status:"completed"})==="unverified");
+ check(assessRun({status:"completed",outcome:"blocked",blocker:"DNS",reopenTrigger:"network available"})==="blocked");
+ check(assessRun({status:"completed",outcome:"blocked"})==="unverified");
+ check(recovery({status:"failed",transient:true,retryCount:0})==="retry-once");
+ check(recovery({status:"failed",transient:true,retryCount:1})==="pivot");
+ check(recovery({status:"failed",newEvidence:true})==="review-reopen");
+ check(recovery({status:"failed",newEvidence:true,gate:"closed"})==="pause");
+ check(recovery({status:"in_progress"})==="wait");
+ check(recovery(good)==="reuse");
+ check(recovery({...good,outcome:"partial"})==="continue");
+ check(assessRun({status:"no_update"})==="no-update");
+ return n;
+}
 const root=fileURLToPath(new URL("../",import.meta.url));
 const registry=readFileSync(resolve(root,"research/knowledge-registry/README.md"),"utf8");
 const scoring=readFileSync(resolve(root,"research/operations/v7.1-priority-scoring-2026-12-12.md"),"utf8");
 const args=process.argv.slice(2),opts={occupied:[],completed:[],blocked:[]};
-if(args.length===1&&args[0]==="--self-test"){console.log(selfTest(registry,scoring)+" checks passed");}else{for(let i=0;i<args.length;i+=2){const key=args[i].slice(2);if(!args[i].startsWith("--")||!Object.hasOwn(opts,key)||!args[i+1])throw Error("Expected --occupied/--completed/--blocked PROJECT-ID");opts[key].push(args[i+1]);}console.log(JSON.stringify(derive(registry,scoring,opts),null,2));}
+if(args.length===1&&args[0]==="--self-test"){console.log((selfTest(registry,scoring)+reliabilityTests())+" checks passed");}else if(args.length===2&&args[0]==="--assess-run"){const r=JSON.parse(readFileSync(args[1],"utf8"));console.log(JSON.stringify({assessment:assessRun(r),decision:recovery(r),limitations:"Advisory classification of supplied evidence fields; not independent verification or release."},null,2));}else{for(let i=0;i<args.length;i+=2){const key=args[i].slice(2);if(!args[i].startsWith("--")||!Object.hasOwn(opts,key)||!args[i+1])throw Error("Expected --occupied/--completed/--blocked PROJECT-ID");opts[key].push(args[i+1]);}console.log(JSON.stringify(derive(registry,scoring,opts),null,2));}
