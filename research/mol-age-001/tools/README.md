@@ -24,8 +24,9 @@ The script uses only the Python standard library. It downloads the two matrices 
 - HTTP download success and non-trivial file size
 - delimiter, header, dimensions and malformed row widths
 - first-column identifier uniqueness and duplicates
+- GSM-like sample identifiers in the matrix header, when present
 - numeric-cell range and fraction of integer-like values
-- exact first-column matches for a prespecified ECS, microglia/immune and lysosome/autophagy panel
+- exact gene-symbol matches in the first column and all row fields for a prespecified ECS, microglia/immune and lysosome/autophagy panel
 
 ## Interpretation guardrails
 
