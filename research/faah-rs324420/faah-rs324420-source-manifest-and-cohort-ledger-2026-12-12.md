@@ -118,3 +118,8 @@ A metabolite-ratio resource page indexed under numerator accession GCST90199912 
 **Retrieval attempt:** GWAS Catalog documentation confirms that GCST files are stored in accession-specific FTP directories and that harmonised files, where available, use forward-strand alleles and standard genome build. The guessed direct file path could not be retrieved via the available browser/download route. Record this as a blocked direct-file retrieval, not as evidence that the file is absent. Next action: open the GCST90199912 study page, follow its actual FTP link, inspect its YAML metadata and original/harmonised file names, then extract rs324420 by rsID or chr:pos and checksum the downloaded file.
 
 Sources: metabolite-ratio page for GCST90199912 numerator and ratio fields (https://metabolite-ratio-app.unil.ch/ratio/GCST90199912_GCST90199930); GWAS Catalog summary-statistics access documentation (https://www.ebi.ac.uk/gwas/docs/methods/summary-statistics/).
+
+
+## JHS denominator/source provenance note — 12 December 2026
+
+Tanzo et al. report 2,351 participants with targeted N-acyl amino-acid profiling and larger phenotype-specific N values for the genetic associations. A separate earlier JHS WGAS (Tahir et al. 2022; N=2,466; GCST90104476) is a plausible genetic-source context, but no exact trait-row crosswalk has been verified. Keep the denominators distinct and do not call the difference a typographical error. See `jhs-gwas-accession-denominator-provenance-addendum-2026-12-12.md`.
