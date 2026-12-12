@@ -84,21 +84,25 @@ Required next evidence: independent cohort summary statistics, effect-allele and
 
 ## 7. Source-level consistency check — JHS sample-size discrepancy (2026-12-12)
 
-A targeted check against the published article and its accessible full-text/preprint methods exposed a sample-size inconsistency that must be resolved before treating the JHS association estimates as fully provenance-verified.
+A source-provenance recheck shows that the two sample sizes may refer to different JHS analysis resources and should not be labelled a confirmed internal contradiction.
 
-- The article abstract and Human Cohort / Results text state that **2,351 JHS participants** had N-acyl amino-acid metabolomic profiling and were included in the analyses.
-- The genetic-association Results passage reports **N=2,463** for the rs324420–N-oleoylglycine association and **N=2,101** for rs324420–N-oleoylserine. The reported N=2,463 is larger than the stated 2,351-person metabolomics cohort.
-- The PubMed abstract for the final JBC article independently describes 2,351 individuals. The accessible preprint methods also state 2,351 profiled participants.
-- A separate JHS WGS/metabolome replication resource has a sample count around 2,466 in another study context; this does not establish that the N=2,463 in the Tanzo association row is correct or explain the discrepancy.
+- The 2023 JBC paper states that **2,351 JHS participants** had targeted N-acyl amino-acid metabolomic profiling for its clinical phenotype analyses.
+- The genetic-association Results passage reports **N=2,463** for rs324420–N-oleoylglycine and **N=2,101** for rs324420–N-oleoylserine (and phenotype-specific counts for CYP4F2 traits).
+- A relevant earlier JHS whole-genome association study, Tahir et al. 2022 (DOI 10.1038/s41467-022-32275-3; PMID 35995766; PMCID PMC9395431), analysed 2,291 metabolite peaks in **2,466 JHS participants** and reports GWAS Catalog accession **GCST90104476**.
+- This broader WGAS cohort is a plausible source context for a genetic-analysis N near 2,463, but the exact trait rows and linkage to Tanzo et al.'s results have not yet been verified.
+- Tanzo et al. print the identifier **GCP000239**. Do not silently convert this to GCST000239 or GCST90104476. The superficially similar GCST000239 does not currently resolve as a matching JHS N-acyl amino-acid study.
 
-**Audit decision:** mark the N=2,463 value as **source-reported but internally inconsistent / unresolved**, not silently corrected. Retain the p-value and beta as published, but do not use the reported N as a verified effective sample size until the figure source data, supplementary files, or GWAS Catalog study GCP000239 metadata are inspected. The N=2,101 values for serine/leucine/phenylalanine also require phenotype-specific missingness and denominator confirmation.
+**Audit decision:** retain all published estimates and sample sizes as reported, but classify the denominator relationship as **unresolved source linkage between distinct reported analysis sets**, not as a proven typographical error. The 2,351-person targeted LC-MS cohort and broader WGAS cohort must remain distinct unless sample/trait provenance is demonstrated.
 
 ### Required follow-up
 
-1. Inspect the final JBC article's Figure 2 source data and all supplementary tables for the exact association sample counts.
-2. Inspect GWAS Catalog study GCP000239 and its metadata for cohort, phenotype and per-variant sample-size definitions.
-3. Compare the source data with the stated 2,351-person metabolomics cohort and determine whether N=2,463 is a typographical error, a different analysis sample, or a metadata/reporting mismatch.
-4. Until resolved, display the association sample size as “reported N=2,463; denominator discrepancy under audit” in internal materials and avoid presenting it as verified cohort size.
+1. Identify the exact reference 16 and source resource used for the JHS genetic analysis.
+2. Inspect GCST90104476 metadata and summary statistics, if available, for the four exact N-acyl amino-acid traits.
+3. Determine whether the exact rows reproduce rs324420 / rs2108622 estimates and reported sample sizes.
+4. Resolve what GCP000239 denotes in the JBC paper; do not silently substitute another accession.
+5. Keep the 2,351 and 2,463 denominators separately labelled until participant and phenotype provenance is confirmed.
+
+See the dated accession/denominator provenance addendum in the technical source register.
 
 ### Scientific interpretation after this check
 
