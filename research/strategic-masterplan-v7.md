@@ -73,6 +73,8 @@ Treat https://marcelmolitor.github.io/ as the flagship public research platform.
 - Mark improvements complete only after implementation and verification; never claim perfect quality.
 
 ### P7.1 — Scientific Transparency and Documentation (implementation standard)
+- Use the common protocol template in `research/protocols/templates/research-protocol-template.md` and the governance/status vocabulary in `research/protocols/README.md` as the default for active projects.
+- Require project ID, protocol version, provenance, analysis units, methods, analysis plan, deviations, counterevidence, limits, reproducibility record and next decision before marking a project report complete.
 - Operate a bilingual Transparency Center as the public entry point for project protocols, validation reports, data/code resources and research standards.
 - Give each consequential project a versioned record with question, rationale, protocol, provenance, biological units, methods, analysis plan, deviations, results, counterevidence, limitations, evidence status and next validation step.
 - Link only verified existing artifacts; show missing or pending documentation honestly. Distinguish planned protocols, completed analyses, automated software tests, independent reanalysis, external review and independent biological replication.
