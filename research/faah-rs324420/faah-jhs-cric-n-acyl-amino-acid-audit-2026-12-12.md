@@ -231,3 +231,16 @@ Sources:
 - GWAS Catalog Submission FAQs: https://www.ebi.ac.uk/gwas/docs/submission-faqs/
 - dbGaP phs002369: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
 - dbGaP Advanced Search help: https://dbgap.ncbi.nlm.nih.gov/search/help/
+
+
+## 2026-12-12 update — distinguish dbGaP pairwise overlap counts
+
+A public SSTR cross-check adds a further caution to the denominator audit. phs002369.v2.p2 has a reported overlap of **2,697** with phs000286.v3.p1 (JHS Cohort) and with phs000964.v5.p1 (TOPMed JHS), while its reported overlap with phs002463.v1.p1 (Natural Genetic Variation in the Human Genome) is **2,594**. These are pairwise study-set overlaps with different comparison studies, not metabolite-specific sample sizes. The classic phs002369.v1.p2 study record reports 2,706 consented subjects; do not treat that number or either overlap count as the denominator for a particular analyte.
+
+The exact pht/phv accessions and variable dictionary for N-oleoylglycine, N-oleoylserine, N-oleoylleucine and N-oleoylphenylalanine remain unverified. The public Advanced Search and Public Files interfaces are documented as supporting study, phenotype dataset and variable discovery, but the live interface did not expose a retrievable variable listing in this audit. No evidence of absence should be inferred from that retrieval limitation.
+
+Sources:
+- https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs000286.v3.p1
+- https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs000964.v5.p1
+- https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs002463.v1.p1
+- https://ncbiinsights.ncbi.nlm.nih.gov/2026/09/16/dbgap-modernization-update/
