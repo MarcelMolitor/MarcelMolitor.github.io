@@ -61,3 +61,12 @@ This is a proposal for analysis, not a result. It needs a pre-registered node/ed
 
 - Shridhar et al. 2026, full text and methods: https://link.springer.com/article/10.1186/s42238-026-00447-3
 - PubMed record: https://pubmed.ncbi.nlm.nih.gov/42129940/
+
+
+## Superseding source-data audit — 2026-12-12
+
+A subsequent direct inspection of the authors' public CSVs identified a critical chemical identity/descriptor issue. Multiple chemical labels are paired with incompatible PubChem IDs, IUPAC names and molecular formulas (including OEA, PEA, THCV, CBD, arachidonic acid, THCA and others). The combined 80-node/218-edge graph also contains seven isolated nodes across eight connected components.
+
+See the separate [ECS-Network source-data quality audit](ecs-network-source-data-quality-audit-2026-12-12.md) for examples, PubChem cross-checks, graph component counts and a reproducible repair plan.
+
+**This finding supersedes the earlier provisional follow-up recommendation:** the combined network is now NO-GO for chemical-node interpretation or reuse until all 40 chemical records and all 126 protein–chemical edges have been reconciled. The paper remains useful as a published static-network reference and methodological starting point, but its chemical rankings must not be used as evidence for MOLITOR Research. The protein-only PPI network is held separately pending its own provenance audit. MOL-ECS-NET-001 remains a candidate research question only.
