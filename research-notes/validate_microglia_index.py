@@ -64,6 +64,18 @@ def main():
             require(isinstance(item[field], list) and bool(item[field]), f"Missing {field}: {item['report']}")
             for link in item[field]:
                 check_file(link, suffix)
+    refs = []
+    for item in datasets + index["additional_analyses"]:
+        refs.append(item["report"])
+        refs.extend(item["results"])
+        refs.extend(item["code"])
+    refs.append(index["reproducibility"]["report"])
+    inventory = index.get("inventory", {})
+    require(len(refs) == 108 and len(set(refs)) == 108, "Expected 108 unique file references")
+    require(inventory.get("geo_accessions") == len(datasets), "Inventory GEO count mismatch")
+    require(inventory.get("additional_analyses") == len(index["additional_analyses"]), "Inventory analysis count mismatch")
+    require(inventory.get("file_references") == len(refs), "Inventory file-reference count mismatch")
+    require(inventory.get("file_reference_breakdown") == {"reports": 34, "result_files": 37, "python_scripts": 37}, "Inventory file-type breakdown mismatch")
     repro = index["reproducibility"]
     check_file(repro["report"], ".md")
     counts = [repro[k] for k in ("matched", "scripts_rerun", "scripts_total")]
