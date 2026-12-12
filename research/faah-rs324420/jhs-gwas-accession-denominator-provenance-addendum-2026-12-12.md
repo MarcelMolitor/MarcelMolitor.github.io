@@ -145,3 +145,30 @@ Sources:
 - Tanzo et al. 2023 PDF, methods and data availability: https://www.jbc.org/article/S0021925823017921/pdf
 - GWAS Catalog summary-statistics access: https://www.ebi.ac.uk/gwas/downloads/summary-statistics
 - GWAS Catalog submission FAQ (GCP versus GCST): https://www.ebi.ac.uk/gwas/docs/submission-faqs/
+
+## dbGaP study-level lead identified — phs002369 (2026-12-12)
+
+A targeted search of the JHS dbGaP study records identified a more directly relevant study-level lead than the broad TOPMed WGS accession:
+
+- **phs002369.v1.p2 — “Metabolomic Predictors of Insulin Resistance and Diabetes”**, described publicly as a substudy of the Jackson Heart Study cohort.
+- Its public study description says it includes JHS participants with metabolomics profiling and that available data will include metabolomics datasets and GWAS summary statistics.
+- The JHS cohort index identifies phs002369 as the metabolomics substudy. The SSTR listing reports 2,697 overlapping subjects between the JHS cohort and phs002369.v2.p2; this is a repository-level overlap count, not the Tanzo 2023 targeted N-acyl sample count.
+- A separate later publication also names phs000964.v5.p1 as JHS TOPMed WGS/metabolomics data access, but that study page identifies itself specifically as the TOPMed WGS programme. It should not be assumed to contain the four targeted N-acyl phenotypes.
+- The Tanzo 2023 paper's Data Availability statement says the targeted N-acyl amino-acid metabolomics summary statistics are in the JHS dbGaP repository and available upon request through the study cohorts/corresponding author. phs002369 is therefore a strong candidate repository record to inspect next, but the public metadata reviewed so far does **not** explicitly list N-oleoylglycine, N-oleoylserine, N-oleoylleucine or N-oleoylphenylalanine as variables/files.
+- The publicly indexed phs002369 record located in this audit is version v1.p2; the SSTR index reports a later v2.p2 version. The current version's complete phenotype dataset/variable catalogue and file manifest have not yet been verified.
+
+### Revised retrieval priority
+
+1. Inspect the current phs002369 version's public study record, phenotype datasets, variable dictionary and released file manifest for the four exact analyte names and any aliases.
+2. Determine whether summary-level data are public or whether access is controlled/request-based. Do not request controlled data or contact investigators without explicit user approval.
+3. Keep phs000964 (TOPMed WGS) and phs002369 (metabolomics substudy) as distinct records; do not assume one contains the other's data.
+4. Only after file/variable identity is established, compare its sample count and phenotype provenance against Tanzo's 2,351 targeted LC-MS participants and reported genetic association Ns (2,463/2,101/2,101/2,099).
+
+**Current conclusion:** phs002369 is a strong repository-level lead, not yet a verified source of the four exact targeted N-acyl traits. No controlled-access request, author contact, download or reanalysis has been made.
+
+Sources:
+- dbGaP phs002369 study record: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
+- JHS cohort / substudy index: https://ega-archive.org/studies/phs000286
+- JHS SSTR overlap listing: https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs000286.v3.p1
+- dbGaP phs000964 TOPMed WGS study record: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs000964.v5.p1
+- Tanzo et al. 2023 data availability: https://pmc.ncbi.nlm.nih.gov/articles/PMC10318452/
