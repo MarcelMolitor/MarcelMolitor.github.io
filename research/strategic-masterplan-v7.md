@@ -69,6 +69,9 @@ Treat https://marcelmolitor.github.io/ as the flagship public research platform.
 - Pursue WCAG 2.2 AA, responsive layouts (including 320 px), readable research notes, keyboard/screen-reader usability, strong contrast and reduced-motion support.
 - Monitor Core Web Vitals, mobile performance, image weight, deployment reliability, JavaScript errors, broken links and build status.
 - Each research page should show question, rationale, methods, data provenance, evidence status, results, limitations, next validation and related outputs.
+- Apply a reader-first publication layer: public-facing strategy, roadmap, project dossiers, reports and data dictionaries should open as readable MOLITOR Research pages on the website, not default to GitHub file views.
+- Keep GitHub as the technical source layer for code, revision history, workflow logs and specialist artifacts. Link to it only when the technical artifact itself is relevant; do not make GitHub the primary visitor journey.
+- Where Markdown source files are rendered by the website, link to the website-rendered page; verify the deployed URL before treating it as available. Provide clear routes back to the research register and project pages.
 - Maintain accurate metadata, canonical/language links, sitemap, structured data where appropriate, ORCID/GitHub/DOI references and licensing/legal information.
 - Audit both languages and representative mobile/desktop sizes. Automated checks do not replace visual or accessibility review.
 - Mark improvements complete only after implementation and verification; never claim perfect quality.
