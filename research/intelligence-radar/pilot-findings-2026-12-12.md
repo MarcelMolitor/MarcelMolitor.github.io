@@ -68,3 +68,14 @@
 ## Governance
 
 This is a discovery-screening log, not a systematic review. Search coverage is not exhaustive. Search-result abstracts and GEO metadata are not substitutes for full-text methods, raw data or sample-provenance checks. No independent replication, new biological discovery or completed reanalysis is claimed.
+
+
+## New critical follow-up: published ECS network source-data quality (2026-12-12)
+
+Direct inspection of the public ECS-Network repository's four core CSVs found multiple major chemical identity/descriptor inconsistencies in its 40-row chemical node table. Spot-checked examples include OEA, PEA, THCV, CBD, arachidonic acid, THCA, NAGly, NADA, LEA and Virodhamine. The same edge files contain 92 PPI edges and 126 protein–chemical edges; independently parsed graph topology yields 80 nodes, 218 edges, eight connected components and seven isolated nodes.
+
+This is a **data-quality concern, not proof of misconduct or proof that every reported topology is wrong**. It does mean chemical-node centrality labels and any biological interpretation involving those chemical identities must be held until the complete node table and all protein–chemical edge records are reconciled.
+
+Detailed audit: [ECS-Network source-data quality audit](ecs-network-source-data-quality-audit-2026-12-12.md).
+
+Decision: combined chemical network NO-GO for mechanistic reuse pending identity/edge audit; protein-only PPI network separately held for provenance audit. The original authors' repository was not modified. No corrected network or new biological mechanism has been produced.
