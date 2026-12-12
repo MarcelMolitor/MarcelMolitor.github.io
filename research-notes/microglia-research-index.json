@@ -388,5 +388,17 @@
     "matched": 13,
     "report": "/ecs-hypothesen/microglia-release-reproducibility-check.md",
     "limitation": "Exact GENCODE v30 annotation download unavailable for one rerun."
+  },
+  "inventory": {
+    "geo_accessions": 11,
+    "additional_analyses": 22,
+    "file_references": 108,
+    "file_reference_breakdown": {
+      "reports": 34,
+      "result_files": 37,
+      "python_scripts": 37
+    },
+    "counting_rule": "Count every report, result-file and script path once across datasets, additional analyses and the reproducibility report. All paths are unique.",
+    "checked": "2026-12-12"
   }
 }
