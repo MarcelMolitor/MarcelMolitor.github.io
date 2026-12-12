@@ -133,3 +133,8 @@ Every metric carries a timestamp, source and measurement window. Establish basel
 The initial evidence-based triage is recorded in [V7.1 priority scoring decision](operations/v7.1-priority-scoring-2026-12-12.md). The provisional weighted order is FAAH rs324420 (3.65/4), GPR55 structural biology (2.95/4), and MOL-AGE-001 (2.85/4). These scores rank near-term work packages only; they are not probabilities of discovery or scientific-quality ratings.
 
 **Operating allocation:** FAAH is the primary active package; GPR55 is the secondary bounded audit; MOL-AGE-001 remains conditional/blocked for inferential modeling and may proceed only with provenance and matrix checks. Re-score on the explicit evidence/access triggers in the decision record.
+
+
+## FAAH 30-day execution package
+
+The primary P0 package is now specified in [MOL-FAAH-001 — 30-day execution package](faah-rs324420/faah-rs324420-30-day-execution-package-2026-12-12.md). It separates the human lipid-association synthesis from the secondary BDNF/dementia-preprint branch, defines source-level allele/phenotype harmonization, cohort-overlap checks, stop criteria and release gates. The review date is 2027-01-11. The package is a plan; it does not imply the listed analyses or retrievals are complete.
