@@ -46,3 +46,33 @@ The N=2,463 value is numerically close to the 2,466-person WGAS cohort, making a
 - GWAS Catalog summary-statistics documentation: https://www.ebi.ac.uk/gwas/docs/methods/summary-statistics/
 
 No summary-statistics file has been downloaded or reanalysed in this addendum.
+
+
+## Reference 16 resolved — methods source identified (2026-12-12)
+
+The full reference list in the Tanzo et al. 2023 preprint identifies **reference 16** as:
+
+Tahir UA, Katz DH, Avila-Pachecho J, et al. *Whole Genome Association Study of the Plasma Metabolome Identifies Metabolites Linked to Cardiometabolic Disease in Black Individuals.* Nature Communications. 2022;13:4923. DOI: **10.1038/s41467-022-32275-3**; PMID **35995766**; PMCID **PMC9395431**.
+
+This is the same JHS whole-genome association study that reports **2,466 participants** and identifies its summary-statistics deposit as **GCST90104476**. Thus, the previously noted candidate link is now strengthened: Tanzo et al.'s reference 16 explicitly points to the Tahir et al. 2022 WGAS as the methods/source study for the JHS genetic analysis.
+
+### What this resolves — and what it does not
+
+- **Resolved:** the identity of Tanzo et al.'s reference 16; it is Tahir et al. 2022, not an unrelated methods paper.
+- **Supported:** the 2,463-person N-oleoylglycine GWAS denominator is plausibly drawn from, or closely related to, the broader 2,466-person JHS WGAS analysis.
+- **Still unresolved:** Tanzo et al. separately cite the Catalog identifier **GCP000239** as reference 15, whereas Tahir et al. 2022 report **GCST90104476**. The two identifiers must not be silently equated.
+- **Still unverified:** whether GCST90104476 contains the exact N-oleoylglycine, N-oleoylserine, N-oleoylleucine and N-oleoylphenylalanine trait rows, and whether those rows reproduce Tanzo et al.'s betas, p-values and per-trait sample sizes.
+- **Still unverified:** whether all four N-acyl amino-acid traits were included in the 2,466-person WGAS file or whether phenotype-specific missingness explains the 2,463/2,101/2,099 counts.
+
+### Updated interpretation
+
+The 2,351 vs 2,463 difference should not be called a demonstrated typo. The most coherent current explanation is that Tanzo et al. used the targeted N-acyl amino-acid measurements from a 2,351-person analysis cohort for clinical phenotype analyses while drawing genetic association results from the broader JHS WGAS resource described by Tahir et al. However, that explanation remains a **provenance hypothesis**, not a verified sample-level mapping. The 2,466-person WGAS denominator and the 2,351-person targeted cohort remain distinct in the evidence ledger.
+
+### Next verification step
+
+Inspect the GCST90104476 study metadata and any available original/harmonised summary-statistics files for the four exact N-acyl amino-acid traits. If the full file remains unavailable, record the exact failed access route and treat author/corresponding-author clarification as a future option only with explicit user approval. No individual-level dbGaP data access is attempted.
+
+### Additional source
+
+- Tanzo et al. 2023 preprint, reference list (reference 16): https://www.biorxiv.org/content/10.1101/2023.03.09.531581v1.full.pdf
+- Tahir et al. 2022, full text and data-availability statement: https://www.nature.com/articles/s41467-022-32275-3
