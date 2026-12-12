@@ -74,3 +74,18 @@ The script requests molecular formula, IUPAC name, InChIKey, SMILES and exact ma
 ## Continuous integration
 
 GitHub Actions workflow: [`.github/workflows/ecs-chemical-identity-validator.yml`](../../.github/workflows/ecs-chemical-identity-validator.yml). It runs on pushes and pull requests that touch this validator directory or its workflow, and can also be started manually. It compiles the Python files and runs the network-free unit tests on Python 3.13. It does not call PubChem or inspect scientific input CSVs. Check the [workflow run history](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/workflows/ecs-chemical-identity-validator.yml) for the actual pass/fail result.
+
+
+## ChEMBL activity/assay/document retrieval pilot
+
+- `fetch_chembl_evidence.py` — read-only, standard-library downloader for the bounded AEA/2-AG and species-specific CNR1/CNR2 target crosswalk. It retrieves activity rows, then the referenced assay and document records, follows pagination, caches raw JSON by request URL, and exports separate CSV files plus a retrieval manifest.
+- `test_fetch_chembl_evidence.py` — network-free tests for query construction and preservation of essential assay context.
+
+Run from this directory on Windows:
+
+```powershell
+py fetch_chembl_evidence.py --outdir chembl-pilot-output
+py -m unittest -v test_fetch_chembl_evidence.py
+```
+
+The default target list includes human, rat and mouse target IDs where identified. The downloader is deliberately a retrieval tool, not an evidence classifier. Review every activity with its assay and document record; keep species and assay classes separate. It does not change `interaction_evidence_register.csv` automatically. ChEMBL API documentation: https://chembl.gitbook.io/chembl-interface-documentation/web-services/chembl-data-web-services
