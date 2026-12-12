@@ -1,7 +1,7 @@
 # MOLITOR Research — Strategic Masterplan V7.1 (2027–2030)
 
 **Adopted as strategic direction:** 2026-12-12  
-**Operating motto:** Discover. Validate. Publish. Connect. Reach.  
+**Operating motto:** Discover. Validate. Publish. Reach.  
 **Version:** 7.1 — Scientific Excellence & Global Impact  
 **Status:** strategic framework and implementation priorities; not a claim that all capabilities, metrics, partnerships or scientific results already exist.
 
