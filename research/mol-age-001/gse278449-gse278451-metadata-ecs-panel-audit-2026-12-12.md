@@ -131,3 +131,26 @@ The two GEO series therefore have distinct BioProject accessions. Do not treat P
 
 **Source check:** GEO GSE278449; GEO GSE278451; GEO GSM8546855.  
 **Status:** source metadata cross-checked; no matrix bytes parsed, no gene expression statistics computed.
+
+
+## 8. GEO supplementary inventory reconciliation — 2026-12-12
+
+The live GSE278449 GEO Series page lists **six** supplementary matrices, not only the three mentioned in the earlier inventory subsection. The complete listing is:
+
+| File | GEO-listed size | Intended arm / note |
+|---|---:|---|
+| `GSE278449_WT_SgshKO_rnaseq_raw.txt.gz` | 1.6 MB | WT/SgshKO time-course candidate matrix; “raw” label is unverified |
+| `GSE278449_WT_SgshKO_rnaseq_tpm.txt.gz` | 2.0 MB | WT/SgshKO time-course TPM matrix |
+| `GSE278449_WT_rnaseq_aso_raw.csv.gz` | 535.4 KB | WT ASO arm, raw-labelled matrix |
+| `GSE278449_WT_rnaseq_aso_norm_batchcorr.csv.gz` | 1.3 MB | WT ASO arm, normalized/batch-corrected matrix |
+| `GSE278449_SgshKO_rnaseq_aso_raw.csv.gz` | 468.3 KB | SgshKO ASO arm, raw-labelled matrix |
+| `GSE278449_SgshKO_rnaseq_aso_norm_batchcorr.csv.gz` | 1.1 MB | SgshKO ASO arm, normalized/batch-corrected matrix |
+
+This corrects the incomplete three-file list in Section 2. File naming and GEO's inventory do not establish numerical scale, integer counts, normalization, batch correction provenance, or suitability for a particular statistical model. Those require parsing the actual files and matching columns to GSM/BioSample metadata.
+
+**Sample-count reconciliation:** GSE278449 has 58 GEO samples overall. The six age/genotype groups in the time-course account for 22 samples (3 + 4 + 2 + 2 + 4 + 7); the remaining samples belong to additional ASO and other study arms. Do not describe the time-course as 23 samples.
+
+**GSE278451 design reconciliation:** the ten GEO samples are four sorted CD45+ scRNA-seq libraries at 4 months (WT n=2, SgshKO n=2) and six cortex snRNA-seq libraries at 6 months (WT n=2, Het n=2, SgshKO n=2). The assay blocks are distinct and must not be pooled as though they were one matched experiment.
+
+**Source:** live GEO Series records GSE278449 and GSE278451, plus GSM8546859 sample processing record.  
+**Analysis boundary:** this is a source inventory/design correction only. No supplementary matrix was downloaded or parsed; no gene-panel coverage or expression statistic has been computed.
