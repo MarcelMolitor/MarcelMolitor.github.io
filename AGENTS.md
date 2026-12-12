@@ -1,5 +1,12 @@
 # MOLITOR – Entwicklungsrichtlinien
 
+## Verbindlicher MOLITOR Research Masterplan
+- Einzige verbindliche Strategie und operative Arbeitsgrundlage: [Masterplan V9.2](research/strategic-masterplan-v9.2.md), einschließlich des integrierten V4.0-Arbeitshandbuchs. Historische Masterpläne sind keine parallelen aktuellen Arbeitsgrundlagen.
+- Vor Forschungsarbeiten den aktuellen Masterplan, einschlägige Projektprotokolle und vorhandene Ergebnisse lesen. Aufgaben anhand aktueller Evidenz, dokumentierter Prioritäten und Freigabegrenzen auswählen; Doppelarbeit und konkurrierende Änderungen vermeiden.
+- Leitprinzip: Discover. Validate. Publish. Reach. Wissenschaftliche Vernetzung bleibt strategischer Bestandteil. Forschung und überprüfbare Beiträge stehen vor Selbstdarstellung.
+- Masterboard V6.2 ist eine Darstellung der vorhandenen Forschungsregister, keine zusätzliche Datenquelle. Ergebnisse, Quellen, Prüfdatum, Blocker und nächste Schritte anhand tatsächlicher Artefakte dokumentieren. Unbekannte Kennzahlen nicht erfinden.
+- Bestehende strengere Publikations-, Datenschutz-, Lizenz-, Kosten- und Freigaberegeln sowie geschützte Projekte beachten. Diese Repository-Richtlinie ändert keine externen Agenten oder Zeitpläne.
+
 ## Prioritäten
 - Bestehende wissenschaftliche Bücher und kostenlose Software verbessern; bestehende Funktionen und URLs erhalten.
 - Wissenschaftliche Aussagen anhand tatsächlich geprüfter Originalquellen belegen. DOI/PMID verifizieren, Human-, Tier- und Zellstudien unterscheiden, Hypothesen und Entwürfe kennzeichnen. Keine Heilversprechen.
