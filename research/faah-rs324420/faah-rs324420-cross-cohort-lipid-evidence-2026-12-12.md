@@ -127,3 +127,33 @@ The live Ensembl API URLs could not be retrieved through the current research-ac
 
 ### Interpretation boundary
 LD is population-panel-specific and measures correlation between alleles, not functional causality. Even a high r2 in a reference panel would not prove the same LD in the British family, HCHS/SOL, ARIC, JHS, or CRIC cohorts. Cohort-level genotype data or a matching cohort reference panel would be needed for that.
+
+
+## ADNI cognition and neuroanatomy follow-up — abstract-level audit (2026-12-12)
+
+A relevant 2026 study is now incorporated as a distinct phenotype evidence stream:
+
+- Mori-Fegan et al., *Cognitive and Neuroanatomical Effects of Fatty Acid Amide Hydrolase Polymorphism rs324420 in Aging and Alzheimer Disease*.
+- DOI: 10.1097/WAD.0000000000000723; PMID: 42127232.
+- Cohort: 1,507 ADNI participants (631 cognitively normal; 876 with Alzheimer disease or mild cognitive impairment).
+- Design: cross-sectional and 48-month longitudinal models; rs324420 minor-allele carrier status interacted with amyloid-β PET positivity (Florbetapir SUVR >1.11).
+- Abstract-level findings: several cognitive and regional brain-volume associations differed by amyloid status and diagnostic group. The authors report slower whole-brain atrophy in amyloid-positive cognitively normal carriers, and slower global-cognition/language decline in the combined AD/MCI carrier group; some regional findings point in different directions in amyloid-negative groups.
+
+### Evidence classification
+
+This is **human observational genotype–phenotype evidence**, not a randomized intervention and not proof that pharmacologically inhibiting FAAH will reproduce the genotype-associated phenotype. It is also not a replication of the circulating NAE/lipid associations in the British family, JHS, HCHS/SOL, ARIC, CRIC or Han Chinese metabolomics cohorts: the phenotype, cohort and analysis differ.
+
+The article is indexed as closed access in the currently available OpenAlex record. The accessible PubMed record provides the abstract but not the complete tables or supplement. Therefore the following remain unverified and must not be inferred from the abstract:
+- genotype coding, exact minor/effect allele and carrier definition in the analytic dataset;
+- subgroup counts by diagnosis × amyloid status × genotype;
+- effect estimates, confidence intervals, exact p-values and multiplicity correction;
+- model covariates, missingness, attrition and sensitivity analyses;
+- overlap of ADNI participants with any future ADNI comparator analysis.
+
+### Research implication
+
+The result motivates a prespecified hypothesis for MOL-FAAH-001: **the association between genetically reduced FAAH activity and cognitive/neuroanatomical trajectories may be modified by amyloid pathology and disease stage.** This remains a candidate interaction, not a validated universal neuroprotective effect.
+
+### Next audit gate
+
+Obtain the publisher full text or author-provided manuscript and extract the complete model tables and supplement. Until then, retain this record as abstract-level evidence only; do not combine its estimates with lipid-QTL effect sizes or calculate a pooled effect.
