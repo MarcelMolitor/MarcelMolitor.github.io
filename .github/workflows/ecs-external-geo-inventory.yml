@@ -62,6 +62,20 @@ jobs:
               results.append(out)
               print(json.dumps({"accession":accession,"files":out.get("supplementary_files"),"sample_count":len(out.get("samples",[])),"errors":{k:v for k,v in out.items() if k.endswith("_error")}}),flush=True)
           Path("external-geo-inventory.json").write_text(json.dumps(results,indent=2))
+          # Transfer only public source archives; no novel analysis in public logs.
+          target=Path("geo-comparator-sources")
+          target.mkdir(exist_ok=True)
+          manifest=[]
+          for accession in ("GSE80304","GSE90046"):
+              base=f"https://ftp.ncbi.nlm.nih.gov/geo/series/{accession[:-3]}nnn/{accession}"
+              for suffix in ("/suppl/"+accession+"_RAW.tar","/soft/"+accession+"_family.soft.gz"):
+                  url=base+suffix
+                  name=suffix.rsplit("/",1)[1]
+                  data=fetch(url,50000000)
+                  (target/name).write_bytes(data)
+                  manifest.append({"name":name,"url":url,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()})
+          (target/"source-manifest.json").write_text(json.dumps(manifest,indent=2))
+
           assert any("samples" in r and "supplementary_files" in r for r in results), "no complete public inventory"
           PY
       - uses: actions/upload-artifact@v4
@@ -69,3 +83,9 @@ jobs:
         with:
           name: external-geo-inventory
           path: external-geo-inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geo-comparator-sources
+          path: geo-comparator-sources/
+          retention-days: 1
+          if-no-files-found: error
