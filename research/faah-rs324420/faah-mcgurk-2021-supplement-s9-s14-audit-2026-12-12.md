@@ -78,3 +78,55 @@ This is not evidence of a numbering error. It means S9 should be parsed by its i
 The article's Methods also state that plasma NAE concentrations are reported in **pg/ml** (whereas ceramide relative abundance is reported in pmol/ml). This gives the expected unit context for S14, but the table's exact row labels, summary-statistic columns and values still require direct DOCX inspection.
 
 PMC article evidence: https://pmc.ncbi.nlm.nih.gov/articles/PMC8101358/ (Results and Methods; Supplementary Material link).
+
+
+## 8. Direct extraction of S9 and S14 completed from the Oxford-hosted supplement (2026-12-12)
+
+A complete publisher/university-hosted copy of the supplementary PDF was located at:
+https://ora.ox.ac.uk/objects/uuid:411f8f53-5771-4738-a698-5cfe66876637/files/rxk81jk60q
+
+This changes the earlier access status: the actual tables are now directly readable and the key rows have been transcribed below. The file is the paper's supplementary material; a local file checksum has not yet been generated, so provenance is URL/version documented but not byte-hash archived.
+
+### Table S9A — rs324420 rows
+
+The table heading is “Significant GWAS associations for N-acyl ethanolamine species.” Columns: Lipid, Chr, SNP, Position, A1, A2, MAF, Beta, SE, P-value.
+
+| Lipid | SNP | A1 | A2 | MAF | Beta | SE | P |
+|---|---|---:|---:|---:|---:|---:|---:|
+| DHEA | rs324420 | A | C | 0.20 | 0.30 | 0.053 | 2.15×10^-8 |
+| LEA | rs324420 | A | C | 0.20 | 0.31 | 0.055 | 1.01×10^-8 |
+| PEA | rs324420 | A | C | 0.21 | 0.30 | 0.051 | 5.30×10^-9 |
+| VEA | rs324420 | A | C | 0.20 | 0.31 | 0.049 | 1.24×10^-10 |
+| sumEA | rs324420 | A | C | 0.21 | 0.32 | 0.053 | 1.36×10^-9 |
+
+S9B annotates rs324420's variant allele as **A**, missense. The reported position is 46870761, which corresponds to a different genome assembly coordinate than GRCh38 chr1:46405089; do not compare coordinates without assembly harmonization. The paper's own text identifies the variant as C385A / P129T.
+
+S9C contains eQTL and prior-association annotations, including GTEx and Gene Atlas PheWAS columns. Thus the S9 references in the main text can be reconciled: S9A is the lipid GWAS table, while S9C provides prior-association/PheWAS context. It is not a single homogeneous table.
+
+### Table S14 — unadjusted genotype-group concentrations
+
+Units: pg/ml. Values are mean and standard error (SE); sample counts are listed per genotype group.
+
+| Genotype | n | PEA mean (SE) | VEA mean (SE) | DHEA mean (SE) | LEA mean (SE) |
+|---|---:|---:|---:|---:|---:|
+| AA | 51 | 2193.62 (219.39) | 358.10 (50.57) | 519.08 (72.07) | 792.31 (88.13) |
+| AC | 310 | 2015.33 (81.77) | 286.22 (17.16) | 379.23 (17.04) | 661.01 (30.99) |
+| CC | 638 | 1792.92 (50.96) | 227.21 (8.70) | 321.07 (9.99) | 583.94 (18.92) |
+
+For all four NAE species, the unadjusted group means show the same ordering AA > AC > CC. Descriptively, AA/CC mean ratios are approximately:
+- PEA: 1.22
+- VEA: 1.58
+- DHEA: 1.62
+- LEA: 1.36
+
+These ratios are descriptive calculations from unadjusted means only. They are not adjusted genetic effect estimates, confidence intervals, causal effects or evidence of a linear per-allele dose response. The much smaller AA group (n=51) has substantially larger SEs.
+
+### Corrected access/status decision
+
+- **S9 key FAAH rows:** directly extracted.
+- **S14 all four genotype groups:** directly extracted.
+- **S9 table architecture:** resolved (A GWAS rows; B variant annotation; C eQTL/prior-association/PheWAS context).
+- **File checksum:** pending; no checksum claimed.
+- **Independent reanalysis:** not performed; this is a transcription and descriptive audit.
+
+**Decision:** GO for using the extracted values in a transparent evidence table with their unadjusted/adjusted status explicit. NO-GO for treating S14 as causal or using its raw group means as a substitute for the family-based GWAS model.
