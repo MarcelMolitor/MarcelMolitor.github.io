@@ -46,3 +46,29 @@ No verified population-stratified r²/D′ values for rs324420 versus rs2295632 
 **Current conclusion:** published evidence establishes cohort-specific LD between rs324420 and rs2295632 (r² = 0.69 in one German family sample) and supports FAAH haplotype-aware analysis. It does not yet establish ancestry-specific LD patterns or resolve causal attribution.
 
 **Research priority:** obtain population-stratified LD estimates before interpreting rs324420 as an isolated causal signal across cohorts.
+
+
+## Population-stratified LD retrieval: status update (2026-12-12)
+
+The official NCI LDlink documentation confirms that LDpop calculates pairwise R² and D′ from 1000 Genomes reference haplotypes and can report population-specific results for AFR, AMR, EAS, EUR and SAS. It also emphasizes that LD is population-specific and that R² is sensitive to allele frequency.
+
+**Important distinction:** the LDlink service and its population panels are available, but this audit did not obtain a completed LDpop result for rs324420–rs2295632. Consequently, no AFR/AMR/EAS/EUR/SAS numerical estimates are reported here. The previously reported r² = 0.69 remains the only pairwise LD estimate currently verified for this exact pair, and it comes from the German family-based study.
+
+### Reproducible query specification
+
+- Tool: LDlink LDpop (official NCI service)
+- Variant 1: rs324420
+- Variant 2: rs2295632
+- Genome build: select and record explicitly (GRCh38 preferred if both variants resolve; otherwise document GRCh37)
+- Populations: AFR, AMR, EAS, EUR, SAS separately
+- Metrics: R² and D′
+- Record: allele frequencies, sample/haplotype counts, build, service date, and any missing-variant warnings.
+
+Do not combine super-populations before inspecting their individual LD patterns. Do not interpret a missing or monomorphic variant as R² = 0. If rs2295632 is absent or not biallelic in a reference panel, record the result as unavailable.
+
+Official resources:
+- LDlink help and data/calculation definitions: https://ldlink.nih.gov/help
+- LDpop interface: https://ldlink.nih.gov/ldpop
+- NCI overview of LDlink and its Phase 3 1000 Genomes population data: https://dceg.cancer.gov/tools/analysis/ldlink
+
+**Decision remains unchanged:** population-specific LD is pending; the German cohort estimate must not be generalized.
