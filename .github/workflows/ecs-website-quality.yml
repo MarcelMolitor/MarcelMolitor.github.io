@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Mission Control queue checks
+        run: node scripts/mission-control.mjs --self-test
       - name: Static research website audit
         run: python3 scripts/audit_research_website.py
       - name: Upload quality report
