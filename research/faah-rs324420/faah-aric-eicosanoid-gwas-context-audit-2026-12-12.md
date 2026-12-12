@@ -197,3 +197,39 @@ These details reinforce that beta is an inverse-rank-normalized association esti
 The official PMC article page's supplementary section links directly to the file **42003_2023_5159_MOESM4_ESM.xlsx** (213.2 KB). Clicking the link returns a “Preparing to download” endpoint, but neither the browser nor this session's container retrieved the workbook bytes. The workbook remains located but unparsed.
 
 **Revised conclusion:** FAAH rs324420 is a genome-wide significant published locus association for the Table 2 analyte group ending in _b. Table 3's grouped presentation contradicts that assignment and appears to contain a group-label inconsistency. The underlying isomer/feature identity, coded allele, and ancestry-specific estimates remain pending the supplementary workbook.
+
+
+## Addendum 7 — final cross-check against the PMC-rendered tables (2026-12-12)
+
+The current PMC full-text rendering was opened with line-level table extraction. This confirms the table-level mapping more clearly than earlier search snippets:
+
+- **Table 2, FAAH row:** analyte group **13,14-DiHDPA; 16,17-DiHDPA; 19,20-DiHDPA_b**; rs324420; beta -0.14; SE 0.02; P=1.20E-14; EA CAF 0.20; AA CAF 0.37.
+- **Table 2, ARPC1A/ARPC1B:** same _b group; beta -0.32; SE 0.03; P=2.12E-21.
+- **Table 2, SULT2A1:** same _b group; beta -0.19; SE 0.02; P=5.73E-16.
+- **Table 2, HSD17B4:** same _b group; beta +0.16; SE 0.02; P=1.88E-11.
+- **Table 2, CYP3A137P/CYP3A43:** the _a group; beta -0.35; SE 0.04; P=6.52E-17.
+
+By contrast, **Table 3** places CYP3A137P/CYP3A43 under the _b group and ARPC1A/ARPC1B, SULT2A1, FAAH and HSD17B4 under the _a group. The Results prose at the start of the Table 3 section also uses _a for the latter group. This confirms a cross-table _a/_b mismatch. The direct Table 2 entries are explicit and internally consistent for the five loci listed above; however, the manuscript's Table 3 grouping labels reverse the two groups. Treat Table 2 as the primary per-locus assignment, and preserve the Table 3 discrepancy as a publication-level annotation issue until Supplementary Data 1/2 resolves the underlying mass-spectrometry feature identities.
+
+### Important Table 2 mini-network: same analyte group, different biological roles
+
+The Table 2 associations suggest four distinct functional classes linked to the same _b analyte group:
+1. **FAAH** — fatty amide hydrolysis.
+2. **HSD17B4** — peroxisomal multifunctional enzyme involved in fatty-acid beta-oxidation and steroid metabolism.
+3. **SULT2A1** — sulfation/conjugation, potentially increasing metabolite solubility.
+4. **ARPC1A/ARPC1B** — actin-related complex loci; not a canonical lipid-metabolizing enzyme. The authors note that TWAS suggests the association may instead be attributable to a nearby cytochrome P450 enzyme.
+
+This is a potentially useful systems-level observation: the same reported metabolite group has genome-wide signals at loci associated with hydrolysis, peroxisomal lipid processing, conjugation, and a locus whose causal gene assignment is uncertain. It does **not** prove these genes act in one linear pathway, nor that FAAH directly hydrolyses the named DiHDPA compounds.
+
+### Association summary for the _b group (Table 2)
+
+| Locus | rsID | Beta | SE | P |
+|---|---|---:|---:|---:|
+| ARPC1A/ARPC1B | rs143524414 | -0.32 | 0.03 | 2.12E-21 |
+| SULT2A1 | rs296361 | -0.19 | 0.02 | 5.73E-16 |
+| FAAH | rs324420 | -0.14 | 0.02 | 1.20E-14 |
+| HSD17B4 | rs3850200 | +0.16 | 0.02 | 1.88E-11 |
+
+The betas are from the same published meta-analysis but should not be compared as if they were standardized on identical genetic alleles or directly comparable biochemical effect sizes without checking allele coding and analyte-level scaling. The signs are not a pathway direction diagram.
+
+**Updated conclusion:** Table 2 assigns FAAH rs324420 to the _b group; Table 3's grouped presentation reverses _a/_b labels for the two multi-locus groups. The locus association is robustly reported at the study's corrected genome-wide threshold, but chemical identity and allele orientation still require Supplementary Data 1/2.
