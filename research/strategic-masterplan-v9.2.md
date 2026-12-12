@@ -1,7 +1,7 @@
 # MOLITOR Research — Strategic Masterplan V9.2 (2027–2030)
 
 **Adopted as strategic direction:** 2026-12-12  
-**Operating motto:** Discover. Validate. Publish. Reach. Connect.  
+**Operating motto:** Discover. Validate. Publish. Reach.  
 **Version:** 9.2 — Scientific Independence & Legacy  
 **Status:** strategic framework and implementation priorities; not a claim that all capabilities, metrics, partnerships or scientific results already exist.
 
@@ -400,7 +400,7 @@ Flexible program-level orientation: Discover 35%, Validate 25%, Publish 15%, Rea
 
 
 ## 16. V9.2 — Scientific Independence & Legacy (2026-12-12)
-V9.2 supersedes V9.1 as strategic authority. Preserve all ten pillars, five operating principles, existing protocols, safeguards, flexible resource orientation, portfolio limits and historical records. Integrate the following into existing systems rather than creating duplicate programs.
+V9.2 supersedes V9.1 as strategic authority. Preserve all ten pillars, four operating principles (Discover, Validate, Publish, Reach), existing protocols, safeguards, flexible resource orientation, portfolio limits and historical records. Scientific networking remains part of P6 and P8, not a fifth operating principle. Earlier five-principle wording and allocations are historical; no new allocation is established by this correction. Integrate the following into existing systems rather than creating duplicate programs.
 - Scientific Independence (P2/P3/P9): prefer open formats, portable code, locally reproducible workflows, documented dependencies and verified backups. Avoid single-provider lock-in; verify restoration and licensing before claiming resilience.
 - Interdisciplinary Research (P1/P4): pursue ECS-centered questions connecting immunology, neuroscience, metabolism, aging and adjacent signaling systems. Require explicit ECS relevance and falsifiable predictions; retain portfolio limits.
 - Unique Scientific Resources (P3/P5/P7): develop useful, versioned, reusable reference datasets, methods and knowledge resources with provenance, licensing, validation and citation instructions. Do not claim uniqueness without comparison or redistribute restricted material.
