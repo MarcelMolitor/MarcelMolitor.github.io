@@ -157,3 +157,36 @@ Use the dossier standard in the V7.0 roadmap for every active project. Minimum r
 The register must include paused and archived projects as well as active projects, clearly separated. Do not remove historical records. A project page is not complete merely because its registry row exists; the linked protocol, evidence and status must be checked.
 
 **Operational sequence:** use [V7.0 Implementation Roadmap](../strategic-masterplan-v7-implementation-roadmap.md). The roadmap is a plan; it does not certify website deployment, external review, publication, social scheduling or automation configuration.
+
+
+## V7.1 claim ledger and operating scorecard extension — 2026-12-12
+
+The registry remains the single index; this section extends its schema and does not create a duplicate database.
+
+### Claim-level record fields
+| Field | Required | Meaning |
+|---|---|---|
+| claim_id | Yes | Stable identifier, e.g. CLAIM-FAAH-001 |
+| exact_wording | Yes | Narrow, falsifiable wording; define population/species, tissue/cell, assay, exposure and time |
+| scope | Yes | Context in which the claim is supported |
+| source_version | Yes | DOI/URL, version/date and exact table/figure/row or data object |
+| evidence_class | Yes | Controlled evidence state; not a truth probability |
+| estimate_uncertainty | If reported | Effect, units, CI/SE/P and scale; never compare incompatible measures |
+| counterevidence | Yes | Alternative explanations, null findings and contradictory evidence |
+| limitations | Yes | Bias, sample size, overlap, missingness, generalisability and access constraints |
+| public_wording | Yes | Conservative wording approved for external communication |
+| last_verified | Yes | Date of last source-level check |
+| next_test | Yes | Decisive validation or falsification step |
+
+### Reproducibility record
+For each consequential computational analysis, link the immutable source/version/checksum, sample-to-biological-unit map, analysis protocol, code revision, environment, execution instructions, QC/log outputs, deviations and rerun status. Use the statuses available, partial, blocked or not_applicable; a code commit alone is not a successful rerun.
+
+### Monthly scorecard
+Record date, measurement window, source and numerator/denominator where meaningful. Separate protocol-gated analyses from raw task counts; sourced claims from claims awaiting provenance; clean reruns from committed-but-unexecuted code; reports, repository deposits, preprints, submissions and peer-reviewed outputs; candidate researchers from approved contacts, replies, reviews and collaborations; source-code QA from automated tests, deployed-page checks and manual accessibility/mobile review; draft, approved, scheduled, published and failed social content; actual expenditure from estimated or proposed costs.
+
+No numeric growth targets until dated baselines exist. Unknown remains unknown.
+
+### Priority decision record
+For each monthly review, record the active priority packages (normally no more than three), rubric scores with rationale, gate failures, Continue/Pivot/Pause/Conclude decision, blocker and next decisive action. Do not promote a project solely because it is novel or generates high social engagement.
+
+See the [V7.1 implementation roadmap](../strategic-masterplan-v7-implementation-roadmap.md) for acceptance criteria and sequencing.
