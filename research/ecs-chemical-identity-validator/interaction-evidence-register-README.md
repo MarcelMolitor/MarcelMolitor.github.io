@@ -47,3 +47,8 @@ An edge is **not validated** merely because a ChEMBL record or target name exist
 ## Snapshot integrity
 
 The upstream Git blob SHA is recorded in every row. At analysis time, also retain the downloaded original CSV and its SHA-256 in the audit output. Never edit the upstream authors' repository.
+
+
+## First bounded literature pilot
+
+Four edge records have initial primary-paper evidence entries: AEA–CNR1 (ECSNET-001), AEA–CNR2 (ECSNET-002), 2-AG–CNR2 (ECSNET-007), and 2-AG–CNR1 (ECSNET-008). The evidence is functional and context-specific, not a common direct-binding dataset. See [the pilot report](aea-2ag-cnr1-cnr2-evidence-pilot-2026-12-12.md). These rows remain subject to human figure/table extraction and ChEMBL activity/assay/document reconciliation; numeric potency fields were deliberately left blank.
