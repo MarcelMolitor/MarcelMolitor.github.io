@@ -172,3 +172,27 @@ Sources:
 - JHS SSTR overlap listing: https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs000286.v3.p1
 - dbGaP phs000964 TOPMed WGS study record: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs000964.v5.p1
 - Tanzo et al. 2023 data availability: https://pmc.ncbi.nlm.nih.gov/articles/PMC10318452/
+
+## Public dbGaP metadata check — limits and exact counts (2026-12-12)
+
+The public dbGaP study page for **phs002369.v1.p2** reports **2,706 total consented subjects** and describes the study as a JHS metabolomics substudy. Its study description says available data will include metabolomics datasets and GWAS summary statistics. This count is a consented-subject count, not a confirmed count for any particular metabolite assay or released phenotype dataset.
+
+The JHS SSTR page for **phs000964.v5.p1** lists **2,697 overlapping subjects** with **phs002369.v2.p2**. This is a cohort-overlap count between two dbGaP study sets; it is not the N=2,351 targeted LC-MS profiling count in Tanzo et al., and it does not demonstrate that all 2,697 have any of the four target analytes.
+
+The public dbGaP documentation explains that phenotype datasets have corresponding data dictionaries and that public variable summaries can be inspected separately from individual-level phenotype values. Individual-level phenotype values may require Authorized Access. The study page itself could be retrieved in search-indexed form, but direct opening of the legacy study page was blocked by an NCBI browser-verification page, and the FTP directory could not be retrieved with the available web reader. Consequently, this audit has **not** inspected the current phs002369 dataset list, variable report, data dictionary or file manifest.
+
+### Current evidence status
+- Verified: phs002369 is a JHS metabolomics substudy; public study page reports 2,706 consented subjects.
+- Verified: SSTR reports 2,697 subjects overlapping between phs000964.v5.p1 and phs002369.v2.p2.
+- Not verified: presence of N-oleoylglycine, N-oleoylserine, N-oleoylleucine or N-oleoylphenylalanine in a specific phenotype dataset/file.
+- Not verified: whether the exact Tanzo summary statistics are public, restricted, or only available upon request.
+- No controlled-access request, author contact, download or reanalysis has been made.
+
+Sources:
+- phs002369 public study record: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
+- SSTR overlap report: https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs000964.v5.p1
+- dbGaP dataset/data dictionary submission guide: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/GetZip.cgi?zip_name=dbGaP_SubmissionPackage.zip
+- dbGaP documentation on public variable summaries and individual-level access: https://pmc.ncbi.nlm.nih.gov/articles/PMC3965052/
+
+### Operational next step
+Use the dbGaP Advanced Search interface to search the study accession phs002369, switch the result type to **Phenotype Datasets**, and inspect the associated **Variable Report and Data Dictionary** for the exact analyte names and aliases. The dbGaP help documentation describes this workflow. If those public variable summaries do not expose the target traits or files, stop short of any access request until the user explicitly approves it.
