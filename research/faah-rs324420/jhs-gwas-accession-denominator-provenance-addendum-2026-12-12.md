@@ -220,3 +220,29 @@ Sources:
 - dbGaP modernisation and object types: https://ncbiinsights.ncbi.nlm.nih.gov/2026/09/16/dbgap-modernization-update/
 - dbGaP submission guide and public FTP contents: https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/
 - dbGaP phs002369 study record: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
+
+
+## 2026-12-12 correction — the two JHS data-access routes are distinct
+
+Tanzo et al. 2023 describe two different resources, which must not be conflated:
+
+- The **whole-genome association analysis** uses JHS WGS data and cites GWAS Catalog submission ID GCP000239. Official Catalog documentation says GCP is a submission identifier; the corresponding public study accession is a GCST identifier found on the submission record. The GCST accession corresponding to GCP000239 remains unresolved. GCST90104476 is the separately documented accession for the earlier Tahir et al. JHS WGAS, but it is not proven to be the GCST mapping for GCP000239. GCST000239 must not be inferred from the matching digits.
+- The **targeted N-acyl amino-acid metabolomics summary statistics** are described separately in the paper's data-availability statement as uploaded to the JHS dbGaP repository and available upon request through the study cohorts/corresponding author. Public dbGaP metadata identifies phs002369 as a JHS metabolomics substudy, but the exact four analytes and their dataset/variable accessions remain unverified.
+
+Therefore, resolving the Catalog submission identifier will not necessarily resolve the targeted N-acyl amino-acid data. The next public-metadata task is to inspect phs002369 phenotype datasets, variable reports and dictionaries for N-oleoylglycine, N-oleoylserine, N-oleoylleucine and N-oleoylphenylalanine (including carefully documented aliases).
+
+### Denominator status
+
+The reported n=2,351 targeted profiling cohort, n=2,463 / 2,101 / 2,099 trait-specific GWAS results, and n=2,466 earlier JHS WGAS cohort remain separate reported analysis denominators. The paper's separate data-access routes make a distinct source/analysis set plausible, but they do not prove participant-level overlap or explain each trait-specific N. Keep the linkage unresolved; do not label n=2,463 a typo or silently assign it to the 2,466-person WGAS.
+
+### Superseding decision
+
+**GO:** inspect phs002369 public dataset and variable metadata.  
+**HOLD:** exact trait-level source linkage, sample overlap, and denominator reconciliation.  
+**NO-GO:** equating GCP000239 with GCST000239 or GCST90104476; claiming the four targeted traits are present in GCST90104476 or phs002369 before the relevant files/variable reports are inspected; requesting controlled access or contacting investigators without explicit user approval.
+
+Sources:
+- Tanzo et al. 2023: https://pmc.ncbi.nlm.nih.gov/articles/PMC10318452/
+- GWAS Catalog Submission FAQs: https://www.ebi.ac.uk/gwas/docs/submission-faqs/
+- dbGaP phs002369: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
+- dbGaP Advanced Search help: https://dbgap.ncbi.nlm.nih.gov/search/help/
