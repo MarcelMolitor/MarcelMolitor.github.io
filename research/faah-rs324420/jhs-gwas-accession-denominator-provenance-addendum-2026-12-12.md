@@ -1,0 +1,48 @@
+# JHS FAAH N-acyl amino-acid GWAS — accession and denominator provenance addendum
+
+**Review date:** 2026-12-12  
+**Workstream:** MOL-FAAH-002  
+**Status:** source reconciliation in progress; no summary-statistics file downloaded.
+
+## New finding
+
+The apparent JHS sample-size contradiction needs to be reframed. The 2023 JBC paper reports **2,351 participants** with targeted N-acyl amino-acid profiling in its abstract and Human Cohort methods. Separately, it reports GWAS sample sizes of **2,463** for N-oleoylglycine and **2,101** for N-oleoylserine. Those denominators cannot be treated as one proven participant set until the source data are identified.
+
+A relevant earlier JHS whole-genome association study is Tahir et al. (2022), *Nature Communications*, DOI **10.1038/s41467-022-32275-3**, PMID **35995766**, PMCID **PMC9395431**. It reports a WGAS of 2,291 metabolite peaks in **2,466 JHS participants** and states that its summary statistics were deposited in the GWAS Catalog as **GCST90104476**. This provides a plausible source context for a GWAS N near 2,463, but it does **not** by itself prove that the N-oleoylglycine/serine estimates in Tanzo et al. were extracted from that accession or that the exact N-acyl traits are present in its summary-statistics file.
+
+## Identifier discrepancy
+
+Tanzo et al. (2023) explicitly print **GCP000239** as the NHGRI-EBI GWAS Catalog accession. Current GWAS Catalog documentation describes study summary-statistics directories by **GCST** accession. A search for the superficially similar **GCST000239** does not establish a match to the JHS N-acyl amino-acid GWAS; its current Catalog page exposes no usable study metadata or full summary statistics. Do not silently substitute GCST000239 for GCP000239.
+
+The separately published Tahir et al. 2022 JHS metabolome WGAS has a documented accession **GCST90104476**. Treat it as a candidate related JHS WGAS resource, not as a verified correction of GCP000239.
+
+## Interpretation of the denominators
+
+- **N=2,351:** explicitly described as the targeted N-acyl amino-acid metabolomics cohort used for the 2023 paper's clinical phenotype analyses.
+- **N=2,463 / 2,101 / 2,099:** sample sizes printed for selected genetic association results in the 2023 paper.
+- **N=2,466:** sample size of the broader 2022 JHS WGAS study.
+
+The N=2,463 value is numerically close to the 2,466-person WGAS cohort, making a distinct genetic-analysis source or sample definition plausible. This is a lead, not a resolution. The 2,351 and 2,463 values should now be labelled **different reported analysis denominators with unresolved source linkage**, rather than asserting that one must be a typographical error.
+
+## Required verification
+
+1. Inspect the full summary-statistics file and metadata associated with Tahir et al. accession GCST90104476, if currently available.
+2. Search the file for the four exact traits (N-oleoylglycine, N-oleoylserine, N-oleoylleucine, N-oleoylphenylalanine) and confirm whether their rows reproduce the reported sentinel variants, effect estimates and sample sizes.
+3. Identify the exact reference 16 cited by Tanzo et al. and map it to the JHS WGAS methods/source resource.
+4. Resolve what GCP000239 denotes in the 2023 paper; do not assume it is a typographical rendering of GCST90104476.
+5. Keep the 2,351-person targeted LC-MS cohort and the broader WGAS cohort distinct unless participant/sample mapping demonstrates overlap.
+
+## Current decision
+
+**GO:** treat GCST90104476 as a candidate source for the prior JHS WGAS and verify trait-level provenance.  
+**HOLD:** sample-size discrepancy and identifier mapping remain unresolved.  
+**NO-GO:** claim that N=2,463 is a typographical error, silently substitute a GCST accession, or state that the full GWAS file has been downloaded or independently reanalysed.
+
+## Sources
+
+- Tanzo et al. 2023, JBC, PMID 37121548, PMCID PMC10318452: https://pmc.ncbi.nlm.nih.gov/articles/PMC10318452/
+- Tahir et al. 2022, *Nature Communications*, DOI 10.1038/s41467-022-32275-3, PMID 35995766, PMCID PMC9395431: https://pmc.ncbi.nlm.nih.gov/articles/PMC9395431/
+- Tahir et al. 2022 reported summary-statistics accession GCST90104476: https://www.ebi.ac.uk/gwas/studies/GCST90104476
+- GWAS Catalog summary-statistics documentation: https://www.ebi.ac.uk/gwas/docs/methods/summary-statistics/
+
+No summary-statistics file has been downloaded or reanalysed in this addendum.
