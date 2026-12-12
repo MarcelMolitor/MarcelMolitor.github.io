@@ -82,3 +82,10 @@ Decision: combined chemical network NO-GO for mechanistic reuse pending identity
 
 
 Expanded PubChem cross-checks added: additional mismatches confirmed for Noladin, Δ8-THC, 12-HETE, 15-HETE, LTB4 and NADA. Full 40/40 reconciliation remains pending; no error percentage is asserted. See `ecs-network-source-data-quality-audit-2026-12-12.md`.
+
+
+## Follow-up action — reproducible chemical identity screening
+
+A read-only validator scaffold has now been committed: [README](../ecs-chemical-identity-validator/README.md), [Python script](../ecs-chemical-identity-validator/validate_chemical_identities.py), [40-label review manifest](../ecs-chemical-identity-validator/identity_review_manifest.csv).
+
+**Status:** implementation committed; execution pending local retrieval of the two frozen upstream CSVs. The manifest deliberately leaves all 40 entities unresolved. This tool checks existing-CID descriptors and label membership only; it does not validate any of the 126 pharmacological edges. The combined network remains NO-GO for mechanistic reuse pending complete identity and assay-level evidence review.
