@@ -1,13 +1,13 @@
-# MOLITOR Research — V7.0 Implementation Roadmap
+# MOLITOR Research — V7.1 Implementation Roadmap
 
 **Adopted:** 2026-12-12  
 **Horizon:** first 90 days, then quarterly review  
-**Parent strategy:** [Strategic Masterplan V7.0](strategic-masterplan-v7.md)  
+**Parent strategy:** [Strategic Masterplan V7.1](strategic-masterplan-v7.md)  
 **Motto:** Discover. Validate. Publish. Connect. Reach.
 
 ## Purpose and guardrails
 
-Turn V7.0 into a sequenced, auditable execution plan. This is a roadmap, not a claim that tasks are complete or that a live website, automation, social channel or external relationship has been changed. Existing agent schedules and approvals remain in force. Do not create duplicate jobs. No publication, external outreach, account change, paid action or new recurring automation without the required explicit approval.
+Turn V7.1 into a sequenced, auditable execution plan. This is a roadmap, not a claim that tasks are complete or that a live website, automation, social channel or external relationship has been changed. Existing agent schedules and approvals remain in force. Do not create duplicate jobs. No publication, external outreach, account change, paid action or new recurring automation without the required explicit approval.
 
 ## Proposed signature direction
 
@@ -83,3 +83,46 @@ All metrics require a date, source and measurement window. Do not fabricate base
 ## Decision rule
 
 Prioritize the next task that most reduces a consequential uncertainty while satisfying scientific quality, feasibility, access, licensing, privacy, cost and approval gates. A blocked high-priority task does not justify repeating failed retrievals indefinitely; document the blocker and switch to a useful independent task.
+
+
+## V7.1 execution controls — acceptance criteria
+
+This layer converts the seven optimisation themes into checkable operating rules. It does not create new agent schedules or authorize publication/outreach.
+
+### A. Portfolio triage
+Maintain one ranked board with a maximum of three active priority work packages at a time; background, paused and blocked work remains visible but is not treated as an equal priority. For each candidate, record the decisive question, information value, evidence quality, feasibility, validation route, resource burden and blocker. Apply non-negotiable gates before scoring. Unknown dimensions remain unscored. At each monthly review, explicitly Continue / Pivot / Pause / Conclude each priority package.
+
+### B. Claim ledger and dossier quality
+Every consequential public claim must link to an exact source and source version, define scope, state evidence class, include counterevidence/limitations and provide approved wording. A claim without adequate provenance is pending/unknown and must not be used as a discovery or causal claim. Project dossiers identify biological units, cohort overlap, missingness/exclusions, analysis deviations and the next falsification test where applicable.
+
+### C. Reproducibility gate
+A computational result cannot be labelled reproducible merely because code is committed. Record source version/checksum, data/sample mapping, environment, code revision, execution instructions, QC outputs and whether a clean rerun or independent check succeeded. If data access prevents rerun, label the limitation explicitly.
+
+### D. Publication and external review gate
+A release checklist confirms evidence traceability, rights/licensing, complete methods, figures/tables provenance, counterevidence, limitations, reproducibility statement and recorded review decision. Keep internal review, external methodological review, preprint, submission, peer review and publication distinct. Obtain explicit approval before external release or contact.
+
+### E. Website and communication quality
+Website QA reports separately: source audit, automated checks, deployed-page check, manual mobile review and accessibility/keyboard/contrast review. Keep the research register bilingual, ECS-first and linked to project dossiers and transparency resources; preserve separate atlas designs. Social communication uses verified, source-linked claims with evidence labels and accessibility review. Track draft, approved, scheduled, published and failed separately.
+
+### F. Monthly scorecard template
+| Domain | Required fields |
+|---|---|
+| Portfolio | Priority, decision, blocker, next decisive action, last verified |
+| Claims | Claims reviewed, fully sourced, pending, corrected/superseded |
+| Reproducibility | Packages complete, reruns successful, reruns blocked |
+| Publication | Reports, deposits, preprints, submissions, peer-reviewed papers separately |
+| Website | Source checks, deployed checks, accessibility checks, open defects |
+| Communication | Drafts, approved, scheduled, published, reach, engagement, qualified discussion |
+| Network | Candidates, approved contacts, replies, reviews, collaborations |
+| Resources | Actual costs, access limits, eligible opportunities |
+
+Every metric carries a timestamp, source and measurement window. Establish baselines before numeric growth targets.
+
+### G. First implementation sequence
+1. Reconcile the existing V4 operating board and current agent roles before changing schedules.
+2. Add claim-ledger fields to the existing knowledge registry; do not create a second database.
+3. Identify the three current priority packages using the rubric and current blockers.
+4. Add a reproducibility checklist to active project dossiers.
+5. Establish source/deployed/manual website QA evidence separately.
+6. Capture a first dated website/social/network baseline.
+7. Review after 30 days and adjust only on documented evidence.
