@@ -112,3 +112,6 @@ Key verified points:
 - GSE278451 has 10 GEO samples: 4 sorted CD45+ scRNA-seq samples at 4 months (2 mice/genotype) and 6 cortex snRNA-seq samples at 6 months (2 mice/genotype across WT, heterozygous and SgshKO). Cells are not independent biological replicates.
 - The ECS/lysosomal panel is specified but feature presence and expression have not yet been measured from the actual matrices.
 - Next action: inspect the small GSE278449 processed matrices and the GSE278451 H5 feature tables; keep the Sgsh model as a lysosomal comparator, not direct ECS/CB2 evidence.
+
+
+Expanded PubChem cross-checks added: additional mismatches confirmed for Noladin, Δ8-THC, 12-HETE, 15-HETE, LTB4 and NADA. Full 40/40 reconciliation remains pending; no error percentage is asserted. See `ecs-network-source-data-quality-audit-2026-12-12.md`.
