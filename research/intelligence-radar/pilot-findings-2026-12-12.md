@@ -106,3 +106,12 @@ This remains a structural screening tool. It does not resolve identity or valida
 Created a row-per-edge review ledger for the upstream ECS-Network protein–chemical edge file: [CSV register](../ecs-chemical-identity-validator/interaction_evidence_register.csv), [schema](../ecs-chemical-identity-validator/schema.json), [review protocol](../ecs-chemical-identity-validator/interaction-evidence-register-README.md).
 
 **Source snapshot:** `aanyashridhar/ECS-Network/data/Edges/ecs_protein_to_chemical_edges.csv`, Git blob `1d9e2bd4b1ad1df9cf2235e52251342427683d1f`. The table has exactly two source columns (Chemical, Protein). The new 126 rows preserve source labels and stable IDs; identity, target mapping and evidence statuses are all `unassessed`. No primary assay has yet been independently verified. ChEMBL evidence retrieval must connect activity records to assay and source-document records, not rely on compound/target names alone.
+
+
+## AEA / 2-AG × CB1 / CB2 primary evidence pilot — 2026-12-12
+
+A bounded literature screen was completed for four source-network edges: AEA–CNR1, AEA–CNR2, 2-AG–CNR1 and 2-AG–CNR2. Primary functional evidence was located in two different contexts: Savinainen et al. 2001 (PMID 11588122; rat cerebellar membranes/brain sections; [35S]-GTPγS CB1-dependent G-protein assay) and Sugiura et al. 2000 (PMID 10617657; human HL-60 cells expressing endogenous CB2; intracellular Ca2+ assay with antagonist and pertussis-toxin controls).
+
+The pilot does **not** establish direct binding for all four pairs, nor does it provide comparable potency values. AEA was described as a partial/weak partial agonist in these functional systems; 2-AG showed full-efficacy activity, with CB1 apparent potency affected by degradation during incubation. Species and assay context remain distinct (rat native CB1 tissue vs human HL-60 endogenous CB2). The evidence register now documents four rows with primary source provenance; chemical identity remains candidate-only, target mapping context-limited, and human curation pending.
+
+Detailed report: [AEA / 2-AG primary evidence pilot](../ecs-chemical-identity-validator/aea-2ag-cnr1-cnr2-evidence-pilot-2026-12-12.md). Updated rows: ECSNET-001, ECSNET-002, ECSNET-007, ECSNET-008.
