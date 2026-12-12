@@ -110,3 +110,46 @@ The head-group pattern remains a **published JHS association pattern**: FAAH/rs3
 - Accessible article/preprint methods text: https://www.biorxiv.org/content/10.1101/2023.03.09.531581v1.full.pdf
 - GWAS Catalog study referenced by the paper: GCP000239.
 - CRIC independent oleoylglycine locus evidence: Rhee et al. 2022, https://pmc.ncbi.nlm.nih.gov/articles/PMC8940669/.
+
+
+## 8. Primary-source recheck — published cohort denominator confirmed (2026-12-12)
+
+The full-text article and PubMed record were rechecked directly. Both independently state that **2,351 JHS participants** had N-acyl amino-acid metabolomic profiling and were included in the study analyses. The Methods repeat the same denominator. The accessible preprint Methods also state 2,351.
+
+The GWAS Results text nevertheless reports:
+- N-oleoylglycine: rs324420 association with **n=2,463**.
+- N-oleoylserine: rs324420 association with **n=2,101**.
+- CYP4F2/rs2108622: N-oleoylleucine n=2,101 and N-oleoylphenylalanine n=2,099.
+
+Therefore, the 2,463 value is not merely different from an abstract-level participant count: it exceeds the repeatedly stated metabolomics cohort size in the published Methods. Unless the authors used an additional cohort or a broader genotype/phenotype dataset not described in the paper, this is internally inconsistent. No such explanation has been verified.
+
+### Consequence for the audit
+
+- Treat n=2,351 as the published metabolomics cohort denominator.
+- Treat n=2,463 for N-oleoylglycine as an unresolved source discrepancy.
+- Do not silently replace n=2,463 with n=2,351.
+- Do not infer the effective sample size from p-value, beta, allele frequency or another metabolite's N.
+- The reported beta and p-value remain values transcribed from the paper; this denominator issue does not by itself invalidate them, but their summary-statistic provenance needs checking.
+- N=2,101 and N=2,099 are below the cohort denominator and may reflect phenotype/genotype missingness or variant-specific filtering; the paper's exact per-trait N definitions still need confirmation.
+
+### Methods context confirmed
+
+The paper states that metabolite LC-MS peak areas were log-transformed, scaled to mean zero and standard deviation one, residualized on age, sex, batch and ancestry PCs 1–10, then inverse-normalized. Variant associations used fastGWA linear mixed models adjusted for age, sex, the genetic relationship matrix and PCs 1–10. This means the published GWAS beta is not a raw concentration-unit effect and must not be interpreted as one.
+
+### Source access status
+
+The article identifies GCP000239 as the location of JHS metabolite GWAS summary statistics. The GWAS Catalog summary-statistics index and documentation were checked, but the study-specific GCP000239 page/file was not retrievable through the current browser route. Thus, the exact summary-statistics file, its metadata and the sample-size field have **not** yet been inspected. This is a retrieval limitation, not evidence that the file is absent.
+
+### Revised next actions
+
+1. Retrieve the GCP000239 accession from the GWAS Catalog's study-level download route or FTP index.
+2. Inspect metadata and all files for N-oleoylglycine, N-oleoylserine, N-oleoylleucine and N-oleoylphenylalanine.
+3. Compare the file-level sample-size fields with the article's 2,351 cohort denominator and reported association Ns.
+4. If the file itself reports 2,463, contact no one automatically; record the conflict and seek an authoritative correction or author clarification only after user approval.
+5. Keep the public-facing result qualified until the discrepancy is resolved.
+
+Sources:
+- Final article full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC10318452/
+- PubMed record, PMID 37121548: https://pubmed.ncbi.nlm.nih.gov/37121548/
+- Preprint Methods: https://www.biorxiv.org/content/10.1101/2023.03.09.531581v1.full.pdf
+- GWAS Catalog summary-statistics index: https://www.ebi.ac.uk/gwas/downloads/summary-statistics
