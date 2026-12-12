@@ -115,3 +115,22 @@ References:
 - https://dbgap.ncbi.nlm.nih.gov/beta/search/help/
 - https://ncbiinsights.ncbi.nlm.nih.gov/2026/09/16/dbgap-modernization-update/
 - https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/
+
+
+## 2026-12-12 update — identifier resolution boundary and independent catalogue cross-check
+
+The current official GWAS Catalog Submission FAQs explicitly state that the **GCP submission ID is not the identifier used to find a study on the public Catalog website**. The submitter must obtain the corresponding **GCST study accession from the submission page**. Therefore, repeated public searches for GCP000239 are not an appropriate retrieval strategy, and GCP000239 must not be transformed into GCST000239 or equated with GCST90104476.
+
+This changes the practical route: the GCP-to-GCST mapping can only be resolved from the relevant submission record or by clarification from the submitter/Catalog team. The latter is a contact action and remains on hold unless the user explicitly approves it. GCST90104476 remains a plausible related JHS WGAS resource because Tanzo et al.'s reference 16 is Tahir et al. 2022, but it is not proven to be the GCST accession corresponding to GCP000239.
+
+An additional public catalogue cross-check was completed through the European Genome-phenome Archive (EGA): its JHS cohort page explicitly lists **phs002369 Metabolomics Insulin Resistance** as a JHS substudy. This independently confirms the repository relationship, but EGA's catalogue page does not expose the analyte-level dbGaP variable report or establish the presence of the four target N-acyl amino acids.
+
+The dbGaP study record itself exposes navigation categories for Phenotype Datasets and Variables, and its description says the study will include metabolomics datasets and GWAS summary statistics. However, the current dataset list, variable report, data dictionaries and manifest still have not been successfully retrieved. No analyte-presence claim is made.
+
+**Decision:** stop searching for GCP000239 as if it were a public GCST study accession. Keep the mapping unresolved pending access to the original submission record or approved submitter clarification. Continue the independent public-data route through phs002369 Phenotype Datasets → Variable Report/Data Dictionary. No controlled-access request, author contact, download or reanalysis has been made.
+
+Sources:
+- GWAS Catalog Submission FAQs (GCP is not the public study-search identifier; find GCST on submission page): https://www.ebi.ac.uk/gwas/docs/submission-faqs/
+- EGA JHS cohort page (lists phs002369 as a substudy): https://www.ega-archive.org/studies/phs000286
+- dbGaP phs002369 public study record: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
+- dbGaP Advanced Search help: https://dbgap.ncbi.nlm.nih.gov/beta/search/help/
