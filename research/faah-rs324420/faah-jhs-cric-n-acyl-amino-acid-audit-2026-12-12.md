@@ -169,3 +169,14 @@ Tanzo et al. 2023 describe two data-access routes that must not be conflated:
 The targeted LC-MS profiling cohort is reported as n=2,351. The four per-trait genetic association sample sizes are reported as n=2,463 (N-oleoylglycine), n=2,101 (N-oleoylserine), n=2,101 (N-oleoylleucine at CYP4F2) and n=2,099 (N-oleoylphenylalanine at CYP4F2). Reference 16 identifies Tahir et al. 2022 as the prior JHS WGAS methods paper, but this does not establish exact participant overlap or resolve why the N-oleoylglycine GWAS n exceeds the stated targeted profiling cohort.
 
 **Audit status:** the source/denominator linkage remains unresolved. Resolving GCP000239 to a GCST accession may identify the public WGS-GWAS resource, but it does not guarantee access to the four targeted N-acyl metabolomics summary-statistics files. No dbGaP data access, author contact, download or reanalysis has been undertaken.
+
+
+## 10. dbGaP repository lead: phs002369 (2026-12-12)
+
+A public dbGaP record identifies **phs002369.v1.p2, “Metabolomic Predictors of Insulin Resistance and Diabetes,”** as a metabolomics substudy of the Jackson Heart Study. Its study description says it includes JHS participants with metabolomics profiling and that available data will include metabolomics datasets and GWAS summary statistics. The JHS cohort/substudy index also lists phs002369, and the SSTR listing reports 2,697 overlapping subjects for the later phs002369.v2.p2 record.
+
+This is a strong repository-level lead for the Tanzo 2023 N-acyl amino-acid data, but the public record inspected does not yet explicitly list N-oleoylglycine, N-oleoylserine, N-oleoylleucine or N-oleoylphenylalanine as variables or files. The exact current-version manifest and phenotype variable catalogue remain unverified.
+
+Keep **phs002369 (metabolomics substudy)** distinct from **phs000964 (TOPMed JHS WGS)**. The latter's public study page describes the TOPMed WGS programme and is not, by itself, evidence that the four targeted N-acyl phenotypes are included.
+
+**Revised next step:** inspect the current phs002369 phenotype dataset list, variable dictionaries and released file manifest for exact analyte names/aliases; determine public versus controlled access; only then reconcile sample counts against Tanzo's 2,351 targeted LC-MS participants and GWAS Ns. No controlled-access request, author contact, data download or reanalysis has been made.
