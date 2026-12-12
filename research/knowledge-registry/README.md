@@ -128,3 +128,11 @@ Expanded PubChem cross-checks added: additional mismatches confirmed for Noladin
 ### Validator implementation update — v0.2.0
 
 The read-only validator now also counts duplicate chemical labels, duplicate repository CIDs, duplicate manifest labels and duplicate protein–chemical edge pairs; it accepts either PubChem SMILES or ConnectivitySMILES as a comparison candidate to reduce avoidable serialization flags. Three network-free unit tests cover the deterministic duplicate helper. **These tests have been committed but not executed in this environment.**
+
+
+### ECS interaction evidence register
+
+- [Interaction evidence register](../ecs-chemical-identity-validator/interaction_evidence_register.csv): 126 source-edge rows, stable IDs ECSNET-001–ECSNET-126; all statuses begin as `unassessed`.
+- [Schema](../ecs-chemical-identity-validator/schema.json) and [review protocol](../ecs-chemical-identity-validator/interaction-evidence-register-README.md) define required identity, target, assay, endpoint, units, species, publication and reviewer provenance.
+- Source snapshot: upstream edge CSV Git blob `1d9e2bd4b1ad1df9cf2235e52251342427683d1f`.
+- This is a blank evidence ledger, not 126 validated biological interactions.
