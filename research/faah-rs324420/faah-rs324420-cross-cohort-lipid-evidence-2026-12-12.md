@@ -216,3 +216,12 @@ S9B labels the rs324420 variant allele as A (missense). The table position 46870
 All four unadjusted means show AA > AC > CC. The AA/CC mean ratios are PEA 1.22, VEA 1.58, DHEA 1.62 and LEA 1.36. These are descriptive ratios only, not adjusted or causal effects.
 
 **Status correction:** S9 and S14 are no longer “access blocked”; key rs324420 rows and all S14 genotype-group values have been directly transcribed. A local checksum and independent second-person verification remain outstanding. Full extraction details are in [the S9/S14 audit](faah-mcgurk-2021-supplement-s9-s14-audit-2026-12-12.md).
+
+
+## JHS and CRIC N-acyl amino-acid evidence — focused audit
+
+A dedicated review now separates exact rs324420 signals from nearby-variant locus support. JHS reports strong rs324420 associations for N-oleoyl-glycine (beta 0.54, p=5.7×10^-64, n=2,463) and N-oleoyl-serine (beta 0.38, p=3.6×10^-32, n=2,101), but no nominal rs324420 association for N-oleoyl-leucine or N-oleoyl-phenylalanine. These are N-acyl amino acids, not N-acyl ethanolamines; their betas must not be pooled with McGurk's NAE results.
+
+CRIC White participants show an exact rs324420–oleoylglycine association (beta +0.39, SE 0.05, p=1.7×10^-14, n=822). CRIC Black participants show a strong nearby FAAH-locus signal at a different indel, rs35686500 (beta −0.34, SE 0.05, p=8.2×10^-13, n=687). The latter is locus-level support, not same-variant replication; its coded allele is CAG, not rs324420-A. CRIC is CKD-enriched, limiting generalizability.
+
+See [JHS/CRIC detailed audit](faah-jhs-cric-n-acyl-amino-acid-audit-2026-12-12.md). No cross-study beta pooling is approved.
