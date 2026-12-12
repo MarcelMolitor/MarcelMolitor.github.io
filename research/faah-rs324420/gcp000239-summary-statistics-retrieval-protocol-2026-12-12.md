@@ -68,3 +68,15 @@ This is a retrieval protocol based on the paper's data-availability statement an
 ## 7. Provenance update — 12 December 2026
 
 A separate technical addendum records the candidate accession and denominator interpretation: `jhs-gwas-accession-denominator-provenance-addendum-2026-12-12.md`. The current working model is that 2,351 refers to the targeted N-acyl amino-acid clinical-analysis cohort, while 2,463/2,101 are reported genetic-association sample sizes potentially drawn from a broader WGAS resource (Tahir et al. 2022, N=2,466). This remains a hypothesis until the actual summary-statistics rows and metadata are checked.
+
+
+## 2026-12-12 update — prioritize dbGaP phs002369 for targeted metabolomics provenance
+
+A public dbGaP record identifies phs002369.v1.p2 (“Metabolomic Predictors of Insulin Resistance and Diabetes”) as a JHS metabolomics substudy. Its description states that the study includes participants with metabolomics profiling and that metabolomics datasets and GWAS summary statistics are among the available data. The JHS cohort/substudy index lists phs002369; the SSTR listing reports 2,697 overlapping subjects for phs002369.v2.p2.
+
+This is a stronger repository-level lead for the targeted N-acyl metabolomics than phs000964, which is the TOPMed JHS WGS study. However, the exact four analytes (N-oleoylglycine, N-oleoylserine, N-oleoylleucine, N-oleoylphenylalanine) have not yet been confirmed in the phs002369 public variable catalogue or file manifest. The v2.p2 manifest and access conditions also remain unverified.
+
+**Next retrieval steps:** inspect current phs002369 phenotype datasets, variable dictionaries and released file manifest; search exact analyte names and aliases; determine whether the relevant summary data are public or controlled/request-based. Do not request controlled access or contact investigators without explicit user approval. Do not interpret the 2,697 repository overlap as the Tanzo targeted LC-MS cohort size.
+
+Study record: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
+JHS substudy index: https://ega-archive.org/studies/phs000286
