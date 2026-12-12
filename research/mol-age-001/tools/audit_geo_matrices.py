@@ -46,6 +46,8 @@ def audit(path: Path):
         width = len(header)
         rows = 0; malformed = 0; numeric = 0; integer_like = 0
         first_col = set(); panel_hits = {k:set() for k in PANEL}
+        any_field_hits = {k:set() for k in PANEL}
+        panel_lookup = {gene.casefold(): group for group, genes in PANEL.items() for gene in genes}
         duplicates = set(); seen = set(); value_min = None; value_max = None
         for row in reader:
             if not row: continue
@@ -56,7 +58,12 @@ def audit(path: Path):
                 if gene in seen: duplicates.add(gene)
                 seen.add(gene); first_col.add(gene)
                 for group, genes in PANEL.items():
-                    if gene in genes: panel_hits[group].add(gene)
+                    if gene.casefold() in {g.casefold() for g in genes}: panel_hits[group].add(gene)
+            # Inspect every field for exact gene-symbol tokens; no substring matches.
+            for field in row:
+                token = norm(field).casefold()
+                group = panel_lookup.get(token)
+                if group: any_field_hits[group].add(norm(field))
             for cell in row[1:]:
                 try:
                     v = float(cell)
@@ -68,14 +75,17 @@ def audit(path: Path):
                 except (ValueError, TypeError): pass
     return {
         "file": path.name, "delimiter": "tab" if dialect.delimiter=="\t" else dialect.delimiter,
-        "header_first_12": header[:12], "columns": width, "data_rows": rows,
+        "header_first_12": header[:12], "sample_like_header_ids": [h for h in header if re.search(r"\\bGSM\\d+\\b", h, re.I)],
+        "columns": width, "data_rows": rows,
         "malformed_row_widths": malformed, "first_column_unique_ids": len(seen),
         "duplicate_first_column_ids": sorted(duplicates)[:50],
         "numeric_cells": numeric, "integer_like_fraction": (integer_like/numeric if numeric else None),
         "numeric_min": value_min, "numeric_max": value_max,
         "panel_matches_first_column": {k: sorted(v) for k,v in panel_hits.items()},
         "panel_match_counts_first_column": {k: len(v) for k,v in panel_hits.items()},
-        "interpretation_limit": "First-column matching only; if identifiers are Ensembl IDs or symbols are in another column, absence is not evidence of gene absence."
+        "panel_matches_any_exact_field": {k: sorted(v) for k,v in any_field_hits.items()},
+        "panel_match_counts_any_exact_field": {k: len(v) for k,v in any_field_hits.items()},
+        "interpretation_limit": "Exact gene-symbol matches are checked in the first column and all row fields. If the matrix uses Ensembl IDs without a symbol annotation column, absence is inconclusive; map IDs using the matching genome annotation before interpreting."
     }
 def main():
     ap=argparse.ArgumentParser()
