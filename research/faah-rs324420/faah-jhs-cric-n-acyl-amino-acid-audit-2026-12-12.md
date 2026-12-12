@@ -202,3 +202,32 @@ Sources:
 - https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/GetZip.cgi?zip_name=dbGaP_SubmissionPackage.zip
 - https://pmc.ncbi.nlm.nih.gov/articles/PMC3965052/
 - https://dbgap.ncbi.nlm.nih.gov/beta/search/
+
+
+## 2026-12-12 correction — supersedes earlier denominator inference in Section 8
+
+Section 8 above described the n=2,463 versus n=2,351 difference as potentially internally inconsistent unless an additional cohort or broader data resource could be identified. A subsequent source-level recheck identifies two separately described JHS data-access routes in Tanzo et al. 2023:
+
+1. The WGS-based metabolite GWAS cites GWAS Catalog submission ID **GCP000239**. GWAS Catalog documentation says GCP is a submission ID and the corresponding public study accession must be obtained from the submission record as a GCST. The GCP-to-GCST mapping remains unresolved.
+2. The targeted N-acyl amino-acid metabolomics summary statistics are separately described as uploaded to the JHS dbGaP repository and available upon request through the study cohorts/corresponding author. Public dbGaP metadata identifies **phs002369** as a JHS metabolomics substudy, but the exact phenotype datasets, variable dictionaries and file manifest have not yet been inspected.
+
+This makes distinct analysis resources a plausible explanation for the different denominators, but it does not prove which resource produced each reported association or establish participant-level overlap. Therefore, the earlier Section 8 wording should not be read as a confirmed internal error. Retain the published values as reported and classify their source linkage as **unresolved**.
+
+### Current denominator ledger
+
+- **2,351:** targeted N-acyl amino-acid profiling cohort stated in Tanzo et al.
+- **2,463:** reported rs324420–N-oleoylglycine GWAS N; source/trait linkage still unverified.
+- **2,101:** reported rs324420–N-oleoylserine and rs2108622–N-oleoylleucine GWAS N.
+- **2,099:** reported rs2108622–N-oleoylphenylalanine GWAS N.
+- **2,466:** broader JHS WGAS participant count in Tahir et al. 2022; not proven to be the exact source/sample set for each Tanzo trait result.
+- **2,706 / 2,697:** dbGaP phs002369 total consented subjects / reported overlap with phs000964.v5.p1, respectively; neither is an analyte-specific sample size.
+
+### Next step and access boundary
+
+Inspect phs002369 public phenotype dataset and variable metadata for the four exact analytes and aliases. Do not initiate controlled access, author contact, or data download requiring authorization without explicit user approval. A public study-level description is not proof that any one analyte is present in a specific dataset.
+
+Sources:
+- Tanzo et al. 2023: https://pmc.ncbi.nlm.nih.gov/articles/PMC10318452/
+- GWAS Catalog Submission FAQs: https://www.ebi.ac.uk/gwas/docs/submission-faqs/
+- dbGaP phs002369: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
+- dbGaP Advanced Search help: https://dbgap.ncbi.nlm.nih.gov/search/help/
