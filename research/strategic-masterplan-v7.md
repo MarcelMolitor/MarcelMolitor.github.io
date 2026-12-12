@@ -164,3 +164,5 @@ This V7.0 defines the expanded strategic direction. The existing V4.0 strategic 
 - [MOLITOR ECS Intelligence Radar specification](intelligence-radar/README.md): source map, project routing, triage workflow, record schema, governance and bounded pilot.
 
 Both are specifications/working indexes. The registry does not yet contain every entity or source, and the radar is not a live feed or scheduled automation. Their implementation status must be upgraded only after source-level checks and operational verification.
+
+- [ECS Intelligence Radar pilot findings](intelligence-radar/pilot-findings-2026-12-12.md): source-screened FAAH/ADNI and lysosomal-microglia candidates; no reanalysis claimed.
