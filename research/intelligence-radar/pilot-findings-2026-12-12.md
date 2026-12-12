@@ -79,3 +79,6 @@ This is a **data-quality concern, not proof of misconduct or proof that every re
 Detailed audit: [ECS-Network source-data quality audit](ecs-network-source-data-quality-audit-2026-12-12.md).
 
 Decision: combined chemical network NO-GO for mechanistic reuse pending identity/edge audit; protein-only PPI network separately held for provenance audit. The original authors' repository was not modified. No corrected network or new biological mechanism has been produced.
+
+
+Expanded PubChem cross-checks added: additional mismatches confirmed for Noladin, Δ8-THC, 12-HETE, 15-HETE, LTB4 and NADA. Full 40/40 reconciliation remains pending; no error percentage is asserted. See `ecs-network-source-data-quality-audit-2026-12-12.md`.
