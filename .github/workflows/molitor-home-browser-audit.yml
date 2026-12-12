@@ -7,6 +7,7 @@ on:
       - 'de.html'
       - 'molitor-home*.css'
       - 'molitor-home-navigation-v1.js'
+      - 'assets/molitor-global-header-v3.js'
       - 'language.js'
       - 'assets/home-*.css'
       - '.github/workflows/molitor-home-browser-audit.yml'
