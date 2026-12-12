@@ -65,3 +65,16 @@ Therefore:
 **CONDITIONAL GO:** quantitative extraction of S9/S14 after the actual DOCX has been obtained and hashed.
 
 **NO-GO:** numeric S14 reconstruction from the figure, meta-analysis based on unharmonised values, or claiming the supplementary tables have already been fully audited.
+
+
+## 7. Clarification from the full article text (2026-12-12)
+
+The article explicitly uses **the same Supplementary Table S9 for two linked but distinct purposes**:
+- the FAAH–NAE GWAS results (Results, “Heritability and GWAS associations of signalling lipid species”);
+- phenotype lookups for NAE-associated SNPs used to assess the specificity of proposed Mendelian-randomisation instruments (Results, “Two-sample Mendelian randomization analyses”).
+
+This is not evidence of a numbering error. It means S9 should be parsed by its internal sections/column headers and not treated as a single homogeneous result table. The separate CER PheWAS material is referred to in the main text as Table S11(B).
+
+The article's Methods also state that plasma NAE concentrations are reported in **pg/ml** (whereas ceramide relative abundance is reported in pmol/ml). This gives the expected unit context for S14, but the table's exact row labels, summary-statistic columns and values still require direct DOCX inspection.
+
+PMC article evidence: https://pmc.ncbi.nlm.nih.gov/articles/PMC8101358/ (Results and Methods; Supplementary Material link).
