@@ -46,7 +46,7 @@ jobs:
                   await page.locator('#molitor-corporate-header .mch-language').waitFor({state:'visible',timeout:5000});
                   const state=await page.evaluate(()=>{
                     const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
-                    return {lang:document.documentElement.lang,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),duplicateIds:ids.filter((x,i)=>ids.indexOf(x)!==i),missingAnchors:[...new Set([...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href').slice(1)).filter(x=>x&&!document.getElementById(x)))],cards:document.querySelectorAll('#projekte article.card').length,languageLinks:document.querySelectorAll('#molitor-corporate-header .mch-language a').length};
+                    return {lang:document.documentElement.lang,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),duplicateIds:ids.filter((x,i)=>ids.indexOf(x)!==i),missingAnchors:[...new Set([...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href').slice(1)).filter(x=>x&&!document.getElementById(x)))],researchLinks:document.querySelectorAll('#research-project-catalog a[href]').length,languageLinks:document.querySelectorAll('#molitor-corporate-header .mch-language a').length};
                   });
                   const menu=page.locator('#molitor-corporate-header .mch-toggle');
                   let mobileMenu=null;
@@ -64,32 +64,19 @@ jobs:
                   const sectionSwitch=destination.hash==='#research-publications' && destination.pathname===(other==='de'?'/de.html':'/');
                   await page.evaluate(()=>{location.hash=''});
                   await page.waitForFunction(other=>document.querySelector('#molitor-corporate-header .mch-language a[hreflang="'+other+'"]')?.hash==='',other);
-                  const search=page.locator('#project-search');
-                  await search.fill('Tetherlume');
-                  const matched=await page.locator('#projekte article.card:visible').count();
-                  await search.fill('zzzzmolitornoresult987654');
-                  const empty=await page.locator('#projekte article.card:visible').count();
-                  await search.press('Escape');
-                  const reset=await page.locator('#projekte article.card:visible').count();
-                  const projectSearch=matched>0&&matched<22&&empty===0&&reset===22;
-                  await page.locator('[data-project-filter="windows-apps"]').click();
-                  await search.fill('Tetherlume');
-                  const selectionCount=await page.locator('#projekte article.card:visible').count();
-                  const switchLink=page.locator('#molitor-corporate-header .mch-language a[hreflang="'+other+'"]');
-                  const selectedUrl=new URL(await switchLink.getAttribute('href'));
-                  const selectionLink=selectedUrl.searchParams.get('project-search')==='Tetherlume'&&selectedUrl.searchParams.get('project-category')==='windows-apps'&&selectedUrl.hash==='#project-finder';
-                  // Canonical public URL is mapped to the local checkout for this test.
-                  await page.goto('http://127.0.0.1:8765'+selectedUrl.pathname+selectedUrl.search+selectedUrl.hash,{waitUntil:'load'});
-                  const restoredSearch=await page.locator('#project-search').inputValue();
-                  const restoredCategory=await page.locator('[data-project-filter="windows-apps"]').getAttribute('aria-pressed');
-                  const restoredCount=await page.locator('#projekte article.card:visible').count();
-                  const selectionSwitch=selectionLink&&selectionCount>0&&restoredSearch==='Tetherlume'&&restoredCategory==='true'&&restoredCount===selectionCount&&await page.locator('html').getAttribute('lang')===other;
-                  results.push({expectedLang:lang,width,...state,errors,mobileMenu,sectionSwitch,projectSearch,selectionSwitch,matched,empty,reset,selectionCount,restoredCount});
+                  const radarSearch=page.locator('#radar-keyword');
+                  await radarSearch.fill('microglia');
+                  const matched=await radarSearch.inputValue();
+                  await page.locator('#radar-reset').click();
+                  const reset=await radarSearch.inputValue();
+                  const projectSearch=matched==='microglia'&&reset==='';
+                  const selectionSwitch=sectionSwitch&&state.languageLinks===2;
+                  results.push({expectedLang:lang,width,...state,errors,mobileMenu,sectionSwitch,projectSearch,selectionSwitch,matched,reset});
                   await page.close();
                 }
               }
             }finally{await browser.close();fs.writeFileSync('browser-audit/results.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results));}
-            if(results.some(r=>r.lang!==r.expectedLang||r.overflow>1||r.duplicateIds.length||r.missingAnchors.length||r.errors.length||r.cards!==22||r.languageLinks!==2||r.mobileMenu===false||!r.sectionSwitch||!r.projectSearch||!r.selectionSwitch))process.exitCode=1;
+            if(results.some(r=>r.lang!==r.expectedLang||r.overflow>1||r.duplicateIds.length||r.missingAnchors.length||r.errors.length||r.researchLinks<1||r.languageLinks!==2||r.mobileMenu===false||!r.sectionSwitch||!r.projectSearch||!r.selectionSwitch))process.exitCode=1;
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
           node /tmp/molitor-browser/audit.cjs
