@@ -28,6 +28,7 @@ jobs:
               assert len(b)<=50000000
               return b
           b=get("suppl/"+files[acc])
+          print(json.dumps({"download_verified":acc,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}),flush=True)
           s=get(f"soft/{acc}_family.soft.gz")
           soft=gzip.decompress(s).decode()
           raw=gzip.decompress(b).decode("utf-8-sig")
