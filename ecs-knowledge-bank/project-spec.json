@@ -1,0 +1,111 @@
+{
+  "project_id": "MOL-KB-001",
+  "version": "0.1.0",
+  "status": "draft",
+  "mission": "Build a comprehensive, independently benchmarked, open ECS knowledge database.",
+  "scope": {
+    "core": [
+      "CB1",
+      "CB2",
+      "anandamide",
+      "2-AG",
+      "FAAH",
+      "MAGL",
+      "DAGL",
+      "NAPE-PLD"
+    ],
+    "extended": "Explicitly label endocannabinoidome entities and distinguish established from proposed associations."
+  },
+  "independence": {
+    "atlas": "Do not modify ECS Wissensatlas or its editorial workflow.",
+    "books": "Separate EPUB publication program.",
+    "publication": "No release without review."
+  },
+  "records": {
+    "entity": [
+      "id",
+      "type",
+      "label_de",
+      "label_en",
+      "external_ids",
+      "scope"
+    ],
+    "relation": [
+      "id",
+      "subject_id",
+      "predicate",
+      "object_id",
+      "species",
+      "tissue",
+      "cell_type",
+      "experimental_context",
+      "evidence_ids",
+      "status"
+    ],
+    "evidence": [
+      "id",
+      "publication_id",
+      "study_type",
+      "directness",
+      "limitations",
+      "review_status"
+    ],
+    "publication": [
+      "id",
+      "doi",
+      "pmid",
+      "title",
+      "year",
+      "source_url"
+    ],
+    "dataset": [
+      "id",
+      "accession",
+      "repository",
+      "license",
+      "source_url"
+    ],
+    "validation": [
+      "record_id",
+      "review_status",
+      "review_date",
+      "version",
+      "notes"
+    ]
+  },
+  "rules": [
+    "Stable identifiers and deduplication by namespace and accession",
+    "No causal inference from association alone",
+    "Every relation requires evidence before release",
+    "Preserve contradictory evidence",
+    "Record source licensing and provenance",
+    "No claim of world's largest before comparative audit"
+  ],
+  "sources": [
+    "Europe PMC",
+    "PubMed",
+    "IUPHAR/BPS Guide to Pharmacology",
+    "UniProt",
+    "RCSB PDB",
+    "LIPID MAPS",
+    "ChEMBL",
+    "Reactome",
+    "GEO",
+    "PRIDE"
+  ],
+  "release_gate": [
+    "schema validation",
+    "duplicate check",
+    "reference resolution",
+    "scientific review",
+    "explicit approval"
+  ],
+  "metrics": [
+    "unique entities",
+    "unique publications",
+    "evidence-linked relations",
+    "reviewed records",
+    "coverage by domain",
+    "benchmark against comparable resources"
+  ]
+}
