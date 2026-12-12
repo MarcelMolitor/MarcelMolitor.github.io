@@ -291,3 +291,35 @@ Do not set vanity targets before baselines exist. Report unknown as unknown; nev
 
 ### 10.9 Review cadence and change control
 Use one monthly strategic review and a brief decision review after material evidence changes. Each review records Continue / Pivot / Pause / Conclude decisions, priority changes, blockers and next decisive action. Existing agents, schedules, accounts and queues remain unchanged unless separately reviewed and explicitly approved. This V7.1 document authorizes documentation and planning only.
+
+
+## 11. V4.0 continuity and agent reconciliation (2026-12-12)
+
+V7.1 is the current strategic authority. V4.0 remains preserved as the source of the established 20-section dashboard architecture, compact dashboard presentation and E0–E5 Scientific Quality Gate definitions, unless a stricter protocol applies. V4.0 is not a competing current strategy where V7.1 has added or clarified operational controls. Historical V4 priorities are provisional inputs for the next portfolio review, not permanent assignments.
+
+### Current operating portfolio — provisional, pending scored review
+
+The three priority work packages carried forward from the V4.0 Discovery Leaderboard and the 11 December operating decision are:
+1. **MOL-AGE-001 / ABHD6 — microglial aging:** exploratory candidate; key blockers remain verified biological sample/animal mapping and independent microglia validation. No age model or confirmatory biological claim until all protocol gates are met.
+2. **GPR55 / M274 — structural mechanism:** exploratory structural pattern; resolve construct/condition confounding, verify novelty and test the proposed interaction using appropriate independent evidence.
+3. **FAAH / rs324420:** human genetic/lipid and biomarker evidence audit; independent pQTL replication and allele-harmonised cross-cohort evidence remain priorities. The recent BDNF preprint branch remains hypothesis-generating and does not replace the primary replication objective.
+
+This is a **provisional three-package shortlist**, not a new numerical ranking or claim that all three are equally mature. Apply the V7.1 decision rubric at the next monthly review; unknown scores remain unscored. Existing resource orientation (60% priority candidates, 25% existing projects, 15% new approaches) is a flexible portfolio guide, not personal time quotas or a requirement to generate positive findings.
+
+### Agent roles and change control
+
+The four currently active research agents have distinct responsibilities:
+- Strategic daily agent: coordination, platform quality, ECS knowledge communication and cross-workstream handoffs.
+- Research development agent: literature, novelty assessment, research-gap analysis and methodological quality review.
+- Hypothesis/data-analysis agent: data acquisition, technical feasibility, reproducible reanalysis and replication datasets.
+- Outreach agent: approved English-first ECS science communication and verified reach measurement.
+
+The current saved agent instructions still reference V4.0 as their strategic source. Their observed active schedules and enabled states were not changed during this reconciliation. A controlled instruction migration to V7.1 should make V7.1 the first strategic reference while retaining V4.0 for the 20-section/compact dashboard and E0–E5 gate definitions, and preserving each agent's role, scientific safeguards, approvals, social limits and schedule. **No agent prompt or schedule is changed by this document; that migration requires separate explicit approval.**
+
+### Reconciliation status
+
+- V4.0 source and publication protocol retrieved.
+- Four active research agent roles and current schedules inspected through the automation dashboard.
+- No schedule, activation state, role or external account changed.
+- Provisional three-package shortlist documented; formal rubric scores remain pending.
+- Next gate: obtain approval for the four prompt-reference updates, then establish the dated baseline and first scored portfolio review.
