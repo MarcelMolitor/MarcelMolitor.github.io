@@ -15,6 +15,15 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+try:
+    from rdkit import Chem
+    from rdkit.Chem import inchi
+    RDKIT_AVAILABLE = True
+except ImportError:
+    Chem = None
+    inchi = None
+    RDKIT_AVAILABLE = False
+
 REQUIRED_NODE_COLUMNS = {"Chemical", "PubChem CID", "MolFormula", "SMILES"}
 REQUIRED_MANIFEST_COLUMNS = {
     "Chemical", "Reference PubChem CID", "Reference InChIKey",
@@ -169,9 +178,32 @@ def main() -> int:
         if not norm(ref.get("Reference InChIKey")):
             add("HIGH", "MISSING_REFERENCE_INCHIKEY", source.get("Chemical", ""), "", "",
                 "Reference InChIKey is missing; structure-level identity check is incomplete.")
-        if not norm(ref.get("Reference SMILES")):
+        source_smiles = norm(source.get("SMILES"))
+        reference_smiles = norm(ref.get("Reference SMILES"))
+        if not source_smiles:
+            add("HIGH", "MISSING_SOURCE_SMILES", source.get("Chemical", ""), "", reference_smiles,
+                "Source node has no SMILES.")
+        if not reference_smiles:
             add("HIGH", "MISSING_REFERENCE_SMILES", source.get("Chemical", ""), "", "",
                 "Reference SMILES is missing; structure-level identity check is incomplete.")
+        structure_match = None
+        if source_smiles and reference_smiles and RDKIT_AVAILABLE:
+            source_mol = Chem.MolFromSmiles(source_smiles)
+            reference_mol = Chem.MolFromSmiles(reference_smiles)
+            if source_mol is None or reference_mol is None:
+                add("BLOCKER", "INVALID_SMILES", source.get("Chemical", ""), source_smiles,
+                    reference_smiles, "RDKit could not parse one or both SMILES strings.")
+            else:
+                source_key = inchi.MolToInchiKey(source_mol)
+                reference_key = inchi.MolToInchiKey(reference_mol)
+                structure_match = bool(source_key and reference_key and source_key == reference_key)
+                if not structure_match:
+                    add("BLOCKER", "STRUCTURE_INCHIKEY_MISMATCH", source.get("Chemical", ""),
+                        source_key or "unavailable", reference_key or "unavailable",
+                        "RDKit-derived InChIKeys from source/reference SMILES differ.")
+        elif source_smiles and reference_smiles and not RDKIT_AVAILABLE:
+            add("REVIEW", "STRUCTURE_CHECK_UNAVAILABLE", source.get("Chemical", ""), "", "",
+                "Install RDKit to compare source and reference SMILES via derived InChIKey.")
         audited.append({
             "Chemical": source.get("Chemical", ""),
             "Source PubChem CID": src_cid,
@@ -180,6 +212,7 @@ def main() -> int:
             "Source formula": src_formula,
             "Reference formula": ref_formula,
             "Formula match": formula_match,
+            "Structure InChIKey match": structure_match,
             "Reference InChIKey": norm(ref.get("Reference InChIKey")),
             "Curation Status": norm(ref.get("Curation Status")),
         })
@@ -246,7 +279,7 @@ def main() -> int:
     write_csv(args.outdir / "chemical_identity_comparison.csv", audited, [
         "Chemical", "Source PubChem CID", "Reference PubChem CID", "CID match",
         "Source formula", "Reference formula", "Formula match",
-        "Reference InChIKey", "Curation Status"])
+        "Structure InChIKey match", "Reference InChIKey", "Curation Status"])
     write_csv(args.outdir / "audit_findings.csv", findings, [
         "severity", "code", "chemical", "source_value", "reference_value", "detail"])
     print(json.dumps({k: report[k] for k in (
