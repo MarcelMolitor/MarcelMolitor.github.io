@@ -47,7 +47,10 @@ def audit(path: Path):
         rows = 0; malformed = 0; numeric = 0; integer_like = 0
         first_col = set(); panel_hits = {k:set() for k in PANEL}
         any_field_hits = {k:set() for k in PANEL}
-        panel_lookup = {gene.casefold(): group for group, genes in PANEL.items() for gene in genes}
+        panel_lookup = {}
+        for group, genes in PANEL.items():
+            for gene in genes:
+                panel_lookup.setdefault(gene.casefold(), set()).add(group)
         duplicates = set(); seen = set(); value_min = None; value_max = None
         for row in reader:
             if not row: continue
@@ -62,8 +65,9 @@ def audit(path: Path):
             # Inspect every field for exact gene-symbol tokens; no substring matches.
             for field in row:
                 token = norm(field).casefold()
-                group = panel_lookup.get(token)
-                if group: any_field_hits[group].add(norm(field))
+                groups = panel_lookup.get(token, set())
+                for group in groups:
+                    any_field_hits[group].add(norm(field))
             for cell in row[1:]:
                 try:
                     v = float(cell)
