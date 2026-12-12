@@ -6,7 +6,7 @@
   const onHome=/^\/(?:index\.html|de\.html)?$/.test(path);
   if (document.getElementById('molitor-corporate-header')) return;
   const css = `
-#molitor-corporate-header{display:block!important;box-sizing:border-box!important;width:var(--mch-viewport,100%)!important;max-width:none!important;background:#fff!important;color:#142c46!important;border:0!important;border-top:3px solid #0755a4!important;border-bottom:1px solid #d5e0ed!important;border-radius:0!important;margin:0 0 20px!important;padding:12px 0!important;box-shadow:0 3px 15px #142c460a!important;position:relative!important;z-index:10;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif!important;text-align:left!important;direction:ltr!important}
+#molitor-corporate-header{display:block!important;box-sizing:border-box!important;width:var(--mch-viewport,100%)!important;max-width:none!important;background:#fff!important;color:#142c46!important;border:0!important;border-top:3px solid #0755a4!important;border-bottom:1px solid #d5e0ed!important;border-radius:0!important;margin:0 0 20px!important;padding:12px 0!important;box-shadow:0 3px 15px #142c460a!important;position:sticky!important;top:0!important;z-index:50;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif!important;text-align:left!important;direction:ltr!important}
 #molitor-corporate-header *,#molitor-corporate-header *::before,#molitor-corporate-header *::after{box-sizing:border-box}
 #molitor-corporate-header .mch-wrap{width:min(1280px,calc(100% - 32px));margin:auto;padding:0;display:grid;row-gap:6px}
 #molitor-corporate-header .mch-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;min-height:54px;padding-block:0}
@@ -37,6 +37,10 @@ body.register-evidence:has(>#molitor-corporate-header){margin-top:0!important}
 #molitor-corporate-header .mch-links a[aria-current="page"]{background:#eaf2fc!important;color:#0755a4!important}
 #molitor-corporate-header .mch-links a:last-child{border:1px solid #d5e0ed;background:#f8fafc;color:#40566e!important}
 #molitor-corporate-header .mch-toggle{display:none}
+html:has(#molitor-corporate-header){scroll-padding-top:var(--mch-header-clearance,160px)}
+#molitor-corporate-header .mch-links a:last-child{white-space:nowrap;overflow-wrap:normal}
+@media(max-width:1200px){#molitor-corporate-header .mch-links[data-open="true"]{max-height:55vh;overflow-y:auto;overscroll-behavior:contain}}
+@media(max-height:480px){#molitor-corporate-header{position:relative!important}html:has(#molitor-corporate-header){scroll-padding-top:16px}}
 [data-mch-superseded="true"]{display:none!important}
 @media(max-width:1200px){
  #molitor-corporate-header{padding:0!important}
@@ -229,6 +233,7 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
   menu.addEventListener('click',()=>setOpen(links.dataset.open!=='true'));
   header.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.dataset.open==='true'){setOpen(false);menu.focus()}});
   links.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});
+  document.addEventListener('pointerdown',e=>{if(links.dataset.open==='true'&&!header.contains(e.target))setOpen(false)});
   function render(){
     const de=current()==='de',home=de?'/de.html':'/',locale=de?'de':'en';
     brand.href=home;brand.setAttribute('aria-label',de?'MOLITOR Research – Startseite':'MOLITOR Research – Home');
@@ -249,7 +254,7 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
     }
     const entries=[
       [de?'Forschungsprojekte':'Research projects','/research-notes/?lang='+locale],
-      [de?'Ergebnisse':'Results',home+'#research-publications'],
+      [de?'Forschungsdaten':'Research data', '/research-notes/?lang='+locale+'#open-research-data'],
       [de?'Forschungsradar':'Research radar',home+'#ecs-news'],
       [de?'Wissen':'Knowledge',de?'/ecs-wissensatlas/':'/ecs-wissensatlas/en.html'],
       [de?'Publikationen':'Publications',de?'/research-notes/publications-de.html':'/research-notes/publications.html'],
@@ -302,6 +307,7 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
   function fitMasthead(){
     const bodyRect=document.body.getBoundingClientRect();
     const pad=parseFloat(getComputedStyle(document.body).paddingLeft)||0;
+    document.documentElement.style.setProperty('--mch-header-clearance',(header.getBoundingClientRect().height+16)+'px');
     header.style.setProperty('--mch-viewport',document.documentElement.clientWidth+'px');
     if(document.body.classList.contains('mch-home-grid'))document.body.style.setProperty('--mch-layout-width','min(var(--mch-layout-max),calc('+document.documentElement.clientWidth+'px - var(--mch-layout-gutter)))');
     header.style.setProperty('--mch-offset',-(bodyRect.left+pad)+'px');
@@ -330,7 +336,7 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
     root.style.setProperty('scrollbar-gutter','auto','important');
     requestAnimationFrame(fitMasthead);
   }
-  if('ResizeObserver' in window)new ResizeObserver(fitMasthead).observe(document.body);
+  if('ResizeObserver' in window){const observer=new ResizeObserver(fitMasthead);observer.observe(document.body);observer.observe(header);}
   const suppress=el=>{if(el&&!header.contains(el)){el.dataset.mchSuperseded='true';el.style.setProperty('display','none','important');}};
   legacy.forEach(suppress);
   // Archive and product pages sometimes have a second site-wide header.
