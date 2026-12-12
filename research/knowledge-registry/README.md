@@ -83,3 +83,18 @@ This is a public working index, not a curated scientific database and not peer r
 - **Externally reviewed:** documented review by an independent subject-matter expert; not synonymous with replication.
 - **Null/negative:** a defined test did not support the stated effect; report precision and power limits.
 - **Blocked/unknown:** required evidence or provenance unavailable; do not convert to a null result.
+
+
+## Radar pilot additions — 2026-12-12
+
+| Registry ID | Type | Label / identifier | Linked project | Status | Source | Limitation / next action |
+|---|---|---|---|---|---|---|
+| PAPER-FAAH-ADNI-2026 | paper | Mori-Fegan et al. 2026; DOI 10.1097/WAD.0000000000000723; PMID 42127232 | MOL-FAAH-001 | identified from abstract; full methods audit pending | [PubMed](https://pubmed.ncbi.nlm.nih.gov/42127232/) | ADNI rs324420 × amyloid subgroup findings are observational; extract effect estimates, model covariates, multiplicity and genotype coding before interpretation. |
+| PAPER-MICROGLIA-SGSH-2026 | paper | Balak et al. 2026; DOI 10.1016/j.immuni.2026.07.008; PMID 42546694 | MOL-AGE-001 | identified; article and data accessions screened | [PubMed](https://pubmed.ncbi.nlm.nih.gov/42546694/) | SGSH-deficiency disease model; comparator resource, not direct ECS/CB2 replication. |
+| DATA-MICROGLIA-GSE278447 | dataset | GEO GSE278447 | MOL-AGE-001 | accession identified from article data-availability statement; metadata audit pending | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278447) | Resolve exact assay/sample design, animal/pool units and relations to companion accessions. |
+| DATA-MICROGLIA-GSE278448 | dataset | GEO GSE278448 | MOL-AGE-001 | accession identified from article data-availability statement; metadata audit pending | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278448) | Resolve exact assay/sample design, animal/pool units and relations to companion accessions. |
+| DATA-MICROGLIA-GSE278449 | dataset | GEO GSE278449 | MOL-AGE-001 | GEO record screened; sample-level audit pending | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278449) | Includes RNA-seq designs; inspect all sample characteristics and biological units before analysis. |
+| DATA-MICROGLIA-GSE278451 | dataset | GEO GSE278451 | MOL-AGE-001 | GEO record screened; sample-level audit pending | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278451) | scRNA/snRNA resources in Sgsh contexts; not a direct replication of age-by-LPS or CB2 effects. |
+| BIOPROJECT-PRJNA1167281 | dataset | NCBI BioProject PRJNA1167281 | MOL-AGE-001 | project accession identified | [BioProject](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1167281) | Verify run-to-sample relations and overlap with GEO accessions before counting independent samples. |
+
+**Pilot report:** [ECS Intelligence Radar pilot findings](../intelligence-radar/pilot-findings-2026-12-12.md).
