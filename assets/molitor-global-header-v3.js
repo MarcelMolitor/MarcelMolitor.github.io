@@ -212,7 +212,12 @@ body.mch-layout.mch-bounded-body>footer:not(:has(.wrap)){width:100%!important}
     languages.setAttribute('aria-label',de?'Sprache auswählen':'Choose language');
     for(const [code,a] of Object.entries(langLinks)){
       const same=code===locale;
-      a.href=same?location.href:(alt[code]||(code==='de'?'/de.html':'/'));
+      if(same){a.href=location.href;}else{
+        const target=new URL(alt[code]||(code==='de'?'/de.html':'/'),location.href);
+        new URLSearchParams(location.search).forEach((value,key)=>{if(key!=='lang')target.searchParams.set(key,value)});
+        if(location.hash)target.hash=location.hash;
+        a.href=target.href;
+      }
       if(same)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
       const label=code==='de'?'Deutsch':'English';
       a.setAttribute('aria-label',label+(!same&&!alt[code]&&!useToggle?(code==='de'?' – Startseite':' – homepage'):''));
@@ -266,6 +271,8 @@ body.mch-layout.mch-bounded-body>footer:not(:has(.wrap)){width:100%!important}
     if(hero&&!hero.matches('.mr-global-header,.molitor-identity')&&!hero.querySelector('table,canvas,form'))hero.classList.add('mch-hero');
   }
   render();
+  window.addEventListener('hashchange',render);
+  window.addEventListener('popstate',render);
   const skip=document.querySelector('body>a.skip,body>a#molitor-skip-link,body>a.skip-link');
   if(skip)skip.after(header);else document.body.prepend(header);
   function fitMasthead(){
