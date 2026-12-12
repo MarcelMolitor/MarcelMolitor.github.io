@@ -116,3 +116,10 @@ Key verified points:
 
 
 Expanded PubChem cross-checks added: additional mismatches confirmed for Noladin, Δ8-THC, 12-HETE, 15-HETE, LTB4 and NADA. Full 40/40 reconciliation remains pending; no error percentage is asserted. See `ecs-network-source-data-quality-audit-2026-12-12.md`.
+
+
+## ECS-Network chemical identity validator (2026-12-12)
+
+- Audit-only implementation: [MOLITOR ECS Chemical Identity Validator](../ecs-chemical-identity-validator/README.md).
+- Covers all 40 chemical labels through an unresolved human-review manifest; checks existing PubChem CIDs and basic node-label membership for protein–chemical edges.
+- Status: files committed; not yet executed against local source snapshots. No identities or interactions are validated by the implementation scaffold alone.
