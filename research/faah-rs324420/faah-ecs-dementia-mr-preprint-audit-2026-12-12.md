@@ -70,3 +70,12 @@ These studies address different outcomes, populations and designs. They must not
 
 ---
 *This audit is a structured reading of the cited preprint and related published studies. It is not a preregistered systematic review, independent reanalysis of participant-level data, or peer-reviewed conclusion.*
+
+
+## Addendum — version control for supplementary material (2026-12-12)
+
+A version-2 medRxiv landing-page record states that the manuscript was revised to improve clarity/presentation, update analyses and interpretation, and that supplementary materials were also updated. Therefore, any future extraction of Supplementary Tables S1–S9 or S32 must be from the **v2 supplement matching the 17 November 2026 manuscript**, not from the earlier v1 supplement posted in September. The v1 landing page is discoverable, but it is not an acceptable substitute for v2 source verification.
+
+**Current status:** Main-text v2 findings are reviewed; v2 supplementary workbook/table contents have not yet been independently extracted. Keep instrument details, exact source GWAS rows, BDNF protein assay details and complete colocalization table values marked pending until the matching v2 supplement is obtained.
+
+Source version note: https://www.medrxiv.org/content/10.64898/2026.09.08.26362514v2
