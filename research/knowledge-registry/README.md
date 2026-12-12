@@ -123,3 +123,8 @@ Expanded PubChem cross-checks added: additional mismatches confirmed for Noladin
 - Audit-only implementation: [MOLITOR ECS Chemical Identity Validator](../ecs-chemical-identity-validator/README.md).
 - Covers all 40 chemical labels through an unresolved human-review manifest; checks existing PubChem CIDs and basic node-label membership for protein–chemical edges.
 - Status: files committed; not yet executed against local source snapshots. No identities or interactions are validated by the implementation scaffold alone.
+
+
+### Validator implementation update — v0.2.0
+
+The read-only validator now also counts duplicate chemical labels, duplicate repository CIDs, duplicate manifest labels and duplicate protein–chemical edge pairs; it accepts either PubChem SMILES or ConnectivitySMILES as a comparison candidate to reduce avoidable serialization flags. Three network-free unit tests cover the deterministic duplicate helper. **These tests have been committed but not executed in this environment.**
