@@ -164,3 +164,8 @@ Obtain the publisher full text or author-provided manuscript and extract the com
 Poluga et al. (2026), *Neuropsychopharmacology*, DOI 10.1038/s41386-026-02438-7, measured brain [11C]CURB PET binding in 14 completers with cannabis use disorder at two timepoints: overnight abstinence and approximately 3–7 days of monitored abstinence. Whole-brain binding increased by approximately 10% (p=0.003), with the largest regional change in ventral striatum (approximately 11%, p=0.026). The endpoint is a radiotracer binding-derived estimate, not a direct catalytic activity assay. The study had no control group, a small sample and short, variable follow-up.
 
 **rs324420 boundary:** genotype was measured and used as a covariate because it affects [11C]CURB quantification; completer counts were AA=2, AC=9, CC=3. The study did not report a genotype-by-time effect and cannot establish genotype-specific abstinence responses. This is complementary state-dependent human imaging evidence, not a replication of genotype–NAE lipid associations. See [the dedicated study audit](faah-pet-abstinence-study-audit-2026-12-12.md).
+
+
+## Integrated FAAH state/genotype/lipid/PET synthesis
+
+A cross-domain synthesis now distinguishes rs324420-associated peripheral lipid traits from cannabis-state PET and plasma findings, and flags unresolved participant overlap among Toronto/CAMH studies: [FAAH state–genotype–lipid–imaging synthesis](faah-state-genotype-lipid-imaging-synthesis-2026-12-12.md).
