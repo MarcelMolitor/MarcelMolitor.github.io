@@ -52,3 +52,31 @@ The CRIC Black result must not be presented as a same-SNP rs324420 replication: 
 - **GO with qualification:** report CRIC White rs324420–oleoylglycine and CRIC Black nearby FAAH-locus support separately.
 - **NO-GO:** call CRIC Black an exact rs324420 replication; infer identical effect alleles from beta signs across different variants; pool JHS, CRIC and McGurk betas; infer causal FAAH enzyme activity from association alone.
 - **Next:** obtain the JHS and CRIC supplementary summary-statistic details, harmonize transformations and coded alleles, and examine whether any shared participants/cohort overlap exists before synthesis.
+
+
+## 5. Pathway-specificity contrast within JHS: FAAH versus CYP4F2
+
+The JHS paper provides an unusually useful internal contrast across the four measured N-oleoyl amino acids:
+
+- FAAH/rs324420 is the sentinel locus for N-oleoylglycine (beta 0.54, p=5.7×10^-64, n=2,463) and N-oleoylserine (beta 0.38, p=3.6×10^-32, n=2,101).
+- The same rs324420 marker is not nominally associated with N-oleoylleucine (p=0.29) or N-oleoylphenylalanine (p=0.13).
+- Instead, CYP4F2 rs2108622 is reported for N-oleoylleucine (beta 0.44, p=5.7×10^-16, n=2,101) and N-oleoylphenylalanine (beta 0.47, p=2.9×10^-19, n=2,099). The paper also demonstrates CYP4F2-mediated hydroxylation of the latter two metabolites in vitro.
+
+**Interpretation:** this supports a head-group-associated division of genetic and enzymatic signals in this JHS dataset: glycine/serine conjugates map to FAAH, while leucine/phenylalanine conjugates map to CYP4F2. It does not prove that FAAH has no biochemical role in leucine/phenylalanine metabolism, nor that rs324420 causally changes enzyme activity in vivo. A non-significant association is not evidence of zero effect; power, phenotype measurement and context still matter.
+
+This comparison is stronger than describing the result simply as “FAAH substrate specificity”: it is a comparative human-genetic pattern with an accompanying in-vitro CYP4F2 mechanism for one metabolite subset. The mechanistic scope remains bounded by the authors' assays and the JHS design.
+
+Source: Tanzo et al. 2023, JBC 299(6):104764, https://pmc.ncbi.nlm.nih.gov/articles/PMC10318452/ (Figure 2 and Results).
+
+## 6. Refined hypothesis and falsification plan
+
+**MOL-FAAH-002 (refined): Head-group-dependent genetic regulation of circulating N-oleoyl amino acids.**
+
+Prediction: across independent cohorts with harmonized metabolite assays, FAAH-region variation should associate more consistently with N-oleoylglycine/serine than with N-oleoylleucine/phenylalanine, while CYP4F2 variation should show the complementary pattern for leucine/phenylalanine conjugates.
+
+Falsification/weakening criteria:
+1. The apparent FAAH-versus-CYP4F2 split disappears in independent cohorts after assay, allele and phenotype harmonization.
+2. The same loci show no reproducible metabolite-specific pattern, or effects are explained by correlated metabolites/assay artifacts.
+3. Functional assays using matched substrates and appropriate enzyme controls fail to reproduce the predicted differential metabolism.
+
+Required next evidence: independent cohort summary statistics, effect-allele and transformation metadata, assay comparability, and functional work comparing all four substrates under matched conditions. Do not label the hypothesis validated on the basis of the discovery paper alone.
