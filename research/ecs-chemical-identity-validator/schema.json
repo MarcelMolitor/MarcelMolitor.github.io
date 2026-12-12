@@ -1,0 +1,122 @@
+{
+  "title": "MOLITOR ECS Interaction Evidence Register",
+  "version": "1.0.0",
+  "source_snapshot": {
+    "repository": "aanyashridhar/ECS-Network",
+    "file": "data/Edges/ecs_protein_to_chemical_edges.csv",
+    "git_blob_sha": "1d9e2bd4b1ad1df9cf2235e52251342427683d1f"
+  },
+  "records": 126,
+  "status_values": [
+    "unassessed",
+    "candidate_source_found",
+    "identity_verified",
+    "primary_assay_verified",
+    "context_limited",
+    "contradicted",
+    "not_found",
+    "ambiguous",
+    "not_applicable"
+  ],
+  "fields": {
+    "edge_id": {
+      "description": "Stable source-edge identifier, ECSNET-001 etc."
+    },
+    "chemical_label": {
+      "description": "Exact chemical label from the upstream edge file; not a canonical identity."
+    },
+    "protein_symbol": {
+      "description": "Exact protein label from upstream edge file; not a species-resolved accession."
+    },
+    "upstream_repository": {
+      "description": "Source or evidence field; preserve source wording and provenance."
+    },
+    "upstream_file": {
+      "description": "Source or evidence field; preserve source wording and provenance."
+    },
+    "upstream_git_blob_sha": {
+      "description": "Source or evidence field; preserve source wording and provenance."
+    },
+    "identity_status": {
+      "description": "Chemical identity review status."
+    },
+    "target_mapping_status": {
+      "description": "Species-specific target/accession mapping review status."
+    },
+    "evidence_status": {
+      "description": "Primary evidence review status."
+    },
+    "chembl_activity_id": {
+      "description": "ChEMBL activity record identifier (if applicable)."
+    },
+    "chembl_assay_id": {
+      "description": "ChEMBL assay identifier (if applicable)."
+    },
+    "chembl_document_id": {
+      "description": "ChEMBL source document identifier (if applicable)."
+    },
+    "chembl_molecule_id": {
+      "description": "ChEMBL molecule identifier after identity reconciliation."
+    },
+    "chembl_target_id": {
+      "description": "ChEMBL target identifier after target mapping."
+    },
+    "target_uniprot_accession": {
+      "description": "Species-specific protein accession; record isoform if relevant."
+    },
+    "target_species": {
+      "description": "Organism of assay target."
+    },
+    "assay_type": {
+      "description": "ChEMBL assay type or source-reported assay classification."
+    },
+    "assay_description": {
+      "description": "Source or evidence field; preserve source wording and provenance."
+    },
+    "standard_type": {
+      "description": "Reported endpoint, e.g. Ki, Kd, IC50, EC50."
+    },
+    "standard_relation": {
+      "description": "Reported relation operator, e.g. =, <, >."
+    },
+    "standard_value": {
+      "description": "Numeric value exactly as reported."
+    },
+    "standard_units": {
+      "description": "Units exactly as reported."
+    },
+    "pchembl_value": {
+      "description": "pChEMBL value when supplied by ChEMBL; do not derive without protocol."
+    },
+    "activity_comment": {
+      "description": "Source-reported activity comment."
+    },
+    "assay_cell_line_or_system": {
+      "description": "Cell line, tissue, organism, recombinant system or other model."
+    },
+    "experimental_conditions": {
+      "description": "Relevant conditions, construct, concentration, duration and other context."
+    },
+    "publication_doi": {
+      "description": "Publication DOI."
+    },
+    "publication_pmid": {
+      "description": "PubMed PMID."
+    },
+    "source_url": {
+      "description": "Persistent URL to primary data/source."
+    },
+    "evidence_excerpt_or_table": {
+      "description": "Exact figure/table/supplement location or concise factual extraction."
+    },
+    "reviewer": {
+      "description": "Human reviewer."
+    },
+    "review_date_utc": {
+      "description": "Review date (UTC, ISO 8601)."
+    },
+    "review_notes": {
+      "description": "Rationale, uncertainty, limitations and search scope."
+    }
+  }
+}
