@@ -91,3 +91,31 @@ This means seven nodes are isolates in the combined graph. Closeness and eigenve
 ## Status of this audit
 
 This is a read-only source-data audit based on direct repository CSV inspection and independent PubChem reference records. No edits were made to the original authors' repository. No corrected network has been constructed, and no new biological mechanism is claimed.
+
+
+## Expanded identity cross-checks — additional records (2026-12-12)
+
+Further checks against current PubChem records confirm that the issue extends beyond the initial examples:
+
+| Repository label | Repository CID / formula / IUPAC summary | PubChem reference | Finding |
+|---|---|---|---|
+| Noladin | CID 5311103; C28H26N4O3; polycyclic nitrogen-rich compound | Noladin ether CID 6483057; C23H40O3 | Does not represent the named endocannabinoid |
+| Δ8-THC | CID 644019; CBD IUPAC and CBD-like SMILES; C21H30O2 | CID 644019 is cannabidiol | Wrong identity for Δ8-THC |
+| 12-HETE | CID 444899; IUPAC arachidonic acid; C20H32O2 | A 12-HETE reference record is CID 13786989; C20H32O3 | Wrong identity |
+| 15-HETE | CID 5280734; pteridine/phosphate IUPAC; C7H11N5O8P2 | Label is a hydroxy-eicosatetraenoic acid | Wrong identity |
+| LTB4 | CID 5280934; IUPAC octadecatrienoic acid; C18H30O2 | PubChem LTB4 CID 5280492; C20H32O4 | Wrong identity |
+| NADA | CID 5311436; terpene-acetate-like IUPAC; C21H26O6 | N-arachidonoyl dopamine CID 5282105; C28H41NO3 | Wrong identity |
+
+Independent PubChem / specialist reference records:
+- Noladin ether: https://pubchem.ncbi.nlm.nih.gov/compound/6483057
+- Cannabidiol (CID 644019): https://pubchem.ncbi.nlm.nih.gov/compound/644019
+- 12-HETE: https://pubchem.ncbi.nlm.nih.gov/compound/13786989
+- Leukotriene B4 (CID 5280492): https://pubchem.ncbi.nlm.nih.gov/compound/5280492
+- N-arachidonoyl dopamine (CID 5282105): https://pubchem.ncbi.nlm.nih.gov/compound/5282105
+- NADA specialist ligand record: https://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId=4261
+
+The repository's 12-HETE row is especially revealing: its CID and IUPAC name both point to arachidonic acid, while its display label says 12-HETE. The LTB4 row is not a leukotriene structure. These errors directly affect the chemical identity layer, not merely presentation labels.
+
+## Clarification on scope
+
+This is now a confirmed set of multiple identity mismatches based on spot checks, not a fully enumerated 40/40 reconciliation. The audit must not report a final error percentage until every row has been resolved against authoritative identifiers and structure hashes. The earlier recommendation remains unchanged: freeze reuse of the combined chemical network pending complete reconciliation.
