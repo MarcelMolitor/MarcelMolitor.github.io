@@ -166,3 +166,5 @@ This V7.0 defines the expanded strategic direction. The existing V4.0 strategic 
 Both are specifications/working indexes. The registry does not yet contain every entity or source, and the radar is not a live feed or scheduled automation. Their implementation status must be upgraded only after source-level checks and operational verification.
 
 - [ECS Intelligence Radar pilot findings](intelligence-radar/pilot-findings-2026-12-12.md): source-screened FAAH/ADNI and lysosomal-microglia candidates; no reanalysis claimed.
+
+- [MOL-AGE-001 GSE278449/GSE278451 metadata and ECS panel audit](mol-age-001/gse278449-gse278451-metadata-ecs-panel-audit-2026-12-12.md): paper-matched biological sample sizes and a planned, not-yet-computed ECS feature panel.
