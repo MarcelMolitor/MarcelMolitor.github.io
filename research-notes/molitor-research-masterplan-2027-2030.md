@@ -36,3 +36,22 @@ Marcel works whenever he chooses, without compulsory hours, daily quotas or a fi
 
 ## Governance
 Existing PUBLICATION-PROTOCOL.md remains applicable. No formal publication, new result promotion, outreach, account changes or purchases without specific approval. Technical working notes in public GitHub are publicly accessible, not peer-reviewed publications. This strategy does not change MOL-AGE-001 analysis criteria, website navigation, or automation configuration.
+
+
+## Digital Presence Excellence — Website and International Social Media
+Strategic requirement added 2026-12-12. This is a quality target, not a claim that all criteria are already met.
+
+### Flagship website
+The MOLITOR Research website is a flagship scientific platform and must be maintained toward the highest professional and scientific standard: coherent brand and typography; consistent DE/EN experience; clear navigation and research storytelling; readable, evidence-calibrated content; accessibility (target WCAG 2.2 AA); responsive behavior from 320 px through desktop; strong performance/Core Web Vitals; secure and reliable deployment; search discoverability and metadata; accurate author, ORCID, GitHub and DOI links; transparent licensing and legal information. Continuously audit mobile and desktop layouts, both languages, broken links, accessibility, content accuracy, SEO, analytics and performance. Every research page should distinguish question, methods, data provenance, evidence level, results, limitations and next validation step. Preserve the separate established design of the ECS-Wissensatlas and other protected project designs.
+
+### International social-media presence
+Maintain a polished, recognizable and scientifically credible presence across the intended six channels: X, LinkedIn, YouTube, Instagram, Facebook and TikTok, subject to verified account connections and available capacity. Tailor content to each channel rather than indiscriminately copying the same post.
+
+**Default language: English.** Public scientific social-media posts should normally be written in clear, idiomatic English for the international ECS community. Use German selectively for explicitly German-speaking audiences, local announcements or German-language education. For dual-audience topics, use an English primary post and a separately adapted German version where justified. The website itself remains bilingual German/English.
+
+Content priorities: evidence-based ECS explainers, literature and methods summaries, transparent research updates, reproducible findings, appropriately labeled exploratory and null results, infographics, accessible short videos and links to source material. Maintain accurate attribution, captions/subtitles and mobile-readable visuals. Do not overstate evidence, imply peer review or claim unverified qualifications, affiliations, rankings or recognition.
+
+Track scheduled and published posts separately, with dated links and verified reach/engagement/referral metrics. Assess international scientific visibility separately from raw follower counts. Preserve existing cadence, queue limits, free-tier constraints, role separation and approval rules; do not add schedules, agents, paid upgrades or external outreach without approval.
+
+### Ambition and verification
+The long-term ambition is international recognition as a leading ECS researcher, earned through useful and reproducible research, transparent publications, independent validation, constructive scientific exchange and high-quality public communication. “Best ECS researcher of all time” remains an aspiration, not a factual status or guaranteed outcome. Record actual website and social-media improvements only after implementation and evidence-based verification.
