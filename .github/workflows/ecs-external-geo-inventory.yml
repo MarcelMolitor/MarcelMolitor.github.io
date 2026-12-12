@@ -33,7 +33,7 @@ jobs:
                   if len(data)>limit: raise ValueError("size limit")
                   return data
           results=[]
-          for accession in ("GSE137444","GSE201048","GSE153807"):
+          for accession in ("GSE137444","GSE201048","GSE153807","GSE80304","GSE90046"):
               base=f"https://ftp.ncbi.nlm.nih.gov/geo/series/{accession[:-3]}nnn/{accession}"
               out={"accession":accession}
               try:
