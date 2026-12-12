@@ -173,3 +173,25 @@ Sources:
 - Classic study record and migration notice: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
 - Modernized study record: https://dbgap.ncbi.nlm.nih.gov/study/phs002369.v1.p2/
 - Modernized public files page: https://dbgap.ncbi.nlm.nih.gov/ftp/
+
+
+## 2026-12-12 update — version-specific JHS overlap counts
+
+A further public SSTR cross-check found that the reported overlap count depends on which version of the comparison study is used:
+
+- SSTR for **phs000286.v3.p1** (JHS Cohort) reports **2,697** overlapping subjects with **phs002369.v2.p2**.
+- SSTR for **phs000964.v5.p1** (TOPMed JHS) also reports **2,697** overlapping subjects with **phs002369.v2.p2**.
+- SSTR for **phs002463.v1.p1** (Natural Genetic Variation in the Human Genome) reports **2,594** overlapping subjects with **phs002369.v2.p2**.
+
+These are pairwise overlap counts between different dbGaP study sets, not three estimates of the metabolomics sample size. The difference (2,697 versus 2,594) reflects different comparator study sets and should not be treated as a contradiction or used as an analyte-specific N. It also does not establish that the N-acyl targeted profiling cohort or any individual GWAS trait contains that many observations.
+
+The currently inspected public study record remains version **phs002369.v1.p2** (2,706 consented subjects); SSTR cross-links refer to **phs002369.v2.p2**. Do not mix version numbers or assume the consented-subject count is the same as the current released phenotype dataset count.
+
+The modernized dbGaP public search documentation confirms that the Advanced Search interface can browse Phenotype Datasets and Variables. However, the available text retrieval exposes only the application shell for the live search and public-file directory, and no pht/phv accession or variable dictionary for phs002369 has been retrieved. Exact analyte presence remains unverified.
+
+Sources:
+- SSTR phs000286.v3.p1: https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs000286.v3.p1
+- SSTR phs000964.v5.p1: https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs000964.v5.p1
+- SSTR phs002463.v1.p1: https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs002463.v1.p1
+- dbGaP modernization update: https://ncbiinsights.ncbi.nlm.nih.gov/2026/09/16/dbgap-modernization-update/
+- dbGaP public files interface: https://dbgap.ncbi.nlm.nih.gov/beta/ftp/
