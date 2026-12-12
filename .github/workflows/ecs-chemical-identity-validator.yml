@@ -29,10 +29,8 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - name: Compile validator and tests
-        run: |
-          python -m py_compile research/ecs-chemical-identity-validator/validate_chemical_identities.py
-          python -m py_compile research/ecs-chemical-identity-validator/test_validator.py
+      - name: Compile all validator and evidence-retrieval modules
+        run: python -m compileall -q research/ecs-chemical-identity-validator
       - name: Run unit tests
         working-directory: research/ecs-chemical-identity-validator
         run: python -m unittest -v
