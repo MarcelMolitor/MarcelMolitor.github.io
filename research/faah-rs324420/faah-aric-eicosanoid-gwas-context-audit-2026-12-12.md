@@ -24,7 +24,7 @@ Table 2 reports:
 - Beta: -0.14
 - SE: 0.02
 - P: 1.20×10^-14
-- Effect-allele frequencies reported: EA 0.20; AA 0.37
+- EA CAF: 0.20; AA CAF: 0.37 (the coded allele/frequency definition must be confirmed from the supplementary metadata)
 - Variant consequence: missense
 
 This passes the study's stated P < 2.24×10^-10 threshold. The table presents one locus/analyte-group association; before any deeper interpretation, the exact analyte coding and whether the same estimate is shared across the listed related analytes must be checked against Supplementary Data 2.
@@ -162,3 +162,38 @@ Official current access documentation:
 ## Current retrieval decision
 
 The correct post-August-2026 PMC distribution pathway is now identified. Actual object existence and workbook contents remain unverified. No analyte suffix, effect allele, or stratum-specific effect has been resolved by this retrieval attempt.
+
+
+## Addendum 6 — precise reconciliation of Table 2 and Table 3 (2026-12-12)
+
+The current PMC full-text HTML was re-opened and the relevant rows were compared directly.
+
+**Table 2 is explicit for the FAAH top-locus association:** rs324420 is assigned to **13,14-DiHDPA; 16,17-DiHDPA; 19,20-DiHDPA_b**, beta -0.14, SE 0.02, P=1.20×10^-14, EA CAF 0.20, AA CAF 0.37 (Table 2, row 31).
+
+**Table 3 contains a systematic-looking label mismatch in the grouped presentation:**
+- Its prose names the multi-locus analyte group ending in _a for FAAH, HSD17B4, SULT2A1 and ARPC1A/ARPC1B.
+- In the Table 3 grouped rows, the group header _a is followed by ARPC1A/ARPC1B, SULT2A1, FAAH and HSD17B4.
+- Yet Table 2 assigns all four of those loci to the _b analyte group.
+- Conversely, Table 2 assigns CYP3A137P/CYP3A43 to the _a group, whereas Table 3 places that locus under the _b group.
+
+This is stronger evidence of a Table 3 group-label/transcription inconsistency than a single FAAH typo. The most direct published association table (Table 2) explicitly says _b for rs324420. Therefore the report should present **_b as the Table 2 assignment**, and describe Table 3 as contradictory/mislabelled rather than stating that the analyte identity is wholly unknown. The actual mass-spectrometry feature/isomer identity still requires Supplementary Data 1–2 and assay annotation.
+
+### Effect allele caution
+
+The Table 2 columns are explicitly labelled **EA CAF** and **AA CAF**, and the variant is written chr1:46405089:C:A. The article text inspected here does not define whether the CAF columns refer to the effect allele, alternate allele, or another coded allele in the summary row. Do not call 0.20/0.37 effect-allele frequencies until Supplementary Data 2 or the original summary-statistics format confirms this. Likewise, beta -0.14 cannot yet be attributed to A versus C.
+
+### Methods cross-check
+
+The article Methods confirm:
+- EA and AA GWAS were run separately and combined by fixed-effect meta-analysis.
+- Eicosanoid values were log2-transformed; missing values were imputed at half the analyte-specific minimum; analytes with >50% missingness were excluded; values >5 SD from the mean were winsorized.
+- Residuals after age, sex, and the first ten genetic and eicosanoid principal components were inverse-rank normalized before GWAS.
+- The study reports no independent replication cohort in its Discussion.
+
+These details reinforce that beta is an inverse-rank-normalized association estimate, not a direct concentration-unit change.
+
+### Supplement retrieval status
+
+The official PMC article page's supplementary section links directly to the file **42003_2023_5159_MOESM4_ESM.xlsx** (213.2 KB). Clicking the link returns a “Preparing to download” endpoint, but neither the browser nor this session's container retrieved the workbook bytes. The workbook remains located but unparsed.
+
+**Revised conclusion:** FAAH rs324420 is a genome-wide significant published locus association for the Table 2 analyte group ending in _b. Table 3's grouped presentation contradicts that assignment and appears to contain a group-label inconsistency. The underlying isomer/feature identity, coded allele, and ancestry-specific estimates remain pending the supplementary workbook.
