@@ -65,8 +65,45 @@ function reliabilityTests(){
  check(assessRun({status:"no_update"})==="no-update");
  return n;
 }
+// Discovery triage: source-screening and explicit unknowns, not proof of novelty.
+function discovery(c){
+ const nonempty=x=>typeof x==="string"&&x.trim().length>0;
+ if(!c||!nonempty(c.project)||!nonempty(c.question)||!nonempty(c.falsifier))throw Error("Missing scoped research question");
+ const fields=["speciesMatch","cellMatch","exposureMatch","assayMatch","independentAnimals","independentStudy","provenance","matrixScale","panelCoverage"];
+ for(const k of fields)if(![true,false,null].includes(c[k]))throw Error("Explicit true/false/null required: "+k);
+ const missing=fields.filter(k=>c[k]===null);
+ const incompatible=fields.filter(k=>c[k]===false);
+ const sameSource=c.sameSource===true;
+ const eligible=!sameSource&&fields.every(k=>c[k]===true)&&c.protocolGate==="open";
+ const searches=Array.isArray(c.searches)?c.searches:[];
+ const validSearch=s=>nonempty(s.database)&&nonempty(s.query)&&nonempty(s.date)&&nonempty(s.source)&&s.executed===true;
+ const searched=searches.filter(validSearch);
+ const reviewed=Array.isArray(c.priorWork)?c.priorWork.filter(p=>nonempty(p.source)&&p.primaryReviewed===true&&nonempty(p.scope)):[];
+ const novelty=reviewed.some(p=>p.sameClaim===true)?"prior-claim-found":searched.length>=2&&reviewed.length>0&&c.counterevidenceReviewed===true?"bounded-review-only":"insufficient-review";
+ return {project:c.project,missing,incompatible,validation:sameSource?"not-independent":eligible?"eligible-for-protocol-review":incompatible.length?"comparator-only-or-ineligible":"provenance-audit-only",novelty,searchesDocumented:searched.length,priorWorkReviewed:reviewed.length,next:missing.length?"resolve "+missing[0]:eligible?"review frozen protocol":"inspect compatibility and gates",release:false,limits:"Supplied source assessments only; no automatic novelty, inference, or replication claim."};
+}
+function discoveryTests(){
+ let n=0;const check=x=>{if(!x)throw Error("Discovery regression "+n);n++};
+ const base={project:"TEST",question:"Scoped test",falsifier:"Opposite direction",speciesMatch:true,cellMatch:true,exposureMatch:true,assayMatch:true,independentAnimals:true,independentStudy:true,provenance:true,matrixScale:true,panelCoverage:true,protocolGate:"open"};
+ check(discovery(base).validation==="eligible-for-protocol-review");
+ check(discovery({...base,sameSource:true}).validation==="not-independent");
+ check(discovery({...base,independentStudy:false}).validation==="comparator-only-or-ineligible");
+ check(discovery({...base,independentAnimals:null}).validation==="provenance-audit-only");
+ check(discovery({...base,protocolGate:"closed"}).validation==="provenance-audit-only");
+ check(discovery({...base,panelCoverage:null}).missing.includes("panelCoverage"));
+ check(discovery({...base,exposureMatch:false}).incompatible.includes("exposureMatch"));
+ check(discovery(base).novelty==="insufficient-review");
+ check(discovery({...base,priorWork:[{source:"fixture",primaryReviewed:true,scope:"fixture",sameClaim:true}]}).novelty==="prior-claim-found");
+ const s={database:"fixture",query:"fixture",date:"2026-12-12",source:"fixture",executed:true};
+ const reviewed={source:"fixture",primaryReviewed:true,scope:"fixture",sameClaim:false};
+ check(discovery({...base,searches:[s,{...s,database:"fixture2"}],priorWork:[reviewed],counterevidenceReviewed:true}).novelty==="bounded-review-only");
+ check(discovery({...base,searches:[s,{...s,executed:false}],priorWork:[reviewed],counterevidenceReviewed:true}).novelty==="insufficient-review");
+ check(discovery(base).release===false);
+ let rejected=false;try{discovery({...base,provenance:undefined})}catch{rejected=true}check(rejected);
+ return n;
+}
 const root=fileURLToPath(new URL("../",import.meta.url));
 const registry=readFileSync(resolve(root,"research/knowledge-registry/README.md"),"utf8");
 const scoring=readFileSync(resolve(root,"research/operations/v7.1-priority-scoring-2026-12-12.md"),"utf8");
 const args=process.argv.slice(2),opts={occupied:[],completed:[],blocked:[]};
-if(args.length===1&&args[0]==="--self-test"){console.log((selfTest(registry,scoring)+reliabilityTests())+" checks passed");}else if(args.length===2&&args[0]==="--assess-run"){const r=JSON.parse(readFileSync(args[1],"utf8"));console.log(JSON.stringify({assessment:assessRun(r),decision:recovery(r),limitations:"Advisory classification of supplied evidence fields; not independent verification or release."},null,2));}else{for(let i=0;i<args.length;i+=2){const key=args[i].slice(2);if(!args[i].startsWith("--")||!Object.hasOwn(opts,key)||!args[i+1])throw Error("Expected --occupied/--completed/--blocked PROJECT-ID");opts[key].push(args[i+1]);}console.log(JSON.stringify(derive(registry,scoring,opts),null,2));}
+if(args.length===1&&args[0]==="--self-test"){console.log((selfTest(registry,scoring)+reliabilityTests()+discoveryTests())+" checks passed");}else if(args.length===2&&args[0]==="--discovery"){console.log(JSON.stringify(discovery(JSON.parse(readFileSync(args[1],"utf8"))),null,2));}else if(args.length===2&&args[0]==="--assess-run"){const r=JSON.parse(readFileSync(args[1],"utf8"));console.log(JSON.stringify({assessment:assessRun(r),decision:recovery(r),limitations:"Advisory classification of supplied evidence fields; not independent verification or release."},null,2));}else{for(let i=0;i<args.length;i+=2){const key=args[i].slice(2);if(!args[i].startsWith("--")||!Object.hasOwn(opts,key)||!args[i+1])throw Error("Expected --occupied/--completed/--blocked PROJECT-ID");opts[key].push(args[i+1]);}console.log(JSON.stringify(derive(registry,scoring,opts),null,2));}
