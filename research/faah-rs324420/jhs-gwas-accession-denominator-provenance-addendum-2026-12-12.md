@@ -196,3 +196,27 @@ Sources:
 
 ### Operational next step
 Use the dbGaP Advanced Search interface to search the study accession phs002369, switch the result type to **Phenotype Datasets**, and inspect the associated **Variable Report and Data Dictionary** for the exact analyte names and aliases. The dbGaP help documentation describes this workflow. If those public variable summaries do not expose the target traits or files, stop short of any access request until the user explicitly approves it.
+
+## dbGaP Advanced Search workflow verified; target study files not yet inspected (2026-12-12)
+
+The current dbGaP Advanced Search help confirms the following exact workflow:
+1. Search for the study accession **phs002369**.
+2. Select **Phenotype Datasets** in the result-type selector and use the Study facet to restrict results to the JHS metabolomics substudy.
+3. Open the **Variable Report and Data Dictionary** for each returned phenotype dataset.
+4. Alternatively search each target analyte under result type **Variables**, with the Study facet restricted to phs002369.
+
+The public FTP documentation states that released study directories can contain a manifest, release notes, phenotype variable summaries, phenotype data dictionaries, study documents and genomic summary results. The phs002369 directory could not be retrieved by the available web reader in this audit. This is a retrieval limitation, **not evidence that the directory or files are absent**. The public study page itself is indexed and reports 2,706 consented subjects, but the variable report and file manifest have not been inspected.
+
+Exact search terms to use (the second form is only a possible alias/search string, not a confirmed dbGaP variable name):
+- N-oleoylglycine / oleoylglycine / 18:1-Gly
+- N-oleoylserine / oleoylserine / 18:1-Ser
+- N-oleoylleucine / oleoylleucine / 18:1-Leu
+- N-oleoylphenylalanine / oleoylphenylalanine / 18:1-Phe
+
+**No conclusion yet** about whether any of these variables are present, publicly summarised, or controlled-access only.
+
+Sources:
+- dbGaP Advanced Search help: https://dbgap.ncbi.nlm.nih.gov/beta/search/help/
+- dbGaP modernisation and object types: https://ncbiinsights.ncbi.nlm.nih.gov/2026/09/16/dbgap-modernization-update/
+- dbGaP submission guide and public FTP contents: https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/
+- dbGaP phs002369 study record: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
