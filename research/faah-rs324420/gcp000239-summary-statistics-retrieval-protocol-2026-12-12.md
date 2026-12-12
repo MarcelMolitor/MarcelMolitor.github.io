@@ -161,3 +161,15 @@ Sources checked 2026-12-12:
 - GWAS Catalog Submission FAQs: https://www.ebi.ac.uk/gwas/docs/submission-faqs/
 - dbGaP phs002369 public study record: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
 - dbGaP Advanced Search help: https://dbgap.ncbi.nlm.nih.gov/search/help/
+
+
+## 2026-12-12 update — dbGaP interface migration affects retrieval route
+
+The classic phs002369 study record now explicitly states that classic study record pages will be discontinued and replaced by modernized pages on **31 March 2027**. Its modernized record URL is https://dbgap.ncbi.nlm.nih.gov/study/phs002369.v1.p2/ . The page is accessible, but the current web text extraction exposes only the application shell/navigation and not the phenotype dataset or variable contents. The modernized Public Files page likewise exposes its shell without a searchable listing in the current text extraction.
+
+This does not change the evidence status: phs002369 remains a confirmed JHS metabolomics substudy, but the exact target analytes, dataset accessions, dictionaries and public file manifest remain unverified. For the next attempt, use the modernized dbGaP search interface and filter by phs002369; do not treat an empty extracted page as evidence that no datasets or files exist.
+
+Sources:
+- Classic study record and migration notice: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
+- Modernized study record: https://dbgap.ncbi.nlm.nih.gov/study/phs002369.v1.p2/
+- Modernized public files page: https://dbgap.ncbi.nlm.nih.gov/ftp/
