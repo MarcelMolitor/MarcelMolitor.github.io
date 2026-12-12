@@ -132,3 +132,33 @@ The supplementary workbook remains separately identified by the PMC article as 4
 - **Effect-allele orientation:** unresolved pending supplementary/summary-statistics metadata.
 - **Full summary statistics:** unresolved; GCP000680 is a submission identifier, not a verified GCST accession.
 - **Raw or summary-statistics reanalysis:** not performed.
+
+
+## Addendum 5 — current PMC Cloud retrieval route identified (2026-12-12)
+
+The previous direct PMC supplementary URL failed from the analysis runtime. PMC's official documentation confirms that the legacy FTP and Cloud distribution were retired on 26 August 2026 and that the current supported route is the world-readable S3 bucket `pmc-oa-opendata`. The current object layout stores each article version under `PMC<PMCID>.<version>/`, with its individual media/supplementary files alongside the article XML/JSON. The official README gives the HTTPS listing pattern and individual-object download pattern.
+
+For this article, the candidate current object key is:
+`https://pmc-oa-opendata.s3.amazonaws.com/PMC10390489.1/42003_2023_5159_MOESM4_ESM.xlsx`
+
+This exact object URL was attempted via the browser and direct runtime download, but neither returned file bytes in this session. Therefore the file remains **not downloaded/not parsed**; the object key is a source-derived retrieval candidate, not a confirmed successful download. The article's publisher page independently lists “Supplementary Data 1–4 (download XLSX)” and the PMC record identifies the exact filename.
+
+### Reproducible Windows PowerShell retrieval attempt
+
+```powershell
+$url = "https://pmc-oa-opendata.s3.amazonaws.com/PMC10390489.1/42003_2023_5159_MOESM4_ESM.xlsx"
+$out = "42003_2023_5159_MOESM4_ESM.xlsx"
+Invoke-WebRequest -Uri $url -OutFile $out
+Get-FileHash $out -Algorithm SHA256
+```
+
+If this returns 404, the next check is the article-version prefix listing described in the official PMC AWS README; do not guess another version number or filename. If it succeeds, retain the SHA-256, inspect workbook sheet names and dimensions, then extract Supplementary Data 1–4 with exact sheet/cell provenance.
+
+Official current access documentation:
+- https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/
+- https://pmc-oa-opendata.s3.amazonaws.com/README.txt
+- Publisher supplement listing: https://www.nature.com/articles/s42003-023-05159-5
+
+## Current retrieval decision
+
+The correct post-August-2026 PMC distribution pathway is now identified. Actual object existence and workbook contents remain unverified. No analyte suffix, effect allele, or stratum-specific effect has been resolved by this retrieval attempt.
