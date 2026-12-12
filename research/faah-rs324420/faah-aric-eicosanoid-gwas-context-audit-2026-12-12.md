@@ -113,3 +113,22 @@ Additional methodological extraction from the article:
 - The summary-level data were submitted to NHGRI-EBI GWAS Catalog under **GCP000680**. Individual-level ARIC data are not openly posted; requests require ARIC Steering Board approval. This is separate from the supplementary workbook, which is an openly listed article attachment.
 
 **Decision:** retain the FAAH rs324420 locus association as a significant published result (beta -0.14, SE 0.02, P=1.20×10^-14), but keep analyte identity flagged as unresolved because of the internal suffix discrepancy. Do not claim the supplement was downloaded or independently reanalysed.
+
+
+## Addendum 4 — GWAS Catalog identifier correction (2026-12-12)
+
+The article states that summary-level data were submitted under **GCP000680**. Current GWAS Catalog documentation distinguishes a **GCP submission ID** from the searchable **GCST study accession**: GCP is not the identifier used to find a study on the Catalog website; studies receive GCST accessions. Therefore GCP000680 must not be treated as a GCST accession, and an FTP path must not be constructed by substituting or guessing an accession.
+
+The current Catalog FAQ says that if a published paper cites Catalog summary statistics but no corresponding study/file can be found on the study list or FTP, users should contact gwas-info@ebi.ac.uk. The Catalog's summary-statistics documentation describes FTP paths as being keyed to GCST accessions. A search for the exact GCP ID did not surface a verified GCST accession or a downloadable ARIC summary-statistics file in this audit.
+
+**Operational result:** the ARIC summary statistics are reported by the paper as submitted, but their public file and GCST accession remain **unresolved**. The next valid route is to search the Catalog by PMID 37524825 / title, and if no linked study with full summary statistics is exposed, request the GCST accession or public file location from GWAS Catalog support using GCP000680 and PMID 37524825. Do not claim that rs324420 has been queried in full summary statistics.
+
+The supplementary workbook remains separately identified by the PMC article as 42003_2023_5159_MOESM4_ESM.xlsx, but its bytes were not retrieved or parsed in this session.
+
+## Revised decision
+
+- **Published top-locus association:** retained as reported (Table 2).
+- **Analyte identity:** unresolved because of the internal _a/_b mismatch between the Results/Table 3 and Table 2 presentation.
+- **Effect-allele orientation:** unresolved pending supplementary/summary-statistics metadata.
+- **Full summary statistics:** unresolved; GCP000680 is a submission identifier, not a verified GCST accession.
+- **Raw or summary-statistics reanalysis:** not performed.
