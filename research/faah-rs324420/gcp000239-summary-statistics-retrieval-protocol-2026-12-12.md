@@ -95,3 +95,23 @@ Sources:
 - https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs000964.v5.p1
 - https://dbgap.ncbi.nlm.nih.gov/beta/search/
 - https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/GetZip.cgi?zip_name=dbGaP_SubmissionPackage.zip
+
+
+## 2026-12-12 update — verified modern Advanced Search workflow
+
+The dbGaP Advanced Search help page documents this retrieval route:
+1. Search for phs002369.
+2. Select Phenotype Datasets as the result type and filter by the phs002369 study.
+3. Open the Variable Report and Data Dictionary for each dataset.
+4. Search the exact target names under Variables with the Study facet set to phs002369.
+
+Search terms: N-oleoylglycine / oleoylglycine / 18:1-Gly; N-oleoylserine / oleoylserine / 18:1-Ser; N-oleoylleucine / oleoylleucine / 18:1-Leu; N-oleoylphenylalanine / oleoylphenylalanine / 18:1-Phe. Alias strings are exploratory search terms, not confirmed variable names.
+
+The current public FTP directory for phs002369 could not be retrieved by the available web reader. This is a retrieval limitation and must not be interpreted as evidence that the directory or files are absent. The dataset list, variable summaries, data dictionaries and manifest remain uninspected.
+
+No controlled access, author contact, download or reanalysis has been initiated.
+
+References:
+- https://dbgap.ncbi.nlm.nih.gov/beta/search/help/
+- https://ncbiinsights.ncbi.nlm.nih.gov/2026/09/16/dbgap-modernization-update/
+- https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/
