@@ -108,3 +108,40 @@ The official Catalog documentation says a GCP submission ID must be resolved to 
 - **No download/reanalysis:** no full summary-statistics file has been downloaded or analysed in this audit.
 
 Official identifier guidance: https://www.ebi.ac.uk/gwas/docs/submission-faqs/ (sections “I made a submission but cannot find the entry” and “How should I cite the submission in my manuscript”).
+
+
+## Data-source separation — Catalog GWAS versus targeted N-acyl metabolomics (2026-12-12)
+
+A direct reinspection of the published Tanzo et al. full text and its data-availability statement establishes two distinct data-access routes:
+
+1. **GWAS Catalog / WGS-based metabolite GWAS:** The paper says it leveraged available JHS whole-genome sequencing data and cites Catalog submission identifier GCP000239. Its methods describe the GWAS phenotype processing as LC-MS peak areas log-transformed, scaled to mean 0/SD 1, residualized on age, sex, batch and ancestry PCs 1–10, then inverse-normalised; association testing used fastGWA linear mixed models adjusted for age, sex, the genetic relationship matrix and PCs 1–10.
+2. **Targeted N-acyl amino-acid metabolomics summary statistics:** The Data Availability section separately says the metabolomics summary statistics analysed in this study were uploaded to the JHS dbGaP repository and are available upon request through the respective study cohorts, facilitated by the corresponding author.
+
+This distinction is important. Resolving GCP000239 to a GCST accession may locate the broader Catalog GWAS resource, but it does not automatically provide the targeted N-acyl amino-acid summary-statistics files deposited in dbGaP. The manuscript's four targeted analytes are N-oleoylglycine, N-oleoylserine, N-oleoylleucine and N-oleoylphenylalanine.
+
+### Denominator interpretation tightened
+
+- The targeted LC-MS cohort is explicitly reported as **2,351 participants** in the abstract and Human Cohort methods.
+- The genetic association paragraph reports **n=2,463** for rs324420–N-oleoylglycine, **n=2,101** for rs324420–N-oleoylserine, **n=2,101** for CYP4F2–N-oleoylleucine and **n=2,099** for CYP4F2–N-oleoylphenylalanine.
+- The paper says the genetic analysis leveraged available WGS data, and cites the earlier Tahir et al. JHS WGAS methods paper as reference 16. The exact relationship between the 2,351 targeted LC-MS samples, the reported per-trait GWAS Ns and the broader JHS WGS resource remains unverified.
+- Therefore, the 2,463 value is not explained merely by identifying reference 16. It remains a source/denominator discrepancy requiring the original trait-level files or author clarification.
+
+### Current access status
+
+- No dbGaP individual-level data access has been attempted or requested.
+- No author contact has been made.
+- No targeted N-acyl summary-statistics file has been downloaded.
+- No full Catalog summary-statistics file has been downloaded or reanalysed.
+- The public Catalog's summary-statistics download page describes FTP access for studies with available files; it does not itself resolve GCP000239 to its GCST accession.
+
+### Updated decision
+
+**GO:** continue resolving the GCP submission to its GCST accession and document the public WGS-GWAS resource separately.  
+**HOLD:** exact trait-level sample denominators and targeted metabolomics file linkage.  
+**NO-GO:** claim that the Catalog accession alone gives access to all four targeted N-acyl traits, or that the 2,463 denominator is explained by the 2,466-person Tahir cohort without matching source rows.
+
+Sources:
+- Tanzo et al. 2023 full text / methods / data availability: https://pmc.ncbi.nlm.nih.gov/articles/PMC10318452/
+- Tanzo et al. 2023 PDF, methods and data availability: https://www.jbc.org/article/S0021925823017921/pdf
+- GWAS Catalog summary-statistics access: https://www.ebi.ac.uk/gwas/downloads/summary-statistics
+- GWAS Catalog submission FAQ (GCP versus GCST): https://www.ebi.ac.uk/gwas/docs/submission-faqs/
