@@ -139,3 +139,21 @@ The read-only validator now also counts duplicate chemical labels, duplicate rep
 
 
 - **FAAH state/genotype/lipid/PET synthesis (2026-12-12):** `research/faah-rs324420/faah-state-genotype-lipid-imaging-synthesis-2026-12-12.md` — integrated human evidence map with assay distinctions, cohort-overlap caveat and follow-up study priorities.
+
+## Strategic identity and project-dossier standard — 2026-12-12
+
+**Proposed umbrella research direction:** *Context-dependent Endocannabinoid Signaling* — how cell state, inflammatory context, genetic variation, tissue and intervention duration modify ECS-related signaling and lipid phenotypes. This is a research direction, not a claim of a proven shared mechanism.
+
+Use the dossier standard in the V7.0 roadmap for every active project. Minimum required fields:
+- stable project ID and exact research question;
+- current hypothesis and protocol version/status;
+- source/data manifest, access/license and biological units;
+- methods, code/environment and analysis provenance where available;
+- results, uncertainty, counterevidence and limitations;
+- evidence status and Continue/Pivot/Pause/Conclude decision;
+- blocker, next decisive action, last verification date;
+- links to approved report, website page, DOI and ORCID record where verified.
+
+The register must include paused and archived projects as well as active projects, clearly separated. Do not remove historical records. A project page is not complete merely because its registry row exists; the linked protocol, evidence and status must be checked.
+
+**Operational sequence:** use [V7.0 Implementation Roadmap](../strategic-masterplan-v7-implementation-roadmap.md). The roadmap is a plan; it does not certify website deployment, external review, publication, social scheduling or automation configuration.
