@@ -27,7 +27,19 @@ def evaluate(counts, ids, panel, y, sex, n_panels=1000, folds=None):
     scores=np.zeros(len(y)); baseline=scores.copy()
     controls=np.zeros((n_panels,len(y)))
     if folds is None: folds=[[i] for i in range(len(y))]
-    assert sorted(j for fold in folds for j in fold)==list(range(len(y)))
+    # Validate the entire partition before any model is fitted.
+    folds = [list(fold) for fold in folds]
+    if not folds or any(not fold for fold in folds):
+        raise ValueError("Empty validation fold")
+    if any(isinstance(j, (bool, np.bool_)) or not isinstance(j, (int, np.integer))
+           for fold in folds for j in fold):
+        raise ValueError("Fold indices must be integers")
+    if sorted(j for fold in folds for j in fold) != list(range(len(y))):
+        raise ValueError("Folds must partition all samples exactly once")
+    for te in folds:
+        tr = np.setdiff1d(np.arange(len(y)), te)
+        if set(y[tr]) != {0, 1}:
+            raise ValueError("Training fold must contain both age groups")
     for i,te in enumerate(folds):
         tr=np.setdiff1d(np.arange(len(y)),te)
         var=x[tr].var(axis=0)
