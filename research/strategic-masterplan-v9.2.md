@@ -9,6 +9,14 @@
 
 Build an internationally discoverable, credible and scientifically useful independent research program focused on the endocannabinoid system (ECS). The ambition is to earn recognition as a leading ECS research contributor through original and reproducible work, transparent publications, independent validation, constructive scientific exchange and excellent public communication. No ranking, discovery or recognition is guaranteed.
 
+Marcel Molitor aims to achieve the greatest credible international scientific reach under his own name by pursuing three long-term goals.
+
+- **Research** — Become the best ECS researcher of all time through original discoveries, reproducible methods and independent validation.
+- **Website (P7)** — Build the world’s best scientific website for ECS research, where readers can understand each finding, check its sources and assess its limitations.
+- **Social media (P8)** — Build the world’s leading personal brand in ECS science communication under the name Marcel Molitor through accurate, accessible and engaging explanations.
+
+These are aspirations. Report progress through documented evidence and keep audience reach separate from scientific recognition.
+
 **Identity:** Marcel Molitor — Independent Endocannabinoid System Researcher, MOLITOR Research, Germany. Use only verified qualifications, authorship, affiliations and contribution statements.
 
 **Public presence:** https://marcelmolitor.github.io/  
@@ -63,7 +71,7 @@ Build a map of relevant ECS laboratories, universities, authors, societies, conf
 - Never imply institutional affiliation or endorsement without evidence.
 
 ### P7 — Website and Digital Research Experience
-Treat https://marcelmolitor.github.io/ as the flagship public research platform.
+Treat https://marcelmolitor.github.io/ as the flagship public research platform. To pursue the website goal in Section 1, compare it with leading international research sites on source traceability, clarity, accessibility and mobile usability. Record the pages tested, the date and the gaps found.
 - Maintain ECS-first positioning and consistent professional corporate design across ordinary DE/EN pages.
 - Preserve the separate established designs of the ECS-Wissensatlas and other protected project designs.
 - Pursue WCAG 2.2 AA, responsive layouts (including 320 px), readable research notes, keyboard/screen-reader usability, strong contrast and reduced-motion support.
@@ -87,6 +95,8 @@ Treat https://marcelmolitor.github.io/ as the flagship public research platform.
 - Treat the Center as an index, not a certification badge; a repository record or DOI does not imply peer review or scientific validity.
 
 ### P8 — International Social Media and Scientific Communication
+To pursue the personal brand goal in Section 1, track verified international reach, returning audiences and substantive scientific discussion by channel wherever data is available. Attribute research contributions accurately to Marcel Molitor and any collaborators.
+
 Target six channels: X, LinkedIn, YouTube, Instagram, Facebook and TikTok, subject to verified connections, capacity and free-tier limits.
 - **English is the default language** for public scientific social-media posts. Use idiomatic, accessible scientific English for the international ECS community.
 - Use German selectively for German-speaking audiences, local announcements and German-language education; create separately adapted bilingual versions when useful.
