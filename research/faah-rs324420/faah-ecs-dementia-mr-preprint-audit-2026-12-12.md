@@ -119,3 +119,22 @@ Until these are inspected, do not infer which allele is the effect allele for th
 ### Version-2 main-text source
 
 Javidnia et al., medRxiv v2 full PDF (posted 17 November 2026): https://www.medrxiv.org/content/10.64898/2026.09.08.26362514v2.full.pdf
+
+
+## Addendum — v2 supplementary-file retrieval check (2026-12-12)
+
+A targeted search of the medRxiv v2 record and indexed content confirms that the v2 manuscript page states that supplementary materials were updated. However, the retrievable search-indexed page exposes the supplement link/content for the earlier v1 record, not a verifiably version-matched v2 workbook. The v1 record's indexed page explicitly lists “Supplementary Material”; this is not evidence that the file is unchanged or valid for v2.
+
+**Decision:** do not download, cite, or extract the v1 workbook as a proxy for v2. The exact v2 supplementary file remains **not retrieved / not verified**. Main-text v2 evidence can be cited for the published-in-preprint estimates, but exact variant metadata, effect allele, source-study sample sizes, harmonisation, instrument strength, and full colocalization rows remain pending.
+
+### Additional methodological point from v2 main text
+
+The authors state that Benjamini–Hochberg correction was applied separately within each ECS gene, with primary dementia outcomes and secondary mechanistic outcomes treated as separate hypothesis families. Therefore, the FAAH BDNF adjusted P value (0.037) should be interpreted as passing the authors' **within-FAAH secondary-outcome family** 5% FDR threshold; it is not a study-wide FDR across every gene and every outcome combined. This does not invalidate the reported result, but it defines the multiplicity scope and should be made explicit in any public summary.
+
+### Retrieval status
+
+- v2 full manuscript: retrieved and reviewed.
+- v2 landing-page statement that supplement was updated: verified.
+- v1 supplement link: visible on v1 page only; **excluded from v2 analysis**.
+- v2 supplement file with checksum/version match: not yet located.
+- No v2 supplement table values have been newly extracted in this step.
