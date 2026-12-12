@@ -1,0 +1,159 @@
+# MOLITOR Research — Strategic Masterplan V7.0 (2027–2030)
+
+**Adopted as strategic direction:** 2026-12-12  
+**Operating motto:** Discover. Validate. Publish. Connect. Reach.  
+**Status:** strategic framework and implementation priorities; not a claim that all capabilities, metrics, partnerships or scientific results already exist.
+
+## 1. North Star
+
+Build an internationally discoverable, credible and scientifically useful independent research program focused on the endocannabinoid system (ECS). The ambition is to earn recognition as a leading ECS research contributor through original and reproducible work, transparent publications, independent validation, constructive scientific exchange and excellent public communication. No ranking, discovery or recognition is guaranteed.
+
+**Identity:** Marcel Molitor — Independent Endocannabinoid System Researcher, MOLITOR Research, Germany. Use only verified qualifications, authorship, affiliations and contribution statements.
+
+**Public presence:** https://marcelmolitor.github.io/  
+**ORCID:** https://orcid.org/0009-0001-4573-3131  
+**GitHub:** https://github.com/MarcelMolitor
+
+## 2. Ten strategic pillars
+
+### P1 — Research Excellence and Discovery
+- Maintain a focused ECS research portfolio spanning genetics/lipid metabolism, receptor structure and signaling, neuroimmunology/aging, and translational evidence.
+- Prioritize falsifiable questions and decisive tests rather than activity volume.
+- Distinguish literature synthesis, computational observations, exploratory findings, validated results and new discoveries.
+- Seek disconfirming evidence and record null or negative findings.
+- Do not activate new research programs without a clear rationale, feasibility and an explicit priority decision.
+
+### P2 — Validation and Reproducibility
+- Apply a project-specific protocol and quality gate to each consequential research question.
+- Verify biological units, sample provenance, cohort overlap, data licenses, assay design, confounding, statistical assumptions and multiple-testing handling.
+- Version source data references, code, software environments, analysis outputs and decisions.
+- Distinguish code reruns, independent reanalysis, independent biological replication and external scientific review.
+- A finding is not independently replicated merely because several agents or analyses examine the same dataset.
+
+### P3 — Scientific Data Infrastructure and Knowledge Graph
+Build a traceable, deduplicated knowledge system linking:
+- genes, variants, receptors, ligands, proteins, pathways and tissues;
+- papers, DOI/PMID, datasets/accessions, structures/PDB entries and methods;
+- hypotheses, protocols, analysis artifacts, evidence grades, limitations and decisions.
+
+Each record should include stable identifiers, source/path and revision, date, evidence status, relevant project, limitations, dependencies and next action. Prefer links and metadata over copying large datasets. Start with a minimum viable registry and expand only when useful. Public GitHub is not private; exclude credentials, sensitive data and unapproved disclosures. Respect source licensing and access terms.
+
+### P4 — Intelligence and Opportunity Radar
+Maintain an evidence-led radar for new ECS literature, public omics datasets, lipidomics resources, receptor structures/maps, methods, research gaps, scientific challenges, collaboration opportunities and relevant funding calls.
+- Store original source, access date, licensing/access conditions, relevance, feasibility, deadline and next action where verified.
+- Deduplicate alerts and prioritize opportunities that resolve a defined evidence gap.
+- Do not infer novelty from missing search results.
+- Do not enroll, apply, contact third parties, accept terms, purchase resources or disclose unpublished findings without explicit approval.
+
+### P5 — Publication and Open Science
+Use a staged pipeline: question and protocol → data/provenance audit → analysis → robustness and counterevidence → internal review → independent review where feasible → release-ready report → repository/DOI deposit where appropriate → ORCID and website linking → approved outreach.
+- Distinguish working notes, preprints, repository deposits, peer-reviewed manuscripts and published articles.
+- Use appropriate licenses only for user-owned material; never assume third-party datasets inherit CC BY 4.0.
+- Include methods, code, limitations, negative results, provenance, contribution statements and AI-use disclosures where required.
+- Do not submit or publish a specific result/version without the existing required user approval.
+- A DOI does not mean peer review.
+
+### P6 — International Scientific Network
+Build a map of relevant ECS laboratories, universities, authors, societies, conferences and complementary methods.
+- Assess scientific fit from verifiable public information.
+- Prepare individualized methodological questions, critique requests and collaboration concepts.
+- Track candidate contacts separately from actual contact, reply, collaboration and co-authorship.
+- No unsolicited automated outreach, memberships, registrations, travel bookings or disclosure of unpublished findings without explicit approval.
+- Never imply institutional affiliation or endorsement without evidence.
+
+### P7 — Website and Digital Research Experience
+Treat https://marcelmolitor.github.io/ as the flagship public research platform.
+- Maintain ECS-first positioning and consistent professional corporate design across ordinary DE/EN pages.
+- Preserve the separate established designs of the ECS-Wissensatlas and other protected project designs.
+- Pursue WCAG 2.2 AA, responsive layouts (including 320 px), readable research notes, keyboard/screen-reader usability, strong contrast and reduced-motion support.
+- Monitor Core Web Vitals, mobile performance, image weight, deployment reliability, JavaScript errors, broken links and build status.
+- Each research page should show question, rationale, methods, data provenance, evidence status, results, limitations, next validation and related outputs.
+- Maintain accurate metadata, canonical/language links, sitemap, structured data where appropriate, ORCID/GitHub/DOI references and licensing/legal information.
+- Audit both languages and representative mobile/desktop sizes. Automated checks do not replace visual or accessibility review.
+- Mark improvements complete only after implementation and verification; never claim perfect quality.
+
+### P8 — International Social Media and Scientific Communication
+Target six channels: X, LinkedIn, YouTube, Instagram, Facebook and TikTok, subject to verified connections, capacity and free-tier limits.
+- **English is the default language** for public scientific social-media posts. Use idiomatic, accessible scientific English for the international ECS community.
+- Use German selectively for German-speaking audiences, local announcements and German-language education; create separately adapted bilingual versions when useful.
+- Tailor each post to its platform. Prioritize source-linked explainers, literature and methods summaries, reproducible findings, transparent preliminary/null results, infographics and accessible short videos.
+- Maintain accurate attribution, captions/subtitles, mobile-readable visuals and links to source material.
+- Track scheduled and published posts separately; measure reach and engagement separately from scientific recognition.
+- No engagement bait, unsupported medical claims, inflated credentials, rankings or unverified scientific claims.
+- Preserve existing cadence, queues, approvals, role separation and free-tier constraints. No new agents, schedules, account changes or paid upgrades without approval.
+
+### P9 — Funding, Infrastructure and Resource Strategy
+Identify suitable non-dilutive funding, grants, fellowships, open-science infrastructure, laboratory access and collaborative measurement opportunities.
+- Verify eligibility, geography, deadlines, costs, data/IP conditions and required institutional status.
+- Prioritize routes that enable decisive experimental validation or independent replication.
+- Prepare draft opportunity summaries and application outlines only; submission, commitments, purchases and paid services require explicit approval.
+- Prefer existing, free and reproducible infrastructure. No new paid tools without approval.
+
+### P10 — Quality Management, Governance and Scientific Legacy
+- Maintain a concise execution board with priority, next decisive action, blocker, owner/role, evidence link and last verification.
+- Use Continue / Pivot / Pause / Conclude decisions with rationale and review triggers.
+- Maintain correction, versioning, licensing, privacy and release controls.
+- Preserve all historical records, deferred tasks and negative findings.
+- Build a durable, accessible ECS research corpus under the user's verified author identity.
+- Measure scientific usefulness and contribution, not commit count or publication volume.
+
+## 3. Research portfolio and focus
+
+Retain the existing portfolio and project IDs:
+- FAAH rs324420 and ECS lipid associations.
+- GPR55 structural biology, glycoproteomics and pathway-specific signaling.
+- MOL-ECS-001 and MOL-ECS-002.
+- MOL-AGE-001 and microglial transcriptomics.
+- ECS Cryo-EM Lab.
+- ECS knowledge, evidence and education platform.
+
+Priorities are dynamic and evidence-gated. Continue respecting project-specific protocols, previously deferred work and the current research board. A blocked project should not stall all work; switch to another independent, useful task without duplicating analyses.
+
+## 4. Task prioritization
+
+Use the existing heuristic task-priority rubric where applicable: scientific information value 30%, evidence quality 25%, feasibility 20%, independent-validation potential 15%, resource efficiency 10%. Rate dimensions 0–4 only when evidence supports a rating; unknown remains unknown. The score is a task-ranking aid, not a probability of discovery or scientific evidence. Apply scientific, ethical, access, cost and approval gates first.
+
+## 5. Milestones
+
+**First 30 days**
+1. Audit and reconcile existing research records, protocols, datasets and current blockers.
+2. Establish the minimum viable ECS knowledge registry with stable identifiers and source links.
+3. Choose one high-value research question for a bounded, protocol-compliant validation package.
+4. Establish a verified website/social baseline and a defect register; fix confirmed defects.
+5. Map a small, high-fit set of potential scientific reviewers/collaborators and relevant funding opportunities. Prepare drafts only; do not contact or apply without approval.
+
+**2027:** complete at least one well-audited research question, including null findings if applicable; seek independent methodological feedback; prepare a manuscript only if evidence supports it; improve public research infrastructure.
+
+**2028:** pursue independent cohort/assay replication and suitable collaborations; improve methods transfer and external review.
+
+**2029:** expand only validated directions; develop reusable open resources and cross-disciplinary ECS research.
+
+**2030:** assess documented scientific contribution, external use, citations, collaborations and research sustainability. Milestones are targets, not guaranteed outcomes or personal work quotas.
+
+## 6. Measurement and reporting
+
+Report verified measures with date, source and window:
+- research: completed analyses, protocol gates, independent replications, null results and reproducibility-package completeness;
+- publication: preprints, repository deposits, peer-reviewed outputs, citations and independent reuse, each distinguished;
+- website: availability, defects, accessibility checks, Core Web Vitals, search clicks and verified international visitors;
+- social: scheduled vs published posts, reach, engagement, referrals and meaningful scientific interactions;
+- network: candidate contacts, actual approved contacts, replies, reviews and collaborations;
+- resources: actual costs, free-tier constraints, funding eligibility and infrastructure access.
+
+Unknown values remain unknown. Do not invent baselines, metrics, contacts, impact or completion status.
+
+## 7. Operating model and autonomy
+
+- Preserve the user's flexible working style: no compulsory hours, daily quotas or fixed personal schedule.
+- Existing agents retain their current roles and schedules unless separately changed and verified.
+- Strategic coordination, research development, data analysis and outreach should own disjoint work packages; avoid duplicate work.
+- Parallelize independent tasks where feasible, while preventing competing writes, duplicate downloads and repeated blocked queries.
+- Repository instructions are not proof that live automations, website code, channel settings or queues have synchronized.
+- No new recurring tasks, agents, paid upgrades, external contact, applications, publication or account changes without explicit approval where required.
+- Draft communications before sending. Keep all existing stricter scientific, publication, privacy, licensing, cost and approval safeguards.
+
+## 8. Relationship to existing operating documents
+
+This V7.0 defines the expanded strategic direction. The existing V4.0 strategic dashboard and operating system remain the operational reference for the compact board, evidence pipeline, scientific quality gates, agent role separation, queue constraints and reporting until a deliberate, verified migration is completed. Existing project-specific protocols and the publication protocol remain binding wherever stricter.
+
+**Implementation status:** adoption of this strategy does not itself implement a database, radar, website change, social post, agent prompt, collaboration, funding application or publication. Record each implementation only after a concrete artifact or action has been verified.
