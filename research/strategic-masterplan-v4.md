@@ -169,3 +169,9 @@ The long-term ambition is to make Marcel Molitor's work internationally discover
 
 ### Implementation status
 This section records the strategy. It does not by itself change live website code, channel profiles, language settings, social queues, connected accounts or automation prompts. Mark each criterion complete only after implementation and verification. Existing schedules and current agent responsibilities remain unchanged unless separately approved.
+
+
+## Strategic Masterplan V7.0 — cross-reference (2026-12-12)
+The expanded long-term strategic direction is now maintained in [Strategic Masterplan V7.0](strategic-masterplan-v7.md). V7.0 adds a ten-pillar framework for research excellence, reproducibility, a traceable ECS knowledge infrastructure, intelligence/opportunity radar, publication/open science, international scientific networking, flagship website quality, English-first social communication, funding/resource strategy, and governance/scientific legacy.
+
+The V4.0 compact dashboard, 20-section structure, evidence gates, agent roles, cadence and queue constraints remain the operational reference until a deliberate migration is completed. This cross-reference does not modify live agent configurations, social queues, website code or schedules. Existing scientific, publication, cost, privacy and approval safeguards remain binding.
