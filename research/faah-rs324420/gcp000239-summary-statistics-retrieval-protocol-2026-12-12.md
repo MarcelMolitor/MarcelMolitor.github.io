@@ -18,21 +18,24 @@ These are published discovery results, not an independent replication.
 
 ## 2. Important identifier and access caveat
 
-The paper calls GCP000239 a GWAS Catalog accession. Current GWAS Catalog documentation describes study-page identifiers in the GCST format and documents summary-statistics FTP directories by GCST accession. The current Catalog documentation also states that the former summary-statistics API has been retired; files should be obtained from the study page or the summary-statistics FTP archive.
+The paper prints **GCP000239** as a GWAS Catalog accession. Current GWAS Catalog documentation describes study-page and summary-statistics directory identifiers in the **GCST** format; the old summary-statistics API has been retired.
 
-A direct current study-page lookup at `https://www.ebi.ac.uk/gwas/studies/GCP000239` was not verified in this review. Therefore:
-- Do not silently convert GCP000239 into a GCST identifier.
-- Do not assume a current downloadable file exists merely because the paper states public availability.
-- Do not claim that raw data or summary statistics have been downloaded.
-- Resolve the historical GCP identifier to the current Catalog study record or archive location before data acquisition.
+A relevant earlier JHS whole-genome association study is Tahir et al. 2022 (DOI 10.1038/s41467-022-32275-3; PMID 35995766; PMCID PMC9395431). It analysed 2,291 metabolite peaks in 2,466 JHS participants and reports the summary-statistics accession **GCST90104476**. This is a plausible source resource for the 2023 paper's cited prior JHS WGAS methods, but it is not yet verified as the exact file or accession intended by the 2023 paper. The superficially similar GCST000239 does not currently resolve as a matching JHS N-acyl amino-acid study.
+
+Therefore:
+- Do not silently convert GCP000239 into GCST000239 or GCST90104476.
+- Treat GCST90104476 as a candidate source requiring trait-level validation.
+- Do not assume that N-oleoylglycine or N-oleoylserine are present in that summary-statistics file until inspected.
+- Do not claim that any summary-statistics file has been downloaded.
+- Preserve the 2,351-person targeted N-acyl amino-acid cohort separately from the broader 2,466-person WGAS cohort until their sample/trait relationship is documented.
 
 ## 3. Retrieval workflow
 
-1. Search the GWAS Catalog interface and published-summary-statistics index for the exact identifier `GCP000239`, the JHS whole-genome metabolite GWAS, and the original paper's cited GWAS Catalog reference.
-2. If a current GCST record is identified, record its study accession, trait names, ancestry/sample metadata, summary-statistics URL, license/usage terms and accompanying YAML metadata.
+1. Resolve the printed identifier GCP000239 and inspect the candidate JHS WGAS accession GCST90104476, without assuming they are equivalent.
+2. For GCST90104476, record its study accession, trait names, ancestry/sample metadata, summary-statistics URL, license/usage terms and accompanying YAML metadata, if the file is available.
 3. Download the original file and, if available, the Catalog harmonised file. Preserve both unchanged.
 4. Record retrieval date, URL, file size and SHA-256 checksum. Retain the accompanying metadata and README.
-5. Inspect headers and metadata before filtering. Identify genome build, variant ID, chromosome/position, effect allele, other allele, beta, standard error, p-value, sample size and phenotype transformation.
+5. Inspect headers and metadata before filtering. Confirm whether the four N-acyl amino-acid traits are actually represented. Identify genome build, variant ID, chromosome/position, effect allele, other allele, beta, standard error, p-value, sample size and phenotype transformation.
 6. Extract the four metabolites and inspect rs324420 and rs2108622 plus local regional variants. Confirm whether the exact rows reproduce the published effect estimates within expected rounding/analysis differences.
 7. Do not meta-analyse with CRIC, HCHS/SOL, ARIC or McGurk until effect alleles, phenotype scales, transformations, covariates, assay platforms and sample overlap have been checked.
 8. Treat reanalysis of GCP000239/JHS as a reproducibility check of the discovery dataset, not an independent cohort replication.
@@ -48,7 +51,7 @@ A direct current study-page lookup at `https://www.ebi.ac.uk/gwas/studies/GCP000
 
 **GO:** resolve the historical Catalog identifier and inspect the availability/metadata record.
 
-**NO-GO:** download claims, independent-replication claims, allele harmonisation, fine-mapping or quantitative pooling until the actual files and metadata are obtained and audited.
+**NO-GO:** claim that GCP000239 equals GCST90104476, claim data download, or perform allele harmonisation, fine-mapping or quantitative pooling until the actual files and metadata are obtained and audited.
 
 ## 6. Sources
 
@@ -60,3 +63,8 @@ A direct current study-page lookup at `https://www.ebi.ac.uk/gwas/studies/GCP000
 ## 7. Provenance statement
 
 This is a retrieval protocol based on the paper's data-availability statement and current Catalog documentation. No GWAS summary-statistics file was downloaded or reanalysed as part of this document.
+
+
+## 7. Provenance update — 12 December 2026
+
+A separate technical addendum records the candidate accession and denominator interpretation: `jhs-gwas-accession-denominator-provenance-addendum-2026-12-12.md`. The current working model is that 2,351 refers to the targeted N-acyl amino-acid clinical-analysis cohort, while 2,463/2,101 are reported genetic-association sample sizes potentially drawn from a broader WGAS resource (Tahir et al. 2022, N=2,466). This remains a hypothesis until the actual summary-statistics rows and metadata are checked.
