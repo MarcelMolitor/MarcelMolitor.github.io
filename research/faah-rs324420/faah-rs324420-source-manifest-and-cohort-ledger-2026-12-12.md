@@ -81,3 +81,29 @@ The full PMC article was re-opened and the N-oleoyltaurine row and methods were 
 - No numerical S5 row-level allele harmonization was completed in this pass because the supplementary workbook itself was not successfully retrieved. This remains an open action, not a completed extraction.
 
 Primary source: Feofanova et al. 2020, https://pmc.ncbi.nlm.nih.gov/articles/PMC7675000/ (Methods, Replication Analysis and Table 1).
+
+
+## Addendum — independent CLSA N-oleoyltaurine signal and allele triangulation (2026-12-12)
+
+A separate GWAS source was identified in the Chen et al. 2023 Nature Genetics metabolome atlas (DOI 10.1038/s41588-022-01270-1; PMCID PMC7614162). The study used the Canadian Longitudinal Study on Aging (CLSA), comprising 8,299 unrelated European-ancestry participants overall; the GWAS Catalog trait accession GCST90199912 for N-oleoyltaurine lists a phenotype sample size of 7,375.
+
+- The GWAS Catalog/Open Targets trait listing identifies GCST90199912 as N-oleoyltaurine levels, sample size 7,375, CLSA, Chen et al. 2023.
+- The rs324420 association is listed with effect allele A and p=3×10^-35 in a GWAS Catalog-derived variant summary. A separate metabolite-ratio resource linked to GCST90199912 reports rs324420 A as effect allele, C as reference allele, and the numerator (N-oleoyltaurine) beta +0.239 (SE 0.019). The ratio beta shown on that page is a distinct trait (N-oleoyltaurine / margarate) and must not be substituted for the metabolite-level beta.
+- The Chen study describes 8,299 unrelated European CLSA participants, Metabolon HD4 plasma profiling, and batch-normalized metabolite levels. This is a separate cohort from HCHS/SOL and ARIC as described in the Feofanova 2020 paper.
+- The CLSA finding therefore provides independent cohort-level support for an rs324420-A / N-oleoyltaurine association. It is not a reanalysis of the Feofanova data. Do not call it a fully harmonized replication until phenotype assay identity, model scale, allele coding, variant build/position and summary-statistic provenance have been checked directly in the downloaded GCST file.
+- The same Chen paper also provides the full supplementary workbook (19.6 MB) and deposits GWAS summary statistics under European accessions GCST90199621–GCST90201020. The exact GCST90199912 summary-statistics file has not yet been downloaded or checksum-verified in this pass.
+
+Primary sources:
+- Chen et al. 2023: https://pmc.ncbi.nlm.nih.gov/articles/PMC7614162/
+- GWAS Catalog accession: https://www.ebi.ac.uk/gwas/studies/GCST90199912
+- N-oleoyltaurine trait overview: https://platform.opentargets.org/disease/EFO_0800337
+- Metabolite-ratio data page (numerator and ratio must be kept distinct): https://metabolite-ratio-app.unil.ch/ratio/GCST90199912_GCST90200459
+
+## Updated interpretation
+
+N-oleoyltaurine now has three relevant evidence layers:
+1. HCHS/SOL discovery and ARIC replication in Feofanova et al. 2020 (same rsID and metabolite; generalized-effect rule met).
+2. A separate CLSA European-ancestry GWAS in Chen et al. 2023 (GCST90199912; rs324420-A reported as effect allele in catalog-derived resources).
+3. A ratio analysis derived from the CLSA metabolite GWAS that reports the N-oleoyltaurine numerator association separately from the metabolite-ratio association.
+
+This materially strengthens the case for a recurring FAAH–N-oleoyltaurine genetic signal across distinct cohorts, while leaving direct harmonization and independent reanalysis outstanding.
