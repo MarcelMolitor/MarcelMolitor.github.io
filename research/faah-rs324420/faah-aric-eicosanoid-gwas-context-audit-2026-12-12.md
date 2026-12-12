@@ -233,3 +233,50 @@ This is a potentially useful systems-level observation: the same reported metabo
 The betas are from the same published meta-analysis but should not be compared as if they were standardized on identical genetic alleles or directly comparable biochemical effect sizes without checking allele coding and analyte-level scaling. The signs are not a pathway direction diagram.
 
 **Updated conclusion:** Table 2 assigns FAAH rs324420 to the _b group; Table 3's grouped presentation reverses _a/_b labels for the two multi-locus groups. The locus association is robustly reported at the study's corrected genome-wide threshold, but chemical identity and allele orientation still require Supplementary Data 1/2.
+
+
+## Addendum 8 — TWAS results and gene-assignment caution (2026-12-12)
+
+The published full text's TWAS section was inspected directly (Rhee et al. 2023, Results: “Transcriptome-wide association study corroborates genes implicated by eicosanoid GWAS”; Methods: “Transcriptome-wide association studies”).
+
+### Published TWAS design and overall result
+
+- The authors used GTEx v8 tissue expression prediction models.
+- They tested genes within a 500 kb window around each GWAS locus.
+- The reported Bonferroni threshold was P < 4.63×10^-6, accounting for 10,806 transcript-by-tissue tests.
+- 35 of the 41 eicosanoid-associated loci had at least one significant TWAS association in one or more tissues.
+
+### Important gene reassignment signal
+
+For the locus annotated to ARPC1A/ARPC1B, the most significant TWAS association was **CYP3A7 expression in adrenal gland**. The authors therefore note that this GWAS association may be attributable to a nearby cytochrome P450 gene rather than the actin-related genes assigned by proximity. This is a direct warning against treating nearest-gene annotation as causal-gene identification.
+
+The article also reports multi-gene/tissue TWAS signals at CYP3A5, CYP2C18 and CYP4F2 loci, illustrating that regional expression models can implicate several members of clustered cytochrome P450 gene families.
+
+### FAAH-specific TWAS status
+
+The main-text TWAS narrative does **not** give the FAAH rs324420 locus's exact significant gene, tissue, Z-score/effect, or P-value. Those details are in the article's Supplementary Data 4 workbook, which is listed by PMC as:
+
+`42003_2023_5159_MOESM4_ESM.xlsx`
+
+The workbook download endpoint was reached, but its bytes were not retrieved or parsed in this session. Therefore:
+
+- Do not claim that FAAH has a specific significant GTEx tissue TWAS hit based solely on the main text.
+- Do not infer a FAAH tissue of action from the variant's biology or from separate eQTL literature.
+- The exact FAAH TWAS result remains **pending Supplementary Data 4 extraction**.
+
+### Interpretation
+
+The TWAS analysis is supportive functional-context evidence at the locus level, not proof of causal mediation. TWAS associations can reflect linkage disequilibrium, correlated predicted expression, tissue model limitations, or another nearby gene. A stronger causal-gene claim would require, at minimum, inspection of the complete Supplementary Data 4 row(s), colocalization or fine-mapping, and ideally independent tissue-specific functional evidence.
+
+### Current decision
+
+**GO:** use the published TWAS section to flag the ARPC1A/ARPC1B nearest-gene assignment as uncertain and prioritize CYP3A7/adrenal tissue as a candidate explanation for that locus.
+
+**PENDING:** extract the FAAH-specific TWAS rows, tissues, statistics and gene identities from Supplementary Data 4.
+
+**NO-GO:** claim that the ARIC paper demonstrates a particular FAAH tissue of action or that TWAS establishes FAAH-mediated causality for the DiHDPA association.
+
+Source: Rhee et al. 2023, PMC full text, Results lines 265–270 and Methods lines 405–407:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10390489/
+Supplementary workbook locator:
+https://pmc.ncbi.nlm.nih.gov/articles/instance/10390489/bin/42003_2023_5159_MOESM4_ESM.xlsx
