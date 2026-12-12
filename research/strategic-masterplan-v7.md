@@ -72,6 +72,14 @@ Treat https://marcelmolitor.github.io/ as the flagship public research platform.
 - Audit both languages and representative mobile/desktop sizes. Automated checks do not replace visual or accessibility review.
 - Mark improvements complete only after implementation and verification; never claim perfect quality.
 
+### P7.1 — Scientific Transparency and Documentation (implementation standard)
+- Operate a bilingual Transparency Center as the public entry point for project protocols, validation reports, data/code resources and research standards.
+- Give each consequential project a versioned record with question, rationale, protocol, provenance, biological units, methods, analysis plan, deviations, results, counterevidence, limitations, evidence status and next validation step.
+- Link only verified existing artifacts; show missing or pending documentation honestly. Distinguish planned protocols, completed analyses, automated software tests, independent reanalysis, external review and independent biological replication.
+- Keep the register navigable from the research homepage and project pages; audit DE/EN parity, mobile layout, accessibility, link integrity and deployment.
+- Respect third-party licenses, privacy, consent, embargoes and intellectual-property constraints. Transparency does not authorize disclosure of restricted data or credentials.
+- Treat the Center as an index, not a certification badge; a repository record or DOI does not imply peer review or scientific validity.
+
 ### P8 — International Social Media and Scientific Communication
 Target six channels: X, LinkedIn, YouTube, Instagram, Facebook and TikTok, subject to verified connections, capacity and free-tier limits.
 - **English is the default language** for public scientific social-media posts. Use idiomatic, accessible scientific English for the international ECS community.
