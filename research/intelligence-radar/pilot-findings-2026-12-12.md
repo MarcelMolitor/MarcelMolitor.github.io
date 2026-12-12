@@ -89,3 +89,13 @@ Expanded PubChem cross-checks added: additional mismatches confirmed for Noladin
 A read-only validator scaffold has now been committed: [README](../ecs-chemical-identity-validator/README.md), [Python script](../ecs-chemical-identity-validator/validate_chemical_identities.py), [40-label review manifest](../ecs-chemical-identity-validator/identity_review_manifest.csv).
 
 **Status:** implementation committed; execution pending local retrieval of the two frozen upstream CSVs. The manifest deliberately leaves all 40 entities unresolved. This tool checks existing-CID descriptors and label membership only; it does not validate any of the 126 pharmacological edges. The combined network remains NO-GO for mechanistic reuse pending complete identity and assay-level evidence review.
+
+
+### Validator hardening — v0.2.0
+
+- Added duplicate checks for chemical labels, PubChem CIDs, manifest labels and protein–chemical edge pairs.
+- Added a blank protein-label count and duplicate-edge marker to the edge audit.
+- SMILES comparison now checks both PubChem isomeric SMILES and connectivity-only SMILES before raising a review flag.
+- Added three network-free unit tests for the duplicate-detection helper. Tests are committed, not yet run.
+
+This remains a structural screening tool. It does not resolve identity or validate pharmacological evidence.
