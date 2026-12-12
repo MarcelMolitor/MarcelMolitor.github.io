@@ -37,7 +37,7 @@ jobs:
             const results=[];
             try {
               for(const [lang,path] of [['de','/de.html'],['en','/index.html']]){
-                for(const width of [360,390,768,1440]){
+                for(const width of [320,360,390,768,1440]){
                   const page=await browser.newPage({viewport:{width,height:900}});
                   const errors=[];
                   page.on('pageerror',e=>errors.push(String(e)));
@@ -46,7 +46,7 @@ jobs:
                   await page.locator('#molitor-corporate-header .mch-language').waitFor({state:'visible',timeout:5000});
                   const state=await page.evaluate(()=>{
                     const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
-                    return {lang:document.documentElement.lang,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),duplicateIds:ids.filter((x,i)=>ids.indexOf(x)!==i),missingAnchors:[...new Set([...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href').slice(1)).filter(x=>x&&!document.getElementById(x)))],researchLinks:document.querySelectorAll('#research-project-catalog a[href]').length,languageLinks:document.querySelectorAll('#molitor-corporate-header .mch-language a').length};
+                    return {lang:document.documentElement.lang,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),duplicateIds:ids.filter((x,i)=>ids.indexOf(x)!==i),missingAnchors:[...new Set([...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href').slice(1)).filter(x=>x&&!document.getElementById(x)))],researchLinks:document.querySelectorAll('.research-catalog-group .projects article.card[data-family="research"] a[href]').length,languageLinks:document.querySelectorAll('#molitor-corporate-header .mch-language a').length};
                   });
                   const menu=page.locator('#molitor-corporate-header .mch-toggle');
                   let mobileMenu=null;
