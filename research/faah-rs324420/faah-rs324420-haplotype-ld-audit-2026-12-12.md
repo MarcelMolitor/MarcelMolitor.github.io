@@ -12,7 +12,7 @@ Müller et al. (2010), in a German family-based study, reported **r² = 0.69** b
 
 Interpretation: r² = 0.69 indicates appreciable but incomplete correlation in that particular study population. It does not mean the variants are interchangeable, does not identify which variant is causal, and cannot be transferred to other ancestries or cohorts without population-specific LD data.
 
-Source: Müller et al. *BMC Medical Genetics* (2010), 11:2. DOI: 10.1186/1471-2350-11-2. PMID: 200511 ಏ
+Source: Müller et al. *BMC Medical Genetics* (2010), 11:2. DOI: 10.1186/1471-2350-11-2. PMID: 20051178
 
 ### 2. FAAH-wide tag-SNP structure
 
