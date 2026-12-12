@@ -42,27 +42,27 @@ jobs:
                   page.on('pageerror',e=>errors.push(String(e)));
                   await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:8765/')?route.continue():route.abort());
                   await page.goto('http://127.0.0.1:8765'+path,{waitUntil:'load'});
-                  await page.locator('.molitor-lang').waitFor({state:'visible',timeout:5000});
+                  await page.locator('#molitor-corporate-header .mch-language').waitFor({state:'visible',timeout:5000});
                   const state=await page.evaluate(()=>{
                     const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
-                    return {lang:document.documentElement.lang,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),duplicateIds:ids.filter((x,i)=>ids.indexOf(x)!==i),missingAnchors:[...new Set([...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href').slice(1)).filter(x=>x&&!document.getElementById(x)))],cards:document.querySelectorAll('#projekte article.card').length,languageLinks:document.querySelectorAll('.molitor-lang a').length};
+                    return {lang:document.documentElement.lang,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),duplicateIds:ids.filter((x,i)=>ids.indexOf(x)!==i),missingAnchors:[...new Set([...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href').slice(1)).filter(x=>x&&!document.getElementById(x)))],cards:document.querySelectorAll('#projekte article.card').length,languageLinks:document.querySelectorAll('#molitor-corporate-header .mch-language a').length};
                   });
-                  const menu=page.locator('#molitor-mobile-menu');
+                  const menu=page.locator('#molitor-corporate-header .mch-toggle');
                   let mobileMenu=null;
                   if(width<=700){
                     await menu.click();
-                    const opened=await menu.getAttribute('aria-expanded')==='true'&&await page.locator('#molitor-main-navlinks').isVisible();
+                    const opened=await menu.getAttribute('aria-expanded')==='true'&&await page.locator('#mch-links').isVisible();
                     await page.keyboard.press('Escape');
-                    mobileMenu=opened&&await menu.getAttribute('aria-expanded')==='false'&&!(await page.locator('#molitor-main-navlinks').isVisible());
+                    mobileMenu=opened&&await menu.getAttribute('aria-expanded')==='false'&&!(await page.locator('#mch-links').isVisible());
                   }
                   await page.screenshot({path:'browser-audit/'+lang+'-'+width+'.png'});
                   await page.evaluate(()=>{location.hash='research-publications'});
                   const other=lang==='de'?'en':'de';
-                  await page.waitForFunction(other=>document.querySelector('.molitor-lang a[hreflang="'+other+'"]')?.hash==='#research-publications',other);
-                  const destination=new URL(await page.locator('.molitor-lang a[hreflang="'+other+'"]').getAttribute('href'));
+                  await page.waitForFunction(other=>document.querySelector('#molitor-corporate-header .mch-language a[hreflang="'+other+'"]')?.hash==='#research-publications',other);
+                  const destination=new URL(await page.locator('#molitor-corporate-header .mch-language a[hreflang="'+other+'"]').getAttribute('href'));
                   const sectionSwitch=destination.hash==='#research-publications' && destination.pathname===(other==='de'?'/de.html':'/');
                   await page.evaluate(()=>{location.hash=''});
-                  await page.waitForFunction(other=>document.querySelector('.molitor-lang a[hreflang="'+other+'"]')?.hash==='',other);
+                  await page.waitForFunction(other=>document.querySelector('#molitor-corporate-header .mch-language a[hreflang="'+other+'"]')?.hash==='',other);
                   const search=page.locator('#project-search');
                   await search.fill('Tetherlume');
                   const matched=await page.locator('#projekte article.card:visible').count();
@@ -74,7 +74,7 @@ jobs:
                   await page.locator('[data-project-filter="windows-apps"]').click();
                   await search.fill('Tetherlume');
                   const selectionCount=await page.locator('#projekte article.card:visible').count();
-                  const switchLink=page.locator('.molitor-lang a[hreflang="'+other+'"]');
+                  const switchLink=page.locator('#molitor-corporate-header .mch-language a[hreflang="'+other+'"]');
                   const selectedUrl=new URL(await switchLink.getAttribute('href'));
                   const selectionLink=selectedUrl.searchParams.get('project-search')==='Tetherlume'&&selectedUrl.searchParams.get('project-category')==='windows-apps'&&selectedUrl.hash==='#project-finder';
                   // Canonical public URL is mapped to the local checkout for this test.
