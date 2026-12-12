@@ -1,0 +1,68 @@
+# FAAH rs324420 — source manifest and cohort ledger
+
+**Checked:** 2026-12-12  
+**Workstream:** MOL-FAAH-001  
+**Purpose:** exact-source register for the 30-day execution package. This is a literature-source audit, not a new participant-level analysis.
+
+## Evidence register
+
+| Study | Cohort / sample | Trait | Variant and result | Evidence classification | Important boundary |
+|---|---|---|---|---|---|
+| McGurk et al. 2021, DOI 10.1093/hmg/ddab002 | 999 participants from 196 British families; targeted plasma LC-MS/MS | Four NAEs: DHEA, LEA, PEA, VEA; plus sumNAE | rs324420-A per-allele beta about +0.23 SD across associated NAE species; Supplement S9A reports DHEA beta .30 (SE .053, p=2.15e-8), LEA .31 (.055, p=1.01e-8), PEA .30 (.051, p=5.30e-9), VEA .31 (.049, p=1.24e-10), sumEA .32 (.053, p=1.36e-9) | Published same-variant association | DHEA here means N-docosahexaenoyl ethanolamide. S14 concentrations are unadjusted genotype-group means; do not treat as adjusted causal effects. |
+| Feofanova et al. 2020, DOI 10.1016/j.ajhg.2020.09.003 | HCHS/SOL discovery n=3,926; ARIC EA replication n=1,509 | N-oleoyltaurine | rs324420; HCHS/SOL MAF .319, beta +.28, p=2.05e-31; ARIC MAF .202, beta +.19, p=5.84e-5 | Same metabolite / same rsID cross-cohort generalized-effect result under authors' pre-specified rule | Authors require replication p<=2.48e-4 in an EA dataset and consistent direction. The M/O allele-pair column is A/C but article text does not define whether that ordering is the dosage/effect allele; named nucleotide direction remains unresolved from main table. Platforms differ (Metabolon HD4 vs HD3); do not pool betas without scale harmonization. |
+| Tanzo et al. 2023, JBC 299(6):104764, PMCID PMC10318452 | Jackson Heart Study; n=2,463 for N-oleoylglycine and n=2,101 for N-oleoylserine | N-acyl amino acids | rs324420: N-oleoylglycine beta .54, p=5.7e-64; N-oleoylserine beta .38, p=3.6e-32 | Published exact-rsID associations in one cohort | Effect allele and exact phenotype scale still require source summary-statistic metadata before beta harmonization. These are not NAEs. |
+| CRIC 2022, DOI 10.1016/j.kint.2022.01.014, PMCID PMC8940669 | 822 White and 687 Black participants with CKD | Oleoylglycine | White: rs324420 C/A, CAF .21 (second allele A), beta +.39, SE .05, p=1.7e-14. Black: rs35686500 C/CAG, CAF .58 (second allele CAG), beta -.34, SE .05, p=8.2e-13 | Exact rs324420 association in White subgroup; nearby FAAH-locus association in Black subgroup | Black subgroup signal is a different indel, not rs324420 replication. CKD-enriched cohort; not general-population transportability. |
+| Javidnia et al. 2026, medRxiv DOI 10.64898/2026.09.08.26362514, version 2 | Multiple public GWAS / protein datasets | BDNF and dementia-related outcomes | FAAH rs324420 Wald-ratio beta -0.05 (95% CI -0.09 to -0.02), nominal p=.005, BH-adjusted p=.037 for BDNF; no association with AD, vascular dementia or all-cause dementia in reported analyses | Preprint-only secondary hypothesis branch | Single-SNP MR; OEA proxy rather than direct AEA GWAS; no convincing colocalization; exact v2 supplement extraction still pending. Do not merge with lipid-association evidence. |
+
+## Cohort independence and overlap
+
+- HCHS/SOL and ARIC are separate cohorts in the Feofanova discovery/replication design. ARIC also appears in other metabolomics publications; the same ARIC participants must not be counted as new independent replication each time.
+- CRIC is a separate CKD cohort from HCHS/SOL and ARIC. Its White subgroup tests rs324420 directly; its Black subgroup uses a nearby indel and is locus-level evidence only.
+- JHS is a separate cohort from CRIC and from HCHS/SOL/ARIC. Verify exact JHS sample overlap and summary-statistic source before any pooled estimate.
+- McGurk's British family cohort is distinct from the above named cohorts based on the study descriptions; any sample overlap should still be checked if a future meta-analysis includes additional consortia datasets.
+
+## Exact-source verification notes
+
+### Feofanova et al. 2020
+- Main text: https://pmc.ncbi.nlm.nih.gov/articles/PMC7675000/
+- Table 1 N-oleoyltaurine row: rs324420, HCHS/SOL MAF .319 / beta .28 / p 2.05e-31; ARIC MAF .202 / beta .19 / p 5.84e-5.
+- Replication rule: p<=2.48e-4 in either European-ancestry replication dataset and consistent direction between discovery and replication.
+- Main table lists M/O A/C but does not define the coding in the inspected text. Preserve as unresolved until supplement/summary statistics are checked.
+- The study reports different Metabolon platform generations for HCHS/SOL and ARIC; raw scale equivalence is not assumed.
+
+### CRIC 2022
+- Main text: https://pmc.ncbi.nlm.nih.gov/articles/PMC8940669/
+- Table 2 oleoylglycine row: rs324420 C/A at chr1:46405089, CAF .21, beta .39, SE .05, p 1.7e-14 in White participants; rs35686500 C/CAG at chr1:46414344, CAF .58, beta -.34, SE .05, p 8.2e-13 in Black participants.
+- Table footnote explicitly defines CAF as frequency of the second allele listed. Thus the coded alleles are A and CAG respectively.
+- Study sample includes CKD patients; metabolomics used LC-MS on fasting plasma. Do not assume general-population transportability.
+
+### McGurk et al. 2021
+- Main text: https://pmc.ncbi.nlm.nih.gov/articles/PMC8101358/
+- Supplement S9A identifies A1=A and A2=C for rs324420 and reports the NAE estimates above. Main text states A allele corresponds to about +0.23 SD per allele for associated NAEs.
+- Supplement S14 reports unadjusted genotype-stratified concentrations. These are descriptive and not adjusted estimates.
+
+## Current synthesis
+
+The evidence supports multiple circulating N-acyl lipid associations at the FAAH locus, but the phenotype families must remain distinct:
+1. NAEs (McGurk).
+2. N-acyl amino acids (JHS and CRIC).
+3. N-acyl taurine (HCHS/SOL and ARIC).
+
+The best documented same-metabolite / same-rsID cross-cohort pattern currently is N-oleoyltaurine in HCHS/SOL and ARIC, with the authors' own generalized-effect replication criterion met. The named nucleotide direction and cross-platform scale comparability remain unresolved. Oleoylglycine has independent exact-rsID support in JHS and the CRIC White subgroup; the CRIC Black subgroup adds nearby-locus evidence, not same-variant replication.
+
+## Prohibited overclaims
+
+- Do not claim a single FAAH effect replicated across all three lipid classes.
+- Do not pool beta estimates across NAE, N-acyl amino acid and N-acyl taurine phenotypes.
+- Do not call rs35686500 the same variant as rs324420.
+- Do not count multiple ARIC publications using the same cohort as independent replications.
+- Do not infer clinical outcomes, treatment response or disease causality from these metabolite associations.
+- Do not describe the 2026 dementia MR preprint as peer reviewed or as evidence of dementia risk.
+
+## Next source-level actions
+
+1. Obtain Feofanova Supplementary Table S5 and source GWAS summary-statistic metadata to resolve the rs324420 A/C dosage coding and transformations in both cohorts.
+2. Obtain JHS summary-statistic metadata for effect allele, phenotype scale, and sample provenance.
+3. Preserve CRIC coded-allele interpretation exactly as defined by its table footnote.
+4. Obtain exact version-2 medRxiv supplement for the BDNF branch; until then, leave its instrument/colocalization audit incomplete.
+5. Produce no pooled meta-analysis until phenotype scale, effect allele, ancestry, cohort overlap and covariates are compatible.
