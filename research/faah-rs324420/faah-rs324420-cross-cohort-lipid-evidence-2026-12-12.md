@@ -190,3 +190,29 @@ The paper's pre-specified generalized-effect rule required p≤2.48×10⁻⁴ in
 **Harmonisation boundary:** despite same rsID and named metabolite, do not pool betas yet. HCHS/SOL and ARIC used different Metabolon platform generations; exact metabolite scaling and the replication model's transformation/covariate details must be harmonized from the supplement/summary statistics first.
 
 Primary source: Feofanova et al. 2020, https://pmc.ncbi.nlm.nih.gov/articles/PMC7675000/ (Methods, Replication Analysis and Table 1).
+
+
+## McGurk et al. 2021 — direct supplementary extraction now available
+
+The Oxford-hosted supplementary PDF has now been retrieved as a readable source. This supersedes the earlier statement that S9/S14 numeric extraction was blocked.
+
+**S9A rs324420 results (A1=A, A2=C):**
+- DHEA: beta 0.30, SE 0.053, p=2.15×10⁻⁸, MAF 0.20.
+- LEA: beta 0.31, SE 0.055, p=1.01×10⁻⁸, MAF 0.20.
+- PEA: beta 0.30, SE 0.051, p=5.30×10⁻⁹, MAF 0.21.
+- VEA: beta 0.31, SE 0.049, p=1.24×10⁻¹⁰, MAF 0.20.
+- sumEA: beta 0.32, SE 0.053, p=1.36×10⁻⁹, MAF 0.21.
+
+S9B labels the rs324420 variant allele as A (missense). The table position 46870761 is assembly-dependent; GRCh38 coordinate harmonization is required before coordinate comparisons. S9C contains eQTL and prior-association/PheWAS annotations. S9 is therefore a multi-section table (A GWAS results, B variant annotation, C eQTL/prior-association/PheWAS context), resolving the earlier ambiguity.
+
+**S14 unadjusted plasma concentrations (pg/ml; mean, SE):**
+
+| Genotype | n | PEA | VEA | DHEA | LEA |
+|---|---:|---:|---:|---:|---:|
+| AA | 51 | 2193.62 (219.39) | 358.10 (50.57) | 519.08 (72.07) | 792.31 (88.13) |
+| AC | 310 | 2015.33 (81.77) | 286.22 (17.16) | 379.23 (17.04) | 661.01 (30.99) |
+| CC | 638 | 1792.92 (50.96) | 227.21 (8.70) | 321.07 (9.99) | 583.94 (18.92) |
+
+All four unadjusted means show AA > AC > CC. The AA/CC mean ratios are PEA 1.22, VEA 1.58, DHEA 1.62 and LEA 1.36. These are descriptive ratios only, not adjusted or causal effects.
+
+**Status correction:** S9 and S14 are no longer “access blocked”; key rs324420 rows and all S14 genotype-group values have been directly transcribed. A local checksum and independent second-person verification remain outstanding. Full extraction details are in [the S9/S14 audit](faah-mcgurk-2021-supplement-s9-s14-audit-2026-12-12.md).
