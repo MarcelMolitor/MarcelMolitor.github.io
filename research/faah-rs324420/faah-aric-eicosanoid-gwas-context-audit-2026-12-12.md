@@ -90,3 +90,26 @@ Therefore, the analyte identity attached to the FAAH association is **unresolved
 The main association statistics (rs324420, beta -0.14, SE 0.02, P=1.20×10^-14; Table 2) remain transcribed as published. The study's own limitations note that unambiguous classification/identification of some eicosanoids is challenging and that some measurements may correspond to more than one isomer.
 
 **Current decision:** retain the FAAH locus-level result as reported, but mark analyte-level mapping as unresolved. Supplementary Data 1–4 workbook (42003_2023_5159_MOESM4_ESM.xlsx) must be obtained and inspected before making analyte-specific statements.
+
+
+## Addendum 3 — source-file locator and direct-text cross-check (2026-12-12)
+
+The article's PMC supplementary-material section identifies the exact workbook as **42003_2023_5159_MOESM4_ESM.xlsx**, labelled “Supplementary Data 1–4” (213.2 KB). The PMC page exposes it at:
+https://pmc.ncbi.nlm.nih.gov/articles/instance/10390489/bin/42003_2023_5159_MOESM4_ESM.xlsx
+
+The browser tool reached the PMC “Preparing to download” endpoint, but the workbook bytes could not be retrieved into the analysis runtime in this session. The workbook is therefore **located but not downloaded or parsed**. No spreadsheet values are claimed.
+
+The full-text comparison is now more precisely characterized:
+- Table 2 explicitly assigns FAAH rs324420 to the metabolite label group ending in **19,20-DiHDPA_b** (article Table 2).
+- The Results prose at the start of “Eicosanoids regulated by multiple genetic loci” names the group ending in **19,20-DiHDPA_a** and says it has significant associations at FAAH, HSD17B4, SULT2A1 and ARPC1A/ARPC1B.
+- Table 3's displayed group header for the relevant block is **19,20-DiHDPA_a**, while its FAAH row itself does not repeat the analyte label. In Table 2, however, ARPC1A/ARPC1B, SULT2A1 and HSD17B4 are all assigned to the **_b** group; Table 2 separately assigns CYP3A137P/CYP3A43 to the **_a** group.
+- Thus the publication has a genuine internal _a/_b mismatch across its narrative/table presentation. Table 2 alone is explicit for FAAH and says _b, but the prose/Table 3 block is inconsistent. The supplement is required to resolve the underlying analyte identities.
+
+Additional methodological extraction from the article:
+- The GWAS is a fixed-effect meta-analysis of separate EA and AA analyses, with n=6,496 and n=1,910, respectively; 8,406 total.
+- Phenotypes were log2-transformed; missing values were imputed at half the minimum for each analyte; analytes missing in >50% were excluded; outliers >5 SD were winsorized.
+- Residuals after adjustment for age, sex, and the first ten genetic and eicosanoid principal components were inverse-rank normalized before GWAS.
+- The study notes effect sizes were highly consistent across ancestry overall, but this does not replace inspecting the FAAH-specific stratum results in Supplementary Data 2.
+- The summary-level data were submitted to NHGRI-EBI GWAS Catalog under **GCP000680**. Individual-level ARIC data are not openly posted; requests require ARIC Steering Board approval. This is separate from the supplementary workbook, which is an openly listed article attachment.
+
+**Decision:** retain the FAAH rs324420 locus association as a significant published result (beta -0.14, SE 0.02, P=1.20×10^-14), but keep analyte identity flagged as unresolved because of the internal suffix discrepancy. Do not claim the supplement was downloaded or independently reanalysed.
