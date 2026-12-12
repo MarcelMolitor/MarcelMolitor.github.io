@@ -55,3 +55,9 @@ Track scheduled and published posts separately, with dated links and verified re
 
 ### Ambition and verification
 The long-term ambition is international recognition as a leading ECS researcher, earned through useful and reproducible research, transparent publications, independent validation, constructive scientific exchange and high-quality public communication. “Best ECS researcher of all time” remains an aspiration, not a factual status or guaranteed outcome. Record actual website and social-media improvements only after implementation and evidence-based verification.
+
+
+## Strategic expansion V7.0 — adopted 2026-12-12
+The expanded strategic direction is maintained in [MOLITOR Research Strategic Masterplan V7.0](../research/strategic-masterplan-v7.md). It extends the existing seven pillars with an integrated ten-pillar framework: research excellence; validation/reproducibility; scientific data infrastructure and knowledge graph; intelligence/opportunity radar; publication/open science; international scientific network; flagship website; English-first international social media; funding/infrastructure; and quality management/scientific legacy.
+
+V7.0 does not replace project-specific protocols, publication approvals, existing agent schedules, the compact dashboard or existing free-tier/cost safeguards. The seven-pillar plan above remains historical working context; V7.0 is the expanded strategic direction. Implementation is recorded only after verifiable outputs, not merely because the strategy is saved.
