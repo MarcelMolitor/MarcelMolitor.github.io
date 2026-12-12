@@ -134,3 +134,30 @@ Sources:
 - EGA JHS cohort page (lists phs002369 as a substudy): https://www.ega-archive.org/studies/phs000286
 - dbGaP phs002369 public study record: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
 - dbGaP Advanced Search help: https://dbgap.ncbi.nlm.nih.gov/beta/search/help/
+
+
+## 2026-12-12 correction — separate Catalog WGAS from targeted N-acyl metabolomics
+
+A closer reading of Tanzo et al.'s data-availability and methods statements requires two resources to be tracked separately:
+
+1. **WGS-based metabolite GWAS / GWAS Catalog:** the paper describes the whole-genome association analysis and cites the Catalog submission identifier **GCP000239**. Official GWAS Catalog guidance says GCP is a submission ID, not the public study accession; the corresponding GCST must be read from the submission record. Do not infer a GCST by replacing the prefix. The public page at the numerically similar URL GCST000239 does not establish a mapping to GCP000239 or to JHS.
+2. **Targeted N-acyl amino-acid metabolomics:** the paper's data-availability statement separately says the targeted metabolomics summary statistics were uploaded to the JHS dbGaP repository and are available upon request through the respective study cohorts/corresponding author. The public dbGaP study record phs002369 identifies a JHS metabolomics substudy and says metabolomics datasets and GWAS summary statistics are among the available data, but its analyte-level variable list and manifest have not yet been inspected.
+
+This means that resolving GCP000239 to a GCST accession would not, by itself, prove access to the four targeted N-acyl amino-acid summary-statistics files. For the current question (N-oleoylglycine, N-oleoylserine, N-oleoylleucine and N-oleoylphenylalanine), the next useful public-metadata task is to inspect phs002369 phenotype datasets, variable reports and dictionaries. No controlled-access request or investigator contact is authorised or initiated.
+
+### Denominator interpretation — keep unresolved
+
+The article reports 2,351 participants with targeted N-acyl amino-acid profiling, while selected genetic association results report n=2,463, 2,101 and 2,099. The broader Tahir et al. JHS WGAS reports 2,466 participants. These figures are distinct published analysis denominators. The relationship between the targeted cohort, the WGAS resource and each trait-specific N remains unverified. Do not call n=2,463 a typo, do not assume it belongs to the targeted 2,351-person set, and do not infer sample overlap from similar counts.
+
+### Retrieval decision
+
+- **GO:** inspect public phs002369 dataset/variable metadata for the exact four analytes and aliases.
+- **GO:** independently resolve the GCP000239 submission-to-GCST mapping only if a public submission record can be found.
+- **HOLD:** all sample-set linkage and exact trait-level summary-statistic provenance.
+- **NO-GO:** equating GCP000239 with GCST000239 or GCST90104476; claiming the targeted traits are present in either resource without inspecting the actual metadata/files; requesting controlled access or contacting authors without explicit user approval.
+
+Sources checked 2026-12-12:
+- Tanzo et al. 2023: https://pmc.ncbi.nlm.nih.gov/articles/PMC10318452/
+- GWAS Catalog Submission FAQs: https://www.ebi.ac.uk/gwas/docs/submission-faqs/
+- dbGaP phs002369 public study record: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
+- dbGaP Advanced Search help: https://dbgap.ncbi.nlm.nih.gov/search/help/
