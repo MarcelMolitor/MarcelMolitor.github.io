@@ -75,3 +75,18 @@ The table columns are labelled **EA CAF** and **AA CAF**. EA and AA refer to the
 The paper's 8,406 participants comprise 6,496 EA and 1,910 AA participants; association results were obtained in the two strata and combined by fixed-effect meta-analysis. The authors explicitly state that there was no independent replication cohort. These ancestry strata are not independent external replications.
 
 The PMC record identifies one workbook, 42003_2023_5159_MOESM4_ESM.xlsx, containing Supplementary Data 1–4. It has not yet been downloaded or audited here. Consequently, analyte-specific estimates, per-stratum FAAH results, allele coding, and TWAS details remain pending. No claim is made that this workbook was successfully retrieved.
+
+
+## Addendum 2 — internal analyte-suffix discrepancy in the article (2026-12-12)
+
+A line-by-line comparison of the full-text HTML reveals an unresolved inconsistency in the publication itself:
+
+- **Table 2**, the primary significant-locus table, assigns FAAH rs324420 to **13,14-DiHDPA; 16,17-DiHDPA; 19,20-DiHDPA_b** (beta -0.14, SE 0.02, P=1.20×10^-14).
+- **Table 3**, which groups analytes with three or more significant loci, places the FAAH rs324420 row under a group header labelled **13,14-DiHDPA; 16,17-DiHDPA; 19,20-DiHDPA_a**. The Results prose immediately above Table 3 also describes the FAAH-associated group with the _a suffix.
+- In contrast, the Table 3 rows for ARPC1A/ARPC1B and SULT2A1 are shown with the _a group header, whereas Table 2 assigns ARPC1A/ARPC1B and SULT2A1 to the _b analyte group. This indicates that the suffix inconsistency is not resolved by simply preferring the Table 2 label; it needs source-data inspection.
+
+Therefore, the analyte identity attached to the FAAH association is **unresolved pending Supplementary Data 1/2**. The earlier report's single definitive _b assignment is withdrawn. Do not silently choose _a or _b, and do not infer that the same analyte group was measured identically across these rows until the supplementary workbook is checked.
+
+The main association statistics (rs324420, beta -0.14, SE 0.02, P=1.20×10^-14; Table 2) remain transcribed as published. The study's own limitations note that unambiguous classification/identification of some eicosanoids is challenging and that some measurements may correspond to more than one isomer.
+
+**Current decision:** retain the FAAH locus-level result as reported, but mark analyte-level mapping as unresolved. Supplementary Data 1–4 workbook (42003_2023_5159_MOESM4_ESM.xlsx) must be obtained and inspected before making analyte-specific statements.
