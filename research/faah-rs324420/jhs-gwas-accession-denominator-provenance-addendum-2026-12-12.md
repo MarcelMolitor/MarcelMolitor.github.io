@@ -246,3 +246,15 @@ Sources:
 - GWAS Catalog Submission FAQs: https://www.ebi.ac.uk/gwas/docs/submission-faqs/
 - dbGaP phs002369: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
 - dbGaP Advanced Search help: https://dbgap.ncbi.nlm.nih.gov/search/help/
+
+
+## 2026-12-12 update — SSTR overlap counts are comparator- and version-specific
+
+Public SSTR pages show **2,697** subjects overlapping between phs002369.v2.p2 and either phs000286.v3.p1 (JHS Cohort) or phs000964.v5.p1 (TOPMed JHS). A separate SSTR page for phs002463.v1.p1 (Natural Genetic Variation in the Human Genome) reports **2,594** overlapping subjects with phs002369.v2.p2. These counts describe pairwise study-set overlap with different comparison studies. They are not analyte-level sample sizes and do not resolve the 2,351 / 2,463 / 2,101 / 2,099 trait denominator question.
+
+The classic public phs002369 record inspected is phs002369.v1.p2 and reports 2,706 consented subjects; the SSTR references are to phs002369.v2.p2. Keep the version distinction explicit. No exact phenotype dataset (pht), variable (phv), data dictionary or public summary-statistics file has yet been identified for the four N-acyl amino acids.
+
+Sources:
+- https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs000286.v3.p1
+- https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs000964.v5.p1
+- https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs002463.v1.p1
