@@ -115,3 +115,10 @@ A bounded literature screen was completed for four source-network edges: AEA–C
 The pilot does **not** establish direct binding for all four pairs, nor does it provide comparable potency values. AEA was described as a partial/weak partial agonist in these functional systems; 2-AG showed full-efficacy activity, with CB1 apparent potency affected by degradation during incubation. Species and assay context remain distinct (rat native CB1 tissue vs human HL-60 endogenous CB2). The evidence register now documents four rows with primary source provenance; chemical identity remains candidate-only, target mapping context-limited, and human curation pending.
 
 Detailed report: [AEA / 2-AG primary evidence pilot](../ecs-chemical-identity-validator/aea-2ag-cnr1-cnr2-evidence-pilot-2026-12-12.md). Updated rows: ECSNET-001, ECSNET-002, ECSNET-007, ECSNET-008.
+
+
+### ChEMBL / IUPHAR crosswalk extension — AEA and 2-AG
+
+The four-edge pilot was extended with IUPHAR/BPS activity-chart crosswalks to ChEMBL molecule identifiers and species-specific targets. AEA maps to CHEMBL15848; human CNR1/CNR2 targets are CHEMBL218/P21554 and CHEMBL253/P34972. 2-AG maps to CHEMBL122972; human/rat CNR1 targets include CHEMBL218/P21554 and CHEMBL3571/P20272; human/mouse/rat CNR2 targets include CHEMBL253/P34972, CHEMBL5373/P47936 and CHEMBL2470/Q9QZN9. The 2-AG IUPHAR identity page cross-references PubChem CID 5282280 and ChEBI CHEBI:52392.
+
+This is a target/molecule crosswalk and literature lead list, **not** individual ChEMBL activity/assay-ID reconciliation. The activity and assay ID fields remain blank pending retrieval of the underlying records. Binding and functional assays, species, and model systems are not pooled. See the [detailed pilot report](../ecs-chemical-identity-validator/aea-2ag-cnr1-cnr2-evidence-pilot-2026-12-12.md) and [updated register](../ecs-chemical-identity-validator/interaction_evidence_register.csv).
