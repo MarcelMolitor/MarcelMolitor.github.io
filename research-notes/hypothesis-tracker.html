@@ -125,6 +125,30 @@ footer{border-top:1px solid #d5e0ed;padding:18px 0;color:#52647a}
 </article>
 </div>
 <section class="panel">
+<h2>Evidence-to-decision framework</h2>
+<p>Every project moves through explicit gates. A gate can be passed, held, revised or stopped. A status change requires a dated decision record with the evidence considered; a workflow turning green is not by itself a scientific go decision.</p>
+<div class="grid">
+<article class="hypothesis"><h3>GO · advance</h3><p>Source provenance is adequate, the primary analysis is valid, key quality checks pass, and the next test is feasible. Advance only to the next named validation stage.</p></article>
+<article class="hypothesis"><h3>HOLD · prerequisite missing</h3><p>A material uncertainty remains, such as sample mapping, allele coding, assay identity, batch structure or construct comparability. Do not make downstream claims until resolved.</p></article>
+<article class="hypothesis"><h3>REVISE · prediction changes</h3><p>Evidence contradicts or narrows the original prediction. Version the hypothesis, preserve the earlier wording and document why the scope changed.</p></article>
+<article class="hypothesis"><h3>STOP · evidence fails</h3><p>A prespecified falsification criterion is met, or the evidence base cannot support a valid test. Record the negative decision and retain the audit trail.</p></article>
+</div>
+<h3>Current project decision queue</h3>
+<table>
+<thead><tr><th>Hypothesis</th><th>Decision now</th><th>Gate required before advancement</th></tr></thead>
+<tbody>
+<tr><td>MOL-ECS-001</td><td><strong>HOLD for biological claim</strong></td><td>Independent, receptor-specific experiment with prespecified state-by-time interaction and biological replicates.</td></tr>
+<tr><td>MOL-FAAH-002</td><td><strong>GO for harmonisation</strong></td><td>Resolve JHS denominator discrepancy; harmonise exact variant, effect allele, analyte and cohort overlap before replication claims.</td></tr>
+<tr><td>MOL-GPR55-006</td><td><strong>HOLD</strong></td><td>Inspect peptide-level supplementary data and design matched constructs/conditions.</td></tr>
+<tr><td>MOL-GPR55-007</td><td><strong>HOLD</strong></td><td>Matched ligand comparison with common construct, conditions and orthogonal functional readout.</td></tr>
+<tr><td>MOL-GPR55-003</td><td><strong>GO for assay planning</strong></td><td>Native-cell glycoproteomics paired with surface-expression/maturation controls.</td></tr>
+<tr><td>MOL-ECS-NET-001</td><td><strong>HOLD · blocked</strong></td><td>Reconcile all chemical identities and interaction provenance before mechanistic analysis.</td></tr>
+<tr><td>MOL-AGE-001</td><td><strong>HOLD · blocked</strong></td><td>Resolve biological units, sample mapping, matrix scale/annotation and batch structure before inferential modelling.</td></tr>
+</tbody>
+</table>
+<p><strong>Decision rule:</strong> “GO” here authorises only the named next research step. It does not mean the biological hypothesis is supported or confirmed. All decisions are provisional snapshots dated 12 December 2026.</p>
+</section>
+<section class="panel">
 <h2>Minimum acceptance criteria for a new hypothesis</h2>
 <ul>
 <li>Unique ID and dated version history.</li>
