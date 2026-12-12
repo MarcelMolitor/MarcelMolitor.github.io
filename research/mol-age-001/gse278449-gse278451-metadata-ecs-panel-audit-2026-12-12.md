@@ -118,3 +118,16 @@ Do not claim panel coverage until this is computed from the actual feature table
 - BioProject PRJNA1167281: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1167281
 
 **Audit conclusion:** the two GEO accessions provide a useful, well-defined lysosomal-microglia comparator with different strengths: GSE278449 has a bulk time-course with biological n=2–7 across groups; GSE278451 has sc/snRNA-seq with n=2 mice per genotype in each assay block. The next valid step is feature/matrix inspection, not biological interpretation of a new ECS effect.
+
+
+## 7. Source-file and BioProject cross-check — 2026-12-12
+
+A second check of the live GEO Series pages resolves two points that must be preserved in the analysis manifest:
+
+- GSE278449 is linked by GEO to **BioProject PRJNA1167285** (not PRJNA1167281). GEO lists both the submitter-supplied TPM matrix (2.0 MB) and a separate file named `GSE278449_WT_SgshKO_rnaseq_raw.txt.gz` (1.6 MB), in addition to four ASO-specific matrices. The word “raw” in the filename is not sufficient to establish that the file contains integer gene-level counts suitable for DESeq2; inspect headers, identifiers, numeric values, library-size properties and the source paper's methods first.
+- GSE278451 is linked by GEO to **BioProject PRJNA1167281**. Its 680.4 MB RAW tar contains H5 files; an individual GSM record (GSM8546855) confirms that the per-sample processed files are Cell Ranger raw and filtered feature-barcode count matrices, using mm10-2020-A. GEO states that Cell Ranger v7.2.0 was used. This confirms the H5 matrix type, but the gene-feature list and actual ECS-panel presence/detection have not yet been computed.
+
+The two GEO series therefore have distinct BioProject accessions. Do not treat PRJNA1167281 and PRJNA1167285 as a single shared run namespace, and do not assume shared animal identities or cross-series replicate matching without explicit BioSample/animal provenance.
+
+**Source check:** GEO GSE278449; GEO GSE278451; GEO GSM8546855.  
+**Status:** source metadata cross-checked; no matrix bytes parsed, no gene expression statistics computed.
