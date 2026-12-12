@@ -126,3 +126,10 @@ Every metric carries a timestamp, source and measurement window. Establish basel
 5. Establish source/deployed/manual website QA evidence separately.
 6. Capture a first dated website/social/network baseline.
 7. Review after 30 days and adjust only on documented evidence.
+
+
+## V7.1 priority scoring decision — 2026-12-12
+
+The initial evidence-based triage is recorded in [V7.1 priority scoring decision](operations/v7.1-priority-scoring-2026-12-12.md). The provisional weighted order is FAAH rs324420 (3.65/4), GPR55 structural biology (2.95/4), and MOL-AGE-001 (2.85/4). These scores rank near-term work packages only; they are not probabilities of discovery or scientific-quality ratings.
+
+**Operating allocation:** FAAH is the primary active package; GPR55 is the secondary bounded audit; MOL-AGE-001 remains conditional/blocked for inferential modeling and may proceed only with provenance and matrix checks. Re-score on the explicit evidence/access triggers in the decision record.
