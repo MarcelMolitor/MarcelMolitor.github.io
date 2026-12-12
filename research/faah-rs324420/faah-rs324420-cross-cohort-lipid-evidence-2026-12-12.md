@@ -173,3 +173,20 @@ A cross-domain synthesis now distinguishes rs324420-associated peripheral lipid 
 ## Supplementary Tables S9/S14 access and interpretation audit
 
 The main-text references to S9 occur in both the FAAH/NAE association paragraph and the external PheWAS/MR context. S14 is described as unadjusted genotype-stratified NAE concentrations. The supplement has not yet been numerically extracted; see [the dedicated access and interpretation audit](faah-mcgurk-2021-supplement-s9-s14-audit-2026-12-12.md). Do not substitute Figure 3 approximations for S14 values.
+
+
+## HCHS/SOL–ARIC N-oleoyltaurine: deeper design audit (2026-12-12)
+
+The full paper confirms that HCHS/SOL (n=3,926) was the discovery cohort and ARIC European-ancestry participants (n=1,509) were used for replication. Both used fasting baseline serum, but metabolomics was performed on different Metabolon platform generations (Discovery HD4 in HCHS/SOL; HD3 in ARIC). HCHS/SOL genotype-metabolite phenotypes were generated from covariate-adjusted residuals followed by inverse-normal transformation; the model included age, sex, eGFR, recruitment centre, five genetic PCs and Hispanic/Latino background group, plus random effects for kinship, household and census block group.
+
+For N-oleoyltaurine at rs324420, Table 1 reports:
+- HCHS/SOL: MAF 0.319; beta +0.28; p=2.05×10⁻³¹.
+- ARIC: MAF 0.202; beta +0.19; p=5.84×10⁻⁵.
+
+The paper's pre-specified generalized-effect rule required p≤2.48×10⁻⁴ in at least one European-ancestry replication dataset and consistent effect direction between discovery and replication. The N-oleoyltaurine result is included in Table 1 of generalized effects, so it qualifies under the authors' rule.
+
+**Allele-coding boundary:** the table's M/O column lists A/C, but the article text available here does not define whether this ordering is major/other, minor/other or the effect/non-effect allele. Do not assign the positive beta to A or C until the supplement or source summary statistics explicitly resolves the dosage allele. Positive beta in both cohorts establishes concordant reported direction under the paper's coding, not yet a named nucleotide direction.
+
+**Harmonisation boundary:** despite same rsID and named metabolite, do not pool betas yet. HCHS/SOL and ARIC used different Metabolon platform generations; exact metabolite scaling and the replication model's transformation/covariate details must be harmonized from the supplement/summary statistics first.
+
+Primary source: Feofanova et al. 2020, https://pmc.ncbi.nlm.nih.gov/articles/PMC7675000/ (Methods, Replication Analysis and Table 1).
