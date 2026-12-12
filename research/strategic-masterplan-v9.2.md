@@ -581,3 +581,20 @@ The long-term ambition is to make Marcel Molitor's work internationally discover
 
 #### Implementation status
 This section records the strategy. It does not by itself change live website code, channel profiles, language settings, social queues, connected accounts or automation prompts. Mark each criterion complete only after implementation and verification. Existing schedules and current agent responsibilities remain unchanged unless separately approved.
+
+## 18. Mission Control 2.0 — execution contract (2026-12-12)
+
+This is the operational implementation contract, not another masterplan or evidence registry. V9.2 is the single current strategic and execution reference; compact Masterboard V6.2 is its presentation. Preserve all 20 operational areas, ten pillars, four existing agent roles and schedules, stricter scientific protocols, release gates, privacy and cost controls.
+
+1. Live Research Intelligence: at session start fetch the current masterplan, applicable publication/project protocols, latest relevant project records and recent commits; inspect available agent run results. Record source revisions and access gaps. Never treat a saved instruction as proof of execution.
+2. Maximum Productivity: select a bounded useful deliverable for each available independent workstream, at most three priority scientific packages, one disjoint package per scheduled agent run. Parallelize where supported, otherwise execute sequentially; do not claim background work.
+3. Discovery Engine: apply the existing 30/25/20/15/10 rubric only with evidence-supported inputs. Reuse the existing scoring decision; rescore only on changed evidence. Novelty requires primary-source and counterevidence review.
+4. Research Memory: consult the existing project dossiers, knowledge registry and sprint records before repeating work. Match project, source version, question and method; a different agent does not make an identical analysis independent.
+5. Stop & Pivot: when a source fails, record exact blocker and one targeted retry or alternative. If unchanged, switch to another eligible package. Reopen only on a documented trigger. Never bypass data provenance or release gates.
+6. Scientific Red Team: require scoped claim, source, biological unit, confounding, alternative explanations, uncertainty, negative evidence and limitations before upgrading evidence. Internal AI review is not external review.
+7. Completion Engine: record Continue/Pivot/Pause/Conclude, evidence link and next decisive action or reopen trigger. Separate computational closure, biological validation, novelty, release readiness and external publication.
+8. Website Publication Bridge: use existing website publication index and approved document views. Only explicitly released material may be exposed; no arbitrary Markdown viewer for unapproved files. Technical GitHub links may remain for code/version history. Test target and fragment, DE/EN parity and live deployment separately.
+9. Agent Synchronization: each existing agent reads this document and relevant protocol at every run. Keep role boundaries, one disjoint package per run, schedules and approvals. Do not claim successful migration without reading back actual settings; if service rejects update, leave schedule intact and report blocker.
+10. Progress Tracker: render compact board from existing evidence links, dated decisions and observed agent runs. Report verified outputs separately from planned work, unknown metrics and blocked actions. No invented percentages or discoveries.
+
+Session acceptance: a read-only source audit is not a new experiment; a commit is not a passing test; a proposed task is not completed. Every session reports concrete output or exact blocker, scientific scope, source/revision, decision, next action, and whether release was approved. No unapproved research results may be written to a public repository. Existing project records remain canonical. No new schedules, agents, paid resources or duplicate registers.
