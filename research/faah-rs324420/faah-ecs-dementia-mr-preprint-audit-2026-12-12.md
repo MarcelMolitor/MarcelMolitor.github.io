@@ -79,3 +79,43 @@ A version-2 medRxiv landing-page record states that the manuscript was revised t
 **Current status:** Main-text v2 findings are reviewed; v2 supplementary workbook/table contents have not yet been independently extracted. Keep instrument details, exact source GWAS rows, BDNF protein assay details and complete colocalization table values marked pending until the matching v2 supplement is obtained.
 
 Source version note: https://www.medrxiv.org/content/10.64898/2026.09.08.26362514v2
+
+
+## Addendum — detailed version-2 methods and interpretation audit (2026-12-12)
+
+The full v2 manuscript PDF (posted 17 November 2026) is now accessible and has been checked directly. This advances the audit beyond the earlier landing-page-only review, but it does **not** substitute for extraction of the v2 supplementary tables.
+
+### Verified from the v2 main text
+
+- rs324420 is described as the FAAH missense variant **P129T**. The authors state that it reduces FAAH stability and is predicted to increase AEA; this functional annotation is background interpretation, not a functional measurement performed in this MR analysis.
+- The reported rs324420–circulating BDNF estimate is a **single-variant Wald ratio**: β = −0.05, 95% CI −0.09 to −0.02, nominal P = 0.005, BH-adjusted P = 0.037. It passes the authors' 5% FDR threshold for the FAAH secondary-biomarker family.
+- The authors report no corrected association of rs324420 with APP, Aβ, tau, GFAP, MAPT, NfL, corrected neuroimaging phenotypes, Alzheimer's disease, vascular dementia, or all-cause dementia.
+- MR-Egger and MR-PRESSO were not performed because independent instruments were limited. This matters: the single-SNP Wald ratio does not permit the usual multi-instrument sensitivity checks for horizontal pleiotropy.
+- The authors used circulating **oleoylethanolamide (OEA)** as a proxy for FAAH activity in one colocalization analysis because suitable AEA GWAS summary statistics were unavailable. OEA is not AEA; this proxy choice cannot establish that the BDNF signal is mediated by AEA.
+- Colocalization did not meet the study's predefined criteria: OEA-proxy analysis PP.H4 = 0.217 and PP.H3 = 0.065; FAAH cis-eQTL analyses had PP.H4 = 0.009–0.015 and PP.H3 = 0.001–0.005. The authors themselves state that these results do not support shared causal variants.
+- The authors propose chronic AEA elevation and CB1 desensitisation as one possible explanation for the counterintuitive lower-BDNF association. This is a mechanistic hypothesis in the discussion, not a tested result of this study.
+- The paper states that its primary findings were not independently replicated and that analyses were restricted to predominantly European-ancestry populations.
+
+### Interpretation update
+
+The most defensible wording is:
+
+> In one predominantly European-ancestry, single-variant MR analysis, FAAH rs324420 (P129T) was associated with lower circulating BDNF after within-gene BH correction. The association was not supported by colocalization, was not accompanied by a detected dementia-outcome association, and lacks independent replication. The proposed AEA–CB1 desensitisation explanation remains speculative.
+
+This strengthens the evidence classification from “main-text result awaiting methods review” to **“main-text association and key methodological limitations verified; supplement-level instrument/harmonisation audit pending.”** It does not upgrade the result to a causal FAAH→BDNF mechanism or a dementia-risk finding.
+
+### Remaining supplement-level checks
+
+Still obtain the matching v2 supplementary material to inspect:
+- S1: exact variant annotation, functional evidence and effect-allele coding;
+- S3–S4: source GWAS and exposure/outcome metadata;
+- S7: complete rs324420 outcome rows, sample sizes, alleles and harmonisation;
+- S8: all neuroimaging rows and corrected values;
+- S9: complete FAAH–BDNF/OEA and FAAH cis-eQTL colocalization results;
+- S32: complete tissue-specific colocalization results.
+
+Until these are inspected, do not infer which allele is the effect allele for the BDNF estimate from the sign of β alone, and do not assume the beta is directly comparable to any other biomarker or NAE estimate.
+
+### Version-2 main-text source
+
+Javidnia et al., medRxiv v2 full PDF (posted 17 November 2026): https://www.medrxiv.org/content/10.64898/2026.09.08.26362514v2.full.pdf
