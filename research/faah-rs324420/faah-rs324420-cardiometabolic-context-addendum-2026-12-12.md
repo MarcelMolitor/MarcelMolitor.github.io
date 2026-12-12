@@ -17,13 +17,13 @@ The authors report that the high-carbohydrate phase reduced LDL-C, total cholest
 DOI: 10.1016/j.cyto.2025.156986  
 PMID: 40592128
 
-### 2. Earlier family-based cardiometabolic association (Müller et al., 2010)
+### 2. Earlier family-based cardiometabolic association (Zhang et al., 2009)
 
 A family-based study of 1,644 individuals from 261 extended families of Northern European descent reported associations of rs324420 with increased BMI and triglycerides and reduced HDL cholesterol. The study did not find associations with insulin sensitivity or several insulin-response measures in its smaller metabolic-testing subset.
 
 **Interpretation limits:** family-based evidence from one ancestry/cohort; association does not establish that rs324420 directly causes dyslipidemia. The authors themselves noted that the biological link between ECS variation and lipoprotein biology remained unresolved.
 
-DOI: 10.1371/journal.pone.0008647  
+DOI: 10.2217/pgs.09.122  
 PMID: 19958092
 
 ### 3. Context with the NAE lipidome result (McGurk et al., 2021)
@@ -60,6 +60,6 @@ This pattern is compatible with FAAH variation influencing a broader lipid media
 ## Sources
 
 - Shen YL et al. *Cytokine* (2025). DOI: [10.1016/j.cyto.2025.156986](https://doi.org/10.1016/j.cyto.2025.156986).
-- Müller TD et al. *PLoS ONE* (2010). DOI: [10.1371/journal.pone.0008647](https://doi.org/10.1371/journal.pone.0008647).
+- Zhang Y et al. *Pharmacogenomics* (2009). DOI: [10.2217/pgs.09.122](https://doi.org/10.2217/pgs.09.122).
 - McGurk KA et al. *Human Molecular Genetics* (2021). DOI: [10.1093/hmg/ddab002](https://doi.org/10.1093/hmg/ddab002).
 - Tanzo JT et al. *Journal of Biological Chemistry* (2023). DOI: [10.1016/j.jbc.2023.103062](https://doi.org/10.1016/j.jbc.2023.103062).
