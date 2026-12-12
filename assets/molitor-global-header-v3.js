@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const path = location.pathname;
-  if (/^\/ecs-(wissensatlas|tonus-check)(?:\/|$)/i.test(path)) return;
+  if (/^\/ecs-(wissensatlas|tonus-check)(?:\/|$)/i.test(path) && path !== '/ecs-wissensatlas/en.html') return;
   const onHome=/^\/(?:index\.html|de\.html)?$/.test(path);
   if (document.getElementById('molitor-corporate-header')) return;
   const css = `
@@ -263,7 +263,7 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
   const style=document.createElement('style');style.id='molitor-corporate-header-style';style.textContent=css;document.head.append(style);
   // Research, profile and informational pages share the homepage's editorial design.
   // Readers, interactive applications and their local dark modes retain application styling.
-  const editorial = !onHome && (/^\/(?:research-notes|research-fields|ueber-mich|hilfe|social|archiv)\//.test(path) ||
+  const editorial = !onHome && (path === '/ecs-wissensatlas/en.html' || /^\/(?:research-notes|research-fields|ueber-mich|hilfe|social|archiv)\//.test(path) ||
     /^\/ecs-(?:evidenzatlas|hypothesen|signalwege|rezeptorenkarte|lipidnetz|bioinformatik|forschungslabor|food-atlas)\//.test(path) ||
     /^\/ecs-lesereihe\/(?:index\.html|en\.html)?$/.test(path) ||
     /^\/(?:impressum|datenschutz)\.html$/.test(path) ||
