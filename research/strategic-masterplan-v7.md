@@ -157,3 +157,10 @@ Unknown values remain unknown. Do not invent baselines, metrics, contacts, impac
 This V7.0 defines the expanded strategic direction. The existing V4.0 strategic dashboard and operating system remain the operational reference for the compact board, evidence pipeline, scientific quality gates, agent role separation, queue constraints and reporting until a deliberate, verified migration is completed. Existing project-specific protocols and the publication protocol remain binding wherever stricter.
 
 **Implementation status:** adoption of this strategy does not itself implement a database, radar, website change, social post, agent prompt, collaboration, funding application or publication. Record each implementation only after a concrete artifact or action has been verified.
+
+
+## Implementation artifacts — initial V7.0 infrastructure (2026-12-12)
+- [MOLITOR ECS Knowledge Registry](knowledge-registry/README.md): starter schema, conservative seed records, active project register and evidence-state vocabulary.
+- [MOLITOR ECS Intelligence Radar specification](intelligence-radar/README.md): source map, project routing, triage workflow, record schema, governance and bounded pilot.
+
+Both are specifications/working indexes. The registry does not yet contain every entity or source, and the radar is not a live feed or scheduled automation. Their implementation status must be upgraded only after source-level checks and operational verification.
