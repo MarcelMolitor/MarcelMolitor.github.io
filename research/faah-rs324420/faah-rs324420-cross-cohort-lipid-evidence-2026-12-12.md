@@ -239,3 +239,8 @@ This suggests a head-group-associated pathway split in the JHS dataset (FAAH sig
 **MOL-FAAH-002 refined question:** does head-group identity predict which enzyme locus explains circulating N-oleoyl amino-acid variation? Prediction: FAAH-region effects should be more reproducible for glycine/serine conjugates, while CYP4F2 effects should be more reproducible for leucine/phenylalanine conjugates. The hypothesis is weakened if this split disappears after harmonization or fails in independent cohorts.
 
 Source: Tanzo et al. 2023, JBC 299(6):104764, https://pmc.ncbi.nlm.nih.gov/articles/PMC10318452/.
+
+
+## JHS sample-denominator provenance note — 12 December 2026
+
+The JHS association sample sizes remain as published (N=2,463 for N-oleoylglycine; N=2,101 for N-oleoylserine). The 2023 paper separately describes 2,351 participants with targeted N-acyl amino-acid profiling. A plausible broader source context is the earlier JHS WGAS by Tahir et al. (2022; 2,466 participants; GWAS Catalog accession GCST90104476), but the exact trait rows and linkage have not been verified. This is therefore a source-denominator provenance question, not a confirmed typographical error. See `jhs-gwas-accession-denominator-provenance-addendum-2026-12-12.md`.
