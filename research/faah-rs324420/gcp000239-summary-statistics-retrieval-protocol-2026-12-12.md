@@ -20,11 +20,11 @@ These are published discovery results, not an independent replication.
 
 The paper prints **GCP000239** as a GWAS Catalog accession. Current GWAS Catalog documentation describes study-page and summary-statistics directory identifiers in the **GCST** format; the old summary-statistics API has been retired.
 
-A relevant earlier JHS whole-genome association study is Tahir et al. 2022 (DOI 10.1038/s41467-022-32275-3; PMID 35995766; PMCID PMC9395431). It analysed 2,291 metabolite peaks in 2,466 JHS participants and reports the summary-statistics accession **GCST90104476**. This is a plausible source resource for the 2023 paper's cited prior JHS WGAS methods, but it is not yet verified as the exact file or accession intended by the 2023 paper. The superficially similar GCST000239 does not currently resolve as a matching JHS N-acyl amino-acid study.
+A relevant earlier JHS whole-genome association study is Tahir et al. 2022 (DOI 10.1038/s41467-022-32275-3; PMID 35995766; PMCID PMC9395431). It analysed 2,291 metabolite peaks in 2,466 JHS participants and reports the summary-statistics accession **GCST90104476**. This is a plausible source resource for the 2023 paper's cited prior JHS WGAS methods, but it is not yet verified as the exact file or accession intended by the 2023 paper. The current GWAS Catalog page inspected on 12 December 2026 displays “Full Summary Statistics: Not available” and no populated metadata, despite the 2022 paper's data-availability statement. The superficially similar GCST000239 does not currently resolve as a matching JHS N-acyl amino-acid study.
 
 Therefore:
 - Do not silently convert GCP000239 into GCST000239 or GCST90104476.
-- Treat GCST90104476 as a candidate source requiring trait-level validation.
+- Treat GCST90104476 as a candidate source requiring trait-level validation; the current study page does not expose a full summary-statistics file.
 - Do not assume that N-oleoylglycine or N-oleoylserine are present in that summary-statistics file until inspected.
 - Do not claim that any summary-statistics file has been downloaded.
 - Preserve the 2,351-person targeted N-acyl amino-acid cohort separately from the broader 2,466-person WGAS cohort until their sample/trait relationship is documented.
