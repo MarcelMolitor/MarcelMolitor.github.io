@@ -66,3 +66,18 @@ The best documented same-metabolite / same-rsID cross-cohort pattern currently i
 3. Preserve CRIC coded-allele interpretation exactly as defined by its table footnote.
 4. Obtain exact version-2 medRxiv supplement for the BDNF branch; until then, leave its instrument/colocalization audit incomplete.
 5. Produce no pooled meta-analysis until phenotype scale, effect allele, ancestry, cohort overlap and covariates are compatible.
+
+
+## Addendum — Feofanova source-table interpretation (2026-12-12)
+
+The full PMC article was re-opened and the N-oleoyltaurine row and methods were checked directly.
+
+- Table 1 labels the allele pair column **M/O** and lists A/C for rs324420. The row gives HCHS/SOL MAF .319, beta +.28, p=2.05e-31; ARIC MAF .202, beta +.19, p=5.84e-5.
+- The main-text methods state that the discovery-stage HCHS/SOL phenotype was adjusted for age, sex, eGFR, recruitment centre, five genetic PCs and Hispanic/Latino background group, then inverse-normal transformed; additive genetic models were fitted. Three random-effect terms accounted for kinship, household and census block group.
+- ARIC replication used 1,509 European-ancestry participants. The main article reports a different Metabolon platform generation for ARIC (HD3, 2014) versus HCHS/SOL (HD4, 2017).
+- The authors' generalized-effect criterion required replication p<=2.48e-4 in an EA replication dataset and consistent effect direction. The N-oleoyltaurine row meets the reported criterion.
+- Table S5 is described by the paper as the supplementary table covering the 202 replication associations used in the generalized-effect assessment (95 TwinsUK and 107 ARIC associations, with 53 potential pairs in both). It is therefore an important replication-source table, but it should not be casually described as the raw full GWAS summary-statistics file.
+- The inspected main article does not expand the M/O abbreviation or explicitly say in its N-oleoyltaurine row which nucleotide is the effect/dosage allele. A/C plus MAF values are suggestive but not sufficient on their own to label the positive beta as A-allele or C-allele effect. Preserve the nucleotide effect direction as **unresolved** pending the actual S5 file's field definitions and/or source association metadata.
+- No numerical S5 row-level allele harmonization was completed in this pass because the supplementary workbook itself was not successfully retrieved. This remains an open action, not a completed extraction.
+
+Primary source: Feofanova et al. 2020, https://pmc.ncbi.nlm.nih.gov/articles/PMC7675000/ (Methods, Replication Analysis and Table 1).
