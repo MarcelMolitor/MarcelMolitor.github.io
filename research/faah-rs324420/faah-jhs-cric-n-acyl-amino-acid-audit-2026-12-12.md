@@ -180,3 +180,25 @@ This is a strong repository-level lead for the Tanzo 2023 N-acyl amino-acid data
 Keep **phs002369 (metabolomics substudy)** distinct from **phs000964 (TOPMed JHS WGS)**. The latter's public study page describes the TOPMed WGS programme and is not, by itself, evidence that the four targeted N-acyl phenotypes are included.
 
 **Revised next step:** inspect the current phs002369 phenotype dataset list, variable dictionaries and released file manifest for exact analyte names/aliases; determine public versus controlled access; only then reconcile sample counts against Tanzo's 2,351 targeted LC-MS participants and GWAS Ns. No controlled-access request, author contact, data download or reanalysis has been made.
+
+
+## 11. Public dbGaP metadata check — limits and exact counts (2026-12-12)
+
+The public dbGaP study page for **phs002369.v1.p2** reports **2,706 total consented subjects** and describes a JHS metabolomics substudy. It states that available data will include metabolomics datasets and GWAS summary statistics. This is not an analyte-specific sample count or proof that a particular target phenotype is released.
+
+The SSTR report for **phs000964.v5.p1** lists **2,697 overlapping subjects** with **phs002369.v2.p2**. This is a study-set overlap count, not the 2,351 targeted LC-MS profiling count reported by Tanzo et al., and not the number of participants with any one of the four target analytes.
+
+dbGaP documentation says phenotype datasets have associated data dictionaries and that public variable summaries can be inspected separately from individual-level phenotype values. Individual-level values may require Authorized Access. Direct retrieval of the legacy study page was blocked by browser verification and the FTP directory could not be read with the available web reader. The current dataset list, variable report, data dictionary and file manifest therefore remain uninspected.
+
+**Verified:** phs002369 is a JHS metabolomics substudy; 2,706 consented subjects are reported; SSTR reports 2,697 overlap with phs000964.v5.p1.  
+**Not verified:** presence or access status of N-oleoylglycine, N-oleoylserine, N-oleoylleucine or N-oleoylphenylalanine in any specific dataset/file.  
+**No action taken:** no controlled-access request, author contact, download or reanalysis.
+
+Next step: dbGaP Advanced Search → search phs002369 → select Phenotype Datasets → inspect the Variable Report and Data Dictionary for exact analyte names and aliases. Do not request controlled access without explicit user approval.
+
+Sources:
+- https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
+- https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs000964.v5.p1
+- https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/GetZip.cgi?zip_name=dbGaP_SubmissionPackage.zip
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC3965052/
+- https://dbgap.ncbi.nlm.nih.gov/beta/search/
