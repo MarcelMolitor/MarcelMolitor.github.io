@@ -69,3 +69,8 @@ The upstream edge CSV contains only chemical and protein labels. This tool can c
 
 PubChem PUG REST property retrieval: https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest  
 The script requests molecular formula, IUPAC name, InChIKey, SMILES and exact mass for each existing CID. PubChem's API documentation describes these properties and its shared-service rate limits. See the MOLITOR audit report for the independent source-data findings.
+
+
+## Continuous integration
+
+GitHub Actions workflow: [`.github/workflows/ecs-chemical-identity-validator.yml`](../../.github/workflows/ecs-chemical-identity-validator.yml). It runs on pushes and pull requests that touch this validator directory or its workflow, and can also be started manually. It compiles the Python files and runs the network-free unit tests on Python 3.13. It does not call PubChem or inspect scientific input CSVs. Check the [workflow run history](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/workflows/ecs-chemical-identity-validator.yml) for the actual pass/fail result.
