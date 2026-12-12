@@ -80,3 +80,33 @@ Falsification/weakening criteria:
 3. Functional assays using matched substrates and appropriate enzyme controls fail to reproduce the predicted differential metabolism.
 
 Required next evidence: independent cohort summary statistics, effect-allele and transformation metadata, assay comparability, and functional work comparing all four substrates under matched conditions. Do not label the hypothesis validated on the basis of the discovery paper alone.
+
+
+## 7. Source-level consistency check — JHS sample-size discrepancy (2026-12-12)
+
+A targeted check against the published article and its accessible full-text/preprint methods exposed a sample-size inconsistency that must be resolved before treating the JHS association estimates as fully provenance-verified.
+
+- The article abstract and Human Cohort / Results text state that **2,351 JHS participants** had N-acyl amino-acid metabolomic profiling and were included in the analyses.
+- The genetic-association Results passage reports **N=2,463** for the rs324420–N-oleoylglycine association and **N=2,101** for rs324420–N-oleoylserine. The reported N=2,463 is larger than the stated 2,351-person metabolomics cohort.
+- The PubMed abstract for the final JBC article independently describes 2,351 individuals. The accessible preprint methods also state 2,351 profiled participants.
+- A separate JHS WGS/metabolome replication resource has a sample count around 2,466 in another study context; this does not establish that the N=2,463 in the Tanzo association row is correct or explain the discrepancy.
+
+**Audit decision:** mark the N=2,463 value as **source-reported but internally inconsistent / unresolved**, not silently corrected. Retain the p-value and beta as published, but do not use the reported N as a verified effective sample size until the figure source data, supplementary files, or GWAS Catalog study GCP000239 metadata are inspected. The N=2,101 values for serine/leucine/phenylalanine also require phenotype-specific missingness and denominator confirmation.
+
+### Required follow-up
+
+1. Inspect the final JBC article's Figure 2 source data and all supplementary tables for the exact association sample counts.
+2. Inspect GWAS Catalog study GCP000239 and its metadata for cohort, phenotype and per-variant sample-size definitions.
+3. Compare the source data with the stated 2,351-person metabolomics cohort and determine whether N=2,463 is a typographical error, a different analysis sample, or a metadata/reporting mismatch.
+4. Until resolved, display the association sample size as “reported N=2,463; denominator discrepancy under audit” in internal materials and avoid presenting it as verified cohort size.
+
+### Scientific interpretation after this check
+
+The head-group pattern remains a **published JHS association pattern**: FAAH/rs324420 is reported for glycine and serine conjugates, while CYP4F2/rs2108622 is reported for leucine and phenylalanine conjugates, with in-vitro CYP4F2 hydroxylation evidence for the latter two. However, the denominator inconsistency weakens confidence in the precision of the reported GWAS metadata and reinforces the need for source-data inspection. It does not by itself invalidate the reported association p-values, nor does it establish that they are correct.
+
+### Sources checked
+
+- Tanzo et al., JBC 2023, DOI: https://doi.org/10.1016/j.jbc.2023.104764; PMID 37121548; PMCID PMC10318452.
+- Accessible article/preprint methods text: https://www.biorxiv.org/content/10.1101/2023.03.09.531581v1.full.pdf
+- GWAS Catalog study referenced by the paper: GCP000239.
+- CRIC independent oleoylglycine locus evidence: Rhee et al. 2022, https://pmc.ncbi.nlm.nih.gov/articles/PMC8940669/.
