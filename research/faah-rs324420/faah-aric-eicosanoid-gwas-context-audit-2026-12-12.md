@@ -64,3 +64,14 @@ This shows that both FAAH and CYP4F2 loci appear in this broad eicosanoid GWAS, 
 ## Provenance
 
 Values above were transcribed from Table 2 in the published article. Supplementary Data 1/2 have not yet been downloaded and audited for analyte mapping, allele coding and cohort/sample overlap. No raw-data reanalysis was performed.
+
+
+## Addendum — table and allele-frequency interpretation correction (2026-12-12)
+
+The full PMC article text was inspected directly. The FAAH rs324420 row is Table 2, row 31, and the analyte group is exactly **13,14-DiHDPA; 16,17-DiHDPA; 19,20-DiHDPA_b** (not 19,20-DiHDPA_a). The _a label occurs in a separate row for CYP3A137P/CYP3A43. The earlier provisional _a correction in conversation was itself incorrect; this addendum supersedes it.
+
+The table columns are labelled **EA CAF** and **AA CAF**. EA and AA refer to the study's European American and African American strata; these are cohort-specific allele frequencies, not labels meaning “effect allele”. The paper reports the variant as chr1:46405089:C:A but the displayed table does not unambiguously specify the beta-coded allele. Therefore the beta of -0.14 must not be interpreted as the effect of A versus C until Supplementary Data 2 (and its allele coding) has been inspected.
+
+The paper's 8,406 participants comprise 6,496 EA and 1,910 AA participants; association results were obtained in the two strata and combined by fixed-effect meta-analysis. The authors explicitly state that there was no independent replication cohort. These ancestry strata are not independent external replications.
+
+The PMC record identifies one workbook, 42003_2023_5159_MOESM4_ESM.xlsx, containing Supplementary Data 1–4. It has not yet been downloaded or audited here. Consequently, analyte-specific estimates, per-stratum FAAH results, allele coding, and TWAS details remain pending. No claim is made that this workbook was successfully retrieved.
