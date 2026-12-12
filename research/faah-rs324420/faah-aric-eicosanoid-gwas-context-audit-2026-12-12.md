@@ -1,0 +1,66 @@
+# FAAH rs324420 in the ARIC eicosanoid GWAS — contextual evidence audit
+
+**Date:** 2026-12-12  
+**Project:** MOL-FAAH-002 / broader lipid-context evidence  
+**Evidence class:** independent cohort; different lipid class; contextual support only
+
+## Source
+
+Rhee EP et al. (2023), “A genome-wide association study identifies 41 loci associated with eicosanoid levels.” *Communications Biology* 6:792. DOI: 10.1038/s42003-023-05159-5. PMID: 37524825. PMCID: PMC10390489. Open access CC BY 4.0.
+
+Full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC10390489/
+
+## Study design and cohort
+
+The study analysed 8,406 ARIC participants (6,496 self-identified European American and 1,910 self-identified African American participants). Plasma profiling covered 223 eicosanoids and related metabolites. The GWAS tested additive genetic models and applied a multiple-trait genome-wide significance threshold of P < 2.24×10^-10.
+
+## FAAH rs324420 result
+
+Table 2 reports:
+- Locus: FAAH
+- Variant: rs324420
+- Position/alleles as reported: chr1:46405089:C:A
+- Associated analytes: 13,14-DiHDPA; 16,17-DiHDPA; 19,20-DiHDPA_b
+- Beta: -0.14
+- SE: 0.02
+- P: 1.20×10^-14
+- Effect-allele frequencies reported: EA 0.20; AA 0.37
+- Variant consequence: missense
+
+This passes the study's stated P < 2.24×10^-10 threshold. The table presents one locus/analyte-group association; before any deeper interpretation, the exact analyte coding and whether the same estimate is shared across the listed related analytes must be checked against Supplementary Data 2.
+
+## CYP4F2 context in the same study
+
+Table 2 separately reports CYP4F2 rs2108622 for 8-iso-PGF1a, 8-iso-PGF1b and PGF1beta_a:
+- Beta -0.22
+- SE 0.02
+- P 6.77×10^-32
+- EA CAF 0.28; AA CAF 0.09
+- Missense variant
+
+This shows that both FAAH and CYP4F2 loci appear in this broad eicosanoid GWAS, but for distinct analyte groups. It does not show the same FAAH-versus-CYP4F2 substrate split observed in the JHS N-oleoyl amino-acid study.
+
+## Interpretation boundaries
+
+1. These are eicosanoids/oxylipins, not N-oleoyl amino acids or N-acylethanolamines. This is not a direct replication of MOL-FAAH-002.
+2. ARIC provides an additional human cohort in which rs324420 is associated with a different lipid-metabolite group. This supports broader lipid-metabolism relevance, not the specific JHS head-group hypothesis.
+3. The direction/effect allele must be confirmed from the full supplementary metadata before cross-study direction comparisons. Do not compare beta signs without allele harmonization.
+4. The HCHS/SOL–ARIC N-oleoyltaurine publication also includes ARIC participants; these ARIC datasets must not be counted as separate independent replications without checking sample overlap and source cohort.
+5. The three DiHDPA-related labels and suffix “_b” require analyte-level mapping to the authors' Supplementary Data 1/2 before mechanistic interpretation.
+6. No causal effect, FAAH enzymatic mechanism, or clinical implication is established by this association alone.
+
+## Decision
+
+**GO:** retain as independent-cohort contextual evidence for rs324420 associations with another lipid-metabolite class; inspect Supplementary Data 1/2 and harmonize allele coding.
+
+**NO-GO:** count as replication of the N-acyl amino-acid hypothesis, combine its beta with JHS N-oleoyl traits, or infer a shared biochemical mechanism.
+
+## Sources
+
+- Rhee et al. 2023 full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC10390489/
+- DOI: https://doi.org/10.1038/s42003-023-05159-5
+- Tanzo et al. 2023 JHS N-acyl amino-acid study: https://pmc.ncbi.nlm.nih.gov/articles/PMC10318452/
+
+## Provenance
+
+Values above were transcribed from Table 2 in the published article. Supplementary Data 1/2 have not yet been downloaded and audited for analyte mapping, allele coding and cohort/sample overlap. No raw-data reanalysis was performed.
