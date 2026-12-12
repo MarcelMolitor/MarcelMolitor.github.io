@@ -75,7 +75,7 @@ def audit(path: Path):
                 except (ValueError, TypeError): pass
     return {
         "file": path.name, "delimiter": "tab" if dialect.delimiter=="\t" else dialect.delimiter,
-        "header_first_12": header[:12], "sample_like_header_ids": [h for h in header if re.search(r"\\bGSM\\d+\\b", h, re.I)],
+        "header_first_12": header[:12], "sample_like_header_ids": [h for h in header if re.search(r"\bGSM\d+\b", h, re.I)],
         "columns": width, "data_rows": rows,
         "malformed_row_widths": malformed, "first_column_unique_ids": len(seen),
         "duplicate_first_column_ids": sorted(duplicates)[:50],
