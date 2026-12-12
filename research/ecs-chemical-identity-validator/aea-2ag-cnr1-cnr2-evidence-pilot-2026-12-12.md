@@ -49,3 +49,26 @@ For these four rows, evidence status is `primary_assay_verified`; chemical ident
 ## Next decisive action
 
 Human curator should inspect the full figures/tables and supplement of both primary papers, transcribe exact concentration-response values (if available) and assay details, then query ChEMBL by the confirmed molecule and target identifiers to reconcile individual activity IDs with assay and document records. Until then, retain qualitative functional evidence only and do not assign potency rankings.
+
+
+## ChEMBL / IUPHAR crosswalk extension (2026-12-12)
+
+The IUPHAR/BPS Guide to Pharmacology ligand activity charts provide a useful cross-database index to ChEMBL-linked ligand and species-specific target records:
+
+| Ligand | ChEMBL molecule | Target | Species | ChEMBL target | UniProt |
+|---|---|---|---|---|---|
+| AEA | CHEMBL15848 | CNR1 | Human | CHEMBL218 | P21554 |
+| AEA | CHEMBL15848 | CNR2 | Human | CHEMBL253 | P34972 |
+| 2-AG | CHEMBL122972 | CNR1 | Human | CHEMBL218 | P21554 |
+| 2-AG | CHEMBL122972 | CNR1 | Rat | CHEMBL3571 | P20272 |
+| 2-AG | CHEMBL122972 | CNR2 | Human | CHEMBL253 | P34972 |
+| 2-AG | CHEMBL122972 | CNR2 | Mouse | CHEMBL5373 | P47936 |
+| 2-AG | CHEMBL122972 | CNR2 | Rat | CHEMBL2470 | Q9QZN9 |
+
+The 2-AG identity page cross-references PubChem CID 5282280, ChEBI CHEBI:52392 and InChIKey RCRCTBLIHCHWDZ-DOFZRALJSA-N. This provides a reference identity candidate for 2-AG, but does not by itself reconcile the upstream ECS-Network CID/SMILES row.
+
+The activity charts show that the literature contains both binding (B) and functional (F) assay records. Examples for 2-AG include human CB1 binding records (e.g. PMIDs 21675776 and 22044209), human CB2 binding records (e.g. PMIDs 21675776, 22044209 and 23865723), and functional activity records in CB1 NG108-15 and CB2 HL-60 cells (PMID 17110113). These are additional evidence leads, not a single comparable potency series. The chart also shows multiple species and assay systems.
+
+**Important limitation:** the indexed activity chart does not expose the individual ChEMBL activity IDs and assay IDs in the retrieved view. Therefore `chembl_activity_id` and `chembl_assay_id` remain blank in the register. We record molecule and target crosswalks, and linked source papers, but do not claim record-level ChEMBL reconciliation. The four edge rows retain human-curation-pending status.
+
+Sources: [AEA IUPHAR activity chart](https://www.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=2364), [2-AG IUPHAR activity chart](https://www.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=729), [2-AG identity record](https://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId=729&tab=summary), [CB2 species-specific target mapping](https://dev.guidetoimmunopharmacology.org/GRAC/ObjectDisplayForward?objectId=57).
