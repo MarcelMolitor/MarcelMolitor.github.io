@@ -72,3 +72,21 @@ Official resources:
 - NCI overview of LDlink and its Phase 3 1000 Genomes population data: https://dceg.cancer.gov/tools/analysis/ldlink
 
 **Decision remains unchanged:** population-specific LD is pending; the German cohort estimate must not be generalized.
+
+
+## Access requirement and exact execution route (verified 2026-12-12)
+
+The official LDlink API documentation confirms that programmatic LDpop requests require a registered LDlink API access token. The public browser form exposes the two-variant query fields, but the documented REST endpoint requires the token parameter. Therefore, a numeric LDpop result cannot be honestly claimed from this session without an authorized token or a completed browser-form result.
+
+Exact API request template (do not place a real token in a public repository):
+
+```text
+https://ldlink.nih.gov/LDlinkRest/ldpop?var1=rs324420&var2=rs2295632&pop=AFR%2BAMR%2BEAS%2BEUR%2BSAS&r2_d=r2&genome_build=grch38&token=YOUR_PRIVATE_TOKEN
+```
+
+A second sequential request can set `r2_d=d` for D′. LDlink asks users to wait for each calculation to return before sending another API request. Keep the token in a local environment variable or password manager; never commit it to GitHub or paste it into a public issue.
+
+Official API access instructions: https://ldlink.nih.gov/apiaccess  
+Official LDpop interface: https://ldlink.nih.gov/ldpop
+
+**Action required to finish the calculation:** the account owner must register for a free LDlink API token (or run the public LDpop form and provide the downloaded result). Once the result is available, record the returned per-population N, allele frequencies, R² and D′, plus genome build and date. Until then, population-specific estimates remain pending.
