@@ -1,0 +1,38 @@
+name: ECS Chemical Identity Validator — unit tests
+
+on:
+  push:
+    paths:
+      - "research/ecs-chemical-identity-validator/**"
+      - ".github/workflows/ecs-chemical-identity-validator.yml"
+  pull_request:
+    paths:
+      - "research/ecs-chemical-identity-validator/**"
+      - ".github/workflows/ecs-chemical-identity-validator.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ecs-chemical-identity-validator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    name: Python unit tests (network-free)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Compile validator and tests
+        run: |
+          python -m py_compile research/ecs-chemical-identity-validator/validate_chemical_identities.py
+          python -m py_compile research/ecs-chemical-identity-validator/test_validator.py
+      - name: Run unit tests
+        working-directory: research/ecs-chemical-identity-validator
+        run: python -m unittest -v
