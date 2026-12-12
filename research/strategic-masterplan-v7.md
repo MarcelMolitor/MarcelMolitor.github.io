@@ -178,3 +178,73 @@ Both are specifications/working indexes. The registry does not yet contain every
 - [ECS Intelligence Radar pilot findings](intelligence-radar/pilot-findings-2026-12-12.md): source-screened FAAH/ADNI and lysosomal-microglia candidates; no reanalysis claimed.
 
 - [MOL-AGE-001 GSE278449/GSE278451 metadata and ECS panel audit](mol-age-001/gse278449-gse278451-metadata-ecs-panel-audit-2026-12-12.md): paper-matched biological sample sizes and a planned, not-yet-computed ECS feature panel.
+
+
+## 9. Strategic extension — scientific identity, validation and reach (adopted 2026-12-12)
+
+This extension operationalizes the seven additional recommendations without replacing the ten pillars above.
+
+### 9.1 Signature research direction: context-dependent endocannabinoid signaling
+
+Use **Context-dependent Endocannabinoid Signaling** as a proposed umbrella research direction, subject to periodic review. Its organizing question is:
+
+*How do cell state, inflammatory context, genetic variation, tissue, and intervention duration modify ECS-related signaling and lipid phenotypes?*
+
+Potential connected streams include FAAH/genetic lipid metabolism, CB2/CNR2 and immune-cell state, GPR55 receptor structure/signaling, and microglial aging. These streams remain distinct projects with separate protocols; a shared umbrella does not imply a proven common mechanism. Public language must describe this as a research direction, not an established discovery or a claim of field leadership.
+
+### 9.2 Research identity and claim discipline
+
+- Public identity: **Marcel Molitor — Independent Endocannabinoid System Researcher | MOLITOR Research**; use only verified credentials, contributions and affiliations.
+- Signature topic is a positioning hypothesis, not a credential or institutional research center.
+- Each major output must state: what was known, what this work adds, what remains uncertain, and what decisive next test is needed.
+- Never describe an exploratory signal as a discovery, a repository deposit as peer review, or social reach as scientific recognition.
+
+### 9.3 Project register and evidence dossier
+
+Extend the existing knowledge registry into a public project register. Each active project must link to:
+- stable project ID, title, owner/role and last-verified date;
+- question, hypothesis and protocol version;
+- dataset/source manifest, license/access conditions and biological units;
+- analysis/code and environment where available;
+- results, uncertainty, counterevidence and limitations;
+- evidence status, decision (Continue/Pivot/Pause/Conclude), blocker and next decisive action;
+- related reports, DOI, ORCID and website page only when verified.
+
+A missing artifact is marked pending, not silently omitted. Archive completed/deferred projects without deleting their history.
+
+### 9.4 Mandatory validation gates
+
+For consequential claims, use these gates:
+1. **Source/provenance:** source identity, version, license, sample mapping and data integrity.
+2. **Design:** biological units, controls, confounding, assay validity and cohort overlap.
+3. **Analysis:** prespecified outcomes, allele/feature harmonization, statistical assumptions, multiple testing and sensitivity analyses.
+4. **Counterevidence:** plausible alternatives, null findings and explicit falsification criteria.
+5. **Independent check:** independent reanalysis or external methodological review where feasible.
+6. **Release check:** complete provenance, limitations, attribution, reproducibility artifacts and approval.
+
+A gate can be blocked. Do not convert missing data into a negative finding. Independent replication requires a separate suitable cohort or experiment.
+
+### 9.5 Publication and open-science operating pipeline
+
+Use one publication tracker with distinct statuses: idea, protocol drafted, protocol approved, data audit, analysis, robustness review, internal review, external review, report ready, preprint, repository deposit, submitted, peer-reviewed, published, corrected or withdrawn. A DOI and a preprint are not evidence of peer review. Publish only after project-specific release approval and license review. Preserve null and inconclusive results where useful.
+
+### 9.6 International network and collaboration pipeline
+
+Maintain a small, evidence-based map of high-fit researchers, laboratories, societies, methods and events. For each candidate, record public source, scientific fit, potential contribution, proposed question and status (candidate / draft prepared / approved contact / contacted / replied / review / collaboration). Prepare tailored drafts; no outreach, application, registration or disclosure without explicit approval. Do not imply affiliation or endorsement.
+
+### 9.7 International communication and reach
+
+- English is the default for scientific social content; German is used selectively for local and German-speaking education.
+- Every substantive claim links to a source or a public research dossier and carries a clear evidence-status label.
+- Adapt the same verified scientific core to X, LinkedIn, YouTube, Instagram, Facebook and TikTok; track scheduled, published and failed separately.
+- Maintain accessibility: captions, alt text, readable mobile graphics, source links and plain-language summaries.
+- Measure reach, engagement, qualified scientific discussion, referrals and independent reuse separately. Do not equate follower counts with recognition.
+- No new cadence, agent, account change, paid promotion or publication without the approvals in P8 and P10.
+
+### 9.8 Website quality and transparency requirements
+
+The flagship website should expose the project register and Transparency Center as navigable entry points. Each active project page should show its question, protocol, data provenance, evidence status, results, limitations, validation status and next action. Keep DE/EN parity, ECS-first hierarchy, protected Wissensatlas/Evidenzatlas designs, and archived non-ECS/software work intact. Track WCAG 2.2 AA checks, 320px mobile layouts, keyboard use, contrast, language/canonical metadata, broken links, build/deployment and Core Web Vitals. Only verified fixes are marked complete; a GitHub commit alone does not prove live deployment or visual QA.
+
+### 9.9 Operating review
+
+Use the implementation roadmap at [V7.0 Implementation Roadmap](strategic-masterplan-v7-implementation-roadmap.md) as the sequence for the next 90 days. Review priorities monthly and after decisive evidence changes. Do not create overlapping work with existing agents; first map each work package to current roles and schedules. This extension authorizes documentation and planning, not automatic publication, outreach, paid actions, account changes or new recurring automations.
