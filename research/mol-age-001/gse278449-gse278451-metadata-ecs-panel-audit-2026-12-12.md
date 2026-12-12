@@ -154,3 +154,15 @@ This corrects the incomplete three-file list in Section 2. File naming and GEO's
 
 **Source:** live GEO Series records GSE278449 and GSE278451, plus GSM8546859 sample processing record.  
 **Analysis boundary:** this is a source inventory/design correction only. No supplementary matrix was downloaded or parsed; no gene-panel coverage or expression statistic has been computed.
+
+
+## 9. Reproducible matrix-audit utility added — 2026-12-12
+
+A standard-library-only Python utility and run instructions have been added:
+
+- [`tools/audit_geo_matrices.py`](https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research/mol-age-001/tools/audit_geo_matrices.py)
+- [`tools/README.md`](https://github.com/MarcelMolitor/MarcelMolitor.github.io/blob/main/research/mol-age-001/tools/README.md)
+
+The utility is deliberately bounded to the two small WT/SgshKO time-course matrices (raw-labelled and TPM). It downloads and caches those files, then reports matrix dimensions, delimiter/header, row-width consistency, first-column identifier duplication, numeric range/integer-like fraction, and exact first-column matches against prespecified ECS, microglia/immune, and lysosome/autophagy gene panels.
+
+**Important status:** the utility has been committed but has not been executed against the GEO files in this session. No matrix has yet been parsed, and no feature-coverage or expression result is claimed. A zero first-column gene match would remain inconclusive if the matrix uses Ensembl IDs or stores symbols in another column. The raw-labelled file is not certified as integer counts by its filename or by integer-like values alone.
