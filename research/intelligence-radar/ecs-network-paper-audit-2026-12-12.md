@@ -70,3 +70,6 @@ A subsequent direct inspection of the authors' public CSVs identified a critical
 See the separate [ECS-Network source-data quality audit](ecs-network-source-data-quality-audit-2026-12-12.md) for examples, PubChem cross-checks, graph component counts and a reproducible repair plan.
 
 **This finding supersedes the earlier provisional follow-up recommendation:** the combined network is now NO-GO for chemical-node interpretation or reuse until all 40 chemical records and all 126 protein–chemical edges have been reconciled. The paper remains useful as a published static-network reference and methodological starting point, but its chemical rankings must not be used as evidence for MOLITOR Research. The protein-only PPI network is held separately pending its own provenance audit. MOL-ECS-NET-001 remains a candidate research question only.
+
+
+Expanded PubChem cross-checks added: additional mismatches confirmed for Noladin, Δ8-THC, 12-HETE, 15-HETE, LTB4 and NADA. Full 40/40 reconciliation remains pending; no error percentage is asserted. See `ecs-network-source-data-quality-audit-2026-12-12.md`.
