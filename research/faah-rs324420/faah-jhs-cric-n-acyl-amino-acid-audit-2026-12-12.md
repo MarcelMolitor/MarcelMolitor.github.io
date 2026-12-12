@@ -1,0 +1,54 @@
+# FAAH rs324420: JHS and CRIC N-acyl amino-acid evidence audit
+
+**Project:** MOL-FAAH-001  
+**Review date:** 2026-12-12  
+**Scope:** N-oleoyl amino-acid associations at the FAAH locus; distinguish exact-variant replication from locus-level evidence.
+
+## 1. Jackson Heart Study (JHS): strong, metabolite-specific rs324420 signals
+
+The 2023 JBC study *CYP4F2 is a human-specific determinant of circulating N-acyl amino acid levels* reports:
+- N-oleoyl-glycine: sentinel rs324420, beta 0.54, p=5.7×10^-64, n=2,463.
+- N-oleoyl-serine: sentinel rs324420, beta 0.38, p=3.6×10^-32, n=2,101.
+- No nominal association at rs324420 for N-oleoyl-leucine (p=0.29) or N-oleoyl-phenylalanine (p=0.13).
+
+The paper identifies rs324420 as chr1:46405089 C>A (Pro129Thr) and reports MAF 0.21 in JHS. It describes the variant as previously shown to reduce FAAH stability and enzymatic activity.
+
+**Interpretation:** This is strong evidence that the FAAH locus is associated with selected N-acyl amino acids, not a blanket effect across all measured N-acyl amino-acid head groups. The JHS N-acyl amino acids are chemically distinct from the N-acyl ethanolamines in McGurk et al.; do not pool their beta coefficients with the NAE GWAS estimates.
+
+Source: JBC 2023, PMCID PMC10318452, https://pmc.ncbi.nlm.nih.gov/articles/PMC10318452/
+
+## 2. CRIC: oleoylglycine association in a CKD-enriched cohort
+
+Rhee et al. 2022 report separate metabolite GWAS in 822 White and 687 Black CRIC participants with chronic kidney disease. Table 2 reports:
+- White participants: oleoyl glycine at FAAH, rs324420, chr1:46405089 C/A, coded allele frequency 0.21, beta +0.39, SE 0.05, p=1.7×10^-14.
+- Black participants: a nearby insertion/deletion rs35686500, chr1:46414344 C/CAG, coded allele frequency 0.58, beta −0.34, SE 0.05, p=8.2×10^-13.
+
+The table footnote defines coded allele frequency as the frequency of the second allele listed. Thus the White result codes A, while the Black result codes CAG at a *different variant*. The paper's shared-association rule accepted a corresponding signal within 500 kb at p<0.001; this is a locus-level cross-cohort validation, not exact rs324420 replication in the Black subgroup.
+
+CRIC participants had mean eGFR around 44.4 (White) and 41.5 (Black) ml/min/1.73m²; results are therefore from a CKD-enriched population and require caution in generalizing to healthy cohorts. Additional adjustment for eGFR and proteinuria did not materially attenuate validated associations overall, but this does not remove all CKD-related selection or transportability concerns.
+
+Source: Rhee et al. 2022, Kidney International 101:814–823, DOI 10.1016/j.kint.2022.01.014, PMCID PMC8940669, https://pmc.ncbi.nlm.nih.gov/articles/PMC8940669/
+
+## 3. Cross-study interpretation
+
+| Study | Metabolite | Genetic evidence | Evidence class |
+|---|---|---|---|
+| JHS 2023 | N-oleoyl-glycine | rs324420 beta +0.54; p=5.7×10^-64 | Exact-variant association |
+| JHS 2023 | N-oleoyl-serine | rs324420 beta +0.38; p=3.6×10^-32 | Exact-variant association |
+| JHS 2023 | N-oleoyl-leucine | rs324420 p=0.29 | No nominal association |
+| JHS 2023 | N-oleoyl-phenylalanine | rs324420 p=0.13 | No nominal association |
+| CRIC White | Oleoyl glycine | rs324420 beta +0.39; p=1.7×10^-14 | Exact-variant association |
+| CRIC Black | Oleoyl glycine | rs35686500 beta −0.34; p=8.2×10^-13 | Nearby-variant locus-level support |
+
+### Synthesis
+
+The convergent finding is not “FAAH affects every N-acyl lipid.” Rather, independent human cohorts support FAAH-locus associations with oleoylglycine, and JHS also reports a strong association with oleoylserine. JHS provides a useful internal specificity contrast because the same rs324420 signal was not nominally associated with oleoylleucine or oleoylphenylalanine.
+
+The CRIC Black result must not be presented as a same-SNP rs324420 replication: it is a different nearby indel and its beta is coded to CAG, not the A allele at rs324420. CRIC is CKD-enriched. JHS and CRIC estimates are not pooled because metabolite scaling, cohort context, and model details are not yet harmonized.
+
+## 4. Decision
+
+- **GO:** report JHS rs324420–oleoylglycine/serine associations as strong human genetic evidence.
+- **GO with qualification:** report CRIC White rs324420–oleoylglycine and CRIC Black nearby FAAH-locus support separately.
+- **NO-GO:** call CRIC Black an exact rs324420 replication; infer identical effect alleles from beta signs across different variants; pool JHS, CRIC and McGurk betas; infer causal FAAH enzyme activity from association alone.
+- **Next:** obtain the JHS and CRIC supplementary summary-statistic details, harmonize transformations and coded alleles, and examine whether any shared participants/cohort overlap exists before synthesis.
