@@ -49,3 +49,22 @@ These are subgroup findings from a small sample. The abstract does not provide g
 
 ## Relationship to the core FAAH evidence
 McGurk et al. 2021 reported rs324420 associations with four plasma NAEs in 999 members of 196 British families (DOI: https://doi.org/10.1093/hmg/ddab002). That study remains a distinct lipidomics evidence stream. The 2025 dietary study is a context-dependent conventional-lipid observation and must remain separately classified.
+
+
+## 7. Additional full-text-indexed details recovered (2026-12-12)
+
+A publisher full-text indexed page was located after the initial abstract-only review. It adds several design details:
+- 209 university students were initially enrolled; only 51 appear in the final diet/genotype analysis described in the abstract (24 men, 27 women). The reason and selection flow for this reduction require full-text methods/results inspection.
+- Only two participants had the AA genotype. The authors therefore combined CA and AA participants for some analyses, comparing CC homozygotes with A-allele carriers. This makes genotype-specific inference particularly fragile and prevents a stable three-genotype dose-response analysis.
+- The article states genotype distribution was in Hardy–Weinberg equilibrium (p=0.197), with no sex difference in genotype frequencies (genotype p=0.997; allele p=0.940).
+- The paper frames the diet/genotype question against earlier inconsistent dietary-intervention reports. Its own conclusion says total-cholesterol lowering was not dependent on sex or rs324420; subgroup findings concern lipid ratios and female triglycerides.
+
+Source: publisher-indexed full text, https://www.sciencedirect.com/science/article/abs/pii/S1043466625001334 ; PubMed record PMID 40592128.
+
+## 8. Updated methodological assessment
+
+The initial report of 51 participants is not the complete recruitment denominator: 209 were initially enrolled, so the analytic inclusion/exclusion flow is a material missing item. The genotype cell problem is more severe than a generic “small sample” caveat: only two AA participants means subgroup comparisons cannot estimate an AA-specific response with useful precision. Combining AA and CA is understandable for feasibility but changes the estimand to carrier-vs-CC and must be stated explicitly.
+
+The reported male/female-specific findings should be treated as exploratory unless the full paper confirms prespecified interaction tests, exact subgroup n, effect estimates with confidence intervals, missing-data handling, multiplicity correction, and diet adherence. The six-day high-carbohydrate intervention and conventional serum lipid outcomes do not test NAE concentrations, FAAH activity, or endocannabinoid tone. It is not a replication of the McGurk NAE association.
+
+**Decision remains:** conditional GO for complete methods/results extraction; NO-GO for treating this as robust genotype-by-diet evidence, for clinical dietary recommendations, or as a direct replication of rs324420–NAE biology.
