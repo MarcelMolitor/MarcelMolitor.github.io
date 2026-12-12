@@ -99,3 +99,10 @@ A read-only validator scaffold has now been committed: [README](../ecs-chemical-
 - Added three network-free unit tests for the duplicate-detection helper. Tests are committed, not yet run.
 
 This remains a structural screening tool. It does not resolve identity or validate pharmacological evidence.
+
+
+### New deliverable — 126-edge evidence register
+
+Created a row-per-edge review ledger for the upstream ECS-Network protein–chemical edge file: [CSV register](../ecs-chemical-identity-validator/interaction_evidence_register.csv), [schema](../ecs-chemical-identity-validator/schema.json), [review protocol](../ecs-chemical-identity-validator/interaction-evidence-register-README.md).
+
+**Source snapshot:** `aanyashridhar/ECS-Network/data/Edges/ecs_protein_to_chemical_edges.csv`, Git blob `1d9e2bd4b1ad1df9cf2235e52251342427683d1f`. The table has exactly two source columns (Chemical, Protein). The new 126 rows preserve source labels and stable IDs; identity, target mapping and evidence statuses are all `unassessed`. No primary assay has yet been independently verified. ChEMBL evidence retrieval must connect activity records to assay and source-document records, not rely on compound/target names alone.
