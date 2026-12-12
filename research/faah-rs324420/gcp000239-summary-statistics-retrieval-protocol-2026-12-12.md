@@ -195,3 +195,32 @@ Sources:
 - SSTR phs002463.v1.p1: https://www.ncbi.nlm.nih.gov/gap/sstr/report/phs002463.v1.p1
 - dbGaP modernization update: https://ncbiinsights.ncbi.nlm.nih.gov/2026/09/16/dbgap-modernization-update/
 - dbGaP public files interface: https://dbgap.ncbi.nlm.nih.gov/beta/ftp/
+
+
+## 2026-12-12 update — official public metadata route confirmed, study-specific listing still inaccessible
+
+The modernized dbGaP interface is now confirmed to expose two distinct public routes: **Advanced Search** (https://dbgap.ncbi.nlm.nih.gov/search/) and **Public Files** (https://dbgap.ncbi.nlm.nih.gov/ftp/). The official Submission Guide states that the public FTP repository contains study manifests, release notes, public phenotype summary statistics, phenotype data dictionaries, study documents and analysis summary results. It also defines dataset accessions as **pht######.v#** and variable accessions as **phv########.v#**. A data dictionary records variable name, description, units, type and encoded values.
+
+For this audit, the study-level record for phs002369 is retrievable, and the modernized Advanced Search and Public Files pages load, but their interactive content is not exposed by the current text retrieval. Direct access to the legacy FTP directory and the modernized API endpoints also failed through this retrieval route. Targeted public web searches did not surface any phs002369 pht/phv identifiers or a study-specific manifest. Consequently, no pht/phv accession is assigned in this protocol and no analyte is marked present or absent.
+
+### Reproducible manual public-metadata lookup (no controlled access)
+
+1. Open https://dbgap.ncbi.nlm.nih.gov/search/ .
+2. Search the exact study accession phs002369 and restrict results to **Phenotype Datasets**.
+3. Open each returned dataset and its **Variable Report and Data Dictionary**.
+4. Search the variable name, description and aliases for N-oleoylglycine, oleoylglycine, N-oleoylserine, oleoylserine, N-oleoylleucine, oleoylleucine, N-oleoylphenylalanine, and oleoylphenylalanine.
+5. Record the exact study version, pht accession/version, phv accession/version, variable name, description, units, type, release/access designation and any published summary N. Preserve the exact data dictionary wording; do not normalize away distinctions between analytes or isomers.
+6. Separately inspect the phs002369 public FTP manifest and analysis summary results for any N-acyl targeted metabolomics files. Do not assume a phenotype dataset variable and a GWAS summary-statistics result are the same object.
+7. Only after public metadata is exhausted, consider whether an authorized-access route is necessary. No request or contact is authorized by this protocol.
+
+### Current decision
+
+**GO:** public dbGaP Advanced Search and Public Files metadata inspection.  
+**HOLD:** exact four-analyte presence, pht/phv identifiers, summary-statistics file identifiers, and denominator reconciliation.  
+**NO-GO:** asserting that the analytes are absent because the text interface did not expose results; inferring identifiers; initiating controlled access or investigator contact without explicit approval.
+
+Sources:
+- dbGaP Advanced Search: https://dbgap.ncbi.nlm.nih.gov/search/
+- dbGaP Public Files: https://dbgap.ncbi.nlm.nih.gov/ftp/
+- Official dbGaP Submission Guide: https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/
+- phs002369 study record: https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs002369.v1.p2
