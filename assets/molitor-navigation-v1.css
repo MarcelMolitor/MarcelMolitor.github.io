@@ -16,7 +16,7 @@
 .mr-global-nav .mr-nav-toggle:focus-visible{outline:3px solid #1767bd;outline-offset:3px}
 @media(max-width:700px){
  .mr-global-header .mr-global-nav[data-mr-enhanced]{gap:8px;padding-block:10px}
- .mr-global-nav[data-mr-enhanced]>.mr-brand{flex:1 1 auto}
+ .mr-global-header .mr-global-nav[data-mr-enhanced]>.mr-brand{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
  .mr-global-nav[data-mr-enhanced]>.mr-nav-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none}
  .mr-global-nav .mr-nav-toggle[aria-expanded=false]+.mr-nav-links{display:none}
  .mr-global-nav .mr-nav-toggle[aria-expanded=true]+.mr-nav-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
