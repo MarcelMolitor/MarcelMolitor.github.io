@@ -30,7 +30,7 @@ The script uses only the Python standard library. It downloads the two matrices 
 ## Interpretation guardrails
 
 - A filename containing `raw` does not prove that values are integer raw counts. The script reports numeric properties; it does not certify count provenance or suitability for DESeq2/edgeR.
-- If the matrix uses Ensembl IDs or puts gene symbols in another column, a zero first-column panel match is inconclusive. Inspect the header/annotation before interpreting it.
+- If the matrix uses Ensembl IDs without a symbol annotation column, zero symbol matches remain inconclusive. Map IDs with the correct genome annotation before interpreting them.
 - TPM is descriptive/normalized abundance and must not be passed to a count-based model as raw counts.
 - This is a feature/file audit only. No differential expression, causal claim, independent replication or ECS mechanism is tested.
 - GSE278449 is a lysosomal-stress comparator, not a direct ECS perturbation experiment.
