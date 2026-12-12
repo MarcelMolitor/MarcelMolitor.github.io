@@ -225,3 +225,17 @@ A dedicated review now separates exact rs324420 signals from nearby-variant locu
 CRIC White participants show an exact rs324420–oleoylglycine association (beta +0.39, SE 0.05, p=1.7×10^-14, n=822). CRIC Black participants show a strong nearby FAAH-locus signal at a different indel, rs35686500 (beta −0.34, SE 0.05, p=8.2×10^-13, n=687). The latter is locus-level support, not same-variant replication; its coded allele is CAG, not rs324420-A. CRIC is CKD-enriched, limiting generalizability.
 
 See [JHS/CRIC detailed audit](faah-jhs-cric-n-acyl-amino-acid-audit-2026-12-12.md). No cross-study beta pooling is approved.
+
+
+## JHS head-group pathway contrast — refined interpretation (2026-12-12)
+
+The JHS study's four-metabolite comparison supports a more specific pattern than a generic FAAH-lipid association:
+- FAAH/rs324420: N-oleoylglycine beta 0.54, p=5.7×10^-64, n=2,463; N-oleoylserine beta 0.38, p=3.6×10^-32, n=2,101.
+- No nominal rs324420 association for N-oleoylleucine (p=0.29) or N-oleoylphenylalanine (p=0.13).
+- CYP4F2/rs2108622: N-oleoylleucine beta 0.44, p=5.7×10^-16, n=2,101; N-oleoylphenylalanine beta 0.47, p=2.9×10^-19, n=2,099. The study also reports in-vitro CYP4F2-mediated hydroxylation of these two conjugates.
+
+This suggests a head-group-associated pathway split in the JHS dataset (FAAH signal for glycine/serine; CYP4F2 signal for leucine/phenylalanine). It does not establish that FAAH has no biochemical role in the latter substrates, and the absence of a nominal rs324420 association is not proof of a zero effect. Independent cohort replication and matched functional comparisons are required.
+
+**MOL-FAAH-002 refined question:** does head-group identity predict which enzyme locus explains circulating N-oleoyl amino-acid variation? Prediction: FAAH-region effects should be more reproducible for glycine/serine conjugates, while CYP4F2 effects should be more reproducible for leucine/phenylalanine conjugates. The hypothesis is weakened if this split disappears after harmonization or fails in independent cohorts.
+
+Source: Tanzo et al. 2023, JBC 299(6):104764, https://pmc.ncbi.nlm.nih.gov/articles/PMC10318452/.
