@@ -98,3 +98,14 @@ This is a public working index, not a curated scientific database and not peer r
 | BIOPROJECT-PRJNA1167281 | dataset | NCBI BioProject PRJNA1167281 | MOL-AGE-001 | project accession identified | [BioProject](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1167281) | Verify run-to-sample relations and overlap with GEO accessions before counting independent samples. |
 
 **Pilot report:** [ECS Intelligence Radar pilot findings](../intelligence-radar/pilot-findings-2026-12-12.md).
+
+
+## MOL-AGE-001 comparator audit — 2026-12-12
+
+A source-checked metadata and design audit is available: [GSE278449 / GSE278451 metadata and ECS panel audit](../mol-age-001/gse278449-gse278451-metadata-ecs-panel-audit-2026-12-12.md).
+
+Key verified points:
+- GSE278449 age time-course biological n reported by the paper: 3wk WT=3, SgshKO=4; 4mo WT=2, SgshKO=2; 8mo WT=4, SgshKO=7. The series has 58 samples overall and includes separate ASO arms; do not combine those arms with the time course.
+- GSE278451 has 10 GEO samples: 4 sorted CD45+ scRNA-seq samples at 4 months (2 mice/genotype) and 6 cortex snRNA-seq samples at 6 months (2 mice/genotype across WT, heterozygous and SgshKO). Cells are not independent biological replicates.
+- The ECS/lysosomal panel is specified but feature presence and expression have not yet been measured from the actual matrices.
+- Next action: inspect the small GSE278449 processed matrices and the GSE278451 H5 feature tables; keep the Sgsh model as a lysosomal comparator, not direct ECS/CB2 evidence.
