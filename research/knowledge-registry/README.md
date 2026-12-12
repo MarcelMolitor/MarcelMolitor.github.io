@@ -54,3 +54,32 @@
 ## Governance
 
 This is a public working index, not a curated scientific database and not peer reviewed. Registry status labels describe the state of documentation and evidence, not truth probabilities. Corrections must preserve the audit trail. The V7.0 masterplan and project-specific protocols govern prioritization and scientific interpretation.
+
+
+## Active project register — 2026-12-12
+
+| Project ID | Research area | Current evidence/status | Next decisive action | Current source artifact |
+|---|---|---|---|---|
+| MOL-FAAH-001 | FAAH rs324420 and circulating N-acyl lipids | Cross-cohort literature evidence synthesis documented; ancestry-specific LD estimates pending | Obtain population-specific LD outputs; harmonize effect alleles and phenotype definitions before further meta-analysis | [Cross-cohort evidence](../faah-rs324420/faah-rs324420-cross-cohort-lipid-evidence-2026-12-12.md) |
+| MOL-GPR55-STRUCT | GPR55 structural biology (9TC7/9TC8/9TC9) | Structures identified; quantitative coordinate comparison not yet completed | Obtain/verify mmCIF files, chain mapping and construct mutations; then run common-residue alignment and contact analysis | [HDX-MS methods audit](../gpr55/gpr55-hdx-ms-methods-audit-2026-12-12.md) |
+| MOL-GPR55-GLYCO | GPR55 N5/N171 glycoproteomics | PRIDE accession PXD078417 identified; raw-file manifest and spectra not yet audited | Audit manifest, sample-to-file mapping, replicate structure, supplementary spectra and licensing | [Glycoproteomics/HDX plan](../gpr55/gpr55-glycoproteomics-hdx-reanalysis-plan-2026-12-12.md) |
+| MOL-GPR55-HDX | GPR55 HDX-MS | Methods audit documented; no independent numerical reanalysis completed | Extract Supplementary Data 4; map peptide coverage, time points, conditions and missingness | [HDX-MS methods audit](../gpr55/gpr55-hdx-ms-methods-audit-2026-12-12.md) |
+| MOL-ECS-001 | CB2 cell-state and intervention-duration hypothesis | Hypothesis; biological validation pending | Retrieve and verify the project-specific protocol and identify a decisive, feasible test with correct biological units | [V7.0 strategic portfolio](../strategic-masterplan-v7.md) |
+| MOL-ECS-002 | ECS hypothesis/research stream | Active portfolio item; detailed current evidence not re-audited in this registry update | Link the current project protocol and latest verified output before assigning a stronger evidence status | [V7.0 strategic portfolio](../strategic-masterplan-v7.md) |
+| MOL-AGE-001 | Microglial aging / RNA-seq and companion datasets | GSE208386 metadata audit complete; inferential bulk modeling NO-GO pending provenance and matrix checks | Resolve animal/pool mapping, matrix scale/annotation and batch structure; do not treat GSM count as biological n | [GSE208386 audit](../mol-age-001/gse208386-gsm-strata-audit-2026-12-12.md) · [Validation protocol](../mol-age-001/validation-protocol-gse208386-2026-12-12.md) |
+| MOL-ECS-CRYO | ECS Cryo-EM Lab | Project website exists; method development, not a discovery claim | Link current experimental/method protocol and define validation milestones before describing outcomes | [ECS Cryo-EM Lab](https://marcelmolitor.github.io/ecs-cryo-em-lab) |
+| MOL-ECS-PLATFORM | ECS knowledge, evidence and education platform | Public modules exist; content and design QA remain ongoing | Maintain source traceability, bilingual parity and separate protected Wissensatlas design | [MOLITOR Research website](https://marcelmolitor.github.io/) |
+
+**Status note:** The project IDs above are registry identifiers for coordination. They do not assert that every project has an approved experimental protocol or completed analysis. Where the current source artifact is not linked, the next action is to locate and verify it before upgrading status.
+
+## Evidence-state vocabulary
+
+- **Identified:** source or resource located; content not necessarily inspected.
+- **Inspected:** metadata or content reviewed; no inference implied.
+- **Exploratory:** preliminary analysis or hypothesis-generating observation.
+- **Robustness-checked:** sensitivity and methodological checks completed for the stated dataset.
+- **Validated:** a prespecified validation criterion met with suitable units and uncertainty handling.
+- **Independently replicated:** a separate suitable cohort/experiment reproduces the finding; same-data reanalysis does not qualify.
+- **Externally reviewed:** documented review by an independent subject-matter expert; not synonymous with replication.
+- **Null/negative:** a defined test did not support the stated effect; report precision and power limits.
+- **Blocked/unknown:** required evidence or provenance unavailable; do not convert to a null result.
