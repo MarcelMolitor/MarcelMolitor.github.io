@@ -134,3 +134,38 @@ Maintain consistent, accurate authorship as Marcel Molitor, MOLITOR Research, in
 
 ### Operational implementation
 All four existing agents apply the five mechanisms within their roles and current schedules. Strategic daily agent coordinates milestone reviews, task ranking and stop/pivot decisions; research development evaluates scientific information value, falsifiability, counterevidence and reproducibility; data analysis builds verifiable reproducibility packages and reports actual technical/inferential gates; outreach maintains accurate scientific identity and reports verified impact, without extra posting quotas. One disjoint package per scheduled run; multiple independent packages in joint sessions where feasible. Preserve personal autonomy and all stricter existing protocols and approval requirements. Do not enlarge or rearrange the compact board: reflect these mechanisms in existing priority candidate, blocker, next action and milestone fields. Saved instructions are not proof of executed work or achieved milestones.
+
+
+## Digital Presence Excellence Program V1.0 — Website & International Social Media
+Integrated 2026-12-12. This program is a strategic quality target, not a claim that every criterion is already achieved. It supplements the 20-section dashboard and compact board without changing their order, and preserves all scientific, privacy, licensing, cost, publication and outreach approval safeguards.
+
+### Website: highest professional and scientific quality target
+Treat https://marcelmolitor.github.io/ as the flagship public research platform. Continuously pursue an internationally competitive standard across:
+- Design system and brand: consistent MOLITOR Research identity, polished visual hierarchy, restrained professional design, clear typography, contrast and consistent content widths across German and English pages. Preserve the separate established design of the ECS-Wissensatlas and other explicitly protected project designs.
+- User experience and accessibility: intuitive navigation, clear research journeys, readable long-form notes, accessible controls and focus states, semantic structure, keyboard support, screen-reader labels, reduced-motion support and a WCAG 2.2 AA target.
+- Responsive quality: test representative small phones (including 320 px), common phones, tablets and desktop widths; prevent horizontal overflow, clipped content, overlapping floating controls and broken language/navigation states.
+- Performance and reliability: monitor Core Web Vitals, page weight, image optimization, caching, build/deployment health, JavaScript errors, broken links and mobile loading. Use measured baselines and verified improvements; do not claim perfect performance.
+- Scientific content quality: each research page should clearly identify question, rationale, methods/data provenance, evidence status, results, limitations, next validation step and related outputs. Separate established evidence, exploratory findings, hypotheses and negative/null results. No unsupported superlatives or medical claims.
+- Discoverability and trust: maintain accurate titles/descriptions, canonical and language links, sitemap/robots, structured metadata where appropriate, citation-ready author identity, ORCID/GitHub/Zenodo links, clear licensing and contact/legal information.
+- Quality assurance: automated and manual checks in both languages; visual screenshot review at representative breakpoints; link, accessibility, SEO, content, analytics and performance audits. Track defects, owners, commits and re-test evidence. A passing automated test does not replace visual or accessibility review.
+- Governance: the corporate website remains DE/EN; keep content parity and working language switches. Preserve ECS-first positioning and the separately designed ECS-Wissensatlas. Release public scientific claims and research results only under existing approval rules.
+
+### Social media: international scientific presence
+Build a consistent, high-quality and recognizable professional presence for Marcel Molitor as an independent ECS researcher across the six intended channels: X, LinkedIn, YouTube, Instagram, Facebook and TikTok. Treat channel connections and publishing capacity as items to verify, not assumptions. Use Buffer/Metricool only within currently verified connections and free-tier quotas; do not purchase upgrades or change account settings without approval.
+
+**Language policy:** English is the default language for public scientific social-media posts, to reach the international ECS research community. Use clear, idiomatic scientific English, with terminology and claims checked before publication. German posts are reserved for explicitly German-speaking audiences, local announcements or educational material where German adds value. Where a post serves both audiences, prefer a strong English primary post and a separately adapted German version when capacity and channel context justify it; avoid awkward literal duplication and excessive cross-posting. This social-media language rule does not change the bilingual DE/EN website policy.
+
+**Editorial and production standard:**
+- Publish source-linked research explainers, new literature summaries, methods, reproducible findings, transparent negative/preliminary results, project milestones, figures, infographics, short videos and accessible ECS education.
+- Adapt each item to the channel's format, audience and attention pattern; maintain consistent author attribution, visual identity and links to the full research source.
+- Use concise, evidence-calibrated language. Clearly label hypotheses, exploratory results and independent replications; never imply peer review, causal proof, credentials, institutional affiliation or scientific recognition that has not been verified.
+- Make visuals legible on mobile, add captions/subtitles and meaningful alt text where supported, and ensure scientific graphics carry source/context.
+- Build professional reputation through sustained quality, useful discussion, respectful engagement and verifiable contributions—not follower counts alone, engagement bait, inflated claims or volume.
+- Track scheduled vs published posts separately; record channel, language, source, publication URL, date, reach, engagement, saves/shares, referral traffic and meaningful scientific interactions where available. Review monthly and adapt based on evidence.
+- Preserve the existing sustainable cadence, queue limits, role separation and approval safeguards. Do not create additional schedules or agents under this program.
+
+### Strategic outcome and measurement
+The long-term ambition is to make Marcel Molitor's work internationally discoverable, credible and useful, and to earn recognition as a leading ECS researcher through demonstrable scientific contributions. No ranking or “best researcher” status is guaranteed or self-awarded. Measure website quality, social reach and scientific recognition separately using dated, verifiable evidence. Reflect only the next actionable website/social priority, blocker and milestone in the existing compact dashboard.
+
+### Implementation status
+This section records the strategy. It does not by itself change live website code, channel profiles, language settings, social queues, connected accounts or automation prompts. Mark each criterion complete only after implementation and verification. Existing schedules and current agent responsibilities remain unchanged unless separately approved.
