@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - '.github/workflows/mol-age-001-all-fold-tests.yml'
+      - 'research-notes/mol_age_001_paired_synthetic.py'
+      - 'research-notes/mol_age_001_all_fold_tests.py'
 permissions:
   contents: read
 jobs:
