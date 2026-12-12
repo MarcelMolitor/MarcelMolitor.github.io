@@ -6,6 +6,9 @@ on:
       - '**.html'
       - 'sitemap.xml'
       - 'scripts/audit_research_website.py'
+      - 'scripts/mission-control.mjs'
+      - 'research/knowledge-registry/README.md'
+      - 'research/operations/v7.1-priority-scoring-2026-12-12.md'
       - '.github/workflows/ecs-website-quality.yml'
   push:
     branches: [main]
@@ -13,6 +16,9 @@ on:
       - '**.html'
       - 'sitemap.xml'
       - 'scripts/audit_research_website.py'
+      - 'scripts/mission-control.mjs'
+      - 'research/knowledge-registry/README.md'
+      - 'research/operations/v7.1-priority-scoring-2026-12-12.md'
       - '.github/workflows/ecs-website-quality.yml'
 permissions:
   contents: read
