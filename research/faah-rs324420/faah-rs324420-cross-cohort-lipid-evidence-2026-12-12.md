@@ -169,3 +169,7 @@ Poluga et al. (2026), *Neuropsychopharmacology*, DOI 10.1038/s41386-026-02438-7,
 ## Integrated FAAH state/genotype/lipid/PET synthesis
 
 A cross-domain synthesis now distinguishes rs324420-associated peripheral lipid traits from cannabis-state PET and plasma findings, and flags unresolved participant overlap among Toronto/CAMH studies: [FAAH state–genotype–lipid–imaging synthesis](faah-state-genotype-lipid-imaging-synthesis-2026-12-12.md).
+
+## Supplementary Tables S9/S14 access and interpretation audit
+
+The main-text references to S9 occur in both the FAAH/NAE association paragraph and the external PheWAS/MR context. S14 is described as unadjusted genotype-stratified NAE concentrations. The supplement has not yet been numerically extracted; see [the dedicated access and interpretation audit](faah-mcgurk-2021-supplement-s9-s14-audit-2026-12-12.md). Do not substitute Figure 3 approximations for S14 values.
