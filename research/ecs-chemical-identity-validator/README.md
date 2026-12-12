@@ -89,3 +89,15 @@ py -m unittest -v test_fetch_chembl_evidence.py
 ```
 
 The default target list includes human, rat and mouse target IDs where identified. The downloader is deliberately a retrieval tool, not an evidence classifier. Review every activity with its assay and document record; keep species and assay classes separate. It does not change `interaction_evidence_register.csv` automatically. ChEMBL API documentation: https://chembl.gitbook.io/chembl-interface-documentation/web-services/chembl-data-web-services
+
+
+## Assay-context review queue
+
+After the downloader finishes, join the retrieved files into a review queue without pooling measurements:
+
+```powershell
+py summarize_chembl_evidence.py --indir chembl-pilot-output --outdir chembl-pilot-review
+py -m unittest -v
+```
+
+This produces `chembl_review_queue.csv` with activity, assay and document context side by side, plus `chembl_review_summary.json` grouped by molecule, target, organism, assay class, measurement type and units. The summary intentionally keeps measurement classes and units separate and explicitly warns that database activity rows are not biological replicates. The utility does not adjudicate source-network edges or automatically update the evidence register.
