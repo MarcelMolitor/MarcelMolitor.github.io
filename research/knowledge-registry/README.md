@@ -136,3 +136,6 @@ The read-only validator now also counts duplicate chemical labels, duplicate rep
 - [Schema](../ecs-chemical-identity-validator/schema.json) and [review protocol](../ecs-chemical-identity-validator/interaction-evidence-register-README.md) define required identity, target, assay, endpoint, units, species, publication and reviewer provenance.
 - Source snapshot: upstream edge CSV Git blob `1d9e2bd4b1ad1df9cf2235e52251342427683d1f`.
 - This is a blank evidence ledger, not 126 validated biological interactions.
+
+
+- **FAAH state/genotype/lipid/PET synthesis (2026-12-12):** `research/faah-rs324420/faah-state-genotype-lipid-imaging-synthesis-2026-12-12.md` — integrated human evidence map with assay distinctions, cohort-overlap caveat and follow-up study priorities.
