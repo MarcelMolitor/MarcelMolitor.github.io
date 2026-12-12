@@ -1,7 +1,8 @@
-# MOLITOR Research — Strategic Masterplan V7.0 (2027–2030)
+# MOLITOR Research — Strategic Masterplan V7.1 (2027–2030)
 
 **Adopted as strategic direction:** 2026-12-12  
 **Operating motto:** Discover. Validate. Publish. Connect. Reach.  
+**Version:** 7.1 — Scientific Excellence & Global Impact  
 **Status:** strategic framework and implementation priorities; not a claim that all capabilities, metrics, partnerships or scientific results already exist.
 
 ## 1. North Star
@@ -248,3 +249,45 @@ The flagship website should expose the project register and Transparency Center 
 ### 9.9 Operating review
 
 Use the implementation roadmap at [V7.0 Implementation Roadmap](strategic-masterplan-v7-implementation-roadmap.md) as the sequence for the next 90 days. Review priorities monthly and after decisive evidence changes. Do not create overlapping work with existing agents; first map each work package to current roles and schedules. This extension authorizes documentation and planning, not automatic publication, outreach, paid actions, account changes or new recurring automations.
+
+
+## 10. V7.1 operating system — Scientific Excellence & Global Impact
+
+V7.1 strengthens execution and measurement without expanding the number of strategic pillars or creating duplicate systems. It is an operational refinement of V7.0, adopted 2026-12-12.
+
+### 10.1 Portfolio focus and resource allocation
+Maintain one portfolio board with no more than three active priority work packages at a time, unless a documented dependency or short bounded task justifies a temporary exception. Other projects remain visible as active-background, paused, blocked or archived; do not imply that every listed project receives equal effort.
+
+Before promoting a project, document its consequential question, decisive test, source/data access, provenance, licensing, biological-unit feasibility, strongest alternative explanation, falsification test, information value and resource burden.
+
+Use the existing weighted rubric (information value 30%, evidence quality 25%, feasibility 20%, independent-validation potential 15%, resource efficiency 10%) only after scientific, ethical, access, licensing and approval gates. Score 0–4 with rationale; unknown is unscored, not zero. Reassess monthly and after decisive evidence changes. Do not rank projects by excitement, post volume or speculative novelty.
+
+### 10.2 Claim and evidence registry
+In addition to project records, maintain a claim-level ledger for consequential public statements. Each claim receives a stable ID and records exact wording and scope (species, tissue, cell type, assay, population, exposure and time), source/version/date and exact source location, evidence class, reported estimate and uncertainty where comparable, counterevidence, bias/limitations, cohort overlap, generalisability, approved public wording, last verification and next decisive test.
+
+Evidence classes are descriptive states, not a single linear quality score. Peer review does not itself establish replication or truth. Supersede claims by preserving history, not overwriting it.
+
+### 10.3 Reproducibility minimum package
+For each consequential computational result, preserve as applicable: immutable source identifiers/version/checksum/license; sample and biological-unit mapping; protocol, outcomes and deviations; code revision and environment; execution instructions, QC outputs and logs; estimates, uncertainty, sensitivity analyses and counterevidence; clean rerun or independent code/data check where feasible.
+
+A repository commit alone is not a successful rerun. Mark each component available, partial, blocked or not applicable. Never expose restricted data, personal data, credentials or material outside its license.
+
+### 10.4 Publication readiness and release control
+A report is release-ready only when its project protocol is satisfied, source/rights review is complete, figures and tables are traceable, limitations and negative results are represented, the reproducibility package is described, and an internal/independent review decision is recorded. Keep report, preprint, submission, peer review and publication as distinct states. DOI assignment is not peer review. Explicit approval remains required for external publication and submissions.
+
+### 10.5 International network pipeline
+Prioritise a small shortlist by methods fit and specific research question, not prestige alone. Track candidate, fit rationale, possible contribution, public source, draft status, approval, contact, response and outcome separately. Prepare draft messages and collaboration briefs; no contact or implied affiliation without explicit approval.
+
+### 10.6 Website as a verified research interface
+The research register should expose active projects, evidence status, protocols, data/code provenance, outputs, limitations, last verification and next action. Use bilingual parity and accessible navigation. The website QA log must distinguish source-code checks, automated tests, deployed-page checks and manual device/accessibility review. Only mark a defect resolved after the relevant layer is rechecked. Preserve the independent visual identity of the ECS Wissensatlas and Evidenzatlas.
+
+### 10.7 Scientific communication and impact
+Build communication from claim-ledger entries with approved wording. Every substantive post should link to the source or dossier, state the evidence class and separate result from interpretation. English is the default for international research communication. Track draft, approved, scheduled, published and failed states independently; do not assume queue state from a repository plan.
+
+### 10.8 Scorecard definitions
+Report a dated baseline and measurement window; show numerator/denominator where meaningful. Distinguish protocol-gated analyses; claims with provenance and counterevidence; successful clean reruns; reports, deposits, preprints, submissions and peer-reviewed articles; network candidates, approved contacts, replies and collaborations; website source/deployment/accessibility checks; communication reach, engagement, qualified scientific discussion, referrals and reuse; actual expenditure and verified access constraints.
+
+Do not set vanity targets before baselines exist. Report unknown as unknown; never infer completion from plans, commits or scheduled items.
+
+### 10.9 Review cadence and change control
+Use one monthly strategic review and a brief decision review after material evidence changes. Each review records Continue / Pivot / Pause / Conclude decisions, priority changes, blockers and next decisive action. Existing agents, schedules, accounts and queues remain unchanged unless separately reviewed and explicitly approved. This V7.1 document authorizes documentation and planning only.
