@@ -76,3 +76,35 @@ Inspect the GCST90104476 study metadata and any available original/harmonised su
 
 - Tanzo et al. 2023 preprint, reference list (reference 16): https://www.biorxiv.org/content/10.1101/2023.03.09.531581v1.full.pdf
 - Tahir et al. 2022, full text and data-availability statement: https://www.nature.com/articles/s41467-022-32275-3
+
+
+## Critical identifier correction — GCP is a submission ID, GCST is a study accession (2026-12-12)
+
+The GWAS Catalog's current official Submission FAQs explicitly distinguish these identifier types:
+
+- **GCP** is a GWAS Catalog submission ID. It identifies the submission workflow/record and is not the searchable study accession.
+- **GCST** is the stable study accession used to find a study in the public GWAS Catalog and to identify summary-statistics directories.
+- The Catalog instructs users to retrieve the GCST accession from the submission page; it explicitly says not to use the GCP ID as the study identifier.
+
+This resolves the *type* of identifier discrepancy in Tanzo et al.: **GCP000239 is not a malformed GCST accession**. It is a submission identifier. The corresponding GCST study accession for that submission has not yet been established in this audit.
+
+Tahir et al. (2022) separately report **GCST90104476** for their JHS plasma metabolome WGAS. This is a plausible related/public resource and is cited as the methods reference in Tanzo et al., but it must not be assumed to be the GCST accession corresponding to GCP000239 until an explicit mapping is found.
+
+### Updated data-access interpretation
+
+Tanzo et al.'s paper states that:
+1. the whole-genome association summary statistics are available through the GWAS Catalog under GCP000239 (the submission ID);
+2. metabolomics summary statistics for the N-acyl amino-acid cohort were uploaded to dbGaP and are available upon request through the study cohorts/corresponding author.
+
+The official Catalog documentation says a GCP submission ID must be resolved to its GCST accession via the submission page. The current public search for GCP000239 does not provide that mapping. A direct FTP directory check for GCST90104476 could not be completed through the current web retrieval interface, so no claim is made that the file exists, is absent, or contains the four target traits.
+
+### Revised conclusions
+
+- **Resolved:** GCP000239 is a submission ID, not a typo for GCST000239.
+- **Resolved:** reference 16 is Tahir et al. (2022), the prior JHS WGAS methods/source paper.
+- **Candidate:** GCST90104476 is the separately documented accession for Tahir et al.'s 2,466-person WGAS.
+- **Unresolved:** the GCST accession corresponding to GCP000239, and whether it is the same study resource as GCST90104476 or a separate submission.
+- **Unresolved:** exact N-acyl amino-acid trait rows and sample-size provenance.
+- **No download/reanalysis:** no full summary-statistics file has been downloaded or analysed in this audit.
+
+Official identifier guidance: https://www.ebi.ac.uk/gwas/docs/submission-faqs/ (sections “I made a submission but cannot find the entry” and “How should I cite the submission in my manuscript”).
