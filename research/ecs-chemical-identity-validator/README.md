@@ -1,6 +1,6 @@
 # MOLITOR ECS Chemical Identity Validator
 
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Status:** implementation scaffold; audit-only, not a repaired chemical dataset.
 
 ## Purpose
@@ -22,6 +22,7 @@ These are Git blob SHAs, not SHA-256 file hashes. The script calculates SHA-256 
 
 - `validate_chemical_identities.py` — Python 3 standard-library CLI.
 - `identity_review_manifest.csv` — 40 source labels, intentionally unresolved until manual curation.
+- `test_validator.py` — network-free unit tests for deterministic duplicate detection.
 
 ## Run on Windows
 
@@ -46,6 +47,7 @@ The first run queries PubChem for each existing CID. Subsequent runs reuse JSON 
 - `CID_DIFFERS_FROM_HUMAN_REVIEWED_EXPECTATION`: the current CID differs from a manually curated expectation; review the evidence and manifest history.
 - `SMILES_STRING_DIFFERS_REVIEW_REQUIRED`: serialization/canonicalization may differ; compare standardized structures/InChIKey before deciding.
 - `IUPAC_NAME_DIFFERS_REVIEW_REQUIRED`: naming differences require manual review; this alone does not establish a different molecule.
+- Duplicate chemical labels, CIDs, manifest labels and edge pairs are counted as structural warnings. Duplicate or blank protein labels are surfaced in the edge-label audit.
 - `NO_AUTOMATED_DISCREPANCY_DETECTED_NOT_IDENTITY_VALIDATION`: not a pass. It only means the limited automated comparisons did not flag a difference.
 
 The manifest intentionally leaves expected entities and CIDs blank and sets every status to `unresolved`. Never fill these from a single guessed synonym. Resolve ambiguous lipids and cannabinoid forms with authoritative identifiers (PubChem plus specialist sources such as ChEBI, LIPID MAPS, HMDB or ChEMBL as applicable), record citations/accessions and reviewer/date, then change status explicitly.
