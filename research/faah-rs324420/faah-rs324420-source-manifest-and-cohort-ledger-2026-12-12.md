@@ -107,3 +107,14 @@ N-oleoyltaurine now has three relevant evidence layers:
 3. A ratio analysis derived from the CLSA metabolite GWAS that reports the N-oleoyltaurine numerator association separately from the metabolite-ratio association.
 
 This materially strengthens the case for a recurring FAAH–N-oleoyltaurine genetic signal across distinct cohorts, while leaving direct harmonization and independent reanalysis outstanding.
+
+
+## Addendum — CLSA N-oleoyltaurine effect-allele triangulation (12 Dec 2026)
+
+A metabolite-ratio resource page indexed under numerator accession GCST90199912 reports the rs324420 numerator-metabolite association for N-oleoyltaurine with effect allele A, reference allele C, beta +0.239, SE 0.019 and MAF 0.213. It reports position 46,870,761 (GRCh37-style coordinate), consistent with the older-build representation of rs324420; do not compare this coordinate directly with GRCh38 position 46,405,089 without explicit build conversion. The same page separately reports a ratio beta (+0.299) for N-oleoyltaurine/(R)-3-hydroxybutyrylcarnitine. That ratio beta is not the metabolite-level beta and must never be substituted for it.
+
+**Interpretation:** this strengthens the working allele-direction assignment for the CLSA N-oleoyltaurine numerator association: A is reported as the effect allele and beta is positive in this derived resource. It does not yet complete original-file harmonisation. The underlying GCST90199912 GWAS-SSF file and metadata were not downloaded, checksum-verified or inspected directly in this pass; the metabolite-ratio resource is a secondary derived presentation. The reported MAF .213 is also not automatically interchangeable with the earlier catalog summary MAF or cohort allele frequency until its definition/sample subset is confirmed.
+
+**Retrieval attempt:** GWAS Catalog documentation confirms that GCST files are stored in accession-specific FTP directories and that harmonised files, where available, use forward-strand alleles and standard genome build. The guessed direct file path could not be retrieved via the available browser/download route. Record this as a blocked direct-file retrieval, not as evidence that the file is absent. Next action: open the GCST90199912 study page, follow its actual FTP link, inspect its YAML metadata and original/harmonised file names, then extract rs324420 by rsID or chr:pos and checksum the downloaded file.
+
+Sources: metabolite-ratio page for GCST90199912 numerator and ratio fields (https://metabolite-ratio-app.unil.ch/ratio/GCST90199912_GCST90199930); GWAS Catalog summary-statistics access documentation (https://www.ebi.ac.uk/gwas/docs/methods/summary-statistics/).
