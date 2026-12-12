@@ -72,3 +72,10 @@ The activity charts show that the literature contains both binding (B) and funct
 **Important limitation:** the indexed activity chart does not expose the individual ChEMBL activity IDs and assay IDs in the retrieved view. Therefore `chembl_activity_id` and `chembl_assay_id` remain blank in the register. We record molecule and target crosswalks, and linked source papers, but do not claim record-level ChEMBL reconciliation. The four edge rows retain human-curation-pending status.
 
 Sources: [AEA IUPHAR activity chart](https://www.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=2364), [2-AG IUPHAR activity chart](https://www.guidetopharmacology.org/GRAC/LigandActivityRangeVisForward?ligandId=729), [2-AG identity record](https://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId=729&tab=summary), [CB2 species-specific target mapping](https://dev.guidetoimmunopharmacology.org/GRAC/ObjectDisplayForward?objectId=57).
+
+
+## Reproducible ChEMBL record retrieval utility
+
+A read-only downloader has been added: `fetch_chembl_evidence.py`. It queries the explicit ChEMBL molecule and species-specific target IDs, follows API pagination, caches raw JSON, then retrieves referenced assay and document records and exports separate CSV files plus a retrieval manifest. Network-free tests are in `test_fetch_chembl_evidence.py`. The tool does not update the evidence register automatically and has **not yet been run against the live API** in this environment. See the [README instructions](README.md#chembl-activityassaydocument-retrieval-pilot).
+
+The ChEMBL API supports filtered activity queries and linked assay/document resources; the retrieval workflow follows the official API model. The activity chart crosswalk alone does not provide the individual activity and assay IDs needed to close this audit.
