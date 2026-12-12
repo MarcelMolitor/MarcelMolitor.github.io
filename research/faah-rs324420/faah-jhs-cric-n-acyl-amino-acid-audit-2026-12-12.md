@@ -157,3 +157,15 @@ Sources:
 - PubMed record, PMID 37121548: https://pubmed.ncbi.nlm.nih.gov/37121548/
 - Preprint Methods: https://www.biorxiv.org/content/10.1101/2023.03.09.531581v1.full.pdf
 - GWAS Catalog summary-statistics index: https://www.ebi.ac.uk/gwas/downloads/summary-statistics
+
+
+## 9. Targeted metabolomics versus Catalog WGS-GWAS data access (2026-12-12)
+
+Tanzo et al. 2023 describe two data-access routes that must not be conflated:
+
+- The whole-genome association analysis leverages available JHS WGS data and cites GWAS Catalog submission ID GCP000239. The reported GWAS processing uses log-transformed, standardised, covariate-residualised and inverse-normalised LC-MS peak areas, followed by fastGWA mixed-model association testing.
+- The targeted N-acyl amino-acid metabolomics summary statistics analysed in the paper are separately stated to be in the JHS dbGaP repository and available upon request through the respective study cohorts/corresponding author.
+
+The targeted LC-MS profiling cohort is reported as n=2,351. The four per-trait genetic association sample sizes are reported as n=2,463 (N-oleoylglycine), n=2,101 (N-oleoylserine), n=2,101 (N-oleoylleucine at CYP4F2) and n=2,099 (N-oleoylphenylalanine at CYP4F2). Reference 16 identifies Tahir et al. 2022 as the prior JHS WGAS methods paper, but this does not establish exact participant overlap or resolve why the N-oleoylglycine GWAS n exceeds the stated targeted profiling cohort.
+
+**Audit status:** the source/denominator linkage remains unresolved. Resolving GCP000239 to a GCST accession may identify the public WGS-GWAS resource, but it does not guarantee access to the four targeted N-acyl metabolomics summary-statistics files. No dbGaP data access, author contact, download or reanalysis has been undertaken.
