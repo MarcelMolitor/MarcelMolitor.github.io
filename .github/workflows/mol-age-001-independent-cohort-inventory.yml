@@ -129,23 +129,27 @@ jobs:
       - name: Collect public GEO platform and file prefixes
         run: |
           python - <<'PY'
-          import gzip, hashlib, urllib.request, tarfile, io, pathlib
+          import gzip, hashlib, urllib.request, tarfile, io, pathlib, shutil
           out = pathlib.Path('source-metadata')
           out.mkdir()
-          for name in ['platforms/GPL11nnn/GPL11180/soft/GPL11180_family.soft.gz','series/GSE62nnn/GSE62420/suppl/GSE62420_RAW.tar']:
-              with urllib.request.urlopen('https://ftp.ncbi.nlm.nih.gov/geo/'+name, timeout=120) as response:
-                  data = response.read()
-              print(name, hashlib.sha256(data).hexdigest())
-              if name.endswith('.gz'):
-                  (out/'GPL11180_family.soft.gz').write_bytes(data)
-                  continue
-              with tarfile.open(fileobj=io.BytesIO(data)) as archive:
-                  for member in archive:
-                      if member.name.lower().endswith('.cel.gz'):
-                          with gzip.GzipFile(fileobj=archive.extractfile(member)) as cel:
-                              header = cel.read(8192)
-                          (out/(pathlib.Path(member.name).name+'.prefix')).write_bytes(header)
+          base = 'https://ftp.ncbi.nlm.nih.gov/geo/'
+          with urllib.request.urlopen(base+'series/GSE62nnn/GSE62420/suppl/GSE62420_RAW.tar', timeout=120) as response:
+              data = response.read()
+          print('raw',hashlib.sha256(data).hexdigest())
+          with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+              for member in archive:
+                  if member.name.lower().endswith('.cel.gz'):
+                      with gzip.GzipFile(fileobj=archive.extractfile(member)) as cel:
+                          (out/(pathlib.Path(member.name).name+'.prefix')).write_bytes(cel.read(8192))
           print('prefix count',len(list(out.glob('*.prefix'))))
+          with urllib.request.urlopen(base+'platforms/GPL11nnn/GPL11180/soft/GPL11180_family.soft.gz', timeout=120) as response:
+              with gzip.GzipFile(fileobj=response) as src, gzip.open(out/'platform.tsv.gz','wb') as dst:
+                  active=False
+                  for line in src:
+                      if line.startswith(b'!platform_table_end'): break
+                      if active: dst.write(line)
+                      if line.startswith(b'!platform_table_begin'): active=True
+          print('table bytes', (out/'platform.tsv.gz').stat().st_size)
           PY
       - uses: actions/upload-artifact@v4
         with:
