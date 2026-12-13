@@ -43,3 +43,35 @@ jobs:
           out["limitation"]="Metadata screening only; no expression values inspected. Missing keyword hits do not prove balanced or confounded batch allocation."
           print(json.dumps(out,indent=2))
           PY
+      - name: Acquire public Li et al 2023 supplementary workbooks
+        run: |
+          python - <<'PY'
+          import urllib.request, zipfile, io, json, hashlib, xml.etree.ElementTree as ET
+          from pathlib import Path
+          base="https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-023-00479-x/MediaObjects/"
+          out=Path("gse208386-sources"); out.mkdir()
+          records=[]
+          for table,name in [(1,"43587_2023_479_MOESM3_ESM.xlsx"),(3,"43587_2023_479_MOESM5_ESM.xlsx")]:
+              url=base+name
+              req=urllib.request.Request(url,headers={"User-Agent":"MOLITOR Research source integrity audit"})
+              with urllib.request.urlopen(req,timeout=45) as r: b=r.read(30000001)
+              assert 0<len(b)<=30000000,"Source size budget exceeded"
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert sum(i.file_size for i in z.infolist())<=250000000,"Workbook expanded size budget exceeded"
+                  assert "[Content_Types].xml" in z.namelist() and "xl/workbook.xml" in z.namelist()
+                  assert z.testzip() is None
+                  root=ET.fromstring(z.read("xl/workbook.xml"))
+                  sheets=[e.get("name") for e in root.iter() if e.tag.endswith("}sheet")]
+              assert sheets
+              (out/name).write_bytes(b)
+              records.append({"table":table,"name":name,"url":url,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"sheet_names":sheets})
+          manifest={"citation":"Li X et al. Transcriptional and epigenetic decoding of the microglial aging process. Nature Aging 3, 1288-1311 (2023).","doi":"10.1038/s43587-023-00479-x","source_license":"Article CC BY 4.0, subject to any separately credited third-party material","license_url":"https://creativecommons.org/licenses/by/4.0/","modifications":"None to workbooks","files":records}
+          (out/"source-manifest.json").write_text(json.dumps(manifest,indent=2))
+          print(json.dumps(manifest,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gse208386-publisher-sources
+          path: gse208386-sources/
+          retention-days: 1
+          if-no-files-found: error
