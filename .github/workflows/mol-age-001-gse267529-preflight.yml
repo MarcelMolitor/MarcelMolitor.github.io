@@ -62,3 +62,20 @@ jobs:
           name: gse267529-technical-audit
           path: audit.json
           if-no-files-found: warn
+      - name: Transfer verified public GEO source only
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, shutil
+          raw=pathlib.Path("counts.gz").read_bytes()
+          expected="940e630b29e9f60930a179f75ac651be648a9193f83eef527adeec04af7c5ff6"
+          assert hashlib.sha256(raw).hexdigest()==expected, "source version changed"
+          out=pathlib.Path("public-source"); out.mkdir()
+          shutil.copyfile("counts.gz",out/"GSE267529_hippocampal_microglia_COUNTS.csv.gz")
+          (out/"source-manifest.json").write_text(json.dumps({"accession":"GSE267529","files":[{"name":"GSE267529_hippocampal_microglia_COUNTS.csv.gz","url":"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE267nnn/GSE267529/suppl/GSE267529_hippocampal_microglia_COUNTS.csv.gz","sha256":expected,"bytes":len(raw)}]},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gse267529-public-source-transfer
+          path: public-source/
+          retention-days: 1
+          if-no-files-found: error
