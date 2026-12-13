@@ -42,7 +42,15 @@ jobs:
                   const errors=[];
                   page.on('pageerror',e=>errors.push(String(e)));
                   await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:8765/')?route.continue():route.abort());
+                  await page.addInitScript(()=>{
+                    window.__auditVitals={lcp:null,cls:0};
+                    try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__auditVitals.lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true})}catch{}
+                    try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__auditVitals.cls+=e.value}).observe({type:'layout-shift',buffered:true})}catch{}
+                  });
                   await page.goto('http://127.0.0.1:8765'+path,{waitUntil:'load'});
+                  await page.waitForTimeout(500);
+                  const lab=await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return {...window.__auditVitals,domContentLoaded:n.domContentLoadedEventEnd,load:n.loadEventEnd,stylesheets:document.querySelectorAll('link[rel="stylesheet"]').length,scope:'local Chromium, external requests blocked; not field CWV'};});
+                  console.log('PERFORMANCE_LAB '+JSON.stringify({lang,width,...lab}));
                   await page.locator('#molitor-corporate-header .mch-language').waitFor({state:'visible',timeout:5000});
                   const state=await page.evaluate(()=>{
                     const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
@@ -71,7 +79,7 @@ jobs:
                   const reset=await radarSearch.inputValue();
                   const projectSearch=matched==='microglia'&&reset==='';
                   const selectionSwitch=sectionSwitch&&state.languageLinks===2;
-                  results.push({expectedLang:lang,width,...state,errors,mobileMenu,sectionSwitch,projectSearch,selectionSwitch,matched,reset});
+                  results.push({expectedLang:lang,width,lab,...state,errors,mobileMenu,sectionSwitch,projectSearch,selectionSwitch,matched,reset});
                   await page.close();
                 }
               }
