@@ -30,3 +30,42 @@ jobs:
               except Exception as e:out[acc]={"error":str(e)}
           print(json.dumps({"cohorts":out,"limitations":"Metadata inventory only; pooled donors, technical batch and gene coverage must be verified before modeling."},indent=2))
           PY
+  gse233400_source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Transfer public GEO source files without inspecting target outcomes
+        run: |
+          python - <<'PY'
+          import urllib.request, gzip, hashlib, zipfile, io, json
+          from pathlib import Path
+          base="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE233nnn/GSE233400/"
+          sources=["soft/GSE233400_family.soft.gz","suppl/GSE233400_CD11b_cpm_081722.xlsx","suppl/GSE233400_Cx3cr1_cpm_081722.xlsx"]
+          out=Path("gse233400-public-source"); out.mkdir()
+          records=[]
+          for relative in sources:
+              url=base+relative
+              with urllib.request.urlopen(url,timeout=45) as r:
+                  b=r.read(10000001)
+              assert 0<len(b)<=10000000,"size outside bound"
+              if relative.endswith(".gz"):
+                  with gzip.GzipFile(fileobj=io.BytesIO(b)) as g: raw=g.read(20000001)
+                  assert len(raw)<=20000000 and b"^SERIES = GSE233400" in raw
+                  assert len({l for l in raw.splitlines() if l.startswith(b"^SAMPLE = GSM")})==38
+              else:
+                  with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      assert sum(i.file_size for i in z.infolist())<=150000000
+                      assert "xl/workbook.xml" in z.namelist() and z.testzip() is None
+              name=relative.split("/")[-1]
+              (out/name).write_bytes(b)
+              records.append({"name":name,"url":url,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()})
+          manifest={"accession":"GSE233400","doi":"10.1186/s12974-023-02870-2","files":records,"scope":"Unmodified publicly available GEO source files only; no target values or derived scientific outcomes inspected or published."}
+          (out/"source-manifest.json").write_text(json.dumps(manifest,indent=2))
+          print(json.dumps(manifest,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gse233400-public-source
+          path: gse233400-public-source/
+          retention-days: 1
+          if-no-files-found: error
