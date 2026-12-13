@@ -151,13 +151,28 @@ jobs:
               metadata = r.read(1000001)
           assert len(metadata) <= 1000000
           md5 = re.search(rb"(?im)^\s*(?:md5sum|md5|checksum)\s*:\s*['\"]?([a-f0-9]{32})", metadata)
-          assert md5, "declared MD5 missing"
           candidates = [x for x in names if x.endswith((".tsv.gz",".txt.gz",".csv.gz"))]
           exact = meta[0].removesuffix("-meta.yaml")
           if exact in candidates:
               candidates = [exact]
           assert len(candidates) == 1, "summary file missing or ambiguous"
           name = candidates[0]
+          if "md5sum.txt" in names:
+              with open_url(base+"md5sum.txt") as r:
+                  checksums = r.read(1000001)
+              assert len(checksums) <= 1000000, "checksum manifest too large"
+              matches = []
+              for line in checksums.decode("ascii").splitlines():
+                  match = re.fullmatch(r"([a-fA-F0-9]{32})\s+\*?(.+)", line.strip())
+                  if match and match.group(2).removeprefix("./") == name:
+                      matches.append(match.group(1).lower())
+              assert len(matches) == 1, "exact filename checksum missing or ambiguous"
+              expected_md5 = matches[0]
+              if md5:
+                  assert md5.group(1).decode().lower() == expected_md5, "metadata/manifest MD5 disagreement"
+          else:
+              assert md5, "declared MD5 missing"
+              expected_md5 = md5.group(1).decode().lower()
           with tempfile.TemporaryDirectory() as d:
               p = Path(d)/name
               h = hashlib.sha256()
@@ -170,7 +185,7 @@ jobs:
                       h.update(chunk)
                       m.update(chunk)
                       f.write(chunk)
-              assert size and m.hexdigest().lower() == md5.group(1).decode().lower(), "MD5 mismatch"
+              assert size and m.hexdigest().lower() == expected_md5, "MD5 mismatch"
               with gzip.open(p,"rb") as f:
                   assert f.readline(1000000).strip(), "empty header"
               print(f"Source integrity pass: {name}; bytes={size}; sha256={h.hexdigest()}; declared MD5 matched")
