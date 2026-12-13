@@ -122,3 +122,34 @@ jobs:
                           if line.startswith(('^SAMPLE =','!Sample_title =','!Sample_characteristics_ch1 = age:', '!Sample_description = Gene expression','!Sample_supplementary_file =')) and '.chp.gz' not in line:
                               print(line.strip().split('/')[-1])
           PY
+  geo_source_headers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Collect public GEO platform and file prefixes
+        run: |
+          python - <<'PY'
+          import gzip, hashlib, urllib.request, tarfile, io, pathlib
+          out = pathlib.Path('source-metadata')
+          out.mkdir()
+          for name in ['platforms/GPL11nnn/GPL11180/soft/GPL11180_family.soft.gz','series/GSE62nnn/GSE62420/suppl/GSE62420_RAW.tar']:
+              with urllib.request.urlopen('https://ftp.ncbi.nlm.nih.gov/geo/'+name, timeout=120) as response:
+                  data = response.read()
+              print(name, hashlib.sha256(data).hexdigest())
+              if name.endswith('.gz'):
+                  (out/'GPL11180_family.soft.gz').write_bytes(data)
+                  continue
+              with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+                  for member in archive:
+                      if member.name.lower().endswith('.cel.gz'):
+                          with gzip.GzipFile(fileobj=archive.extractfile(member)) as cel:
+                              header = cel.read(8192)
+                          (out/(pathlib.Path(member.name).name+'.prefix')).write_bytes(header)
+          print('prefix count',len(list(out.glob('*.prefix'))))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geo-source-metadata
+          path: source-metadata/
+          retention-days: 1
+          if-no-files-found: error
