@@ -69,3 +69,35 @@ jobs:
           path: gse233400-public-source/
           retention-days: 1
           if-no-files-found: error
+  gse261698_source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Transfer public GEO files without analyzing outcomes
+        run: |
+          python - <<'PY'
+          import urllib.request, gzip, hashlib, io, json
+          from pathlib import Path
+          base="https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261698/"
+          sources=["soft/GSE261698_family.soft.gz","suppl/GSE261698_WT_Microglia_Counts.csv.gz","suppl/GSE261698_Aged_Microglia_Counts.csv.gz"]
+          out=Path("gse261698-public-source");out.mkdir()
+          records=[]
+          for relative in sources:
+              url=base+relative
+              with urllib.request.urlopen(url,timeout=45) as r:b=r.read(15000001)
+              assert 0<len(b)<=15000000
+              with gzip.GzipFile(fileobj=io.BytesIO(b)) as g:raw=g.read(80000001)
+              assert 0<len(raw)<=80000000
+              if relative.startswith("soft/"):assert b"^SERIES = GSE261698" in raw
+              name=relative.split("/")[-1]
+              (out/name).write_bytes(b)
+              records.append({"name":name,"url":url,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()})
+          (out/"source-manifest.json").write_text(json.dumps({"accession":"GSE261698","files":records,"scope":"Unmodified public source files only"},indent=2))
+          print(json.dumps(records,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gse261698-public-source
+          path: gse261698-public-source/
+          retention-days: 1
+          if-no-files-found: error
