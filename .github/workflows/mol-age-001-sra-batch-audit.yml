@@ -33,3 +33,58 @@ jobs:
           out["limitation"]="Metadata only; release or upload dates do not establish preparation batch. No gene outcomes analyzed."
           print(json.dumps(out,indent=2))
           PY
+  gse233400_run_metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve public SRA and ENA run metadata
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, json, csv, io, hashlib, xml.etree.ElementTree as ET
+          from pathlib import Path
+          out=Path("gse233400-run-metadata"); out.mkdir()
+          records=[]
+          def get(label,url):
+              try:
+                  req=urllib.request.Request(url,headers={"User-Agent":"MOLITOR Research metadata audit"})
+                  with urllib.request.urlopen(req,timeout=40) as r:b=r.read(10000001)
+                  assert 0<len(b)<=10000000
+                  return b
+              except Exception as e:
+                  records.append({"file":label,"url":url,"error":str(e)})
+                  return None
+          def save(label,url,b):
+              (out/label).write_bytes(b)
+              records.append({"file":label,"url":url,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()})
+          ena="https://www.ebi.ac.uk/ena/portal/api/filereport?"+urllib.parse.urlencode({"accession":"PRJNA976199","result":"read_run","fields":"run_accession,experiment_accession,sample_accession,secondary_sample_accession,library_name,read_count,base_count,library_layout,instrument_model","format":"tsv"})
+          b=get("ena.tsv",ena)
+          if b:
+              rows=list(csv.DictReader(io.StringIO(b.decode()),delimiter="\t"))
+              if rows and all(r.get("run_accession","").startswith(("SRR","ERR","DRR")) for r in rows):
+                  save("ena.tsv",ena,b)
+              else:records.append({"file":"ena.tsv","error":"unexpected response schema"})
+          base="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+          url=base+"esearch.fcgi?db=sra&term=PRJNA976199&retmax=100"
+          b=get("esearch.xml",url)
+          if b:
+              ids=[x.text for x in ET.fromstring(b).findall(".//IdList/Id")]
+              save("esearch.xml",url,b)
+              if ids:
+                  for label,kind,mode in [("runinfo.csv","runinfo","text"),("experiments.xml","full","xml")]:
+                      url=base+"efetch.fcgi?db=sra&rettype="+kind+"&retmode="+mode+"&id="+",".join(ids)
+                      b=get(label,url)
+                      if b:
+                          if label.endswith(".xml"):ET.fromstring(b)
+                          else:assert "Run" in next(csv.reader(io.StringIO(b.decode())))
+                          save(label,url,b)
+          (out/"source-manifest.json").write_text(json.dumps({"accession":"PRJNA976199","records":records},indent=2))
+          print(json.dumps(records,indent=2))
+          assert any(x.get("sha256") and x["file"] in ("ena.tsv","runinfo.csv","experiments.xml") for x in records),"No run metadata retrieved"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gse233400-run-metadata
+          path: gse233400-run-metadata/
+          retention-days: 1
+          if-no-files-found: error
