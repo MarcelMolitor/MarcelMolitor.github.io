@@ -39,3 +39,31 @@ jobs:
               out.append(d)
           print(json.dumps({"documents":out,"limitation":"Workbook sheet names and document keyword counts only; no expression values reported. PDF not examined. Keyword hits require contextual review and cannot establish allocation."},indent=2))
           PY
+  buckley_mouse_metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Retrieve published mouse metadata only
+        run: |
+          python - <<'PY'
+          import urllib.request, zipfile, io, hashlib, json
+          from pathlib import Path
+          name="43587_2022_335_MOESM2_ESM.xlsx"
+          url="https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-022-00335-4/MediaObjects/"+name
+          with urllib.request.urlopen(url,timeout=40) as r:b=r.read(2000001)
+          assert 0<len(b)<=2000000
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+              assert sum(i.file_size for i in z.infolist())<=20000000
+              assert "xl/workbook.xml" in z.namelist() and z.testzip() is None
+          out=Path("buckley-mouse-metadata");out.mkdir()
+          (out/name).write_bytes(b)
+          manifest={"doi":"10.1038/s43587-022-00335-4","table":1,"file":name,"url":url,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+          (out/"source-manifest.json").write_text(json.dumps(manifest,indent=2))
+          print(json.dumps(manifest))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buckley-mouse-metadata
+          path: buckley-mouse-metadata/
+          retention-days: 1
+          if-no-files-found: error
