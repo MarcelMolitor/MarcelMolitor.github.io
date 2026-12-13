@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "de.html", "archiv/index.html", "archiv/de.html",
+         "research-notes/ecs-aging-clock.html",
          "research-notes/index.html", "research-notes/publications.html",
          "research-notes/publications-de.html", "research-notes/microglia-research.html",
          "research-notes/microglia-research-de.html", "research-notes/rs324420.html",
@@ -135,15 +136,21 @@ def audit():
                     errors.append(f"Missing local stylesheet: {href}")
         warnings.extend(cross_page_warnings(name, page))
         rows.append({"page": name, "errors": errors, "warnings": warnings})
-    try:
-        tree = ET.parse(ROOT / "sitemap.xml")
-        urls = [e.text for e in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-        errors = ["Duplicate sitemap URL: " + k for k,v in Counter(urls).items() if v > 1]
-        if not urls:
-            errors.append("No sitemap URLs")
-        rows.append({"page": "sitemap.xml", "errors": errors, "warnings": []})
-    except (OSError, ET.ParseError) as exc:
-        rows.append({"page": "sitemap.xml", "errors": [str(exc)], "warnings": []})
+    # Both submitted sitemaps must be parseable, unique and include the public project.
+    for sitemap in ("sitemap.xml", "sitemap-research.xml"):
+        try:
+            tree = ET.parse(ROOT / sitemap)
+            ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+            urls = [e.text for e in tree.findall(".//" + ns + "loc")]
+            errors = ["Duplicate sitemap URL: " + str(k) for k,v in Counter(urls).items() if v > 1]
+            if not urls:
+                errors.append("No sitemap URLs")
+            required = "https://marcelmolitor.github.io/research-notes/ecs-aging-clock.html"
+            if required not in urls:
+                errors.append("Missing public ECS Aging Clock canonical URL")
+            rows.append({"page": sitemap, "errors": errors, "warnings": []})
+        except (OSError, ET.ParseError) as exc:
+            rows.append({"page": sitemap, "errors": [str(exc)], "warnings": []})
     return rows
 
 if __name__ == "__main__":
