@@ -54,6 +54,8 @@ static void arrange_mirror(HWND launcher) {
     if(!session || mirrorArranged) return;
     mirrorWindow=NULL; EnumWindows(find_mirror,(LPARAM)GetProcessId(session));
     if(!mirrorWindow) return;
+    HICON icon=LoadIconW(GetModuleHandleW(NULL),MAKEINTRESOURCEW(1));
+    if(icon){DWORD_PTR ignored; SendMessageTimeoutW(mirrorWindow,WM_SETICON,ICON_BIG,(LPARAM)icon,SMTO_ABORTIFHUNG,500,&ignored); SendMessageTimeoutW(mirrorWindow,WM_SETICON,ICON_SMALL,(LPARAM)icon,SMTO_ABORTIFHUNG,500,&ignored);}
     /* Large and compact portrait modes fit the real device aspect ratio to the monitor.
        Do not overlay the launcher with a second top-level window. */
     if(mirrorMode!=1 && mirrorMode!=4){mirrorArranged=TRUE;if(mirrorMode==2 || !mirrorControls) ShowWindow(launcher,SW_MINIMIZE);return;}
@@ -561,6 +563,96 @@ static BOOL draw_button(DRAWITEMSTRUCT *d) {
     }
     return TRUE;
 }
+/* Dashboard view is independent of the phone's scrcpy display mode. */
+#define DASH_VIEW 149
+static HWND dashboard;
+static HHOOK dashboardHook;
+static BOOL fullView, layoutReady, viewChanging;
+static LONG_PTR normalStyle;
+static WINDOWPLACEMENT savedPlacement={sizeof(WINDOWPLACEMENT)};
+static RECT baseClient;
+static struct {HWND child; RECT rect;} layout[80];
+static unsigned layoutCount;
+static BOOL CALLBACK capture_layout(HWND child,LPARAM arg){
+    HWND w=(HWND)arg;
+    if(GetParent(child)!=w || layoutCount>=ARRAYSIZE(layout))return TRUE;
+    RECT r;GetWindowRect(child,&r);MapWindowPoints(NULL,w,(POINT*)&r,2);
+    wchar_t cls[32];GetClassNameW(child,cls,ARRAYSIZE(cls));
+    if(wcscmp(cls,L"ComboBox")==0){
+        RECT dropped;
+        if(SendMessageW(child,CB_GETDROPPEDCONTROLRECT,0,(LPARAM)&dropped))
+            r.bottom=r.top+dropped.bottom-dropped.top;
+    }
+    layout[layoutCount].child=child;layout[layoutCount++].rect=r;
+    return TRUE;
+}
+static void resize_dashboard(HWND w){
+    if(!layoutReady || IsIconic(w))return;
+    RECT r;GetClientRect(w,&r);
+    int x=r.right,y=r.bottom;
+    if(x<1||y<1||baseClient.right<1||baseClient.bottom<1)return;
+    for(unsigned i=0;i<layoutCount;i++){
+        RECT a=layout[i].rect;
+        int l=MulDiv(a.left,x,baseClient.right),t=MulDiv(a.top,y,baseClient.bottom);
+        int right=MulDiv(a.right,x,baseClient.right),bottom=MulDiv(a.bottom,y,baseClient.bottom);
+        SetWindowPos(layout[i].child,NULL,l,t,right-l,bottom-t,SWP_NOZORDER|SWP_NOACTIVATE);
+    }
+    InvalidateRect(w,NULL,TRUE);
+}
+static void save_dashboard_mode(DWORD mode){
+    RegSetKeyValueW(HKEY_CURRENT_USER,settings,L"DashboardView",REG_DWORD,&mode,sizeof(mode));
+}
+static void toggle_dashboard(HWND w){
+    if(!layoutReady || viewChanging)return;
+    viewChanging=TRUE;
+    if(!fullView){
+        MONITORINFO mi={sizeof(mi)};
+        if(!GetMonitorInfoW(MonitorFromWindow(w,MONITOR_DEFAULTTONEAREST),&mi) || !GetWindowPlacement(w,&savedPlacement)){viewChanging=FALSE;return;}
+        normalStyle=GetWindowLongPtrW(w,GWL_STYLE);
+        if(IsZoomed(w))ShowWindow(w,SW_RESTORE);
+        fullView=TRUE;
+        SetWindowLongPtrW(w,GWL_STYLE,normalStyle & ~(LONG_PTR)(WS_CAPTION|WS_THICKFRAME|WS_SYSMENU|WS_MINIMIZEBOX|WS_MAXIMIZEBOX));
+        SetWindowPos(w,NULL,mi.rcMonitor.left,mi.rcMonitor.top,mi.rcMonitor.right-mi.rcMonitor.left,mi.rcMonitor.bottom-mi.rcMonitor.top,SWP_NOZORDER|SWP_FRAMECHANGED|SWP_NOACTIVATE);
+    }else{
+        fullView=FALSE;
+        SetWindowLongPtrW(w,GWL_STYLE,normalStyle);
+        SetWindowPos(w,NULL,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOZORDER|SWP_FRAMECHANGED|SWP_NOACTIVATE);
+        SetWindowPlacement(w,&savedPlacement);
+    }
+    SetDlgItemTextW(w,DASH_VIEW,fullView?tr(L"Exit fullscreen (Esc)",L"Vollbild verlassen (Esc)"):tr(L"Fullscreen (F11)",L"Vollbild (F11)"));
+    resize_dashboard(w);
+    save_dashboard_mode(fullView?2:IsZoomed(w)?1:0);
+    viewChanging=FALSE;
+}
+static LRESULT CALLBACK dashboard_keys(int code,WPARAM wp,LPARAM lp){
+    if(code==MSGF_DIALOGBOX && dashboard){
+        MSG *m=(MSG*)lp;
+        if(m->message==WM_KEYDOWN && (m->hwnd==dashboard || IsChild(dashboard,m->hwnd))){
+            if(m->wParam==VK_F11 || (m->wParam==VK_ESCAPE && fullView)){
+                if(!(m->lParam & (1L<<30)))PostMessageW(dashboard,WM_COMMAND,DASH_VIEW,0);
+                return 1;
+            }
+        }
+    }
+    return CallNextHookEx(dashboardHook,code,wp,lp);
+}
+static void init_dashboard(HWND w){
+    dashboard=w;GetClientRect(w,&baseClient);
+    RECT b={505,12,646,37};MapDialogRect(w,&b);
+    HWND button=CreateWindowExW(0,L"BUTTON",tr(L"Fullscreen (F11)",L"Vollbild (F11)"),WS_CHILD|WS_VISIBLE|WS_TABSTOP|BS_PUSHBUTTON,b.left,b.top,b.right-b.left,b.bottom-b.top,w,(HMENU)(INT_PTR)DASH_VIEW,GetModuleHandleW(NULL),NULL);
+    if(button)SendMessageW(button,WM_SETFONT,SendMessageW(GetDlgItem(w,104),WM_GETFONT,0,0),TRUE);
+    /* Keep header labels clear of the new view button. */
+    for(int id=107;id<=112;id+=5){
+        HWND h=GetDlgItem(w,id);RECT r;GetWindowRect(h,&r);MapWindowPoints(NULL,w,(POINT*)&r,2);
+        SetWindowPos(h,NULL,0,0,b.left-r.left-8,r.bottom-r.top,SWP_NOMOVE|SWP_NOZORDER|SWP_NOACTIVATE);
+    }
+    EnumChildWindows(w,capture_layout,(LPARAM)w);
+    layoutReady=TRUE;
+    SetWindowLongPtrW(w,GWL_STYLE,GetWindowLongPtrW(w,GWL_STYLE)|WS_THICKFRAME|WS_MAXIMIZEBOX);
+    SetWindowPos(w,NULL,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOZORDER|SWP_FRAMECHANGED);
+    dashboardHook=SetWindowsHookExW(WH_MSGFILTER,dashboard_keys,NULL,GetCurrentThreadId());
+    if(!backgroundStart)PostMessageW(w,WM_APP+15,0,0);
+}
 static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     (void)lp;
     if (msg==WM_INITDIALOG) {
@@ -586,7 +678,29 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         DWORD language=PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_GERMAN?1:0;
         size=sizeof(value);
         if (RegGetValueW(HKEY_CURRENT_USER,settings,L"GermanUI",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) language=value;
-        german=language!=0; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"KeepControls",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) mirrorControls=value!=0; CheckDlgButton(w,127,mirrorControls?BST_CHECKED:BST_UNCHECKED); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=4) mirrorMode=(int)value; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"VideoProfile",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=3) videoProfile=(int)value; size=sizeof(value); forwardAudio=RegGetValueW(HKEY_CURRENT_USER,settings,L"ForwardAudio",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,145,forwardAudio?BST_CHECKED:BST_UNCHECKED); localize(w); SendDlgItemMessageW(w,118,EM_LIMITTEXT,255,0); SendDlgItemMessageW(w,147,EM_LIMITTEXT,31,0); size=sizeof(value); usbAuto=RegGetValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,140,usbAuto?BST_CHECKED:BST_UNCHECKED); SetTimer(w,3,2000,NULL); CheckDlgButton(w,141,startup_enabled()?BST_CHECKED:BST_UNCHECKED); size=sizeof(value); trayEnabled=RegGetValueW(HKEY_CURRENT_USER,settings,L"MinimizeToTray",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,142,trayEnabled?BST_CHECKED:BST_UNCHECKED); taskbarCreated=RegisterWindowMessageW(L"TaskbarCreated"); if(trayEnabled)trayAdded=tray_icon(w,NIM_ADD); refresh(w); if(backgroundStart)PostMessageW(w,WM_APP+14,0,0); return TRUE;
+        german=language!=0; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"KeepControls",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS) mirrorControls=value!=0; CheckDlgButton(w,127,mirrorControls?BST_CHECKED:BST_UNCHECKED); EnableWindow(GetDlgItem(w,128),FALSE); EnableWindow(GetDlgItem(w,129),FALSE); size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"MirrorMode",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=4) mirrorMode=(int)value; size=sizeof(value); if(RegGetValueW(HKEY_CURRENT_USER,settings,L"VideoProfile",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value<=3) videoProfile=(int)value; size=sizeof(value); forwardAudio=RegGetValueW(HKEY_CURRENT_USER,settings,L"ForwardAudio",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,145,forwardAudio?BST_CHECKED:BST_UNCHECKED); localize(w); SendDlgItemMessageW(w,118,EM_LIMITTEXT,255,0); SendDlgItemMessageW(w,147,EM_LIMITTEXT,31,0); size=sizeof(value); usbAuto=RegGetValueW(HKEY_CURRENT_USER,settings,L"UsbAutoOpen",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,140,usbAuto?BST_CHECKED:BST_UNCHECKED); SetTimer(w,3,2000,NULL); CheckDlgButton(w,141,startup_enabled()?BST_CHECKED:BST_UNCHECKED); size=sizeof(value); trayEnabled=RegGetValueW(HKEY_CURRENT_USER,settings,L"MinimizeToTray",RRF_RT_REG_DWORD,NULL,&value,&size)==ERROR_SUCCESS && value!=0; CheckDlgButton(w,142,trayEnabled?BST_CHECKED:BST_UNCHECKED); taskbarCreated=RegisterWindowMessageW(L"TaskbarCreated"); if(trayEnabled)trayAdded=tray_icon(w,NIM_ADD); refresh(w); init_dashboard(w); if(backgroundStart)PostMessageW(w,WM_APP+14,0,0); return TRUE;
+    }
+    if(msg==WM_APP+15){
+        DWORD mode=0,size=sizeof(mode);
+        RegGetValueW(HKEY_CURRENT_USER,settings,L"DashboardView",RRF_RT_REG_DWORD,NULL,&mode,&size);
+        if(mode==1)ShowWindow(w,SW_MAXIMIZE);
+        else if(mode==2)toggle_dashboard(w);
+        return TRUE;
+    }
+    if(msg==WM_GETMINMAXINFO && layoutReady && !fullView){
+        MINMAXINFO *m=(MINMAXINFO*)lp;
+        RECT r=baseClient;AdjustWindowRectEx(&r,(DWORD)GetWindowLongPtrW(w,GWL_STYLE),FALSE,(DWORD)GetWindowLongPtrW(w,GWL_EXSTYLE));
+        MONITORINFO mi={sizeof(mi)};
+        int width=r.right-r.left,height=r.bottom-r.top;
+        if(GetMonitorInfoW(MonitorFromWindow(w,MONITOR_DEFAULTTONEAREST),&mi)){
+            int aw=mi.rcWork.right-mi.rcWork.left,ah=mi.rcWork.bottom-mi.rcWork.top;
+            if(width>aw)width=aw;if(height>ah)height=ah;
+        }
+        m->ptMinTrackSize.x=width;m->ptMinTrackSize.y=height;return TRUE;
+    }
+    if(msg==WM_SIZE && layoutReady && wp!=SIZE_MINIMIZED){
+        resize_dashboard(w);
+        if(!fullView && !viewChanging && IsWindowVisible(w))save_dashboard_mode(wp==SIZE_MAXIMIZED?1:0);
     }
     if(msg==WM_APP+14){
         if(trayEnabled && trayAdded)ShowWindow(w,SW_HIDE);
@@ -628,9 +742,9 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     if (msg==WM_ERASEBKGND && backgroundBrush && headerBrush) {
         HDC dc=(HDC)wp; RECT r; GetClientRect(w,&r);
         FillRect(dc,&r,backgroundBrush);
-        RECT header={0,0,660,48}; MapDialogRect(w,&header); header.right=r.right;
+        RECT header={0,0,660,48}; MapDialogRect(w,&header); header.right=r.right; if(layoutReady)header.bottom=MulDiv(header.bottom,r.bottom,baseClient.bottom);
         FillRect(dc,&header,headerBrush);
-        RECT accent={0,48,660,50};MapDialogRect(w,&accent);accent.right=r.right;
+        RECT accent={0,48,660,50};MapDialogRect(w,&accent);accent.right=r.right; if(layoutReady){accent.top=MulDiv(accent.top,r.bottom,baseClient.bottom);accent.bottom=MulDiv(accent.bottom,r.bottom,baseClient.bottom);}
         HBRUSH blue=CreateSolidBrush(RGB(37,99,235));if(blue){FillRect(dc,&accent,blue);DeleteObject(blue);}
         return TRUE;
     }
@@ -654,6 +768,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         else if(IsIconic(mirrorWindow)) ShowWindow(mirrorWindow,SW_RESTORE);
     }
     if (msg==WM_DESTROY) {
+        if(dashboardHook)UnhookWindowsHookEx(dashboardHook); dashboardHook=NULL; dashboard=NULL; layoutReady=FALSE;
         if(headingFont) DeleteObject(headingFont);
         if(backgroundBrush) DeleteObject(backgroundBrush);
         if(headerBrush) DeleteObject(headerBrush);
@@ -662,11 +777,13 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     }
     if (msg==WM_COMMAND) {
         switch (LOWORD(wp)) {
+        case DASH_VIEW: toggle_dashboard(w); return TRUE;
         case 110: case 111: {
             german=LOWORD(wp)==111;
             DWORD value=german?1:0;
             RegSetKeyValueW(HKEY_CURRENT_USER,settings,L"GermanUI",REG_DWORD,&value,sizeof(value));
             localize(w);
+            SetDlgItemTextW(w,DASH_VIEW,fullView?tr(L"Exit fullscreen (Esc)",L"Vollbild verlassen (Esc)"):tr(L"Fullscreen (F11)",L"Vollbild (F11)"));
             if (!session) refresh(w);
             return TRUE;
         }
@@ -738,7 +855,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         }
         case 102: case 103: launch(w,LOWORD(wp)==103); if(session){usbAttempted=TRUE;usbAbsentSamples=0;} return TRUE;
         case 104: ShellExecuteW(w,L"open",tr(L"https://marcelmolitor.github.io/android-desk/?lang=en",L"https://marcelmolitor.github.io/android-desk/de.html?lang=de"),NULL,NULL,SW_SHOWNORMAL); return TRUE;
-        case IDCANCEL: SendMessageW(w,WM_CLOSE,0,0); return TRUE;
+        case IDCANCEL: if(fullView)toggle_dashboard(w);else SendMessageW(w,WM_CLOSE,0,0); return TRUE;
         }
     }
     if(msg==WM_TIMER && wp==3){poll_usb(w);return TRUE;}
