@@ -5,6 +5,7 @@ on:
     paths:
       - '**.html'
       - 'sitemap.xml'
+      - 'sitemap-research.xml'
       - 'scripts/audit_research_website.py'
       - 'scripts/mission-control.mjs'
       - 'research/knowledge-registry/README.md'
@@ -15,6 +16,7 @@ on:
     paths:
       - '**.html'
       - 'sitemap.xml'
+      - 'sitemap-research.xml'
       - 'scripts/audit_research_website.py'
       - 'scripts/mission-control.mjs'
       - 'research/knowledge-registry/README.md'
