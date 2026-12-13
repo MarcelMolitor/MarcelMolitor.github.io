@@ -157,3 +157,21 @@ jobs:
           path: source-metadata/
           retention-days: 1
           if-no-files-found: error
+  platform_reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch public probe and mouse transcript references
+        run: |
+          mkdir reference
+          cd reference
+          curl -fsSL --retry 2 https://bioconductor.org/packages/release/data/annotation/src/contrib/htmg430pmprobe_2.18.0.tar.gz -o probes.tar.gz
+          curl -fsSL --retry 2 https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M37/gencode.vM37.transcripts.fa.gz -o transcripts.fa.gz
+          sha256sum *.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: platform-reference
+          path: reference/
+          retention-days: 1
+          if-no-files-found: error
