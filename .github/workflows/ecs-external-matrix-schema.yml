@@ -115,3 +115,64 @@ jobs:
               print(f"{kind}: source={url} bytes={len(raw)} sha256={hashlib.sha256(raw).hexdigest()} retrieved_utc={datetime.now(timezone.utc).isoformat()} integrity=pass", flush=True)
           print("SOURCE_DOWNLOAD_GATE=PASS; no biological inference; no source files or analysis outputs uploaded.")
           PY
+  clsa_source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify public CLSA source availability and integrity only
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, hashlib, re, gzip, tempfile
+          from html.parser import HTMLParser
+          from pathlib import Path
+          base = "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90199001-GCST90200000/GCST90199912/"
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "a":
+                      self.links.extend(v for k,v in attrs if k == "href" and v)
+          def open_url(url):
+              return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"MOLITOR-Research-source-audit/1.0"}), timeout=45)
+          with open_url(base) as r:
+              html = r.read(1000001)
+          assert len(html) <= 1000000
+          parser = Links()
+          parser.feed(html.decode("utf-8"))
+          names = sorted({urllib.parse.unquote(x) for x in parser.links if re.fullmatch(r"[A-Za-z0-9_.-]+", x) and x not in (".","..")})
+          print("Public source listing:", names)
+          meta = [x for x in names if x.endswith("-meta.yaml")]
+          assert len(meta) == 1, "metadata file missing or ambiguous"
+          with open_url(base + meta[0]) as r:
+              metadata = r.read(1000001)
+          assert len(metadata) <= 1000000
+          md5 = re.search(rb"(?im)^\s*(?:md5sum|md5|checksum)\s*:\s*['\"]?([a-f0-9]{32})", metadata)
+          assert md5, "declared MD5 missing"
+          candidates = [x for x in names if x.endswith((".tsv.gz",".txt.gz",".csv.gz"))]
+          exact = meta[0].removesuffix("-meta.yaml")
+          if exact in candidates:
+              candidates = [exact]
+          assert len(candidates) == 1, "summary file missing or ambiguous"
+          name = candidates[0]
+          with tempfile.TemporaryDirectory() as d:
+              p = Path(d)/name
+              h = hashlib.sha256()
+              m = hashlib.md5()
+              size = 0
+              with open_url(base+name) as r, p.open("wb") as f:
+                  while chunk := r.read(1048576):
+                      size += len(chunk)
+                      assert size <= 250000000, "download size limit exceeded"
+                      h.update(chunk)
+                      m.update(chunk)
+                      f.write(chunk)
+              assert size and m.hexdigest().lower() == md5.group(1).decode().lower(), "MD5 mismatch"
+              with gzip.open(p,"rb") as f:
+                  assert f.readline(1000000).strip(), "empty header"
+              print(f"Source integrity pass: {name}; bytes={size}; sha256={h.hexdigest()}; declared MD5 matched")
+          print("CLSA_SOURCE_GATE=PASS; no association values extracted or uploaded")
+          PY
