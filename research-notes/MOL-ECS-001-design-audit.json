@@ -1,0 +1,143 @@
+{
+  "scope": "Design metadata only. Meningitis elapsed time proxy is not independently assigned exposure duration. No fitted biological effects. Coefficients depend on reference coding; rank and triple contrast identifiability do not.",
+  "results": {
+    "complete_factorial_reference": {
+      "distinct_cells": 8,
+      "rank": 8,
+      "parameters": 8,
+      "estimable_coefficients": {
+        "intercept": true,
+        "A": true,
+        "S": true,
+        "T": true,
+        "A:S": true,
+        "A:T": true,
+        "S:T": true,
+        "A:S:T": true
+      },
+      "missing_cells": []
+    },
+    "GSE60903_unstimulated_vs_LPS_IFNg_no_ligand": {
+      "distinct_cells": 2,
+      "rank": 2,
+      "parameters": 8,
+      "estimable_coefficients": {
+        "intercept": true,
+        "A": false,
+        "S": true,
+        "T": false,
+        "A:S": false,
+        "A:T": false,
+        "S:T": false,
+        "A:S:T": false
+      },
+      "missing_cells": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "Glia_2026_JWH133_vs_vehicle_fixed_1h": {
+      "distinct_cells": 4,
+      "rank": 4,
+      "parameters": 8,
+      "estimable_coefficients": {
+        "intercept": true,
+        "A": true,
+        "S": true,
+        "T": false,
+        "A:S": true,
+        "A:T": false,
+        "S:T": false,
+        "A:S:T": false
+      },
+      "missing_cells": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "Meningitis_2020_infected_cytokine_illustrative_elapsed_time_proxy": {
+      "distinct_cells": 4,
+      "rank": 4,
+      "parameters": 8,
+      "estimable_coefficients": {
+        "intercept": false,
+        "A": false,
+        "S": false,
+        "T": false,
+        "A:S": false,
+        "A:T": false,
+        "S:T": false,
+        "A:S:T": false
+      },
+      "missing_cells": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  "assertions": "passed"
+}
