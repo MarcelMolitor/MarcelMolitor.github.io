@@ -126,6 +126,22 @@
       "verification_status": "pending",
       "license_status": "review_required",
       "peer_reviewed": false
+    },
+    {
+      "id": "MOL-PUB-007",
+      "title": "CB2 and GPR55 activity in microglia: research-phase closeout",
+      "label_en": "MOL-ECS-002 · CB2 and GPR55 activity in microglia",
+      "label_de": "MOL-ECS-002 · CB2- und GPR55-Aktivität in Mikroglia",
+      "creator": "Marcel Molitor",
+      "orcid": "https://orcid.org/0009-0001-4573-3131",
+      "type": "report",
+      "report_url": "https://marcelmolitor.github.io/research-notes/mol-ecs-002-abschlussbericht.html?lang=en#en",
+      "report_url_de": "https://marcelmolitor.github.io/research-notes/mol-ecs-002-abschlussbericht.html?lang=de#de",
+      "report_date": "2026-12-16",
+      "publication_status": "exploratory website report",
+      "verification_status": "pending",
+      "license_status": "review_required",
+      "peer_reviewed": false
     }
   ]
 }

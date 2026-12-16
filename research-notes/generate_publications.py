@@ -13,6 +13,10 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 SUMMARIES = {
+    "MOL-PUB-007": [
+        "Konsolidierter Forschungsphasenabschluss mit Evidenz, Gegenbefunden und statistischer Modellierung; biologische Validierung offen.",
+        "Consolidated research-phase closeout with evidence, counterevidence and statistical modeling; biological validation outstanding."
+    ],
     "MOL-PUB-001": [
         "Register explorativer Hypothesen und Literaturhinweise zum Endocannabinoid-System; keine validierten Befunde.",
         "Register of exploratory hypotheses and literature notes on the endocannabinoid system; not validated findings."
