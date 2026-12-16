@@ -104,9 +104,10 @@
       "creator": "Marcel Molitor",
       "orcid": "https://orcid.org/0009-0001-4573-3131",
       "type": "report",
-      "report_url": "https://marcelmolitor.github.io/ecs-hypothesen/ecs-enzyme-codetection-cross-dataset-report.md",
-      "report_date": null,
-      "publication_status": "draft report",
+      "report_url": "https://marcelmolitor.github.io/research-notes/napepld-faah-abschlussbericht.html",
+      "report_url_de": "https://marcelmolitor.github.io/research-notes/napepld-faah-abschlussbericht-de.html",
+      "report_date": "2026-12-16",
+      "publication_status": "Descriptive investigation concluded; biological corroboration outstanding",
       "verification_status": "pending",
       "license_status": "review_required",
       "peer_reviewed": false
