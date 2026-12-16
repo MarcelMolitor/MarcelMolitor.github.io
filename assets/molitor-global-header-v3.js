@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const path = location.pathname;
-  if (/^\/ecs-(wissensatlas|tonus-check)(?:\/|$)/i.test(path) && path !== '/ecs-wissensatlas/en.html') return;
+  if (/^\/ecs-wissensatlas(?:\/|$)/i.test(path)) return;
   const onHome=/^\/(?:index\.html|de\.html)?$/.test(path);
   if (document.getElementById('molitor-corporate-header')) return;
   const css = `
@@ -187,7 +187,7 @@ body.mch-layout>footer>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
 body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-width:100%}
 }
 `;
-  const legacy = Array.from(document.querySelectorAll('.mr-global-header,.molitor-identity,.research-network-brand,.molitor-lang-fallback'));
+  const legacy = Array.from(document.querySelectorAll('.mr-global-header,.molitor-identity,.molitor-lang-fallback'));
   const current = () => document.documentElement.lang.toLowerCase().startsWith('de') ? 'de' : 'en';
   const normPath = p => p.replace(/index\.html$/,'').replace(/\/$/,'');
   const samePage = url => {try{return normPath(new URL(url,location.href).pathname)===normPath(path)}catch{return false}};
@@ -243,8 +243,7 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
       const same=code===locale;
       if(same){a.href=location.href;}else{
         const target=new URL(alt[code]||(code==='de'?'/de.html':'/'),location.href);
-        new URLSearchParams(location.search).forEach((value,key)=>{if(key!=='lang')target.searchParams.set(key,value)});
-        if(location.hash)target.hash=location.hash;
+        if(alt[code]){new URLSearchParams(location.search).forEach((value,key)=>{if(key!=='lang')target.searchParams.set(key,value)});if(location.hash)target.hash=location.hash;}
         a.href=target.href;
       }
       if(same)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
@@ -268,8 +267,8 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
   const style=document.createElement('style');style.id='molitor-corporate-header-style';style.textContent=css;document.head.append(style);
   // Research, profile and informational pages share the homepage's editorial design.
   // Readers, interactive applications and their local dark modes retain application styling.
-  const editorial = !onHome && (path === '/ecs-wissensatlas/en.html' || /^\/(?:research-notes|research-fields|ueber-mich|hilfe|social|archiv)\//.test(path) ||
-    /^\/ecs-(?:evidenzatlas|hypothesen|signalwege|rezeptorenkarte|lipidnetz|bioinformatik|forschungslabor|food-atlas)\//.test(path) ||
+  const editorial = !onHome && (/^\/(?:research-notes|research-fields|ueber-mich|hilfe|social|archiv)\//.test(path) ||
+    /^\/ecs-(?:evidenzatlas|hypothesen|signalwege|rezeptorenkarte|lipidnetz|bioinformatik|forschungslabor|food-atlas|tonus-check|cryo-em-lab)\//.test(path) ||
     /^\/ecs-lesereihe\/(?:index\.html|en\.html)?$/.test(path) ||
     /^\/(?:impressum|datenschutz)\.html$/.test(path) ||
     /^\/(?:downloads|global|shop)\//.test(path) ||
@@ -292,9 +291,8 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
     if(topHero?.parentElement===body&&!topHero.matches('.mr-global-header,.molitor-identity'))topHero.classList.add('mch-content-width');
   }
   if(editorial){
-    const light=window.matchMedia('(prefers-color-scheme: light)');
-    const syncEditorial=()=>document.body.classList.toggle('mch-editorial',light.matches);
-    syncEditorial();light.addEventListener?.('change',syncEditorial);
+    // Keep the editorial website light independently of OS preferences.
+    document.body.classList.add('mch-editorial');
     const heading=document.querySelector('h1');
     const hero=heading?.closest('.hero,.mr-page-hero,.research-hero,.books-hero,.mr-contact-hero,.mr-calculator-hero,header');
     if(hero&&!hero.matches('.mr-global-header,.molitor-identity')&&!hero.querySelector('table,canvas,form'))hero.classList.add('mch-hero');
@@ -378,7 +376,7 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
     const legal=el('div','mcf-legal');legal.append(el('span','','© '+new Date().getFullYear()+' Marcel Molitor'),a(de?'Impressum':'Legal notice','/impressum.html'),a(de?'Datenschutz':'Privacy',de?'/datenschutz.html':'/datenschutz.html#english'),a(de?'Zurück nach oben ↑':'Back to top ↑','#'));
     wrap.append(cols,legal);f.replaceChildren(wrap);
     // Replace only the old global footer, never scientific citations or local notes.
-    for(const old of document.querySelectorAll('.mr-site-end'))suppress(old);
+    for(const old of document.querySelectorAll('.mr-site-end,.tonus-footer'))suppress(old);
     fitMasthead();
   }
   renderCorporateFooter();
