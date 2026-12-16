@@ -163,6 +163,24 @@
       "verification_status": "pending",
       "license_status": "review_required",
       "peer_reviewed": false
+    },
+    {
+      "id": "MOL-ECS-001",
+      "title": "MOL-ECS-001: CB2, cell state and intervention duration — consolidated research closeout",
+      "label_en": "MOL-ECS-001 · CB2, cell state and intervention duration",
+      "label_de": "MOL-ECS-001 · CB2, Zellzustand und Interventionsdauer",
+      "creator": "Marcel Molitor",
+      "orcid": "https://orcid.org/0009-0001-4573-3131",
+      "type": "report",
+      "report_url": "https://marcelmolitor.github.io/research-notes/mol-ecs-001-abschlussbericht.html?lang=en#validation-addendum-en",
+      "report_url_de": "https://marcelmolitor.github.io/research-notes/mol-ecs-001-abschlussbericht.html?lang=de#validation-addendum-de",
+      "report_date": "2026-12-16",
+      "publication_status": "Secondary research complete; hypothesis partly supported; experimental validation outstanding",
+      "verification_status": "pending",
+      "license_status": "review_required",
+      "peer_reviewed": false,
+      "validation_protocol_url": "https://marcelmolitor.github.io/research-notes/mol-ecs-001-validierungsprotokolle.html?lang=en",
+      "validation_protocol_url_de": "https://marcelmolitor.github.io/research-notes/mol-ecs-001-validierungsprotokolle.html?lang=de"
     }
   ]
 }
