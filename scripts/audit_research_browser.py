@@ -47,6 +47,11 @@ MOL_ECS_002_REPORT = "/research-notes/mol-ecs-002-abschlussbericht.html"
 MOL_ECS_002_REPORT_PAGES = [MOL_ECS_002_REPORT+"?lang="+lang+"#"+lang
                             for lang in ("de", "en")]
 PAGES += MOL_ECS_002_REPORT_PAGES
+NAPEPLD_FAAH_REPORT_PAGES = {
+    "de": "/research-notes/napepld-faah-abschlussbericht-de.html",
+    "en": "/research-notes/napepld-faah-abschlussbericht.html",
+}
+PAGES += list(NAPEPLD_FAAH_REPORT_PAGES.values())
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844},
              "compact": {"width": 320, "height": 720}}
@@ -606,6 +611,52 @@ async def main():
                             errors.append("Integrated result navigation mismatch")
                         await page.evaluate("()=>history.replaceState(null,'',location.pathname+location.search)")
                         await page.locator("#open-research-data > summary").click()
+                    if path in NAPEPLD_FAAH_REPORT_PAGES.values():
+                        lang = "de" if path == NAPEPLD_FAAH_REPORT_PAGES["de"] else "en"
+                        other = "en" if lang == "de" else "de"
+                        from urllib.parse import urlparse
+                        async def check_enzyme_report(active):
+                            if await page.locator("html").get_attribute("lang") != active:
+                                errors.append("MOL-PUB-005 document language mismatch")
+                            main = page.locator("#mr-report-content")
+                            await main.locator("h1").wait_for(state="visible", timeout=5000)
+                            if "NAPEPLD" not in await main.locator("h1").inner_text() or "FAAH" not in await main.locator("h1").inner_text():
+                                errors.append("MOL-PUB-005 title mismatch")
+                            rows = main.locator("table").first.locator("tbody tr")
+                            if await rows.count() != 8:
+                                errors.append("MOL-PUB-005 result table incomplete")
+                            elif "0.9289" not in await rows.first.inner_text():
+                                errors.append("MOL-PUB-005 primary result mismatch")
+                            if await page.evaluate("()=>document.documentElement.scrollWidth > innerWidth+4"):
+                                errors.append("MOL-PUB-005 horizontal page overflow")
+                            if device != "desktop":
+                                wraps = main.locator(".table-wrap")
+                                if not await wraps.count() or not await wraps.first.evaluate("(e)=>e.scrollWidth>e.clientWidth && ['auto','scroll'].includes(getComputedStyle(e).overflowX)"):
+                                    errors.append("MOL-PUB-005 mobile result table not scrollable")
+                            if await main.locator('a[href="/research-notes/napepld-faah-abschlussbericht-de-en.md"]').count() != 1:
+                                errors.append("MOL-PUB-005 full source link missing")
+                        await check_enzyme_report(lang)
+                        await page.screenshot(path=str(OUT / f"mol-pub-005-{device}-{lang}.png"),
+                                              timeout=10000, animations="disabled")
+                        switch = page.locator('#molitor-corporate-header .mch-language a[hreflang="'+other+'"]')
+                        dest = await switch.get_attribute("href")
+                        if not dest or urlparse(dest).path != NAPEPLD_FAAH_REPORT_PAGES[other]:
+                            errors.append("MOL-PUB-005 corporate language link mismatch")
+                        else:
+                            # The audit intentionally routes public-site URLs to local copies.
+                            await page.goto(BASE + NAPEPLD_FAAH_REPORT_PAGES[other], wait_until="domcontentloaded")
+                            await check_enzyme_report(other)
+                        catalog = "/research-notes/publications-de.html" if lang == "de" else "/research-notes/publications.html"
+                        await page.goto(BASE + catalog + "#MOL-PUB-005", wait_until="domcontentloaded")
+                        card = page.locator("#MOL-PUB-005")
+                        if await card.count() != 1:
+                            errors.append("MOL-PUB-005 catalogue entry missing or duplicated")
+                        else:
+                            href = await card.locator("a").first.get_attribute("href")
+                            if not href or urlparse(href).path != path:
+                                errors.append("MOL-PUB-005 catalogue report URL mismatch")
+                        await page.goto(BASE + path, wait_until="domcontentloaded")
+                        print("MOL-PUB-005", device, lang, "errors:", len(errors))
                     if path in MOL_ECS_002_REPORT_PAGES:
                         lang = "de" if "lang=de" in path else "en"
                         other = "en" if lang == "de" else "de"
