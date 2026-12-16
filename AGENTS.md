@@ -75,3 +75,7 @@ Owner approved: extend the existing four roles and existing publication-integrit
 
 ## MOLITOR-QA-2026-12-16 — five research roles
 The owner-approved five-role integration in research/strategic-masterplan-v9.2.md is binding and supersedes older four-role counts. Quality assurance performs distinct private audits of existing evidence, with findings handed to the responsible research role and strategic release owner. No duplicate analyses, public writes by QA, or claims of independent external review. Existing release receipt schema, mandatory reviewer roles and all scientific, privacy, rights and cost gates remain unchanged. Apply lean coordination to five roles, not extra polling. Personal assistant tasks are outside research. No additional research agents or schedule changes.
+
+
+## MRLS V1.0 — 2026-12-16
+Apply research/protocols/README.md (MRLS-01–09) to new analyses and material revisions, recording applicable evidence, failed/blocked checks and justified non-applicability within existing dossiers. QA audits distinct packages; the responsible role corrects defects. Preserve frozen protocols, existing release gates and historical records. No retroactive certification, extra scheduled work or paid resources.
