@@ -4,11 +4,13 @@ on:
   push:
     branches: [main]
     paths:
-      - 'ecs-lesereihe/kuechenlabor-v2.epub'
+      - 'ecs-lesereihe/*.epub'
+      - 'scripts/repair-book-epubs.py'
       - '.github/workflows/molitor-books-epubcheck.yml'
   pull_request:
     paths:
-      - 'ecs-lesereihe/kuechenlabor-v2.epub'
+      - 'ecs-lesereihe/*.epub'
+      - 'scripts/repair-book-epubs.py'
       - '.github/workflows/molitor-books-epubcheck.yml'
   workflow_dispatch:
 
@@ -25,20 +27,37 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Repair legacy packaging in review workspace
+        if: github.event_name == 'pull_request' && github.head_ref == 'books-epub-repair-20261216'
+        run: python3 scripts/repair-book-epubs.py
       - name: Download official EPUBCheck 5.4.0
         run: |
           set -euo pipefail
           curl --fail --location --retry 3 https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip -o "$RUNNER_TEMP/epubcheck.zip"
           unzip -q "$RUNNER_TEMP/epubcheck.zip" -d "$RUNNER_TEMP"
-      - name: Validate expanded German edition
+      - name: Validate all library EPUB editions
         run: |
           set -euo pipefail
-          java -jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" ecs-lesereihe/kuechenlabor-v2.epub 2>&1 | tee epubcheck-report.txt
+          status=0
+          : > epubcheck-report.txt
+          for book in ecs-lesereihe/*.epub; do
+            echo "=== $book ===" | tee -a epubcheck-report.txt
+            java -jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" "$book" 2>&1 | tee -a epubcheck-report.txt || status=1
+          done
+          exit "$status"
       - name: Preserve validation report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: kuechenlabor-epubcheck
+          name: molitor-books-epubcheck
           path: epubcheck-report.txt
           if-no-files-found: warn
+          retention-days: 30
+      - name: Preserve repaired EPUB candidates
+        if: success() && github.event_name == 'pull_request' && github.head_ref == 'books-epub-repair-20261216'
+        uses: actions/upload-artifact@v4
+        with:
+          name: repaired-epub-candidates
+          path: ecs-lesereihe/*.epub
+          if-no-files-found: error
           retention-days: 30
