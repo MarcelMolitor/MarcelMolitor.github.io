@@ -388,9 +388,18 @@ Der Dokumentationsfilter hilft beim Auffinden gut beschriebenen Materials. Volls
 - **GPR119:** G-Protein-gekoppelter Rezeptor, der durch bestimmte Lipidmediatoren aktiviert werden kann.
 - **Ki:** Hemmkonstante; ihre Bedeutung hängt vom jeweiligen Bindungs- oder Enzymmodell ab.
 - **IC50:** Konzentration, bei der unter bestimmten Versuchsbedingungen eine halbmaximale Hemmung beobachtet wird.
+- **EC50:** Konzentration, bei der unter definierten Bedingungen eine halbmaximale funktionelle Antwort beobachtet wird.
 - **Bioverfügbarkeit:** Bei systemisch wirkenden Arzneistoffen der Anteil einer verabreichten Menge, der unverändert den systemischen Kreislauf erreicht.
 - **Endpunkt:** Die im Versuch definierte Messgröße.
 - **PMID / DOI:** Kennungen zum Auffinden wissenschaftlicher Publikationen; keine Qualitätsnachweise.
+
+# Abschlusswerkstatt · Vom interessanten Befund zur belastbaren Aussage
+
+Stelle dir vor, eine Arbeit berichtet ein rezeptorbezogenes Signal nach Anwendung eines gereinigten Pflanzenstoffs an Zellen. Eine zweite Arbeit beschreibt eine Veränderung eines klinischen Fragebogens nach Verzehr eines Lebensmittels mit diesem Stoff. Belegen beide zusammen, dass das Lebensmittel den Fragebogenwert über genau diesen Rezeptor verändert?
+
+**Auflösung.** Nicht ohne weitere Evidenzschritte. Der Stoff muss das relevante Gewebe in geeigneter molekularer Form und Konzentration erreichen; die Rezeptorabhängigkeit muss geprüft werden; der klinische Effekt benötigt geeignete Vergleichsbedingungen und eine nachvollziehbare Verbindung zum vermuteten Mechanismus. Alternative Erklärungen bleiben möglich. Ein im Zellversuch vorgeschlagener Mechanismus ist nicht automatisch der Mechanismus einer Wirkung beim Menschen.
+
+Ordne für jedes künftige Lebensmittelprofil die Belege vier getrennten Fragen zu: chemisches Vorkommen, Exposition, zielstrukturspezifische Antwort und klinischer Endpunkt. Lasse unbelegte Schritte offen. Dokumentiere widersprüchliche Ergebnisse neben unterstützenden und erkenne gemeinsam genutzte Datensätze, bevor du unabhängige Bestätigungen zählst. Eine gute Forschungsfrage ist häufig das wertvollste Ergebnis.
 
 # Quellenregister
 
