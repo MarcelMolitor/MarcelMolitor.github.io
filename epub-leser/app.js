@@ -41,6 +41,8 @@
     { file: 'ecs-rezeptoren.epub', title: 'Die Rezeptoren der Zukunft', sub: 'GPR55, TRP-Kanäle und strukturelle Forschung', cover: 'c3' }
   ];
 var LIBRARY_EN = [{"file":"kuechenlabor-en.epub","title":"Kitchen Science Without a Lab","sub":"Twenty-five foods, research exercises and source links.","cover":"c1"},{"file":"gegenprobe-en.epub","title":"The Countercheck","sub":"Research cases and exercises for testing scientific hypotheses.","cover":"c2"},{"file":"bildatlas-en.epub","title":"From Pepper to the Hippocampus","sub":"Seven botanical and scientific illustrations with observation exercises.","cover":"c3"},{"file":"ecs-grundlagen-en.epub","title":"Understanding the Endocannabinoid System","sub":"Receptors, lipid messengers, signaling and genetic variation.","cover":"c1"},{"file":"ecs-darm-en.epub","title":"The Gut, Immunity and Endocannabinoids","sub":"The intestinal barrier, immunity and lipid transport.","cover":"c2"},{"file":"ecs-rezeptoren-en.epub","title":"Beyond CB1 and CB2","sub":"GPR55, TRP channels and structural research.","cover":"c3"}];
+LIBRARY_DE.push({file:'rs324420.epub',title:"rs324420 – Die Genetik von FAAH und Anandamid",sub:"Vom genetischen Buchstabenwechsel zur Enzymfunktion, Lipidbiologie und kritischen Bewertung von Humanstudien.",cover:'c1'});
+LIBRARY_EN.push({file:'rs324420-en.epub',title:"rs324420 – The Genetics of FAAH and Anandamide",sub:"From a single genetic letter change to enzyme function, lipid biology and critical appraisal of human studies.",cover:'c1'});
 var LIBRARY = englishUI ? LIBRARY_EN : LIBRARY_DE;
   var LIB_BASE = '/ecs-lesereihe/';
 
