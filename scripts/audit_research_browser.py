@@ -58,6 +58,68 @@ VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
 OUT = Path("browser-quality")
 BASE = "http://127.0.0.1:8000"
 
+# Regression: editorial text must remain readable regardless of OS theme.
+CONTRAST_REPORTS = ["/research-notes/gpr55-v23-c/index.html",
+                    "/research-notes/gpr55-v23-c/index-de.html",
+                    "/research-notes/cnr2-transcript-detection-report.html"]
+REPORT_CONTRAST_JS = r"""() => {
+    const rgb = s => s.match(/[\d.]+/g)?.map(Number) || [];
+    const luminance = a => a.slice(0,3).map(v => {
+        v /= 255; return v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4;
+    }).reduce((a,v,i) => a+v*[.2126,.7152,.0722][i],0);
+    function background(e) {
+        for (let n=e;n;n=n.parentElement) {
+            const s=getComputedStyle(n), a=rgb(s.backgroundColor);
+            if(s.backgroundImage!=="none") return null;
+            if(a.length===3 || a[3]===1) return a;
+            if(a.length===4 && a[3]>0) return null;
+        }
+        return [255,255,255];
+    }
+    let checked=0, failures=[];
+    for (const e of document.querySelectorAll('main h1,main h2,main h3,main p,main th,main td,main a,main li,main small,main code')) {
+        const s=getComputedStyle(e);
+        if(!e.getClientRects().length || e.closest('nav,footer,[hidden]') || !e.textContent.trim() || s.visibility!=="visible") continue;
+        const fg=rgb(s.color), bg=background(e);
+        if(!bg || fg.length<3 || (fg.length===4 && fg[3]<1)) continue;
+        const a=luminance(fg), b=luminance(bg), ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+        checked++;
+        if(ratio<4.5) failures.push({text:e.textContent.trim().slice(0,80),ratio});
+    }
+    return {checked, failures};
+}"""
+
+async def audit_report_contrast(browser, results):
+    for scheme in ("light", "dark"):
+        for device in ("desktop", "mobile"):
+            context = await browser.new_context(viewport=VIEWPORTS[device], color_scheme=scheme, reduced_motion="reduce")
+            async def local_only(route):
+                if route.request.url.startswith(BASE + "/"):
+                    await route.continue_()
+                else:
+                    await route.abort()
+            await context.route("**/*", local_only)
+            for path in CONTRAST_REPORTS:
+                page = await context.new_page()
+                errors = []
+                try:
+                    response = await page.goto(BASE + path, wait_until="domcontentloaded", timeout=20000)
+                    if not response or response.status >= 400:
+                        raise RuntimeError("Contrast test navigation failed")
+                    await page.locator("#molitor-corporate-header").wait_for(state="visible", timeout=5000)
+                    await page.locator("main h1:visible").first.wait_for(state="visible", timeout=5000)
+                    data = await page.evaluate(REPORT_CONTRAST_JS)
+                    if data["checked"] < 10:
+                        errors.append("Insufficient readable text samples")
+                    for item in data["failures"]:
+                        errors.append(f"Text contrast below 4.5:1 ({item['ratio']:.2f}): {item['text']}")
+                except Exception as exc:
+                    errors.append(str(exc))
+                finally:
+                    results.append({"path": path, "device": device + "-contrast-" + scheme, "errors": errors, "warnings": []})
+                    await page.close()
+            await context.close()
+
 async def main():
     OUT.mkdir(exist_ok=True)
     results = []
@@ -1042,6 +1104,7 @@ async def main():
                                     "navigation_timing": navigation_timing})
                     await page.close()
             await context.close()
+        await audit_report_contrast(browser, results)
         await browser.close()
     report = {"checks": results, "errors": sum(len(r["errors"]) for r in results),
               "warnings": sum(len(r["warnings"]) for r in results)}
