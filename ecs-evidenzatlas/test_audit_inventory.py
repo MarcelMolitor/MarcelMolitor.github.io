@@ -1,6 +1,6 @@
 """Regression tests for the editorial inventory parser (not scientific validity)."""
 import unittest
-from audit_inventory import Atlas, summarize
+from audit_inventory import Atlas, summarize, source_identifiers, source_integrity
 
 def parse(html):
     parser = Atlas()
@@ -29,6 +29,16 @@ class InventoryTests(unittest.TestCase):
 
     def test_empty_document(self):
         self.assertEqual(summarize(parse("<main></main>"))["records"], 0)
+
+
+    def test_internal_citation_integrity(self):
+        html = '<article id="pmid-123"><p>PMID 123 · DOI 10.1234/abc</p><a href="https://pubmed.ncbi.nlm.nih.gov/123/">Source</a></article>'
+        rows = source_identifiers(html)
+        self.assertTrue(source_integrity(rows, rows))
+        self.assertFalse(source_integrity(rows, source_identifiers(html.replace("10.1234/abc", "10.1234/xyz"))))
+        self.assertFalse(source_integrity(rows, source_identifiers(html.replace("PMID 123", "PMID 124"))))
+        self.assertFalse(source_integrity(rows, source_identifiers(html.replace("/123/", "/124/"))))
+        self.assertFalse(source_integrity(rows * 2, rows * 2))
 
 if __name__ == "__main__":
     unittest.main()
