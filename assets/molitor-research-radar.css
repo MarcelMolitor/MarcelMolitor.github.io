@@ -1,1 +1,43 @@
 body{margin:0;background:#f5f8fc;color:#142c46;font:16px/1.6 system-ui,sans-serif}main{width:min(1280px,calc(100% - 32px));margin:0 auto 32px;min-width:0}#ecs-news{background:white;border:1px solid #ccd9e8;border-radius:16px;padding:clamp(16px,3vw,32px);overflow-wrap:anywhere}#ecs-news *{box-sizing:border-box}#ecs-news h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:8px 0;color:#142c46}#ecs-news .research-mast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(12px,2vw,24px);background:#edf4fc;border-radius:12px}#ecs-news .research-mast svg{width:84px;flex:none;color:#176e68}#ecs-news .research-kicker{font-size:.75rem;letter-spacing:.07em;color:#176e68;font-weight:750}#ecs-news label{display:flex;flex-direction:column;gap:5px;font-weight:600;min-width:0!important}#ecs-news label:has(input[type=checkbox]){flex-direction:row;align-items:center;min-height:44px}#ecs-news :is(select,input:not([type=checkbox]),button){font:inherit;min-height:44px;max-width:100%;border:1px solid #8799ad;border-radius:9px;padding:8px 12px;color:#142c46;background:#fff}#ecs-news button:not(:disabled){cursor:pointer}#ecs-news button:hover:not(:disabled){background:#e5f5f2}#ecs-news button:disabled{opacity:.55}#ecs-news :is(a,button,input,select,summary):focus-visible{outline:3px solid #006a62;outline-offset:3px}#ecs-news a{color:#0755a4}#ecs-status{min-height:2em}#ecs-news .research-note,#ecs-news small,#ecs-news .research-id{color:#455b73;font-size:.875rem}#ecs-news .radar-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}#ecs-news .radar-metrics>div,.radar-chart,#radar-library{background:#f5f8fc;border:1px solid #ccd9e8;border-radius:12px;padding:14px}#ecs-news .radar-metrics strong{display:block;font-size:1.5rem;color:#176e68}#ecs-news .radar-metrics span{display:block;font-size:.85rem}#ecs-news .radar-chart h3{margin:0 0 12px;font-size:1rem}#ecs-news .radar-bar-row{display:grid;grid-template-columns:4em minmax(0,1fr) 2em;align-items:center;gap:8px;margin:5px 0}#ecs-news .radar-track{height:12px;background:#dce7f1;border-radius:6px;overflow:hidden}#ecs-news .radar-track>div{height:100%;background:#176e68;border-radius:6px}#radar-library{margin:16px 0}#ecs-news summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:650}#ecs-papers,#radar-saved-list{padding:0;list-style:none}#ecs-papers>li,#radar-saved-list>li{display:grid;gap:8px;border:1px solid #ccd9e8;border-radius:12px;padding:16px;margin:10px 0;min-width:0}#ecs-papers>li>a{font-weight:700;font-size:1.05rem}#ecs-news .radar-tags{display:flex;flex-wrap:wrap;gap:6px}#ecs-news .radar-tags>*{background:#edf4fc;color:#142c46;padding:3px 8px;border-radius:6px;font-size:.8rem}#ecs-news .radar-paper-actions{display:flex;flex-wrap:wrap;gap:8px}#ecs-news .radar-abstract{white-space:pre-line}#radar-saved-list button{justify-self:start}#radar-source-link{display:inline-flex;align-items:center;min-height:44px} .radar-fallback{padding:14px 16px;display:flex;flex-wrap:wrap;gap:14px;background:white;border-bottom:1px solid #ccd9e8}.radar-fallback a{color:#0755a4}.radar-footer{width:min(1280px,calc(100% - 32px));margin:20px auto;color:#455b73}.skip{position:absolute;left:8px;top:-100px;background:white;padding:10px;z-index:100}.skip:focus{top:8px}@media(max-width:600px){#ecs-news .research-mast svg{display:none}#ecs-news .radar-metrics{grid-template-columns:1fr}#radar-controls>label,#radar-extra>label{flex:1 1 100%!important}#ecs-news :is(select,input:not([type=checkbox])){width:100%}}
+/* Dedicated research radar — 2026-12-16 */
+body.radar-page main#content{width:min(1280px,calc(100% - 64px));margin:24px auto 40px}
+.radar-page #ecs-news{padding:clamp(16px,3vw,32px);border-top:3px solid var(--mr-blue,#1767bd);box-shadow:0 6px 24px #142c4609}
+.radar-page #ecs-news .research-mast{background:#edf4fc;align-items:center;padding:clamp(16px,3vw,28px)}
+.radar-page #ecs-news .research-mast h1{margin:.35rem 0;font-size:clamp(1.75rem,4vw,2.65rem);letter-spacing:-.025em}
+.radar-page .research-mast p{margin:8px 0 0;max-width:65ch;color:#455b73}
+.radar-page .radar-source-note{font-size:.875rem;color:#455b73;margin:12px 0 22px}
+.radar-page .radar-filter-panel{border:1px solid #ccd9e8;border-radius:12px;padding:clamp(12px,2vw,20px);background:#f5f8fc}
+.radar-page #ecs-news h2{font-size:1.2rem;line-height:1.3;margin:0 0 10px;color:#142c46}
+.radar-page #radar-controls,.radar-page #radar-extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin:12px 0 0}
+.radar-page #radar-extra{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+.radar-page #ecs-news :is(select,input:not([type=checkbox])){width:100%;background:#fff}
+.radar-page #ecs-news label{font-size:.875rem}
+.radar-page #radar-oa{width:18px;height:18px;flex:none;accent-color:#176e68}
+.radar-page .radar-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.radar-page #ecs-news #radar-refresh{background:#1767bd;color:#fff;border-color:#1767bd;font-weight:650}
+.radar-page #ecs-news #radar-refresh:hover{background:#124d90}
+.radar-page #ecs-status{margin:18px 0 4px;min-height:0;font-size:.9rem;color:#455b73}
+.radar-page #radar-results-context{margin:4px 0 12px}
+.radar-page #ecs-news .radar-metrics{margin:14px 0}
+.radar-page #ecs-news .radar-metrics>div{background:white;border-left:3px solid #176e68}
+.radar-page #ecs-news .radar-metrics strong{font-variant-numeric:tabular-nums;line-height:1.2}
+.radar-page .radar-utilities{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px}
+.radar-page #radar-library,.radar-page #radar-statistics{margin:0;min-width:0;background:#f5f8fc;border:1px solid #ccd9e8;border-radius:12px;padding:4px 14px}
+.radar-page #radar-statistics .radar-chart{padding:8px 0 12px;border:0;background:transparent}
+.radar-page .radar-results-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid #ccd9e8;padding-bottom:8px}
+.radar-page #ecs-news .radar-results-heading h2{margin:0}
+.radar-page #radar-source-link{font-size:.875rem}
+.radar-page #ecs-papers>li{padding:clamp(12px,2vw,20px);margin:12px 0;box-shadow:0 2px 6px #142c4608}
+.radar-page #ecs-papers>li>a{font-size:1.12rem;line-height:1.45;text-decoration-thickness:1px;text-underline-offset:3px}
+.radar-page #ecs-papers>li>small{font-size:.85rem}
+.radar-page #ecs-news button[aria-pressed=true]{background:#e5f5f2;border-color:#176e68;color:#12534e}
+.radar-page .radar-related{margin-top:24px;padding-top:20px;border-top:1px solid #ccd9e8}
+.radar-page .radar-related-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.radar-page .radar-related-links a{display:block;padding:14px;border:1px solid #ccd9e8;border-radius:10px;text-decoration:none;background:#f5f8fc}
+.radar-page .radar-related-links a:hover{border-color:#1767bd}
+.radar-page .radar-related-links strong,.radar-page .radar-related-links span{display:block}
+.radar-page .radar-related-links span{font-size:.875rem;color:#455b73;margin-top:4px}
+.radar-page .radar-footer{width:min(1280px,calc(100% - 64px))}
+@media(max-width:850px){.radar-page #radar-controls,.radar-page #radar-extra{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){body.radar-page main#content,.radar-page .radar-footer{width:calc(100% - 28px)}body.radar-page main#content{margin-top:14px}.radar-page #radar-controls,.radar-page #radar-extra,.radar-page .radar-utilities,.radar-page .radar-related-links{grid-template-columns:minmax(0,1fr)}.radar-page .radar-toolbar>*{flex:1 1 130px}.radar-page #ecs-news .radar-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.radar-page #ecs-news .radar-metrics>div{padding:8px 6px}.radar-page #ecs-news .radar-metrics strong{font-size:clamp(.95rem,4vw,1.3rem)}.radar-page #ecs-news .radar-metrics span{font-size:.72rem;line-height:1.3}.radar-page .radar-filter-panel{padding:12px}}
+@media(max-width:360px){.radar-page #ecs-news .radar-metrics{grid-template-columns:1fr}.radar-page #ecs-news .radar-metrics>div{display:flex;align-items:baseline;gap:10px}.radar-page #ecs-news .radar-metrics strong{font-size:1.15rem}}
