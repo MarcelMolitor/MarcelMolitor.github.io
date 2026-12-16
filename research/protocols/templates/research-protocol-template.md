@@ -106,3 +106,7 @@ Do not silently overwrite a frozen protocol. Preserve prior versions and explain
 
 ---
 **Integrity note:** A protocol documents intended and actual methods; it is not proof that an analysis was executed, that a result is correct, that peer review occurred, or that independent biological replication exists. Mark every such state separately.
+
+
+## 13. MRLS V1.0 evidence cross-reference (new protocols and material revisions)
+Use the nine requirements in [the common protocol standard](../README.md). Reference existing sections/artifacts instead of duplicating evidence. For each applicable ID record passed / failed / blocked / not applicable, exact evidence, limitation and corrective action; justify non-applicability. Never mark passed solely because this template is filled in. Material unresolved failures block affected inference or release. Preserve earlier frozen protocols.
