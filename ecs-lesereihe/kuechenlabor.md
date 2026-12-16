@@ -123,7 +123,7 @@ Zeichne zwei Spalten. Links steht „chemische Redoxreaktion“, rechts „zellu
 
 Olivenöl enthält viel Ölsäure. Doch Ölsäure ist nicht dasselbe Molekül wie Oleoylethanolamid (OEA). In Darmzellen kann aufgenommene Ölsäure als Ausgangsstoff für die Bildung von OEA dienen. Schwartz und Kollegen untersuchten 2008 diesen Zusammenhang in Nagetiermodellen. Ihre Befunde verbinden die Aufnahme von Nahrungsfett, den Fettsäuretransporter CD36 und die intestinale OEA-Bildung mit der Regulation der Nahrungsaufnahme. [Originalarbeit, PMID 18840358](https://pubmed.ncbi.nlm.nih.gov/18840358/).
 
-OEA ist mit Anandamid chemisch verwandt, aber kein klassischer Cannabinoid-Rezeptoragonist. In präklinischen Modellen ist der nukleäre Rezeptor PPARα an seiner sättigungsbezogenen Wirkung beteiligt. OEA kann in experimentellen Systemen auch GPR119 aktivieren. Daraus folgt nicht, dass beide Rezeptoren dieselbe Funktion vermitteln oder dass eine Portion Olivenöl beide Zielstrukturen in einem bestimmten Ausmaß aktiviert. [Originalarbeit zur intestinalen OEA-Regulation, PMID 17121838](https://pubmed.ncbi.nlm.nih.gov/17121838/).
+OEA ist mit Anandamid chemisch verwandt, aber kein klassischer Cannabinoid-Rezeptoragonist. Fu und Kollegen untersuchten 2003 die Beteiligung des nukleären Rezeptors PPARα an der Regulation der Nahrungsaufnahme und nutzten unter anderem Mäuse ohne funktionsfähigen PPARα. Lauffer und Kollegen untersuchten 2009 dagegen GPR119 und die Ausschüttung des Darmhormons GLP-1 in experimentellen Modellen. Diese beiden Arbeiten beantworten unterschiedliche Fragen. Die Studie zur intestinalen OEA-Regulation von 2007 untersuchte zudem Bildung und Abbau des Lipids nach Nahrungsaufnahme. Daraus folgt weder eine identische Funktion beider Rezeptoren noch eine nachgewiesene Aktivierung beider Zielstrukturen durch eine Portion Olivenöl. [PPARα, PMID 12955147](https://pubmed.ncbi.nlm.nih.gov/12955147/) · [GPR119, PMID 19208912](https://pubmed.ncbi.nlm.nih.gov/19208912/) · [OEA-Stoffwechsel, PMID 17121838](https://pubmed.ncbi.nlm.nih.gov/17121838/).
 
 ## Vom Ausgangsstoff zum Signal
 
@@ -137,7 +137,7 @@ Zeichne vier Kästchen: Ölsäure in der Nahrung, Aufnahme in Darmzellen, OEA-Bi
 
 Grüner Tee enthält verschiedene Catechine. Korte und Kollegen untersuchten 2010 ausgewählte Catechine in kompetitiven Radioliganden-Bindungsassays mit rekombinanten menschlichen Cannabinoid-Rezeptoren. Für CB1 berichteten sie folgende Hemmkonstanten (Ki): EGCG 33,6 µM, EGC 35,7 µM und ECG 47,3 µM. Catechin und Epicatechin zeigten dagegen vernachlässigbare Affinität. [Originalarbeit, PMID 19897346](https://pubmed.ncbi.nlm.nih.gov/19897346/).
 
-Ein kleinerer Ki-Wert bedeutet unter vergleichbaren Versuchsbedingungen eine höhere Bindungsaffinität. Diese Werte zeigen jedoch nicht, ob die Stoffe CB1 aktivieren oder hemmen. Auch sind sie keine Konzentrationsangaben für eine Tasse Tee oder das menschliche Gehirn.
+Ein kleinerer Ki-Wert bedeutet unter vergleichbaren Versuchsbedingungen eine höhere Bindungsaffinität. Ki ist keine EC50 und beschreibt nicht die Konzentration, bei der ein halbmaximaler funktioneller Effekt erreicht wird. Diese Werte zeigen jedoch nicht, ob die Stoffe CB1 aktivieren oder hemmen. Auch sind sie keine Konzentrationsangaben für eine Tasse Tee oder das menschliche Gehirn.
 
 ## Ein Rezeptor ist kein Abbauenzym
 

@@ -26,3 +26,18 @@ Je Kapitel werden die angegebenen Publikationskennungen, der thematische Bezug, 
 ## Fortschritt
 
 Vier von 25 Kapiteln in der ersten bibliografischen und inhaltlichen Screeningrunde erfasst; fünf Originalpublikationen identifiziert. Vier PubMed-Seiten lieferten beim direkten Abruf nur den Seitenfuß; daher wurden die verfügbaren Suchauszüge verwendet. Keine dieser vier Arbeiten als vollständig geprüft kennzeichnen. Volltextprüfung aller fünf Quellen und Kapitel 05–25 offen. Web- und EPUB-Ausgabe bleiben bis zur konsolidierten Überarbeitung unverändert.
+
+## Runde 2 – gezielte Quellenprüfung der Kapitel 05–10 (16. Dezember 2026)
+
+Bezug: Ausgangsblob 3a70940bca090cc659f0a8db53d553477bd78c2a. Geprüft wurden ausgewählte zentrale Aussagen anhand zugänglicher Publikationsseiten und Abstracts; keine vollständige methodische Begutachtung.
+
+| Kapitel | Nachweis | Einordnung |
+|---|---|---|
+| 05 Chili | [9349813](https://pubmed.ncbi.nlm.nih.gov/9349813/), [15691846](https://pubmed.ncbi.nlm.nih.gov/15691846/) | Capsaicinrezeptor und Regulation der calciumabhängigen Desensitisierung bibliografisch und thematisch bestätigt. Übersichtsquelle noch zu prüfen. |
+| 06 Kurkuma | [9619120](https://pubmed.ncbi.nlm.nih.gov/9619120/), [28074653](https://pubmed.ncbi.nlm.nih.gov/28074653/) | Pharmakokinetik und mögliche Assayinterferenzen bestätigt; kein Nachweis einer CB1/CB2-Wirkung. |
+| 07 Kakao | [8751435](https://pubmed.ncbi.nlm.nih.gov/8751435/), [Diskussion](https://doi.org/10.1038/25267), [Antwort](https://doi.org/10.1038/25270) | Publikationsnachweise und historische Kontroverse bestätigt. Keine klinische Wirksamkeitsaussage. |
+| 08 Rosmarin | [17995931](https://pubmed.ncbi.nlm.nih.gov/17995931/), [18329808](https://pubmed.ncbi.nlm.nih.gov/18329808/) | Keap1/Nrf2-Mechanismus und HT22-Zellmodell thematisch bestätigt. |
+| 09 Olivenöl | [18840358](https://pubmed.ncbi.nlm.nih.gov/18840358/), [17121838](https://pubmed.ncbi.nlm.nih.gov/17121838/), [36733808](https://pubmed.ncbi.nlm.nih.gov/36733808/) | OEA-Bildung und CD36 bzw. Stoffwechsel bestätigt. Separate Originalquellen für PPARα ([12955147](https://pubmed.ncbi.nlm.nih.gov/12955147/)) und GPR119 ([19208912](https://pubmed.ncbi.nlm.nih.gov/19208912/)) ergänzt. |
+| 10 Grüner Tee | [19897346](https://pubmed.ncbi.nlm.nih.gov/19897346/), [18552875](https://pubmed.ncbi.nlm.nih.gov/18552875/) | Bindungsstudie und kompetitive FAAH-Hemmung durch Kaempferol (Ki 5 µM) bestätigt; einzelne Catechin-Zahlen und Übersichtsquelle separat im Volltext prüfen. Ki von funktioneller EC50 abgegrenzt. |
+
+**Stand:** 10 von 25 Kapiteln im gestuften Screening erfasst. Kein Kapitel als vollständig begutachtet freigegeben. Englische vollständige Manuskriptfassung und EPUB-Neubau offen. Die bisher publizierten EPUBs bleiben unverändert.
