@@ -403,6 +403,20 @@ Stelle dir vor, eine Arbeit berichtet ein rezeptorbezogenes Signal nach Anwendun
 
 Ordne für jedes künftige Lebensmittelprofil die Belege vier getrennten Fragen zu: chemisches Vorkommen, Exposition, zielstrukturspezifische Antwort und klinischer Endpunkt. Lasse unbelegte Schritte offen. Dokumentiere widersprüchliche Ergebnisse neben unterstützenden und erkenne gemeinsam genutzte Datensätze, bevor du unabhängige Bestätigungen zählst. Eine gute Forschungsfrage ist häufig das wertvollste Ergebnis.
 
+## Forschungswerkstatt · Wenn eine Probe zwei verschiedene Antworten liefert
+
+Stell dir zwei Labore vor, die denselben Pflanzenstoff untersuchen. Das erste misst eine Änderung in einem fluoreszierenden Test, das zweite eine funktionelle Rezeptorantwort. Die Resultate widersprechen sich scheinbar. Bevor du eine Wirkung annimmst, musst du prüfen, ob die Verfahren tatsächlich dieselbe Frage beantworten.
+
+### Kontrollen statt Vermutungen
+
+Bei farbigen Naturstoffen können optische Eigenschaften das Messsignal beeinflussen. Auch chemische Stabilität, Löslichkeit und unspezifische Wechselwirkungen sind relevante Fehlerquellen. Die Übersicht von Nelson und Kollegen zu Curcumin erläutert solche Herausforderungen. Ein Signal in einem einzelnen Test ist deshalb kein ausreichender Beleg für eine spezifische Rezeptorwirkung.
+
+Vergleiche zunächst die Probe, Konzentration, Lösungsmittelkontrolle und Messdauer. Prüfe anschließend, ob ein unabhängiges Verfahren dieselbe Wirkung findet und ob ein geeigneter Rezeptor-negativer Vergleich eingesetzt wurde. Eine Bestätigung in einem Zelltest bleibt eine Aussage über das jeweilige Zellmodell, nicht über normalen Lebensmittelverzehr.
+
+**Lesekarte:** Schreibe für eine Studie je einen Satz zu Messsignal, Zielstruktur, Kontrolle und Unsicherheit. Welche zusätzliche Messung würde eine alternative Erklärung ausschließen?
+
+**Quelle:** [Nelson et al., 2017, PMID 28074653](https://pubmed.ncbi.nlm.nih.gov/28074653/) (methodische Übersicht).
+
 # Quellenregister
 
 Ergänzung / Additional reference: [PMID 42386544](https://pubmed.ncbi.nlm.nih.gov/42386544/).
