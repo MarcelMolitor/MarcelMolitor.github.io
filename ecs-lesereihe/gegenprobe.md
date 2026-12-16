@@ -35,7 +35,7 @@ Die vier Fälle stammen aus dem öffentlichen Hypothesenatlas. In jedem Fall ste
 
 # Fallakte GPR55 · Der höchste Punkt erzählt nur die halbe Geschichte
 
-**Der Befund.** In einem GPR55-Zellmodell löste Lysophosphatidylinositol ein Calciumsignal aus, an dem der Signalvermittler RhoA beteiligt war. Die Forschenden beschrieben außerdem die Aktivierung von NFAT. NFAT ist ein Transkriptionsfaktor, also ein Protein, das an der Regulation der Genaktivität beteiligt sein kann. [Originalarbeit, PMID 18757503](https://pubmed.ncbi.nlm.nih.gov/18757503/)
+**Der Befund.** In einem GPR55-Zellmodell löste Lysophosphatidylinositol ein Calciumsignal aus, an dem der Signalvermittler RhoA beteiligt war. Die Forschenden beschrieben außerdem die Aktivierung von NFAT. NFAT bezeichnet eine Familie von Transkriptionsfaktoren, die an der Regulation der Genaktivität beteiligt sind. Das Modell bestand aus gentechnisch veränderten HEK293-Zellen mit menschlichem GPR55. [Henstridge et al., PMID 18757503](https://pubmed.ncbi.nlm.nih.gov/18757503/)
 
 **Die Vorhersage des Atlas.** Zwei Calciumverläufe können denselben höchsten Punkt erreichen und unterschiedlich lange anhalten. Die offene Frage lautet, ob die Dauer bei vergleichbarer Spitze mit stärkerer NFAT-Anreicherung im Zellkern zusammenhängt.
 
@@ -45,7 +45,7 @@ Die vier Fälle stammen aus dem öffentlichen Hypothesenatlas. In jedem Fall ste
 
 # Fallakte TRPV1 · Wenn ein Unterschied selbst verglichen werden muss
 
-**Der Befund.** Chávez, Chiu und Castillo beschrieben in Gewebepräparaten des Gyrus dentatus eine anhaltende Abschwächung synaptischer Übertragung. Anandamid und der Ionenkanal TRPV1 waren an der untersuchten Form der Abschwächung beteiligt. Ein Hirnschnitt erhält bestimmte lokale Verbindungen. Die Arbeit gibt damit Einblick in diese Synapsen unter den Bedingungen der Untersuchung. [Chávez et al., PMID 21076423](https://pubmed.ncbi.nlm.nih.gov/21076423/)
+**Der Befund.** Chávez, Chiu und Castillo beschrieben in Gewebepräparaten des Gyrus dentatus eine anhaltende Abschwächung synaptischer Übertragung. Anandamid und der Ionenkanal TRPV1 waren an der untersuchten Form der Abschwächung beteiligt; sie wurde als CB1-unabhängig beschrieben. Ein Hirnschnitt erhält bestimmte lokale Verbindungen. Die Arbeit gibt damit Einblick in diese Synapsen unter den Bedingungen der Untersuchung. [Chávez et al., PMID 21076423](https://pubmed.ncbi.nlm.nih.gov/21076423/)
 
 **Die Vorhersage des Atlas.** Ein verlangsamter Anandamidabbau könnte die Abschwächung stärker verändern, wenn TRPV1 vorhanden ist. Zum Prüfen dieser Aussage braucht es zwei Vergleiche. Zunächst interessiert die Änderung innerhalb jedes Systems. Anschließend werden diese Änderungen miteinander verglichen.
 

@@ -45,7 +45,7 @@ The four cases come from the public Hypothesis Atlas. Each pairs a published obs
 
 # Case file TRPV1 · When differences must themselves be compared
 
-**The observation.** Chávez, Chiu and Castillo described persistent weakening of synaptic transmission in dentate gyrus preparations. Anandamide and the ion channel TRPV1 were involved in this form of depression. Brain slices preserve selected local connections, making it possible to study these synapses under the experimental conditions. [Chávez et al., PMID 21076423](https://pubmed.ncbi.nlm.nih.gov/21076423/)
+**The observation.** Chávez, Chiu and Castillo described persistent weakening of synaptic transmission in dentate gyrus preparations. Anandamide and the ion channel TRPV1 were involved in this form of depression, which was described as CB1-independent. Brain slices preserve selected local connections, making it possible to study these synapses under the experimental conditions. [Chávez et al., PMID 21076423](https://pubmed.ncbi.nlm.nih.gov/21076423/)
 
 **The Atlas prediction.** Slower anandamide breakdown might alter this depression more strongly when TRPV1 is present. Two comparisons are necessary: first calculate the change in each system, then compare those changes.
 
