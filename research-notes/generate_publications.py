@@ -34,8 +34,8 @@ SUMMARIES = {
         "Exploratory network analysis of the three genes in dataset GSE173337."
     ],
     "MOL-PUB-005": [
-        "Vorläufiger Bericht zur gemeinsamen Detektion von NAPEPLD- und FAAH-Transkripten in mehreren Datensätzen.",
-        "Preliminary report on co-detection of NAPEPLD and FAAH transcripts across datasets."
+        "Datensatzübergreifende Untersuchung: Das erhöhte Kodetektionssignal in GSE137444 wurde in GSE204702 nicht bestätigt. Abschlussbericht mit Integritätsaudit und methodischen Grenzen.",
+        "Cross-dataset investigation: excess co-detection in GSE137444 was not corroborated in GSE204702. Closeout report with integrity audit and methodological limitations."
     ],
     "MOL-PUB-006": [
         "Gezielte Literaturprüfung und 216 synthetische Modellkombinationen; keine experimentellen Messdaten.",
@@ -73,7 +73,7 @@ def outputs(rows):
             status = r["publication_status"]
             archived = "archived" if r["verification_status"] == "verified" else "preliminary"
             if german:
-                status = {"Published on Zenodo; metadata verified": "Auf Zenodo veröffentlicht; Metadaten verifiziert", "exploratory website report": "Explorativer Website-Bericht", "draft report": "Berichtsentwurf", "Computational phase complete; biological validation outstanding": "Rechnerische Phase abgeschlossen; biologische Validierung offen"}.get(status, status)
+                status = {"Published on Zenodo; metadata verified": "Auf Zenodo veröffentlicht; Metadaten verifiziert", "exploratory website report": "Explorativer Website-Bericht", "draft report": "Berichtsentwurf", "Descriptive investigation concluded; biological corroboration outstanding": "Deskriptive Untersuchung abgeschlossen; biologische Bestätigung offen", "Computational phase complete; biological validation outstanding": "Rechnerische Phase abgeschlossen; biologische Validierung offen"}.get(status, status)
             summary = SUMMARIES.get(r["id"], ["", ""])[0 if german else 1]
             detail = ('<p class="mr-pub-summary">'+esc(summary)+'</p>') if summary else ""
             if german and not r.get("report_url_de") and r["id"] != "MOL-PUB-001":
