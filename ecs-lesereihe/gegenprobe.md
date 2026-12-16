@@ -3,7 +3,8 @@ title: Die Gegenprobe
 subtitle: Ein Forschungsnotizbuch mit vier Fällen aus dem Endocannabinoid Hypothesenatlas
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
-date: November 2026
+date: Dezember 2026
+edition_status: Redaktioneller Entwurf – erweiterte Ausgabe
 ---
 
 # Woran würdest du merken, dass du dich irrst?
@@ -52,6 +53,26 @@ Die vier Fälle stammen aus dem öffentlichen Hypothesenatlas. In jedem Fall ste
 
 **Auflösung.** A endet niedriger. Beide ändern sich jedoch um 15 Einheiten. Wer allein die Endwerte betrachtet, würde einen Unterschied sehen, der schon vor der Veränderung bestand. Gerade deshalb muss bei der Lektüre geklärt sein, ob ein Satz eine Ausgangslage, einen Endpunkt oder die Differenz zwischen zwei Veränderungen beschreibt. Auch hier entscheiden Präzision und geeignete Kontrollen, wie belastbar der Vergleich ist.
 
+# Das fünfte Blatt · Wann ist ein Nullbefund aussagekräftig?
+
+Ein Test ergibt keinen statistisch signifikanten Unterschied. Das kann bedeuten, dass der untersuchte Effekt klein ist. Es kann aber auch bedeuten, dass die Daten zu unpräzise sind. Beides klingt in einer kurzen Überschrift ähnlich, führt jedoch zu unterschiedlichen Entscheidungen.
+
+**Deine Aufgabe.** Zwei gedachte Studien schätzen denselben Unterschied auf zwei Einheiten. Das 95-Prozent-Konfidenzintervall reicht in Studie A von −1 bis +5, in Studie B von −18 bis +22. Vorab wurde festgelegt, dass Unterschiede zwischen −10 und +10 Einheiten praktisch unbedeutend wären. Welche Studie liefert die präzisere Information?
+
+**Auflösung.** A grenzt plausible Effektgrößen deutlich stärker ein als B. Beide Intervalle enthalten null. Nur A liegt vollständig innerhalb der zuvor festgelegten Grenzen. Ob eine formale Äquivalenzaussage zulässig ist, hängt zusätzlich vom vorgesehenen Testverfahren und dessen Annahmen ab. Die Zahlen sind erfunden. Sie beschreiben keine ECS-Studie.
+
+# Das sechste Blatt · Eine Replikation planen
+
+Wähle einen der vier Fälle. Schreibe vor der Auswertung einen Plan mit Zielgröße, Vergleichsgruppe, unabhängiger Beobachtungseinheit, Ausschlussregeln und Auswertungsverfahren. Notiere, welches Ergebnis deine Vorhersage stützt und welches ihr widerspricht. Bestimme, ob Daten tatsächlich unabhängig von der ursprünglichen Stichprobe gewonnen wurden.
+
+**Deine Aufgabe.** Ein Team misst 100 Zellen aus drei Tieren pro Gruppe. Ein zweites Team erhebt denselben Endpunkt in neuen Tieren. Ein drittes Team analysiert lediglich die erste Datentabelle erneut. Welche Untersuchung prüft eine unabhängige biologische Replikation?
+
+**Auflösung.** Die Untersuchung an neuen Tieren kann eine unabhängige biologische Replikation sein, wenn das Studiendesign die ursprüngliche Frage angemessen abbildet. Eine erneute Auswertung derselben Daten ist eine rechnerische Reproduktion oder Robustheitsprüfung. Hundert Zellen sind nicht automatisch hundert unabhängige Tiere; die statistische Analyse muss die Verschachtelung berücksichtigen.
+
+# Schlusswort · Eine bessere Frage ist ein Ergebnis
+
+Das Ziel dieses Notizbuchs ist nicht, jede Hypothese zu bestätigen. Eine nachvollziehbar eingegrenzte Frage, eine ehrliche Gegenprobe oder ein präzise beschriebener Nullbefund kann die Forschung voranbringen. Bewahre auch die Ergebnisse auf, die deiner ursprünglichen Erwartung widersprechen. Trenne Beobachtung, Schlussfolgerung und nächste Forschungsfrage. Veröffentliche erst, wenn andere den Weg zu deiner Aussage nachvollziehen können.
+
 # Eine Karte für die nächste Originalarbeit
 
 Schließe den Atlas. Schreibe aus dem Gedächtnis einen der vier Ausgangsbefunde auf. Ergänze die folgenden sechs Zeilen und vergleiche erst danach mit dem Eintrag.
@@ -65,6 +86,6 @@ Schließe den Atlas. Schreibe aus dem Gedächtnis einen der vier Ausgangsbefunde
 
 Wenn du die letzte Zeile präziser beantworten kannst als die erste, lies im Original den Methodenteil. Wenn dir nur für die dritte Zeile eine Antwort einfällt, hast du vielleicht eine interessante Idee gefunden, aber noch wenig über den Ausgangsbefund erfahren. Beides ist ein guter Anlass, weiterzulesen.
 
-**Projekt und Ausgabe.** Die vier Ausgangsfragen entstammen dem [Endocannabinoid Hypothesenatlas](https://marcelmolitor.github.io/ecs-hypothesen/), eingesehen am 26. November 2026. Rechenbeispiele und Übungen sind didaktische Ergänzungen dieser Ausgabe. Sie enthalten keine neuen Studiendaten. Herausgeber: Marcel Molitor. Erste Ausgabe, KI-gestützte Redaktion.
+**Projekt und Ausgabe.** Die vier Ausgangsfragen entstammen dem [Endocannabinoid Hypothesenatlas](https://marcelmolitor.github.io/ecs-hypothesen/), eingesehen am 26. November 2026. Rechenbeispiele und Übungen sind didaktische Ergänzungen dieser Ausgabe. Sie enthalten keine neuen Studiendaten. Herausgeber: Marcel Molitor. Erweiterter redaktioneller Entwurf, KI-gestützte Redaktion. Die sechs Originalpublikationen der vier Fallakten wurden am 16. Dezember 2026 anhand ihrer bibliografischen Angaben und verfügbaren Abstracts abgeglichen; eine vollständige methodische Prüfung und unabhängige Begutachtung stehen aus.
 
 **Freiwillige Unterstützung.** Der Download und die Quellen bleiben frei zugänglich. Wenn die Gegenprobe dir bei einer eigenen Forschungsnotiz geholfen hat, kannst du die Weiterentwicklung unterstützen. [Zum PayPal-Profil](https://www.paypal.biz/molitormarcel93).
