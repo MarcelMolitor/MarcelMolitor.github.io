@@ -5,6 +5,7 @@ from collections import Counter
 from functools import lru_cache
 from urllib.parse import urljoin, urlsplit, unquote
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -34,6 +35,8 @@ class Page(HTMLParser):
         self.viewport = False
         self.canonicals = []
         self.stylesheets = []
+        self.scripts = []
+        self.redirect = False
         self.links = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -47,6 +50,10 @@ class Page(HTMLParser):
             self.lang = a.get("lang")
         if tag == "title":
             self.title = True
+        if tag == "meta" and (a.get("http-equiv") or "").lower() == "refresh":
+            self.redirect = True
+        if tag == "script" and a.get("src"):
+            self.scripts.append(a["src"])
         if tag == "meta" and a.get("name") == "viewport":
             self.viewport = True
         if tag == "link" and a.get("rel") == "stylesheet" and a.get("href"):
@@ -107,8 +114,38 @@ def cross_page_warnings(name, page):
                 warnings.add("Cross-page static fragment not found (may be dynamic): " + href)
     return sorted(warnings)
 
+def audit_corporate_coverage():
+    """Require the shared corporate shell on every HTML document with a visible page."""
+    errors = []
+    connected = []
+    excluded = []
+    for file in sorted(ROOT.rglob("*.html")):
+        name = file.relative_to(ROOT).as_posix()
+        if name.startswith("ecs-wissensatlas/") or re.fullmatch(r"google[0-9a-f]+\.html", name):
+            excluded.append(name)
+            continue
+        page = parse_page(file)
+        if page.redirect:
+            excluded.append(name)
+            continue
+        if not page.title:
+            excluded.append(name)
+            continue
+        css = any(urlsplit(x).path.endswith("/molitor-corporate-design-v2.css") for x in page.stylesheets)
+        header = any(urlsplit(x).path.endswith("/molitor-global-header-v3.js") for x in page.scripts)
+        if not css:
+            errors.append("Missing corporate stylesheet: " + name)
+        if not header:
+            errors.append("Missing shared header: " + name)
+        if css and header:
+            connected.append(name)
+    return {"page": "Corporate design coverage", "errors": errors, "warnings": [],
+            "connected": connected, "excluded": excluded,
+            "connected_count": len(connected), "excluded_count": len(excluded)}
+
+
 def audit():
-    rows = []
+    rows = [audit_corporate_coverage()]
     for name in PAGES:
         file = ROOT / name
         if not file.is_file():
