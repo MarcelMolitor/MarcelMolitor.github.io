@@ -63,4 +63,10 @@ The complete linked workflow passed. EPUBCheck: 15 files, zero fatal errors, err
 
 **Grenze / Limitation:** Der HTTP-Test bestätigt nicht die JavaScript-Ausführung, tatsächliche Buchdarstellung oder Bedienbarkeit auf allen Geräten. Die visuelle Reader-Prüfung, vollständige Übersetzungsparität und unabhängige fachliche Begutachtung bleiben separate offene Qualitätsstufen. / HTTP checks do not certify JavaScript execution, actual book rendering or usability on every device. Visual reader testing, full translation parity and independent scientific review remain separate outstanding checks.
 
+## Reader-Browserprüfung / Reader browser testing
+
+Der bestehende Validierungsworkflow enthält nun zusätzlich einen Live-Chromium-Test: 14 aktuelle Ausgaben × zwei Viewports (1440 × 900 und 390 × 844), jeweils mit tatsächlichem Buchinhalt im iframe, Prüfung des sichtbaren Reader-Rahmens und der Bedienelemente, Seitenwechsel anhand der gespeicherten EPUB-CFI, Inhaltsverzeichnis-Navigation, Rückkehr zur passenden Sprachbibliothek und Screenshots. Das Prüfergebnis steht aus; ein bestandener automatisierter Test ersetzt keine manuelle typografische oder geräteübergreifende Prüfung.
+
+The existing validation workflow now includes a live Chromium test of 14 editions at two viewports, checking rendered iframe content, visible reader controls, CFI-based page turns, contents navigation, catalogue return and screenshots. Results pending; automated smoke tests do not replace manual typographic or cross-device review.
+
 Der redaktionelle Abschluss dieser Runde bedeutet keinen Stopp wissenschaftlicher Korrekturen. Neue Auflagen sollen auf begründeten Korrekturen, neuer relevanter Evidenz oder einer unabhängigen Begutachtung beruhen, nicht auf beliebiger Verlängerung. / Closing this editorial round does not preclude future scientific corrections. New editions should be driven by justified corrections, relevant new evidence or independent review rather than arbitrary expansion.

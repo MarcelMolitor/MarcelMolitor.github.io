@@ -8,6 +8,10 @@ on:
       - 'ecs-lesereihe/index.html'
       - 'ecs-lesereihe/en.html'
       - 'scripts/audit_books_live.py'
+      - 'scripts/audit_books_reader.py'
+      - 'epub-leser/index.html'
+      - 'epub-leser/app.js'
+      - 'epub-leser/*.css'
       - '.github/workflows/molitor-books-epubcheck.yml'
   pull_request:
     paths:
@@ -126,3 +130,25 @@ jobs:
           path: books-live-report.json
           if-no-files-found: warn
           retention-days: 30
+
+  reader-rendering:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: live-delivery
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Chromium browser test dependencies
+        run: |
+          python3 -m pip install playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Test real published books on desktop and mobile
+        run: python3 scripts/audit_books_reader.py
+      - name: Preserve reader results and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: molitor-books-reader-rendering
+          path: books-reader-quality/
+          if-no-files-found: warn
+          retention-days: 7
