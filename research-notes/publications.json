@@ -763,7 +763,7 @@
           "research_development",
           "release_owner"
         ],
-        "review_reference": "GPR55-V23C-2026-12-16-SHELL",
+        "review_reference": "GPR55-V23C-2026-12-16-CONTRAST",
         "quality_checks": {
           "source_provenance": {
             "status": "passed",
@@ -791,7 +791,7 @@
           },
           "bilingual_links": {
             "status": "passed",
-            "evidence": "Both final HTML files have same numeric results, reciprocal hreflang, protocol anchors, existing local catalogue/previous report links and verified reproduction ZIP. Corporate shell and canonical favicon checked; scientific article bytes unchanged."
+            "evidence": "Both final HTML files have same numeric results, reciprocal hreflang, protocol anchors, existing local catalogue/previous report links and verified reproduction ZIP. Corporate shell and canonical favicon checked; scientific article bytes unchanged. Local contrast regression check: both languages, light/dark OS preferences, mobile and desktop; shared editorial palette, scientific body unchanged."
           }
         },
         "release_files": [
@@ -800,8 +800,8 @@
           "research-notes/gpr55-v23-c/reproduction.zip"
         ],
         "git_blobs": {
-          "research-notes/gpr55-v23-c/index-de.html": "56397915f69b88ab307f7e478967ea089e194f9f",
-          "research-notes/gpr55-v23-c/index.html": "b70e4d6842fbe06f4a0c42d5e5b549d73e5c7806",
+          "research-notes/gpr55-v23-c/index-de.html": "08e9c4079ff4bba2748724944f3a8a9c7f4ed862",
+          "research-notes/gpr55-v23-c/index.html": "b8a724878c71902058093a6ea63fbd3d4d4dda37",
           "research-notes/gpr55-v23-c/reproduction.zip": "d2fdf875a5a5f80ef25ac4c1947efccf7cb38364"
         }
       }
