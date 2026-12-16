@@ -22,7 +22,7 @@ jobs:
           node-version: '22'
       - run: node tetherlume/web/check-web.cjs
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     defaults:
       run:
