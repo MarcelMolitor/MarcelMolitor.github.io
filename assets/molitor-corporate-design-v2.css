@@ -100,3 +100,26 @@ body.mr-evidence .controls :is(input,select):focus-visible{outline:3px solid #17
 @media(max-width:380px){main.wrap>.home-intro h1{font-size:clamp(25px,8.4vw,31px)!important}}
 @media(prefers-reduced-motion:reduce){.mr-global-nav a,.molitor-identity a,body>header .navlinks a{transition:none!important}}
 @media print{body>.mr-global-header,body>.molitor-identity,.research-network-brand,#molitor-analytics-settings{display:none!important}main#mr-report-content>header.hero,.mr-page-hero{background:white!important;box-shadow:none!important}}
+
+/* Shared accessibility and responsive finishing pass — 2026-12-16 */
+/* Keep the existing visual identity; avoid overriding scientific visualizations. */
+body>header:has(.nav .molitor-brand-lockup) .nav,
+body>.mr-global-header .mr-global-nav{min-width:0}
+body>header .navlinks,.mr-global-nav{flex-wrap:wrap}
+body>header .navlinks a[href*="archiv"],.mr-global-nav a[href*="archiv"]{white-space:nowrap;overflow-wrap:normal;flex-shrink:0}
+body>header .navlinks a,body>.mr-global-header .mr-global-nav a{max-width:100%}
+main.wrap>.home-intro :is(.molitor-intro-paths,.molitor-international-links)>a,
+main.wrap .research-catalog-group .card,main.wrap #research-publications .publication-entry,
+.register-evidence #cards article{min-width:0;overflow-wrap:anywhere}
+main.wrap>.home-intro :is(.molitor-intro-paths,.molitor-international-links)>a:focus-visible,
+main.wrap #research-publications a:focus-visible,.register-evidence #cards a:focus-visible{outline:3px solid #1767bd;outline-offset:3px}
+@media (max-width:700px){
+  body>.mr-global-header .mr-global-nav{align-items:center;justify-content:flex-start}
+  body>.mr-global-header .mr-global-nav a:not(.mr-brand){min-height:44px;display:inline-flex;align-items:center}
+  body>header .navlinks a{min-height:44px;align-content:center}
+  main.wrap>.home-intro :is(.molitor-intro-paths,.molitor-international-links)>a{min-height:48px}
+}
+@media (forced-colors:active){
+  .mr-global-nav a:focus-visible,body>header .nav :is(a,button):focus-visible,
+  .molitor-identity a:focus-visible,.research-network-brand a:focus-visible{outline:3px solid Highlight!important}
+}
