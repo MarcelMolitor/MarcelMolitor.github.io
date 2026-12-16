@@ -1,6 +1,6 @@
 # MOLITOR Books – redaktioneller Abschlussstand / editorial release record
 
-Stand / Date: 16. Dezember 2026. Geprüfter Repository-Stand / Checked repository commit: `8b35dbf4ce07394b0337ee89d9cd7a8d3bf115a9`.
+Stand / Date: 16. Dezember 2026. Geprüfter Repository-Stand / Checked repository commit: `07ab78e24dee3d0376eea0c58711ade29799f666`.
 
 ## Bibliothek / Library
 
@@ -57,9 +57,18 @@ Diese Stichprobe bestätigt bibliografische Zuordnung und thematischen Bezug, ni
 
 ## Auslieferung und Reader / Delivery and reader
 
-[Prüflauf 49817808798](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/49817808798) bestätigt die exakte Auslieferung von 14 EPUBs und 28/28 erfolgreiche Chromium-Tests (14 Desktop, 14 Mobile, 0 aufgezeichnete Seitenfehler) für Commit `c773d6e7d05afa4933752b8b69df4a366f7990c7`, einschließlich der drei korrigierten englischen Fachbücher. Seit diesem Stand wurde nur kuechenlabor-en.epub geändert. Der [erneute Gesamttest 49819383123](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/49819383123) für PR #14 läuft. Die neuesten Live- und Browserergebnisse werden erst nach erfolgreichem Abschluss als bestätigt gewertet.
+**Technische Abschlussprüfung bestanden / Final technical verification passed.**
 
-The linked earlier run verified all 14 exact public downloads and 28/28 live Chromium cases with zero recorded page errors, including the three corrected English science editions. Only the English kitchen EPUB changed afterwards. The final main-branch verification is in progress. Screenshots exist but have not been individually visually reviewed.
+Der [vollständige Prüflauf 49819383123](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/49819383123) für Commit `8b35dbf4ce07394b0337ee89d9cd7a8d3bf115a9` wurde am 16. Dezember 2026 erfolgreich abgeschlossen. Die tatsächlichen Jobprotokolle bestätigen:
+
+- EPUBCheck 5.4.0: 15/15 Dateien einschließlich Archivfassung; 0 fatale Fehler, 0 Fehler, 0 Warnungen.
+- Live-HTTP-Prüfung: 14/14 Downloads und 14/14 Reader-Routen mit HTTP 200; alle 14 öffentlich ausgelieferten EPUBs bytegenau identisch zum geprüften Checkout.
+- Chromium: 28/28 erfolgreiche Testfälle, davon 14 Desktop (1440 × 900) und 14 Mobile (390 × 844); 0 aufgezeichnete JavaScript-Seitenfehler. Buchinhalt, Viewport, Seitenwechsel, Inhaltsverzeichnis und Rückkehr zur Sprachbibliothek geprüft.
+- Git-Abgleich: alle 15 EPUB-Blob-SHAs des geprüften Checkouts stimmen mit dem Hauptbranch zum Zeitpunkt dieses Abschlusses überein.
+
+The complete workflow passed: 15/15 EPUBs including the archive with zero errors and warnings; 14/14 live downloads and reader routes with HTTP 200 and exact file equality; 28/28 Chromium cases (14 desktop, 14 mobile), with no recorded page errors. All 15 EPUB blob SHAs match main at the time of this record.
+
+Screenshots wurden erzeugt, aber nicht einzeln visuell begutachtet. Die automatisierten Tests bestätigen die genannten Funktionen, nicht die typografische Perfektion auf sämtlichen Geräten. / Screenshots were collected but not manually inspected. Automated tests establish the tested functions, not typographic perfection on every device.
 
 ## Sprachabgleich / Language alignment
 
