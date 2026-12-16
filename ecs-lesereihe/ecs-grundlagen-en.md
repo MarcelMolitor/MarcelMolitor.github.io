@@ -96,6 +96,8 @@ RNA assays measure transcripts; validated protein assays provide information abo
 
 # 12. Receptor occupancy, signal strength and biological effect
 
+**Teaching figure (embedded in EPUB: occupancy-en.svg).** Theoretical equilibrium binding model, not experimental ECS data. At L = Kd, half of the binding sites are occupied; this is not a functional response curve.
+
 For a simple equilibrium model with one binding site, fractional occupancy can be written as C/(C+Kd), where C denotes free ligand concentration. This is a teaching model with assumptions, not a universal model of receptor behaviour. Occupancy does not necessarily track response because efficacy, receptor abundance and signal amplification differ. A partial agonist may produce a smaller maximum response in a defined assay.
 
 **Research exercise.** With hypothetical Kd = 10 nM, calculate occupancy at 10 and 90 nM. The answers are 50% and 90%; neither specifies the functional effect.

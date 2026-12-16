@@ -16,7 +16,7 @@ The endocannabinoidome encompasses related lipid mediators, metabolic enzymes an
 
 **Research exercise.** Classify CB1, GPR55, TRPV1 and PPARα by protein family. Why is a shared ligand insufficient to classify them as the same type of receptor?
 
-**Reading sources:** [PMID 20298715](https://pubmed.ncbi.nlm.nih.gov/20298715/).
+**Reading sources:** [PMID 20298715](https://pubmed.ncbi.nlm.nih.gov/20298715/) · [DOI 10.1016/j.pharmthera.2010.02.004](https://doi.org/10.1016/j.pharmthera.2010.02.004).
 
 # 2. GPR55
 
@@ -85,6 +85,8 @@ Cells integrate multiple inputs and communicate through electrical and chemical 
 
 
 # 11. Receptor dynamics: adaptation and return
+
+**Teaching figure (embedded in EPUB: receptor-trafficking-en.svg).** Simplified receptor trafficking model; not every receptor follows these routes under all conditions.
 
 Desensitization describes reduced responsiveness; internalization describes movement of receptors into intracellular compartments; recycling can return receptors to the surface. The processes are related but not identical. Changes in phosphorylation or coupling may alter function without proportional changes in total protein.
 
