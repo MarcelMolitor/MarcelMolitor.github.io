@@ -89,12 +89,15 @@
       "creator": "Marcel Molitor",
       "orcid": "https://orcid.org/0009-0001-4573-3131",
       "type": "report",
+      "version": "1.2",
       "report_url": "https://marcelmolitor.github.io/research-notes/gse173337-network-audit-2026-12-06/?lang=en#final-report",
       "report_date": "2026-12-16",
-      "publication_status": "Computational exploratory phase complete (E2); biological validation outstanding",
+      "publication_status": "Computational phase including supplemental analyses complete (E2); biological validation outstanding",
       "verification_status": "pending",
       "license_status": "review_required",
       "peer_reviewed": false,
+      "validation_protocol_url": "https://marcelmolitor.github.io/research-notes/gse173337-network-audit-2026-12-06/validation-v1.2.html?lang=en",
+      "validation_protocol_url_de": "https://marcelmolitor.github.io/research-notes/gse173337-network-audit-2026-12-06/validation-v1.2.html?lang=de",
       "report_url_de": "https://marcelmolitor.github.io/research-notes/gse173337-network-audit-2026-12-06/?lang=de#final-report"
     },
     {
