@@ -300,7 +300,7 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
   render();
   window.addEventListener('hashchange',render);
   window.addEventListener('popstate',render);
-  const skip=document.querySelector('body>a.skip,body>a#molitor-skip-link,body>a.skip-link');
+  const skip=document.querySelector('body>a.skip,body>a#molitor-skip-link,body>a.skip-link,body>a.molitor-skip');
   if(skip)skip.after(header);else document.body.prepend(header);
   function fitMasthead(){
     const bodyRect=document.body.getBoundingClientRect();
