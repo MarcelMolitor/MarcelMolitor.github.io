@@ -529,7 +529,8 @@ async def main():
                         finally:
                             await registry.close()
                         toc_targets = await page.locator(".mr-profile-toc a").evaluate_all("(nodes) => nodes.map(n => ({href:n.getAttribute('href'),count:[...document.querySelectorAll('[id]')].filter(e => '#'+e.id===n.getAttribute('href')).length}))")
-                        if len(toc_targets) != (8 if suffix else 7) or any(t["count"] != 1 for t in toc_targets) or len({t["href"] for t in toc_targets}) != len(toc_targets):
+                        expected_toc = ["#scientific-record","#mission-title","#profile-fields-title","#antrieb","#interessen","#haltung","#research-profile","#research-discovery","#profile-publications-title","#vernetzen"]
+                        if [t["href"] for t in toc_targets] != expected_toc or any(t["count"] != 1 for t in toc_targets):
                             errors.append("Research profile navigation targets missing or ambiguous")
                     dimensions = await page.evaluate("""() => ({
                         viewport: document.documentElement.clientWidth,
