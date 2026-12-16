@@ -32,6 +32,10 @@ SUMMARIES = {
     "MOL-PUB-005": [
         "Vorläufiger Bericht zur gemeinsamen Detektion von NAPEPLD- und FAAH-Transkripten in mehreren Datensätzen.",
         "Preliminary report on co-detection of NAPEPLD and FAAH transcripts across datasets."
+    ],
+    "MOL-PUB-006": [
+        "Gezielte Literaturprüfung und 216 synthetische Modellkombinationen; keine experimentellen Messdaten.",
+        "Targeted literature review and 216 synthetic model combinations; no experimental measurements."
     ]
 }
 
@@ -54,6 +58,8 @@ def outputs(rows):
             date = r.get("report_date") or ("Datum offen" if german else "Date not confirmed")
             review = ("Begutachtet" if german else "Peer-reviewed") if r["peer_reviewed"] else ("Nicht begutachtet" if german else "Not peer-reviewed")
             links = '<a href="'+esc(report)+'">'+("Bericht lesen" if german else "Read report")+'</a>'
+            if r["id"] == "MOL-PUB-006":
+                links += ' · <a href="mol-ecs-003-phase-audit.csv">'+("Ergebnisse (CSV)" if german else "Results (CSV)")+'</a> · <a href="mol-ecs-003-phase-audit.py">'+("Analysecode" if german else "Analysis code")+'</a>'
             if r.get("url"):
                 label = "Zenodo" if r["verification_status"]=="verified" else ("Zenodo-Kandidat (ungeprüft)" if german else "Zenodo candidate (unverified)")
                 links += ' · <a href="'+esc(r["url"])+'">'+label+'</a>'
@@ -63,7 +69,7 @@ def outputs(rows):
             status = r["publication_status"]
             archived = "archived" if r["verification_status"] == "verified" else "preliminary"
             if german:
-                status = {"Published on Zenodo; metadata verified": "Auf Zenodo veröffentlicht; Metadaten verifiziert", "exploratory website report": "Explorativer Website-Bericht", "draft report": "Berichtsentwurf"}.get(status, status)
+                status = {"Published on Zenodo; metadata verified": "Auf Zenodo veröffentlicht; Metadaten verifiziert", "exploratory website report": "Explorativer Website-Bericht", "draft report": "Berichtsentwurf", "Computational phase complete; biological validation outstanding": "Rechnerische Phase abgeschlossen; biologische Validierung offen"}.get(status, status)
             summary = SUMMARIES.get(r["id"], ["", ""])[0 if german else 1]
             detail = ('<p class="mr-pub-summary">'+esc(summary)+'</p>') if summary else ""
             if german and not r.get("report_url_de") and r["id"] != "MOL-PUB-001":
