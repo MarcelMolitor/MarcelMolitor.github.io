@@ -43,6 +43,10 @@ FIELD_DETAIL_NAMES = ["receptor-biology","neuroimmunology","lipid-metabolism","g
 FIELD_DETAIL_PAGES = [f"/research-fields/{name}{suffix}.html" for name in FIELD_DETAIL_NAMES for suffix in ("","-de")]
 PAGES += FIELD_DETAIL_PAGES
 PAGES.append("/research-notes/?lang=en")
+MOL_ECS_002_REPORT = "/research-notes/mol-ecs-002-abschlussbericht.html"
+MOL_ECS_002_REPORT_PAGES = [MOL_ECS_002_REPORT+"?lang="+lang+"#"+lang
+                            for lang in ("de", "en")]
+PAGES += MOL_ECS_002_REPORT_PAGES
 VIEWPORTS = {"desktop": {"width": 1440, "height": 900},
              "mobile": {"width": 390, "height": 844},
              "compact": {"width": 320, "height": 720}}
@@ -125,7 +129,7 @@ async def main():
                         # Actual book rendering and reader controls require a separate online test.
                         await page.screenshot(path=str(OUT / f"{device}-{i:02d}-epub-route.png"), timeout=10000, animations="disabled")
                         continue
-                    await page.locator("h1").first.wait_for(state="visible", timeout=5000)
+                    await page.locator("h1:visible").first.wait_for(state="visible", timeout=5000)
                     await page.evaluate("document.fonts.ready")
                     # Corporate navigation must be the same single visible header on all portal pages.
                     masthead = page.locator("#molitor-corporate-header")
@@ -602,6 +606,47 @@ async def main():
                             errors.append("Integrated result navigation mismatch")
                         await page.evaluate("()=>history.replaceState(null,'',location.pathname+location.search)")
                         await page.locator("#open-research-data > summary").click()
+                    if path in MOL_ECS_002_REPORT_PAGES:
+                        lang = "de" if "lang=de" in path else "en"
+                        other = "en" if lang == "de" else "de"
+                        title = {"de": "CB2- und GPR55-Aktivität in Mikroglia",
+                                 "en": "CB2 and GPR55 activity in microglia"}
+                        verdict = {"de": "Biologische Validierung offen",
+                                   "en": "Biological validation outstanding"}
+                        async def check_report(active, inactive):
+                            section = page.locator("#"+active)
+                            await section.locator("h1").wait_for(state="visible", timeout=5000)
+                            if await page.locator("html").get_attribute("lang") != active:
+                                errors.append("MOL-ECS-002 document language mismatch")
+                            if await page.locator("#"+inactive).is_visible():
+                                errors.append("MOL-ECS-002 inactive language visible")
+                            if await section.locator("h1").inner_text() != title[active]:
+                                errors.append("MOL-ECS-002 heading mismatch")
+                            if verdict[active] not in await section.locator(".badge.warning").inner_text():
+                                errors.append("MOL-ECS-002 biological status mismatch")
+                            if await section.locator("table tbody tr").count() != 6:
+                                errors.append("MOL-ECS-002 model table incomplete")
+                            if await page.evaluate("()=>document.documentElement.scrollWidth > innerWidth+4"):
+                                errors.append("MOL-ECS-002 horizontal page overflow")
+                            await section.locator("details summary").click()
+                            if "def power(n,d)" not in await section.locator("details pre").inner_text():
+                                errors.append("MOL-ECS-002 executable code missing")
+                            await section.locator("details summary").click()
+                        await check_report(lang, other)
+                        await page.screenshot(path=str(OUT / f"mol-ecs-002-{device}-{lang}.png"),
+                                              timeout=10000, animations="disabled")
+                        await page.locator("#"+lang+' .hero a[hreflang="'+other+'"]').click()
+                        await check_report(other, lang)
+                        if await page.locator("#"+other+' a[href="/research-notes/?lang='+other+'#MOL-ECS-002"]').count() != 1:
+                            errors.append("MOL-ECS-002 return link missing")
+                        await page.locator("#"+other+' a[href="/research-notes/?lang='+other+'#MOL-ECS-002"]').click()
+                        closure = page.locator("#MOL-ECS-002 .hypothesis-closure-link")
+                        await closure.wait_for(state="visible", timeout=5000)
+                        if await closure.get_attribute("href") != "mol-ecs-002-abschlussbericht.html?lang="+other+"#"+other:
+                            errors.append("MOL-ECS-002 hypothesis registry link mismatch")
+                        await closure.click()
+                        await check_report(other, lang)
+                        print("MOL-ECS-002", device, lang, "errors:", len(errors))
                     await page.screenshot(path=str(OUT / f"{device}-{i:02d}.png"), timeout=10000, animations="disabled")
                     if path == "/research-notes/tools.html":
                         cards = page.locator("main article:visible")
