@@ -260,7 +260,7 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
     const entries=[
       [de?'Forschungsprojekte':'Research projects','/research-notes/?lang='+locale],
       [de?'Forschungsdaten':'Research data', de?'/research-fields/data-de.html':'/research-fields/data.html'],
-      [de?'Forschungsradar':'Research radar',home+'#ecs-news'],
+      [de?'Forschungsradar':'Research radar',de?'/research-fields/radar-de.html':'/research-fields/radar.html'],
       [de?'Wissen':'Knowledge',de?'/ecs-wissensatlas/':'/ecs-wissensatlas/en.html'],
       [de?'Publikationen':'Publications',de?'/research-notes/publications-de.html':'/research-notes/publications.html'],
       [de?'Über mich':'About',de?'/ueber-mich/':'/ueber-mich/en.html'],
@@ -379,7 +379,7 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
     brand.append(logo,el('p','',de?'Unabhängige Endocannabinoid-Forschung und offenes Wissen aus Deutschland.':'Independent endocannabinoid research and open knowledge from Germany.'),el('p','','Marcel Molitor'));cols.append(brand);
     const sections=[
       [de?'Forschung':'Research',[[de?'Forschungsfelder':'Research fields',de?'/research-fields/de.html':'/research-fields/index.html'],[de?'Hypothesenregister':'Hypothesis register','/research-notes/?lang='+(de?'de':'en')],[de?'Forschungsdaten':'Research data',de?'/research-fields/data-de.html':'/research-fields/data.html'],[de?'Publikationen':'Publications',de?'/research-notes/publications-de.html':'/research-notes/publications.html'],[de?'Forschungsstandards':'Research standards','/research-notes/research-standards.html']]],
-      [de?'Wissen':'Knowledge',[[de?'Wissensatlanten':'Knowledge atlases',home+'#research-project-catalog'],[de?'Forschungsradar':'Research radar',home+'#ecs-news'],[de?'Fachbibliothek':'Science library',de?'/ecs-lesereihe/':'/ecs-lesereihe/en.html'],[de?'Projektarchiv':'Project archive',de?'/archiv/de.html':'/archiv/index.html']]],
+      [de?'Wissen':'Knowledge',[[de?'Wissensatlanten':'Knowledge atlases',home+'#research-project-catalog'],[de?'Forschungsradar':'Research radar',de?'/research-fields/radar-de.html':'/research-fields/radar.html'],[de?'Fachbibliothek':'Science library',de?'/ecs-lesereihe/':'/ecs-lesereihe/en.html'],[de?'Projektarchiv':'Project archive',de?'/archiv/de.html':'/archiv/index.html']]],
       ['MOLITOR',[[de?'Über mich':'About',de?'/ueber-mich/':'/ueber-mich/en.html'],[de?'Hilfe':'Help',de?'/hilfe/':'/hilfe/en.html'],['Social Media',de?'/social/de.html':'/social/'],[de?'Unterstützen':'Support',home+'#unterstuetzen']]]
     ];
     for(const [title,list] of sections){const col=el('div','mcf-column');col.setAttribute('role','navigation');col.setAttribute('aria-label',title);col.append(el('div','mcf-column-title',title),...list.map(([label,href])=>a(label,href)));cols.append(col)}
