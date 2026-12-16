@@ -3,33 +3,62 @@
 }
 function extraFilter(q){return (q?' AND (TITLE_ABS:"'+q+'" OR AUTH:"'+q+'")':'')+(oaOnly.checked?' AND OPEN_ACCESS:Y':'')}exportBtn.addEventListener('click',()=>{if(!exportRows.length)return;const cell=v=>'"'+String(v??'').replace(/^[\s\uFEFF]*[=+@-]/,"'"+"$&").replace(/"/g,'""')+'"';const csv=[['PMID','Title','Date','Journal','DOI','Open Access','Authors'],...exportRows].map(row=>row.map(cell).join(';')).join('\r\n');const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='molitor-ecs-research-radar.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});const savedKey='molitor-ecs-radar-saved-v1',savedList=document.getElementById('radar-saved-list'),savedCount=document.getElementById('radar-saved-count'),saveStatus=document.getElementById('radar-save-status');let saved=new Map();try{const stored=JSON.parse(localStorage.getItem(savedKey)||'[]');if(Array.isArray(stored))for(const p of stored.slice(0,200)){if(p&&typeof p.id==='string'&&/^\d+$/.test(p.id)&&typeof p.title==='string')saved.set(p.id,p)}}catch{}function persistSaved(){try{localStorage.setItem(savedKey,JSON.stringify([...saved.values()]));saveStatus.textContent='Reading list saved locally.'}catch{saveStatus.textContent='Local storage unavailable. Changes apply to this session only.'}}function updateSaveButtons(){for(const b of list.querySelectorAll('button[data-save-pmid]')){const on=saved.has(b.dataset.savePmid);b.textContent=on?'Saved ✓':'Save publication';b.setAttribute('aria-pressed',String(on))}}function renderSaved(){savedCount.textContent=String(saved.size);savedList.replaceChildren();if(!saved.size){const li=document.createElement('li');li.textContent='No saved publications yet.';savedList.append(li)}for(const p of saved.values()){const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('button'),meta=document.createElement('small');a.href='https://pubmed.ncbi.nlm.nih.gov/'+p.id+'/';a.textContent=p.title;b.type='button';b.textContent='Remove';b.setAttribute('aria-label','Remove publication: '+p.title);b.addEventListener('click',()=>{saved.delete(p.id);persistSaved();renderSaved();updateSaveButtons()});meta.textContent=[p.year,p.journal,'PMID: '+p.id].filter(Boolean).join(' · ');li.append(a,b,meta);savedList.append(li)}}renderSaved();function appendPaperTools(li,p,title){const actions=document.createElement('div'),b=document.createElement('button');actions.className='radar-paper-actions';b.type='button';b.dataset.savePmid=p.id;const on=saved.has(p.id);b.textContent=on?'Saved ✓':'Save publication';b.setAttribute('aria-pressed',String(on));b.addEventListener('click',()=>{if(saved.has(p.id))saved.delete(p.id);else{if(saved.size>=200){saveStatus.textContent='Reading list full (200 publications). Remove a publication first.';document.getElementById('radar-library').open=true;return}saved.set(p.id,{id:p.id,title,year:p.pubYear||'',journal:p.journalTitle||''})}persistSaved();renderSaved();updateSaveButtons()});actions.append(b);li.append(actions);if(typeof p.abstractText==='string'&&p.abstractText.trim()){const d=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('p');summary.textContent='Show original abstract';body.className='radar-abstract';body.textContent=p.abstractText.replace(/<\/(?:p|div|h[1-6])>/gi,'\n\n').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]*>/g,'');const note=document.createElement('small');note.textContent='Original text from Europe PMC; no editorial assessment or translation.';d.append(summary,note,body);li.append(d)}}let active;
 let hasLoadedResults = false;
-async function fetchRadarResults(url, signal) {
-  for (let attempt = 0; attempt < 2; attempt++) {
-    if (signal.aborted) throw new Error("Search canceled");
-    const request = new AbortController();
-    const cancelRequest = () => request.abort();
-    signal.addEventListener("abort", cancelRequest, { once: true });
-    const timer = setTimeout(cancelRequest, 7000);
-    let retryable = true;
-    try {
-      const response = await fetch(url, {
-        signal: request.signal, credentials: "omit", referrerPolicy: "no-referrer"
-      });
-      if (!response.ok) {
-        retryable = [500, 502, 503, 504].includes(response.status);
-        throw new Error("Europe PMC returned " + response.status);
-      }
-      retryable = false;
-      return await response.json();
-    } catch (error) {
-      if (signal.aborted || attempt === 1 || (!retryable && !request.signal.aborted)) throw error;
-    } finally {
-      clearTimeout(timer);
-      signal.removeEventListener("abort", cancelRequest);
-    }
-  }
+const radarCacheKey='molitor-ecs-radar-results-v1';
+const radarCacheAge=7*24*60*60*1000;
+function validRadarData(data){
+  return !!data && Number.isInteger(data.hitCount) && data.hitCount>=0 &&
+    (data.hitCount===0 ? (!data.resultList || Array.isArray(data.resultList.result) && data.resultList.result.length===0) :
+    Array.isArray(data.resultList?.result) && data.resultList.result.length>0 &&
+    data.resultList.result.every(p=>p && typeof p.title==='string' && p.title.trim() && typeof p.id==='string' && /^\d+$/.test(p.id)));
 }
-async function load(){if(active)active.abort();const ctrl=new AbortController();active=ctrl;exportBtn.disabled=true;status.textContent="Loading publications… This may take up to 14 seconds.";list.setAttribute('aria-busy','true');try{const searchTerm = normalizedKeyword();
+function getRadarCache(key){
+  try{const entries=JSON.parse(localStorage.getItem(radarCacheKey)||'[]');
+    if(!Array.isArray(entries))return null;
+    return entries.find(e=>e && e.key===key && Number.isFinite(e.time) && e.time<=Date.now() && Date.now()-e.time<=radarCacheAge && validRadarData(e.data))||null;
+  }catch{return null}
+}
+function saveRadarCache(key,data,mode){
+  try{let entries=JSON.parse(localStorage.getItem(radarCacheKey)||'[]');if(!Array.isArray(entries))entries=[];
+    const fields=['id','title','firstPublicationDate','pubYear','journalTitle','doi','isOpenAccess','authorString','pmcid','pubTypeList'];
+    const result=(data.resultList?.result||[]).map(p=>Object.fromEntries(fields.filter(k=>p[k]!==undefined).map(k=>[k,p[k]])));
+    const entry={key,time:Date.now(),mode,data:{hitCount:data.hitCount,resultList:{result}}};
+    entries=[entry,...entries.filter(e=>e && e.key!==key && Date.now()-e.time<=radarCacheAge)].slice(0,8);
+    localStorage.setItem(radarCacheKey,JSON.stringify(entries));
+  }catch{}
+}
+async function fetchRadarResults(url,signal){
+  let lastError;
+  for(let attempt=0;attempt<3;attempt++){
+    if(signal.aborted)throw new Error('Search canceled');
+    const endpoint=new URL(url);
+    const mode=attempt===0?'core':'lite';
+    endpoint.searchParams.set('resultType',mode);
+    const request=new AbortController();
+    const cancelRequest=()=>request.abort();
+    signal.addEventListener('abort',cancelRequest,{once:true});
+    const timer=setTimeout(cancelRequest,attempt===0?10000:8000);
+    let retryable=true;
+    try{
+      const response=await fetch(endpoint.toString(),{signal:request.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
+      if(!response.ok){
+        retryable=[408,500,502,503,504].includes(response.status);
+        throw new Error('Europe PMC HTTP '+response.status);
+      }
+      const data=await response.json();
+      if(!validRadarData(data))throw new Error('Incomplete Europe PMC response');
+      return {data,mode};
+    }catch(error){
+      lastError=error;
+      if(signal.aborted||attempt===2||!retryable)throw error;
+    }finally{
+      clearTimeout(timer);
+      signal.removeEventListener('abort',cancelRequest);
+    }
+    await new Promise(resolve=>setTimeout(resolve,attempt===0?500:1000));
+  }
+  throw lastError;
+}
+async function load(){if(active)active.abort();const ctrl=new AbortController();active=ctrl;exportBtn.disabled=true;status.textContent="Loading publications… If the service fails, a fallback request is attempted automatically.";list.setAttribute('aria-busy','true');try{const searchTerm = normalizedKeyword();
 const searchContext = [
   topic.selectedOptions[0]?.textContent,
   sort?.selectedOptions[0]?.textContent,
@@ -39,12 +68,16 @@ const searchContext = [
   searchTerm ? "Keyword or author: " + searchTerm : ""
 ].filter(Boolean).join(" · ");
 const query='SRC:MED AND '+base+filters[Number(topic.value)]+dateFilter()+typeFilter()+extraFilter(searchTerm)+sortFilter();if(queryText)queryText.textContent=query;sourceLink.href='https://europepmc.org/search?query='+encodeURIComponent(query);
-const params=new URLSearchParams({query,format:'json',resultType:'core',pageSize:limit.value});const data=await fetchRadarResults('https://www.ebi.ac.uk/europepmc/webservices/rest/search?'+params,ctrl.signal);if(active!==ctrl||ctrl.signal.aborted)return;const fragment=document.createDocumentFragment(),seen=new Set(),years=new Map();let oa=0;const rows=[];for(const p of (data.resultList?.result||[])){if(!p.title||!/^\d+$/.test(p.id)||seen.has(p.id))continue;seen.add(p.id);rows.push([p.id,p.title.replace(/<[^>]+>/g,''),p.firstPublicationDate||p.pubYear,p.journalTitle,p.doi,p.isOpenAccess,p.authorString||'']);if(p.isOpenAccess==='Y')oa++;const year=String(p.pubYear||p.firstPublicationDate||'').slice(0,4);if(/^\d{4}$/.test(year))years.set(year,(years.get(year)||0)+1);const li=document.createElement('li'),a=document.createElement('a'),meta=document.createElement('small'),detail=document.createElement('span');a.href='https://pubmed.ncbi.nlm.nih.gov/'+p.id+'/';a.textContent=p.title.replace(/<\/?(?:i|b|sub|sup)>/gi,'');a.lang='en';meta.textContent=[p.firstPublicationDate||p.pubYear,p.journalTitle].filter(Boolean).join(' · ');detail.className='research-id';detail.textContent='PMID: '+p.id+(p.doi?' · DOI: '+p.doi:'');li.append(meta,a);if(p.authorString){const authors=document.createElement('span');authors.className='radar-authors';authors.textContent=p.authorString;li.append(authors)}li.append(detail);const references=document.createElement('div');references.className='radar-reference-links';if(typeof p.doi==='string'&&/^10\.\d{4,9}\/\S+$/.test(p.doi)){const doi=document.createElement('a');doi.href='https://doi.org/'+p.doi.split('/').map(encodeURIComponent).join('/');doi.textContent='DOI';references.append(doi)}if(p.isOpenAccess==='Y'&&/^PMC\d+$/.test(p.pmcid||'')){const full=document.createElement('a');full.href='https://europepmc.org/articles/'+p.pmcid;full.textContent="Open full text";references.append(full)}if(references.childElementCount)li.append(references);const tags=document.createElement('div');tags.className='radar-tags';const types=Array.isArray(p.pubTypeList?.pubType)?p.pubTypeList.pubType:[];for(const label of [...types.slice(0,3),...(p.isOpenAccess==='Y'?['Open Access']:[])]){const badge=document.createElement('span');badge.textContent=label;tags.append(badge)}if(tags.childElementCount)li.append(tags);appendPaperTools(li,p,a.textContent);fragment.append(li)}if(!seen.size){const empty=document.createElement('li');empty.textContent="No matching publications found. Choose a wider date range or another topic.";fragment.append(empty)}list.replaceChildren(fragment);exportRows=rows;exportBtn.disabled=!rows.length;
+const params=new URLSearchParams({query,format:'json',resultType:'core',pageSize:limit.value});const cacheKey=JSON.stringify([query,limit.value]);let data,mode,cachedTime=0;
+try{const result=await fetchRadarResults('https://www.ebi.ac.uk/europepmc/webservices/rest/search?'+params,ctrl.signal);if(active!==ctrl||ctrl.signal.aborted)return;({data,mode}=result);saveRadarCache(cacheKey,data,mode);}
+catch(error){if(active!==ctrl||ctrl.signal.aborted)return;const cached=getRadarCache(cacheKey);if(!cached)throw error;data=cached.data;mode=cached.mode;cachedTime=cached.time;}
+if(active!==ctrl||ctrl.signal.aborted)return;const fragment=document.createDocumentFragment(),seen=new Set(),years=new Map();let oa=0;const rows=[];for(const p of (data.resultList?.result||[])){if(!p.title||!/^\d+$/.test(p.id)||seen.has(p.id))continue;seen.add(p.id);rows.push([p.id,p.title.replace(/<[^>]+>/g,''),p.firstPublicationDate||p.pubYear,p.journalTitle,p.doi,p.isOpenAccess,p.authorString||'']);if(p.isOpenAccess==='Y')oa++;const year=String(p.pubYear||p.firstPublicationDate||'').slice(0,4);if(/^\d{4}$/.test(year))years.set(year,(years.get(year)||0)+1);const li=document.createElement('li'),a=document.createElement('a'),meta=document.createElement('small'),detail=document.createElement('span');a.href='https://pubmed.ncbi.nlm.nih.gov/'+p.id+'/';a.textContent=p.title.replace(/<\/?(?:i|b|sub|sup)>/gi,'');a.lang='en';meta.textContent=[p.firstPublicationDate||p.pubYear,p.journalTitle].filter(Boolean).join(' · ');detail.className='research-id';detail.textContent='PMID: '+p.id+(p.doi?' · DOI: '+p.doi:'');li.append(meta,a);if(p.authorString){const authors=document.createElement('span');authors.className='radar-authors';authors.textContent=p.authorString;li.append(authors)}li.append(detail);const references=document.createElement('div');references.className='radar-reference-links';if(typeof p.doi==='string'&&/^10\.\d{4,9}\/\S+$/.test(p.doi)){const doi=document.createElement('a');doi.href='https://doi.org/'+p.doi.split('/').map(encodeURIComponent).join('/');doi.textContent='DOI';references.append(doi)}if(p.isOpenAccess==='Y'&&/^PMC\d+$/.test(p.pmcid||'')){const full=document.createElement('a');full.href='https://europepmc.org/articles/'+p.pmcid;full.textContent="Open full text";references.append(full)}if(references.childElementCount)li.append(references);const tags=document.createElement('div');tags.className='radar-tags';const types=Array.isArray(p.pubTypeList?.pubType)?p.pubTypeList.pubType:[];for(const label of [...types.slice(0,3),...(p.isOpenAccess==='Y'?['Open Access']:[])]){const badge=document.createElement('span');badge.textContent=label;tags.append(badge)}if(tags.childElementCount)li.append(tags);appendPaperTools(li,p,a.textContent);fragment.append(li)}if(!seen.size){const empty=document.createElement('li');empty.textContent="No matching publications found. Choose a wider date range or another topic.";fragment.append(empty)}list.replaceChildren(fragment);exportRows=rows;exportBtn.disabled=!rows.length;
 hasLoadedResults=true;
 const context=document.getElementById('radar-results-context');
 context.textContent="Search used for these results: "+searchContext;
-context.hidden=false;document.getElementById('radar-metric-0').textContent=Number.isFinite(data.hitCount)?data.hitCount.toLocaleString('en-GB'):'—';document.getElementById('radar-metric-1').textContent=seen.size;document.getElementById('radar-metric-2').textContent=oa+' / '+seen.size;const bars=document.getElementById('radar-bars');bars.replaceChildren();const max=Math.max(1,...years.values());for(const [year,n] of [...years].sort((a,b)=>a[0].localeCompare(b[0]))){const row=document.createElement('div'),label=document.createElement('span'),track=document.createElement('div'),bar=document.createElement('div'),value=document.createElement('strong');row.className='radar-bar-row';label.textContent=year;track.className='radar-track';bar.style.width=(100*n/max)+'%';track.append(bar);value.textContent=n;row.append(label,track,value);bars.append(row)}if(!years.size)bars.textContent="No publication years available.";status.textContent=seen.size+" publications shown · Europe PMC · "+new Date().toLocaleString("en-GB",{dateStyle:'medium',timeStyle:'short'});}catch {
+context.hidden=false;document.getElementById('radar-metric-0').textContent=Number.isFinite(data.hitCount)?data.hitCount.toLocaleString('en-GB'):'—';document.getElementById('radar-metric-1').textContent=seen.size;document.getElementById('radar-metric-2').textContent=oa+' / '+seen.size;const bars=document.getElementById('radar-bars');bars.replaceChildren();const max=Math.max(1,...years.values());for(const [year,n] of [...years].sort((a,b)=>a[0].localeCompare(b[0]))){const row=document.createElement('div'),label=document.createElement('span'),track=document.createElement('div'),bar=document.createElement('div'),value=document.createElement('strong');row.className='radar-bar-row';label.textContent=year;track.className='radar-track';bar.style.width=(100*n/max)+'%';track.append(bar);value.textContent=n;row.append(label,track,value);bars.append(row)}if(!years.size)bars.textContent="No publication years available.";const stamp=new Date(cachedTime||Date.now()).toLocaleString("en-GB",{dateStyle:'medium',timeStyle:'short'});status.textContent=cachedTime?"Live request failed · Cached results from "+stamp+" · Not live data; abstracts are not cached.":seen.size+" publications shown · Europe PMC · "+stamp+(mode==='lite'?" · Fallback request: bibliographic metadata, abstracts may be unavailable.":'');}catch {
   if (active === ctrl && !ctrl.signal.aborted) {
+    if(!hasLoadedResults){const message=document.createElement('li');message.textContent="No saved results are available for this search. Use the Europe PMC link or click Refresh to try again.";list.replaceChildren(message);}
     status.textContent = hasLoadedResults
       ? "Refresh failed. The displayed results are from the previous search. Open the current search directly on Europe PMC."
       : "Publications could not be loaded. Open the current search on Europe PMC or try again.";
