@@ -110,6 +110,22 @@
       "verification_status": "pending",
       "license_status": "review_required",
       "peer_reviewed": false
+    },
+    {
+      "id": "MOL-PUB-006",
+      "title": "MOL-ECS-003: Calcium signal dynamics and inflammatory responses — computational closeout",
+      "label_en": "MOL-ECS-003 · Calcium signal dynamics and inflammatory responses",
+      "label_de": "MOL-ECS-003 · Calcium-Signaldynamik und Entzündungsantworten",
+      "creator": "Marcel Molitor",
+      "orcid": "https://orcid.org/0009-0001-4573-3131",
+      "type": "report",
+      "report_url": "https://marcelmolitor.github.io/research-notes/mol-ecs-003-abschlussbericht.html?lang=en#en",
+      "report_url_de": "https://marcelmolitor.github.io/research-notes/mol-ecs-003-abschlussbericht.html?lang=de#de",
+      "report_date": "2026-12-16",
+      "publication_status": "Computational phase complete; biological validation outstanding",
+      "verification_status": "pending",
+      "license_status": "review_required",
+      "peer_reviewed": false
     }
   ]
 }
