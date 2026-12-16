@@ -23,7 +23,9 @@ runInNewContext(readFileSync(root+'sw.js','utf8'),{
 let installation;
 handlers.install({waitUntil:p=>{installation=p;}});
 await installation;
-for(const asset of cachedAssets){const path=asset.endsWith('/')?asset+'index.html':asset;assert(existsSync(path.slice(1)),'Missing offline asset '+asset);}
+for(const asset of cachedAssets){const pathname=new URL(asset,origin).pathname;const path=pathname.endsWith('/')?pathname+'index.html':pathname;assert(existsSync(path.slice(1)),'Missing offline asset '+asset);}
+const scriptVersion=readFileSync(root+'index.html','utf8').match(/src="(app\.js\?v=[^"]+)"/)?.[1];
+assert(scriptVersion && cachedAssets.includes('/epub-leser/'+scriptVersion),'Versioned reader script missing from offline cache');
 let response;
 handlers.fetch({request:{url:origin+'/epub-leser/app.js?v=test',method:'GET',mode:'cors'},respondWith:p=>{response=p;}});
 assert.equal(await (await response).text(),'offline');
