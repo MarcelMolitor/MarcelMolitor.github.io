@@ -253,7 +253,7 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
     }
     const entries=[
       [de?'Forschungsprojekte':'Research projects','/research-notes/?lang='+locale],
-      [de?'Forschungsdaten':'Research data', '/research-notes/?lang='+locale+'#open-research-data'],
+      [de?'Forschungsdaten':'Research data', de?'/research-fields/data-de.html':'/research-fields/data.html'],
       [de?'Forschungsradar':'Research radar',home+'#ecs-news'],
       [de?'Wissen':'Knowledge',de?'/ecs-wissensatlas/':'/ecs-wissensatlas/en.html'],
       [de?'Publikationen':'Publications',de?'/research-notes/publications-de.html':'/research-notes/publications.html'],
