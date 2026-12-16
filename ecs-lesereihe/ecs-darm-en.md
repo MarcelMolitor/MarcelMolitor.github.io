@@ -82,6 +82,8 @@ The intestinal surface is regionally specialized. The small intestine is adapted
 
 # 10. The gut–brain axis: signalling at multiple levels
 
+**Teaching figure (embedded in EPUB: gut-brain-en.svg).** Schematic communication pathways; not a complete anatomical map or quantitative data.
+
 The enteric nervous system controls local reflexes and contributes to coordinated secretion and movement. Extrinsic afferent pathways and endocrine signals also communicate with the central nervous system. Distinct changes in transit, sensory thresholds and immune activity can produce similar complaints. A single clinical symptom is therefore insufficient to identify a specific neural or cannabinoid mechanism.
 
 **Research exercise.** Formulate separate hypotheses for a change in transit time and a change in visceral sensitivity. Choose an outcome for each.
@@ -104,6 +106,8 @@ Inflammatory resolution involves regulated changes in recruitment, cell survival
 **Reading sources:** [PMID 15085199](https://pubmed.ncbi.nlm.nih.gov/15085199/).
 
 # 13. Intestinal motility, enteric nervous system and CB1
+
+**Teaching figure (embedded in EPUB: enteric-synapse-en.svg).** Simplified teaching model, not a detailed anatomical representation or measured data.
 
 Enteric circuits coordinate intestinal movement and secretion. CB1 can modulate transmitter release, but the effect on movement depends on which connection is affected and on the organization of the circuit. Transit time, contractions, pain and inflammation should not be treated as interchangeable outcomes. A pharmacological response in isolated tissue needs separate assessment in intact organisms.
 
