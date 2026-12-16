@@ -30,8 +30,8 @@ SUMMARIES = {
         "Technical sensitivity and cross-dataset comparison of GPR55 transcript detection in microglia-enriched single-cell data."
     ],
     "MOL-PUB-004": [
-        "Explorative Netzwerkanalyse der drei Gene im Datensatz GSE173337.",
-        "Exploratory network analysis of the three genes in dataset GSE173337."
+        "Reproduzierte Netzwerkanalyse von 27 Proben und 15.623 Zielgenen. ATP6V0E2 erreicht Rang 1; keine genomweite statistische Bestätigung nach Mehrfachtestkorrektur.",
+        "Reproduced network analysis of 27 samples and 15,623 targets. ATP6V0E2 ranks first; no genome-wide statistical confirmation after multiple-testing correction."
     ],
     "MOL-PUB-005": [
         "Datensatzübergreifende Untersuchung: Das erhöhte Kodetektionssignal in GSE137444 wurde in GSE204702 nicht bestätigt. Abschlussbericht mit Integritätsaudit und methodischen Grenzen.",
@@ -97,7 +97,7 @@ def outputs(rows):
             status = r["publication_status"]
             archived = "archived" if r["verification_status"] == "verified" else "preliminary"
             if german:
-                status = {"Published on Zenodo; metadata verified": "Auf Zenodo veröffentlicht; Metadaten verifiziert", "exploratory website report": "Explorativer Website-Bericht", "draft report": "Berichtsentwurf", "Descriptive investigation concluded; biological corroboration outstanding": "Deskriptive Untersuchung abgeschlossen; biologische Bestätigung offen", "Computational phase complete; biological validation outstanding": "Rechnerische Phase abgeschlossen; biologische Validierung offen"}.get(status, status)
+                status = {"Published on Zenodo; metadata verified": "Auf Zenodo veröffentlicht; Metadaten verifiziert", "exploratory website report": "Explorativer Website-Bericht", "draft report": "Berichtsentwurf", "Descriptive investigation concluded; biological corroboration outstanding": "Deskriptive Untersuchung abgeschlossen; biologische Bestätigung offen", "Computational phase complete; biological validation outstanding": "Rechnerische Phase abgeschlossen; biologische Validierung offen", "Computational exploratory phase complete (E2); biological validation outstanding": "Rechnerische explorative Phase abgeschlossen (E2); biologische Validierung offen"}.get(status, status)
             summary = SUMMARIES.get(r["id"], ["", ""])[0 if german else 1]
             detail = ('<p class="mr-pub-summary">'+esc(summary)+'</p>') if summary else ""
             if german and not r.get("report_url_de") and not extra and r["id"] != "MOL-PUB-001":
