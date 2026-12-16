@@ -188,6 +188,31 @@ body.mch-layout>footer>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .lab-panel fieldset{min-inline-size:0;max-width:100%;box-sizing:border-box}
 body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-width:100%}
 }
+
+/* Search beside the support action, including on mobile. */
+#molitor-corporate-header .mch-actions{display:flex;align-items:center;justify-self:end;gap:8px;min-width:0}
+#molitor-corporate-header .mch-search{flex:none;width:48px;height:48px;padding:0;border:1px solid #c6d6e8;color:#0755a4!important;background:#fff}
+@media(max-width:1200px){
+ #molitor-corporate-header .mch-actions{grid-column:2;grid-row:2;gap:6px}
+ #molitor-corporate-header .mch-actions .mch-support{padding-inline:10px;min-height:44px}
+ #molitor-corporate-header .mch-search{width:44px;height:44px}
+}
+@media(max-width:350px){#molitor-corporate-header .mch-actions{gap:4px}#molitor-corporate-header .mch-actions .mch-support{padding-inline:6px;font-size:12px}#molitor-corporate-header .mch-toggle{padding-inline:6px;font-size:12px}}
+#molitor-site-search{box-sizing:border-box;width:min(680px,calc(100% - 24px));max-width:none;max-height:85dvh;margin:auto;padding:clamp(16px,4vw,28px);border:1px solid #c6d6e8;border-radius:18px;background:#fff;color:#142c46;box-shadow:0 24px 80px #142c4633;font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;overflow:auto}
+#molitor-site-search::backdrop{background:#142c4670}
+#molitor-site-search *{box-sizing:border-box}
+#molitor-site-search .mss-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#molitor-site-search h2{margin:0;color:#142c46;font:750 22px/1.25 system-ui,sans-serif}
+#molitor-site-search .mss-close{background:#f1f5fa;color:#142c46;border:1px solid #d5e0ed;border-radius:9px;min-width:44px;min-height:44px;font:inherit;cursor:pointer}
+#molitor-site-search input{width:100%;min-height:48px;font:inherit;color:#142c46;background:#fff;border:1px solid #aebfd2;border-radius:10px;padding:10px 12px}
+#molitor-site-search :is(input,button,a):focus-visible{outline:3px solid #1767bd;outline-offset:3px}
+#molitor-site-search .mss-status{color:#52647a;font-size:13px;margin:12px 0}
+#molitor-site-search .mss-results{display:grid;gap:8px}
+#molitor-site-search .mss-result{display:block;color:#0755a4!important;text-decoration:none!important;padding:12px;border:1px solid #d5e0ed;border-radius:10px;background:#f8fafc;overflow-wrap:anywhere}
+#molitor-site-search .mss-result:hover{background:#edf4fc}
+#molitor-site-search .mss-result strong{display:block;color:#0755a4;font-weight:700}
+#molitor-site-search .mss-result small{display:block;color:#52647a;font-size:13px;line-height:1.45;margin-top:3px}
+
 `;
   const legacy = Array.from(document.querySelectorAll('.mr-global-header,.molitor-identity,.molitor-lang-fallback'));
   const current = () => document.documentElement.lang.toLowerCase().startsWith('de') ? 'de' : 'en';
@@ -228,9 +253,126 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
     if(useToggle)a.addEventListener('click',e=>{if(current()!==code){e.preventDefault();localeToggle.click()}else e.preventDefault()});
   }
   const support=document.createElement('a');support.className='mch-support';
+
+  const actions=document.createElement('div');actions.className='mch-actions';
+  const search=document.createElement('button');search.type='button';search.className='mch-search';
+  search.setAttribute('aria-haspopup','dialog');search.setAttribute('aria-controls','molitor-site-search');
+  search.innerHTML='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>';
+  actions.append(support,search);
+  const searchDialog=document.createElement('dialog');searchDialog.id='molitor-site-search';
+  searchDialog.setAttribute('aria-labelledby','mss-title');
+  searchDialog.innerHTML='<div class="mss-top"><h2 id="mss-title"></h2><button class="mss-close" type="button">×</button></div><input type="search" autocomplete="off" maxlength="160" spellcheck="false"><p class="mss-status" role="status" aria-live="polite"></p><div class="mss-results"></div>';
+  document.body.append(searchDialog);
+  const searchInput=searchDialog.querySelector('input'), searchStatus=searchDialog.querySelector('.mss-status'),searchResults=searchDialog.querySelector('.mss-results'),searchClose=searchDialog.querySelector('.mss-close');
+  const searchCache=new Map();
+  const normSearch=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const pathWords=u=>new URL(u,location.origin).pathname.replace(/(?:index|en|de)\.html$/,'').replace(/\.html$/,'').replace(/[-_/]+/g,' ').trim();
+  function searchCore(de){
+    const l=de?'de':'en';
+    return [
+      [de?'/de.html':'/',de?'MOLITOR Research – Startseite':'MOLITOR Research – Home',''],
+      ['/research-notes/?lang='+l,de?'Forschungsprojekte und Hypothesen':'Research projects and hypotheses','MOL-ECS-001 MOL-ECS-002 MOL-ECS-003 MOL-AGE-001'],
+      [de?'/research-notes/publications-de.html':'/research-notes/publications.html',de?'Publikationen und Forschungsberichte':'Publications and research reports','DOI Zenodo'],
+      [de?'/research-fields/data-de.html':'/research-fields/data.html',de?'Forschungsdaten':'Research data','GEO PDB RNA-seq datasets'],
+      [de?'/research-fields/radar-de.html':'/research-fields/radar.html',de?'ECS-Forschungsradar':'ECS research radar','Europe PMC'],
+      [de?'/ecs-wissensatlas/':'/ecs-wissensatlas/en.html',de?'ECS-Wissensatlas':'ECS knowledge atlas','Endocannabinoid Anandamid 2-AG'],
+      [de?'/ecs-lesereihe/':'/ecs-lesereihe/en.html',de?'Bücher zum Endocannabinoid-System':'Books about the endocannabinoid system','EPUB rs324420'],
+      [de?'/ecs-evidenzatlas/':'/ecs-evidenzatlas/en.html',de?'ECS-Evidenzatlas':'ECS evidence atlas','Evidence Evidenz'],
+      ['/research-notes/ecs-aging-clock.html','MOL-AGE-001 · ECS Aging Clock','Mikroglia microglia aging ageing'],
+      [de?'/research-notes/gpr55-publication-de.html':'/research-notes/gpr55-publication.html','GPR55 · M274','Cryo EM structure Struktur']
+    ];
+  }
+  function renderSearch(){
+    if(!searchDialog.open)return;
+    const de=current()==='de',state=searchCache.get(current());if(!state)return;
+    const q=normSearch(searchInput.value),terms=q.split(' ').filter(Boolean);
+    const entries=[...state.entries.values()].map(item=>{
+      const title=normSearch(item.title+' '+pathWords(item.url)),body=item.normalized;
+      let score=0;
+      for(const term of terms){if(title.includes(term))score+=10;else if(body.includes(term))score+=2;else return null;}
+      if(q&&title.includes(q))score+=12;
+      return {...item,score};
+    }).filter(Boolean).sort((a,b)=>b.score-a.score);
+    const results=q?entries.slice(0,24):entries.slice(0,8);
+    searchResults.replaceChildren(...results.map(item=>{
+      const a=document.createElement('a');a.className='mss-result';a.href=item.url;
+      const title=document.createElement('strong');title.textContent=item.title;
+      const detail=document.createElement('small');detail.textContent=item.url;
+      a.append(title,detail);return a;
+    }));
+    searchStatus.textContent=state.loading?(de?'Weitere öffentliche Inhalte werden geladen …':'Loading more public content …'):q?(de?entries.length+' Treffer'+(entries.length>24?' (erste 24)':''):entries.length+' results'+(entries.length>24?' (first 24)':'')):(de?'Häufig gesuchte Bereiche':'Popular sections');
+  }
+  async function loadSearch(){
+    const locale=current(),de=locale==='de';
+    if(searchCache.has(locale)){renderSearch();return;}
+    const state={loading:true,entries:new Map()};searchCache.set(locale,state);
+    const add=(url,title,body='')=>{
+      const u=new URL(url,location.origin);if(u.origin!==location.origin)return;
+      const key=u.pathname+u.search+u.hash;
+      state.entries.set(key,{url:key,title:title||pathWords(key),normalized:normSearch(body.slice(0,120000))});
+    };
+    const core=searchCore(de);core.forEach(([url,title,body])=>add(url,title,body));
+    renderSearch();
+    try{
+      const response=await fetch('/sitemap.xml',{credentials:'same-origin'});
+      if(response.ok){
+        const xml=new DOMParser().parseFromString(await response.text(),'application/xml');
+        for(const entry of xml.querySelectorAll('url')){
+          const loc=entry.querySelector('loc')?.textContent;if(!loc)continue;
+          const u=new URL(loc,location.origin);
+          if(u.origin!==location.origin||!/^\/(research-notes|research-fields|ecs-[a-z-]+)\//i.test(u.pathname))continue;
+          const alts=[...entry.getElementsByTagNameNS('*','link')].filter(x=>['de','en'].includes(x.getAttribute('hreflang')));
+          const alt=alts.find(x=>x.getAttribute('hreflang')===locale);
+          if(alts.length&&!alt)continue;
+          const chosen=new URL(alt?.getAttribute('href')||u.href,location.origin);
+          if(chosen.origin!==location.origin)continue;
+          const key=chosen.pathname+chosen.search;
+          if(!state.entries.has(key)&&!core.some(x=>x[0].split('?')[0]===key))add(key,pathWords(key),'');
+        }
+      }
+    }catch{}
+    renderSearch();
+    // Read the main public directories only, on demand; never crawl repository files.
+    const indexPage=async ([url,title,keywords])=>{
+      try{
+        const res=await fetch(url,{credentials:'same-origin'});if(!res.ok)return;
+        const doc=new DOMParser().parseFromString(await res.text(),'text/html');
+        if(doc.querySelector('meta[name="robots"][content*="noindex" i]'))return;
+        const main=doc.querySelector('main')||doc.body;
+        main.querySelectorAll('script,style,nav,footer,template,noscript,[hidden],[aria-hidden="true"]').forEach(n=>n.remove());
+        add(url,title,keywords+' '+main.textContent.replace(/\s+/g,' '));
+        for(const h of main.querySelectorAll('h2,h3')){
+          const anchor=h.id||h.closest('section[id],article[id]')?.id;
+          const label=h.textContent.trim();
+          if(!anchor||!label||label.length>160)continue;
+          const target=new URL(url,location.origin);target.hash=anchor;
+          if(!state.entries.has(target.pathname+target.search+target.hash))add(target.href,label,'');
+        }
+      }catch{}
+    };
+    for(let i=0;i<core.length;i+=3){await Promise.all(core.slice(i,i+3).map(indexPage));renderSearch();}
+    state.loading=false;renderSearch();
+  }
+  function localizeSearch(){
+    const de=current()==='de',label=de?'Website durchsuchen':'Search website';
+    search.title=label;search.setAttribute('aria-label',label);
+    searchDialog.querySelector('h2').textContent=label;
+    searchInput.placeholder=de?'z. B. GPR55, CB2, rs324420':'e.g. GPR55, CB2, rs324420';
+    searchInput.setAttribute('aria-label',label);
+    searchClose.setAttribute('aria-label',de?'Suche schließen':'Close search');
+  }
+  function openSearch(){localizeSearch();if(!searchDialog.open)searchDialog.showModal();searchInput.focus();loadSearch();}
+  search.addEventListener('click',openSearch);
+  searchClose.addEventListener('click',()=>searchDialog.close());
+  searchDialog.addEventListener('close',()=>search.focus());
+  searchDialog.addEventListener('click',e=>{if(e.target===searchDialog){const r=searchDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)searchDialog.close();}});
+  searchResults.addEventListener('click',e=>{if(e.target.closest('a'))searchDialog.close()});
+  searchInput.addEventListener('input',renderSearch);
+  localizeSearch();
+
   const menu=document.createElement('button');menu.type='button';menu.className='mch-toggle';menu.setAttribute('aria-controls','mch-links');menu.setAttribute('aria-expanded','false');
   const links=document.createElement('div');links.id='mch-links';links.className='mch-links';links.setAttribute('role','navigation');links.dataset.open='false';
-  top.append(brand,languages,support,menu);wrap.append(top,links);header.append(wrap);
+  top.append(brand,languages,actions,menu);wrap.append(top,links);header.append(wrap);
   const setOpen=open=>{links.dataset.open=String(open);menu.setAttribute('aria-expanded',String(open));menu.textContent=current()==='de'?(open?'Menü schließen':'Menü ☰'):(open?'Close menu':'Menu ☰')};
   menu.addEventListener('click',()=>setOpen(links.dataset.open!=='true'));
   header.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.dataset.open==='true'){setOpen(false);menu.focus()}});
@@ -241,6 +383,7 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
   });
   document.addEventListener('pointerdown',e=>{if(links.dataset.open==='true'&&!header.contains(e.target))setOpen(false)});
   function render(){
+    localizeSearch();if(searchDialog.open)loadSearch();
     const de=current()==='de',home=de?'/de.html':'/',locale=de?'de':'en';
     brand.href=home;brand.setAttribute('aria-label',de?'MOLITOR Research – Startseite':'MOLITOR Research – Home');
     support.href=home+'#unterstuetzen';support.textContent=de?'♡ Unterstützen':'♡ Support';
