@@ -11,7 +11,7 @@
 - Bestehende wissenschaftliche Bücher und kostenlose Software verbessern; bestehende Funktionen und URLs erhalten.
 - Wissenschaftliche Aussagen anhand tatsächlich geprüfter Originalquellen belegen. DOI/PMID verifizieren, Human-, Tier- und Zellstudien unterscheiden, Hypothesen und Entwürfe kennzeichnen. Keine Heilversprechen.
 - Einheitliches helles Corporate Design, responsive Bedienung, Barrierefreiheit und performante Seiten. Organisches SEO ohne irreführende Angaben.
-- Bestehende Ausnahmen für extern betreute Projekte (insbesondere Wissensatlas und Tonus Check) beachten.
+- Verbindliches helles Website-Corporate-Design gemäß [MOLITOR-DESIGN.md](MOLITOR-DESIGN.md) auf allen Seiten und Projekt-Websites durchsetzen. Einzige projektspezifische Ausnahme: ECS Wissensatlas; nicht verändern. Tonus Check ausdrücklich einbeziehen. Funktionsspezifische Leser-/Diagrammfarben bewahren.
 
 ## Kosten und Monetarisierung
 - Keine neuen kostenpflichtigen Dienste, Werbung, Abonnements oder Ausgaben ohne ausdrückliche Freigabe.
@@ -37,4 +37,4 @@
 - Für alle ECS-Forschungsergebnisse gilt [PUBLICATION-PROTOCOL.md](research-notes/PUBLICATION-PROTOCOL.md). Veröffentlichungsreife Ergebnisse auf der Website verlinken; DOI- und ORCID-Status nur nach externer Verifikation bestätigen.
 
 ## Forschungsfelder
-- Neue Forschungsarbeiten einem oder mehreren der sechs Felder in `research-fields/registry.json` zuordnen und die zweisprachigen Feldseiten aktualisieren. IDs und Quellpfade erhalten; historische Hypothesenregister nicht umnummerieren. Übergreifende Methoden und Publikationen gesondert kennzeichnen. Extern verwaltete Atlanten nicht verändern.
+- Neue Forschungsarbeiten einem oder mehreren der sechs Felder in `research-fields/registry.json` zuordnen und die zweisprachigen Feldseiten aktualisieren. IDs und Quellpfade erhalten; historische Hypothesenregister nicht umnummerieren. Übergreifende Methoden und Publikationen gesondert kennzeichnen. ECS Wissensatlas nicht verändern; andere Projekt-Websites nur hinsichtlich freigegebener Design-/Funktionspflege bearbeiten, wissenschaftliche Daten und Freigabegrenzen erhalten.

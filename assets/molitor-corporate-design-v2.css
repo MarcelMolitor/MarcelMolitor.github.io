@@ -123,3 +123,44 @@ main.wrap #research-publications a:focus-visible,.register-evidence #cards a:foc
   .mr-global-nav a:focus-visible,body>header .nav :is(a,button):focus-visible,
   .molitor-identity a:focus-visible,.research-network-brand a:focus-visible{outline:3px solid Highlight!important}
 }
+
+/* Site-wide corporate standard, 2026-12-16. Only shared shells and editorial
+   components; do not override chart series, data tables or user-selected reader themes. */
+body:not([data-mr-design-exempt]) :is(.molitor-identity,.mr-global-header) {
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body:not([data-mr-design-exempt]) .molitor-identity {
+  box-sizing:border-box;width:min(1200px,calc(100% - 32px));margin-inline:auto;
+  background:#fff!important;color:var(--mr-ink)!important;
+  border:1px solid var(--mr-line)!important;border-top:3px solid var(--mr-blue)!important;
+  border-radius:12px!important;box-shadow:var(--mr-shadow)!important;
+}
+body:not([data-mr-design-exempt]) .molitor-identity:after{display:none!important}
+body:not([data-mr-design-exempt]) .molitor-identity a{color:var(--mr-ink)!important;min-height:44px}
+body:not([data-mr-design-exempt]) .molitor-identity .mi-mark{
+  background:transparent url('/molitor-logo.svg') center/contain no-repeat!important;
+  color:transparent!important;width:36px;height:36px;flex:none
+}
+body:not([data-mr-design-exempt]) .molitor-identity .mi-download{
+  background:var(--mr-blue)!important;color:white!important;border-radius:9px
+}
+body:not([data-mr-design-exempt]) .molitor-identity .mi-links{min-width:0;flex-wrap:wrap}
+body:not([data-mr-design-exempt]) .molitor-identity .mi-links a:hover{background:#eaf2fc!important;color:var(--mr-blue)!important}
+body:not([data-mr-design-exempt]) .molitor-identity .mi-download:hover{background:#143e70!important;color:white!important}
+body:not([data-mr-design-exempt]) .mr-global-header .mr-global-nav{box-sizing:border-box;width:min(1200px,calc(100% - 48px));max-width:none;margin-inline:auto;min-width:0}
+body:not([data-mr-design-exempt]) .mr-global-nav .mr-brand img{width:36px;height:36px;flex:none}
+body:not([data-mr-design-exempt]) .mr-global-nav a:not(.mr-brand){color:var(--mr-ink);padding-inline:8px}
+body:not([data-mr-design-exempt]) .mr-site-end{border-top-color:var(--mr-line);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body[data-mr-corporate="editorial"]{background:#f5f8fc!important;color:var(--mr-ink)!important;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+body[data-mr-corporate="editorial"] :is(main,article) :is(h1,h2){letter-spacing:-.025em;overflow-wrap:anywhere}
+body[data-mr-corporate="editorial"] :is(.mr-page-hero,.home-intro){border-radius:var(--mr-radius)}
+body:not([data-mr-design-exempt]) :is(.mr-global-header,.molitor-identity,.mr-site-end) :is(a,button):focus-visible{
+  outline:3px solid #1767bd!important;outline-offset:3px
+}
+body:not([data-mr-design-exempt]) :is(.mr-global-nav,.navlinks,.mi-links) a[href*="archiv"]{white-space:nowrap;flex-shrink:0}
+@media(max-width:700px){
+ body:not([data-mr-design-exempt]) .mr-global-header .mr-global-nav,
+ body:not([data-mr-design-exempt]) .molitor-identity{width:calc(100% - 28px)}
+ body:not([data-mr-design-exempt]) .molitor-identity .mi-links a{font-size:.8125rem;padding-inline:6px}
+}
+@media(forced-colors:active){body:not([data-mr-design-exempt]) :is(.mr-global-header,.molitor-identity,.mr-site-end) :is(a,button):focus-visible{outline:3px solid Highlight!important}}
