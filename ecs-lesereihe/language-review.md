@@ -16,7 +16,7 @@ Die URL-Mengen der deutschen und englischen Manuskripte von Küchenlabor, Bildat
 
 Die Auswertung erfasst eindeutige externe URL-Ziele in den XHTML-Inhaltsdateien und eingebettete Bilddateien einschließlich vorhandener Cover. Vier Lehrgrafiken wurden aus den deutschen EPUBs übernommen, ihre Beschriftungen ins Englische übertragen und mit Alternativtexten und Bildlegenden in den entsprechenden Kapiteln ergänzt. Die ursprüngliche Geometrie wurde beibehalten. Die englischen Manuskripte dokumentieren die eingebetteten Abbildungen. Der fehlende DOI 10.1016/j.pharmthera.2010.02.004 wurde anhand PMID 20298715 bestätigt und ergänzt; die Publikation war bereits über PubMed enthalten.
 
-Die ZIP-Integrität sowie exakte Gleichheit der drei URL-Mengen und Bildanzahlen nach der Korrektur wurden geprüft. EPUBCheck und Live-Reader-Prüfung müssen vor bzw. nach Veröffentlichung erfolgen. Die englischen Fassungen bleiben teilweise kompakter; der vollständige sprachliche Detailabgleich ist offen.
+Die ZIP-Integrität sowie exakte Gleichheit der drei URL-Mengen und Bildanzahlen nach der Korrektur wurden geprüft. EPUBCheck und erneute Live-Reader-Prüfung der drei korrigierten Fachbücher sind bestanden (Prüflauf 49817808798). Die englischen Fassungen bleiben teilweise kompakter; der vollständige sprachliche Detailabgleich ist offen.
 
 English summary: Four manuscript pairs contain matching external URL sets. For the other three EPUB pairs, all numbered chapters align. Four missing teaching diagrams were localized and restored in the English editions, and a missing DOI link was restored. Exact external URL sets and image asset counts match within the three corrected pairs. Full sentence-level translation parity and independent scientific review remain outstanding.
 
@@ -29,6 +29,6 @@ English summary: Four manuscript pairs contain matching external URL sets. For t
 | Gegenprobe | 12 / 12 | 0 / 0 |
 | FAAH | 19 / 19 | 0 / 0 |
 
-Die Mengen externer Linkziele sind jeweils exakt gleich. Im Küchenlabor wurde die bereits im deutschen EPUB enthaltene Forschungswerkstatt zu Messartefakten ins Englische übertragen (Nelson et al., 2017, PMID 28074653); beide Quellmanuskripte dokumentieren den Abschnitt nun ebenfalls. Das englische Cover wurde aus dem vorhandenen deutschen Cover lokalisiert und als EPUB-Cover-Metadatum integriert, ohne den Lesebeginn zu ändern. Keine neuen Forschungsergebnisse; die deutsche EPUB-Datei bleibt unverändert. Technische Freigabe steht aus.
+Die Mengen externer Linkziele sind jeweils exakt gleich. Im Küchenlabor wurde die bereits im deutschen EPUB enthaltene Forschungswerkstatt zu Messartefakten ins Englische übertragen (Nelson et al., 2017, PMID 28074653); beide Quellmanuskripte dokumentieren den Abschnitt nun ebenfalls. Das englische Cover wurde aus dem vorhandenen deutschen Cover lokalisiert und als EPUB-Cover-Metadatum integriert, ohne den Lesebeginn zu ändern. Keine neuen Forschungsergebnisse; die deutsche EPUB-Datei bleibt unverändert. EPUBCheck bestanden (49818303803), PR #14 übernommen. Letzter Live- und Reader-Test läuft (49819383123).
 
-All seven EPUB pairs now have matching external URL sets and equal embedded image counts in the corrected candidates. Full translation equivalence, visual inspection and independent scientific review remain open.
+All seven EPUB pairs now have matching external URL sets and equal embedded image counts in the published repository editions. Full translation equivalence, visual inspection and independent scientific review remain open.

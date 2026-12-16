@@ -1,6 +1,6 @@
 # MOLITOR Books – redaktioneller Abschlussstand / editorial release record
 
-Stand / Date: 16. Dezember 2026. Geprüfter Repository-Stand / Checked repository commit: `c773d6e7d05afa4933752b8b69df4a366f7990c7`.
+Stand / Date: 16. Dezember 2026. Geprüfter Repository-Stand / Checked repository commit: `8b35dbf4ce07394b0337ee89d9cd7a8d3bf115a9`.
 
 ## Bibliothek / Library
 
@@ -18,9 +18,9 @@ Stand / Date: 16. Dezember 2026. Geprüfter Repository-Stand / Checked repositor
 
 ## Technische Freigabe / Technical release
 
-Alle 15 EPUB-Dateien einschließlich der Archivfassung haben in [Prüflauf 49817425864](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/49817425864) EPUBCheck bestanden. Die drei englischen Ausgaben mit wiederhergestellten Lehrgrafiken und einem DOI-Link wurden mit PR #13 übernommen. Die aktuellen 15 Git-Blob-SHAs stimmen mit den geprüften Dateien überein. Das englische Küchenlabor mit ergänzter Forschungswerkstatt und Cover befindet sich separat in [PR #14](https://github.com/MarcelMolitor/MarcelMolitor.github.io/pull/14); die erneute Freigabe steht aus.
+Alle 15 EPUBs einschließlich Archivfassung haben in [Prüflauf 49818303803](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/49818303803) EPUBCheck bestanden (0 fatale Fehler, 0 Fehler, 0 Warnungen). PR #14 wurde übernommen. Die 15 Git-Blob-SHAs stimmen mit den geprüften Dateien überein.
 
-All 15 files including the archived edition passed EPUBCheck in the linked run. The three corrected English editions were merged in PR #13; all 15 current Git blob SHAs match that validated checkout. The updated English kitchen edition is awaiting validation in PR #14.
+All 15 files including the archived edition passed EPUBCheck: zero fatal errors, errors or warnings. PR #14 was merged; all 15 current Git blob SHAs match the validated checkout.
 
 | EPUB | Validated Git blob SHA |
 |---|---|
@@ -34,7 +34,7 @@ All 15 files including the archived edition passed EPUBCheck in the linked run. 
 | ecs-rezeptoren.epub | `d9d009b41da7820dead1730e4fef5fb7ae0e73ea` |
 | gegenprobe-en.epub | `868fa6950269d3ad4f4183fae09f7f73ae153be0` |
 | gegenprobe.epub | `cf075b9691effd7a0c4060f96d55ee1e049d92c5` |
-| kuechenlabor-en.epub | `15a6c3298fc45e26e6dfc0ddfc49962eda2c242a` |
+| kuechenlabor-en.epub | `dda30d4a86fc81e412100378ea737b63a21cd292` |
 | kuechenlabor-v2.epub | `6d9687db5f9518115c727e23242bbb8cefd165e7` |
 | kuechenlabor.epub | `a0856c14a7904c570639074fb428c0792453f4f2` |
 | rs324420-en.epub | `7e3623962757140dc9d93259003aacfe250331d2` |
@@ -55,22 +55,14 @@ The books are AI-assisted educational editorial editions, not independently peer
 
 Diese Stichprobe bestätigt bibliografische Zuordnung und thematischen Bezug, nicht die vollständige Validität jeder Aussage. / This sample confirms bibliographic identity and topic, not the validity of every claim.
 
-## Auslieferung / Delivery
+## Auslieferung und Reader / Delivery and reader
 
-Der [vollständige Prüflauf 49813790939](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/49813790939) war erfolgreich. EPUBCheck: 15 Dateien, 0 fatale Fehler, 0 Fehler, 0 Warnungen. Der Live-Test (Job 153478319892) bestätigte am 16. Dezember 2026 um 14:01:21 UTC die öffentliche Erreichbarkeit beider Kataloge, HTTP 200 für alle 14 aktuellen EPUB-Downloads und alle 14 sprachlich passenden Reader-Routen sowie die exakte Byte-Übereinstimmung der 14 ausgelieferten EPUBs mit dem geprüften Repository-Commit `ac4f506563564bb201e1c5fbfc208720e47ad1ee`. Die zunächst noch ältere FAAH-Datei war beim sechsten Versuch aktualisiert. Der Vergleich der Git-Blob-SHAs bestätigt, dass sämtliche 15 EPUB-Dateien im bei diesem Abschluss geprüften Hauptbranch unverändert mit den validierten Dateien übereinstimmen.
+[Prüflauf 49817808798](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/49817808798) bestätigt die exakte Auslieferung von 14 EPUBs und 28/28 erfolgreiche Chromium-Tests (14 Desktop, 14 Mobile, 0 aufgezeichnete Seitenfehler) für Commit `c773d6e7d05afa4933752b8b69df4a366f7990c7`, einschließlich der drei korrigierten englischen Fachbücher. Seit diesem Stand wurde nur kuechenlabor-en.epub geändert. Der [erneute Gesamttest 49819383123](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/49819383123) für PR #14 läuft. Die neuesten Live- und Browserergebnisse werden erst nach erfolgreichem Abschluss als bestätigt gewertet.
 
-The complete linked workflow passed. EPUBCheck: 15 files, zero fatal errors, errors or warnings. The live job verified both public catalogues, HTTP 200 for all 14 current downloads and their 14 language-matched reader routes, and exact byte equality between all 14 delivered EPUBs and the tested checkout. The initially stale FAAH file matched on attempt six. All 15 EPUB blob SHAs still match the tested files in the main branch checked for this record.
-
-**Grenze / Limitation:** Der HTTP-Test bestätigt nicht die JavaScript-Ausführung, tatsächliche Buchdarstellung oder Bedienbarkeit auf allen Geräten. Die visuelle Reader-Prüfung, vollständige Übersetzungsparität und unabhängige fachliche Begutachtung bleiben separate offene Qualitätsstufen. / HTTP checks do not certify JavaScript execution, actual book rendering or usability on every device. Visual reader testing, full translation parity and independent scientific review remain separate outstanding checks.
-
-## Reader-Browserprüfung / Reader browser testing
-
-Der [erneute Browser-Prüflauf 49817499530](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/49817499530) auf Ubuntu 24.04 mit Chromium war am 16. Dezember 2026 erfolgreich: 28/28 Testfälle (14 Desktop bei 1440 × 900, 14 Mobile bei 390 × 844), keine aufgezeichneten JavaScript-Seitenfehler. Alle Fälle bestanden Darstellung des Buchinhalts, Viewport-Prüfung, CFI-basierte Seitenwechsel, Inhaltsverzeichnis-Navigation und Rückkehr zur Sprachbibliothek. Getesteter Checkout: `5f7a56fe5367e89372ea599d7f8ca0cdab83f026`. Die später korrigierten englischen EPUBs (ecs-darm-en.epub, ecs-grundlagen-en.epub, ecs-rezeptoren-en.epub) müssen erneut geprüft werden. Der frühere Lauf scheiterte ausschließlich bei der Browserinstallation auf dem damals nicht unterstützten Ubuntu-Runner. Screenshots wurden als Artefakte erzeugt, aber nicht einzeln visuell begutachtet.
-
-The repeated Chromium run passed all 28 cases, 14 desktop and 14 mobile, with no recorded page errors. It verified rendered book content, viewport containment, CFI page turns, contents navigation and catalogue return. The three subsequently corrected English EPUBs require a fresh live and browser check. Screenshots were collected but not manually inspected.
+The linked earlier run verified all 14 exact public downloads and 28/28 live Chromium cases with zero recorded page errors, including the three corrected English science editions. Only the English kitchen EPUB changed afterwards. The final main-branch verification is in progress. Screenshots exist but have not been individually visually reviewed.
 
 ## Sprachabgleich / Language alignment
 
-[Prüfprotokoll / Alignment record](language-review.md): Die nummerierten Kapitel sind in den beiden Sprachfassungen vorhanden. PR #13 stellte vier fehlende Lehrgrafiken und einen DOI-Link wieder her. PR #14 enthält die ergänzende englische Küchenlabor-Forschungswerkstatt und das lokalisierte Cover. Die Kapitel- und Quellenparität ersetzt keine vollständige Satz-für-Satz-Übersetzung. Englische Ausgaben können weiterhin kürzer sein.
+[Prüfprotokoll / Alignment record](language-review.md): Alle sieben veröffentlichten EPUB-Paare haben identische Mengen externer Linkziele und übereinstimmende Bilddateianzahlen. Vier Lehrgrafiken, ein DOI-Link, ein übersetztes Cover und eine Forschungswerkstatt wurden ergänzt. Die englischen Ausgaben bleiben teilweise komprimiert; vollständige Satz-für-Satz-Übersetzung und unabhängige fachliche Begutachtung sind nicht abgeschlossen.
 
 Der redaktionelle Abschluss dieser Runde bedeutet keinen Stopp wissenschaftlicher Korrekturen. Neue Auflagen sollen auf begründeten Korrekturen, neuer relevanter Evidenz oder einer unabhängigen Begutachtung beruhen, nicht auf beliebiger Verlängerung. / Closing this editorial round does not preclude future scientific corrections. New editions should be driven by justified corrections, relevant new evidence or independent review rather than arbitrary expansion.
