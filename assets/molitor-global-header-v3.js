@@ -166,7 +166,7 @@ body.mch-layout.mch-bounded-body>footer:not(:has(.wrap)){width:100%!important}
 @media screen{
 #molitor-corporate-header{border-top:0!important;background:linear-gradient(90deg,#10345c,#0755a4 44%,#00786e) top/100% 4px no-repeat,#fff!important;padding-top:15px!important;box-shadow:0 3px 16px #132f500d!important}
 #molitor-corporate-header .mch-links a{border-radius:9px!important;letter-spacing:.005em}
-#molitor-corporate-header .mch-links a:is(:hover,[aria-current="page"]){background:#e5f5f2!important;color:#085e59!important;box-shadow:inset 0 -3px #087970}
+#molitor-corporate-header .mch-links a:is(:hover,[aria-current="page"],[aria-current="location"]){background:#e5f5f2!important;color:#085e59!important;box-shadow:inset 0 -3px #087970}
 #molitor-corporate-header :is(a,button):focus-visible{outline:3px solid #006a62!important;outline-offset:2px!important}
 body.mch-editorial .mch-hero{background:linear-gradient(112deg,#fff 28%,#f0f7ff 72%,#e0f6f4)!important;border-color:#c3d6e8!important;box-shadow:0 10px 32px #1235570c!important;border-radius:20px!important}
 body.mch-editorial .mch-hero h1{max-width:36ch;hyphens:auto}
@@ -261,7 +261,7 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
       [de?'Archiv':'Archive',de?'/archiv/de.html':'/archiv/index.html']
     ];
     links.setAttribute('aria-label',de?'Hauptnavigation':'Main navigation');
-    links.replaceChildren(...entries.map(([label,href])=>{const a=document.createElement('a');a.href=href;a.textContent=label;if(!href.includes('#')&&(samePage(href)||(href.startsWith('/research-notes/?')&&path==='/research-notes/ecs-aging-clock.html')))a.setAttribute('aria-current','page');return a}));
+    links.replaceChildren(...entries.map(([label,href])=>{const a=document.createElement('a');a.href=href;a.textContent=label;if(onHome&&href.endsWith('#ecs-news')&&location.hash==='#ecs-news'&&samePage(href))a.setAttribute('aria-current','location');else if(!href.includes('#')&&(samePage(href)||(href.startsWith('/research-notes/?')&&path==='/research-notes/ecs-aging-clock.html')))a.setAttribute('aria-current','page');return a}));
     setOpen(links.dataset.open==='true');
   }
   const style=document.createElement('style');style.id='molitor-corporate-header-style';style.textContent=css;document.head.append(style);
