@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import urljoin
 from publication_release_gate import validate_releases
+from sync_publication_surfaces import sync as sync_surfaces
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "research-notes"
@@ -95,6 +96,7 @@ def main():
                 raise SystemExit("Stale generated file: "+name+"; run python3 research-notes/generate_publications.py")
         else:
             target.write_text(content,encoding="utf-8")
+    sync_surfaces(check=args.check, root=ROOT)
     print("Synchronized publication outputs:",len(rows),"records")
 
 if __name__=="__main__":

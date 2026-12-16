@@ -288,7 +288,8 @@
       "en": "Exploratory hypothesis register",
       "detail": "MOLITOR ECS Research: Exploratory Hypothesis Register and Literature Notes",
       "url": "/research-notes/publications.html#MOL-PUB-001",
-      "status": "doi"
+      "status": "doi",
+      "publication_id": "MOL-PUB-001"
     },
     {
       "id": "MOL-PUB-002",
@@ -298,7 +299,8 @@
       "en": "GPR55 structural descriptors",
       "detail": "Structural descriptors of GPR55 coupling-associated conformations: exploratory analysis of nine cryo-EM models",
       "url": "/research-notes/publications.html#MOL-PUB-002",
-      "status": "doi"
+      "status": "doi",
+      "publication_id": "MOL-PUB-002"
     },
     {
       "id": "MOL-PUB-003",
@@ -308,7 +310,8 @@
       "en": "GPR55 single-cell RNA",
       "detail": "GPR55 Transcript Detection in Human Microglia-Enriched Single-Cell Datasets: Exploratory Technical Sensitivity and Cross-Dataset Comparison",
       "url": "/research-notes/publications.html#MOL-PUB-003",
-      "status": "doi"
+      "status": "doi",
+      "publication_id": "MOL-PUB-003"
     },
     {
       "id": "MOL-PUB-004",
@@ -318,7 +321,8 @@
       "en": "GPR55 · GPR65 · ATP6V0E2",
       "detail": "GPR55 · GPR65 · ATP6V0E2",
       "url": "/research-notes/publications.html#MOL-PUB-004",
-      "status": "draft"
+      "status": "exploratory",
+      "publication_id": "MOL-PUB-004"
     },
     {
       "id": "MOL-PUB-005",
@@ -326,9 +330,10 @@
       "type": "publication",
       "de": "NAPEPLD–FAAH-Enzymtranskripte",
       "en": "NAPEPLD–FAAH enzyme transcripts",
-      "detail": "Completed descriptive cross-dataset report; non-corroboration in GSE204702; not peer-reviewed",
+      "detail": "NAPEPLD–FAAH enzyme transcripts",
       "url": "/research-notes/publications.html#MOL-PUB-005",
-      "status": "exploratory"
+      "status": "exploratory",
+      "publication_id": "MOL-PUB-005"
     },
     {
       "id": "DATA-GPR55",
@@ -384,23 +389,27 @@
       "id": "MOL-PUB-006",
       "field": "ECS-05",
       "type": "publication",
-      "de": "MOL-ECS-003 · Calcium-Signaldynamik",
-      "en": "MOL-ECS-003 · Calcium signal dynamics",
-      "detail": "MOL-ECS-003; synthetic model combinations",
+      "de": "MOL-ECS-003 · Calcium-Signaldynamik und Entzündungsantworten",
+      "en": "MOL-ECS-003 · Calcium signal dynamics and inflammatory responses",
+      "detail": "MOL-ECS-003: Calcium signal dynamics and inflammatory responses — computational closeout",
       "url": "/research-notes/publications.html#MOL-PUB-006",
       "status": "exploratory",
-      "project_id": "MOL-ECS-003"
+      "project_id": "MOL-ECS-003",
+      "publication_id": "MOL-PUB-006",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-003"
     },
     {
       "id": "MOL-PUB-007",
       "field": "ECS-01",
       "type": "publication",
-      "de": "MOL-ECS-002 · CB2 und GPR55 in Mikroglia",
-      "en": "MOL-ECS-002 · CB2 and GPR55 in microglia",
-      "detail": "MOL-ECS-002; secondary research; biological validation open",
+      "de": "MOL-ECS-002 · CB2- und GPR55-Aktivität in Mikroglia",
+      "en": "MOL-ECS-002 · CB2 and GPR55 activity in microglia",
+      "detail": "CB2 and GPR55 activity in microglia: research-phase closeout",
       "url": "/research-notes/publications.html#MOL-PUB-007",
       "status": "exploratory",
-      "project_id": "MOL-ECS-002"
+      "project_id": "MOL-ECS-002",
+      "publication_id": "MOL-PUB-007",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-002"
     },
     {
       "id": "DATA-ECS-003",
@@ -425,7 +434,45 @@
       "status": "external-source",
       "project_id": "MOL-AGE-001",
       "publication_id": "MOL-AGE-001"
+    },
+    {
+      "id": "PUB-MOL-ECS-001",
+      "field": "ECS-02",
+      "type": "publication",
+      "de": "MOL-ECS-001 · CB2, Zellzustand und Interventionsdauer",
+      "en": "MOL-ECS-001 · CB2, cell state and intervention duration",
+      "detail": "MOL-ECS-001: CB2, cell state and intervention duration — consolidated research closeout",
+      "url": "/research-notes/publications.html#MOL-ECS-001",
+      "status": "exploratory",
+      "publication_id": "MOL-ECS-001",
+      "project_id": "MOL-ECS-001",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-001"
+    },
+    {
+      "id": "PUB-MOL-AGE-001",
+      "field": "ECS-05",
+      "type": "publication",
+      "de": "MOL-AGE-001 · ECS Aging Clock",
+      "en": "MOL-AGE-001 · ECS Aging Clock",
+      "detail": "ECS Aging Clock: Exploratory nine-gene panel benchmark in mouse microglia",
+      "url": "/research-notes/publications.html#MOL-AGE-001",
+      "status": "exploratory",
+      "publication_id": "MOL-AGE-001",
+      "project_id": "MOL-AGE-001",
+      "project_url": "/research-notes/?lang=en#MOL-AGE-001"
+    },
+    {
+      "id": "MOL-PUB-002-V23C",
+      "field": "ECS-01",
+      "type": "publication",
+      "de": "GPR55 M274 – Koordinatennachtrag V2.3-C",
+      "en": "GPR55 M274 – Coordinate addendum V2.3-C",
+      "detail": "GPR55 M274: coordinate-based closeout addendum V2.3-C",
+      "url": "/research-notes/publications.html#MOL-PUB-002-V23C",
+      "status": "exploratory",
+      "publication_id": "MOL-PUB-002-V23C"
     }
   ],
-  "original_source_commit": "65eeee84b470fba1b072ecfae52a901d9da876ae"
+  "original_source_commit": "65eeee84b470fba1b072ecfae52a901d9da876ae",
+  "publication_registry_blob": "cf48845ef480d9043b6e16e845f500cc3fe6d5f8"
 }

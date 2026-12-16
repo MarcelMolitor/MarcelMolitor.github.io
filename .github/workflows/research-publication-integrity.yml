@@ -3,12 +3,22 @@ on:
   push:
     paths:
       - 'research-notes/**'
+      - 'research-fields/data-index.json'
+      - 'research-fields/data.html'
+      - 'research-fields/data-de.html'
+      - 'sitemap.xml'
+      - 'sitemap-research.xml'
       - 'index.html'
       - 'de.html'
       - '.github/workflows/research-publication-integrity.yml'
   pull_request:
     paths:
       - 'research-notes/**'
+      - 'research-fields/data-index.json'
+      - 'research-fields/data.html'
+      - 'research-fields/data-de.html'
+      - 'sitemap.xml'
+      - 'sitemap-research.xml'
       - 'index.html'
       - 'de.html'
       - '.github/workflows/research-publication-integrity.yml'
@@ -48,14 +58,14 @@ jobs:
       - name: Commit only synchronized generated outputs
         id: sync
         run: |
-          git add research-notes/publications.html research-notes/publications-de.html research-notes/publications.bib research-notes/publications.ris
+          git add research-notes/publications.html research-notes/publications-de.html research-notes/publications.bib research-notes/publications.ris research-notes/index.html research-fields/data-index.json research-fields/data.html research-fields/data-de.html sitemap.xml sitemap-research.xml
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Synchronize approved website publication catalogue"
+          git commit -m "Synchronize approved publications and research discovery surfaces"
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Request Pages rebuild for generated commit
