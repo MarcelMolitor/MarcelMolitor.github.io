@@ -2,7 +2,7 @@
 title: Die Rezeptoren der Zukunft
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
-date: Dezember 2026
+edition_date: "Dezember 2026"
 edition_status: Redaktioneller Ergänzungsentwurf
 base_epub: ecs-rezeptoren.epub
 base_blob: a3eb80817268dc79f076171737ebbcf6801d9719

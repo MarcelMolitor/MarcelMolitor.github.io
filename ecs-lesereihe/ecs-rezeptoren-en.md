@@ -2,7 +2,7 @@
 title: Beyond CB1 and CB2
 author: Marcel Molitor (editor)
 lang: en
-date: December 2026
+edition_date: "December 2026"
 edition_status: Expanded parallel editorial manuscript; not a full translation; review pending
 ---
 
