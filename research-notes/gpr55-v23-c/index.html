@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GPR55 M274 – Coordinate-based closeout addendum V2.3-C | MOLITOR Research</title><meta name="description" content="Exploratory comparison of nine GPR55 structural models using original coordinates. Biological validation remains open."><link rel="canonical" href="https://marcelmolitor.github.io/research-notes/gpr55-v23-c/index.html"><link rel="alternate" hreflang="de" href="https://marcelmolitor.github.io/research-notes/gpr55-v23-c/index-de.html"><link rel="alternate" hreflang="en" href="https://marcelmolitor.github.io/research-notes/gpr55-v23-c/index.html"><link rel="alternate" hreflang="x-default" href="https://marcelmolitor.github.io/research-notes/gpr55-v23-c/index.html"><link rel="icon" href="/molitor-logo.svg?v=1" type="image/svg+xml"><style> :root{color-scheme:light dark;--ink:#142c46;--muted:#50657b;--paper:#f5f8fc;--card:#fff;--line:#dbe5ef;--accent:#245d93}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:1}nav,main,footer{max-width:980px;margin:auto;padding:16px 24px}nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center}nav .brand{font-weight:750;letter-spacing:.04em;margin-right:auto}main{padding-top:32px;padding-bottom:48px}article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,36px)}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2;margin:.2em 0 .6em}h2{font-size:1.3rem;margin:1.7em 0 .6em;scroll-margin-top:120px}p{margin:.75em 0}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{background:var(--paper)}.table-wrap{overflow-x:auto;max-width:100%}.meta,.note,footer{color:var(--muted);font-size:.92rem}.note{border-left:3px solid var(--accent);padding-left:12px}.download{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:650}code{overflow-wrap:anywhere}ul{padding-left:1.5em} @media(prefers-color-scheme:dark){:root{--ink:#e0e9f4;--muted:#abc0d5;--paper:#101b28;--card:#172739;--line:#304459;--accent:#9bcaff}} @media(max-width:480px){nav,main,footer{padding-left:12px;padding-right:12px}th,td{padding:7px;overflow-wrap:anywhere}.brand{width:100%}}</style></head><body><header><nav aria-label="Navigation"><a class="brand" href="/">MOLITOR RESEARCH</a><a href="../publications.html">Publications</a><a href="../gpr55-publication.html">Previous report</a><a href="index-de.html" lang="de">Deutsch</a></nav></header><main><p class="note">Standalone website addendum. No new DOI; the original Zenodo report remains unchanged.</p><article><h1>GPR55 M274 – Coordinate-based closeout addendum V2.3-C</h1>
+<p>Marcel Molitor · MOLITOR Research · 2026-12-16</p>
+<p>V2.3-C | E2 (exploratory) | AI-assisted secondary analysis | Not peer reviewed | Website addendum</p>
+<h2 id="methods">Question and methods</h2>
+<p>This narrowly scoped addendum verifies the previously selected structural descriptors M274–F239 and R119–Y288 using unrounded Cα coordinates. Nine cryo-EM structural models (three inactive/non-G13-bound models and six G13 complexes) were analyzed. The input manifest records PDB IDs and SHA-256 checksums of the supplied original files. Classification uses PDB descriptions and the receptor chain mapped to UniProt Q9Y2T6; model 1, expected amino acids and positive occupancy of Cα atoms were checked. 9IYA is a GPR55–Fab–nanobody complex with ONO-9710531, not an apo model. Class labels describe structure/coupling state, not measured cellular activity.</p>
+<p>Euclidean distances were calculated for both pairs and their arithmetic mean. Retrospective holdouts excluded one of three conservatively grouped study families or one of four DOI groups at a time. Threshold: midpoint between the maximum G13 distance and the minimum inactive distance in training; smaller values classified as G13. Minimum signed margin is the smallest distance from the corresponding training threshold for correctly classified models. Not a confidence interval.</p>
+<h2 id="results">Results</h2>
+<div aria-label="Results table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Descriptor</th>
+<th style="text-align:right">Correct assignments per grouping</th>
+<th style="text-align:right">Minimum holdout margin (Å)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M274–F239</td>
+<td style="text-align:right">9/9</td>
+<td style="text-align:right">0.528781</td>
+</tr>
+<tr>
+<td>R119–Y288</td>
+<td style="text-align:right">9/9</td>
+<td style="text-align:right">0.438007</td>
+</tr>
+<tr>
+<td>Mean</td>
+<td style="text-align:right">9/9</td>
+<td style="text-align:right">0.511661</td>
+</tr>
+</tbody>
+</table></div>
+<p>All 18 individual distances agree with the previously stored benchmark to within 0.00001 Å. Both groupings yield identical minimum margins and 9/9 assignments for every descriptor. The combined descriptor adds no classification gain. The portable rerun reproduced three CSV files byte-identically.</p>
+<h2 id="limitations">Limitations and closeout</h2>
+<p>The models and descriptors are the same data used in development. This analysis is exploratory and not independent. Publication grouping does not remove shared laboratory influences; receptor construct, ligand, coupling, stabilization and local coordinate quality remain potential confounders. Causal M274 function, general predictive performance and a biological biomarker are not established. The computational coordinate audit is concluded; E2 remains unchanged. Reopen with independent new models or direct M274 functional data with controlled expression. HDX-MS and mutagenesis tables are neither reproduced nor reinterpreted in this addendum. The comprehensive V2.3 remains separately on hold. The existing Zenodo dataset and its DOI remain unchanged.</p>
+<h2 id="validation-protocol">Reproducibility and rights</h2>
+<p>Python 3 and Biopython 1.86. Input manifest, reproducible script and original result tables are included. Under the wwPDB policy, archive data files are CC0 1.0. No third-party article figures, HDX tables or original publisher supplements are distributed. Obtain original coordinates separately and verify checksums; current downloadable revisions may differ from the stored snapshot. Original studies are attributed through PDB IDs and DOIs.</p>
+<ul>
+<li>PDB: 9TC7, 9TC8, 9TC9 — <a href="https://doi.org/10.1038/s41467-026-78538-1">https://doi.org/10.1038/s41467-026-78538-1</a></li>
+<li>PDB: 9GE2, 9GE3 — <a href="https://doi.org/10.1038/s41467-025-57204-y">https://doi.org/10.1038/s41467-025-57204-y</a></li>
+<li>PDB: 8ZX4, 8ZX5 — <a href="https://doi.org/10.1038/s41422-024-01044-w">https://doi.org/10.1038/s41422-024-01044-w</a></li>
+<li>PDB: 9IY8, 9IYA — <a href="https://doi.org/10.1038/s41422-024-01046-8">https://doi.org/10.1038/s41422-024-01046-8</a></li>
+<li>wwPDB usage policy: <a href="https://www.wwpdb.org/about/usage-policies">https://www.wwpdb.org/about/usage-policies</a> (CC0 1.0 for archive data files; accessed 2026-12-16).</li>
+</ul>
+<p><a class="download" href="reproduction.zip" download>Download reproduction package (ZIP)</a></p><p class="meta">SHA-256: <code>d56cae9b2c292279552c81ed65dd027f0959ae1b6d1329e094c0ec607e8c76b5</code></p><p class="meta">The ZIP preserves the technical review snapshot from before website release.</p></article></main><footer>MOLITOR Research · <a href="../research-standards.html">Research standards</a></footer></body></html>

@@ -723,6 +723,88 @@
         "status": "existing_public",
         "reference": "Existing catalogue record preserved at migration 041a6f70b19f1bc34ff6b95c85de4fea4bd88cfb"
       }
+    },
+    {
+      "id": "MOL-PUB-002-V23C",
+      "title": "GPR55 M274: coordinate-based closeout addendum V2.3-C",
+      "creator": "Marcel Molitor",
+      "orcid": "https://orcid.org/0009-0001-4573-3131",
+      "type": "report",
+      "report_url": "https://marcelmolitor.github.io/research-notes/gpr55-v23-c/index.html",
+      "report_url_de": "https://marcelmolitor.github.io/research-notes/gpr55-v23-c/index-de.html",
+      "validation_protocol_url": "https://marcelmolitor.github.io/research-notes/gpr55-v23-c/index.html#validation-protocol",
+      "validation_protocol_url_de": "https://marcelmolitor.github.io/research-notes/gpr55-v23-c/index-de.html#validation-protocol",
+      "version": "2.3-C",
+      "website_version": "2.3-C",
+      "report_date": "2026-12-16",
+      "publication_status": "Website-only exploratory coordinate addendum; not peer-reviewed",
+      "publication_status_de": "Explorativer Koordinatennachtrag; nur Website; nicht begutachtet",
+      "publication_status_en": "Website-only exploratory coordinate addendum; not peer-reviewed",
+      "label_de": "GPR55 M274 – Koordinatennachtrag V2.3-C",
+      "label_en": "GPR55 M274 – Coordinate addendum V2.3-C",
+      "summary_de": "Retrospektive Strukturprüfung von neun bereits ausgewählten Cryo-EM-Modellen. Keine unabhängige biologische Validierung.",
+      "summary_en": "Retrospective structural verification of nine previously selected cryo-EM models. No independent biological validation.",
+      "verification_status": "pending",
+      "license_status": "review_required",
+      "peer_reviewed": false,
+      "citation_note": "Version 2.3-C; website-only addendum; no new DOI; not peer-reviewed; PDB source coordinates CC0 1.0",
+      "website_release": {
+        "status": "approved",
+        "approved_by": "Marcel Molitor",
+        "approved_on": "2026-12-16",
+        "scope": "website_and_catalogue",
+        "approval_mode": "standing_policy",
+        "policy_id": "MOLITOR-WEB-2026-12-16",
+        "version": "2.3-C",
+        "approval_reference": "Owner standing conditional website-and-catalogue authorization of 2026-12-16; separate coordinate-only V2.3-C scope, full V2.3 HDX hold unchanged.",
+        "reviewed_on": "2026-12-16",
+        "reviewer_roles": [
+          "data_analysis",
+          "research_development",
+          "release_owner"
+        ],
+        "review_reference": "GPR55-V23C-2026-12-16-FINAL",
+        "quality_checks": {
+          "source_provenance": {
+            "status": "passed",
+            "evidence": "Nine PDB entry IDs, DOI groups, Q9Y2T6 chain and exact input SHA-256 manifest checked in coordinate audit; structural labels only."
+          },
+          "reproducibility": {
+            "status": "passed",
+            "evidence": "Portable Biopython 1.86 coordinate run reproduced three CSVs; archive CRC and all nine member SHA-256 pins verified."
+          },
+          "counterevidence_uncertainty": {
+            "status": "passed",
+            "evidence": "Retrospective selection, no gain from combination, construct/ligand/publication/local-quality confounding and margins not confidence intervals explicitly stated."
+          },
+          "scientific_gates": {
+            "status": "passed",
+            "evidence": "Coordinate-only exploratory E2 closeout; no independent biological validation, mechanistic claim or HDX release."
+          },
+          "rights": {
+            "status": "passed",
+            "evidence": "wwPDB usage policy CC0 1.0 confirmed 2026-12-16; own summaries, code and coordinate-derived tables only; original PDB/DOI attribution; no third-party HDX files or figures."
+          },
+          "privacy_ai_disclosure": {
+            "status": "passed",
+            "evidence": "AI assistance disclosed in both reports; public structural metadata only, no personal donor records."
+          },
+          "bilingual_links": {
+            "status": "passed",
+            "evidence": "Both final HTML files have same numeric results, reciprocal hreflang, protocol anchors, existing local catalogue/previous report links and verified reproduction ZIP."
+          }
+        },
+        "release_files": [
+          "research-notes/gpr55-v23-c/index-de.html",
+          "research-notes/gpr55-v23-c/index.html",
+          "research-notes/gpr55-v23-c/reproduction.zip"
+        ],
+        "git_blobs": {
+          "research-notes/gpr55-v23-c/index-de.html": "9b3918c893a0f868d2e9f295ae4002e938cfc8d4",
+          "research-notes/gpr55-v23-c/index.html": "69ad04212f994d77e0e6c0f85492ac9a95f037a3",
+          "research-notes/gpr55-v23-c/reproduction.zip": "d2fdf875a5a5f80ef25ac4c1947efccf7cb38364"
+        }
+      }
     }
   ]
 }
