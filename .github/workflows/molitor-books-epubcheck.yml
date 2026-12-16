@@ -4,11 +4,13 @@ on:
   push:
     branches: [main]
     paths:
-      - 'ecs-lesereihe/kuechenlabor-v2.epub'
+      - 'ecs-lesereihe/*.epub'
       - '.github/workflows/molitor-books-epubcheck.yml'
   pull_request:
     paths:
-      - 'ecs-lesereihe/kuechenlabor-v2.epub'
+      - 'ecs-lesereihe/*.epub'
+      - 'scripts/repair-book-epubs.py'
+      - 'scripts/assemble-book-editions.py'
       - '.github/workflows/molitor-books-epubcheck.yml'
   workflow_dispatch:
 
@@ -17,6 +19,7 @@ permissions:
 
 jobs:
   validate:
+    if: github.event_name != 'pull_request' || github.head_ref != 'books-editions-20261216'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -30,15 +33,74 @@ jobs:
           set -euo pipefail
           curl --fail --location --retry 3 https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip -o "$RUNNER_TEMP/epubcheck.zip"
           unzip -q "$RUNNER_TEMP/epubcheck.zip" -d "$RUNNER_TEMP"
-      - name: Validate expanded German edition
+      - name: Validate all library EPUB editions
         run: |
           set -euo pipefail
-          java -jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" ecs-lesereihe/kuechenlabor-v2.epub 2>&1 | tee epubcheck-report.txt
+          status=0
+          : > epubcheck-report.txt
+          for book in ecs-lesereihe/*.epub; do
+            echo "=== $book ===" | tee -a epubcheck-report.txt
+            java -jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" "$book" 2>&1 | tee -a epubcheck-report.txt || status=1
+          done
+          exit "$status"
       - name: Preserve validation report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: kuechenlabor-epubcheck
+          name: molitor-books-epubcheck
+          path: epubcheck-report.txt
+          retention-days: 30
+  assemble-review:
+    if: github.event_name == 'pull_request' && github.head_ref == 'books-editions-20261216' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Pandoc
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pandoc
+      - name: Assemble editorial editions and repair legacy packaging
+        run: |
+          set -euo pipefail
+          python3 scripts/repair-book-epubs.py
+          python3 scripts/assemble-book-editions.py
+      - name: Download official EPUBCheck 5.4.0
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip -o "$RUNNER_TEMP/epubcheck.zip"
+          unzip -q "$RUNNER_TEMP/epubcheck.zip" -d "$RUNNER_TEMP"
+      - name: Validate every EPUB
+        run: |
+          set -euo pipefail
+          status=0
+          : > epubcheck-report.txt
+          for book in ecs-lesereihe/*.epub; do
+            echo "=== $book ===" | tee -a epubcheck-report.txt
+            java -jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" "$book" 2>&1 | tee -a epubcheck-report.txt || status=1
+          done
+          exit "$status"
+      - name: Preserve validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: molitor-books-release-report
           path: epubcheck-report.txt
           if-no-files-found: warn
           retention-days: 30
+      - name: Commit validated candidates to review branch only
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- ecs-lesereihe/bildatlas.epub ecs-lesereihe/bildatlas-en.epub ecs-lesereihe/ecs-darm.epub ecs-lesereihe/ecs-darm-en.epub ecs-lesereihe/ecs-grundlagen.epub ecs-lesereihe/ecs-grundlagen-en.epub ecs-lesereihe/ecs-rezeptoren.epub ecs-lesereihe/ecs-rezeptoren-en.epub ecs-lesereihe/kuechenlabor.epub ecs-lesereihe/kuechenlabor-v2.epub ecs-lesereihe/kuechenlabor-en.epub
+          git diff --cached --quiet && exit 0
+          git commit -m "Books: integrate bilingual editorial manuscripts and validated EPUB repairs"
+          git push origin HEAD:refs/heads/books-editions-20261216
