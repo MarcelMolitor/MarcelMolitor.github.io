@@ -1,0 +1,51 @@
+name: MOLITOR website favicon consistency
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'molitor-logo.svg'
+      - 'scripts/normalize_website_favicon.py'
+      - '.github/workflows/website-favicon.yml'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: molitor-website-favicon
+  cancel-in-progress: false
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Normalize tracked HTML documents
+        id: normalize
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/normalize_website_favicon.py --fix
+            python3 scripts/normalize_website_favicon.py
+            if git diff --quiet; then
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git add -- '*.html'
+            git commit -m "Normalize blue MOLITOR website favicons"
+            if git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          exit 1
+      - name: Request Pages rebuild after bot commit
+        if: steps.normalize.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
