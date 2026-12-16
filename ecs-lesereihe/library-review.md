@@ -1,6 +1,6 @@
 # MOLITOR Books – redaktioneller Abschlussstand / editorial release record
 
-Stand / Date: 16. Dezember 2026. Geprüfter Repository-Stand / Checked repository commit: `5c87f39f1641cbcfd99d1bc12674ae4dbc190e23`.
+Stand / Date: 16. Dezember 2026. Geprüfter Repository-Stand / Checked repository commit: `37c1e1a2e553c999d226866a288013cfb0cefa93`.
 
 ## Bibliothek / Library
 
@@ -12,15 +12,15 @@ Stand / Date: 16. Dezember 2026. Geprüfter Repository-Stand / Checked repositor
 | Das Endocannabinoid-System verstehen | [EPUB](ecs-grundlagen.epub) | [EPUB](ecs-grundlagen-en.epub) | [Prüfprotokoll](ecs-grundlagen-review.md) |
 | Darm, Immunsystem und Endocannabinoide | [EPUB](ecs-darm.epub) | [EPUB](ecs-darm-en.epub) | [Prüfprotokoll](ecs-darm-review.md) |
 | Die Rezeptoren der Zukunft | [EPUB](ecs-rezeptoren.epub) | [EPUB](ecs-rezeptoren-en.epub) | [Prüfprotokoll](ecs-rezeptoren-review.md) |
-| FAAH rs324420 | [EPUB](rs324420.epub) | [EPUB](rs324420-en.epub) | [DE-Manuskript](rs324420-de.md) / [EN manuscript](rs324420-en.md) |
+| FAAH rs324420 | [EPUB](rs324420.epub) | [EPUB](rs324420-en.epub) | [Prüfprotokoll](rs324420-review.md) |
 
 **Geprüft / Checked:** 14 vorhandene aktuelle EPUB-Dateien; 14 direkte Download-Verknüpfungen; 14 sprachlich passende Reader-Verknüpfungen. Die separate archivierte Küchenlabor-Erstausgabe bleibt erhalten. / 14 current EPUB files, 14 direct download links and 14 language-matched reader links verified against repository contents. The archived first kitchen edition remains separate.
 
 ## Technische Freigabe / Technical release
 
-Alle sieben Buchtitel in beiden Sprachen und die archivierte Küchenlabor-Erstausgabe haben im [offiziellen Prüflauf 49812158683](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/49812158683) EPUBCheck bestanden: 15 Dateien, 0 fatale Fehler, 0 Fehler, 0 Warnungen. PR #11 wurde erfolgreich übernommen (Merge-Commit `26ad994f010c2ce1a5359ded72ddf76681bfa39e`). Die 15 EPUB-Blob-SHAs des geprüften Branchs stimmen exakt mit main überein.
+Alle sieben Buchtitel in beiden Sprachen und die archivierte Küchenlabor-Erstausgabe haben im [offiziellen Prüflauf 49813293433](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/49813293433) EPUBCheck bestanden: 15 Dateien, 0 fatale Fehler, 0 Fehler, 0 Warnungen. PR #12 wurde erfolgreich übernommen (Merge-Commit `91bd7eb53e751b01a0bf71d999948f9d6355d88f`). Die 15 EPUB-Blob-SHAs des geprüften Branchs stimmen exakt mit main überein.
 
-All seven titles in both languages and the archived first kitchen edition passed EPUBCheck in the linked run: 15 files, zero fatal errors, zero errors and zero warnings. PR #11 was merged successfully; all 15 validated EPUB blob SHAs exactly match main.
+All seven titles in both languages and the archived first kitchen edition passed EPUBCheck in the linked run: 15 files, zero fatal errors, zero errors and zero warnings. PR #12 was merged successfully; all 15 validated EPUB blob SHAs exactly match main.
 
 | EPUB | Validated Git blob SHA |
 |---|---|
@@ -37,8 +37,8 @@ All seven titles in both languages and the archived first kitchen edition passed
 | kuechenlabor-en.epub | `15a6c3298fc45e26e6dfc0ddfc49962eda2c242a` |
 | kuechenlabor-v2.epub | `6d9687db5f9518115c727e23242bbb8cefd165e7` |
 | kuechenlabor.epub | `a0856c14a7904c570639074fb428c0792453f4f2` |
-| rs324420-en.epub | `5d8e67d5102da6ee7c9f97121edd5a5983ff3167` |
-| rs324420.epub | `cffbebb2af6cc99735395d3dfc1632601a3a2d90` |
+| rs324420-en.epub | `7e3623962757140dc9d93259003aacfe250331d2` |
+| rs324420.epub | `159db61adbad7d9cdc6c153225be0d2c0c8bd133` |
 
 ## Wissenschaftlicher Status / Scientific status
 
@@ -57,6 +57,8 @@ Diese Stichprobe bestätigt bibliografische Zuordnung und thematischen Bezug, ni
 
 ## Auslieferung / Delivery
 
-Die Prüfung der Live-Website war über den verfügbaren Webzugang nicht möglich. Die Quellcodeprüfung ersetzt keinen realen Browser- oder Downloadtest. / Live access could not be verified using the available web access. Repository checks do not replace actual browser or download testing.
+Der [Pages-Deploymentlauf 49812701503](https://github.com/MarcelMolitor/MarcelMolitor.github.io/actions/runs/49812701503) bestätigt die Bereitstellung des früheren Abschlussstands. Der direkte Live-Abruf aus der Redaktion ist technisch blockiert. Der bestehende EPUBCheck-Workflow wurde um einen Live-HTTP-Test ergänzt, der 14 Download-Dateien bytegenau mit dem geprüften Repository vergleicht und 14 sprachlich passende Reader-Routen abruft. Das Ergebnis der neuen Prüfung steht aus. Keine visuelle Reader-Prüfung behauptet.
+
+The linked Pages deployment confirmed an earlier release. Direct live access from the editorial environment is blocked. The existing EPUBCheck workflow now includes a live HTTP test of all 14 current downloads against exact repository bytes, and all 14 language-specific reader routes. Results pending; this is not visual reader testing.
 
 Der redaktionelle Abschluss dieser Runde bedeutet keinen Stopp wissenschaftlicher Korrekturen. Neue Auflagen sollen auf begründeten Korrekturen, neuer relevanter Evidenz oder einer unabhängigen Begutachtung beruhen, nicht auf beliebiger Verlängerung. / Closing this editorial round does not preclude future scientific corrections. New editions should be driven by justified corrections, relevant new evidence or independent review rather than arbitrary expansion.

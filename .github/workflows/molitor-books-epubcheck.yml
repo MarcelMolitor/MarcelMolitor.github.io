@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'ecs-lesereihe/*.epub'
+      - 'ecs-lesereihe/index.html'
+      - 'ecs-lesereihe/en.html'
+      - 'scripts/audit_books_live.py'
       - '.github/workflows/molitor-books-epubcheck.yml'
   pull_request:
     paths:
@@ -104,3 +107,22 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Books: integrate bilingual editorial manuscripts and validated EPUB repairs"
           git push origin HEAD:refs/heads/books-editions-20261216
+
+  live-delivery:
+    # No scheduled job, external service, or write permission is needed.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify published catalogues, reader routes and EPUB bytes
+        run: python3 scripts/audit_books_live.py --attempts 8 --delay 15
+      - name: Preserve live verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: molitor-books-live-delivery
+          path: books-live-report.json
+          if-no-files-found: warn
+          retention-days: 30
