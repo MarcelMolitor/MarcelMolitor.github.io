@@ -20,7 +20,8 @@
 - Rechtliche Fragen als offene Prüfaufgaben dokumentieren, keine verbindliche Rechtsberatung behaupten.
 
 ## Veröffentlichung und Qualität
-- Social-Media-Beiträge zunächst als Entwurf zur Freigabe vorlegen. Keine fingierten Rezensionen, Besucherzahlen oder Forschungsergebnisse.
+- Dauerfreigabe des Betreibers vom 16.12.2026: Quellengeprüftes allgemeines ECS-Grundlagenwissen darf auf den bestehenden Social-Media-Kanälen ohne erneute Einzelfreigabe organisch geplant und veröffentlicht werden. Jede Aussage muss auf tatsächlich geprüften Originalquellen beruhen; Quellenlink, korrekter Evidenzkontext, Corporate Design, Rechte, Barrierefreiheit, Duplikatprüfung und bestehende kostenlose Kontingente/Postinggrenzen beachten. Keine klinischen Empfehlungen oder Heilversprechen.
+- Neue eigene Forschungsergebnisse, unveröffentlichte Daten, Hypothesen als Ergebnisankündigungen und sonstige nicht von der Dauerfreigabe erfasste Inhalte weiterhin zunächst als Entwurf vorlegen; konkrete Version und Zielplattform ausdrücklich freigeben lassen. Bei Unsicherheit gilt die strengere Regel gemäß PUBLICATION-PROTOCOL.md. Keine fingierten Rezensionen, Besucherzahlen oder Forschungsergebnisse. Keine Änderungen an Agentenzahl oder Zeitplänen.
 - Vor Änderungen aktuelle Dateien und jüngste Commits prüfen; keine parallelen Änderungen überschreiben. Nach Änderungen Syntax, Links und wenn möglich mobile Darstellung testen. Nicht geprüfte Funktionen ausdrücklich kennzeichnen.
 - Änderungen mit nachvollziehbaren Commit-Nachrichten dokumentieren.
 
