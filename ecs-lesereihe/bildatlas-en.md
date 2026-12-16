@@ -3,7 +3,7 @@ title: From Pepper to the Hippocampus
 subtitle: An illustrated journey through endocannabinoid research
 author: Marcel Molitor (editor)
 lang: en
-date: December 2026
+edition_month: December 2026
 edition_status: Expanded parallel editorial draft
 ---
 

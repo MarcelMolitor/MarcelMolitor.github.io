@@ -2,7 +2,7 @@
 title: The Gut, Immunity and Endocannabinoids
 author: Marcel Molitor (editor)
 lang: en
-date: December 2026
+edition_month: December 2026
 edition_status: Expanded parallel editorial manuscript; final review pending
 ---
 

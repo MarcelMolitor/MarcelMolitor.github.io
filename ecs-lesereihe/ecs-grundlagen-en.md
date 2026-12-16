@@ -2,7 +2,7 @@
 title: Understanding the Endocannabinoid System
 author: Marcel Molitor (editor)
 lang: en
-date: December 2026
+edition_month: December 2026
 edition_status: Expanded parallel editorial manuscript; not a full translation; scientific review pending
 ---
 

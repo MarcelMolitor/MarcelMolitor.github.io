@@ -3,7 +3,7 @@ title: Vom Pfefferzweig zum Hippocampus
 subtitle: Ein Bildspaziergang durch die Endocannabinoid-Forschung
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
-date: Dezember 2026
+edition_month: Dezember 2026
 edition_status: Erweiterter redaktioneller Entwurf
 ---
 

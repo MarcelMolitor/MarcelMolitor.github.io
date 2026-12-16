@@ -3,7 +3,7 @@ title: The Countercheck
 subtitle: A research notebook with four cases from the Endocannabinoid Hypothesis Atlas
 author: Marcel Molitor (editor)
 lang: en
-date: December 2026
+edition_month: December 2026
 edition_status: Editorial draft – expanded edition
 ---
 

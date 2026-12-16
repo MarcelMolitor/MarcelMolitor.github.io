@@ -2,7 +2,7 @@
 title: Darm, Immunsystem und Endocannabinoide
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
-date: Dezember 2026
+edition_month: Dezember 2026
 edition_status: Redaktioneller Ergänzungsentwurf
 base_epub: ecs-darm.epub
 base_blob: 49c91598335298067335563c3949662466bdc0b2

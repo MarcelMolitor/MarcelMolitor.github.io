@@ -3,7 +3,7 @@ title: Die Gegenprobe
 subtitle: Ein Forschungsnotizbuch mit vier Fällen aus dem Endocannabinoid Hypothesenatlas
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
-date: Dezember 2026
+edition_month: Dezember 2026
 edition_status: Redaktioneller Entwurf – erweiterte Ausgabe
 ---
 

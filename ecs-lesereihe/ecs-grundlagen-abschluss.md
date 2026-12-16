@@ -2,7 +2,7 @@
 title: Das Endocannabinoid-System verstehen
 author: Marcel Molitor (Herausgeber)
 lang: de-DE
-date: Dezember 2026
+edition_month: Dezember 2026
 edition_status: Redaktioneller Ergänzungsentwurf
 base_epub: ecs-grundlagen.epub
 base_blob: 618d4f9fda34b7cb2a9b5ff63a8978a1ab9bd6dc
