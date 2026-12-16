@@ -19,3 +19,16 @@ Die Auswertung erfasst eindeutige externe URL-Ziele in den XHTML-Inhaltsdateien 
 Die ZIP-Integrität sowie exakte Gleichheit der drei URL-Mengen und Bildanzahlen nach der Korrektur wurden geprüft. EPUBCheck und Live-Reader-Prüfung müssen vor bzw. nach Veröffentlichung erfolgen. Die englischen Fassungen bleiben teilweise kompakter; der vollständige sprachliche Detailabgleich ist offen.
 
 English summary: Four manuscript pairs contain matching external URL sets. For the other three EPUB pairs, all numbered chapters align. Four missing teaching diagrams were localized and restored in the English editions, and a missing DOI link was restored. Exact external URL sets and image asset counts match within the three corrected pairs. Full sentence-level translation parity and independent scientific review remain outstanding.
+
+## Ergänzender Abgleich aller übrigen EPUB-Paare / Remaining EPUB pairs
+
+| Buch / Book | Externe Links DE / EN nach Korrektur | Bilddateien DE / EN nach Korrektur |
+|---|---:|---:|
+| Küchenlabor | 64 / 64 | 1 / 1 |
+| Bildatlas | 17 / 17 | 7 / 7 |
+| Gegenprobe | 12 / 12 | 0 / 0 |
+| FAAH | 19 / 19 | 0 / 0 |
+
+Die Mengen externer Linkziele sind jeweils exakt gleich. Im Küchenlabor wurde die bereits im deutschen EPUB enthaltene Forschungswerkstatt zu Messartefakten ins Englische übertragen (Nelson et al., 2017, PMID 28074653); beide Quellmanuskripte dokumentieren den Abschnitt nun ebenfalls. Das englische Cover wurde aus dem vorhandenen deutschen Cover lokalisiert und als EPUB-Cover-Metadatum integriert, ohne den Lesebeginn zu ändern. Keine neuen Forschungsergebnisse; die deutsche EPUB-Datei bleibt unverändert. Technische Freigabe steht aus.
+
+All seven EPUB pairs now have matching external URL sets and equal embedded image counts in the corrected candidates. Full translation equivalence, visual inspection and independent scientific review remain open.

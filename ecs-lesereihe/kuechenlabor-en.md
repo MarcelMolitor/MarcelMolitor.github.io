@@ -408,6 +408,20 @@ Imagine a paper reports a receptor-related signal after applying a purified plan
 
 For any future food profile, classify the evidence into four separate questions: chemical presence, exposure, target-specific response, human outcome. Leave unsupported steps open. Record contradictory results alongside supportive ones, and identify shared datasets before counting replications. A good research question is often the most valuable conclusion.
 
+## Research workshop · When one sample produces two different answers
+
+Imagine two laboratories investigating the same plant compound. The first measures a change in a fluorescence assay, the second a functional receptor response. The results appear contradictory. Before inferring an effect, check whether the methods actually address the same question.
+
+### Controls instead of assumptions
+
+For coloured natural products, optical properties can interfere with the measured signal. Chemical stability, solubility and nonspecific interactions can also introduce errors. Nelson and colleagues discuss these challenges in their 2017 review of curcumin. A signal in a single assay is therefore insufficient evidence of a specific receptor effect.
+
+First compare the sample, concentration, vehicle control and measurement duration. Then ask whether an independent method detects the same effect and whether an appropriate receptor-negative comparator was used. Confirmation in a cellular assay remains evidence about that cellular model, not ordinary food consumption.
+
+**Reading card:** Write one sentence each about the measurement, target, control and uncertainty for a study. What additional measurement would help rule out an alternative explanation?
+
+**Source:** [Nelson et al., 2017, PMID 28074653](https://pubmed.ncbi.nlm.nih.gov/28074653/) (methodological review).
+
 # Source register
 
 Ergänzung / Additional reference: [PMID 42386544](https://pubmed.ncbi.nlm.nih.gov/42386544/).
