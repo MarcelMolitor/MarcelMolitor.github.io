@@ -67,6 +67,7 @@ async def main():
                 page = await context.new_page()
                 errors = []
                 warnings = []
+                navigation_timing = None
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 try:
                     book_navigations = []
@@ -78,6 +79,26 @@ async def main():
                     response = await page.goto(BASE + path, wait_until="domcontentloaded", timeout=20000)
                     if not response or response.status >= 400:
                         errors.append("HTTP navigation failed")
+                    # Capture local navigation timing before functional interactions.
+                    # Diagnostic only: this is not Lighthouse or real-user field data.
+                    if response and response.status < 400:
+                        try:
+                            navigation_timing = await page.evaluate("""() => {
+                              const n = performance.getEntriesByType('navigation')[0];
+                              if (!n) return null;
+                              const resources = performance.getEntriesByType('resource');
+                              return {
+                                dom_content_loaded_ms: Math.round(n.domContentLoadedEventEnd || n.domContentLoadedEventStart),
+                                response_end_ms: Math.round(n.responseEnd),
+                                resource_count_at_dom_ready: resources.length,
+                                stylesheet_count: document.querySelectorAll('link[rel="stylesheet"]').length,
+                                inline_style_count: document.querySelectorAll('style').length
+                              };
+                            }""")
+                        except Exception:
+                            # Diagnostic failure must not mask functional test results.
+                            navigation_timing = None
+
                     if path in BOOK_PAGES:
                         # These legacy URLs now intentionally redirect to the shared EPUB app.
                         # Check the redirect and edition, not retired HTML reader controls.
@@ -921,7 +942,8 @@ async def main():
                 except Exception as exc:
                     errors.append(str(exc))
                 finally:
-                    results.append({"path": path, "device": device, "errors": errors, "warnings": warnings})
+                    results.append({"path": path, "device": device, "errors": errors, "warnings": warnings,
+                                    "navigation_timing": navigation_timing})
                     await page.close()
             await context.close()
         await browser.close()
