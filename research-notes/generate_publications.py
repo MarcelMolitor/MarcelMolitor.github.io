@@ -13,6 +13,10 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 SUMMARIES = {
+    "MOL-AGE-001": [
+        "GSE122085: neun ECS-Gene, 16 Mikroglia-Bibliotheken und drei Analysen mit je 1.000 expressionsangepassten Kontrollverläufen. Perfekte Trennleistung, aber keine nachgewiesene Überlegenheit.",
+        "GSE122085: nine ECS genes, 16 microglial libraries and three analyses with 1,000 expression-matched control trajectories each. Perfect separation, but no demonstrated superiority."
+    ],
     "MOL-PUB-007": [
         "Konsolidierter Forschungsphasenabschluss mit Evidenz, Gegenbefunden und statistischer Modellierung; biologische Validierung offen.",
         "Consolidated research-phase closeout with evidence, counterevidence and statistical modeling; biological validation outstanding."
@@ -83,11 +87,13 @@ def outputs(rows):
                         report += "?lang=de"
                 stamp = "16. Dezember 2026" if german else "16 December 2026"
                 extra = f'<p class="mr-pub-links"><a href="{esc(anchor)}">{final}</a> · {stamp}</p>'
-            elif key in ("MOL-PUB-005", "MOL-PUB-006", "MOL-PUB-007"):
+            elif key in ("MOL-PUB-005", "MOL-PUB-006", "MOL-PUB-007", "MOL-AGE-001"):
                 action = final
             links = '<a href="'+esc(report)+'">'+action+'</a>'
             if r["id"] == "MOL-PUB-006":
                 links += ' · <a href="mol-ecs-003-phase-audit.csv">'+("Ergebnisse (CSV)" if german else "Results (CSV)")+'</a> · <a href="mol-ecs-003-phase-audit.py">'+("Analysecode" if german else "Analysis code")+'</a>'
+            if key == "MOL-AGE-001":
+                links += ' · <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122085">GSE122085</a>'
             if r.get("url"):
                 label = "Zenodo" if r["verification_status"]=="verified" else ("Zenodo-Kandidat (ungeprüft)" if german else "Zenodo candidate (unverified)")
                 links += ' · <a href="'+esc(r["url"])+'">'+label+'</a>'
@@ -97,7 +103,7 @@ def outputs(rows):
             status = r["publication_status"]
             archived = "archived" if r["verification_status"] == "verified" else "preliminary"
             if german:
-                status = {"Published on Zenodo; metadata verified": "Auf Zenodo veröffentlicht; Metadaten verifiziert", "exploratory website report": "Explorativer Website-Bericht", "draft report": "Berichtsentwurf", "Descriptive investigation concluded; biological corroboration outstanding": "Deskriptive Untersuchung abgeschlossen; biologische Bestätigung offen", "Computational phase complete; biological validation outstanding": "Rechnerische Phase abgeschlossen; biologische Validierung offen", "Computational exploratory phase complete (E2); biological validation outstanding": "Rechnerische explorative Phase abgeschlossen (E2); biologische Validierung offen"}.get(status, status)
+                status = {"Exploratory phase complete; superiority not demonstrated; independent biological validation outstanding": "Explorative Phase abgeschlossen; Überlegenheit nicht nachgewiesen; unabhängige biologische Validierung offen", "Published on Zenodo; metadata verified": "Auf Zenodo veröffentlicht; Metadaten verifiziert", "exploratory website report": "Explorativer Website-Bericht", "draft report": "Berichtsentwurf", "Descriptive investigation concluded; biological corroboration outstanding": "Deskriptive Untersuchung abgeschlossen; biologische Bestätigung offen", "Computational phase complete; biological validation outstanding": "Rechnerische Phase abgeschlossen; biologische Validierung offen", "Computational exploratory phase complete (E2); biological validation outstanding": "Rechnerische explorative Phase abgeschlossen (E2); biologische Validierung offen"}.get(status, status)
             summary = SUMMARIES.get(r["id"], ["", ""])[0 if german else 1]
             detail = ('<p class="mr-pub-summary">'+esc(summary)+'</p>') if summary else ""
             if german and not r.get("report_url_de") and not extra and r["id"] != "MOL-PUB-001":
