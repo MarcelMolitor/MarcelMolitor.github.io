@@ -61,7 +61,31 @@ def outputs(rows):
             report = r.get("report_url_de", r["report_url"]) if german else r["report_url"]
             date = r.get("report_date") or ("Datum offen" if german else "Date not confirmed")
             review = ("Begutachtet" if german else "Peer-reviewed") if r["peer_reviewed"] else ("Nicht begutachtet" if german else "Not peer-reviewed")
-            links = '<a href="'+esc(report)+'">'+("Bericht lesen" if german else "Read report")+'</a>'
+            key = r["id"]
+            action = "Bericht lesen" if german else "Read report"
+            final = "Abschlussbericht" if german else "Final report"
+            extra = ""
+            if key == "MOL-PUB-001":
+                action = "Register öffnen" if german else "Open register"
+                if german and "?" not in report:
+                    report += "?lang=de"
+            elif key in ("MOL-PUB-002", "MOL-PUB-003", "MOL-PUB-004"):
+                if key == "MOL-PUB-002":
+                    anchor = ("gpr55-publication-de.html" if german else "gpr55-publication.html") + "#m274-final-report"
+                    final = "GPR55 M274 – " + final
+                elif key == "MOL-PUB-003":
+                    anchor = "gpr55-transcript-report.html#final-" + lang
+                    action = "Daten und Methoden (EN)" if german else "Data and methods"
+                else:
+                    anchor = "gse173337-network-audit-2026-12-06/?lang=" + lang + "#final-report"
+                    action = "Netzwerkanalyse" if german else "Network analysis"
+                    if german and "?" not in report:
+                        report += "?lang=de"
+                stamp = "16. Dezember 2026" if german else "16 December 2026"
+                extra = f'<p class="mr-pub-links"><a href="{esc(anchor)}">{final}</a> · {stamp}</p>'
+            elif key in ("MOL-PUB-005", "MOL-PUB-006", "MOL-PUB-007"):
+                action = final
+            links = '<a href="'+esc(report)+'">'+action+'</a>'
             if r["id"] == "MOL-PUB-006":
                 links += ' · <a href="mol-ecs-003-phase-audit.csv">'+("Ergebnisse (CSV)" if german else "Results (CSV)")+'</a> · <a href="mol-ecs-003-phase-audit.py">'+("Analysecode" if german else "Analysis code")+'</a>'
             if r.get("url"):
@@ -76,8 +100,9 @@ def outputs(rows):
                 status = {"Published on Zenodo; metadata verified": "Auf Zenodo veröffentlicht; Metadaten verifiziert", "exploratory website report": "Explorativer Website-Bericht", "draft report": "Berichtsentwurf", "Descriptive investigation concluded; biological corroboration outstanding": "Deskriptive Untersuchung abgeschlossen; biologische Bestätigung offen", "Computational phase complete; biological validation outstanding": "Rechnerische Phase abgeschlossen; biologische Validierung offen"}.get(status, status)
             summary = SUMMARIES.get(r["id"], ["", ""])[0 if german else 1]
             detail = ('<p class="mr-pub-summary">'+esc(summary)+'</p>') if summary else ""
-            if german and not r.get("report_url_de") and r["id"] != "MOL-PUB-001":
+            if german and not r.get("report_url_de") and not extra and r["id"] != "MOL-PUB-001":
                 detail += '<p class="mr-pub-language">Bericht ggf. auf Englisch</p>'
+            detail += extra
             cards.append('<article data-publication-status="'+archived+'" id="'+esc(r["id"])+'"><h2>'+esc(r["label_"+lang])+'</h2><p class="mr-pub-meta">'+esc(r["id"])+' · '+esc(date)+' · '+review+'</p><p class="mr-pub-status">'+esc(status)+'</p>'+detail+'<p class="mr-pub-links">'+links+'</p><p class="mr-pub-license">'+license_text+'</p></article>')
         tpl=(FOLDER/("publication-template-"+lang+".txt")).read_text(encoding="utf-8")
         result[name]=tpl.replace("@@JSONLD@@",json.dumps(ld,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")).replace("@@ARTICLES@@","".join(cards))
