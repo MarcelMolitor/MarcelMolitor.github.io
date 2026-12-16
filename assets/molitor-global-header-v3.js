@@ -38,6 +38,8 @@ body.register-evidence:has(>#molitor-corporate-header){margin-top:0!important}
 #molitor-corporate-header .mch-links a:last-child{border:1px solid #d5e0ed;background:#f8fafc;color:#40566e!important}
 #molitor-corporate-header .mch-toggle{display:none}
 html:has(#molitor-corporate-header){scroll-padding-top:var(--mch-header-clearance,160px)}
+/* Shared sticky header supplies the anchor offset; avoid adding legacy section offsets again. */
+body.mch-home-grid>main#molitor-main-content :is(section[id],.molitor-directory [id]){scroll-margin-top:0!important}
 #molitor-corporate-header .mch-links a:last-child{white-space:nowrap;overflow-wrap:normal}
 @media(max-width:1200px){#molitor-corporate-header .mch-links[data-open="true"]{max-height:55vh;overflow-y:auto;overscroll-behavior:contain}}
 @media(max-height:480px){#molitor-corporate-header{position:relative!important}html:has(#molitor-corporate-header){scroll-padding-top:16px}}
@@ -232,7 +234,11 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
   const setOpen=open=>{links.dataset.open=String(open);menu.setAttribute('aria-expanded',String(open));menu.textContent=current()==='de'?(open?'Menü schließen':'Menü ☰'):(open?'Close menu':'Menu ☰')};
   menu.addEventListener('click',()=>setOpen(links.dataset.open!=='true'));
   header.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.dataset.open==='true'){setOpen(false);menu.focus()}});
-  links.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});
+  links.addEventListener('click',e=>{
+    const link=e.target.closest('a');
+    if(!link||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||link.target==='_blank')return;
+    if(links.dataset.open==='true'){setOpen(false);fitMasthead();}
+  });
   document.addEventListener('pointerdown',e=>{if(links.dataset.open==='true'&&!header.contains(e.target))setOpen(false)});
   function render(){
     const de=current()==='de',home=de?'/de.html':'/',locale=de?'de':'en';
@@ -261,7 +267,11 @@ body>header nav:has(>.brand)>span{display:flex;flex-wrap:wrap;min-width:0;max-wi
       [de?'Archiv':'Archive',de?'/archiv/de.html':'/archiv/index.html']
     ];
     links.setAttribute('aria-label',de?'Hauptnavigation':'Main navigation');
-    links.replaceChildren(...entries.map(([label,href])=>{const a=document.createElement('a');a.href=href;a.textContent=label;if(onHome&&href.endsWith('#ecs-news')&&location.hash==='#ecs-news'&&samePage(href))a.setAttribute('aria-current','location');else if(!href.includes('#')&&(samePage(href)||(href.startsWith('/research-notes/?')&&path==='/research-notes/ecs-aging-clock.html')))a.setAttribute('aria-current','page');return a}));
+    // Reuse existing links on hash/history updates so keyboard focus is not destroyed.
+    const existing=Array.from(links.children);
+    const unchanged=existing.length===entries.length&&entries.every(([label,href],i)=>existing[i].textContent===label&&existing[i].getAttribute('href')===href);
+    if(!unchanged)links.replaceChildren(...entries.map(([label,href])=>{const a=document.createElement('a');a.href=href;a.textContent=label;return a}));
+    entries.forEach(([,href],i)=>{const a=links.children[i];if(onHome&&href.endsWith('#ecs-news')&&location.hash==='#ecs-news'&&samePage(href))a.setAttribute('aria-current','location');else if(!href.includes('#')&&(samePage(href)||(href.startsWith('/research-notes/?')&&path==='/research-notes/ecs-aging-clock.html')))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     setOpen(links.dataset.open==='true');
   }
   const style=document.createElement('style');style.id='molitor-corporate-header-style';style.textContent=css;document.head.append(style);
