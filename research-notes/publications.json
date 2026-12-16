@@ -144,6 +144,22 @@
       "verification_status": "pending",
       "license_status": "review_required",
       "peer_reviewed": false
+    },
+    {
+      "id": "MOL-AGE-001",
+      "title": "ECS Aging Clock: Exploratory nine-gene panel benchmark in mouse microglia",
+      "label_en": "MOL-AGE-001 · ECS Aging Clock",
+      "label_de": "MOL-AGE-001 · ECS Aging Clock",
+      "creator": "Marcel Molitor",
+      "orcid": "https://orcid.org/0009-0001-4573-3131",
+      "type": "report",
+      "report_url": "https://marcelmolitor.github.io/research-notes/ecs-aging-clock.html?lang=en#final-report",
+      "report_url_de": "https://marcelmolitor.github.io/research-notes/ecs-aging-clock.html?lang=de#final-report",
+      "report_date": "2026-12-16",
+      "publication_status": "Exploratory phase complete; superiority not demonstrated; independent biological validation outstanding",
+      "verification_status": "pending",
+      "license_status": "review_required",
+      "peer_reviewed": false
     }
   ]
 }
