@@ -1,6 +1,6 @@
 {
-  "source_commit": "65eeee84b470fba1b072ecfae52a901d9da876ae",
-  "scope": "Selected public aggregate data and current hypothesis/publication registers; not exhaustive, not independent validation.",
+  "source_commit": "e2ccd8301ffd79958b84bd78bdfdec3bb7ece412",
+  "scope": "Selected public aggregate results, simulation outputs, external source references and hypothesis/publication register links; not exhaustive, not independent validation.",
   "entries": [
     {
       "id": "MOL-ECS-002",
@@ -10,7 +10,10 @@
       "en": "CB2 and GPR55 activity may interact in microglia.",
       "detail": "factorial receptor perturbation",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-002",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-002",
+      "publication_id": "MOL-PUB-007"
     },
     {
       "id": "MOL-ECS-006",
@@ -20,7 +23,9 @@
       "en": "GPR18 and GPR119 may contribute to immunometabolic regulation via distinct pathways.",
       "detail": "receptor specificity, GLP-1",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-006",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-006"
     },
     {
       "id": "MOL-ECS-MITO-001",
@@ -30,7 +35,9 @@
       "en": "mtCB1 effects vary by age and energetic state.",
       "detail": "respiration, ATP",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-MITO-001",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-MITO-001"
     },
     {
       "id": "MOL-ECS-001",
@@ -40,7 +47,9 @@
       "en": "CB2 effects depend on cell state and intervention duration.",
       "detail": "cytokines, phagocytosis",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-001",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-001"
     },
     {
       "id": "MOL-ECS-SEN-001",
@@ -50,7 +59,9 @@
       "en": "Cell type modifies cannabinoid-associated senescence outcomes.",
       "detail": "multiple senescence markers",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-SEN-001",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-SEN-001"
     },
     {
       "id": "MOL-ECS-BBB-001",
@@ -60,7 +71,9 @@
       "en": "Receptor pathways may modify inflammatory barrier disruption.",
       "detail": "TEER, permeability",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-BBB-001",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-BBB-001"
     },
     {
       "id": "MOL-ECS-MYELIN-001",
@@ -70,7 +83,9 @@
       "en": "Receptor effects may vary by remyelination stage.",
       "detail": "OPC maturation, myelin thickness",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-MYELIN-001",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-MYELIN-001"
     },
     {
       "id": "MOL-ECS-AD-001",
@@ -80,7 +95,9 @@
       "en": "CB2 effects may vary by dominant Alzheimer pathology.",
       "detail": "amyloid, tau, microglia",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-AD-001",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-AD-001"
     },
     {
       "id": "MOL-ECS-PD-001",
@@ -90,7 +107,9 @@
       "en": "Microglial CB2 may modify alpha-synuclein-associated inflammation.",
       "detail": "NLRP3, neuronal integrity",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-PD-001",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-PD-001"
     },
     {
       "id": "MOL-ECS-ALS-001",
@@ -100,7 +119,9 @@
       "en": "CB2 effects may differ between ALS molecular models.",
       "detail": "SOD1, TDP-43, neuron survival",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-ALS-001",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-ALS-001"
     },
     {
       "id": "MOL-GPR18-001",
@@ -110,7 +131,9 @@
       "en": "GPR18-associated microglial state may covary with NLRC5 independently of a coordinated MHC-I module.",
       "detail": "NLRC5, interferon adjustment, MHC-I module excluding NLRC5",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-GPR18-001",
+      "project_url": "/research-notes/?lang=en#MOL-GPR18-001"
     },
     {
       "id": "MOL-GPR18-002",
@@ -120,7 +143,9 @@
       "en": "GPR18-associated microglial variation may reflect a broader interferon/innate-immune state; a coordinated lysosomal programme is not supported by the current screen.",
       "detail": "NLRC5, Ifi213, Nod2, Ptger4, Mcoln2, lysosome panel",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-GPR18-002",
+      "project_url": "/research-notes/?lang=en#MOL-GPR18-002"
     },
     {
       "id": "MOL-GPR18-003",
@@ -130,7 +155,9 @@
       "en": "TLR and interferon priming may induce GPR18 in myeloid cells, while GPR18 contributes to later state transitions during inflammation resolution.",
       "detail": "Mena et al. 2026 PNAS, GSE173337, stimulus-by-time validation",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-GPR18-003",
+      "project_url": "/research-notes/?lang=en#MOL-GPR18-003"
     },
     {
       "id": "MOL-GPR18-004",
@@ -140,7 +167,9 @@
       "en": "GPR18-associated myeloid state transitions may intersect with MITF/TFE-linked lysosomal adaptation in a stimulus- and phase-dependent manner.",
       "detail": "GSE278447, GSE278448, GSE278449, GSE278451, GSE173337",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-GPR18-004",
+      "project_url": "/research-notes/?lang=en#MOL-GPR18-004"
     },
     {
       "id": "MOL-ECS-004",
@@ -150,7 +179,9 @@
       "en": "Endocannabinoid and eicosanoid flux jointly predicts inflammatory outcomes.",
       "detail": "lipidomics, prostaglandins",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-004",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-004"
     },
     {
       "id": "MOL-ECS-005",
@@ -160,7 +191,9 @@
       "en": "Oxidative lipid metabolism modifies cannabinoid signaling.",
       "detail": "COX-2, LOX, PPAR activity",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-005",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-005"
     },
     {
       "id": "MOL-ECS-008",
@@ -170,7 +203,9 @@
       "en": "Timing of 2-AG signaling modifies reward-related circuits.",
       "detail": "dopamine, synaptic activity",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-008",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-008"
     },
     {
       "id": "MOL-ECS-003",
@@ -180,7 +215,10 @@
       "en": "Calcium signal dynamics may modify inflammatory outcomes.",
       "detail": "calcium imaging, cytokines",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-003",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-003",
+      "publication_id": "MOL-PUB-006"
     },
     {
       "id": "MOL-ECS-009",
@@ -190,7 +228,9 @@
       "en": "Serial endocannabinoid measurements may improve characterization of stress responses.",
       "detail": "AEA, 2-AG, cortisol",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-009",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-009"
     },
     {
       "id": "MOL-ECS-LONG-001",
@@ -200,7 +240,9 @@
       "en": "Tissue-specific CB1 regulation may influence healthspan.",
       "detail": "insulin sensitivity, healthspan",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-LONG-001",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-LONG-001"
     },
     {
       "id": "MOL-ECS-CIRC-001",
@@ -210,7 +252,9 @@
       "en": "Circadian disruption may alter endocannabinoid profiles.",
       "detail": "repeated sampling, sleep",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-CIRC-001",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-CIRC-001"
     },
     {
       "id": "MOL-ECS-007",
@@ -220,7 +264,9 @@
       "en": "Microbial metabolites may alter endocannabinoid signaling.",
       "detail": "metabolomics, microbial interventions",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-007",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-007"
     },
     {
       "id": "MOL-ECS-FERR-001",
@@ -230,7 +276,9 @@
       "en": "Redox state may modify CBD-associated ferroptosis effects.",
       "detail": "GPX4, lipid peroxidation",
       "url": "/research-notes/dataset.json",
-      "status": "unvalidated"
+      "status": "unvalidated",
+      "project_id": "MOL-ECS-FERR-001",
+      "project_url": "/research-notes/?lang=en#MOL-ECS-FERR-001"
     },
     {
       "id": "MOL-PUB-001",
@@ -290,7 +338,9 @@
       "en": "GPR55, CNR1 and CNR2 transcript detection",
       "detail": "GSE204702 GSE137444",
       "url": "/ecs-hypothesen/gpr55-public-aggregate-results.json",
-      "status": "exploratory"
+      "status": "exploratory",
+      "publication_id": "MOL-PUB-003",
+      "result_anchor": "gpr55"
     },
     {
       "id": "DATA-ENZYMES",
@@ -300,7 +350,9 @@
       "en": "NAPEPLD–FAAH and DAGLB–MGLL",
       "detail": "GSE204702 GSE137444",
       "url": "/ecs-hypothesen/ecs-enzyme-marginal-decomposition.json",
-      "status": "exploratory"
+      "status": "exploratory",
+      "publication_id": "MOL-PUB-005",
+      "result_anchor": "enzymes"
     },
     {
       "id": "DATA-CB2",
@@ -310,7 +362,70 @@
       "en": "CB2 interactions: robustness audit",
       "detail": "GSE173337 ISG15 NLRC5 GPR18",
       "url": "/research-notes/gse173337-network-audit-2026-12-06/cb2-interaction-robustness-2026-12-08.json",
-      "status": "exploratory"
+      "status": "exploratory",
+      "project_id": "MOL-ECS-001",
+      "relationship": "related analysis; not independent validation",
+      "result_anchor": "cb2"
+    },
+    {
+      "id": "MOL-AGE-001",
+      "field": "ECS-05",
+      "type": "hypothesis",
+      "de": "ECS Aging Clock",
+      "en": "ECS Aging Clock",
+      "detail": "GSE122085; nine ECS genes; matched control panels",
+      "url": "/research-notes/ecs-aging-clock.html",
+      "status": "unvalidated",
+      "project_id": "MOL-AGE-001",
+      "project_url": "/research-notes/?lang=en#MOL-AGE-001",
+      "publication_id": "MOL-AGE-001"
+    },
+    {
+      "id": "MOL-PUB-006",
+      "field": "ECS-05",
+      "type": "publication",
+      "de": "MOL-ECS-003 · Calcium-Signaldynamik",
+      "en": "MOL-ECS-003 · Calcium signal dynamics",
+      "detail": "MOL-ECS-003; synthetic model combinations",
+      "url": "/research-notes/publications.html#MOL-PUB-006",
+      "status": "exploratory",
+      "project_id": "MOL-ECS-003"
+    },
+    {
+      "id": "MOL-PUB-007",
+      "field": "ECS-01",
+      "type": "publication",
+      "de": "MOL-ECS-002 · CB2 und GPR55 in Mikroglia",
+      "en": "MOL-ECS-002 · CB2 and GPR55 in microglia",
+      "detail": "MOL-ECS-002; secondary research; biological validation open",
+      "url": "/research-notes/publications.html#MOL-PUB-007",
+      "status": "exploratory",
+      "project_id": "MOL-ECS-002"
+    },
+    {
+      "id": "DATA-ECS-003",
+      "field": "ECS-05",
+      "type": "data",
+      "de": "Calcium-Signaldynamik – Simulationsergebnisse",
+      "en": "Calcium signal dynamics – simulation results",
+      "detail": "MOL-ECS-003; 216 synthetic model combinations; not experimental measurements",
+      "url": "/research-notes/mol-ecs-003-phase-audit.csv",
+      "status": "synthetic",
+      "project_id": "MOL-ECS-003",
+      "publication_id": "MOL-PUB-006"
+    },
+    {
+      "id": "DATA-AGE-001",
+      "field": "ECS-05",
+      "type": "data",
+      "de": "ECS Aging Clock – externe Ausgangsdaten",
+      "en": "ECS Aging Clock – external source data",
+      "detail": "MOL-AGE-001; GSE122085; external GEO source",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122085",
+      "status": "external-source",
+      "project_id": "MOL-AGE-001",
+      "publication_id": "MOL-AGE-001"
     }
-  ]
+  ],
+  "original_source_commit": "65eeee84b470fba1b072ecfae52a901d9da876ae"
 }
