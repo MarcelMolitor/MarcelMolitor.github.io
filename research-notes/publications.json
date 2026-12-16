@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "publications": [
     {
       "id": "MOL-PUB-001",
@@ -26,6 +26,52 @@
         "views": 32,
         "downloads": 11,
         "checked_at": "2026-12-08T00:34:11.663394+00:00"
+      },
+      "summary_en": "Register of exploratory hypotheses and literature notes on the endocannabinoid system; not validated findings.",
+      "publication_status_en": "Published on Zenodo; metadata verified",
+      "catalog_link_groups_en": [
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/",
+              "label": "Open register"
+            },
+            {
+              "url": "https://zenodo.org/records/24672704",
+              "label": "Zenodo"
+            },
+            {
+              "url": "https://doi.org/10.5281/zenodo.24672704",
+              "label": "DOI 10.5281/zenodo.24672704"
+            }
+          ]
+        }
+      ],
+      "summary_de": "Register explorativer Hypothesen und Literaturhinweise zum Endocannabinoid-System; keine validierten Befunde.",
+      "publication_status_de": "Auf Zenodo veröffentlicht; Metadaten verifiziert",
+      "catalog_link_groups_de": [
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/?lang=de",
+              "label": "Register öffnen"
+            },
+            {
+              "url": "https://zenodo.org/records/24672704",
+              "label": "Zenodo"
+            },
+            {
+              "url": "https://doi.org/10.5281/zenodo.24672704",
+              "label": "DOI 10.5281/zenodo.24672704"
+            }
+          ]
+        }
+      ],
+      "citation_note": "Not peer-reviewed",
+      "report_url_de": "https://marcelmolitor.github.io/research-notes/?lang=de",
+      "website_release": {
+        "status": "existing_public",
+        "reference": "Existing catalogue record preserved at migration 041a6f70b19f1bc34ff6b95c85de4fea4bd88cfb"
       }
     },
     {
@@ -53,6 +99,69 @@
         "views": 31,
         "downloads": 21,
         "checked_at": "2026-12-08T00:34:11.663394+00:00"
+      },
+      "summary_en": "Exploratory comparison of nine GPR55 cryo-EM models and coupling-associated conformations.",
+      "publication_status_en": "Published on Zenodo; metadata verified",
+      "catalog_link_groups_en": [
+        {
+          "links": [
+            {
+              "url": "gpr55-publication.html#m274-final-report",
+              "label": "GPR55 M274 – Final report"
+            }
+          ],
+          "suffix": "16 December 2026"
+        },
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/gpr55-publication.html",
+              "label": "Read report"
+            },
+            {
+              "url": "https://zenodo.org/records/24772145",
+              "label": "Zenodo"
+            },
+            {
+              "url": "https://doi.org/10.5281/zenodo.24772145",
+              "label": "DOI 10.5281/zenodo.24772145"
+            }
+          ]
+        }
+      ],
+      "summary_de": "Explorativer Vergleich von neun Cryo-EM-Modellen des GPR55-Rezeptors und kopplungsassoziierter Konformationen.",
+      "publication_status_de": "Auf Zenodo veröffentlicht; Metadaten verifiziert",
+      "catalog_link_groups_de": [
+        {
+          "links": [
+            {
+              "url": "gpr55-publication-de.html#m274-final-report",
+              "label": "GPR55 M274 – Abschlussbericht"
+            }
+          ],
+          "suffix": "16. Dezember 2026"
+        },
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/gpr55-publication-de.html",
+              "label": "Bericht lesen"
+            },
+            {
+              "url": "https://zenodo.org/records/24772145",
+              "label": "Zenodo"
+            },
+            {
+              "url": "https://doi.org/10.5281/zenodo.24772145",
+              "label": "DOI 10.5281/zenodo.24772145"
+            }
+          ]
+        }
+      ],
+      "citation_note": "Not peer-reviewed",
+      "website_release": {
+        "status": "existing_public",
+        "reference": "Existing catalogue record preserved at migration 041a6f70b19f1bc34ff6b95c85de4fea4bd88cfb"
       }
     },
     {
@@ -79,6 +188,85 @@
         "views": 9,
         "downloads": 4,
         "checked_at": "2026-12-08T00:34:11.663394+00:00"
+      },
+      "summary_en": "Technical sensitivity and cross-dataset comparison of GPR55 transcript detection in microglia-enriched single-cell data.",
+      "publication_status_en": "Published on Zenodo; metadata verified",
+      "catalog_link_groups_en": [
+        {
+          "links": [
+            {
+              "url": "gpr55-transcript-report.html#final-en",
+              "label": "Final report"
+            }
+          ],
+          "suffix": "16 December 2026"
+        },
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/gpr55-transcript-report.html",
+              "label": "Data and methods"
+            },
+            {
+              "url": "https://zenodo.org/records/24850339",
+              "label": "Zenodo"
+            },
+            {
+              "url": "https://doi.org/10.5281/zenodo.24850339",
+              "label": "DOI 10.5281/zenodo.24850339"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "url": "/research-fields/data.html#gpr55",
+              "label": "Related research data"
+            }
+          ]
+        }
+      ],
+      "summary_de": "Technische Sensitivität und datensatzübergreifender Vergleich der GPR55-Transkriptdetektion in mikrogliaangereicherten Einzelzelldaten.",
+      "publication_status_de": "Auf Zenodo veröffentlicht; Metadaten verifiziert",
+      "catalog_link_groups_de": [
+        {
+          "links": [
+            {
+              "url": "gpr55-transcript-report.html#final-de",
+              "label": "Abschlussbericht"
+            }
+          ],
+          "suffix": "16. Dezember 2026"
+        },
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/gpr55-transcript-report.html",
+              "label": "Daten und Methoden (EN)"
+            },
+            {
+              "url": "https://zenodo.org/records/24850339",
+              "label": "Zenodo"
+            },
+            {
+              "url": "https://doi.org/10.5281/zenodo.24850339",
+              "label": "DOI 10.5281/zenodo.24850339"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "url": "/research-fields/data-de.html#gpr55",
+              "label": "Zugehörige Forschungsdaten"
+            }
+          ]
+        }
+      ],
+      "citation_note": "Not peer-reviewed",
+      "website_release": {
+        "status": "existing_public",
+        "reference": "Existing catalogue record preserved at migration 041a6f70b19f1bc34ff6b95c85de4fea4bd88cfb"
       }
     },
     {
@@ -98,7 +286,79 @@
       "peer_reviewed": false,
       "validation_protocol_url": "https://marcelmolitor.github.io/research-notes/gse173337-network-audit-2026-12-06/validation-v1.2.html?lang=en",
       "validation_protocol_url_de": "https://marcelmolitor.github.io/research-notes/gse173337-network-audit-2026-12-06/validation-v1.2.html?lang=de",
-      "report_url_de": "https://marcelmolitor.github.io/research-notes/gse173337-network-audit-2026-12-06/?lang=de#final-report"
+      "report_url_de": "https://marcelmolitor.github.io/research-notes/gse173337-network-audit-2026-12-06/?lang=de#final-report",
+      "summary_en": "Reproduced network analysis of 27 samples and 15,623 targets. ATP6V0E2 ranks first; no genome-wide statistical confirmation after multiple-testing correction. Supplemental bafilomycin and rimeporide analyses (24 and 16 libraries) show no simple directional reversal.",
+      "publication_status_en": "Computational phase including supplemental analyses complete (E2); biological validation outstanding",
+      "catalog_link_groups_en": [
+        {
+          "links": [
+            {
+              "url": "gse173337-network-audit-2026-12-06/?lang=en#final-report",
+              "label": "Final report V1.2"
+            }
+          ],
+          "suffix": "16 December 2026"
+        },
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/gse173337-network-audit-2026-12-06/?lang=en#final-report",
+              "label": "Network analysis"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "url": "gse173337-network-audit-2026-12-06/validation-v1.2.html?lang=en",
+              "label": "Validation protocols"
+            }
+          ]
+        }
+      ],
+      "summary_de": "Reproduzierte Netzwerkanalyse von 27 Proben und 15.623 Zielgenen. ATP6V0E2 erreicht Rang 1; keine genomweite statistische Bestätigung nach Mehrfachtestkorrektur. Ergänzende Bafilomycin- und Rimeporid-Analysen (24 und 16 Bibliotheken) zeigen keine einfache Richtungsumkehr.",
+      "publication_status_de": "Rechnerische Phase einschließlich Zusatzanalysen abgeschlossen (E2); biologische Validierung offen",
+      "catalog_link_groups_de": [
+        {
+          "links": [
+            {
+              "url": "gse173337-network-audit-2026-12-06/?lang=de#final-report",
+              "label": "Abschlussbericht V1.2"
+            }
+          ],
+          "suffix": "16. Dezember 2026"
+        },
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/gse173337-network-audit-2026-12-06/?lang=de#final-report",
+              "label": "Netzwerkanalyse"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "url": "gse173337-network-audit-2026-12-06/validation-v1.2.html?lang=de",
+              "label": "Prüfprotokolle"
+            }
+          ]
+        }
+      ],
+      "citation_note": "Version 1.2; E2 exploratory; biological validation outstanding; not peer-reviewed; archive DOI not verified",
+      "website_version": "1.2",
+      "website_release": {
+        "status": "approved",
+        "approved_by": "Marcel Molitor",
+        "approved_on": "2026-12-16",
+        "version": "1.2",
+        "scope": "website_and_catalogue",
+        "approval_reference": "Explicit owner approval for MOL-PUB-004 V1.2, German and English results and protocols, 2026-12-16.",
+        "git_blobs": {
+          "research-notes/gse173337-network-audit-2026-12-06/index.html": "0e830cb0f6034b5efe751968060b30aa737b9a9a",
+          "research-notes/gse173337-network-audit-2026-12-06/validation-v1.2.html": "f91f8b9bdcdc5616079f3cda1b386fe36678db72"
+        }
+      }
     },
     {
       "id": "MOL-PUB-005",
@@ -114,7 +374,52 @@
       "publication_status": "Descriptive investigation concluded; biological corroboration outstanding",
       "verification_status": "pending",
       "license_status": "review_required",
-      "peer_reviewed": false
+      "peer_reviewed": false,
+      "summary_en": "Cross-dataset investigation: excess co-detection in GSE137444 was not corroborated in GSE204702. Closeout report with integrity audit and methodological limitations.",
+      "publication_status_en": "Descriptive investigation concluded; biological corroboration outstanding",
+      "catalog_link_groups_en": [
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/napepld-faah-abschlussbericht.html",
+              "label": "Final report"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "url": "/research-fields/data.html#enzymes",
+              "label": "Related research data"
+            }
+          ]
+        }
+      ],
+      "summary_de": "Datensatzübergreifende Untersuchung: Das erhöhte Kodetektionssignal in GSE137444 wurde in GSE204702 nicht bestätigt. Abschlussbericht mit Integritätsaudit und methodischen Grenzen.",
+      "publication_status_de": "Deskriptive Untersuchung abgeschlossen; biologische Bestätigung offen",
+      "catalog_link_groups_de": [
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/napepld-faah-abschlussbericht-de.html",
+              "label": "Abschlussbericht"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "url": "/research-fields/data-de.html#enzymes",
+              "label": "Zugehörige Forschungsdaten"
+            }
+          ]
+        }
+      ],
+      "citation_note": "Not peer-reviewed; archive DOI not verified",
+      "website_release": {
+        "status": "existing_public",
+        "reference": "Existing catalogue record preserved at migration 041a6f70b19f1bc34ff6b95c85de4fea4bd88cfb"
+      }
     },
     {
       "id": "MOL-PUB-006",
@@ -130,7 +435,76 @@
       "publication_status": "Computational phase complete; biological validation outstanding",
       "verification_status": "pending",
       "license_status": "review_required",
-      "peer_reviewed": false
+      "peer_reviewed": false,
+      "summary_en": "Targeted literature review and 216 synthetic model combinations; no experimental measurements.",
+      "publication_status_en": "Computational phase complete; biological validation outstanding",
+      "catalog_link_groups_en": [
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/mol-ecs-003-abschlussbericht.html?lang=en#en",
+              "label": "Final report"
+            },
+            {
+              "url": "mol-ecs-003-phase-audit.csv",
+              "label": "Results (CSV)"
+            },
+            {
+              "url": "mol-ecs-003-phase-audit.py",
+              "label": "Analysis code"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "url": "/research-notes/?lang=en#MOL-ECS-003",
+              "label": "Research project · MOL-ECS-003"
+            },
+            {
+              "url": "/research-fields/data.html?q=DATA-ECS-003&type=data#data-catalogue",
+              "label": "Related research data"
+            }
+          ]
+        }
+      ],
+      "summary_de": "Gezielte Literaturprüfung und 216 synthetische Modellkombinationen; keine experimentellen Messdaten.",
+      "publication_status_de": "Rechnerische Phase abgeschlossen; biologische Validierung offen",
+      "catalog_link_groups_de": [
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/mol-ecs-003-abschlussbericht.html?lang=de#de",
+              "label": "Abschlussbericht"
+            },
+            {
+              "url": "mol-ecs-003-phase-audit.csv",
+              "label": "Ergebnisse (CSV)"
+            },
+            {
+              "url": "mol-ecs-003-phase-audit.py",
+              "label": "Analysecode"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "url": "/research-notes/?lang=de#MOL-ECS-003",
+              "label": "Forschungsprojekt · MOL-ECS-003"
+            },
+            {
+              "url": "/research-fields/data-de.html?q=DATA-ECS-003&type=data#data-catalogue",
+              "label": "Zugehörige Forschungsdaten"
+            }
+          ]
+        }
+      ],
+      "citation_note": "Not peer-reviewed; archive DOI not verified",
+      "website_release": {
+        "status": "existing_public",
+        "reference": "Existing catalogue record preserved at migration 041a6f70b19f1bc34ff6b95c85de4fea4bd88cfb"
+      }
     },
     {
       "id": "MOL-PUB-007",
@@ -146,23 +520,52 @@
       "publication_status": "exploratory website report",
       "verification_status": "pending",
       "license_status": "review_required",
-      "peer_reviewed": false
-    },
-    {
-      "id": "MOL-AGE-001",
-      "title": "ECS Aging Clock: Exploratory nine-gene panel benchmark in mouse microglia",
-      "label_en": "MOL-AGE-001 · ECS Aging Clock",
-      "label_de": "MOL-AGE-001 · ECS Aging Clock",
-      "creator": "Marcel Molitor",
-      "orcid": "https://orcid.org/0009-0001-4573-3131",
-      "type": "report",
-      "report_url": "https://marcelmolitor.github.io/research-notes/ecs-aging-clock.html?lang=en#final-report",
-      "report_url_de": "https://marcelmolitor.github.io/research-notes/ecs-aging-clock.html?lang=de#final-report",
-      "report_date": "2026-12-16",
-      "publication_status": "Exploratory phase complete; superiority not demonstrated; independent biological validation outstanding",
-      "verification_status": "pending",
-      "license_status": "review_required",
-      "peer_reviewed": false
+      "peer_reviewed": false,
+      "summary_en": "Consolidated research-phase closeout with evidence, counterevidence and statistical modeling; biological validation outstanding.",
+      "publication_status_en": "exploratory website report",
+      "catalog_link_groups_en": [
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/mol-ecs-002-abschlussbericht.html?lang=en#en",
+              "label": "Final report"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "url": "/research-notes/?lang=en#MOL-ECS-002",
+              "label": "Research project · MOL-ECS-002"
+            }
+          ]
+        }
+      ],
+      "summary_de": "Konsolidierter Forschungsphasenabschluss mit Evidenz, Gegenbefunden und statistischer Modellierung; biologische Validierung offen.",
+      "publication_status_de": "Explorativer Website-Bericht",
+      "catalog_link_groups_de": [
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/mol-ecs-002-abschlussbericht.html?lang=de#de",
+              "label": "Abschlussbericht"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "url": "/research-notes/?lang=de#MOL-ECS-002",
+              "label": "Forschungsprojekt · MOL-ECS-002"
+            }
+          ]
+        }
+      ],
+      "citation_note": "Not peer-reviewed; archive DOI not verified",
+      "website_release": {
+        "status": "existing_public",
+        "reference": "Existing catalogue record preserved at migration 041a6f70b19f1bc34ff6b95c85de4fea4bd88cfb"
+      }
     },
     {
       "id": "MOL-ECS-001",
@@ -180,7 +583,146 @@
       "license_status": "review_required",
       "peer_reviewed": false,
       "validation_protocol_url": "https://marcelmolitor.github.io/research-notes/mol-ecs-001-validierungsprotokolle.html?lang=en",
-      "validation_protocol_url_de": "https://marcelmolitor.github.io/research-notes/mol-ecs-001-validierungsprotokolle.html?lang=de"
+      "validation_protocol_url_de": "https://marcelmolitor.github.io/research-notes/mol-ecs-001-validierungsprotokolle.html?lang=de",
+      "summary_en": "Extended research closeout with functional evidence, counterevidence, reanalysis of 40 individual measurements and 625 robustness variants. No CB2-specific biological confirmation.",
+      "publication_status_en": "Secondary research complete; biological validation outstanding",
+      "catalog_link_groups_en": [
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/mol-ecs-001-abschlussbericht.html?lang=en#validation-addendum-en",
+              "label": "Final report"
+            },
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/mol-ecs-001-validierungsprotokolle.html?lang=en",
+              "label": "Validation protocols"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "url": "/research-notes/?lang=en#MOL-ECS-001",
+              "label": "Research project · MOL-ECS-001"
+            }
+          ]
+        }
+      ],
+      "summary_de": "Erweiterter Forschungsabschluss mit funktioneller Evidenz, Gegenbefunden, 40 neu ausgewerteten Einzelwerten und 625 Robustheitsvarianten. Keine CB2-spezifische biologische Bestätigung.",
+      "publication_status_de": "Sekundärforschung abgeschlossen; biologische Validierung offen",
+      "catalog_link_groups_de": [
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/mol-ecs-001-abschlussbericht.html?lang=de#validation-addendum-de",
+              "label": "Abschlussbericht"
+            },
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/mol-ecs-001-validierungsprotokolle.html?lang=de",
+              "label": "Prüfprotokolle"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "url": "/research-notes/?lang=de#MOL-ECS-001",
+              "label": "Forschungsprojekt · MOL-ECS-001"
+            }
+          ]
+        }
+      ],
+      "citation_note": "Secondary research complete; biological validation outstanding; not peer-reviewed; archive DOI not verified",
+      "website_version": "2026-12-16-expanded",
+      "website_release": {
+        "status": "approved",
+        "approved_by": "Marcel Molitor",
+        "approved_on": "2026-12-16",
+        "version": "2026-12-16-expanded",
+        "scope": "website_and_catalogue",
+        "approval_reference": "Explicit owner approval for extended MOL-ECS-001 closeout addendum, German and English results and protocols, 2026-12-16.",
+        "git_blobs": {
+          "research-notes/mol-ecs-001-abschlussbericht.html": "791aeda7db630998013f9ac26dfd1453aa381d24",
+          "research-notes/mol-ecs-001-validierungsprotokolle.html": "380cb8e17784b85937d78a4e1dccc8d4d642af9a"
+        }
+      }
+    },
+    {
+      "id": "MOL-AGE-001",
+      "title": "ECS Aging Clock: Exploratory nine-gene panel benchmark in mouse microglia",
+      "label_en": "MOL-AGE-001 · ECS Aging Clock",
+      "label_de": "MOL-AGE-001 · ECS Aging Clock",
+      "creator": "Marcel Molitor",
+      "orcid": "https://orcid.org/0009-0001-4573-3131",
+      "type": "report",
+      "report_url": "https://marcelmolitor.github.io/research-notes/ecs-aging-clock.html?lang=en#final-report",
+      "report_url_de": "https://marcelmolitor.github.io/research-notes/ecs-aging-clock.html?lang=de#final-report",
+      "report_date": "2026-12-16",
+      "publication_status": "Exploratory phase complete; superiority not demonstrated; independent biological validation outstanding",
+      "verification_status": "pending",
+      "license_status": "review_required",
+      "peer_reviewed": false,
+      "summary_en": "GSE122085: nine ECS genes, 16 microglial libraries and three analyses with 1,000 expression-matched control trajectories each. Perfect separation, but no demonstrated superiority.",
+      "publication_status_en": "Exploratory phase complete; superiority not demonstrated; independent biological validation outstanding",
+      "catalog_link_groups_en": [
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/ecs-aging-clock.html?lang=en#final-report",
+              "label": "Final report"
+            },
+            {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122085",
+              "label": "GSE122085"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "url": "/research-notes/?lang=en#MOL-AGE-001",
+              "label": "Research project · MOL-AGE-001"
+            },
+            {
+              "url": "/research-fields/data.html?q=DATA-AGE-001&type=data#data-catalogue",
+              "label": "Related research data"
+            }
+          ]
+        }
+      ],
+      "summary_de": "GSE122085: neun ECS-Gene, 16 Mikroglia-Bibliotheken und drei Analysen mit je 1.000 expressionsangepassten Kontrollverläufen. Perfekte Trennleistung, aber keine nachgewiesene Überlegenheit.",
+      "publication_status_de": "Explorative Phase abgeschlossen; Überlegenheit nicht nachgewiesen; unabhängige biologische Validierung offen",
+      "catalog_link_groups_de": [
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/ecs-aging-clock.html?lang=de#final-report",
+              "label": "Abschlussbericht"
+            },
+            {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122085",
+              "label": "GSE122085"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "url": "/research-notes/?lang=de#MOL-AGE-001",
+              "label": "Forschungsprojekt · MOL-AGE-001"
+            },
+            {
+              "url": "/research-fields/data-de.html?q=DATA-AGE-001&type=data#data-catalogue",
+              "label": "Zugehörige Forschungsdaten"
+            }
+          ]
+        }
+      ],
+      "citation_note": "Not peer-reviewed; archive DOI not verified",
+      "website_release": {
+        "status": "existing_public",
+        "reference": "Existing catalogue record preserved at migration 041a6f70b19f1bc34ff6b95c85de4fea4bd88cfb"
+      }
     }
   ]
 }

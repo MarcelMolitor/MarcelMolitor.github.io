@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlparse
 import re
+from publication_release_gate import validate_releases
 def validate_metadata(r, root):
     rid = r['id']
     match = re.fullmatch(r'https://orcid\.org/(\d{4}-\d{4}-\d{4}-\d{3}[\dX])', r.get('orcid', ''))
@@ -26,6 +27,7 @@ def validate_metadata(r, root):
 
 root = Path(__file__).resolve().parents[1]
 records = json.loads((root / "research-notes/publications.json").read_text(encoding="utf-8"))["publications"]
+validate_releases(records, root)
 ids, dois = set(), set()
 for r in records:
     validate_metadata(r, root)

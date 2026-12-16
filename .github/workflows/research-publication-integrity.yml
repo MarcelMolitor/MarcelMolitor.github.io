@@ -15,10 +15,51 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: publication-integrity-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   registry:
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s research-notes -p test_publication_release_gate.py
       - run: python3 research-notes/validate_publications.py
       - run: python3 research-notes/generate_publications.py --check
+  synchronize:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 -m unittest discover -s research-notes -p test_publication_release_gate.py
+      - name: Generate only from approval-gated registry
+        run: python3 research-notes/generate_publications.py
+      - run: python3 research-notes/validate_publications.py
+      - run: python3 research-notes/generate_publications.py --check
+      - name: Commit only synchronized generated outputs
+        id: sync
+        run: |
+          git add research-notes/publications.html research-notes/publications-de.html research-notes/publications.bib research-notes/publications.ris
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Synchronize approved website publication catalogue"
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Request Pages rebuild for generated commit
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
