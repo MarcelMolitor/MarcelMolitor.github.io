@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T20:07:18.077104+00:00",
+  "checked_at": "2026-12-16T20:11:04.694955+00:00",
   "orcid": "0009-0001-4573-3131",
   "orcid_api_status": "ok",
   "records": [
@@ -18,7 +18,7 @@
         "unique_views": 20,
         "unique_downloads": 14
       },
-      "stats_checked_at": "2026-12-16T20:07:18.077104+00:00"
+      "stats_checked_at": "2026-12-16T20:11:04.694955+00:00"
     },
     {
       "id": "MOL-PUB-002",
@@ -34,7 +34,7 @@
         "unique_views": 26,
         "unique_downloads": 24
       },
-      "stats_checked_at": "2026-12-16T20:07:18.077104+00:00"
+      "stats_checked_at": "2026-12-16T20:11:04.694955+00:00"
     },
     {
       "id": "MOL-PUB-003",
@@ -50,7 +50,7 @@
         "unique_views": 7,
         "unique_downloads": 6
       },
-      "stats_checked_at": "2026-12-16T20:07:18.077104+00:00"
+      "stats_checked_at": "2026-12-16T20:11:04.694955+00:00"
     }
   ]
 }
