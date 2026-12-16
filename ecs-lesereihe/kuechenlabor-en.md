@@ -175,7 +175,7 @@ A 2016 mouse study compared diets including flaxseed oil and investigated hepati
 
 Hempseed contains linoleic and alpha-linolenic acids. A 2024 study of 29 industrial hemp cultivars reported differences in fatty acid composition. The German Federal Institute for Risk Assessment explains that hemp seeds do not naturally contain cannabinoids; residues can arise through contact with other plant parts.
 
-Ben Necib and colleagues compared hempseed and flaxseed in mice receiving a high-fat, high-sugar diet. The 2022 study reported tissue-dependent changes in several omega-3-derived lipid mediators and assessed intestinal barrier parameters. The broader endocannabinoidome includes related lipids, enzymes and molecular targets beyond the classical ECS.
+Ben Necib and colleagues compared hempseed and flaxseed in mice receiving a high-fat, high-sugar diet. The 2022 study reported tissue-dependent changes in several omega-3-derived lipid mediators and assessed intestinal barrier parameters. Importantly, the flaxseed substitution, unlike hempseed, was associated with less favourable results for some metabolic measures, including fasting glucose and liver triglycerides relative to controls in this mouse model. Shared changes in lipid mediators do not establish equivalent metabolic outcomes. The broader endocannabinoidome includes related lipids, enzymes and molecular targets beyond the classical ECS.
 
 **Your notes.** Both this and the flaxseed chapter refer to the same 2022 study. How many independent studies does that represent?
 
@@ -237,7 +237,7 @@ A 2008 paper examined human TRPA1 expressed in engineered HEK293 cells using flu
 
 # 18 · Hops · Why conflicting terpene evidence matters
 
-Hops introduces myrcene and alpha-humulene, but the selected experiments studied isolated terpenes, not hops as food. Finlay and colleagues found little convincing support for direct CB1 or CB2 interactions among the terpenes tested, with a possible weak beta-caryophyllene/CB2 interaction as an exception. A 2021 study reported functional CB1 responses for alpha-humulene and other terpenes in cells and cannabinoid-like behaviours in mice; additional targets complicate an exclusively CB1-based explanation. A 2022 neuronal-model study observed altered endocannabinoid-dependent signalling without establishing direct CB1 inhibition.
+Hops introduces myrcene and alpha-humulene, but the selected experiments studied isolated terpenes, not hops as food. Finlay and colleagues found little convincing support for direct CB1 or CB2 interactions among the terpenes tested, with a possible weak beta-caryophyllene/CB2 interaction as an exception. A 2021 study reported functional CB1 responses for alpha-humulene and other terpenes in cells and cannabinoid-like behaviours in mice; additional targets complicate an exclusively CB1-based explanation. Of five terpenes examined in a 2022 neuronal-model study, nerolidol was the notable exception with an effect on endocannabinoid signalling. The authors attributed it to an aspect of 2-AG production or delivery rather than direct CB1 inhibition.
 
 **Your notes.** Compare compound selection, model and endpoint. Are all three papers testing the same proposition?
 
@@ -312,6 +312,8 @@ Linalool occurs in lavender oil. A 2018 study reported changes in anxiety-relate
 **Answer.** They answer different questions. Neither establishes direct cannabinoid receptor activation or an equivalent effect of lavender tea. No concentrated oil exposure is needed.
 
 **Original chapter sources:** [PMID 30405369](https://pubmed.ncbi.nlm.nih.gov/30405369/) · [PMID 37102121](https://pubmed.ncbi.nlm.nih.gov/37102121/).
+
+**Evidence update (2026).** Sato and colleagues reported anxiety- and depression-like behavioural changes in a different mouse inhalation model; the anxiety-like effect occurred independently of olfactory input. This is relevant counterevidence to the earlier odour model, not a direct replication under identical conditions. Exposure conditions, behavioural assays and metabolism need separate comparison. [PMID 42386544](https://pubmed.ncbi.nlm.nih.gov/42386544/).
 
 # 25 · Black cumin · When is a signalling pathway causally involved?
 
@@ -407,6 +409,8 @@ Imagine a paper reports a receptor-related signal after applying a purified plan
 For any future food profile, classify the evidence into four separate questions: chemical presence, exposure, target-specific response, human outcome. Leave unsupported steps open. Record contradictory results alongside supportive ones, and identify shared datasets before counting replications. A good research question is often the most valuable conclusion.
 
 # Source register
+
+Ergänzung / Additional reference: [PMID 42386544](https://pubmed.ncbi.nlm.nih.gov/42386544/).
 
 1. [PMID 18574142](https://pubmed.ncbi.nlm.nih.gov/18574142/)
 2. [PMID 32269529](https://pubmed.ncbi.nlm.nih.gov/32269529/)

@@ -176,7 +176,7 @@ Hanfsamen enthalten unter anderem Linolsäure und Alpha-Linolensäure. Eine Unte
 
 ## Das Endocannabinoidom im Vergleich
 
-Ben Necib und Kollegen verglichen 2022 Hanfsamen und Leinsamen in einem Mausmodell mit fett- und zuckerreicher Ernährung. Beide Interventionen veränderten mehrere aus Omega-3-Fettsäuren gebildete Lipidmediatoren. Die Veränderungen waren vom untersuchten Gewebe abhängig. Auch Parameter der Darmbarriere wurden untersucht. [Originalarbeit, DOI 10.3389/fimmu.2022.882455](https://doi.org/10.3389/fimmu.2022.882455).
+Ben Necib und Kollegen verglichen 2022 Hanfsamen und Leinsamen in einem Mausmodell mit fett- und zuckerreicher Ernährung. Beide Interventionen veränderten mehrere aus Omega-3-Fettsäuren gebildete Lipidmediatoren. Die Veränderungen waren vom untersuchten Gewebe abhängig. Wichtig ist auch der Gegenbefund: In dieser Mausstudie war der Austausch durch Leinsamen im Gegensatz zu Hanfsamen mit ungünstigeren Ergebnissen bei einzelnen metabolischen Messgrößen verbunden, darunter Nüchternglukose und Lebertriglyceride gegenüber den Kontrollen. Gemeinsame Änderungen von Lipidmediatoren bedeuten daher nicht gleiche metabolische Folgen. Auch Parameter der Darmbarriere wurden untersucht. [Originalarbeit, DOI 10.3389/fimmu.2022.882455](https://doi.org/10.3389/fimmu.2022.882455).
 
 Das erweiterte Endocannabinoidom umfasst neben klassischen Endocannabinoiden weitere verwandte Lipidmediatoren, ihre Stoffwechselenzyme und molekularen Zielstrukturen. Die Konzentration eines solchen Lipids ist nicht gleich der Aktivität eines bestimmten Rezeptors.
 
@@ -238,7 +238,7 @@ Finlay und Kollegen fanden 2020 für die untersuchten Terpene, darunter Myrcen, 
 
 Eine andere Arbeit von 2021 berichtete für α-Humulen und weitere Terpene funktionelle CB1-Antworten in Zellmodellen sowie cannabinoidähnliche Verhaltensbefunde bei Mäusen. Hinweise auf die Beteiligung anderer Zielstrukturen erschweren eine ausschließlich CB1-vermittelte Erklärung. [PMID 33859287](https://pubmed.ncbi.nlm.nih.gov/33859287/).
 
-Eine Untersuchung von 2022 an neuronalen Modellen beobachtete bei ausgewählten Terpenen Veränderungen endocannabinoidabhängiger Signalprozesse, ohne dass daraus eine unmittelbare CB1-Hemmung folgte. [PMID 36080421](https://pubmed.ncbi.nlm.nih.gov/36080421/).
+In der Untersuchung von 2022 an neuronalen Modellen zeigte von fünf getesteten Terpenen vor allem Nerolidol einen deutlichen Effekt auf die endocannabinoidabhängige Signalübertragung. Die Autoren ordneten ihn einem Schritt der 2-AG-Bildung oder -Bereitstellung zu, nicht einer direkten CB1-Hemmung. [PMID 36080421](https://pubmed.ncbi.nlm.nih.gov/36080421/).
 
 **Deine Notiz.** Vergleiche Stoffauswahl, Modell und Messgröße der drei Arbeiten. Prüfen alle dieselbe Hypothese? Darf man einen fehlenden Bindungsbefund mit einer funktionellen Antwort in einem anderen System gleichsetzen?
 
@@ -303,6 +303,8 @@ Linalool kommt im ätherischen Öl von Lavendel vor. Eine Studie von 2018 beobac
 **Deine Notiz.** Vergleiche Geruchsexposition und direkte Anwendung einer Verbindung im Zellmodell. Welche Unterschiede bestehen hinsichtlich Zielgewebe und Endpunkt?
 
 **Auflösung.** Die beiden Experimente beantworten verschiedene Fragen. Sie belegen weder direkte Cannabinoid-Rezeptoraktivierung noch eine entsprechende Wirkung von Lavendeltee. Eine Anwendung konzentrierter Öle ist für die Übung nicht erforderlich.
+
+**Ergänzung zur Evidenz (2026).** Sato und Kollegen berichteten in einem anderen Maus-Inhalationsmodell angst- und depressionsähnliche Verhaltensänderungen; der angstähnliche Effekt trat unabhängig von der Geruchswahrnehmung auf. Das ist ein wichtiger Gegenbefund zum früheren Geruchsmodell, aber keine direkte Replikation unter identischen Bedingungen. Expositionsbedingungen, Verhaltenstests und Stoffwechsel sind getrennt zu vergleichen. [PMID 42386544](https://pubmed.ncbi.nlm.nih.gov/42386544/).
 
 # 25 · Schwarzkümmel · Wann ist ein Signalweg ursächlich beteiligt?
 
@@ -402,6 +404,8 @@ Stelle dir vor, eine Arbeit berichtet ein rezeptorbezogenes Signal nach Anwendun
 Ordne für jedes künftige Lebensmittelprofil die Belege vier getrennten Fragen zu: chemisches Vorkommen, Exposition, zielstrukturspezifische Antwort und klinischer Endpunkt. Lasse unbelegte Schritte offen. Dokumentiere widersprüchliche Ergebnisse neben unterstützenden und erkenne gemeinsam genutzte Datensätze, bevor du unabhängige Bestätigungen zählst. Eine gute Forschungsfrage ist häufig das wertvollste Ergebnis.
 
 # Quellenregister
+
+Ergänzung / Additional reference: [PMID 42386544](https://pubmed.ncbi.nlm.nih.gov/42386544/).
 
 Dieses Register sammelt die unterschiedlichen bibliografischen Links aus dem Manuskript in der Reihenfolge ihres ersten Auftretens. PMID-, DOI- und PMC-Verweise können dieselbe Publikation bezeichnen. Die Anzahl der Links ist daher nicht die Anzahl unabhängiger Studien. Eine bibliografische und inhaltliche Vollprüfung steht aus.
 

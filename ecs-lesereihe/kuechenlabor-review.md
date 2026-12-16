@@ -41,3 +41,29 @@ Bezug: Ausgangsblob 3a70940bca090cc659f0a8db53d553477bd78c2a. Geprüft wurden au
 | 10 Grüner Tee | [19897346](https://pubmed.ncbi.nlm.nih.gov/19897346/), [18552875](https://pubmed.ncbi.nlm.nih.gov/18552875/) | Bindungsstudie und kompetitive FAAH-Hemmung durch Kaempferol (Ki 5 µM) bestätigt; einzelne Catechin-Zahlen und Übersichtsquelle separat im Volltext prüfen. Ki von funktioneller EC50 abgegrenzt. |
 
 **Stand:** 10 von 25 Kapiteln im gestuften Screening erfasst. Kein Kapitel als vollständig begutachtet freigegeben. Englische vollständige Manuskriptfassung und EPUB-Neubau offen. Die bisher publizierten EPUBs bleiben unverändert.
+
+## Runde 3 – Kapitel 11–25 (16. Dezember 2026)
+
+Gezieltes Screening der Publikationskennungen und zentralen Aussagen anhand zugänglicher Abstracts, Suchauszüge und ausgewählter Volltextpassagen. Kein systematischer Review, keine unabhängige Begutachtung. Das Screening prüft nicht sämtliche Methoden oder Zahlen.
+
+| Kapitel | Nachweise | Einordnung |
+|---|---|---|
+| 11 Leinsamen | 27207550; 18054340; PMC9552265 | Mausdiäten und kultivierte Mausfettzellen; Lipidkonzentrationen und Vorstufen, keine direkte Rezeptoraktivitätsmessung. |
+| 12 Hanfsamen | 38254511; PMC9552265; DOI 10.3389/fimmu.2022.882455; BfR | Sortenvergleich und gewebespezifische Lipidveränderungen bestätigt. Dieselbe Mausstudie wie Kapitel 11; metabolische Gruppenbefunde unterscheiden sich. |
+| 13 Oregano | 16617338; 35150742 | TRPV3-Aktivierung/Sensitisierung und TRPA1-Desensitisierung durch Carvacrol sowie S2-S3-Linker bestätigt. |
+| 14 Minze | 11882888; 11893340; 17538622 | Kälte- und Mentholantworten sowie genetischer Mausbefund bestätigt; keine Aussage über klinische Minzwirkung. |
+| 15 Knoblauch | 16103371; 15916949; 18297068 | Allicin als instabiler Untersuchungsstoff, TRPA1/TRPV1 und N-terminaler Cysteinrest thematisch bestätigt. |
+| 16 Gewürznelken | 16617338; 24384226; 23791894 | TRPV3/TRPA1 und menschliche orale Reizempfindung bestätigt; genaue TRPA1-Assaydetails noch prüfen. |
+| 17 Thymian | 16617338; 18334983 | HEK293-TRPA1, Fluoreszenz und Ganzzell-Spannungsklemme anhand des Abstracts bestätigt; keine unabhängige Wiederholung von Xu et al. |
+| 18 Hopfen | 32269529; 33859287; 36080421 | Unterschiedliche Terpen-Assays; 2022 nur Nerolidol mit deutlichem Effekt auf endocannabinoide Signalübertragung, nicht direkte CB1-Hemmung. |
+| 19 Brokkoli | 21816223; 25522265; 29242678 | Humanstudien zur Exposition und Keap1/Nrf2-Übersicht bestätigt. Spezifischer HO-1-Nullbefund in PMID 25522265 in dieser Runde nicht im Detail verifiziert. |
+| 20 Trauben | 19843076; 23524286; 26109052 | Substratabhängigkeit von SIRT1-Experimenten bestätigt; keine Lebensverlängerung aus diesen Befunden ableitbar. |
+| 21 Äpfel | 22439822; 22867437; 18552875 | Humanstudien zur Aufnahme und Metabolitenprofil; Quercetin-IC50 35 µM im Volltext (Tabelle 1) bestätigt. |
+| 22 Zitrusfrüchte | 31559333; 32269529; 42349621 | Negative und neuere positive Befunde in unterschiedlichen Modellen. 2026 GIRK-Endpunkt und Isobologramm für Kombinationen, nicht Verzehr. |
+| 23 Kamille | 7617761; 10751547 | Benzodiazepin-Bindungsbefund und nicht durch den verwendeten Antagonisten aufgehobene Lokomotionsänderung bestätigt. |
+| 24 Lavendel | 30405369; 37102121; 42386544 | Geruchsabhängiger Mausbefund 2018, sensorisches Maus-Zellmodell 2023 und abweichender Inhalationsbefund 2026; unterschiedliche Expositionsmodelle. |
+| 25 Schwarzkümmel | 28458100; 24355171 | Nrf2/ARE in BV2-Mikroglia und HaCaT-Keratinozyten bestätigt; keine klinische ECS-Wirkung. |
+
+**Redaktionelle Änderungen:** Beide Sprachfassungen ergänzen den differenzierten Leinsamen-/Hanfsamenbefund, den spezifischen Nerolidolbefund und die neue Lavendelstudie (PMID 42386544). Quellenlinks sind in beiden Manuskripten enthalten. Die EPUBs der vorigen Redaktion wurden bereits gebaut und technisch geprüft; die Ergänzungen dieser Runde sind noch nicht in den EPUBs.
+
+**Gesamtstand:** Alle 25 Kapitel haben ein gezieltes Quellen-Screening erhalten. Vollständige Methodenprüfung, ausstehende Einzelangaben (insbesondere HO-1 und weitere Detailwerte), unabhängige Begutachtung und neuer EPUB-Abgleich bleiben offen. Frühere Statusangaben dokumentieren historische Zwischenstände.
