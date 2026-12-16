@@ -12,15 +12,38 @@ GITHUB = "https://github.com/MarcelMolitor/MarcelMolitor.github.io"
 def esc(value):
     return html.escape(str(value), quote=True)
 
+SUMMARIES = {
+    "MOL-PUB-001": [
+        "Register explorativer Hypothesen und Literaturhinweise zum Endocannabinoid-System; keine validierten Befunde.",
+        "Register of exploratory hypotheses and literature notes on the endocannabinoid system; not validated findings."
+    ],
+    "MOL-PUB-002": [
+        "Explorativer Vergleich von neun Cryo-EM-Modellen des GPR55-Rezeptors und kopplungsassoziierter Konformationen.",
+        "Exploratory comparison of nine GPR55 cryo-EM models and coupling-associated conformations."
+    ],
+    "MOL-PUB-003": [
+        "Technische Sensitivität und datensatzübergreifender Vergleich der GPR55-Transkriptdetektion in mikrogliaangereicherten Einzelzelldaten.",
+        "Technical sensitivity and cross-dataset comparison of GPR55 transcript detection in microglia-enriched single-cell data."
+    ],
+    "MOL-PUB-004": [
+        "Explorative Netzwerkanalyse der drei Gene im Datensatz GSE173337.",
+        "Exploratory network analysis of the three genes in dataset GSE173337."
+    ],
+    "MOL-PUB-005": [
+        "Vorläufiger Bericht zur gemeinsamen Detektion von NAPEPLD- und FAAH-Transkripten in mehreren Datensätzen.",
+        "Preliminary report on co-detection of NAPEPLD and FAAH transcripts across datasets."
+    ]
+}
+
 def outputs(rows):
     result = {}
     bib, ris = [], []
     for lang in ("en", "de"):
         german = lang == "de"
         name = "publications-de.html" if german else "publications.html"
-        title = "Marcel Molitor – ECS-Publikationen und Forschungsdaten" if german else "Marcel Molitor – ECS Publications and Research Data"
+        title = "ECS-Publikationen und Forschungsdaten | MOLITOR Research" if german else "ECS Publications and Research Data | MOLITOR Research"
         ld = {"@context":"https://schema.org","@type":"CollectionPage","name":title,"inLanguage":lang,"url":HOST+"/research-notes/"+name,"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"item":{"@type":"CreativeWork","name":r["title"],"url":r["report_url"],"author":{"@type":"Person","name":r["creator"],"sameAs":r["orcid"]}}} for i,r in enumerate(rows)]}}
-        ld["description"] = ("Publikationen von Marcel Molitor zur Endocannabinoid-Forschung: Forschungsberichte, offene Daten, DOI, BibTeX, RIS und reproduzierbare Analysen." if german else "Marcel Molitor’s endocannabinoid research publications: research reports, open data, DOI, BibTeX, RIS and reproducible analyses.")
+        ld["description"] = ("Forschungsberichte zum Endocannabinoid-System, offene Daten, DOI, BibTeX, RIS und reproduzierbare Analysen von Marcel Molitor." if german else "Explore endocannabinoid system research reports, open data, DOI references, BibTeX, RIS and reproducible analyses by Marcel Molitor.")
         for entry in ld["mainEntity"]["itemListElement"]:
             entry["item"]["author"].update({"@id":HOST+"/#person","url":HOST+"/ueber-mich/"})
         ld["author"] = {"@id":HOST+"/#person"}
@@ -30,19 +53,22 @@ def outputs(rows):
             report = r.get("report_url_de", r["report_url"]) if german else r["report_url"]
             date = r.get("report_date") or ("Datum offen" if german else "Date not confirmed")
             review = ("Begutachtet" if german else "Peer-reviewed") if r["peer_reviewed"] else ("Nicht begutachtet" if german else "Not peer-reviewed")
-            links = '<a href="'+esc(report)+'">'+("Bericht" if german else "Report")+'</a> · <a href="'+GITHUB+'">GitHub</a>'
+            links = '<a href="'+esc(report)+'">'+("Bericht lesen" if german else "Read report")+'</a>'
             if r.get("url"):
                 label = "Zenodo" if r["verification_status"]=="verified" else ("Zenodo-Kandidat (ungeprüft)" if german else "Zenodo candidate (unverified)")
                 links += ' · <a href="'+esc(r["url"])+'">'+label+'</a>'
             if r["verification_status"]=="verified" and r.get("doi"):
                 links += ' · <a href="https://doi.org/'+esc(r["doi"])+'">DOI '+esc(r["doi"])+'</a>'
-            links += ' · <a href="'+esc(r["orcid"])+'">ORCID</a>'
             license_text = esc(r.get("license")) if r.get("license_status")=="verified" and r.get("license") else ("Lizenzprüfung ausstehend" if german else "License review pending")
             status = r["publication_status"]
             archived = "archived" if r["verification_status"] == "verified" else "preliminary"
             if german:
                 status = {"Published on Zenodo; metadata verified": "Auf Zenodo veröffentlicht; Metadaten verifiziert", "exploratory website report": "Explorativer Website-Bericht", "draft report": "Berichtsentwurf"}.get(status, status)
-            cards.append('<article data-publication-status="'+archived+'" id="'+esc(r["id"])+'"><h2>'+esc(r["label_"+lang])+'</h2><p class="mr-pub-meta">'+esc(r["id"])+' · '+esc(date)+' · '+review+'</p><p class="mr-pub-status">'+esc(status)+'</p><p class="mr-pub-links">'+links+'</p><p class="mr-pub-license">'+license_text+'</p></article>')
+            summary = SUMMARIES.get(r["id"], ["", ""])[0 if german else 1]
+            detail = ('<p class="mr-pub-summary">'+esc(summary)+'</p>') if summary else ""
+            if german and not r.get("report_url_de") and r["id"] != "MOL-PUB-001":
+                detail += '<p class="mr-pub-language">Bericht ggf. auf Englisch</p>'
+            cards.append('<article data-publication-status="'+archived+'" id="'+esc(r["id"])+'"><h2>'+esc(r["label_"+lang])+'</h2><p class="mr-pub-meta">'+esc(r["id"])+' · '+esc(date)+' · '+review+'</p><p class="mr-pub-status">'+esc(status)+'</p>'+detail+'<p class="mr-pub-links">'+links+'</p><p class="mr-pub-license">'+license_text+'</p></article>')
         tpl=(FOLDER/("publication-template-"+lang+".txt")).read_text(encoding="utf-8")
         result[name]=tpl.replace("@@JSONLD@@",json.dumps(ld,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")).replace("@@ARTICLES@@","".join(cards))
     for r in rows:
