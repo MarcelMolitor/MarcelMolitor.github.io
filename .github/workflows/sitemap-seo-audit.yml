@@ -214,14 +214,12 @@ jobs:
                   if tag == 'head':
                       self.head = False
           root = ET.parse('sitemap.xml').getroot()
-          checked, skipped, errors = 0, 0, []
+          checked, skipped, errors, unlisted = 0, 0, [], []
           for entry in root.findall('{*}url'):
               url = entry.find('{*}loc').text.strip()
               expected = [(x.get('hreflang') or '', x.get('href') or '')
                           for x in entry.findall('{http://www.w3.org/1999/xhtml}link')
                           if x.get('rel') == 'alternate']
-              if not expected:
-                  continue
               p = unquote(urlsplit(url).path)
               file = Path(p.lstrip('/') + ('index.html' if p.endswith('/') else ''))
               if not file.is_file():
@@ -231,9 +229,13 @@ jobs:
               parser = Languages()
               parser.feed(file.read_text(encoding='utf-8'))
               actual = [(lang, urljoin(url, href)) for lang, href in parser.links]
-              if Counter(actual) != Counter(expected):
+              if actual and not expected:
+                  unlisted.append(f'{url}: HTML declares hreflang but sitemap does not; review canonical and language architecture')
+              elif Counter(actual) != Counter(expected):
                   errors.append(f'{url}: HTML hreflang differs from sitemap, including duplicates')
-          print(f'HTML/sitemap hreflang agreement: {checked} local pages, {skipped} skipped, {len(errors)} mismatches.')
+          print(f'HTML/sitemap hreflang agreement: {checked} local pages, {skipped} non-local pages, {len(errors)} mismatches, {len(unlisted)} HTML-only declarations requiring review.')
+          for note in unlisted:
+              print('REVIEW: ' + note)
           for error in errors:
               print(error)
           if errors:
