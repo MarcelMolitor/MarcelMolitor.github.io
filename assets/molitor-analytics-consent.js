@@ -23,7 +23,7 @@
   actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin:8px 0';
   const makeButton = id => {
     const b = document.createElement('button'); b.type = 'button'; b.id = id;
-    b.style.cssText = 'font:inherit;color:#172b43;background:#fff;border:1px solid #64748b;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer;white-space:normal';
+    b.style.cssText = 'font:inherit;color:#172b43;background:#fff;border:1px solid #455b73;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer;white-space:normal;flex:1 1 140px;text-align:center';
     return b;
   };
   const yes = makeButton('analytics-yes'), no = makeButton('analytics-no'), toggle = makeButton('analytics-toggle');
@@ -45,6 +45,7 @@
     actions.style.display = open ? 'flex' : 'none';
     panel.style.cssText = panelBase + (open ? ';padding:14px 18px;border:1px solid #94a3b8;border-radius:12px;background:#fff;color:#172b43;text-align:left' : ';padding:0 0 8px;border:0;background:transparent;text-align:center;color:inherit');
     toggle.style.cssText = 'font:inherit;min-height:44px;padding:6px 8px;border:0;background:transparent;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px';
+    if (open && choice === null) panel.style.cssText += ';position:fixed;bottom:12px;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:10000;margin:0;max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 6px 24px #142c4626';
     toggle.hidden = false; toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? t('Einstellungen schließen','Close settings') : t('Datenschutzeinstellungen','Privacy settings');
   }
@@ -94,7 +95,7 @@
     if(project)window.dataLayer.push({event:'molitor_project_click',molitor_project:project,molitor_language:de()?'de':'en'});
   });
   document.body.append(panel);
-  render(); expand(false);
+  render(); expand(choice === null);
   window.addEventListener('hashchange',openFromHash);
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   if(choice==='yes')start(); else window['ga-disable-'+id]=true;
