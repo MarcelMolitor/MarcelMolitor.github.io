@@ -12,22 +12,25 @@
   const panel = document.createElement('section');
   panel.id = 'molitor-analytics-settings';
   panel.setAttribute('aria-label', 'Analytics / Datenschutz');
-  const panelBase = 'box-sizing:border-box;max-width:960px;width:calc(100% - 32px);margin:12px auto;font:14px/1.5 system-ui;overflow-wrap:anywhere';
+  const panelBase = 'box-sizing:border-box;max-width:680px;width:calc(100% - 24px);margin:8px auto;font:14px/1.45 system-ui;overflow-wrap:anywhere';
   panel.style.cssText = panelBase;
   const heading = document.createElement('strong');
   const description = document.createElement('p');
+  description.style.margin = '6px 0';
+  heading.style.cssText = 'display:block;font-size:15px;line-height:1.35';
   const policy = document.createElement('a');
   policy.href = '/datenschutz.html';
   policy.style.color = '#17588b';
   const actions = document.createElement('div');
-  actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin:8px 0';
+  actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px';
   const makeButton = id => {
     const b = document.createElement('button'); b.type = 'button'; b.id = id;
-    b.style.cssText = 'font:inherit;color:#172b43;background:#fff;border:1px solid #455b73;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer;white-space:normal;flex:1 1 140px;text-align:center';
+    b.style.cssText = 'font:inherit;color:#0755a4;background:#f5f8fc;border:1px solid #8da7c0;border-radius:8px;min-height:44px;padding:6px 12px;font-weight:600;cursor:pointer;white-space:normal;flex:1 1 140px;text-align:center';
     return b;
   };
   const yes = makeButton('analytics-yes'), no = makeButton('analytics-no'), toggle = makeButton('analytics-toggle');
   const status = document.createElement('p'); status.id = 'analytics-state'; status.setAttribute('role','status');
+  status.style.cssText = 'margin:4px 0;font-size:12px;color:#455b73';
   actions.append(yes,no); description.append(document.createTextNode(''),policy);
   panel.append(heading,description,actions,status,toggle);
   function render() {
@@ -43,8 +46,8 @@
     heading.hidden = description.hidden = actions.hidden = status.hidden = !open;
     heading.style.display = description.style.display = status.style.display = open ? '' : 'none';
     actions.style.display = open ? 'flex' : 'none';
-    panel.style.cssText = panelBase + (open ? ';padding:14px 18px;border:1px solid #94a3b8;border-radius:12px;background:#fff;color:#172b43;text-align:left' : ';padding:0 0 8px;border:0;background:transparent;text-align:center;color:inherit');
-    toggle.style.cssText = 'font:inherit;min-height:44px;padding:6px 8px;border:0;background:transparent;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px';
+    panel.style.cssText = panelBase + (open ? ';padding:12px 14px;border:1px solid #ccd9e8;border-radius:12px;background:#fff;color:#172b43;text-align:left' : ';padding:0 0 8px;border:0;background:transparent;text-align:center;color:inherit');
+    toggle.style.cssText = 'font:inherit;min-height:44px;padding:2px 6px;border:0;background:transparent;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px';
     if (open && choice === null) panel.style.cssText += ';position:fixed;bottom:12px;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:10000;margin:0;max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 6px 24px #142c4626';
     toggle.hidden = false; toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? t('Einstellungen schließen','Close settings') : t('Datenschutzeinstellungen','Privacy settings');
