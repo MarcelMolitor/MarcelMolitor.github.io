@@ -143,12 +143,17 @@ async def audit_analytics_consent(browser, results):
                     elif url == BASE + script_path:
                         await route.fulfill(content_type="application/javascript",
                                             body=Path(script_path.lstrip("/")).read_text(encoding="utf-8"))
-                    elif url == gtm_url:
+                    elif (url.startswith("https://www.googletagmanager.com/gtm.js?")
+                          and "GTM-WCZN4MMV" in url):
+                        # Match the GTM resource by host/path and container ID rather
+                        # than full URL equality: browsers or GTM may append query
+                        # parameters without changing which resource is being mocked.
                         gtm_requests.append(url)
                         if fail_load:
                             await route.abort()
                         else:
-                            await route.fulfill(content_type="application/javascript", body="/* mocked GTM */")
+                            await route.fulfill(content_type="application/javascript",
+                                                body="window.__molitorMockGtmLoaded = true;")
                     else:
                         await route.abort()
                 await context.route("**/*", local_fixture)
