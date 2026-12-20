@@ -4,7 +4,7 @@ import html
 import json
 from pathlib import Path
 from urllib.parse import urljoin
-from publication_release_gate import validate_releases
+from validate_publications import validate_registry
 from sync_publication_surfaces import sync as sync_surfaces
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,7 +88,7 @@ def main():
     parser.add_argument("--check",action="store_true")
     args=parser.parse_args()
     rows=json.loads((FOLDER/"publications.json").read_text(encoding="utf-8"))["publications"]
-    validate_releases(rows, ROOT)
+    validate_registry(rows, ROOT)
     for name,content in outputs(rows).items():
         target=FOLDER/name
         if args.check:

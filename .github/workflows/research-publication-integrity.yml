@@ -37,6 +37,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s research-notes -p test_publication_release_gate.py
+      - run: python3 -O -m unittest discover -s research-notes -p test_publication_metadata.py
       - run: python3 research-notes/validate_publications.py
       - run: python3 research-notes/generate_publications.py --check
   synchronize:
@@ -51,6 +52,7 @@ jobs:
         with:
           ref: main
       - run: python3 -m unittest discover -s research-notes -p test_publication_release_gate.py
+      - run: python3 -O -m unittest discover -s research-notes -p test_publication_metadata.py
       - name: Generate only from approval-gated registry
         run: python3 research-notes/generate_publications.py
       - run: python3 research-notes/validate_publications.py
