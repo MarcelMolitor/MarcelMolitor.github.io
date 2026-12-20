@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/research-source-audit.yml'
       - 'research-notes/audit_source_status.py'
+      - 'research-notes/test_source_audit.py'
       - 'research-notes/collect_source_inventory.py'
       - 'research-notes/run_inventory_audit.py'
       - 'research-notes/dataset.json'
@@ -23,9 +24,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run classification and inventory tests
         run: |
-          python3 research-notes/audit_source_status.py --self-test
+          python3 -O research-notes/audit_source_status.py --self-test
+          python3 -O -m unittest discover -s research-notes -p test_source_audit.py
           python3 research-notes/collect_source_inventory.py --self-test
-          python3 research-notes/run_inventory_audit.py --self-test
+          python3 -O research-notes/run_inventory_audit.py --self-test
       - name: Build full candidate inventory
         run: python3 research-notes/collect_source_inventory.py > source-inventory.json
       - name: Screen rotating batch
@@ -44,6 +46,7 @@ jobs:
               f.write('## Research source screening\n\n')
               f.write(f"Files scanned: {len(inventory['scanned_files'])}; skipped: {len(inventory['skipped_files'])}\n\n")
               f.write(f"Batch {audit['batch_index'] + 1}/{audit['batch_count']}; selected {audit['selected_identifiers']}/{audit['total_candidate_identifiers']}; deferred {audit['deferred_identifiers']}\n\n")
+              f.write(f"Inventory SHA-256: `{audit['inventory_sha256']}`; exact selected-identifier coverage: {audit['coverage_verified']} (not clearance)\n\n")
               f.write('| Source identifier | Crossref | PubMed |\n|---|---|---|\n')
               for row in audit['results']:
                   a, b = row['crossref']['status'], row['pubmed']['status']

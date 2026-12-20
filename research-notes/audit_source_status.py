@@ -10,12 +10,15 @@ from urllib.request import Request, urlopen
 
 def classify(record):
     updates = record.get('updated-by', [])
-    if not isinstance(updates, list):
+    if not isinstance(updates, list) or not all(isinstance(x, dict) for x in updates):
         raise ValueError('unexpected updated-by format')
+    outgoing = record.get('update-to', [])
+    if not isinstance(outgoing, list) or not all(isinstance(x, dict) for x in outgoing):
+        raise ValueError('unexpected update-to format')
     kinds = [str(x.get('type', '')).lower() for x in updates]
     if any('retract' in k or 'withdraw' in k for k in kinds):
         return 'retraction_or_withdrawal_flag'
-    if updates:
+    if updates or outgoing:
         return 'update_requires_review'
     return 'no_update_reported_not_clearance'
 
@@ -28,7 +31,7 @@ def audit(doi):
             record = json.load(response)['message']
         if record['DOI'].lower() != doi.lower():
             raise ValueError('DOI mismatch')
-        result.update(status=classify(record), updates=record.get('updated-by', []), source=url)
+        result.update(status=classify(record), updates=record.get('updated-by', []), outgoing_updates=record.get('update-to', []), source=url)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         result.update(status='unverified', error=str(exc))
     return result
@@ -44,6 +47,35 @@ def classify_pubmed(article):
     return 'no_update_reported_not_clearance'
 
 
+def valid_pmid(value):
+    return isinstance(value, str) and value.isascii() and value.isdigit() and value != '0' and not value.startswith('0')
+
+
+def search_pmids(found):
+    ids = found['idlist']
+    count = int(found['count'])
+    if (not isinstance(ids, list) or not ids or not all(valid_pmid(x) for x in ids)
+            or len(set(ids)) != len(ids) or count != len(ids)):
+        raise ValueError('no complete unique PubMed DOI match set')
+    return ids
+
+
+def fetched_articles(root, ids):
+    """Refuse partial, duplicated, unexpected or metadata-incomplete responses."""
+    if root.tag != 'PubmedArticleSet' or any(a.tag != 'PubmedArticle' for a in root):
+        raise ValueError('unexpected PubMed response record type')
+    articles = root.findall('PubmedArticle')
+    returned = [a.findtext('MedlineCitation/PMID') for a in articles]
+    if (len(returned) != len(ids) or len(set(returned)) != len(returned)
+            or set(returned) != set(ids)):
+        raise ValueError('PubMed fetched PMID set differs from requested set')
+    for article in articles:
+        types = article.findall('MedlineCitation/Article/PublicationTypeList/PublicationType')
+        if not types or not all((x.text or '').strip() for x in types):
+            raise ValueError('PubMed publication types absent or incomplete')
+    return articles
+
+
 def audit_pubmed(doi):
     result = {'doi': doi, 'checked_at': datetime.datetime.now(datetime.timezone.utc).isoformat()}
     base = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
@@ -51,14 +83,12 @@ def audit_pubmed(doi):
         search = base + 'esearch.fcgi?' + urlencode({'db': 'pubmed', 'term': '"' + doi + '"[AID]', 'retmode': 'json', 'retmax': 20})
         with urlopen(search, timeout=20) as response:
             found = json.load(response)['esearchresult']
-        ids = found['idlist']
-        if not ids or int(found['count']) > len(ids):
-            raise ValueError('no complete PubMed DOI match set')
+        ids = search_pmids(found)
         time.sleep(0.4)
         fetch = base + 'efetch.fcgi?' + urlencode({'db': 'pubmed', 'id': ','.join(ids), 'retmode': 'xml'})
         with urlopen(fetch, timeout=20) as response:
             root = ET.fromstring(response.read())
-        matches = [a for a in root.findall('PubmedArticle') if any((x.text or '').lower() == doi.lower() for x in a.findall(".//PubmedData/ArticleIdList/ArticleId[@IdType='doi']"))]
+        matches = [a for a in fetched_articles(root, ids) if any((x.text or '').lower() == doi.lower() for x in a.findall(".//PubmedData/ArticleIdList/ArticleId[@IdType='doi']"))]
         if len(matches) != 1:
             raise ValueError('PubMed DOI match absent or ambiguous')
         article = matches[0]
@@ -74,12 +104,12 @@ def audit_pubmed(doi):
 def audit_pmid(pmid):
     result = {'pmid': pmid, 'checked_at': datetime.datetime.now(datetime.timezone.utc).isoformat()}
     try:
-        if not isinstance(pmid, str) or not pmid.isascii() or not pmid.isdigit():
+        if not valid_pmid(pmid):
             raise ValueError('invalid PMID')
         url = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?' + urlencode({'db': 'pubmed', 'id': pmid, 'retmode': 'xml'})
         with urlopen(url, timeout=20) as response:
             root = ET.fromstring(response.read())
-        matches = [a for a in root.findall('PubmedArticle') if a.findtext('MedlineCitation/PMID') == pmid]
+        matches = fetched_articles(root, [pmid])
         if len(matches) != 1:
             raise ValueError('PMID absent or ambiguous')
         article = matches[0]
@@ -93,7 +123,7 @@ def audit_pmid(pmid):
 
 
 def registry_pmids(data):
-    return sorted({str(r['pmid']) for r in data['literature'] if str(r.get('pmid', '')).isascii() and str(r.get('pmid', '')).isdigit()}, key=int)
+    return sorted({str(r['pmid']) for r in data['literature'] if valid_pmid(str(r.get('pmid', '')))}, key=int)
 
 
 def audit_registry(data, seed_dois):
@@ -122,9 +152,10 @@ def self_test():
              ({'updated-by': [{'type': 'withdrawal'}]}, 'retraction_or_withdrawal_flag'),
              ({'updated-by': [{'type': 'correction'}]}, 'update_requires_review'),
              ({'updated-by': [{'type': 'expression-of-concern'}]}, 'update_requires_review'),
-             ({'updated-by': [{}]}, 'update_requires_review')]
+             ({'updated-by': [{}]}, 'update_requires_review'),
+             ({'update-to': [{'type': 'retraction'}]}, 'update_requires_review')]
     for record, expected in cases:
-        assert classify(record) == expected
+        if classify(record) != expected: raise AssertionError('Crossref classification regression')
     pubmed_cases = [('<A/>', 'no_update_reported_not_clearance'),
                     ('<A><PublicationType>Retracted Publication</PublicationType></A>', 'retraction_or_withdrawal_flag'),
                     ('<A><CommentsCorrections RefType="RetractionIn"/></A>', 'retraction_or_withdrawal_flag'),
@@ -132,8 +163,8 @@ def self_test():
                     ('<A><CommentsCorrections RefType="ExpressionOfConcernIn"/></A>', 'update_requires_review'),
                     ('<A><CommentsCorrections RefType="CommentIn"/></A>', 'no_update_reported_not_clearance')]
     for xml, expected in pubmed_cases:
-        assert classify_pubmed(ET.fromstring(xml)) == expected
-    assert registry_pmids({'literature': [{'pmid': '123'}, {'pmid': '123'}, {'pmid': '45'}, {'pmid': 'invalid'}]}) == ['45', '123']
+        if classify_pubmed(ET.fromstring(xml)) != expected: raise AssertionError('PubMed classification regression')
+    if registry_pmids({'literature': [{'pmid': '123'}, {'pmid': '123'}, {'pmid': '45'}, {'pmid': 'invalid'}]}) != ['45', '123']: raise AssertionError('Registry identifier regression')
     print(f'{len(cases) + len(pubmed_cases) + 1} synthetic classification and registry tests passed')
 
 
