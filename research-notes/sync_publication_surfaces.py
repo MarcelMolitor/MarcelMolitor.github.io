@@ -34,6 +34,61 @@ def read(root, name):
     return (root/name).read_text(encoding="utf-8")
 
 
+def validate_index_relationships(rows, entries):
+    """Check links in the public index without inferring scientific relationships."""
+    known = {}
+    publication_ids = {r["id"] for r in rows}
+    for entry in entries:
+        rid = entry.get("id")
+        if not isinstance(rid, str) or not re.fullmatch(r"[A-Z0-9-]+", rid) or rid in known:
+            raise ValueError("Invalid or duplicate data index ID: " + repr(rid))
+        if entry.get("type") not in {"hypothesis", "publication", "data"}:
+            raise ValueError("Invalid data index type: " + rid)
+        if entry.get("field") not in FIELDS:
+            raise ValueError("Invalid data index research field: " + rid)
+        known[rid] = entry
+    linked_publications = set()
+    for rid, entry in known.items():
+        project = entry.get("project_id")
+        if project is not None and (project not in known or known[project]["type"] != "hypothesis"):
+            raise ValueError("Unresolved research project reference: " + rid)
+        pub = entry.get("publication_id")
+        if pub is not None and pub not in publication_ids:
+            raise ValueError("Unresolved publication reference: " + rid)
+        if entry["type"] == "publication":
+            if pub is None or pub in linked_publications:
+                raise ValueError("Missing or duplicate publication mapping: " + rid)
+            linked_publications.add(pub)
+    if linked_publications != publication_ids:
+        raise ValueError("Data index publication mappings do not match registry")
+
+
+class DataCatalogueCards(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.cards = []
+        self.ids = set()
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if values.get("id"):
+            self.ids.add(values["id"])
+        if tag == "article" and "data-entry" in values.get("class", "").split():
+            self.cards.append((values.get("id"), values.get("data-field"), values.get("data-type")))
+
+
+def validate_data_page(s, entries):
+    parser = DataCatalogueCards()
+    parser.feed(s)
+    parser.close()
+    expected = {(x["id"], x["field"], x["type"]) for x in entries}
+    if len(parser.cards) != len(entries) or set(parser.cards) != expected:
+        raise ValueError("Data catalogue IDs, research fields or types do not match index")
+    for x in entries:
+        if x.get("result_anchor") and x["result_anchor"] not in parser.ids:
+            raise ValueError("Missing data result anchor: " + x["id"])
+
+
 def registry_entries(rows, source, root):
     entries = source["entries"]
     if len({x["id"] for x in entries}) != len(entries):
@@ -75,6 +130,7 @@ def registry_entries(rows, source, root):
             entries.append(entry)
         by_pub[rid] = entry
         known[entry_id] = entry
+    validate_index_relationships(rows, entries)
     # Nonpublication rows are intentionally preserved, including historical source provenance.
     source["publication_registry_blob"] = blob_sha(root/"research-notes/publications.json")
     return source, by_pub
@@ -118,9 +174,7 @@ def update_data_page(s, rows, entries, lang):
     s = s[:first] + cards + re.sub(pattern,"",s[first:],flags=re.S)
     count = f'{len(entries)} ' + ("Einträge" if lang=="de" else "records")
     s = one_replace(s, r'<p id="count" aria-live="polite">.*?</p>', f'<p id="count" aria-live="polite">{count}</p>')
-    actual = re.findall(r'<article\b[^>]*\bid="([^"]+)"[^>]*\bdata-type="(?:hypothesis|publication|data)"', s)
-    if len(actual)!=len(entries) or set(actual)!={x["id"] for x in entries}:
-        raise ValueError("Data catalogue does not match index IDs")
+    validate_data_page(s, entries)
     return s
 
 
