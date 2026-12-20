@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T12:49:57.598110+00:00",
+  "checked_at": "2026-12-20T13:18:51.877268+00:00",
   "orcid": "0009-0001-4573-3131",
   "orcid_api_status": "ok",
   "records": [
@@ -9,48 +9,51 @@
       "doi": "10.5281/zenodo.24672704",
       "label_en": "Exploratory hypothesis register",
       "label_de": "Exploratives Hypothesenregister",
+      "association_key": "45d656e263acc17788073c10098e61da20e8e01da12c8e9767366ad72b05f0b0",
       "orcid_status": "present",
-      "zenodo_status": "ok",
       "orcid_match_type": "version",
+      "zenodo_status": "ok",
       "stats": {
         "views": 51,
         "downloads": 14,
         "unique_views": 34,
         "unique_downloads": 14
       },
-      "stats_checked_at": "2026-12-20T12:49:57.598110+00:00"
+      "stats_checked_at": "2026-12-20T13:18:51.877268+00:00"
     },
     {
       "id": "MOL-PUB-002",
       "doi": "10.5281/zenodo.24772145",
       "label_en": "GPR55 structural descriptors",
       "label_de": "GPR55-Strukturdeskriptoren",
+      "association_key": "37ffc510a492c6f51f4de50ffa4b8b2dba2fa9fcdf8a767ba301963cc98d821a",
       "orcid_status": "present",
-      "zenodo_status": "ok",
       "orcid_match_type": "concept",
+      "zenodo_status": "ok",
       "stats": {
         "views": 42,
         "downloads": 31,
         "unique_views": 29,
         "unique_downloads": 25
       },
-      "stats_checked_at": "2026-12-20T12:49:57.598110+00:00"
+      "stats_checked_at": "2026-12-20T13:18:51.877268+00:00"
     },
     {
       "id": "MOL-PUB-003",
       "doi": "10.5281/zenodo.24850339",
       "label_en": "GPR55 single-cell RNA",
       "label_de": "GPR55-Einzelzell-RNA",
+      "association_key": "9af621e97c0697b978e121fb4bc51f5b8dfba62aa6c5ced01dc97ac35e5e8924",
       "orcid_status": "present",
-      "zenodo_status": "ok",
       "orcid_match_type": "concept",
+      "zenodo_status": "ok",
       "stats": {
         "views": 13,
         "downloads": 6,
         "unique_views": 8,
         "unique_downloads": 6
       },
-      "stats_checked_at": "2026-12-20T12:49:57.598110+00:00"
+      "stats_checked_at": "2026-12-20T13:18:51.877268+00:00"
     }
   ]
 }
