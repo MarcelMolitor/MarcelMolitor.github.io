@@ -1,6 +1,6 @@
 # MOLITOR ECS Research — Study appraisal / Studienbewertung
 
-Version 1.0 | 2026-11-30 | Protocol draft, not a completed systematic review.
+Version 1.1 | 2026-12-20 | Protocol draft, not a completed systematic review. Version 1.0: 2026-11-30; source-family and evidence-extraction clarification added.
 
 ## Record template / Erfassungsbogen
 
@@ -16,6 +16,23 @@ Version 1.0 | 2026-11-30 | Protocol draft, not a completed systematic review.
 - Applicability, alternative explanations, contradictory findings / Übertragbarkeit und Gegenbefunde
 
 Use null or not reported for missing information. Never invent numerical results. Keep study design separate from certainty and risk of bias.
+
+## Source families and independent evidence / Quellenfamilien und unabhängige Evidenz
+
+Apply the existing [MOLITOR Research Laboratory Standard (MRLS)](../research/protocols/README.md), especially MRLS-02, MRLS-03, MRLS-06 and MRLS-07. This is a working appraisal aid, not a new evidence-grading system or an independent review.
+
+| Record / Feld | What to document / Dokumentation |
+|---|---|
+| Source family / Quellenfamilie | Assign a stable study-family ID in the existing project dossier; link original report, secondary analyses, follow-ups, corrections and commentaries. / Stabile Quellenfamilien-ID im bestehenden Projektdossier; Originalbericht, Sekundäranalysen, Follow-ups, Korrekturen und Kommentare verknüpfen. |
+| Sample independence / Stichprobenunabhängigkeit | Cohort identifiers and actual biological units; classify overlap as documented distinct, partial overlap, same sample, or unknown; record evidence and unresolved mapping. / Kohortenkennungen und tatsächliche biologische Einheiten; Überschneidung als belegt getrennt, teilweise überlappend, identische Stichprobe oder unbekannt kennzeichnen; Nachweis und offene Zuordnung festhalten. |
+| Evidence origin / Evidenzherkunft | Identify original measurements, same-data reanalysis, simulation, independent experiment, or review/commentary. / Originalmessung, Neuauswertung derselben Daten, Simulation, unabhängiges Experiment oder Review/Kommentar kennzeichnen. |
+| Extraction trace / Extraktionsnachweis | Record exact figure, table or section, source version, access level (abstract, excerpt, full text or raw data), and whether numbers were author-reported or actually recalculated. / Abbildung, Tabelle oder Abschnitt, Quellversion, Zugriffstiefe (Abstract, Auszug, Volltext oder Rohdaten) und Autorenzahlen gegenüber tatsächlich neu berechneten Werten dokumentieren. |
+| Counterevidence / Gegenbefunde | State the strongest alternative explanation, contrary finding, and claim the source cannot establish. / Stärkste Alternativerklärung, Gegenbefund und nicht belegbare Aussage benennen. |
+| Review scope / Prüfumfang | Record actual checker and role (author, AI-assisted internal check, or independent external reviewer), date and evidence reference. / Tatsächliche prüfende Instanz und Rolle (Autor, KI-unterstützte interne Prüfung oder unabhängige externe Begutachtung), Datum und Nachweis erfassen. |
+
+Decision rule / Entscheidungsregel: multiple reports describing the same patient, cohort or experiment are not multiple independent replications. Unknown overlap must not be treated as independence. Computational agreement on the same input is not biological replication, and internal AI role separation is not external peer review. / Mehrere Berichte über dieselbe Person, Kohorte oder dasselbe Experiment zählen nicht als mehrere unabhängige Replikationen. Unbekannte Überschneidungen gelten nicht als Unabhängigkeit. Rechnerische Übereinstimmung bei denselben Eingaben ist keine biologische Replikation; interne KI-Rollentrennung ist keine externe Begutachtung.
+
+Keep the evidence and decision in the existing project record. Preserve earlier appraisals and frozen protocols; apply this clarification to new assessments and material revisions, not as retrospective certification. / Belege und Entscheidungen im bestehenden Projektdossier halten. Bisherige Bewertungen und eingefrorene Protokolle erhalten; die Präzisierung bei neuen Bewertungen und wesentlichen Überarbeitungen anwenden, nicht als rückwirkende Zertifizierung.
 
 ## Design-specific methods / Designspezifische Methoden
 
