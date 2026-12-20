@@ -1,6 +1,7 @@
 """Browser smoke test of the checked-out ECS portal, not the live deployment."""
 import asyncio
 import csv
+import hashlib
 import json
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -462,6 +463,9 @@ async def main():
                         payload = json.loads(Path(await download.path()).read_text(encoding="utf-8"))
                         if payload.get("entries") != expected_entries or payload.get("filters") != {"q":"GPR55","field":"ECS-02","type":"publication"} or payload.get("source_commit") != index["source_commit"] or payload.get("scope") != index["scope"]:
                             errors.append("Filtered data JSON export differs from source index")
+                        index_sha = hashlib.sha256(Path("research-fields/data-index.json").read_bytes()).hexdigest()
+                        if payload.get("schema_version") != 2 or payload.get("selection_count") != len(expected_entries) or payload.get("catalogue_count") != len(index["entries"]) or payload.get("source_index_sha256") != index_sha:
+                            errors.append("Filtered data JSON provenance/counts differ")
                         async with page.expect_download() as info:
                             await page.locator("#data-export-csv").click()
                         download = await info.value
@@ -469,6 +473,8 @@ async def main():
                             exported = list(csv.DictReader(stream))
                         if len(exported) != len(expected_entries) or any(any(row.get(k) != str(entry.get(k) or "") for k in ("id","field","type","de","en","detail","url","status")) or row.get("source_commit") != index["source_commit"] or row.get("scope") != index["scope"] or row.get("source_url") != payload.get("source_url") for row,entry in zip(exported,expected_entries)):
                             errors.append("Filtered data CSV export differs from source index")
+                        if any(row.get("schema_version") != "2" or row.get("selection_count") != str(len(expected_entries)) or row.get("catalogue_count") != str(len(index["entries"])) or row.get("filter_query_json") != json.dumps("GPR55") or row.get("filter_field") != "ECS-02" or row.get("filter_type") != "publication" or row.get("source_index_sha256") != index_sha for row in exported):
+                            errors.append("Filtered data CSV provenance/filter metadata differ")
                         await page.evaluate("()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new Error('test denial')}}})")
                         await page.locator("#data-share").click()
                         await page.locator("#data-filter-link").wait_for(state="visible",timeout=5000)

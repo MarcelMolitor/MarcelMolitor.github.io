@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Test research data export helpers
+        run: node --test scripts/test-data-export.js
       - name: Install browser test dependencies
         run: |
           python3 -m pip install playwright==1.51.0
