@@ -150,8 +150,16 @@ def card(r, entry, lang, entries):
     if r["id"] in PARENT_PUBLICATION:
         links.append((catalog+PARENT_PUBLICATION[r["id"]], "Ursprüngliche Publikation" if de else "Original publication"))
     for x in entries:
-        if x["type"] == "data" and x.get("result_anchor") and (x.get("publication_id") == r["id"] or (entry.get("project_id") and x.get("project_id") == entry["project_id"])):
-            links.append(("#"+x["result_anchor"], "Ergebnisdaten" if de else "Related data"))
+        if x["type"] != "data" or not (x.get("publication_id") == r["id"] or (entry.get("project_id") and x.get("project_id") == entry["project_id"])):
+            continue
+        if x.get("result_anchor"):
+            # A project-linked analysis is not necessarily a publication's own data.
+            label = ("Ergebnisdaten" if de else "Result data") if x.get("publication_id") == r["id"] else ("Verwandte Analyse" if de else "Related analysis")
+            links.append(("#"+x["result_anchor"], label))
+        else:
+            # Show unanchored data records even when the publication filter is active.
+            data_page = "/research-fields/data-de.html" if de else "/research-fields/data.html"
+            links.append((data_page+"?q="+x["id"]+"&type=data#data-catalogue", x[lang]))
     for key in r.get("website_release",{}).get("release_files",[]):
         if key.endswith(".zip"):
             links.append(("/"+key,"Reproduktionspaket" if de else "Reproduction package"))
