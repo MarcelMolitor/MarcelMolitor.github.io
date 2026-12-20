@@ -66,3 +66,18 @@ test("facet context combines active type with every search term",()=>{
     assert.equal(matchesContext("publication","gpr55 receptor","",["gpr55","microglia"]),false);
     assert.equal(matchesContext("data","gpr55 receptor","",[]),true);
 });
+
+const typeCounts=vm.runInNewContext(code.slice(matchStart,matchEnd)+";typeCounts");
+test("type counts match every selection across the actual catalogue",()=>{
+    const cards=catalogue.map(entry=>({dataset:entry}));
+    const texts=new Map(cards.map((card,i)=>[card,JSON.stringify(index.entries[i]).toLowerCase()]));
+    for(const field of new Set(["",...catalogue.map(c=>c.field)])){
+        for(const terms of [[],["gpr55"],["gpr55","ecs"],["zz_no_matching_record_zz"]]){
+            const counts=typeCounts(cards,texts,field,terms);
+            for(const type of ["","data","publication","hypothesis"]){
+                const expected=cards.filter(c=>(!field||c.dataset.field===field)&&(!type||c.dataset.type===type)&&terms.every(t=>texts.get(c).includes(t)));
+                assert.equal(counts.get(type)||0,expected.length);
+            }
+        }
+    }
+});

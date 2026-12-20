@@ -405,9 +405,18 @@ async def main():
                         for value in ("", "hypothesis", "publication", "data"):
                             link = page.locator(f'.mr-field-summary a[data-type="{value}"]')
                             expected_count = sum(not value or e["type"]==value for e in entries)
-                            expected_url = "/research-fields/data"+suffix+".html"+("?type="+value if value else "")
+                            expected_url = "/research-fields/data"+suffix+".html?type="+(value or "all")
                             if await link.locator("strong").inner_text() != str(expected_count) or await link.get_attribute("href") != expected_url:
                                 errors.append("Field directory summary mismatch")
+                            if not value:
+                                target = await context.new_page()
+                                try:
+                                    await target.goto(await link.evaluate("(a)=>a.href"),wait_until="domcontentloaded")
+                                    await target.locator("#filters").wait_for(state="visible",timeout=5000)
+                                    if await target.locator("#type").input_value() != "" or await target.locator(".data-entry:visible").count() != len(entries):
+                                        errors.append("Catalogue total link does not open all records")
+                                finally:
+                                    await target.close()
                         for i in range(1,7):
                             field = f"ECS-{i:02}"
                             card = cards.nth(i-1)
@@ -448,6 +457,11 @@ async def main():
                         expected = [r["key"] for r in records if r["field"]=="ECS-02" and r["type"]=="publication" and "gpr55" in r["text"]]
                         if await visible.locator(".kicker").all_text_contents() != expected:
                             errors.append("Data combined filter mismatch")
+                        for value in ("", "hypothesis", "publication", "data"):
+                            shortcut = page.locator(f'.mr-data-overview button[data-type="{value}"] strong')
+                            total = sum(r["field"] == "ECS-02" and "gpr55" in r["text"] and (not value or r["type"] == value) for r in records)
+                            if await shortcut.inner_text() != str(total):
+                                errors.append("Type count ignores search or field: "+value)
                         for button in await page.locator(".mr-data-field-buttons button").all():
                             field = await button.get_attribute("data-field")
                             total = sum(r["type"] == "publication" and "gpr55" in r["text"] and (not field or r["field"] == field) for r in records)
