@@ -4,7 +4,7 @@
   if (window.molitorAnalyticsReady) return;
   window.molitorAnalyticsReady = true;
   const key = 'molitor-analytics-choice-v1', id = 'G-5GZ6WD99E1';
-  let choice = null, loaded = false;
+  let choice = null, loaded = false, scriptState = 'pending';
   try { choice = localStorage.getItem(key); } catch {}
   if (choice !== 'yes' && choice !== 'no') choice = null;
   const de = () => document.documentElement.lang.toLowerCase().startsWith('de');
@@ -40,6 +40,13 @@
     yes.textContent = t('Analytics erlauben','Allow analytics');
     no.textContent = choice === 'yes' ? t('Widerrufen','Withdraw consent') : t('Ablehnen','Decline');
     status.textContent = choice === 'yes' ? t('Analytics erlaubt','Analytics allowed') : choice === 'no' ? t('Analytics abgelehnt','Analytics declined') : t('Analytics deaktiviert bis zur Zustimmung','Analytics disabled until consent');
+    if (choice === 'yes') {
+      status.textContent += ' · ' + (scriptState === 'error'
+        ? t('Tag Manager konnte nicht geladen werden. Mögliche Ursache ist ein Inhaltsblocker oder ein Netzwerkfehler.', 'Tag Manager failed to load. A content blocker or network error may be responsible.')
+        : scriptState === 'loaded'
+          ? t('Tag-Manager-Skript geladen. Datenempfang unbestätigt.', 'Tag Manager script loaded. Data receipt unconfirmed.')
+          : t('Tag Manager wird geladen …', 'Loading Tag Manager …'));
+    }
     toggle.textContent = toggle.getAttribute('aria-expanded') === 'true' ? t('Einstellungen schließen','Close settings') : t('Datenschutzeinstellungen','Privacy settings');
   }
   function expand(open) {
@@ -65,6 +72,8 @@
     window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
     window.dataLayer.push({event:'molitor_analytics_consent'});
     const script = document.createElement('script'); script.async = true;
+    script.onload = () => { scriptState = 'loaded'; render(); };
+    script.onerror = () => { scriptState = 'error'; render(); };
     script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WCZN4MMV';
     document.head.appendChild(script);
   }
