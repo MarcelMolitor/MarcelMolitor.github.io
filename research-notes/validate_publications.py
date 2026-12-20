@@ -1,8 +1,51 @@
 import json
 from pathlib import Path
+from html.parser import HTMLParser
 from urllib.parse import urlparse
 import re
 from publication_release_gate import validate_releases
+
+
+class PublicationCards(HTMLParser):
+    """Read exact catalogue card IDs, never matching substrings."""
+    def __init__(self):
+        super().__init__()
+        self.ids = []
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "article" and "data-publication-status" in values:
+            self.ids.append(values.get("id"))
+
+
+def validate_catalogue_outputs(records, root):
+    expected = [r["id"] for r in records]
+    for name in ("publications.html", "publications-de.html",
+                 "publications.bib", "publications.ris"):
+        data = (root / "research-notes" / name).read_text(encoding="utf-8")
+        if name.endswith(".html"):
+            parser = PublicationCards()
+            parser.feed(data)
+            parser.close()
+            actual = parser.ids
+        elif name.endswith(".bib"):
+            actual = re.findall(r"^@[A-Za-z]+\s*\{\s*([^,\s]+)\s*,", data, re.M)
+        else:
+            actual = re.findall(r"^ID  - ([^\r\n]+)$", data, re.M)
+            starts = re.findall(r"^TY  - ", data, re.M)
+            ends = re.findall(r"^ER  -\s*$", data, re.M)
+            if len(starts) != len(expected) or len(ends) != len(expected):
+                raise ValueError(f"{name}: RIS entry boundaries do not match registry")
+        if actual != expected:
+            raise ValueError(f"{name}: exact publication IDs/order differ; "
+                             f"expected {expected!r}, found {actual!r}")
+        if name.endswith((".bib", ".ris")):
+            for r in records:
+                candidate = r.get("candidate_doi")
+                if candidate and candidate in data:
+                    raise ValueError(f"{name}: unverified candidate DOI exported")
+
+
 def validate_metadata(r, root):
     rid = r['id']
     match = re.fullmatch(r'https://orcid\.org/(\d{4}-\d{4}-\d{4}-\d{3}[\dX])', r.get('orcid', ''))
@@ -60,11 +103,5 @@ for page in ("index.html", "de.html"):
     html = (root / page).read_text(encoding="utf-8")
     assert "/research-notes/publications.json" in html, page
     assert "/research-notes/PUBLICATION-PROTOCOL.md" in html, page
+validate_catalogue_outputs(records, root)
 print(f"Publication registry: {len(records)} entries; local checks passed. External metadata not verified by this test.")
-
-for name in ("publications.html","publications-de.html","publications.bib","publications.ris"):
-    data=(root/"research-notes"/name).read_text(encoding="utf-8")
-    for r in records:
-        assert r["id"] in data, (name,r["id"])
-        if r.get("candidate_doi") and name.endswith((".bib",".ris")):
-            assert r["candidate_doi"] not in data, name
