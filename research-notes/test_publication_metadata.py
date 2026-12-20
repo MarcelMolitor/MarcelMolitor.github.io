@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from validate_publications import validate_registry_metadata
+from generate_publications import bib_text
 
 
 class MetadataTests(unittest.TestCase):
@@ -12,6 +13,7 @@ class MetadataTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         (self.root / "report.html").write_text('<h1 id="en">EN</h1><h1 id="de">DE</h1>',encoding="utf-8")
         self.r = dict(id="TEST-001", title="Synthetic", publication_status="Exploratory", creator="Marcel Molitor",
+                      label_en="Synthetic", label_de="Synthetisch",
                       orcid="https://orcid.org/0009-0001-4573-3131",
                       report_url="https://marcelmolitor.github.io/report.html#en",
                       report_url_de="https://marcelmolitor.github.io/report.html#de",
@@ -73,6 +75,67 @@ class MetadataTests(unittest.TestCase):
         self.check(verification_status="pending",license_status="review_required",doi=None,
                    url=None,verification_source=None,verified_on=None)
 
+
+    def link(self, url, label="Source"):
+        self.check(catalog_link_groups_en=[{"links":[{"url":url,"label":label}]}])
+
+    def test_valid_local_and_external_links(self):
+        self.link("/report.html#en")
+        self.link("https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE123")
+        self.link("https://doi.org/"+self.r["doi"])
+
+    def test_unsafe_links_rejected(self):
+        for url in ("javascript:alert(1)", "data:text/html,test", "http://example.org",
+                    "//example.org/x", "https://user@example.org/path", "https://example.org/a\nb",
+                    "https://example.org/{x}", "https://example.org\\bad"):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                self.link(url)
+
+    def test_missing_local_link_or_fragment(self):
+        for url in ("/missing.html","/report.html#absent"):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                self.link(url)
+
+    def test_dynamic_register_validates_actual_ids(self):
+        folder=self.root/"research-notes"
+        folder.mkdir()
+        (folder/"index.html").write_text('<script>const rows=[["MOL-TEST-1"]]; a.id=r[0]</script>',encoding="utf-8")
+        self.link("/research-notes/?lang=en#MOL-TEST-1")
+        with self.assertRaises(ValueError):
+            self.link("/research-notes/?lang=en#MOL-TEST-2")
+
+    def test_unrelated_archive_links_rejected(self):
+        for url in ("https://doi.org/10.5281/zenodo.999","https://zenodo.org/records/999"):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                self.link(url)
+
+    def test_duplicate_relative_absolute_link_rejected(self):
+        links=[{"url":"/report.html#en","label":"A"},{"url":"https://marcelmolitor.github.io/report.html#en","label":"B"}]
+        with self.assertRaisesRegex(ValueError,"duplicate catalogue target"):
+            self.check(catalog_link_groups_en=[{"links":links}])
+
+    def test_malformed_groups_and_blank_label(self):
+        for value in (None, {}, [{"links":[]}], [{"links":[{"url":"/report.html","label":" "}]}]):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.check(catalog_link_groups_en=value)
+
+    def test_citation_id_and_multiline_fields(self):
+        for change in ({"id":"BAD,ID"}, {"title":"Title\nER  - "},
+                       {"citation_note":"Note\nDO  - 10.1/test"}, {"label_de":" "},{"report_date":"2026-02-30"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.check(**change)
+
+    def test_missing_protocol_link(self):
+        with self.assertRaises(ValueError):
+            self.check(validation_protocol_url="https://marcelmolitor.github.io/absent.html")
+
+    def test_single_author_identity_cannot_silently_change(self):
+        for change in ({"creator":"Other author"},{"orcid":"https://orcid.org/0000-0002-1825-0097"}):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError,"author identity"):
+                self.check(**change)
+
+    def test_bibtex_preserves_special_characters(self):
+        self.assertEqual(bib_text(r"Ca_{2+} & 5% \ test"),r"Ca\_\{2+\} \& 5\% \textbackslash{} test")
 
 if __name__ == "__main__":
     unittest.main()

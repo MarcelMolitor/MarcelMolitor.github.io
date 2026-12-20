@@ -13,6 +13,13 @@ HOST = "https://marcelmolitor.github.io"
 def esc(value):
     return html.escape(str(value), quote=True)
 
+def bib_text(value):
+    """Preserve citation text while escaping TeX special characters."""
+    codes = {"\\": r"\textbackslash{}", "{": r"\{", "}": r"\}",
+             "%": r"\%", "&": r"\&", "$": r"\$", "#": r"\#",
+             "_": r"\_", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
+    return "".join(codes.get(ch, ch) for ch in value)
+
 def groups_for(r, lang):
     german = lang == "de"
     report = r.get("report_url_de",r["report_url"]) if german else r["report_url"]
@@ -66,7 +73,7 @@ def outputs(rows):
         tpl=(FOLDER/("publication-template-"+lang+".txt")).read_text(encoding="utf-8")
         result[name]=tpl.replace("@@JSONLD@@",json.dumps(ld,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")).replace("@@ARTICLES@@","".join(cards))
     for r in rows:
-        title=r["title"].replace("{","").replace("}","").replace("\\","")
+        title=bib_text(r["title"])
         fields=["  author = {Molitor, Marcel}","  title = {"+title+"}","  url = {"+r["report_url"]+"}"]
         lines=["TY  - RPRT","ID  - "+r["id"],"AU  - Molitor, Marcel","TI  - "+r["title"],"UR  - "+r["report_url"]]
         if r.get("report_date"):
@@ -76,7 +83,7 @@ def outputs(rows):
             fields.append("  doi = {"+r["doi"]+"}")
             lines.append("DO  - "+r["doi"])
         note=r.get("citation_note") or (("Version "+r["website_version"]+"; ") if r.get("website_version") else "")+("Peer-reviewed" if r["peer_reviewed"] else "Not peer-reviewed")+("; archive DOI not verified" if r["verification_status"]!="verified" else "")
-        fields.append("  note = {"+note.replace("{","").replace("}","")+"}")
+        fields.append("  note = {"+bib_text(note)+"}")
         bib.append("@misc{"+r["id"]+",\n"+",\n".join(fields)+"\n}")
         ris.append("\n".join(lines+["N1  - "+note,"ER  - "]))
     result["publications.bib"]="\n\n".join(bib)+"\n"

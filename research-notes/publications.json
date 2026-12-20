@@ -302,14 +302,6 @@
         {
           "links": [
             {
-              "url": "https://marcelmolitor.github.io/research-notes/gse173337-network-audit-2026-12-06/?lang=en#final-report",
-              "label": "Network analysis"
-            }
-          ]
-        },
-        {
-          "links": [
-            {
               "url": "gse173337-network-audit-2026-12-06/validation-v1.2.html?lang=en",
               "label": "Validation protocols"
             }
@@ -327,14 +319,6 @@
             }
           ],
           "suffix": "16. Dezember 2026"
-        },
-        {
-          "links": [
-            {
-              "url": "https://marcelmolitor.github.io/research-notes/gse173337-network-audit-2026-12-06/?lang=de#final-report",
-              "label": "Netzwerkanalyse"
-            }
-          ]
         },
         {
           "links": [
