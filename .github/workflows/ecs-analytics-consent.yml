@@ -1,0 +1,32 @@
+name: ECS analytics consent regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/molitor-analytics-consent.js'
+      - 'scripts/audit_research_browser.py'
+      - 'scripts/audit_analytics_consent.py'
+      - '.github/workflows/ecs-analytics-consent.yml'
+permissions:
+  contents: read
+jobs:
+  consent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install browser test dependencies
+        run: |
+          python3 -m pip install playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Run focused analytics consent regression
+        run: python3 scripts/audit_analytics_consent.py
+      - name: Upload consent test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analytics-consent-quality
+          path: consent-quality/
+          if-no-files-found: warn
+          retention-days: 14
