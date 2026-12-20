@@ -175,6 +175,11 @@ async def audit_analytics_consent(browser, results):
                     assert await page.evaluate("localStorage.getItem('molitor-analytics-choice-v1')") == (
                         "yes" if action == "allow" else "no")
                     if action == "allow":
+                        if not fail_load:
+                            # Confirm the intercepted external script actually executed before
+                            # asserting the UI's post-load status. This separates a routing
+                            # failure from a consent-rendering failure.
+                            await page.wait_for_function("window.__molitorMockGtmLoaded === true")
                         await page.wait_for_function("""(blocked) => {
                             const status = document.getElementById('analytics-state').textContent;
                             return blocked ? /Inhaltsblocker|content blocker/.test(status)
