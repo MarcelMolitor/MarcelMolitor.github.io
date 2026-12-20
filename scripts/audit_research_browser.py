@@ -121,6 +121,91 @@ async def audit_report_contrast(browser, results):
                     await page.close()
             await context.close()
 
+async def audit_analytics_consent(browser, results):
+    """Test actual consent script in an isolated long page; never send analytics."""
+    script_path = "/assets/molitor-analytics-consent.js"
+    fixture_path = "/__consent-regression-test__"
+    gtm_url = "https://www.googletagmanager.com/gtm.js?id=GTM-WCZN4MMV"
+    for device, viewport in VIEWPORTS.items():
+        for lang in ("de", "en"):
+            for action, fail_load in (("allow", False), ("allow", True), ("decline", False)):
+                context = await browser.new_context(viewport=viewport, reduced_motion="reduce")
+                errors, gtm_requests = [], []
+                case = f"analytics-consent/{lang}/{action}" + ("-blocked" if fail_load else "")
+                async def local_fixture(route):
+                    url = route.request.url
+                    if url == BASE + fixture_path:
+                        await route.fulfill(content_type="text/html", body=(
+                            f'<!doctype html><html lang="{lang}"><head><meta name="viewport" '
+                            'content="width=device-width, initial-scale=1"></head>'
+                            '<body><main style="height:6000px">Consent regression fixture</main>'
+                            f'<script src="{script_path}"></script></body></html>'))
+                    elif url == BASE + script_path:
+                        await route.fulfill(content_type="application/javascript",
+                                            body=Path(script_path.lstrip("/")).read_text(encoding="utf-8"))
+                    elif url == gtm_url:
+                        gtm_requests.append(url)
+                        if fail_load:
+                            await route.abort()
+                        else:
+                            await route.fulfill(content_type="application/javascript", body="/* mocked GTM */")
+                    else:
+                        await route.abort()
+                await context.route("**/*", local_fixture)
+                page = await context.new_page()
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                try:
+                    page.set_default_timeout(5000)
+                    await page.goto(BASE + fixture_path)
+                    await page.locator("#analytics-yes").wait_for(state="visible")
+                    assert not gtm_requests, "GTM loaded before consent"
+                    assert await page.evaluate("window['ga-disable-G-5GZ6WD99E1'] === true")
+                    await page.evaluate("window.scrollTo(0, 900)")
+                    before = await page.evaluate("window.scrollY")
+                    assert before >= 800, "Fixture must be scrolled away from footer"
+                    await page.locator("#analytics-yes" if action == "allow" else "#analytics-no").click()
+                    await page.locator("#analytics-yes").wait_for(state="hidden")
+                    after = await page.evaluate("window.scrollY")
+                    assert abs(after - before) <= 2, f"Consent moved scroll position: {before} -> {after}"
+                    assert await page.evaluate("localStorage.getItem('molitor-analytics-choice-v1')") == (
+                        "yes" if action == "allow" else "no")
+                    if action == "allow":
+                        await page.wait_for_function("""(blocked) => {
+                            const status = document.getElementById('analytics-state').textContent;
+                            return blocked ? /Inhaltsblocker|content blocker/.test(status)
+                                           : /unbestätigt|unconfirmed/.test(status);
+                        }""", arg=fail_load)
+                        assert len(gtm_requests) == 1, "Expected exactly one mocked GTM request"
+                        assert await page.evaluate("""() => {
+                            const d = window.dataLayer;
+                            return d[0][0] === 'consent' && d[0][1] === 'default' &&
+                                d[0][2].analytics_storage === 'granted' &&
+                                d[0][2].ad_storage === 'denied' &&
+                                d[0][2].ad_user_data === 'denied' &&
+                                d[0][2].ad_personalization === 'denied' &&
+                                d.filter(x => x.event === 'molitor_analytics_consent').length === 1;
+                        }"""), "Unexpected consent state or duplicate event"
+                        await page.reload(wait_until="load")
+                        assert len(gtm_requests) == 2, "Persisted consent must load GTM once per page"
+                        await page.wait_for_function("document.querySelectorAll('script[src*=\"gtm.js\"]').length === 1")
+                        await page.locator("#analytics-toggle").click()
+                        async with page.expect_navigation(wait_until="load"):
+                            await page.locator("#analytics-no").click()
+                        assert await page.evaluate("localStorage.getItem('molitor-analytics-choice-v1')") == "no"
+                        assert not await page.locator('script[src*="gtm.js"]').count(), "GTM loaded after withdrawal"
+                        assert len(gtm_requests) == 2, "Unexpected GTM request after withdrawal"
+                    else:
+                        assert not gtm_requests, "GTM loaded despite decline"
+                        await page.reload()
+                        assert not await page.locator('script[src*="gtm.js"]').count(), "GTM loaded after persisted decline"
+                        assert not gtm_requests, "Unexpected GTM request after persisted decline"
+                except Exception as exc:
+                    errors.append(str(exc) or type(exc).__name__)
+                finally:
+                    results.append({"path": case, "device": device, "errors": errors, "warnings": []})
+                    await context.close()
+
+
 async def main():
     OUT.mkdir(exist_ok=True)
     results = []
@@ -1137,6 +1222,7 @@ async def main():
                                     "navigation_timing": navigation_timing})
                     await page.close()
             await context.close()
+        await audit_analytics_consent(browser, results)
         await audit_report_contrast(browser, results)
         await browser.close()
     report = {"checks": results, "errors": sum(len(r["errors"]) for r in results),
