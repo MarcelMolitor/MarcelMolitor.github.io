@@ -176,15 +176,34 @@ async def audit_analytics_consent(browser, results):
                         "yes" if action == "allow" else "no")
                     if action == "allow":
                         if not fail_load:
-                            # Confirm the intercepted external script actually executed before
-                            # asserting the UI's post-load status. This separates a routing
-                            # failure from a consent-rendering failure.
-                            await page.wait_for_function("window.__molitorMockGtmLoaded === true")
-                        await page.wait_for_function("""(blocked) => {
-                            const status = document.getElementById('analytics-state').textContent;
-                            return blocked ? /Inhaltsblocker|content blocker/.test(status)
-                                           : /unbestätigt|unconfirmed/.test(status);
-                        }""", arg=fail_load)
+                            # Confirm that the intercepted mock script executed. Include
+                            # route and page diagnostics if it did not, so the next run
+                            # identifies the failing boundary rather than a generic timeout.
+                            try:
+                                await page.wait_for_function(
+                                    "window.__molitorMockGtmLoaded === true", timeout=5000)
+                            except Exception as exc:
+                                diagnostic = await page.evaluate("""() => ({
+                                    scripts: [...document.scripts].map(s => s.src),
+                                    status: document.getElementById('analytics-state')?.textContent,
+                                    readyState: document.readyState,
+                                    dataLayerEvents: (window.dataLayer || []).map(x => x.event || x[0])
+                                })""")
+                                raise AssertionError(
+                                    f"Mock GTM did not execute; requests={gtm_requests}; "
+                                    f"diagnostic={diagnostic}; cause={exc}") from exc
+                        try:
+                            await page.wait_for_function("""(blocked) => {
+                                const status = document.getElementById('analytics-state').textContent;
+                                return blocked ? /Inhaltsblocker|content blocker/.test(status)
+                                               : /unbestätigt|unconfirmed/.test(status);
+                            }""", arg=fail_load, timeout=5000)
+                        except Exception as exc:
+                            diagnostic = await page.locator("#analytics-state").inner_text()
+                            raise AssertionError(
+                                f"Consent status did not reach expected state; "
+                                f"blocked={fail_load}; status={diagnostic!r}; "
+                                f"requests={gtm_requests}; cause={exc}") from exc
                         assert len(gtm_requests) == 1, "Expected exactly one mocked GTM request"
                         assert await page.evaluate("""() => {
                             const d = window.dataLayer;
