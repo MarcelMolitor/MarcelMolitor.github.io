@@ -9,6 +9,7 @@ on:
       - 'research-notes/sync_publication_metrics.py'
       - 'research-notes/test_sync_publication_metrics.py'
       - 'research-notes/publication-metrics.js'
+      - 'research-notes/test-publication-metrics.cjs'
       - 'research-notes/publications.json'
       - '.github/workflows/publication-metrics.yml'
 permissions:
@@ -23,8 +24,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 -m py_compile research-notes/sync_publication_metrics.py
-      - name: Test DOI matching offline
+      - name: Test DOI matching and snapshot provenance offline
         run: python3 -m unittest discover -s research-notes -p test_sync_publication_metrics.py
+      - name: Test bilingual metrics renderer offline
+        run: node --test research-notes/test-publication-metrics.cjs
       - name: Fetch public records
         id: fetch
         continue-on-error: true
