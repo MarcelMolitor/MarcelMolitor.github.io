@@ -435,7 +435,7 @@ async def main():
                         await page.locator("#data-reset").click()
                         for value in await page.locator("#field option").evaluate_all("(nodes)=>nodes.map(n=>n.value)"):
                             button = page.locator(f'.mr-data-field-buttons button[data-field="{value}"]')
-                            expected_keys = [r["key"] for r in records if not value or r["field"] == value]
+                            expected_keys = [r["key"] for r in records if r["type"] == "data" and (not value or r["field"] == value)]
                             if await button.locator("strong").inner_text() != str(len(expected_keys)):
                                 errors.append("Research field shortcut count mismatch")
                             await button.click()
@@ -448,6 +448,11 @@ async def main():
                         expected = [r["key"] for r in records if r["field"]=="ECS-02" and r["type"]=="publication" and "gpr55" in r["text"]]
                         if await visible.locator(".kicker").all_text_contents() != expected:
                             errors.append("Data combined filter mismatch")
+                        for button in await page.locator(".mr-data-field-buttons button").all():
+                            field = await button.get_attribute("data-field")
+                            total = sum(r["type"] == "publication" and "gpr55" in r["text"] and (not field or r["field"] == field) for r in records)
+                            if await button.locator("strong").inner_text() != str(total):
+                                errors.append("Research field shortcut count does not reflect active search and type")
                         if await page.evaluate("()=>Object.fromEntries(new URL(location.href).searchParams)") != {"q":"GPR55","field":"ECS-02","type":"publication"}:
                             errors.append("Data filter URL mismatch")
                         await page.reload(wait_until="domcontentloaded")
@@ -486,7 +491,7 @@ async def main():
                         if not await page.locator("#data-export-csv").is_disabled() or not await page.locator("#data-export-json").is_disabled():
                             errors.append("Empty data selection export not disabled")
                         await page.locator("#data-reset").click()
-                        if await visible.count() != len(records) or await page.evaluate("()=>['q','field','type'].some(k=>new URL(location.href).searchParams.has(k))"):
+                        if await visible.locator(".kicker").all_text_contents() != [r["key"] for r in records if r["type"] == "data"] or await page.evaluate("()=>Object.fromEntries(new URL(location.href).searchParams)") != {"type":"data"}:
                             errors.append("Data reset mismatch")
                         sections = {"gpr55": 9, "enzymes": 4, "cb2": 20}
                         if await page.locator(".mr-data-result-nav a").evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('href'))") != ["#"+key for key in sections]:
@@ -654,15 +659,23 @@ async def main():
                             await catalogue.goto(BASE+"/research-fields/data"+("-de" if lang=="de" else "")+".html",wait_until="domcontentloaded")
                             for name, count in (("gpr55",9),("enzymes",4),("cb2",20)):
                                 section = active.locator("#data-"+name+"-"+lang)
-                                extract = "(nodes)=>nodes.map(row=>Array.from(row.cells,cell=>cell.textContent.trim()))"
-                                actual = await section.locator("table tr").evaluate_all(extract)
-                                expected = await catalogue.locator("#"+name+" table tr").evaluate_all(extract)
-                                if actual != expected or len(actual)-1 != count:
-                                    errors.append("Integrated data table differs from catalogue: "+name)
-                                if await section.locator(".table-scroll").get_attribute("tabindex") != "0":
-                                    errors.append("Integrated table keyboard navigation missing: "+name)
-                                if not await section.locator("h2 + p").inner_text():
-                                    errors.append("Integrated table method note missing: "+name)
+                                canonical = catalogue.locator("#"+name)
+                                if await section.locator("table").count():
+                                    errors.append("Integrated data duplicates canonical table: "+name)
+                                if await canonical.locator("table tbody tr").count() != count:
+                                    errors.append("Canonical data table row count mismatch: "+name)
+                                if await canonical.locator(".table-scroll").get_attribute("tabindex", timeout=5000) != "0":
+                                    errors.append("Canonical table keyboard navigation missing: "+name)
+                                if not (await section.locator("h2 + p").inner_text()).strip():
+                                    errors.append("Integrated data method note missing: "+name)
+                                json_links = await section.locator('a[href$=".json"]').evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('href'))")
+                                canonical_json = await canonical.locator('a[href$=".json"]').evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('href'))")
+                                if len(json_links) != 1 or json_links != canonical_json:
+                                    errors.append("Integrated data JSON source differs from catalogue: "+name)
+                                reports = await section.locator('a[href$=".html"]').evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('href'))")
+                                canonical_reports = await canonical.locator('a[href$=".md"],a[href$=".html"]').evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('href'))")
+                                if len(reports) != 1 or reports[0].rsplit(".",1)[0] not in [url.rsplit(".",1)[0] for url in canonical_reports]:
+                                    errors.append("Integrated data report differs from catalogue: "+name)
                             if await page.evaluate("()=>document.documentElement.scrollWidth > innerWidth+2"):
                                 errors.append("Integrated data causes horizontal page overflow")
                         finally:

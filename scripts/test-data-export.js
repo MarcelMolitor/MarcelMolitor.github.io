@@ -55,3 +55,14 @@ test("formula-like query remains JSON-encoded text in CSV",()=>{
     const query=row[header.indexOf("filter_query_json")];
     assert.equal(query[0],'"');assert.equal(JSON.parse(query),q.q);
 });
+
+const matchStart=code.indexOf("function matchesContext(");
+const matchEnd=code.indexOf("const update=",matchStart);
+assert(matchStart>=0 && matchEnd>matchStart);
+const matchesContext=vm.runInNewContext(code.slice(matchStart,matchEnd)+";matchesContext");
+test("facet context combines active type with every search term",()=>{
+    assert.equal(matchesContext("publication","gpr55 receptor","publication",["gpr55","receptor"]),true);
+    assert.equal(matchesContext("data","gpr55 receptor","publication",["gpr55"]),false);
+    assert.equal(matchesContext("publication","gpr55 receptor","",["gpr55","microglia"]),false);
+    assert.equal(matchesContext("data","gpr55 receptor","",[]),true);
+});
