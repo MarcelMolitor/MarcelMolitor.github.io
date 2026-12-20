@@ -86,12 +86,12 @@
       }
     }
   }
-  yes.addEventListener('click',()=>{save('yes'); start(); render(); expand(false); toggle.focus();});
+  yes.addEventListener('click',()=>{save('yes'); start(); render(); expand(false); toggle.focus({preventScroll:true});});
   no.addEventListener('click',()=>{
     save('no'); window['ga-disable-'+id] = true;
     clearCookies();
     if (loaded) { location.reload(); return; }
-    render(); expand(false); toggle.focus();
+    render(); expand(false); toggle.focus({preventScroll:true});
   });
   toggle.addEventListener('click',()=>{const open = toggle.getAttribute('aria-expanded') !== 'true'; expand(open); if(open) yes.focus();});
   function openFromHash() {
