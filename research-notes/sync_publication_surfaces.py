@@ -167,8 +167,56 @@ def card(r, entry, lang, entries):
     return f'<article id="{esc(entry["id"])}" class="field data-entry" data-field="{esc(entry["field"])}" data-type="publication"><span class="kicker">{esc(entry["id"])} · {esc(entry["field"])}</span><h3><a href="{catalog}{esc(r["id"])}">{esc(r["label_"+lang])}</a></h3><p>{esc(r.get("summary_"+lang) or r["title"])}</p><p class="muted">{esc(status)}</p><p class="research-record-links">{linkhtml}</p></article>'
 
 
+def update_hypothesis_navigation(s, entries, lang):
+    """Refresh only managed hypothesis cross-links from explicit index relationships."""
+    de = lang == "de"
+    catalog = "/research-notes/publications-de.html#" if de else "/research-notes/publications.html#"
+    data_page = "/research-fields/data-de.html" if de else "/research-fields/data.html"
+    lookup = {x["id"]: x for x in entries if x["type"] == "hypothesis"}
+    pattern = r'<article\b[^>]*\bdata-type="hypothesis"[^>]*>.*?</article>'
+
+    def replace(match):
+        article = match.group()
+        id_match = re.search(r'\bid="([^"]+)"', article)
+        if not id_match or id_match.group(1) not in lookup:
+            raise ValueError("Unmapped hypothesis card")
+        entry = lookup[id_match.group(1)]
+        project = entry.get("project_id") or entry["id"]
+        links = [("/research-notes/?lang="+lang+"#"+project, "Zum Forschungsprojekt" if de else "Open research project")]
+        pubs = []
+        if entry.get("publication_id"):
+            pubs.append(entry["publication_id"])
+        for x in entries:
+            if x["type"] == "publication" and x.get("project_id") == project:
+                pub = x["publication_id"]
+                if pub not in pubs:
+                    pubs.append(pub)
+        links.extend((catalog+pub, "Publikation" if de else "Publication") for pub in pubs)
+        for x in entries:
+            if x["type"] == "data" and x.get("project_id") == project:
+                links.append((data_page+"?q="+x["id"]+"&type=data#data-catalogue", x[lang]))
+        navigation = '<p class="research-record-links">' + " · ".join(
+            f'<a href="{esc(url)}">{esc(label)}</a>' for url,label in links) + '</p>'
+        region = r'<p class="research-record-links">.*?</p>'
+        old = re.search(region,article,re.S)
+        if not old:
+            raise ValueError("Missing hypothesis navigation: "+entry["id"])
+        # Avoid silently dropping unrelated manually maintained resources.
+        for href in re.findall(r'href="([^"]+)"',old.group()):
+            href = html.unescape(href)
+            if not (href.startswith("/research-notes/?lang="+lang+"#") or
+                    href.startswith(catalog) or href.startswith(data_page+"?q=")):
+                raise ValueError("Unmanaged hypothesis link: "+href)
+        return one_replace(article,region,navigation)
+
+    updated, count = re.subn(pattern,replace,s,flags=re.S)
+    if count != len(lookup):
+        raise ValueError("Hypothesis navigation count differs from index")
+    return updated
+
+
 def update_data_page(s, rows, entries, lang):
-    # Only replace publication cards; preserve existing hypothesis/data cards byte-for-byte.
+    # Replace publication cards and managed hypothesis navigation; preserve scientific text and data cards.
     pattern = r'<article\b[^>]*\bdata-type="publication"[^>]*>.*?</article>'
     old = list(re.finditer(pattern, s, flags=re.S))
     if not old:
@@ -182,6 +230,7 @@ def update_data_page(s, rows, entries, lang):
     s = s[:first] + cards + re.sub(pattern,"",s[first:],flags=re.S)
     count = f'{len(entries)} ' + ("Einträge" if lang=="de" else "records")
     s = one_replace(s, r'<p id="count" aria-live="polite">.*?</p>', f'<p id="count" aria-live="polite">{count}</p>')
+    s = update_hypothesis_navigation(s, entries, lang)
     validate_data_page(s, entries)
     return s
 
