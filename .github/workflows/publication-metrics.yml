@@ -8,6 +8,9 @@ on:
     paths:
       - 'research-notes/sync_publication_metrics.py'
       - 'research-notes/test_sync_publication_metrics.py'
+      - 'research-notes/zenodo_api.py'
+      - 'research-notes/push_publication_snapshot.py'
+      - 'research-notes/test_push_publication_snapshot.py'
       - 'research-notes/publication-metrics.js'
       - 'research-notes/test-publication-metrics.cjs'
       - 'research-notes/publications.json'
@@ -26,6 +29,8 @@ jobs:
       - run: python3 -m py_compile research-notes/sync_publication_metrics.py
       - name: Test DOI matching and snapshot provenance offline
         run: python3 -m unittest discover -s research-notes -p test_sync_publication_metrics.py
+      - name: Test guarded snapshot push offline
+        run: python3 -m unittest discover -s research-notes -p test_push_publication_snapshot.py
       - name: Test bilingual metrics renderer offline
         run: node --test research-notes/test-publication-metrics.cjs
       - name: Fetch public records
@@ -45,7 +50,7 @@ jobs:
           git add research-notes/publication-metrics.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh public Zenodo and ORCID metrics"
-          git push origin HEAD:main
+          python3 research-notes/push_publication_snapshot.py
       - name: Report incomplete external checks
         if: steps.fetch.outcome != 'success'
         run: exit 1
