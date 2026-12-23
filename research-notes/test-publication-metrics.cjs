@@ -86,3 +86,17 @@ test("current checked-out snapshot produces its exact version and concept totals
   const t=await render("en","ok",data);
   assert.ok(t.includes("ORCID: "+n("version")+" version DOI · "+n("concept")+" concept DOI"));
 });
+
+// A changed renderer must ship a new asset URL in both language pages.
+// Use its Git blob fingerprint so the cache key is deterministic.
+const crypto=require("node:crypto");
+const rendererBytes=fs.readFileSync(require("node:path").join(__dirname,"publication-metrics.js"));
+const assetVersion=crypto.createHash("sha1")
+  .update("blob "+rendererBytes.length+"\0").update(rendererBytes).digest("hex").slice(0,12);
+for(const page of ["publications.html","publications-de.html"]){
+  test(page+" includes exactly one metrics script with its current fingerprint",()=>{
+    const html=fs.readFileSync(require("node:path").join(__dirname,page),"utf8");
+    const refs=Array.from(html.matchAll(/<script\b[^>]*\bsrc=["'](publication-metrics\.js[^"']*)["'][^>]*>/gi),m=>m[1]);
+    assert.deepEqual(refs,["publication-metrics.js?v="+assetVersion]);
+  });
+}
