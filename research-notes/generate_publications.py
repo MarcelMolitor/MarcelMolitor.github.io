@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from urllib.parse import urljoin
 from validate_publications import validate_registry
+from publication_release_gate import blob_sha
 from sync_publication_surfaces import sync as sync_surfaces
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +43,7 @@ def groups_for(r, lang):
 
 def outputs(rows):
     result = {}
+    metrics_version = blob_sha(FOLDER / "publication-metrics.js")[:12]
     bib, ris = [], []
     for lang in ("en","de"):
         german = lang == "de"
@@ -71,6 +73,10 @@ def outputs(rows):
             archived="archived" if r["verification_status"]=="verified" else "preliminary"
             cards.append('<article data-publication-status="'+archived+'" id="'+esc(r["id"])+'"><h2>'+esc(r["label_"+lang])+'</h2><p class="mr-pub-meta">'+esc(r["id"])+' · '+esc(date)+' · '+review+'</p><p class="mr-pub-status">'+esc(status)+'</p>'+detail+links+'<p class="mr-pub-license">'+license_text+'</p></article>')
         tpl=(FOLDER/("publication-template-"+lang+".txt")).read_text(encoding="utf-8")
+        token = "@@METRICS_VERSION@@"
+        if tpl.count(token) != 1 or tpl.count('src="publication-metrics.js?v=' + token + '"') != 1:
+            raise ValueError("Invalid metrics version placeholder: " + lang)
+        tpl = tpl.replace(token, metrics_version)
         result[name]=tpl.replace("@@JSONLD@@",json.dumps(ld,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")).replace("@@ARTICLES@@","".join(cards))
     for r in rows:
         title=bib_text(r["title"])

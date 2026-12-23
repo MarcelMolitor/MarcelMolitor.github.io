@@ -137,5 +137,46 @@ class MetadataTests(unittest.TestCase):
     def test_bibtex_preserves_special_characters(self):
         self.assertEqual(bib_text(r"Ca_{2+} & 5% \ test"),r"Ca\_\{2+\} \& 5\% \textbackslash{} test")
 
+class PublicationMetricsAssetTests(unittest.TestCase):
+    def test_generator_tracks_renderer_bytes_in_both_languages(self):
+        import generate_publications as generator
+        from publication_release_gate import blob_sha
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            folder=Path(directory)
+            for lang in ("en","de"):
+                template="publication-template-"+lang+".txt"
+                (folder/template).write_bytes((generator.FOLDER/template).read_bytes())
+            renderer=folder/"publication-metrics.js"
+            renderer.write_bytes(b"first renderer")
+            with patch.object(generator,"FOLDER",folder):
+                first=generator.outputs([])
+                version1=blob_sha(renderer)[:12]
+                renderer.write_bytes(b"second renderer")
+                second=generator.outputs([])
+                version2=blob_sha(renderer)[:12]
+            self.assertNotEqual(version1, version2)
+            for name in ("publications.html","publications-de.html"):
+                with self.subTest(page=name):
+                    self.assertEqual(first[name].count('src="publication-metrics.js?v='+version1+'"'),1)
+                    self.assertEqual(second[name].count('src="publication-metrics.js?v='+version2+'"'),1)
+                    self.assertEqual(first[name].replace(version1,version2),second[name])
+            for name in ("publications.bib","publications.ris"):
+                self.assertEqual(first[name],second[name])
+
+    def test_generator_rejects_missing_or_duplicate_metrics_placeholder(self):
+        import generate_publications as generator
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            folder=Path(directory)
+            (folder/"publication-metrics.js").write_bytes(b"renderer")
+            valid = '<script src="publication-metrics.js?v=@@METRICS_VERSION@@"></script>'
+            (folder/"publication-template-en.txt").write_text(valid,encoding="utf-8")
+            for invalid in (valid.replace("@@METRICS_VERSION@@","obsolete"), valid+"@@METRICS_VERSION@@"):
+                (folder/"publication-template-de.txt").write_text(invalid,encoding="utf-8")
+                with self.subTest(template=invalid), patch.object(generator,"FOLDER",folder), self.assertRaisesRegex(ValueError,"metrics version placeholder"):
+                    generator.outputs([])
+
+
 if __name__ == "__main__":
     unittest.main()
