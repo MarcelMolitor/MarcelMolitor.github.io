@@ -10,10 +10,10 @@ class Node{
   replaceChildren(...nodes){this.children=nodes}
   text(){return this.textContent+this.children.map(n=>n.text()).join("\n")}
 }
-async function render(lang,status){
+async function render(lang,status,snapshot){
   const panel=new Node("div");
   const document={documentElement:{lang},getElementById:()=>panel,createElement:t=>new Node(t),createDocumentFragment:()=>new Node("fragment")};
-  const data={schema_version:1,checked_at:"2026-12-20T12:00:00Z",orcid_api_status:"ok",records:[{
+  const data=snapshot??{schema_version:1,checked_at:"2026-12-20T12:00:00Z",orcid_api_status:"ok",records:[{
     doi:"10.5281/zenodo.123",label_en:"Example",label_de:"Beispiel",stats:{views:98765,downloads:12345},stats_checked_at:"2026-12-19T12:00:00Z",zenodo_status:status,orcid_status:"unavailable"}]};
   vm.runInNewContext(code,{document,fetch:()=>Promise.resolve({ok:true,json:()=>Promise.resolve(data)})});
   await new Promise(resolve=>setImmediate(resolve));
@@ -37,4 +37,52 @@ test("fresh and cached counters remain visible with explicit source status",asyn
   assert.match(fresh,/98,765/);assert.match(fresh,/Zenodo checked/);
   const stale=await render("de","stale");
   assert.match(stale,/98\.765/);assert.match(stale,/Zwischengespeicherte Zähler/);
+});
+
+function snapshot(rows, apiStatus="ok"){
+  return {schema_version:1,checked_at:"2026-12-20T12:00:00Z",orcid_api_status:apiStatus,records:rows.map((row,i)=>({
+    doi:"10.5281/zenodo."+String(123+i),label_en:"Example "+i,label_de:"Beispiel "+i,
+    zenodo_status:"ok",stats:{views:1,downloads:1},stats_checked_at:"2026-12-20T12:00:00Z",
+    ...row
+  }))};
+}
+const mixed=[
+  {orcid_status:"present",orcid_match_type:"version"},
+  {orcid_status:"present",orcid_match_type:"concept"},
+  {orcid_status:"present",orcid_match_type:"concept"},
+  {orcid_status:"not_publicly_found",orcid_match_type:null},
+  {orcid_status:"present",orcid_match_type:"unknown"},
+  {orcid_status:"unavailable",orcid_match_type:null}
+];
+test("ORCID distinguishes version, concept, absent and unresolved in both languages",async()=>{
+  for(const [lang,summary,exact,concept,missing,unclear] of [
+    ["en","ORCID: 1 version DOI · 2 concept DOI · 1 not publicly found · 2 unresolved","ORCID version DOI confirmed","ORCID concept DOI confirmed (version not separately confirmed)","DOI not publicly found","ORCID match type unclear"],
+    ["de","ORCID: 1 Versions-DOI · 2 Konzept-DOI · 1 öffentlich nicht gefunden · 2 ungeklärt","ORCID-Versions-DOI bestätigt","ORCID-Konzept-DOI bestätigt (Version nicht separat bestätigt)","DOI öffentlich nicht gefunden","ORCID-Treffertyp ungeklärt"]
+  ]){
+    const t=await render(lang,"ok",snapshot(mixed));
+    for(const phrase of [summary,exact,concept,missing,unclear])assert.ok(t.includes(phrase),phrase);
+  }
+});
+test("failed ORCID lookup suppresses even stale positive and negative row statuses",async()=>{
+  for(const [lang,unavailable,unchecked] of [
+    ["en","ORCID API not yet verified or unavailable","ORCID not checked"],
+    ["de","ORCID-API noch nicht bestätigt oder nicht erreichbar","ORCID nicht geprüft"]
+  ]){
+    const t=await render(lang,"ok",snapshot(mixed,"unavailable"));
+    assert.ok(t.includes(unavailable));assert.ok(t.includes(unchecked));
+    assert.doesNotMatch(t,/ORCID confirmed|ORCID version DOI confirmed|ORCID concept DOI confirmed|ORCID bestätigt|ORCID-Versions-DOI bestätigt|ORCID-Konzept-DOI bestätigt|DOI not publicly found|DOI öffentlich nicht gefunden/);
+  }
+});
+test("empty record list is explicit instead of 0/0 confirmations",async()=>{
+  for(const [lang,expected] of [["en","No publication metrics records available."],["de","Keine Publikationsstatistik-Einträge verfügbar."]]){
+    const t=await render(lang,"ok",snapshot([]));
+    assert.ok(t.includes(expected));assert.doesNotMatch(t,/0\/0/);
+  }
+});
+test("current checked-out snapshot produces its exact version and concept totals",async()=>{
+  const data=JSON.parse(fs.readFileSync(require("node:path").join(__dirname,"publication-metrics.json"),"utf8"));
+  if(data.orcid_api_status!=="ok"||!data.records.length)return;
+  const n=type=>data.records.filter(r=>r.orcid_status==="present"&&r.orcid_match_type===type).length;
+  const t=await render("en","ok",data);
+  assert.ok(t.includes("ORCID: "+n("version")+" version DOI · "+n("concept")+" concept DOI"));
 });
