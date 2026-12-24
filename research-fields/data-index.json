@@ -471,8 +471,19 @@
       "url": "/research-notes/publications.html#MOL-PUB-002-V23C",
       "status": "exploratory",
       "publication_id": "MOL-PUB-002-V23C"
+    },
+    {
+      "id": "MOL-PUB-008",
+      "field": "ECS-02",
+      "type": "publication",
+      "de": "Anti-DAGLA-Autoimmunität: eine strukturierte Forschungssynthese",
+      "en": "Anti-DAGLA autoimmunity: a structured research synthesis",
+      "detail": "Anti-DAGLA autoimmunity: a structured research synthesis",
+      "url": "/research-notes/publications.html#MOL-PUB-008",
+      "status": "doi",
+      "publication_id": "MOL-PUB-008"
     }
   ],
   "original_source_commit": "65eeee84b470fba1b072ecfae52a901d9da876ae",
-  "publication_registry_blob": "7fa3837cca7d61d4720a64566a871a1db62ecb02"
+  "publication_registry_blob": "a956a701af4b27ef1b0099d58434885590e2db97"
 }

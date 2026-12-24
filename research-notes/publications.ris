@@ -90,3 +90,13 @@ UR  - https://marcelmolitor.github.io/research-notes/gpr55-v23-c/index.html
 PY  - 2026
 N1  - Version 2.3-C; website-only addendum; no new DOI; not peer-reviewed; PDB source coordinates CC0 1.0
 ER  - 
+
+TY  - RPRT
+ID  - MOL-PUB-008
+AU  - Molitor, Marcel
+TI  - Anti-DAGLA autoimmunity: a structured research synthesis
+UR  - https://marcelmolitor.github.io/research-notes/anti-dagla.html
+PY  - 2026
+DO  - 10.5281/zenodo.25616340
+N1  - Version 1.0.0; Zenodo literature synthesis; peer review not documented; AI-assisted; original linked, not reproduced
+ER  - 

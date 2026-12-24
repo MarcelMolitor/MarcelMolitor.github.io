@@ -789,6 +789,122 @@
           "research-notes/gpr55-v23-c/reproduction.zip": "d2fdf875a5a5f80ef25ac4c1947efccf7cb38364"
         }
       }
+    },
+    {
+      "id": "MOL-PUB-008",
+      "title": "Anti-DAGLA autoimmunity: a structured research synthesis",
+      "creator": "Marcel Molitor",
+      "orcid": "https://orcid.org/0009-0001-4573-3131",
+      "type": "report",
+      "report_url": "https://marcelmolitor.github.io/research-notes/anti-dagla.html",
+      "report_url_de": "https://marcelmolitor.github.io/research-notes/anti-dagla-de.html",
+      "validation_protocol_url": "https://marcelmolitor.github.io/research-notes/anti-dagla.html#validation-protocol",
+      "validation_protocol_url_de": "https://marcelmolitor.github.io/research-notes/anti-dagla-de.html#validation-protocol",
+      "version": "1.0.0",
+      "website_version": "1.0.0",
+      "report_date": "2026-12-24",
+      "publication_status": "Published literature synthesis; no peer review documented; bibliographic overview only",
+      "publication_status_en": "Published literature synthesis; no peer review documented; bibliographic overview only",
+      "publication_status_de": "Veröffentlichte Literatursynthese; keine Begutachtung dokumentiert; nur bibliografische Übersicht",
+      "label_en": "Anti-DAGLA autoimmunity: a structured research synthesis",
+      "label_de": "Anti-DAGLA-Autoimmunität: eine strukturierte Forschungssynthese",
+      "summary_en": "AI-assisted structured synthesis of published literature on DAGLA autoimmunity, with an evidence cut-off of 24 December 2026. No new experiments or new patient data are reported. Questions of causality remain open.",
+      "summary_de": "KI-unterstützte strukturierte Synthese publizierter Literatur zur DAGLA-Autoimmunität mit Evidenzstichtag 24. Dezember 2026. Der Bericht enthält keine neuen Experimente oder neuen Patientendaten. Fragen zur Kausalität bleiben offen.",
+      "verification_status": "verified",
+      "verified_on": "2026-12-25",
+      "verification_source": "https://zenodo.org/records/25616340; https://orcid.org/0009-0001-4573-3131",
+      "url": "https://zenodo.org/records/25616340",
+      "doi": "10.5281/zenodo.25616340",
+      "license": "CC BY 4.0",
+      "license_status": "verified",
+      "peer_reviewed": false,
+      "concept_doi": "10.5281/zenodo.25616339",
+      "research_field": "ECS-02",
+      "related_project_id": "MOL-ECS-DAGLA-001",
+      "citation_note": "Version 1.0.0; Zenodo literature synthesis; peer review not documented; AI-assisted; original linked, not reproduced",
+      "catalog_link_groups_en": [
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/anti-dagla.html",
+              "label": "Flagship project and report"
+            },
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/anti-dagla.html#validation-protocol",
+              "label": "Bibliographic verification"
+            }
+          ]
+        }
+      ],
+      "catalog_link_groups_de": [
+        {
+          "links": [
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/anti-dagla-de.html",
+              "label": "Leitprojekt und Bericht"
+            },
+            {
+              "url": "https://marcelmolitor.github.io/research-notes/anti-dagla-de.html#validation-protocol",
+              "label": "Bibliografische Prüfung"
+            }
+          ]
+        }
+      ],
+      "website_release": {
+        "status": "approved",
+        "approved_by": "Marcel Molitor",
+        "approved_on": "2026-12-16",
+        "scope": "website_and_catalogue",
+        "approval_mode": "standing_policy",
+        "policy_id": "MOLITOR-WEB-2026-12-16",
+        "version": "1.0.0",
+        "approval_reference": "Standing policy and owner request of 2026-12-25 to integrate the already published Zenodo V1.0.0 on GitHub and website; limited to bibliographic overview, no release of research results or full text.",
+        "reviewed_on": "2026-12-25",
+        "reviewer_roles": [
+          "data_analysis",
+          "research_development",
+          "release_owner"
+        ],
+        "review_reference": "DAGLA-BIB-25616340-2026-12-25",
+        "quality_checks": {
+          "source_provenance": {
+            "status": "passed",
+            "evidence": "Zenodo version record 25616340 and ORCID author work matched 2026-12-25; no biological units or case-level source data reproduced."
+          },
+          "reproducibility": {
+            "status": "passed",
+            "evidence": "Metadata-only release; no numerical results, analysis code or original file bytes claimed reproduced. Local generator and registry validation plus pinned HTML and link checks for this exact scope."
+          },
+          "counterevidence_uncertainty": {
+            "status": "passed",
+            "evidence": "Both pages explicitly state causality unresolved, no independent source audit or biological validation, no novel data or clinical claims; original report not re-endorsed."
+          },
+          "scientific_gates": {
+            "status": "passed",
+            "evidence": "Separate bibliographic record only; existing private research project release hold remains unchanged. No new experimental or clinical conclusions."
+          },
+          "rights": {
+            "status": "passed",
+            "evidence": "Original wording/metadata only; public DOI/ORCID links, archive CC BY 4.0 stated as archive metadata. No copyrighted third-party figures, report full text or case tables copied."
+          },
+          "privacy_ai_disclosure": {
+            "status": "passed",
+            "evidence": "No clinical case data or private findings disclosed; author and public ORCID only; Claude/Anthropic assistance stated in both languages."
+          },
+          "bilingual_links": {
+            "status": "passed",
+            "evidence": "Both HTML pages passed static heading, alt text, skip link, focus CSS, reciprocal canonical/hreflang, local URL/anchor and corporate asset checks. Browser launch was unavailable (Chromium executable absent); visual viewport testing remains open, not claimed passed."
+          }
+        },
+        "release_files": [
+          "research-notes/anti-dagla.html",
+          "research-notes/anti-dagla-de.html"
+        ],
+        "git_blobs": {
+          "research-notes/anti-dagla.html": "e259e967a7f3fba76ff5779202d15b8deb850e8a",
+          "research-notes/anti-dagla-de.html": "a3ab099643382d88b782693b8e12a4ede78c15e2"
+        }
+      }
     }
   ]
 }
