@@ -858,8 +858,8 @@
         "approval_mode": "standing_policy",
         "policy_id": "MOLITOR-WEB-2026-12-16",
         "version": "1.0.0",
-        "approval_reference": "Standing policy and owner request of 2026-12-25 to integrate the already published Zenodo V1.0.0 on GitHub and website; limited to bibliographic overview, no release of research results or full text.",
-        "reviewed_on": "2026-12-25",
+        "approval_reference": "Standing policy and owner request of 2026-12-25 to integrate the already published Zenodo V1.0.0 on GitHub and website; limited to bibliographic overview, no release of research results or full text. Review date recorded in UTC (2026-12-24; 2026-12-25 Europe/Berlin), matching GitHub Actions clock.",
+        "reviewed_on": "2026-12-24",
         "reviewer_roles": [
           "data_analysis",
           "research_development",
