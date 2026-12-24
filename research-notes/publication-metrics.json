@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-24T14:19:14.756718+00:00",
+  "checked_at": "2026-12-24T23:37:03.146955+00:00",
   "orcid": "0009-0001-4573-3131",
   "orcid_api_status": "ok",
   "records": [
@@ -19,7 +19,7 @@
         "unique_views": 35,
         "unique_downloads": 14
       },
-      "stats_checked_at": "2026-12-24T14:19:14.756718+00:00"
+      "stats_checked_at": "2026-12-24T23:37:03.146955+00:00"
     },
     {
       "id": "MOL-PUB-002",
@@ -36,7 +36,7 @@
         "unique_views": 30,
         "unique_downloads": 25
       },
-      "stats_checked_at": "2026-12-24T14:19:14.756718+00:00"
+      "stats_checked_at": "2026-12-24T23:37:03.146955+00:00"
     },
     {
       "id": "MOL-PUB-003",
@@ -53,7 +53,24 @@
         "unique_views": 8,
         "unique_downloads": 7
       },
-      "stats_checked_at": "2026-12-24T14:19:14.756718+00:00"
+      "stats_checked_at": "2026-12-24T23:37:03.146955+00:00"
+    },
+    {
+      "id": "MOL-PUB-008",
+      "doi": "10.5281/zenodo.25616340",
+      "label_en": "Anti-DAGLA autoimmunity: a structured research synthesis",
+      "label_de": "Anti-DAGLA-Autoimmunität: eine strukturierte Forschungssynthese",
+      "association_key": "2f95a9ae6900d9c90d3acb199967d18e884652fa464bcc05b1463f4e6c4038b0",
+      "orcid_status": "present",
+      "orcid_match_type": "version",
+      "zenodo_status": "ok",
+      "stats": {
+        "views": 0,
+        "downloads": 0,
+        "unique_views": 0,
+        "unique_downloads": 0
+      },
+      "stats_checked_at": "2026-12-24T23:37:03.146955+00:00"
     }
   ]
 }
