@@ -858,14 +858,14 @@
         "approval_mode": "standing_policy",
         "policy_id": "MOLITOR-WEB-2026-12-16",
         "version": "1.0.0",
-        "approval_reference": "Standing policy and owner request of 2026-12-25 to integrate the already published Zenodo V1.0.0 on GitHub and website; limited to bibliographic overview, no release of research results or full text. Review date recorded in UTC (2026-12-24; 2026-12-25 Europe/Berlin), matching GitHub Actions clock.",
+        "approval_reference": "Standing policy and owner request of 2026-12-25 to integrate the already published Zenodo V1.0.0 on GitHub and website; limited to bibliographic overview, no release of research results or full text. Review date recorded in UTC (2026-12-24; 2026-12-25 Europe/Berlin), matching GitHub Actions clock. Owner requested design-only alignment 2026-12-25 Europe/Berlin; underlying published report version 1.0.0 unchanged.",
         "reviewed_on": "2026-12-24",
         "reviewer_roles": [
           "data_analysis",
           "research_development",
           "release_owner"
         ],
-        "review_reference": "DAGLA-BIB-25616340-2026-12-25",
+        "review_reference": "DAGLA-BIB-25616340-DESIGN-2026-12-25",
         "quality_checks": {
           "source_provenance": {
             "status": "passed",
@@ -893,7 +893,7 @@
           },
           "bilingual_links": {
             "status": "passed",
-            "evidence": "Both HTML pages passed static heading, alt text, skip link, focus CSS, reciprocal canonical/hreflang, local URL/anchor and corporate asset checks. Browser launch was unavailable (Chromium executable absent); visual viewport testing remains open, not claimed passed."
+            "evidence": "Design-only revision: both rendered main text sequences, all main hrefs and anchors identical to prior reviewed version; shared research field stylesheet, corporate hero/panel classes and tokens; responsive grid/actions and static accessibility checks. Publication validator and generator check run against new exact pins. Actual viewport rendering not yet verified."
           }
         },
         "release_files": [
@@ -901,8 +901,8 @@
           "research-notes/anti-dagla-de.html"
         ],
         "git_blobs": {
-          "research-notes/anti-dagla.html": "e259e967a7f3fba76ff5779202d15b8deb850e8a",
-          "research-notes/anti-dagla-de.html": "a3ab099643382d88b782693b8e12a4ede78c15e2"
+          "research-notes/anti-dagla.html": "e234de5a91e8d9311592565d37ea4e929bc2dba3",
+          "research-notes/anti-dagla-de.html": "0b69e3f959e5da90ff61389f1f6645c72a8a98ec"
         }
       }
     }
