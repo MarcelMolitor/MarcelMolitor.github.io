@@ -563,13 +563,8 @@ static BOOL draw_button(DRAWITEMSTRUCT *d) {
     }
     return TRUE;
 }
-/* Dashboard view is independent of the phone's scrcpy display mode. */
-#define DASH_VIEW 149
-static HWND dashboard;
-static HHOOK dashboardHook;
-static BOOL fullView, layoutReady, viewChanging;
-static LONG_PTR normalStyle;
-static WINDOWPLACEMENT savedPlacement={sizeof(WINDOWPLACEMENT)};
+/* Standard Windows dashboard resizing is independent of the phone display mode. */
+static BOOL layoutReady;
 static RECT baseClient;
 static struct {HWND child; RECT rect;} layout[80];
 static unsigned layoutCount;
@@ -602,55 +597,13 @@ static void resize_dashboard(HWND w){
 static void save_dashboard_mode(DWORD mode){
     RegSetKeyValueW(HKEY_CURRENT_USER,settings,L"DashboardView",REG_DWORD,&mode,sizeof(mode));
 }
-static void toggle_dashboard(HWND w){
-    if(!layoutReady || viewChanging)return;
-    viewChanging=TRUE;
-    if(!fullView){
-        MONITORINFO mi={sizeof(mi)};
-        if(!GetMonitorInfoW(MonitorFromWindow(w,MONITOR_DEFAULTTONEAREST),&mi) || !GetWindowPlacement(w,&savedPlacement)){viewChanging=FALSE;return;}
-        normalStyle=GetWindowLongPtrW(w,GWL_STYLE);
-        if(IsZoomed(w))ShowWindow(w,SW_RESTORE);
-        fullView=TRUE;
-        SetWindowLongPtrW(w,GWL_STYLE,normalStyle & ~(LONG_PTR)(WS_CAPTION|WS_THICKFRAME|WS_SYSMENU|WS_MINIMIZEBOX|WS_MAXIMIZEBOX));
-        SetWindowPos(w,NULL,mi.rcMonitor.left,mi.rcMonitor.top,mi.rcMonitor.right-mi.rcMonitor.left,mi.rcMonitor.bottom-mi.rcMonitor.top,SWP_NOZORDER|SWP_FRAMECHANGED|SWP_NOACTIVATE);
-    }else{
-        fullView=FALSE;
-        SetWindowLongPtrW(w,GWL_STYLE,normalStyle);
-        SetWindowPos(w,NULL,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOZORDER|SWP_FRAMECHANGED|SWP_NOACTIVATE);
-        SetWindowPlacement(w,&savedPlacement);
-    }
-    SetDlgItemTextW(w,DASH_VIEW,fullView?tr(L"Exit fullscreen (Esc)",L"Vollbild verlassen (Esc)"):tr(L"Fullscreen (F11)",L"Vollbild (F11)"));
-    resize_dashboard(w);
-    save_dashboard_mode(fullView?2:IsZoomed(w)?1:0);
-    viewChanging=FALSE;
-}
-static LRESULT CALLBACK dashboard_keys(int code,WPARAM wp,LPARAM lp){
-    if(code==MSGF_DIALOGBOX && dashboard){
-        MSG *m=(MSG*)lp;
-        if(m->message==WM_KEYDOWN && (m->hwnd==dashboard || IsChild(dashboard,m->hwnd))){
-            if(m->wParam==VK_F11 || (m->wParam==VK_ESCAPE && fullView)){
-                if(!(m->lParam & (1L<<30)))PostMessageW(dashboard,WM_COMMAND,DASH_VIEW,0);
-                return 1;
-            }
-        }
-    }
-    return CallNextHookEx(dashboardHook,code,wp,lp);
-}
 static void init_dashboard(HWND w){
-    dashboard=w;GetClientRect(w,&baseClient);
-    RECT b={505,12,646,37};MapDialogRect(w,&b);
-    HWND button=CreateWindowExW(0,L"BUTTON",tr(L"Fullscreen (F11)",L"Vollbild (F11)"),WS_CHILD|WS_VISIBLE|WS_TABSTOP|BS_PUSHBUTTON,b.left,b.top,b.right-b.left,b.bottom-b.top,w,(HMENU)(INT_PTR)DASH_VIEW,GetModuleHandleW(NULL),NULL);
-    if(button)SendMessageW(button,WM_SETFONT,SendMessageW(GetDlgItem(w,104),WM_GETFONT,0,0),TRUE);
-    /* Keep header labels clear of the new view button. */
-    for(int id=107;id<=112;id+=5){
-        HWND h=GetDlgItem(w,id);RECT r;GetWindowRect(h,&r);MapWindowPoints(NULL,w,(POINT*)&r,2);
-        SetWindowPos(h,NULL,0,0,b.left-r.left-8,r.bottom-r.top,SWP_NOMOVE|SWP_NOZORDER|SWP_NOACTIVATE);
-    }
+    GetClientRect(w,&baseClient);
+    layoutCount=0;
     EnumChildWindows(w,capture_layout,(LPARAM)w);
     layoutReady=TRUE;
     SetWindowLongPtrW(w,GWL_STYLE,GetWindowLongPtrW(w,GWL_STYLE)|WS_THICKFRAME|WS_MAXIMIZEBOX);
     SetWindowPos(w,NULL,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOZORDER|SWP_FRAMECHANGED);
-    dashboardHook=SetWindowsHookExW(WH_MSGFILTER,dashboard_keys,NULL,GetCurrentThreadId());
     if(!backgroundStart)PostMessageW(w,WM_APP+15,0,0);
 }
 static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
@@ -683,11 +636,11 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     if(msg==WM_APP+15){
         DWORD mode=0,size=sizeof(mode);
         RegGetValueW(HKEY_CURRENT_USER,settings,L"DashboardView",RRF_RT_REG_DWORD,NULL,&mode,&size);
-        if(mode==1)ShowWindow(w,SW_MAXIMIZE);
-        else if(mode==2)toggle_dashboard(w);
+        /* Migrate the former borderless fullscreen preference to native maximize. */
+        if(mode==1 || mode==2){ShowWindow(w,SW_MAXIMIZE);if(mode==2)save_dashboard_mode(1);}
         return TRUE;
     }
-    if(msg==WM_GETMINMAXINFO && layoutReady && !fullView){
+    if(msg==WM_GETMINMAXINFO && layoutReady){
         MINMAXINFO *m=(MINMAXINFO*)lp;
         RECT r=baseClient;AdjustWindowRectEx(&r,(DWORD)GetWindowLongPtrW(w,GWL_STYLE),FALSE,(DWORD)GetWindowLongPtrW(w,GWL_EXSTYLE));
         MONITORINFO mi={sizeof(mi)};
@@ -700,7 +653,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     }
     if(msg==WM_SIZE && layoutReady && wp!=SIZE_MINIMIZED){
         resize_dashboard(w);
-        if(!fullView && !viewChanging && IsWindowVisible(w))save_dashboard_mode(wp==SIZE_MAXIMIZED?1:0);
+        if(IsWindowVisible(w))save_dashboard_mode(wp==SIZE_MAXIMIZED?1:0);
     }
     if(msg==WM_APP+14){
         if(trayEnabled && trayAdded)ShowWindow(w,SW_HIDE);
@@ -768,7 +721,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         else if(IsIconic(mirrorWindow)) ShowWindow(mirrorWindow,SW_RESTORE);
     }
     if (msg==WM_DESTROY) {
-        if(dashboardHook)UnhookWindowsHookEx(dashboardHook); dashboardHook=NULL; dashboard=NULL; layoutReady=FALSE;
+        layoutReady=FALSE;
         if(headingFont) DeleteObject(headingFont);
         if(backgroundBrush) DeleteObject(backgroundBrush);
         if(headerBrush) DeleteObject(headerBrush);
@@ -777,13 +730,11 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
     }
     if (msg==WM_COMMAND) {
         switch (LOWORD(wp)) {
-        case DASH_VIEW: toggle_dashboard(w); return TRUE;
         case 110: case 111: {
             german=LOWORD(wp)==111;
             DWORD value=german?1:0;
             RegSetKeyValueW(HKEY_CURRENT_USER,settings,L"GermanUI",REG_DWORD,&value,sizeof(value));
             localize(w);
-            SetDlgItemTextW(w,DASH_VIEW,fullView?tr(L"Exit fullscreen (Esc)",L"Vollbild verlassen (Esc)"):tr(L"Fullscreen (F11)",L"Vollbild (F11)"));
             if (!session) refresh(w);
             return TRUE;
         }
@@ -855,7 +806,7 @@ static INT_PTR CALLBACK dialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
         }
         case 102: case 103: launch(w,LOWORD(wp)==103); if(session){usbAttempted=TRUE;usbAbsentSamples=0;} return TRUE;
         case 104: ShellExecuteW(w,L"open",tr(L"https://marcelmolitor.github.io/android-desk/?lang=en",L"https://marcelmolitor.github.io/android-desk/de.html?lang=de"),NULL,NULL,SW_SHOWNORMAL); return TRUE;
-        case IDCANCEL: if(fullView)toggle_dashboard(w);else SendMessageW(w,WM_CLOSE,0,0); return TRUE;
+        case IDCANCEL: SendMessageW(w,WM_CLOSE,0,0); return TRUE;
         }
     }
     if(msg==WM_TIMER && wp==3){poll_usb(w);return TRUE;}

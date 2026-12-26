@@ -1,5 +1,5 @@
 #define AppName "Tetherlume"
-#define AppVersion "0.7"
+#define AppVersion "0.7.1"
 [Setup]
 AppId=Molitor.AndroidDesk
 AppName={#AppName}
