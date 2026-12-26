@@ -118,6 +118,49 @@ def validate_literature_coverage(literature, errors):
         errors.append("Literature coverage validation failed: " + str(exc))
         return None
 
+def validate_management(data, errors):
+    """Check editorial routing metadata separately from scientific validation."""
+    try:
+        management = data["hypothesis_management"]
+        records = management["records"]
+        ids = [h["id"] for h in data["hypotheses"]]
+        if set(records) != set(ids):
+            errors.append("Hypothesis management ID mismatch")
+        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", management["reviewed_on"]):
+            errors.append("Missing management review date")
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        match = re.search(r"const hypothesisManagement=(.*?);const rows=", html, re.S)
+        if not match or json.loads(match.group(1)) != management:
+            errors.append("HTML/JSON management mismatch")
+        counts = {"active": 0, "paused": 0, "archived": 0}
+        expected_csv = []
+        for hid in ids:
+            r = records[hid]
+            queue, evidence = r["queue"], r["evidence"]
+            if queue not in counts or evidence not in {"open", "partial", "external_context"}:
+                errors.append("Invalid management status: " + hid)
+                continue
+            counts[queue] += 1
+            if (queue == "archived") != (evidence == "external_context"):
+                errors.append("Inconsistent archival evidence: " + hid)
+            if not all(isinstance(r[k], str) and r[k].strip() for k in ("note_de", "note_en")):
+                errors.append("Missing bilingual management note: " + hid)
+            sources = r["sources"]
+            if queue == "archived" and not sources:
+                errors.append("Missing archival source: " + hid)
+            if any(not re.fullmatch(r"https://(?:doi\.org/10\.[^\s]+|pubmed\.ncbi\.nlm\.nih\.gov/[0-9]+/)", u) for u in sources):
+                errors.append("Invalid source URL: " + hid)
+            expected_csv.append(dict(id=hid, queue=queue, evidence=evidence,
+                note_de=r["note_de"], note_en=r["note_en"], sources=";".join(sources),
+                reviewed_on=management["reviewed_on"]))
+        with (ROOT / "hypothesis-management.csv").open(encoding="utf-8", newline="") as f:
+            if list(csv.DictReader(f)) != expected_csv:
+                errors.append("Management CSV/JSON mismatch")
+        return counts
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        errors.append("Management validation failed: " + str(exc))
+        return None
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--online", action="store_true")
@@ -151,8 +194,10 @@ def main():
         if actual != expected: errors.append("CSV/JSON ID mismatch: " + filename)
     register = validate_register(hypotheses, errors)
     coverage = validate_literature_coverage(literature, errors)
+    management = validate_management(data, errors)
     report = {"hypotheses": len(ids), "literature": len(pmids), "errors": errors,
               "public_register": register,
+              "hypothesis_management": management,
               "literature_coverage": coverage,
               "metadata_check": "not requested", "claim_validation": "not performed"}
     if args.online and not errors:

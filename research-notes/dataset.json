@@ -419,5 +419,197 @@
         }
       ]
     }
-  ]
+  ],
+  "hypothesis_management": {
+    "version": "1.0",
+    "reviewed_on": "2026-12-26",
+    "scope": "Editorial research routing from targeted AI-assisted literature and register review; not a systematic review, independent validation, or new MOLITOR findings. The original hypothesis validation status remains unchanged. Archived means not prioritized for further generic research, not universally proven.",
+    "records": {
+      "MOL-AGE-001": {
+        "evidence": "open",
+        "queue": "paused",
+        "note_de": "Der konkrete Endpunkt ist in der gesichteten Evidenz nicht ausreichend bestätigt.",
+        "note_en": "The specific endpoint is not adequately established in the reviewed evidence.",
+        "sources": []
+      },
+      "MOL-ECS-001": {
+        "evidence": "partial",
+        "queue": "paused",
+        "note_de": "Zellzustand und Rezeptorkinetik separat gestützt; gemeinsamer funktioneller Test fehlt.",
+        "note_en": "Cell state and receptor kinetics supported separately; joint functional test outstanding.",
+        "sources": []
+      },
+      "MOL-ECS-002": {
+        "evidence": "open",
+        "queue": "paused",
+        "note_de": "Der konkrete Endpunkt ist in der gesichteten Evidenz nicht ausreichend bestätigt.",
+        "note_en": "The specific endpoint is not adequately established in the reviewed evidence.",
+        "sources": []
+      },
+      "MOL-ECS-003": {
+        "evidence": "partial",
+        "queue": "paused",
+        "note_de": "Calciumabhängige Transkriptionsantwort bekannt; ECS-spezifische Mikroglia-Wellenformwirkung offen.",
+        "note_en": "Calcium-dependent transcription is known; ECS-specific microglial waveform effect open.",
+        "sources": []
+      },
+      "MOL-ECS-004": {
+        "evidence": "open",
+        "queue": "active",
+        "note_de": "Der konkrete Endpunkt ist in der gesichteten Evidenz nicht ausreichend bestätigt.",
+        "note_en": "The specific endpoint is not adequately established in the reviewed evidence.",
+        "sources": []
+      },
+      "MOL-ECS-005": {
+        "evidence": "external_context",
+        "queue": "archived",
+        "note_de": "COX-2-Aktivität moduliert endocannabinoide Signalübertragung in hippocampalen Modellen. Nicht auf alle oxidativen Enzyme übertragbar.",
+        "note_en": "COX-2 modulation changes endocannabinoid signaling in hippocampal models; not a claim about all oxidative enzymes.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/10931854/",
+          "https://doi.org/10.1038/nn1262",
+          "https://pubmed.ncbi.nlm.nih.gov/16484297/"
+        ]
+      },
+      "MOL-ECS-006": {
+        "evidence": "partial",
+        "queue": "active",
+        "note_de": "Unterschiedliche Rezeptorwege in getrennten Modellen; direkter Vergleich fehlt.",
+        "note_en": "Distinct receptor pathways in separate models; matched comparison outstanding.",
+        "sources": []
+      },
+      "MOL-ECS-007": {
+        "evidence": "external_context",
+        "queue": "archived",
+        "note_de": "Indolbildende Bakterien verändern Lipidmediatoren einschließlich 2-AG im Mausmodell; eine direkte Wirkung am menschlichen Gehirn ist nicht belegt.",
+        "note_en": "Indole-producing bacteria change lipid mediators including 2-AG in mice; direct effects on the human brain are unestablished.",
+        "sources": [
+          "https://doi.org/10.1038/nature23874",
+          "https://doi.org/10.1016/j.jlr.2026.101070"
+        ]
+      },
+      "MOL-ECS-008": {
+        "evidence": "partial",
+        "queue": "active",
+        "note_de": "Belohnungskontext im Tiermodell gestützt; isolierte zeitliche 2-AG-Wirkung offen.",
+        "note_en": "Reward context supported in animal models; isolated temporal 2-AG effect open.",
+        "sources": []
+      },
+      "MOL-ECS-009": {
+        "evidence": "open",
+        "queue": "active",
+        "note_de": "Der konkrete Endpunkt ist in der gesichteten Evidenz nicht ausreichend bestätigt.",
+        "note_en": "The specific endpoint is not adequately established in the reviewed evidence.",
+        "sources": []
+      },
+      "MOL-ECS-MITO-001": {
+        "evidence": "partial",
+        "queue": "active",
+        "note_de": "Energiestoffwechsel gestützt; Alter × Energiezustand × Lokalisation offen.",
+        "note_en": "Energy metabolism supported; age × energetic state × localization unresolved.",
+        "sources": []
+      },
+      "MOL-ECS-FERR-001": {
+        "evidence": "partial",
+        "queue": "active",
+        "note_de": "Unterschiedliche CBD-Effekte in Zellmodellen; kausale Redoxmodifikation offen.",
+        "note_en": "Different CBD effects in cell models; causal redox effect modification open.",
+        "sources": []
+      },
+      "MOL-ECS-SEN-001": {
+        "evidence": "open",
+        "queue": "active",
+        "note_de": "Der konkrete Endpunkt ist in der gesichteten Evidenz nicht ausreichend bestätigt.",
+        "note_en": "The specific endpoint is not adequately established in the reviewed evidence.",
+        "sources": []
+      },
+      "MOL-ECS-LONG-001": {
+        "evidence": "open",
+        "queue": "active",
+        "note_de": "Der konkrete Endpunkt ist in der gesichteten Evidenz nicht ausreichend bestätigt.",
+        "note_en": "The specific endpoint is not adequately established in the reviewed evidence.",
+        "sources": []
+      },
+      "MOL-ECS-CIRC-001": {
+        "evidence": "external_context",
+        "queue": "archived",
+        "note_de": "Dauerlicht verändert Lipidprofile im Mausmodell; Schlafrestriktion beeinflusst tägliche humane 2-AG-Profile. Endogene Phase und Lichteffekte sind nicht gleichzusetzen.",
+        "note_en": "Constant light changes mouse lipid profiles; sleep restriction changes daily human 2-AG profiles. Endogenous circadian phase and light exposure are not equivalent.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/26612385/",
+          "https://doi.org/10.1111/febs.70592"
+        ]
+      },
+      "MOL-ECS-BBB-001": {
+        "evidence": "external_context",
+        "queue": "archived",
+        "note_de": "CB2-Agonisten beeinflussen experimentell Barrierepermeabilität bei Mäusen und elektrischen Widerstand in Endothelkultur; keine klinische Wirksamkeit belegt.",
+        "note_en": "CB2 agonists affect experimental mouse barrier permeability and endothelial culture resistance; no clinical efficacy established.",
+        "sources": [
+          "https://doi.org/10.1523/JNEUROSCI.4628-11.2012"
+        ]
+      },
+      "MOL-ECS-MYELIN-001": {
+        "evidence": "partial",
+        "queue": "active",
+        "note_de": "CB1-Rolle bei Reifung gestützt; direkter Stufenvergleich offen.",
+        "note_en": "CB1 role in maturation supported; direct stage comparison open.",
+        "sources": []
+      },
+      "MOL-ECS-AD-001": {
+        "evidence": "partial",
+        "queue": "active",
+        "note_de": "Heterogene Modellbefunde; Pathologie × CB2 nicht direkt bestätigt.",
+        "note_en": "Heterogeneous model findings; pathology × CB2 not directly established.",
+        "sources": []
+      },
+      "MOL-ECS-PD-001": {
+        "evidence": "external_context",
+        "queue": "archived",
+        "note_de": "Primäre Mikroglia und Mausmodelle stützen CB2-assoziierte Modulation von α-Synuclein-Entzündungsreaktionen. Keine Aussage über klinische Parkinson-Wirkung.",
+        "note_en": "Primary microglia and mouse models support CB2-associated modulation of alpha-synuclein inflammation; no clinical Parkinson efficacy claim.",
+        "sources": [
+          "https://doi.org/10.1186/s43556-026-00583-5",
+          "https://doi.org/10.1016/j.expneurol.2022.114230"
+        ]
+      },
+      "MOL-ECS-ALS-001": {
+        "evidence": "partial",
+        "queue": "active",
+        "note_de": "SOD1- und TDP-43-Modelle untersucht; formaler Modell-Interaktionstest offen.",
+        "note_en": "SOD1 and TDP-43 models studied; formal model interaction unresolved.",
+        "sources": []
+      },
+      "MOL-GPR18-001": {
+        "evidence": "open",
+        "queue": "active",
+        "note_de": "Der konkrete Endpunkt ist in der gesichteten Evidenz nicht ausreichend bestätigt.",
+        "note_en": "The specific endpoint is not adequately established in the reviewed evidence.",
+        "sources": []
+      },
+      "MOL-GPR18-002": {
+        "evidence": "partial",
+        "queue": "active",
+        "note_de": "Assoziationsscreen stützt einzelne Zusammenhänge; externe Modulreplikation offen.",
+        "note_en": "Association screen supports selected relationships; external module replication open.",
+        "sources": []
+      },
+      "MOL-GPR18-003": {
+        "evidence": "external_context",
+        "queue": "archived",
+        "note_de": "LPS/IFNγ-induziertes Gpr18 und eine Rolle myeloider GPR18-Signale bei der Entzündungsauflösung sind in Makrophagen/Mäusen beschrieben. Mikroglia-spezifische Übertragung offen.",
+        "note_en": "LPS/IFNγ induction of Gpr18 and a myeloid GPR18 role in resolution are reported in macrophages/mice; microglia-specific transfer remains open.",
+        "sources": [
+          "https://doi.org/10.1073/pnas.2612173123"
+        ]
+      },
+      "MOL-GPR18-004": {
+        "evidence": "open",
+        "queue": "active",
+        "note_de": "Der konkrete Endpunkt ist in der gesichteten Evidenz nicht ausreichend bestätigt.",
+        "note_en": "The specific endpoint is not adequately established in the reviewed evidence.",
+        "sources": []
+      }
+    }
+  }
 }
